@@ -1,0 +1,128 @@
+===== expq v11_h11_filter 시작 2026-11-30 05:30:13 =====
+import한 파일 md5 (고치지 않음):
+  analysis_v11/H9_aug_gemini/h9_pool.py: 7c21d94515fe7ca50bbf2fa7dd5b7377
+  analysis_v11/H3_pool1125/h3_pool.py: 27ffa9470bb41d56e3309c9c1c21f34d
+  analysis_pool/pool_oof.py: b44d9e857ace05cd4bac7b1ef342050a
+  analysis_corpus/common.py: 26834621fde9c7e1c5a29ee9a34b47bd
+  data/aug_pairs/c0nn1e_gemini_37_38/generations.csv: d131512b92c73e551cccc25e95076662
+  data/aug_pairs/markbarney_five_models_1k/passages.csv: f70b075305c0fb951bee451bb6b7aef8
+  data/name-that-llm/train.csv: 61f581c1bdd4664d588a7c23c413ba0a
+train 2,699행, 11/18 판 풀(노트북 필터 뒤) 231,036행
+누수 공간 (h3_pool.leak_space): 다시 잰 τ1 = 0.1840 (기대 0.184 ± 0.0005: True), τ5 = 0.2617 | 필터에 쓰는 τ1은 상수 0.1840 | 0.6분
+[c0nn1e] has_em_dash 열이 text.str.contains('—')와 같은가: True (다른 행 0)
+[c0nn1e] 중복 (앞 단계 통과 행 중): train 0행, 11/18 풀(필터 뒤) 0행, 더할 행 안 0행
+[c0nn1e] 통과 짝 수 3,371 (기준 ≥ 600)
+[c0nn1e] 단어 수 필터 뒤 7,573행 | sim_train_prompt(train 프롬프트 150개 중심과의 최대 코사인) 최대 0.2819, 99% 0.1791 | cos_train(train 지문 2,699개와의 최대 코사인) 최대 0.2650, 99% 0.1679 | sim ≥ τ1 62행, cos ≥ 0.30 0행
+    gemini-3.7-flash: 단어 수 필터 뒤 sim 최대 0.2680, 99% 0.1841 | cos 최대 0.2494, 99% 0.1691 || 뽑은 행 sim 최대 0.1713, 99% 0.1530 | cos 최대 0.1876, 99% 0.1529
+    gemini-3.8-flash: 단어 수 필터 뒤 sim 최대 0.2819, 99% 0.1774 | cos 최대 0.2650, 99% 0.1649 || 뽑은 행 sim 최대 0.1784, 99% 0.1614 | cos 최대 0.1955, 99% 0.1527
+[markbarney] 중복 (앞 단계 통과 행 중): train 0행, 11/18 풀(필터 뒤) 0행, 더할 행 안 0행
+[markbarney] 통과 짝 수 874 (기준 ≥ 600)
+[markbarney] 단어 수 필터 뒤 1,987행 | sim_train_prompt(train 프롬프트 150개 중심과의 최대 코사인) 최대 0.3892, 99% 0.3051 | cos_train(train 지문 2,699개와의 최대 코사인) 최대 0.3413, 99% 0.2556 | sim ≥ τ1 173행, cos ≥ 0.30 4행
+    kimi-k3: 단어 수 필터 뒤 sim 최대 0.3681, 99% 0.2937 | cos 최대 0.3413, 99% 0.2406 || 뽑은 행 sim 최대 0.1775, 99% 0.1713 | cos 최대 0.2314, 99% 0.1675
+    qwen3.8-max: 단어 수 필터 뒤 sim 최대 0.3892, 99% 0.3166 | cos 최대 0.3042, 99% 0.2609 || 뽑은 행 sim 최대 0.1816, 99% 0.1722 | cos 최대 0.1777, 99% 0.1585
+
+단계마다 남은 행 수 (출처 · 라벨, 설계 3.1절 표 순서)
+  c0nn1e     gemini-3.7-flash  라벨 4,377 → 형식 format_ok 4,375 → em dash 없음 (has_em_dash 열) 3,659 → 단어 수 [36, 275] 3,659 → 누수: 프롬프트 sim < 0.1840 3,622 → 누수: 지문 cos < 0.30 3,622 → 중복 제외 3,622 → 짝 (두 라벨 모두 통과) 3,371 → 추출 600짝 (rng 0) 600
+  c0nn1e     gemini-3.8-flash  라벨 4,371 → 형식 format_ok 4,368 → em dash 없음 (has_em_dash 열) 3,914 → 단어 수 [36, 275] 3,914 → 누수: 프롬프트 sim < 0.1840 3,889 → 누수: 지문 cos < 0.30 3,889 → 중복 제외 3,889 → 짝 (두 라벨 모두 통과) 3,371 → 추출 600짝 (rng 0) 600
+  markbarney kimi-k3           라벨 989 → 형식 (열 없음) 989 → em dash (걸지 않음) 989 → 단어 수 [36, 275] 988 → 누수: 프롬프트 sim < 0.1840 905 → 누수: 지문 cos < 0.30 905 → 중복 제외 905 → 짝 (두 라벨 모두 통과) 874 → 추출 600짝 (rng 1) 600
+  markbarney qwen3.8-max       라벨 999 → 형식 (열 없음) 999 → em dash (걸지 않음) 999 → 단어 수 [36, 275] 999 → 누수: 프롬프트 sim < 0.1840 909 → 누수: 지문 cos < 0.30 909 → 중복 제외 909 → 짝 (두 라벨 모두 통과) 874 → 추출 600짝 (rng 1) 600
+
+뽑은 행 2,400개, 라벨별 {'gemini-3.7-flash': 600, 'gemini-3.8-flash': 600, 'kimi-k3': 600, 'qwen3.8-max': 600} (각 600이어야 함: True)
+  gemini-3.7-flash  뽑은 행: 단어 수 평균 103.0, em dash DF 0.000, 프롬프트 600개 | train: 단어 수 평균 117.1, em dash DF 0.007 (150행)
+  gemini-3.8-flash  뽑은 행: 단어 수 평균 103.2, em dash DF 0.000, 프롬프트 600개 | train: 단어 수 평균 100.7, em dash DF 0.000 (150행)
+  kimi-k3           뽑은 행: 단어 수 평균 114.1, em dash DF 0.530, 프롬프트 600개 | train: 단어 수 평균 107.4, em dash DF 0.520 (150행)
+  qwen3.8-max       뽑은 행: 단어 수 평균 112.9, em dash DF 0.037, 프롬프트 600개 | train: 단어 수 평균 108.3, em dash DF 0.033 (150행)
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v11/H11_aug_stage2/h11_filter.py", line 210, in <module>
+    main()
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v11/H11_aug_stage2/h11_filter.py", line 167, in main
+    assert aug.groupby("prompt_id").model.nunique().eq(2).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Command exited with non-zero status 1
+	Command being timed: "bash -c OMP_NUM_THREADS=1 .venv/bin/python -I -W ignore analysis_v11/H11_aug_stage2/h11_filter.py"
+	User time (seconds): 49.99
+	System time (seconds): 1.18
+	Percent of CPU this job got: 90%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:56.35
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1432256
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 287800
+	Voluntary context switches: 171
+	Involuntary context switches: 10425
+	Swaps: 0
+	File system inputs: 209304
+	File system outputs: 120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+===== expq v11_h11_filter_r2 시작 2026-11-30 05:44:25 =====
+import한 파일 md5 (고치지 않음):
+  analysis_v11/H9_aug_gemini/h9_pool.py: 7c21d94515fe7ca50bbf2fa7dd5b7377
+  analysis_v11/H3_pool1125/h3_pool.py: 27ffa9470bb41d56e3309c9c1c21f34d
+  analysis_pool/pool_oof.py: b44d9e857ace05cd4bac7b1ef342050a
+  analysis_corpus/common.py: 26834621fde9c7e1c5a29ee9a34b47bd
+  data/aug_pairs/c0nn1e_gemini_37_38/generations.csv: d131512b92c73e551cccc25e95076662
+  data/aug_pairs/markbarney_five_models_1k/passages.csv: f70b075305c0fb951bee451bb6b7aef8
+  data/name-that-llm/train.csv: 61f581c1bdd4664d588a7c23c413ba0a
+train 2,699행, 11/18 판 풀(노트북 필터 뒤) 231,036행
+누수 공간 (h3_pool.leak_space): 다시 잰 τ1 = 0.1840 (기대 0.184 ± 0.0005: True), τ5 = 0.2617 | 필터에 쓰는 τ1은 상수 0.1840 | 0.6분
+[c0nn1e] has_em_dash 열이 text.str.contains('—')와 같은가: True (다른 행 0)
+[c0nn1e] 중복 (앞 단계 통과 행 중): train 0행, 11/18 풀(필터 뒤) 0행, 더할 행 안 0행
+[c0nn1e] 통과 짝 수 3,371 (기준 ≥ 600)
+[c0nn1e] 단어 수 필터 뒤 7,573행 | sim_train_prompt(train 프롬프트 150개 중심과의 최대 코사인) 최대 0.2819, 99% 0.1791 | cos_train(train 지문 2,699개와의 최대 코사인) 최대 0.2650, 99% 0.1679 | sim ≥ τ1 62행, cos ≥ 0.30 0행
+    gemini-3.7-flash: 단어 수 필터 뒤 sim 최대 0.2680, 99% 0.1841 | cos 최대 0.2494, 99% 0.1691 || 뽑은 행 sim 최대 0.1713, 99% 0.1530 | cos 최대 0.1876, 99% 0.1529
+    gemini-3.8-flash: 단어 수 필터 뒤 sim 최대 0.2819, 99% 0.1774 | cos 최대 0.2650, 99% 0.1649 || 뽑은 행 sim 최대 0.1784, 99% 0.1614 | cos 최대 0.1955, 99% 0.1527
+[markbarney] 중복 (앞 단계 통과 행 중): train 0행, 11/18 풀(필터 뒤) 0행, 더할 행 안 0행
+[markbarney] 통과 짝 수 874 (기준 ≥ 600)
+[markbarney] 단어 수 필터 뒤 1,987행 | sim_train_prompt(train 프롬프트 150개 중심과의 최대 코사인) 최대 0.3892, 99% 0.3051 | cos_train(train 지문 2,699개와의 최대 코사인) 최대 0.3413, 99% 0.2556 | sim ≥ τ1 173행, cos ≥ 0.30 4행
+    kimi-k3: 단어 수 필터 뒤 sim 최대 0.3681, 99% 0.2937 | cos 최대 0.3413, 99% 0.2406 || 뽑은 행 sim 최대 0.1775, 99% 0.1713 | cos 최대 0.2314, 99% 0.1675
+    qwen3.8-max: 단어 수 필터 뒤 sim 최대 0.3892, 99% 0.3166 | cos 최대 0.3042, 99% 0.2609 || 뽑은 행 sim 최대 0.1816, 99% 0.1722 | cos 최대 0.1777, 99% 0.1585
+
+단계마다 남은 행 수 (출처 · 라벨, 설계 3.1절 표 순서)
+  c0nn1e     gemini-3.7-flash  라벨 4,377 → 형식 format_ok 4,375 → em dash 없음 (has_em_dash 열) 3,659 → 단어 수 [36, 275] 3,659 → 누수: 프롬프트 sim < 0.1840 3,622 → 누수: 지문 cos < 0.30 3,622 → 중복 제외 3,622 → 짝 (두 라벨 모두 통과) 3,371 → 추출 600짝 (rng 0) 600
+  c0nn1e     gemini-3.8-flash  라벨 4,371 → 형식 format_ok 4,368 → em dash 없음 (has_em_dash 열) 3,914 → 단어 수 [36, 275] 3,914 → 누수: 프롬프트 sim < 0.1840 3,889 → 누수: 지문 cos < 0.30 3,889 → 중복 제외 3,889 → 짝 (두 라벨 모두 통과) 3,371 → 추출 600짝 (rng 0) 600
+  markbarney kimi-k3           라벨 989 → 형식 (열 없음) 989 → em dash (걸지 않음) 989 → 단어 수 [36, 275] 988 → 누수: 프롬프트 sim < 0.1840 905 → 누수: 지문 cos < 0.30 905 → 중복 제외 905 → 짝 (두 라벨 모두 통과) 874 → 추출 600짝 (rng 1) 600
+  markbarney qwen3.8-max       라벨 999 → 형식 (열 없음) 999 → em dash (걸지 않음) 999 → 단어 수 [36, 275] 999 → 누수: 프롬프트 sim < 0.1840 909 → 누수: 지문 cos < 0.30 909 → 중복 제외 909 → 짝 (두 라벨 모두 통과) 874 → 추출 600짝 (rng 1) 600
+
+뽑은 행 2,400개, 라벨별 {'gemini-3.7-flash': 600, 'gemini-3.8-flash': 600, 'kimi-k3': 600, 'qwen3.8-max': 600} (각 600이어야 함: True)
+  gemini-3.7-flash  뽑은 행: 단어 수 평균 103.0, em dash DF 0.000, 프롬프트 600개 | train: 단어 수 평균 117.1, em dash DF 0.007 (150행)
+  gemini-3.8-flash  뽑은 행: 단어 수 평균 103.2, em dash DF 0.000, 프롬프트 600개 | train: 단어 수 평균 100.7, em dash DF 0.000 (150행)
+  kimi-k3           뽑은 행: 단어 수 평균 114.1, em dash DF 0.530, 프롬프트 600개 | train: 단어 수 평균 107.4, em dash DF 0.520 (150행)
+  qwen3.8-max       뽑은 행: 단어 수 평균 112.9, em dash DF 0.037, 프롬프트 600개 | train: 단어 수 평균 108.3, em dash DF 0.033 (150행)
+  두 출처가 함께 쓰는 프롬프트(같은 prompt_id): 원본 전체 354개, 뽑은 행 사이 37개 (그 프롬프트에는 대상 4개 라벨 지문이 모두 들어감. 짝은 출처 안에서만 맞춤)
+H9 out/v11_H9/aug_rows.parquet와 c0nn1e 같은 id 7,511행 비교: sim 최대 절대 차이 0.000e+00, cos 최대 절대 차이 0.000e+00 (같음: True) | H9 c0nn1e 행 7,511개 중 이번 라벨 필터 뒤 행에 없는 id 0개
+  c0nn1e 중복 제외까지 통과 7,511행 vs H9 c0nn1e 7,511행: 같은 id 집합 True
+최대 RSS 1.42GB | 0.9분
+저장: out/v11/H11/ntl_h11_aug_stage2.csv (2,400행, md5 3ba6f7d051c3e4bdfdfb6919f944a263), aug_rows_all.parquet (10,736행), filter.json
+### H11 필터 끝 (2026-11-30 05:45:17)
+	Command being timed: "bash -c OMP_NUM_THREADS=1 .venv/bin/python -I -W ignore analysis_v11/H11_aug_stage2/h11_filter.py"
+	User time (seconds): 50.68
+	System time (seconds): 1.08
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:52.67
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1485464
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 304147
+	Voluntary context switches: 136
+	Involuntary context switches: 2528
+	Swaps: 0
+	File system inputs: 9480
+	File system outputs: 14128
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

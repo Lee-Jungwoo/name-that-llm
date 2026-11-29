@@ -1,0 +1,506 @@
+===== expq v11_h11_smoke_cpu 시작 2026-11-30 05:30:13 =====
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v11/H11_aug_stage2/smoke_cpu.py", line 40, in <module>
+    assert AUG.exists(), f"공개 행 파일이 없습니다: {AUG}"
+           ^^^^^^^^^^^^
+AssertionError: 공개 행 파일이 없습니다: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/ntl_h11_aug_stage2.csv
+Command exited with non-zero status 1
+	Command being timed: "bash -c OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 out/v11/H4/smoke/venv/bin/python -I analysis_v11/H11_aug_stage2/smoke_cpu.py"
+	User time (seconds): 0.04
+	System time (seconds): 0.00
+	Percent of CPU this job got: 73%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13404
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1913
+	Voluntary context switches: 3
+	Involuntary context switches: 17
+	Swaps: 0
+	File system inputs: 32
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+===== expq v11_h11_smoke_cpu_r2 시작 2026-11-30 05:45:57 =====
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 176.26it/s]
+작은 DeBERTa config /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/tiny_base, 공개 행 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/ntl_h11_aug_stage2.csv (링크)
+
+######## S0 ('v10 Stage 1' 만들기): v11h11c0_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "smk0", "deb_stage1_init": null, "deb_stage1b": true, "deb_stage1_lr": 2e-05, "deb_stage1_warmup": 0.1, "deb_stage1_seed_offset": 0, "deb_stage2_aug": false, "deb_skip_full": true}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.000 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 720행 | 라벨별 최소 40 / 최대 40
+[deb-stage1] 행 720개 | 스텝 45 (epoch 1, 실효 배치 16) | warmup 4 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 42(+epoch)
+[deb-stage1] val 0/45: loss 2.9002, BA 0.0593 (train loss 0.000) | 0.2분
+[deb-stage1] 1/45 loss 2.887 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 2/45 loss 2.887 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 3/45 loss 2.889 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 4/45 loss 2.888 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 5/45 loss 2.889 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 6/45 loss 2.889 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 7/45 loss 2.891 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 8/45 loss 2.892 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 9/45 loss 2.891 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 10/45 loss 2.891 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 11/45 loss 2.893 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 11/45: loss 2.8996, BA 0.0593 (train loss 2.893) | 0.4분
+[deb-stage1] 12/45 loss 2.894 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 13/45 loss 2.894 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 14/45 loss 2.895 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 15/45 loss 2.894 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 16/45 loss 2.896 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 17/45 loss 2.896 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 18/45 loss 2.894 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 19/45 loss 2.894 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 20/45 loss 2.895 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 21/45 loss 2.895 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 22/45 loss 2.898 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 22/45: loss 2.8992, BA 0.0585 (train loss 2.898) | 0.7분
+[deb-stage1] 23/45 loss 2.899 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 24/45 loss 2.898 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 25/45 loss 2.900 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 26/45 loss 2.898 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 27/45 loss 2.899 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 28/45 loss 2.900 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 29/45 loss 2.900 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 30/45 loss 2.900 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 31/45 loss 2.901 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 32/45 loss 2.898 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 33/45 loss 2.897 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 33/45: loss 2.8989, BA 0.0589 (train loss 2.897) | 1.0분
+[deb-stage1] 34/45 loss 2.896 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 35/45 loss 2.898 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 36/45 loss 2.897 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 37/45 loss 2.897 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 38/45 loss 2.898 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 39/45 loss 2.900 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 40/45 loss 2.899 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 41/45 loss 2.899 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 42/45 loss 2.898 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 43/45 loss 2.897 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 44/45 loss 2.897 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 44/45: loss 2.8989, BA 0.0585 (train loss 2.897) | 1.2분
+[deb-stage1] 45/45 loss 2.896 | 1.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 45/45: loss 2.8989, BA 0.0585 (train loss 2.896) | 1.4분
+[deb-stage1] 완료: 45스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.4분
+DeBERTa Stage 1 fold 0 BA: 0.0574 | 2.1분
+v11-H11: deb_stage2_aug=False: Stage 2에 공개 행을 더하지 않습니다(v10과 같은 경로, 가중치 없음).
+[deb-stage2-fold0] Stage 2 학습 행: train 2,159 / 공개 0 | 가중치 없음(weights=None)
+[deb-stage2-fold0] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold0] val 0/135: loss 2.9018, BA 0.0574 (train loss 0.000) | 0.0분
+[deb-stage2-fold0] 13/135 loss 2.893 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 26/135 loss 2.891 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 39/135 loss 2.891 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 52/135 loss 2.898 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 65/135 loss 2.902 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 67/135: loss 2.9000, BA 0.0574 (train loss 2.902) | 0.4분
+[deb-stage2-fold0] 78/135 loss 2.901 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 91/135 loss 2.896 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 104/135 loss 2.893 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 117/135 loss 2.890 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 130/135 loss 2.895 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 134/135: loss 2.8996, BA 0.0593 (train loss 2.895) | 0.9분
+[deb-stage2-fold0] val 135/135: loss 2.8996, BA 0.0593 (train loss 2.894) | 0.9분
+[deb-stage2-fold0] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.9분
+fold 0: DeBERTa BA 0.0593 | 3.0분
+[deb-stage2-fold1] Stage 2 학습 행: train 2,159 / 공개 0 | 가중치 없음(weights=None)
+[deb-stage2-fold1] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold1] val 0/135: loss 2.8984, BA 0.0667 (train loss 0.000) | 0.0분
+[deb-stage2-fold1] 13/135 loss 2.922 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 26/135 loss 2.910 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 39/135 loss 2.907 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 52/135 loss 2.904 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 65/135 loss 2.901 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] val 67/135: loss 2.8967, BA 0.0667 (train loss 2.899) | 0.5분
+[deb-stage2-fold1] 78/135 loss 2.901 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 91/135 loss 2.897 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 104/135 loss 2.900 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 117/135 loss 2.900 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 130/135 loss 2.899 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] val 134/135: loss 2.8963, BA 0.0667 (train loss 2.899) | 0.9분
+[deb-stage2-fold1] val 135/135: loss 2.8963, BA 0.0667 (train loss 2.899) | 0.9분
+[deb-stage2-fold1] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.9분
+fold 1: DeBERTa BA 0.0667 | 4.0분
+[deb-stage2-fold2] Stage 2 학습 행: train 2,159 / 공개 0 | 가중치 없음(weights=None)
+[deb-stage2-fold2] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold2] val 0/135: loss 2.8972, BA 0.0593 (train loss 0.000) | 0.0분
+[deb-stage2-fold2] 13/135 loss 2.914 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 26/135 loss 2.905 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 39/135 loss 2.901 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 52/135 loss 2.904 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 65/135 loss 2.905 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] val 67/135: loss 2.8954, BA 0.0593 (train loss 2.903) | 0.5분
+[deb-stage2-fold2] 78/135 loss 2.905 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 91/135 loss 2.898 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 104/135 loss 2.895 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 117/135 loss 2.895 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 130/135 loss 2.897 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] val 134/135: loss 2.8949, BA 0.0593 (train loss 2.897) | 0.9분
+[deb-stage2-fold2] val 135/135: loss 2.8949, BA 0.0593 (train loss 2.898) | 0.9분
+[deb-stage2-fold2] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.9분
+fold 2: DeBERTa BA 0.0593 | 5.0분
+[deb-stage2-fold3] Stage 2 학습 행: train 2,160 / 공개 0 | 가중치 없음(weights=None)
+[deb-stage2-fold3] 행 2,160개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold3] val 0/135: loss 2.8985, BA 0.0556 (train loss 0.000) | 0.0분
+[deb-stage2-fold3] 13/135 loss 2.893 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 26/135 loss 2.895 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 39/135 loss 2.896 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 52/135 loss 2.898 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 65/135 loss 2.901 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] val 67/135: loss 2.8968, BA 0.0593 (train loss 2.902) | 0.4분
+[deb-stage2-fold3] 78/135 loss 2.901 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 91/135 loss 2.903 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 104/135 loss 2.902 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 117/135 loss 2.900 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 130/135 loss 2.896 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] val 134/135: loss 2.8964, BA 0.0593 (train loss 2.894) | 0.9분
+[deb-stage2-fold3] val 135/135: loss 2.8964, BA 0.0593 (train loss 2.894) | 0.9분
+[deb-stage2-fold3] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.9분
+fold 3: DeBERTa BA 0.0593 | 6.0분
+[deb-stage2-fold4] Stage 2 학습 행: train 2,159 / 공개 0 | 가중치 없음(weights=None)
+[deb-stage2-fold4] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold4] val 0/135: loss 2.8985, BA 0.0537 (train loss 0.000) | 0.1분
+[deb-stage2-fold4] 13/135 loss 2.891 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 26/135 loss 2.896 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 39/135 loss 2.902 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 52/135 loss 2.905 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 65/135 loss 2.898 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] val 67/135: loss 2.8966, BA 0.0556 (train loss 2.899) | 0.5분
+[deb-stage2-fold4] 78/135 loss 2.894 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 91/135 loss 2.894 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 104/135 loss 2.890 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 117/135 loss 2.890 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 130/135 loss 2.893 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] val 134/135: loss 2.8962, BA 0.0574 (train loss 2.895) | 0.9분
+[deb-stage2-fold4] val 135/135: loss 2.8962, BA 0.0574 (train loss 2.896) | 1.0분
+[deb-stage2-fold4] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.0분
+fold 4: DeBERTa BA 0.0574 | 7.0분
+deb_skip_full: 전체 학습 모델을 건너뜁니다(테스트 로짓 없음).
+테스트 로짓: 없음 (deb_skip_full)
+DeBERTa OOF BA: 0.0604 (fold 0: 0.0593) | 7.0분
+== DEB RUN DONE == 7.0분
+######## S0 ('v10 Stage 1' 만들기) 끝: 종료 코드 0, 427초
+[점검] 맞음: S0 끝까지, Stage 1 가중치와 OOF
+
+######## B (H11): v11h11_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "smk1", "deb_stage1_init": "ntl_deb_smk0_stage1.pt", "deb_stage1b": false, "deb_stage2_aug": true}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+DeBERTa Stage 1 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/work/ntl_deb_smk0_stage1.pt (md5 e2899a80fa7fcf6a537c0cc862dcfecc) | Stage 1b 안 함
+v11-H11: Stage 1b 안 함. 시작 가중치를 그대로 Stage 1 결과로 씁니다.
+DeBERTa Stage 1 fold 0 BA: 0.0574 | 0.6분
+v11-H11: Stage 2 공개 행 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/input/deb-aug/ntl_h11_aug_stage2.csv (md5 3ba6f7d051c3e4bdfdfb6919f944a263): 2,400행, 라벨별 {'gemini-3.7-flash': 600, 'gemini-3.8-flash': 600, 'kimi-k3': 600, 'qwen3.8-max': 600}
+[deb-stage2-fold0] Stage 2 학습 행: train 2,159 / 공개 2,400 | φ 0.3333 | 정규화 상수 2.1116 | 가중치 대상 아닌 train 2.1116 / 대상 train 1.4078 / 공개 [0.140775] | 라벨별 무게 합(정규화 전) 최소 119.0 / 최대 120.0 | 가중치 최소 0.1408 / 최대 2.1116 / 평균 1.0000
+[deb-stage2-fold0] 행 4,559개 | 스텝 285 (epoch 1, 실효 배치 16) | warmup 28 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold0] val 0/285: loss 2.9018, BA 0.0574 (train loss 0.000) | 0.0분
+[deb-stage2-fold0] 28/285 loss 2.768 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 56/285 loss 2.928 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 84/285 loss 2.925 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 112/285 loss 2.907 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 140/285 loss 2.954 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 142/285: loss 2.8991, BA 0.0593 (train loss 2.951) | 0.9분
+[deb-stage2-fold0] 168/285 loss 2.870 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 196/285 loss 2.906 | 1.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 224/285 loss 2.758 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 252/285 loss 2.994 | 1.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 280/285 loss 2.985 | 1.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 284/285: loss 2.8984, BA 0.0593 (train loss 2.921) | 1.7분
+[deb-stage2-fold0] val 285/285: loss 2.8984, BA 0.0593 (train loss 2.940) | 1.7분
+[deb-stage2-fold0] 완료: 285스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.7분
+fold 0: DeBERTa BA 0.0593 | 2.4분
+[deb-stage2-fold1] Stage 2 학습 행: train 2,159 / 공개 2,400 | φ 0.3333 | 정규화 상수 2.1116 | 가중치 대상 아닌 train 2.1116 / 대상 train 1.4078 / 공개 [0.140775] | 라벨별 무게 합(정규화 전) 최소 119.0 / 최대 120.0 | 가중치 최소 0.1408 / 최대 2.1116 / 평균 1.0000
+[deb-stage2-fold1] 행 4,559개 | 스텝 285 (epoch 1, 실효 배치 16) | warmup 28 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold1] val 0/285: loss 2.8984, BA 0.0667 (train loss 0.000) | 0.0분
+[deb-stage2-fold1] 28/285 loss 2.907 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 56/285 loss 2.941 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 84/285 loss 2.948 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 112/285 loss 2.911 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 140/285 loss 2.989 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] val 142/285: loss 2.8955, BA 0.0667 (train loss 2.955) | 0.9분
+[deb-stage2-fold1] 168/285 loss 2.960 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 196/285 loss 2.926 | 1.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 224/285 loss 2.819 | 1.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 252/285 loss 2.698 | 1.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 280/285 loss 2.944 | 1.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] val 284/285: loss 2.8948, BA 0.0667 (train loss 2.910) | 1.8분
+[deb-stage2-fold1] val 285/285: loss 2.8948, BA 0.0667 (train loss 2.916) | 1.8분
+[deb-stage2-fold1] 완료: 285스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.8분
+fold 1: DeBERTa BA 0.0667 | 4.3분
+[deb-stage2-fold2] Stage 2 학습 행: train 2,159 / 공개 2,400 | φ 0.3333 | 정규화 상수 2.1116 | 가중치 대상 아닌 train 2.1116 / 대상 train 1.4078 / 공개 [0.140775] | 라벨별 무게 합(정규화 전) 최소 119.0 / 최대 120.0 | 가중치 최소 0.1408 / 최대 2.1116 / 평균 1.0000
+[deb-stage2-fold2] 행 4,559개 | 스텝 285 (epoch 1, 실효 배치 16) | warmup 28 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold2] val 0/285: loss 2.8972, BA 0.0593 (train loss 0.000) | 0.0분
+[deb-stage2-fold2] 28/285 loss 2.524 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 56/285 loss 2.874 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 84/285 loss 2.884 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 112/285 loss 2.753 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 140/285 loss 2.907 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] val 142/285: loss 2.8945, BA 0.0593 (train loss 2.859) | 0.9분
+[deb-stage2-fold2] 168/285 loss 2.933 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 196/285 loss 2.860 | 1.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 224/285 loss 2.939 | 1.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 252/285 loss 2.998 | 1.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 280/285 loss 2.956 | 1.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] val 284/285: loss 2.8937, BA 0.0593 (train loss 2.949) | 1.7분
+[deb-stage2-fold2] val 285/285: loss 2.8937, BA 0.0593 (train loss 2.934) | 1.8분
+[deb-stage2-fold2] 완료: 285스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.8분
+fold 2: DeBERTa BA 0.0593 | 6.1분
+[deb-stage2-fold3] Stage 2 학습 행: train 2,160 / 공개 2,400 | φ 0.3333 | 정규화 상수 2.1111 | 가중치 대상 아닌 train 2.1111 / 대상 train 1.4074 / 공개 [0.140741] | 라벨별 무게 합(정규화 전) 최소 120.0 / 최대 120.0 | 가중치 최소 0.1407 / 최대 2.1111 / 평균 1.0000
+[deb-stage2-fold3] 행 4,560개 | 스텝 285 (epoch 1, 실효 배치 16) | warmup 28 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold3] val 0/285: loss 2.8985, BA 0.0556 (train loss 0.000) | 0.0분
+[deb-stage2-fold3] 28/285 loss 2.551 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 56/285 loss 2.903 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 84/285 loss 2.960 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 112/285 loss 2.782 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 140/285 loss 2.795 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] val 142/285: loss 2.8959, BA 0.0556 (train loss 2.812) | 0.9분
+[deb-stage2-fold3] 168/285 loss 2.743 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 196/285 loss 2.894 | 1.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 224/285 loss 2.793 | 1.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 252/285 loss 3.051 | 1.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 280/285 loss 2.957 | 1.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] val 284/285: loss 2.8951, BA 0.0556 (train loss 3.086) | 1.8분
+[deb-stage2-fold3] val 285/285: loss 2.8951, BA 0.0556 (train loss 3.059) | 1.8분
+[deb-stage2-fold3] 완료: 285스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.8분
+fold 3: DeBERTa BA 0.0556 | 8.0분
+[deb-stage2-fold4] Stage 2 학습 행: train 2,159 / 공개 2,400 | φ 0.3333 | 정규화 상수 2.1116 | 가중치 대상 아닌 train 2.1116 / 대상 train 1.4078 / 공개 [0.140775] | 라벨별 무게 합(정규화 전) 최소 119.0 / 최대 120.0 | 가중치 최소 0.1408 / 최대 2.1116 / 평균 1.0000
+[deb-stage2-fold4] 행 4,559개 | 스텝 285 (epoch 1, 실효 배치 16) | warmup 28 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold4] val 0/285: loss 2.8985, BA 0.0537 (train loss 0.000) | 0.0분
+[deb-stage2-fold4] 28/285 loss 2.650 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 56/285 loss 2.850 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 84/285 loss 2.696 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 112/285 loss 2.734 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 140/285 loss 2.802 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] val 142/285: loss 2.8954, BA 0.0556 (train loss 2.793) | 0.9분
+[deb-stage2-fold4] 168/285 loss 2.779 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 196/285 loss 3.027 | 1.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 224/285 loss 2.961 | 1.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 252/285 loss 2.962 | 1.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 280/285 loss 3.025 | 1.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] val 284/285: loss 2.8949, BA 0.0574 (train loss 3.051) | 1.7분
+[deb-stage2-fold4] val 285/285: loss 2.8949, BA 0.0574 (train loss 3.058) | 1.8분
+[deb-stage2-fold4] 완료: 285스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.8분
+fold 4: DeBERTa BA 0.0574 | 9.8분
+[deb-stage2-full] Stage 2 학습 행: train 2,699 / 공개 2,400 | φ 0.3333 | 정규화 상수 1.8892 | 가중치 대상 아닌 train 1.8892 / 대상 train 1.2595 / 공개 [0.157435] | 라벨별 무게 합(정규화 전) 최소 149.0 / 최대 150.0 | 가중치 최소 0.1574 / 최대 1.8892 / 평균 1.0000
+[deb-stage2-full] 행 5,099개 | 스텝 319 (epoch 1, 실효 배치 16) | warmup 31 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-full] 31/319 loss 2.938 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 62/319 loss 2.990 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 93/319 loss 2.905 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 124/319 loss 2.820 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 155/319 loss 2.889 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 186/319 loss 2.821 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 217/319 loss 2.844 | 1.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 248/319 loss 2.932 | 1.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 279/319 loss 2.959 | 1.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 310/319 loss 2.823 | 1.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 완료: 319스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.8분
+테스트 로짓: train 전체로 학습한 모델 1개
+DeBERTa OOF BA: 0.0596 (fold 0: 0.0593) | 11.7분
+== DEB RUN DONE == 11.7분
+######## B (H11) 끝: 종료 코드 0, 704초
+[점검] 맞음: B 끝까지
+[점검] 맞음: B 시작 가중치 md5 출력, Stage 1b 안 함, Stage 1 학습 없음
+[점검] 맞음: B 공개 행 2,400행 읽음
+B fold 0 가중치 줄: ('2,159', '2,400', '0.3333', '2.1116', '2.1116', '1.4078', '0.140775', '119.0', '120.0')
+[점검] 틀림: B fold 0: train 2,159 / 공개 2,400, 상수 2.1116, 가중치 2.1116 / 1.4078 / 0.140775, 라벨별 무게 합 120
+[점검] 맞음: B fold 0 학습 행 4,559 (점검 설정 epoch 1이라 스텝 285, 실제 2 epoch는 570)
+[점검] 맞음: B 전체 학습: train 2,699 / 공개 2,400 = 5,099행
+[점검] 맞음: B 파일 이름 (stage1.pt는 만들지 않음)
+[점검] 맞음: 저장 cfg에 deb_stage2_aug* 키 ({'deb_stage2_aug': True, 'deb_stage2_aug_file': 'ntl_h11_aug_stage2.csv', 'deb_stage2_aug_share': 0.3333333333333333})
+[점검] 맞음: B OOF 모양·fold
+
+######## C (C0b): v11h11c0_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "smk2", "deb_stage1_init": "ntl_deb_smk0_stage1.pt", "deb_stage1b": false, "deb_stage2_aug": false, "deb_skip_full": true}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+DeBERTa Stage 1 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/work/ntl_deb_smk0_stage1.pt (md5 e2899a80fa7fcf6a537c0cc862dcfecc) | Stage 1b 안 함
+v11-H11: Stage 1b 안 함. 시작 가중치를 그대로 Stage 1 결과로 씁니다.
+DeBERTa Stage 1 fold 0 BA: 0.0574 | 0.6분
+v11-H11: deb_stage2_aug=False: Stage 2에 공개 행을 더하지 않습니다(v10과 같은 경로, 가중치 없음).
+[deb-stage2-fold0] Stage 2 학습 행: train 2,159 / 공개 0 | 가중치 없음(weights=None)
+[deb-stage2-fold0] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold0] val 0/135: loss 2.9018, BA 0.0574 (train loss 0.000) | 0.0분
+[deb-stage2-fold0] 13/135 loss 2.900 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 26/135 loss 2.896 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 39/135 loss 2.898 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 52/135 loss 2.902 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 65/135 loss 2.903 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 67/135: loss 2.9000, BA 0.0574 (train loss 2.903) | 0.4분
+[deb-stage2-fold0] 78/135 loss 2.900 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 91/135 loss 2.895 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 104/135 loss 2.893 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 117/135 loss 2.892 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 130/135 loss 2.897 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 134/135: loss 2.8995, BA 0.0574 (train loss 2.896) | 0.9분
+[deb-stage2-fold0] val 135/135: loss 2.8995, BA 0.0574 (train loss 2.895) | 0.9분
+[deb-stage2-fold0] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.9분
+fold 0: DeBERTa BA 0.0574 | 1.6분
+[deb-stage2-fold1] Stage 2 학습 행: train 2,159 / 공개 0 | 가중치 없음(weights=None)
+[deb-stage2-fold1] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold1] val 0/135: loss 2.8984, BA 0.0667 (train loss 0.000) | 0.0분
+[deb-stage2-fold1] 13/135 loss 2.910 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 26/135 loss 2.902 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 39/135 loss 2.904 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 52/135 loss 2.902 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 65/135 loss 2.899 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] val 67/135: loss 2.8967, BA 0.0667 (train loss 2.898) | 0.4분
+[deb-stage2-fold1] 78/135 loss 2.901 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 91/135 loss 2.896 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 104/135 loss 2.898 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 117/135 loss 2.901 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 130/135 loss 2.898 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] val 134/135: loss 2.8963, BA 0.0648 (train loss 2.898) | 0.9분
+[deb-stage2-fold1] val 135/135: loss 2.8963, BA 0.0648 (train loss 2.898) | 0.9분
+[deb-stage2-fold1] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.9분
+fold 1: DeBERTa BA 0.0648 | 2.5분
+[deb-stage2-fold2] Stage 2 학습 행: train 2,159 / 공개 0 | 가중치 없음(weights=None)
+[deb-stage2-fold2] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold2] val 0/135: loss 2.8972, BA 0.0593 (train loss 0.000) | 0.0분
+[deb-stage2-fold2] 13/135 loss 2.917 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 26/135 loss 2.908 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 39/135 loss 2.904 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 52/135 loss 2.905 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 65/135 loss 2.907 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] val 67/135: loss 2.8954, BA 0.0593 (train loss 2.905) | 0.5분
+[deb-stage2-fold2] 78/135 loss 2.906 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 91/135 loss 2.900 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 104/135 loss 2.895 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 117/135 loss 2.896 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 130/135 loss 2.898 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] val 134/135: loss 2.8949, BA 0.0593 (train loss 2.897) | 0.9분
+[deb-stage2-fold2] val 135/135: loss 2.8949, BA 0.0593 (train loss 2.899) | 0.9분
+[deb-stage2-fold2] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.9분
+fold 2: DeBERTa BA 0.0593 | 3.5분
+[deb-stage2-fold3] Stage 2 학습 행: train 2,160 / 공개 0 | 가중치 없음(weights=None)
+[deb-stage2-fold3] 행 2,160개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold3] val 0/135: loss 2.8985, BA 0.0556 (train loss 0.000) | 0.0분
+[deb-stage2-fold3] 13/135 loss 2.898 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 26/135 loss 2.896 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 39/135 loss 2.897 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 52/135 loss 2.899 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 65/135 loss 2.902 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] val 67/135: loss 2.8968, BA 0.0593 (train loss 2.901) | 0.4분
+[deb-stage2-fold3] 78/135 loss 2.900 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 91/135 loss 2.901 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 104/135 loss 2.901 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 117/135 loss 2.899 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 130/135 loss 2.898 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] val 134/135: loss 2.8964, BA 0.0593 (train loss 2.896) | 0.9분
+[deb-stage2-fold3] val 135/135: loss 2.8964, BA 0.0593 (train loss 2.896) | 0.9분
+[deb-stage2-fold3] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.9분
+fold 3: DeBERTa BA 0.0593 | 4.5분
+[deb-stage2-fold4] Stage 2 학습 행: train 2,159 / 공개 0 | 가중치 없음(weights=None)
+[deb-stage2-fold4] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold4] val 0/135: loss 2.8985, BA 0.0537 (train loss 0.000) | 0.0분
+[deb-stage2-fold4] 13/135 loss 2.900 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 26/135 loss 2.901 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 39/135 loss 2.905 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 52/135 loss 2.906 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 65/135 loss 2.898 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] val 67/135: loss 2.8966, BA 0.0556 (train loss 2.899) | 0.5분
+[deb-stage2-fold4] 78/135 loss 2.895 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 91/135 loss 2.895 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 104/135 loss 2.892 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 117/135 loss 2.891 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 130/135 loss 2.894 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] val 134/135: loss 2.8962, BA 0.0574 (train loss 2.895) | 0.9분
+[deb-stage2-fold4] val 135/135: loss 2.8962, BA 0.0574 (train loss 2.896) | 0.9분
+[deb-stage2-fold4] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.9분
+fold 4: DeBERTa BA 0.0574 | 5.5분
+deb_skip_full: 전체 학습 모델을 건너뜁니다(테스트 로짓 없음).
+테스트 로짓: 없음 (deb_skip_full)
+DeBERTa OOF BA: 0.0596 (fold 0: 0.0574) | 5.5분
+== DEB RUN DONE == 5.5분
+######## C (C0b) 끝: 종료 코드 0, 336초
+[점검] 맞음: C 끝까지, 공개 행 없음, weights=None, 전체 학습 건너뜀
+[점검] 맞음: C 파일 (OOF만)
+[점검] 맞음: B와 C의 fold 0 0스텝 검증이 같음 (('2.9018', '0.0574') / ('2.9018', '0.0574'))
+(참고) C OOF 대 S0 OOF 최대 절대 차이 0.00405 (S0는 Stage 1 학습으로 난수를 더 써서 dropout이 달라 같지 않아도 됨)
+[점검] 맞음: B OOF가 C와 다름 (공개 행이 학습에 들어감, 최대 절대 차이 0.0364)
+
+######## D (공개 행 파일 없음): v11h11_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "smk3", "deb_stage1_init": "ntl_deb_smk0_stage1.pt", "deb_stage1b": false, "deb_stage2_aug": true, "deb_stage2_aug_file": "no_such_file.csv"}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+DeBERTa Stage 1 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/work/ntl_deb_smk0_stage1.pt (md5 e2899a80fa7fcf6a537c0cc862dcfecc) | Stage 1b 안 함
+v11-H11: Stage 1b 안 함. 시작 가중치를 그대로 Stage 1 결과로 씁니다.
+DeBERTa Stage 1 fold 0 BA: 0.0574 | 0.6분
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v11/H11_aug_stage2/smoke_cpu.py", line 33, in <module>
+    exec(compile(src, f"<cell {i}>", "exec"), g)
+  File "<cell 8>", line 68, in <module>
+  File "<cell 7>", line 330, in deb_cv
+  File "<cell 7>", line 315, in deb_stage2_aug_rows
+AssertionError: deb_stage2_aug=True인데 공개 행 파일 no_such_file.csv을 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/input 아래나 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H11/smoke/work에서 찾지 못했습니다.
+######## D (공개 행 파일 없음) 끝: 종료 코드 1, 39초
+[점검] 맞음: D assert로 멈춤 (조용히 건너뛰지 않음)
+
+점검 14/15 맞음, 1515초
+== SMOKE 실패 ==
+	Command being timed: "bash -c OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 out/v11/H4/smoke/venv/bin/python -I analysis_v11/H11_aug_stage2/smoke_cpu.py"
+	User time (seconds): 1400.08
+	System time (seconds): 138.28
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 25:16.19
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1335688
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 78
+	Minor (reclaiming a frame) page faults: 79177827
+	Voluntary context switches: 6453
+	Involuntary context switches: 49521
+	Swaps: 0
+	File system inputs: 203344
+	File system outputs: 160040
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
