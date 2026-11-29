@@ -1,0 +1,311 @@
+Input Notebook:  v11c0_deb.ipynb
+Output Notebook: /content/out/v11c0_deb_executed.ipynb
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:138: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+
+Downloading bytes:           |  0.00B            
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Open Pool: 115MB, md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 (고정판)
+v11-H4: /content/out에 있는 DeBERTa 파일(있으면 그 자리에서 이어 함): ['deb_curve_v11h4.csv', 'ntl_deb_v11h4_full.pt', 'ntl_deb_v11h4_oof.npz', 'ntl_deb_v11h4_oof_partial.npz', 'ntl_deb_v11h4_stage1.pt']
+v11-H4: 시작 가중치: ['/content/data/deb-init/ntl_deb_v10_stage1.pt']
+
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: True | scikit-learn 1.6.1
+
+프롬프트 그룹 KFold BA: 0.3145
+
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+device=cuda:0, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+DeBERTa 폴더=/content/models/deberta-v3-large, 실행=True
+
+GPU: Tesla T4 | capability (7, 5) | torch 2.14.1+cu130 | transformers 5.22.1 | deb_amp auto | grad ckpt True
+
+/usr/local/lib/python3.13/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/390 [00:00<?, ?it/s]
+DeBERTa: /content/models/deberta-v3-large | 파라미터 434,030,610개 (전부 학습) | 연산 정밀도 torch.float16 | 풀링 mean
+
+DeBERTa Stage 1 시작 가중치: /content/data/deb-init/ntl_deb_v10_stage1.pt (md5 5bd3cb4c0fcaeeb13d4a0e556e40e2a9) | Stage 1b 안 함(C0)
+v11-H4 C0: 시작 가중치를 그대로 Stage 1 결과로 씁니다(Stage 1b 없음).
+
+DeBERTa Stage 1 fold 0 BA: 0.5296 | 1.3분
+
+[deb-stage2-fold0] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-stage2-fold0] val 0/270: loss 1.2071, BA 0.5296 (train loss 0.000) | 0.1분
+
+[deb-stage2-fold0] 27/270 loss 1.381 | 0.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold0] val 27/270: loss 1.2483, BA 0.5222 (train loss 1.381) | 0.7분
+
+[deb-stage2-fold0] 54/270 loss 1.390 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold0] val 54/270: loss 1.2127, BA 0.5500 (train loss 1.390) | 1.3분
+
+[deb-stage2-fold0] 81/270 loss 1.343 | 1.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold0] val 81/270: loss 1.1232, BA 0.5759 (train loss 1.343) | 1.9분
+
+[deb-stage2-fold0] 108/270 loss 1.318 | 2.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold0] val 108/270: loss 1.1385, BA 0.5870 (train loss 1.318) | 2.6분
+
+[deb-stage2-fold0] 135/270 loss 1.331 | 3.0분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-stage2-fold0] val 135/270: loss 1.1890, BA 0.5611 (train loss 1.331) | 3.1분
+
+[deb-stage2-fold0] 162/270 loss 1.131 | 3.6분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-stage2-fold0] val 162/270: loss 1.1795, BA 0.5815 (train loss 1.131) | 3.7분
+
+[deb-stage2-fold0] 189/270 loss 0.996 | 4.3분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-stage2-fold0] val 189/270: loss 1.1664, BA 0.5722 (train loss 0.996) | 4.4분
+
+[deb-stage2-fold0] 216/270 loss 0.995 | 4.9분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-stage2-fold0] val 216/270: loss 1.1552, BA 0.5852 (train loss 0.995) | 5.0분
+
+[deb-stage2-fold0] 243/270 loss 1.002 | 5.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-stage2-fold0] val 243/270: loss 1.1244, BA 0.5907 (train loss 1.002) | 5.5분
+
+[deb-stage2-fold0] 270/270 loss 0.996 | 6.0분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-stage2-fold0] val 270/270: loss 1.1238, BA 0.5926 (train loss 0.996) | 6.1분
+
+[deb-stage2-fold0] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 6.1분
+
+fold 0: DeBERTa BA 0.5926 | 7.6분
+
+[deb-stage2-fold1] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-stage2-fold1] val 0/270: loss 1.1525, BA 0.5500 (train loss 0.000) | 0.1분
+
+[deb-stage2-fold1] 27/270 loss 1.404 | 0.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold1] val 27/270: loss 1.2466, BA 0.5315 (train loss 1.404) | 0.7분
+
+[deb-stage2-fold1] 54/270 loss 1.399 | 1.1분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold1] val 54/270: loss 1.1705, BA 0.5426 (train loss 1.399) | 1.2분
+
+[deb-stage2-fold1] 81/270 loss 1.378 | 1.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold1] val 81/270: loss 1.1684, BA 0.5389 (train loss 1.378) | 1.8분
+
+[deb-stage2-fold1] 108/270 loss 1.312 | 2.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold1] val 108/270: loss 1.1293, BA 0.5685 (train loss 1.312) | 2.5분
+
+[deb-stage2-fold1] 135/270 loss 1.311 | 3.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold1] val 135/270: loss 1.0698, BA 0.5963 (train loss 1.311) | 3.1분
+
+[deb-stage2-fold1] 162/270 loss 1.136 | 3.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold1] val 162/270: loss 1.0830, BA 0.5685 (train loss 1.136) | 3.6분
+
+[deb-stage2-fold1] 189/270 loss 1.041 | 4.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold1] val 189/270: loss 1.1012, BA 0.5630 (train loss 1.041) | 4.3분
+
+[deb-stage2-fold1] 216/270 loss 0.986 | 4.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold1] val 216/270: loss 1.1139, BA 0.5537 (train loss 0.986) | 4.9분
+
+[deb-stage2-fold1] 243/270 loss 0.999 | 5.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold1] val 243/270: loss 1.1229, BA 0.5574 (train loss 0.999) | 5.4분
+
+[deb-stage2-fold1] 270/270 loss 0.994 | 5.9분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold1] val 270/270: loss 1.1186, BA 0.5556 (train loss 0.994) | 6.0분
+
+[deb-stage2-fold1] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 6.0분
+
+fold 1: DeBERTa BA 0.5556 | 13.7분
+
+[deb-stage2-fold2] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-stage2-fold2] val 0/270: loss 1.1693, BA 0.5759 (train loss 0.000) | 0.1분
+
+[deb-stage2-fold2] 27/270 loss 1.296 | 0.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold2] val 27/270: loss 1.1665, BA 0.5556 (train loss 1.296) | 0.7분
+
+[deb-stage2-fold2] 54/270 loss 1.339 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold2] val 54/270: loss 1.1936, BA 0.5704 (train loss 1.339) | 1.3분
+
+[deb-stage2-fold2] 81/270 loss 1.315 | 1.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold2] val 81/270: loss 1.2046, BA 0.5574 (train loss 1.315) | 1.9분
+
+[deb-stage2-fold2] 108/270 loss 1.267 | 2.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold2] val 108/270: loss 1.1805, BA 0.5593 (train loss 1.267) | 2.5분
+
+[deb-stage2-fold2] 135/270 loss 1.351 | 3.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold2] val 135/270: loss 1.1794, BA 0.5648 (train loss 1.351) | 3.1분
+
+[deb-stage2-fold2] 162/270 loss 1.136 | 3.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold2] val 162/270: loss 1.0903, BA 0.5926 (train loss 1.136) | 3.7분
+
+[deb-stage2-fold2] 189/270 loss 1.027 | 4.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold2] val 189/270: loss 1.1350, BA 0.5852 (train loss 1.027) | 4.3분
+
+[deb-stage2-fold2] 216/270 loss 0.978 | 4.9분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold2] val 216/270: loss 1.1149, BA 0.6056 (train loss 0.978) | 5.0분
+
+[deb-stage2-fold2] 243/270 loss 1.048 | 5.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold2] val 243/270: loss 1.1101, BA 0.6037 (train loss 1.048) | 5.5분
+
+[deb-stage2-fold2] 270/270 loss 0.985 | 6.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold2] val 270/270: loss 1.1133, BA 0.6019 (train loss 0.985) | 6.1분
+
+[deb-stage2-fold2] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 6.1분
+
+fold 2: DeBERTa BA 0.6019 | 20.0분
+
+[deb-stage2-fold3] 행 2,160개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-stage2-fold3] val 0/270: loss 1.1283, BA 0.5586 (train loss 0.000) | 0.1분
+
+[deb-stage2-fold3] 27/270 loss 1.370 | 0.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold3] val 27/270: loss 1.2666, BA 0.5139 (train loss 1.370) | 0.7분
+
+[deb-stage2-fold3] 54/270 loss 1.393 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold3] val 54/270: loss 1.1955, BA 0.5430 (train loss 1.393) | 1.3분
+
+[deb-stage2-fold3] 81/270 loss 1.301 | 1.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold3] val 81/270: loss 1.0835, BA 0.5656 (train loss 1.301) | 1.8분
+
+[deb-stage2-fold3] 108/270 loss 1.347 | 2.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold3] val 108/270: loss 1.1597, BA 0.5582 (train loss 1.347) | 2.4분
+
+[deb-stage2-fold3] 135/270 loss 1.297 | 3.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold3] val 135/270: loss 1.1444, BA 0.5533 (train loss 1.297) | 3.1분
+
+[deb-stage2-fold3] 162/270 loss 1.116 | 3.5분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-stage2-fold3] val 162/270: loss 1.1286, BA 0.5566 (train loss 1.116) | 3.6분
+
+[deb-stage2-fold3] 189/270 loss 1.012 | 4.2분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-stage2-fold3] val 189/270: loss 1.0827, BA 0.5676 (train loss 1.012) | 4.3분
+
+[deb-stage2-fold3] 216/270 loss 0.998 | 4.8분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-stage2-fold3] val 216/270: loss 1.1078, BA 0.5732 (train loss 0.998) | 4.9분
+
+[deb-stage2-fold3] 243/270 loss 1.054 | 5.3분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-stage2-fold3] val 243/270: loss 1.1011, BA 0.5826 (train loss 1.054) | 5.4분
+
+[deb-stage2-fold3] 270/270 loss 0.989 | 5.9분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-stage2-fold3] val 270/270: loss 1.1005, BA 0.5844 (train loss 0.989) | 6.0분
+
+[deb-stage2-fold3] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 6.0분
+
+fold 3: DeBERTa BA 0.5844 | 26.2분
+
+[deb-stage2-fold4] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-stage2-fold4] val 0/270: loss 1.1842, BA 0.5722 (train loss 0.000) | 0.1분
+
+[deb-stage2-fold4] 27/270 loss 1.433 | 0.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold4] val 27/270: loss 1.2217, BA 0.5278 (train loss 1.433) | 0.7분
+
+[deb-stage2-fold4] 54/270 loss 1.419 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold4] val 54/270: loss 1.2020, BA 0.5537 (train loss 1.419) | 1.3분
+
+[deb-stage2-fold4] 81/270 loss 1.324 | 1.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold4] val 81/270: loss 1.1658, BA 0.5370 (train loss 1.324) | 1.9분
+
+[deb-stage2-fold4] 108/270 loss 1.241 | 2.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold4] val 108/270: loss 1.1939, BA 0.5352 (train loss 1.241) | 2.5분
+
+[deb-stage2-fold4] 135/270 loss 1.290 | 3.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold4] val 135/270: loss 1.1841, BA 0.5444 (train loss 1.290) | 3.1분
+
+[deb-stage2-fold4] 162/270 loss 1.154 | 3.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold4] val 162/270: loss 1.0901, BA 0.5870 (train loss 1.154) | 3.7분
+
+[deb-stage2-fold4] 189/270 loss 0.987 | 4.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold4] val 189/270: loss 1.1010, BA 0.5907 (train loss 0.987) | 4.3분
+
+[deb-stage2-fold4] 216/270 loss 0.978 | 4.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold4] val 216/270: loss 1.1053, BA 0.5722 (train loss 0.978) | 4.9분
+
+[deb-stage2-fold4] 243/270 loss 1.035 | 5.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold4] val 243/270: loss 1.1094, BA 0.5815 (train loss 1.035) | 5.5분
+
+[deb-stage2-fold4] 270/270 loss 0.968 | 6.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-stage2-fold4] val 270/270: loss 1.1111, BA 0.5759 (train loss 0.968) | 6.1분
+
+[deb-stage2-fold4] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 6.1분
+
+fold 4: DeBERTa BA 0.5759 | 32.4분
+
+deb_skip_full: 전체 학습 모델을 건너뜁니다(테스트 로짓 없음).
+테스트 로짓: 없음 (deb_skip_full)
+DeBERTa OOF BA: 0.5820 (fold 0: 0.5926) | 32.4분
+DeBERTa 구간 GPU 메모리 최대 사용량: 8.1GB
+
+== DEB RUN DONE == 32.4분
+
+Ending Cell 9------------------------------------------
