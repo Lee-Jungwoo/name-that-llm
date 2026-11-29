@@ -1,0 +1,116 @@
+== 1. 게이트 뒤 BA와 BA 손실 분해 (BA 손실 = 1 − BA = 라벨별 오답률 평균)
+v8   BA 0.6023 | 손실 0.3977, 같은 회사 오답 0.2387 (60%) | fable-5 + GLM 안 0.0579 (15%) | gemini flash 3 안 0.0563 (14%) | gpt-5.6 3 안 0.0426 (11%)
+v9   BA 0.6231 | 손실 0.3769, 같은 회사 오답 0.2249 (60%) | fable-5 + GLM 안 0.0620 (16%) | gemini flash 3 안 0.0537 (14%) | gpt-5.6 3 안 0.0411 (11%)
+v10  BA 0.6387 | 손실 0.3613, 같은 회사 오답 0.2164 (60%) | fable-5 + GLM 안 0.0653 (18%) | gemini flash 3 안 0.0519 (14%) | gpt-5.6 3 안 0.0407 (11%)
+
+== 2. v10 분기별 단독 argmax: recall / 예측 수 (정답 150, claude-fable-5만 149)
+  라벨                                   ng           lora            deb          final
+  gpt-5.5                  0.493 / 143 0.567 / 163 0.687 / 189 0.647 / 167
+  gpt-5.6-luna             0.440 / 144 0.573 / 146 0.673 / 219 0.573 / 138
+  gpt-5.6-sol              0.360 / 112 0.473 / 135 0.433 / 122 0.540 / 143
+  gpt-5.6-terra            0.320 / 131 0.567 / 154 0.473 / 113 0.627 / 156
+  gpt-6-astra              0.740 / 173 0.813 / 155 0.793 / 144 0.847 / 154
+  gemini-3.1-pro-preview   0.847 / 156 0.827 / 145 0.867 / 171 0.860 / 151
+  gemini-3.6-flash         0.673 / 164 0.753 / 172 0.780 / 233 0.813 / 179
+  gemini-3.7-flash         0.373 / 122 0.453 / 128 0.453 / 150 0.500 / 126
+  gemini-3.8-flash         0.640 / 221 0.593 / 153 0.227 /  49 0.593 / 143
+  claude-fable-5           0.215 / 111 0.329 / 152 0.510 / 237 0.376 / 162
+  claude-opus-4-6          0.733 / 166 0.820 / 162 0.880 / 216 0.853 / 170
+  claude-opus-4-8          0.387 / 108 0.673 / 161 0.613 / 132 0.720 / 158
+  claude-opus-5            0.740 / 170 0.853 / 164 0.747 / 125 0.840 / 161
+  claude-sonnet-5          0.653 / 229 0.713 / 173 0.720 / 173 0.733 / 167
+  qwen3.8-max              0.693 / 228 0.700 / 144 0.767 / 161 0.787 / 156
+  glm-5.3                  0.200 / 105 0.327 / 137 0.113 /  69 0.240 /  97
+  glm-5.3-flash            0.247 / 126 0.393 / 135 0.327 / 125 0.473 / 164
+  kimi-k3                  0.273 /  90 0.500 / 120 0.313 /  71 0.473 / 107
+  ng   : BA 0.5016, 예측 수 범위 90 ~ 229, |예측 수 − 정답 수| 평균 34.1
+  lora : BA 0.6072, 예측 수 범위 120 ~ 173, |예측 수 − 정답 수| 평균 12.2
+  deb  : BA 0.5765, 예측 수 범위 49 ~ 237, |예측 수 − 정답 수| 평균 44.4
+  final: BA 0.6387, 예측 수 범위 97 ~ 179, |예측 수 − 정답 수| 평균 16.2
+
+== 3. 쌍 AUC (A, B 지문 약 300개를 log p(A) − log p(B)로 줄 세움)
+  A · B                                          ng   lora    deb |     v8     v9    v10
+  gemini-3.7-flash · gemini-3.8-flash         0.645  0.672  0.646 |  0.698  0.697  0.690
+  glm-5.3 · glm-5.3-flash                     0.597  0.599  0.580 |  0.663  0.640  0.627
+  claude-fable-5 · glm-5.3-flash              0.613  0.696  0.699 |  0.691  0.714  0.688
+  claude-fable-5 · glm-5.3                    0.626  0.611  0.632 |  0.648  0.650  0.633
+  gpt-5.6-luna · gpt-5.6-sol                  0.781  0.856  0.833 |  0.839  0.860  0.862
+  gemini-3.6-flash · gemini-3.7-flash         0.853  0.886  0.847 |  0.866  0.898  0.902
+  gpt-5.6-sol · gpt-5.6-terra                 0.772  0.830  0.809 |  0.830  0.854  0.867
+  gpt-5.5 · kimi-k3                           0.853  0.894  0.921 |  0.900  0.907  0.912
+
+== 4. 학습 없이 (모두 fold 밖에서 학습, v10 OOF)
+  고정 블렌드 0.6320 | 게이트 뒤 0.6387
+  세 분기 중 하나라도 1순위가 정답 0.777 | LoRA·DeBERTa 중 하나 0.713 | 최종 정확도 0.639
+  스태킹 LR(로짓 54개, C = 0.03): BA 0.6209
+  스태킹 LR(로짓 54개, C = 0.1): BA 0.6105
+  스태킹 LR(로짓 54개, C = 0.3): BA 0.6034
+  스태킹 LR(로짓 54개, C = 1.0): BA 0.5997
+  블렌드 + 라벨별 bias 18개: BA 0.6249
+  게이트 뒤 + fable-5 · GLM 3-way 게이트 α = 0.25: BA 0.6390, 바뀐 지문 23, 고침 6, 망침 5
+  게이트 뒤 + fable-5 · GLM 3-way 게이트 α = 0.5: BA 0.6379, 바뀐 지문 49, 고침 16, 망침 18
+  게이트 뒤 + fable-5 · GLM 3-way 게이트 α = 0.75: BA 0.6398, 바뀐 지문 72, 고침 23, 망침 20
+  게이트 뒤 + fable-5 · GLM 3-way 게이트 α = 1.0: BA 0.6383, 바뀐 지문 96, 고침 28, 망침 29
+
+풀: 211,219개 (hard_pairs.py와 같은 행에서 train 지문과 같은 지문 제외)
+
+== 5. 묶음 전용 TF-IDF + LR (풀의 그 라벨 지문 전부로 학습, class_weight balanced, C = 4) → train 쌍 AUC
+  풀 {'gemini-3.8-flash': 21171, 'gemini-3.7-flash': 3541}
+  gemini-3.7-flash · gemini-3.8-flash: 전용 0.599 | v10 최종 0.690 | v10 + 전용 (표준화 점수 합) 0.671
+  풀 {'claude-fable-5': 12764, 'glm-5.3-flash': 12203, 'glm-5.3': 11872}
+  claude-fable-5 · glm-5.3: 전용 0.626 | v10 최종 0.633 | v10 + 전용 (표준화 점수 합) 0.654
+  claude-fable-5 · glm-5.3-flash: 전용 0.639 | v10 최종 0.688 | v10 + 전용 (표준화 점수 합) 0.690
+  glm-5.3 · glm-5.3-flash: 전용 0.591 | v10 최종 0.627 | v10 + 전용 (표준화 점수 합) 0.632
+
+== 6. 쌍마다 풀로 TF-IDF + LR (클래스 균형, C = 4): 풀 held-out(prompt_canon 그룹 20%) / 같은 출처 안 / train, source_dataset만으로 낸 AUC
+  gemini-3.7-flash · gemini-3.8-flash        클래스당  3,541 | 풀 held-out 0.699 | 같은 출처 안(지문 200개 이상 출처 1개, 가중 평균) 0.611 | train 0.572 | 출처만 0.940 (출처 45개, 두 모델이 다 있는 출처 4개)
+      davidpiln/ntl-vertex-gemini-gen: 0.611 (지문 457)
+  glm-5.3 · glm-5.3-flash                    클래스당 11,872 | 풀 held-out 0.594 | 같은 출처 안(지문 200개 이상 출처 9개, 가중 평균) 0.600 | train 0.583 | 출처만 0.516 (출처 15개, 두 모델이 다 있는 출처 15개)
+      abdullah1afify/ntl-generations: 0.578 (지문 400)
+      arxitekton/ntl-claude-gen-v1: 0.561 (지문 407)
+      danielandresmiranda/ntl-openrouter-glm-kimi: 0.645 (지문 226)
+      drjcfmd/ntl-generated-v2: 0.626 (지문 478)
+      elliotthankinson/ntl-exact-gens-v3: 0.586 (지문 822)
+      kenandemirci/ntl-glm-gemini-generations: 0.566 (지문 340)
+      michaelsemenoff/ntl-pool-v3: 0.717 (지문 279)
+      trnhip/ntl-api-gen: 0.585 (지문 837)
+      willrice/name-that-llm-openrouter-harvest: 0.609 (지문 389)
+  claude-fable-5 · glm-5.3-flash             클래스당 12,203 | 풀 held-out 0.720 | 같은 출처 안(지문 200개 이상 출처 5개, 가중 평균) 0.629 | train 0.626 | 출처만 0.874 (출처 21개, 두 모델이 다 있는 출처 9개)
+      abdullah1afify/ntl-generations: 0.617 (지문 364)
+      arxitekton/ntl-claude-gen-v1: 0.601 (지문 391)
+      drjcfmd/ntl-generated-v2: 0.658 (지문 503)
+      elliotthankinson/ntl-exact-gens-v3: 0.632 (지문 731)
+      michaelsemenoff/ntl-pool-v3: 0.622 (지문 260)
+  claude-fable-5 · glm-5.3                   클래스당 11,872 | 풀 held-out 0.733 | 같은 출처 안(지문 200개 이상 출처 5개, 가중 평균) 0.641 | train 0.617 | 출처만 0.872 (출처 21개, 두 모델이 다 있는 출처 9개)
+      abdullah1afify/ntl-generations: 0.664 (지문 346)
+      arxitekton/ntl-claude-gen-v1: 0.598 (지문 385)
+      drjcfmd/ntl-generated-v2: 0.679 (지문 524)
+      elliotthankinson/ntl-exact-gens-v3: 0.633 (지문 754)
+      michaelsemenoff/ntl-pool-v3: 0.611 (지문 205)
+  gpt-5.6-luna · gpt-5.6-sol                 클래스당 12,623 | 풀 held-out 0.739 | 같은 출처 안(지문 200개 이상 출처 7개, 가중 평균) 0.743 | train 0.782 | 출처만 0.608 (출처 42개, 두 모델이 다 있는 출처 42개)
+      abdullah1afify/ntl-generations: 0.709 (지문 294)
+      arxitekton/ntl-claude-gen-v1: 0.725 (지문 376)
+      drjcfmd/ntl-generated-v2: 0.721 (지문 438)
+      elliotthankinson/ntl-exact-gens-v3: 0.756 (지문 518)
+      pardheev/ntl-proxy-extra-passages: 0.824 (지문 237)
+      trnhip/ntl-api-gen: 0.738 (지문 697)
+      willrice/name-that-llm-openrouter-harvest: 0.755 (지문 351)
+  gemini-3.6-flash · gemini-3.7-flash        클래스당  3,541 | 풀 held-out 0.833 | 같은 출처 안(지문 200개 이상 출처 0개, 가중 평균) nan | train 0.805 | 출처만 0.991 (출처 40개, 두 모델이 다 있는 출처 3개)
+  gpt-5.6-sol · gpt-5.6-terra                클래스당 12,623 | 풀 held-out 0.716 | 같은 출처 안(지문 200개 이상 출처 7개, 가중 평균) 0.709 | train 0.765 | 출처만 0.540 (출처 44개, 두 모델이 다 있는 출처 41개)
+      abdullah1afify/ntl-generations: 0.731 (지문 223)
+      arxitekton/ntl-claude-gen-v1: 0.701 (지문 387)
+      aswathvanan/ntl-proxy-passages: 0.749 (지문 204)
+      drjcfmd/ntl-generated-v2: 0.697 (지문 531)
+      elliotthankinson/ntl-exact-gens-v3: 0.726 (지문 550)
+      trnhip/ntl-api-gen: 0.693 (지문 710)
+      willrice/name-that-llm-openrouter-harvest: 0.707 (지문 410)
+  gpt-5.5 · kimi-k3                          클래스당  9,720 | 풀 held-out 0.921 | 같은 출처 안(지문 200개 이상 출처 3개, 가중 평균) 0.912 | train 0.854 | 출처만 0.934 (출처 44개, 두 모델이 다 있는 출처 9개)
+      arxitekton/ntl-claude-gen-v1: 0.857 (지문 273)
+      drjcfmd/ntl-generated-v2: 0.971 (지문 453)
+      willrice/name-that-llm-openrouter-harvest: 0.895 (지문 665)
+
+== 7. 같은 크기 표본으로 학습한 train AUC: 모든 출처 무작위 vs 공유 출처만 + 출처마다 두 모델 수를 같게
+  gemini-3.7-flash · gemini-3.8-flash        클래스당  3,055 | 무작위 0.580 | 공유 출처 균형 0.569 | 차이 -0.012
+  claude-fable-5 · glm-5.3-flash             클래스당  6,151 | 무작위 0.603 | 공유 출처 균형 0.612 | 차이 +0.009
+  claude-fable-5 · glm-5.3                   클래스당  6,099 | 무작위 0.552 | 공유 출처 균형 0.611 | 차이 +0.059
+  gpt-5.5 · kimi-k3                          클래스당  3,479 | 무작위 0.813 | 공유 출처 균형 0.799 | 차이 -0.014
