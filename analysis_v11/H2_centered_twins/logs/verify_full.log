@@ -1,0 +1,62 @@
+===== expq v11_h2_verify_nb 시작 2026-11-29 22:18:20 =====
+unit: train prompt_id 중심화(k 2000) 노트북 함수 = 실험 함수 (비트 단위): True, nnz 8,930,240
+unit: 행 안 순서를 섞은 입력에서도 같은가: True
+unit: dense_center 같음 True, 행렬 조립(twins_stack = stack_blocks) 같음 True
+UNIT_OK
+예상 최대 메모리 8.5GB, MemAvailable 11.5GB
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+CFG: {'ngram_pool_per_label': 5000, 'ngram_pool_balance': True, 'ngram_train_weights': [12.0], 'stylo_alpha': 0.2, 'svc_c': 0.1, 'ngram_twins': True, 'twins_beta': 0.5, 'twins_k': 2000, 'twins_min_group': 6, 'blend3': {'ng': 0.2, 'lora': 0.6, 'deb': 0.2}, 'center_strength': 0.5}
+Open Pool 열: ['text', 'model', 'match_weight', 'prompt_group', 'prompt_canon']
+fold: 커널 분할(oof_v4.npz)로 바꿈. 로컬 StratifiedGroupKFold 분할과 같은가: False
+특성 수: 493279 | 5.8분
+문체 피처 27개, alpha=0.2 | 6.6분
+풀 표본 88,107행 (라벨당 최대 5,000개) | 라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+  5,000개에 못 미치는 라벨: {'gemini-3.7-flash': 3541, 'qwen3.8-max': 4566}
+풀 행 가중치 (라벨 균형 켬): 최소 0.9790 / 최대 1.3823 / 평균 1.0000 | 라벨별 가중치 합 최소 4,894.8 / 최대 4,894.8
+train 가중치 12.0: OOF BA 0.5012 (fold별 [0.48, 0.531, 0.513, 0.5, 0.481]) | 29.4분
+선택한 train 가중치: 12.0 -> n-gram OOF BA: 0.5012
+
+== 1. raw OOF 대 실험 n5000_bal: 최대 차이 0.00e+00, argmax가 다른 행 0 / 2699 | BA 0.5012 (실험 0.5012) | raw 구간 34.0분, 최대 메모리 8.3GB
+Centered Twins: 풀 묶음 23,774개 중 조건(크기 >= 6, 라벨 >= 6) 4,182개, 남은 풀 행 47,907 / 88,107 | k = 2000 | 중심화 풀 행렬 nnz 152.2M | train 군집 197개 | 35.1분
+  cent fold 0: n-gram 단독 BA (cent 점수) 0.5130 | 38.1분
+  cent fold 1: n-gram 단독 BA (cent 점수) 0.5444 | 41.1분
+  cent fold 2: n-gram 단독 BA (cent 점수) 0.5352 | 44.2분
+  cent fold 3: n-gram 단독 BA (cent 점수) 0.5450 | 47.2분
+  cent fold 4: n-gram 단독 BA (cent 점수) 0.5389 | 50.1분
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v11/H2_centered_twins/verify_v11_H2.py", line 237, in <module>
+    {"unit": unit, "full": full}[sys.argv[1]]()
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v11/H2_centered_twins/verify_v11_H2.py", line 173, in full
+    exec("ng_twins = bool(" + rest, G)
+  File "<string>", line 44, in <module>
+NameError: name 'best_temperature' is not defined
+Command exited with non-zero status 1
+	Command being timed: "bash -c bash analysis_v11/H2_centered_twins/run_verify.sh"
+	User time (seconds): 3098.07
+	System time (seconds): 91.56
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 53:23.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8726664
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 350
+	Minor (reclaiming a frame) page faults: 20959701
+	Voluntary context switches: 18933
+	Involuntary context switches: 64938
+	Swaps: 0
+	File system inputs: 398584
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
