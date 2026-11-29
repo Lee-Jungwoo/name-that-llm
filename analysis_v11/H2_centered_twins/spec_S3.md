@@ -18,7 +18,7 @@
    - H1 할당 재현: 설계 3.5절대로(H1 함수가 `analysis_v11/H1_*/`에 있으면 그것, 없으면 직접 구현) 커널 n-gram 기준선에서 0.7783(정답) / 0.7668(군집) ±0.002.
    - 중심화 행렬 조립: 작은 부분(묶음 몇 개)에서 k = 무한대(자르지 않음)로 만든 결과가 밀집 계산 x − 평균과 같은지.
 3. 메모리: cent fit의 학습 행렬은 원래 행렬 nnz + (중심화 행 수 × k) 정도다. 노트북 방식처럼 중간 복사본을 여러 개 만들지 않게 조립한다(`stack_blocks`처럼 직접 채우거나 행 묶음 단위). 시작 전에 예상 최대 메모리를 로그에 쓰고 `require_memory`로 확인한다. 예상이 7GB를 넘으면 설계 3.2절 3번 규칙대로 k를 내린다.
-4. **실행은 모두 S4 큐에 맡긴다.** S4 dispatch id: **`ctx_ea59e09f0ee3`**. `ORCA orchestration send --to dispatch:ctx_ea59e09f0ee3 --type dispatch --subject ... --body-file <파일>`. 본문은 PROTOCOL.md "S4 실행 요청 형식"을 따르고, **요청자 줄에 네 dispatch id**를 넣는다(S4가 그 id로 답한다). 무거운 작업(cent fit)은 S4가 한 번에 하나만 돌리므로 H1·H3 작업 뒤에 기다릴 수 있다. 가벼운 작업(복원·포착률·eval)은 묶어서 한 번에 요청해도 된다. 코드를 고치기 위한 아주 작은 점검(1GB 이하, 1분 이하, 1코어)만 직접 돌려도 된다.
+4. **(규칙 v4, 2026-11-29: CPU 작업은 expq 데몬에 낸다. `.venv/bin/python tools/exp_queue/expq.py submit --file <json>`, 필드는 `tools/exp_queue/README.md`, 상태 표는 `out/orchestration/cpu_queue.md`, 확인은 PROTOCOL 'S3의 큐 반영 확인 (expq)'. S4는 Colab만 받는다. 아래 S4 문단은 규칙 v4 전의 것이다.)** **실행은 모두 S4 큐에 맡긴다.** S4 dispatch id: **`ctx_ea59e09f0ee3`**. `ORCA orchestration send --to dispatch:ctx_ea59e09f0ee3 --type dispatch --subject ... --body-file <파일>`. 본문은 PROTOCOL.md "S4 실행 요청 형식"을 따르고, **요청자 줄에 네 dispatch id**를 넣는다(S4가 그 id로 답한다). 무거운 작업(cent fit)은 S4가 한 번에 하나만 돌리므로 H1·H3 작업 뒤에 기다릴 수 있다. 가벼운 작업(복원·포착률·eval)은 묶어서 한 번에 요청해도 된다. 코드를 고치기 위한 아주 작은 점검(1GB 이하, 1분 이하, 1코어)만 직접 돌려도 된다.
 5. 실행이 끝나면 로그에서 숫자를 그대로 옮겨 S2에게 `worker_done`으로 보고한다.
 
 ## 규칙
