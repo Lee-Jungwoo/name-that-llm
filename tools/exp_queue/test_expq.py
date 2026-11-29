@@ -14,13 +14,15 @@ import expq  # noqa: E402
 
 FAKE_KAGGLE = r'''#!/usr/bin/env bash
 echo "$@" >> "$FAKE_KAGGLE_CALLS"
+if [ -n "$FAKE_AUTH_FAIL" ]; then echo "Authentication required to call the Kaggle API."; exit 1; fi
 case "$1 $2" in
   "kernels push") echo "Kernel version 1 successfully pushed." ;;
   "kernels status") echo "x has status \"KernelWorkerStatus.${FAKE_STATUS:-COMPLETE}\"" ;;
   "kernels output")
     d=""; while [ $# -gt 0 ]; do [ "$1" = "-p" ] && d="$2"; shift; done
     mkdir -p "$d"; echo "ALL DONE" > "$d/k.log"; echo r > "$d/result.txt" ;;
-  "competitions submit") echo "Successfully submitted to Name that LLM" ;;
+  "competitions submit") echo "Successfully submitted to Name that LLM"; echo "Submission ref: 123" ;;
+  "competitions submission-limits") echo "Submissions today: 0"; echo "Lifetime submissions: 9"; echo "Remaining today: ${FAKE_REMAINING:-5}" ;;
 esac
 '''
 
@@ -40,6 +42,8 @@ class Base(unittest.TestCase):
         self.kaggle.chmod(0o755)
         os.environ["FAKE_KAGGLE_CALLS"] = str(self.calls)
         os.environ.pop("FAKE_STATUS", None)
+        os.environ.pop("FAKE_AUTH_FAIL", None)
+        os.environ.pop("FAKE_REMAINING", None)
         self.cfg = expq.Config(state_dir=str(self.state), repo_root=str(self.root),
                                notify_file=str(self.notify), kaggle=str(self.kaggle),
                                meminfo=str(self.meminfo), kaggle_poll=0, notify_backoff=0)
@@ -358,8 +362,11 @@ class TestRestartAndKill(Base):
             bystander.wait()
 
     def test_timeout_kills_process_group_children(self):
-        jid = self.drop(cmd="sleep 40 & wait", timeout_h=0.0003)
+        pidf = self.root / "child.pid"
+        jid = self.drop(cmd=f"sleep 40 & echo $! > {pidf}; wait", timeout_h=0.0003)
         self.assertTrue(self.wait(lambda: self.status(jid) == "failed"))
+        child = int(pidf.read_text())
+        self.assertIsNone(expq.proc_start(child))  # 손자 프로세스까지 그룹째 종료
 
     def test_pid_reuse_not_killed(self):
         stranger = subprocess.Popen(["sleep", "30"], start_new_session=True)
@@ -406,20 +413,60 @@ class TestNotify(Base):
     def test_orca_command_and_retry(self):
         fake = Path(self.tmp.name) / "fakeorca"
         cnt = Path(self.tmp.name) / "orca_calls"
+        bodies = Path(self.tmp.name) / "orca_bodies"
+        # --body-file 내용을 따로 남기고, 두 번째 호출부터 성공
         fake.write_text(f'#!/usr/bin/env bash\necho "$@" >> {cnt}\n'
-                        f'[ $(wc -l < {cnt}) -ge 2 ] && exit 0\necho fail >&2; exit 1\n')
+                        f'while [ $# -gt 0 ]; do [ "$1" = --body-file ] && cat "$2" >> {bodies}; shift; done\n'
+                        f'[ $(wc -l < {cnt}) -ge 2 ] && {{ echo messageId=msg_x; exit 0; }}\n'
+                        'echo fail >&2; exit 1\n')
         fake.chmod(0o755)
         cfg = expq.Config(state_dir=str(self.state), repo_root=str(self.root), orca=str(fake),
-                          kaggle=str(self.kaggle), meminfo=str(self.meminfo), notify_backoff=0)
+                          kaggle=str(self.kaggle), meminfo=str(self.meminfo), notify_backoff=0,
+                          orca_from="term_test")
         cfg.notify_file = None
         q = expq.Queue(cfg, log=lambda m: None)
-        q.notify_raw("ctx_q", "제목 queued", "본문", run="run_1")
+        q.notify_raw("ctx_q", "제목 queued", "본문\n둘째 줄", run="run_1")
         q.flush_outbox()
         self.assertEqual(len(q.state["outbox"]), 1)  # 첫 시도 실패, 남음
+        self.assertIn("fail", q.state["last_notify_error"])
         q.flush_outbox()
         self.assertEqual(q.state["outbox"], [])
         line = cnt.read_text().splitlines()[0]
-        self.assertIn("orchestration send --to dispatch:ctx_q --type status --subject 제목 queued --body 본문 --run run_1", line)
+        self.assertRegex(line, r"^orchestration send --to dispatch:ctx_q --type status --subject 제목 queued "
+                               r"--body-file \S+\.txt --from term_test --run run_1$")
+        self.assertEqual(bodies.read_text(), "본문\n둘째 줄본문\n둘째 줄")
+        self.assertEqual(list((self.state / "outbox").glob("*")), [])  # 본문 임시 파일은 지움
+
+    def test_notify_to_override_and_order_per_recipient(self):
+        fake = Path(self.tmp.name) / "fakeorca2"
+        cnt = Path(self.tmp.name) / "orca_calls2"
+        # 첫 호출만 실패
+        fake.write_text(f'#!/usr/bin/env bash\necho "$@" >> {cnt}\n'
+                        f'[ $(wc -l < {cnt}) -ge 2 ] && exit 0\nexit 1\n')
+        fake.chmod(0o755)
+        cfg = expq.Config(state_dir=str(self.state), repo_root=str(self.root), orca=str(fake),
+                          meminfo=str(self.meminfo), notify_backoff=0, orca_from="term_test",
+                          notify_to="run:run_test")
+        cfg.notify_file = None
+        q = expq.Queue(cfg, log=lambda m: None)
+        q.notify_raw("ctx_a", "A queued", "1", run="run_9")
+        q.notify_raw("ctx_a", "A running", "2")
+        q.notify_raw("ctx_b", "B queued", "3")
+        q.flush_outbox()
+        calls = cnt.read_text().splitlines()
+        # A queued 실패 -> A running은 순서를 지키려고 미룸, B는 보냄
+        self.assertEqual(len(calls), 2)
+        self.assertIn("--subject B queued", calls[1])
+        self.assertTrue(all("--to run:run_test" in c and "--run" not in c for c in calls))
+        q.flush_outbox()
+        calls = cnt.read_text().splitlines()
+        self.assertIn("--subject A queued", calls[2])
+        self.assertIn("--subject A running", calls[3])
+        self.assertEqual(q.state["outbox"], [])
+
+    def test_long_body_truncated(self):
+        self.q.notify_raw("ctx_a", "s", "x" * 100000)
+        self.assertLessEqual(len(self.q.state["outbox"][0]["body"]), expq.BODY_MAX + 50)
 
     def test_notify_failure_never_crashes(self):
         cfg = expq.Config(state_dir=str(self.state), repo_root=str(self.root),
@@ -427,9 +474,10 @@ class TestNotify(Base):
         cfg.notify_file = None
         q = expq.Queue(cfg, log=lambda m: None)
         q.notify_raw("ctx_q", "s", "b")
-        for _ in range(10):
+        for _ in range(cfg.notify_max_attempts):
             q.flush_outbox()
         self.assertEqual(q.state["outbox"], [])  # 횟수 초과로 포기
+        self.assertEqual(len(q.state["dropped"]), 1)
 
 
 class TestDaemonLock(Base):
@@ -448,6 +496,198 @@ class TestDaemonLock(Base):
         txt = self.cfg.queue_md.read_text()
         self.assertIn("| 요청 시각 | 요청자(이름, dispatch id) | 종류 |", txt)
         self.assertIn("ctx_abc", txt)
+
+
+class TestSafety(Base):
+    """데몬이 만들지 않은 파일을 지우거나 덮어쓰지 않는지."""
+
+    def test_default_table_is_cpu_queue_md_not_s4_queue_md(self):
+        for k in ("EXPQ_STATE_DIR", "EXPQ_QUEUE_MD"):
+            os.environ.pop(k, None)
+        cfg = expq.Config(repo_root=str(self.root))
+        self.assertEqual(cfg.queue_md, self.root / "out/orchestration/cpu_queue.md")
+        cfg = expq.Config(repo_root=str(self.root), state_dir=str(self.state), queue_md="x/t.md")
+        self.assertEqual(cfg.queue_md, self.root / "x/t.md")
+
+    def test_foreign_table_not_overwritten(self):
+        foreign = self.root / "queue.md"
+        foreign.write_text("S4가 손으로 쓰는 표\n| a |\n")
+        self.cfg.queue_md = foreign
+        self.drop(cmd="echo a")
+        self.q.tick()
+        self.assertEqual(foreign.read_text(), "S4가 손으로 쓰는 표\n| a |\n")
+        own = self.root / "own.md"
+        self.cfg.queue_md = own
+        self.q.dirty = True
+        self.q.tick()
+        self.assertIn(expq.MD_MARK, own.read_text().splitlines()[0])
+        self.q.dirty = True
+        self.q.tick()  # 자기가 만든 표는 다시 씀
+        self.assertIn("작업 id", own.read_text())
+
+    def test_existing_log_kept_and_old_markers_ignored(self):
+        lp = self.root / "logs/x.log"
+        lp.parent.mkdir()
+        lp.write_text("지난 실행 ALL_OK\nTraceback (most recent call last):\n")
+        jid = self.drop(cmd="echo new run", log="logs/x.log", done_marker="ALL_OK")
+        self.assertTrue(self.wait(lambda: self.status(jid) in ("done", "failed")))
+        txt = lp.read_text()
+        self.assertTrue(txt.startswith("지난 실행 ALL_OK\n"))  # 지우지 않고 덧붙임
+        self.assertIn("new run", txt)
+        r = self.q.jobs[jid]["reason"]
+        self.assertIn("완료 문자열 없음", r)  # 지난 실행의 ALL_OK는 세지 않음
+        self.assertNotIn("Traceback", r)
+
+    def test_log_suffix_required(self):
+        errs, _ = expq.validate(self.req(log="EXPERIMENTS.md"), self.cfg)
+        self.assertTrue(any("확장자" in e for e in errs))
+
+    def test_cancel_path_traversal_refused(self):
+        victim = self.root / "victim.md"
+        victim.write_text("keep")
+        rc = expq.main(["--state-dir", str(self.state), "--repo-root", str(self.root),
+                        "--dry-run-notify", "cancel", "../../repo/victim.md"])
+        self.assertEqual(rc, 2)
+        self.assertEqual(victim.read_text(), "keep")
+
+    def test_download_dir_must_be_empty(self):
+        d = self.root / "kern"
+        d.mkdir()
+        (d / "kernel-metadata.json").write_text(json.dumps({"id": "me/s", "is_private": True}))
+        (self.root / "prev").mkdir()
+        (self.root / "prev/oof.npz").write_text("old")
+        errs, _ = expq.validate(self.req(kind="kaggle_kernel", kernel_dir="kern", download_dir="prev",
+                                         cmd=None, log=None, est_mem_gb=None, est_cores=None), self.cfg)
+        self.assertTrue(any("download_dir" in e for e in errs))
+        errs, _ = expq.validate(self.req(kind="kaggle_kernel", kernel_dir="kern", download_dir="new_dir",
+                                         cmd=None, log=None, est_mem_gb=None, est_cores=None), self.cfg)
+        self.assertEqual(errs, [])
+
+
+class TestRobustness(Base):
+    def test_state_saved_right_after_launch(self):
+        jid = self.drop(cmd="sleep 2")
+        self.q.intake()
+        self.q.schedule()  # 저장 없이 죽었다고 가정: tick 끝까지 가지 않음
+        q2 = expq.Queue(self.cfg, log=lambda m: None)
+        self.assertEqual(q2.jobs[jid]["status"], "running")
+        self.assertEqual(q2.jobs[jid]["pid"], self.q.jobs[jid]["pid"])
+
+    def test_corrupt_state_daemon_refuses(self):
+        self.cfg.state_file.write_text("{broken")
+        with self.assertRaises(expq.StateError):
+            expq.Queue(self.cfg, log=lambda m: None, strict=True)
+        expq.Queue(self.cfg, log=lambda m: None)  # status용은 그대로 열림
+        rc = expq.main(["--state-dir", str(self.state), "--repo-root", str(self.root),
+                        "--dry-run-notify", "daemon", "--once"])
+        self.assertEqual(rc, 3)
+        self.assertEqual(self.cfg.state_file.read_text(), "{broken")  # 덮어쓰지 않음
+
+    def test_request_filename_reused_with_new_content(self):
+        p = self.cfg.requests / "hand.json"
+        p.write_text(json.dumps(self.req(cmd="echo one")))
+        self.q.tick()
+        p.write_text(json.dumps(self.req(cmd="echo two")))
+        self.q.tick()
+        cmds = sorted(j["cmd"] for j in self.q.jobs.values())
+        self.assertEqual(cmds, ["echo one", "echo two"])
+        self.assertEqual(len(list((self.cfg.requests / "accepted").glob("hand*.json"))), 2)
+
+    def test_submit_duplicate_job_id_gets_suffix(self):
+        f = Path(self.tmp.name) / "r.json"
+        f.write_text(json.dumps(dict(self.req(), job_id="same")))
+        base = [sys.executable, str(Path(expq.__file__)), "--state-dir", str(self.state),
+                "--repo-root", str(self.root), "--dry-run-notify"]
+        ids = [subprocess.run(base + ["submit", "--file", str(f)], capture_output=True, text=True).stdout.strip()
+               for _ in range(2)]
+        self.assertEqual(ids, ["same", "same-2"])
+        self.q.tick()
+        self.assertEqual(sorted(self.q.jobs), ["same", "same-2"])
+
+    def test_memory_reserve_for_running_jobs(self):
+        self.set_mem(6)
+        a = self.drop(cmd="sleep 5", est_mem_gb=3)
+        self.q.tick()
+        self.assertEqual(self.status(a), "running")
+        # MemAvailable 6 - (a의 예상 3 - 지금 RSS 거의 0) - 1.5 < 2
+        b = self.drop(cmd="echo b", est_mem_gb=1.5)
+        self.q.tick()
+        self.assertEqual(self.status(b), "queued")
+        self.assertIn("실행 중 작업 몫", self.q.jobs[b]["wait_reason"])
+
+    def test_daemon_refuses_without_sender_handle(self):
+        env = {k: v for k, v in os.environ.items()
+               if k not in ("ORCA_TERMINAL_HANDLE", "EXPQ_ORCA_FROM", "EXPQ_NOTIFY_FILE")}
+        p = subprocess.run([sys.executable, str(Path(expq.__file__)), "--state-dir", str(self.state),
+                            "--repo-root", str(self.root), "daemon", "--once"],
+                           capture_output=True, text=True, env=env)
+        self.assertEqual(p.returncode, 2)
+        self.assertIn("--orca-from", p.stderr)
+        p = subprocess.run([sys.executable, str(Path(expq.__file__)), "--state-dir", str(self.state),
+                            "--repo-root", str(self.root), "--dry-run-notify", "daemon", "--once"],
+                           capture_output=True, text=True, env=env)
+        self.assertEqual(p.returncode, 0, p.stderr)
+
+
+class TestKaggleParsing(Base):
+    def kdir(self):
+        d = self.root / "kern"
+        d.mkdir(exist_ok=True)
+        (d / "kernel-metadata.json").write_text(json.dumps({"id": "me/slug", "is_private": True}))
+        return "kern"
+
+    def test_parse_real_status_lines(self):
+        P = expq.Queue.parse_kernel_status
+        self.assertEqual(P('me/k has status "KernelWorkerStatus.COMPLETE"\n'), "complete")
+        self.assertEqual(P('me/k has status "KernelWorkerStatus.RUNNING"\n'), "running")
+        self.assertEqual(P('me/k has status "KernelWorkerStatus.QUEUED"\n'), "running")
+        self.assertEqual(P('me/k has status "KernelWorkerStatus.ERROR"\nFailure message: "x"\n'), "error")
+        self.assertEqual(P('me/k has status "KernelWorkerStatus.CANCEL_ACKNOWLEDGED"\n'), "cancel")
+        # 슬러그에 status, error가 들어가도 상태 문자열만 봄
+        self.assertEqual(P('me/status-error-k has status "KernelWorkerStatus.RUNNING"\n'), "running")
+
+    def test_auth_error_defers_push_then_runs(self):
+        os.environ["FAKE_AUTH_FAIL"] = "1"
+        jid = self.drop(kind="kaggle_kernel", kernel_dir=self.kdir(), download_dir="dl", cmd=None, log=None,
+                        est_mem_gb=None, est_cores=None)
+        self.q.tick()
+        self.assertEqual(self.status(jid), "queued")
+        self.assertIn("인증", self.q.jobs[jid]["wait_reason"])
+        os.environ.pop("FAKE_AUTH_FAIL")
+        self.assertTrue(self.wait(lambda: self.status(jid) == "done", timeout=30))
+
+    def test_auth_error_defers_submit_without_counting(self):
+        os.environ["FAKE_AUTH_FAIL"] = "1"
+        jid = self.drop(kind="kaggle_submit", s1_decision=True, competition="c", kernel="me/s",
+                        kernel_version=1, file="f", message="m", cmd=None, log=None,
+                        est_mem_gb=None, est_cores=None)
+        self.q.tick()
+        self.assertEqual(self.status(jid), "queued")
+        self.assertEqual(self.q.state["submits"], [])
+        self.assertNotIn("competitions submit ", self.calls.read_text())
+        os.environ.pop("FAKE_AUTH_FAIL")
+        self.assertTrue(self.wait(lambda: self.status(jid) == "done", timeout=30))
+        self.assertEqual(len(self.q.state["submits"]), 1)
+
+    def test_remote_remaining_zero_blocks_submit(self):
+        os.environ["FAKE_REMAINING"] = "0"
+        jid = self.drop(kind="kaggle_submit", s1_decision=True, competition="c", kernel="me/s",
+                        kernel_version=1, file="f", message="m", cmd=None, log=None,
+                        est_mem_gb=None, est_cores=None)
+        self.q.tick()
+        self.assertEqual(self.status(jid), "queued")
+        self.assertIn("남은 제출이 0회", self.q.jobs[jid]["wait_reason"])
+        self.assertNotIn("competitions submit ", self.calls.read_text())
+
+    def test_crash_during_push_not_repushed(self):
+        jid = self.drop(kind="kaggle_kernel", kernel_dir=self.kdir(), download_dir="dl2", cmd=None, log=None,
+                        est_mem_gb=None, est_cores=None)
+        self.q.intake()
+        job = self.q.jobs[jid]
+        job.update({"status": "running", "pushed": False, "started_at": time.time()})
+        self.q.tick()
+        self.assertEqual(self.status(jid), "failed")
+        self.assertNotIn("kernels push", self.calls.read_text() if self.calls.exists() else "")
 
 
 if __name__ == "__main__":
