@@ -45,7 +45,7 @@ for f in ("train.csv", "test.csv", "sample_submission.parquet"):
 import numpy as np
 import pandas as pd
 pool = pd.read_parquet(ROOT / "data/open-pool/ntl_open_pool.parquet", columns=["text", "model", "match_weight", "prompt_group"])
-small = pool.groupby("model", group_keys=False).apply(lambda d: d.sample(min(len(d), 40), random_state=0)).reset_index(drop=True)
+small = pool.groupby("model").sample(n=40, random_state=0).reset_index(drop=True)
 small.to_parquet(SM / "input/open-pool/ntl_open_pool.parquet")
 del pool
 tiny = SM / "tiny_base"
@@ -131,7 +131,8 @@ rc, outB3 = step("B3 (H4, 다 끝난 뒤 다시)", H4, H4X)
 check(rc == 0 and "저장된 DeBERTa Stage 1 가중치를 사용합니다" in outB3 and "이미 끝난 fold [0, 1, 2, 3, 4]" in outB3
       and "저장된 전체 학습 모델을 사용합니다" in outB3, "B3 모두 건너뜀")
 
-rc, outC = step("C (C0)", C0, {"deb_file_tag": "smk2", "deb_stage1_init": "ntl_deb_smk0_stage1.pt"})
+# 서버에는 /content가 없어 실행 사본의 Colab 준비 셀(C0 설정이 든 NTL_CFG)이 건너뛰어지므로, make_deb_run.py에 준 C0 설정을 여기서도 줌
+rc, outC = step("C (C0)", C0, {"deb_file_tag": "smk2", "deb_stage1_init": "ntl_deb_smk0_stage1.pt", "deb_stage1b": False, "deb_skip_full": True, "deb_stage1_epochs_total": 1})
 check(rc == 0 and "== DEB RUN DONE ==" in outC and "Stage 1b 없음" in outC and "deb_skip_full" in outC, "C 끝까지, Stage 1b 없음, 전체 학습 건너뜀")
 check((W / "ntl_deb_smk2_oof.npz").exists() and not (W / "ntl_deb_smk2_full.pt").exists() and not (W / "ntl_deb_smk2_stage1.pt").exists()
       and "[deb-stage1]" not in outC, "C 파일 (OOF만)")
