@@ -38,6 +38,8 @@ from features import FEATURES, feats  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out"
 OUT.mkdir(exist_ok=True)
+# OOF를 인자로 주면 결과 CSV 이름에 그 파일 이름을 붙여 v8 결과를 덮어쓰지 않습니다(예: pairs_oof_v10.csv).
+TAG = "_" + Path(sys.argv[2]).stem if len(sys.argv) > 2 else ""
 LABELS = ["gpt-5.5", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astra",
           "gemini-3.1-pro-preview", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash",
           "claude-fable-5", "claude-opus-4-6", "claude-opus-4-8", "claude-opus-5", "claude-sonnet-5",
@@ -305,7 +307,7 @@ for s, i, j in pairs:
         print(f"  [{A}] {e.text[:420]}")
         print(f"  [{B}] {other.text[:420]}")
 
-pd.DataFrame(rows_pairs).to_csv(OUT / "pairs.csv", index=False)
-pd.DataFrame(rows_feat).to_csv(OUT / "stylo.csv", index=False)
-pd.DataFrame(rows_tok).to_csv(OUT / "tokens.csv", index=False)
-print("\n저장:", OUT / "pairs.csv", OUT / "stylo.csv", OUT / "tokens.csv")
+pd.DataFrame(rows_pairs).to_csv(OUT / f"pairs{TAG}.csv", index=False)
+pd.DataFrame(rows_feat).to_csv(OUT / f"stylo{TAG}.csv", index=False)
+pd.DataFrame(rows_tok).to_csv(OUT / f"tokens{TAG}.csv", index=False)
+print("\n저장:", OUT / f"pairs{TAG}.csv", OUT / f"stylo{TAG}.csv", OUT / f"tokens{TAG}.csv")

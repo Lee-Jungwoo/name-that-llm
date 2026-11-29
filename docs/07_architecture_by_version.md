@@ -1,8 +1,8 @@
-# 7. 버전별 모델 구조 다이어그램 (v1~v9)
+# 7. 버전별 모델 구조 다이어그램 (v1~v10)
 
 [← 전체 문서](README.md)
 
-v1부터 v9까지 각 버전의 모델 구조를 정리했습니다. v1~v8은 그림 한 장씩이고, v9는 예측 구조가 v8과 같아 그림을 따로 두지 않았습니다. 그림에는 지문 하나가 예측이 되기까지 거치는 구조만 넣었습니다. 어떤 데이터로 어떻게 학습했는지는 각 그림 아래 **데이터와 학습**에 적었습니다. 공통 뼈대의 세부 내용(뷰 정의, LoRA 수식, 텐서 모양)은 [3. 모델 구조](03_model_architecture.md)에, 변경 이유와 효과는 [5. v1 → v9 변경과 개선 분석](05_version_history.md)과 [EXPERIMENTS.md](../EXPERIMENTS.md)에 있습니다.
+v1부터 v10까지 각 버전의 모델 구조를 정리했습니다. v1~v8은 그림 한 장씩이고, v9와 v10은 예측 구조가 v8과 같아 그림을 따로 두지 않았습니다. 두 버전은 신경망 분기 하나씩의 학습 데이터만 바꿨습니다(v9 LoRA, v10 DeBERTa). 그림에는 지문 하나가 예측이 되기까지 거치는 구조만 넣었습니다. 어떤 데이터로 어떻게 학습했는지는 각 그림 아래 **데이터와 학습**에 적었습니다. 공통 뼈대의 세부 내용(뷰 정의, LoRA 수식, 텐서 모양)은 [3. 모델 구조](03_model_architecture.md)에, 변경 이유와 효과는 [5. v1 → v9 변경과 개선 분석](05_version_history.md)과 [EXPERIMENTS.md](../EXPERIMENTS.md)에 있습니다. 5장 문서는 v9 학습 중 시점에서 멈춰 있어서, v9 결과와 v10은 [EXPERIMENTS.md](../EXPERIMENTS.md)의 실험 9·10에 있습니다.
 
 ## 0. 그림 읽는 법
 
@@ -19,7 +19,7 @@ v1부터 v9까지 각 버전의 모델 구조를 정리했습니다. v1~v8은 �
 | 흰색 + 점선 묶음 | 테스트 후처리 | 프롬프트 중심화, Sinkhorn. 검증 BA에는 들어가지 않음 |
 | 초록 | 최종 출력 | argmax |
 
-**빨간 테두리와 NEW**는 직전 버전에서 새로 생기거나 바뀐 블록입니다. 직전 버전은 계보 기준입니다(v5와 v6은 v4, v7은 v6, v8은 v7). LB는 Public LB이고, 수치는 [EXPERIMENTS.md](../EXPERIMENTS.md)의 제출 커널 로그 기준입니다(v8은 [analysis_v8/logs/kaggle_kernel_v1.log](../analysis_v8/logs/kaggle_kernel_v1.log)).
+**빨간 테두리와 NEW**는 직전 버전에서 새로 생기거나 바뀐 블록입니다. 직전 버전은 계보 기준입니다(v5와 v6은 v4, v7은 v6, v8은 v7, v9는 v8, v10은 v9). LB는 Public LB이고, 수치는 [EXPERIMENTS.md](../EXPERIMENTS.md)의 제출 커널 로그 기준입니다(v8은 [analysis_v8/logs/kaggle_kernel_v1.log](../analysis_v8/logs/kaggle_kernel_v1.log), v9는 [analysis_v9/logs/kaggle_kernel_v1.log](../analysis_v9/logs/kaggle_kernel_v1.log), v10은 [analysis_v10/logs/kaggle_kernel_v1.log](../analysis_v10/logs/kaggle_kernel_v1.log)).
 
 버전은 한 줄로 이어지지 않습니다. v5와 v6은 둘 다 v4에서 갈라졌고, v7은 v6 위에 올렸습니다. 그래서 v6·v7에는 v5의 문체 피처가 없고, v8에서 다시 들어갑니다.
 
@@ -32,7 +32,8 @@ flowchart TD
     v4 --> v6["v6<br/>+ 회사 게이트<br/>LB 0.552"]
     v6 --> v7["v7<br/>+ DeBERTa 분기<br/>LB 0.556"]
     v7 --> v8["v8<br/>+ 문체 피처 다시<br/>LB 0.563"]
-    v8 --> v9["v9<br/>구조는 v8과 같음<br/>LoRA 재학습 중"]
+    v8 --> v9["v9<br/>구조 그대로, LoRA Stage 1을 풀 전체로<br/>LB 0.595"]
+    v9 --> v10["v10<br/>구조 그대로, DeBERTa Stage 1을 풀 전체로<br/>LB 0.608"]
     v5 -. 문체 피처 .-> v8
 ```
 
@@ -154,19 +155,34 @@ flowchart TD
 
 **결과**: n-gram OOF 0.5016(v7 0.4693), 3분기 블렌드 0.5982(v7 0.5868), 게이트 뒤 0.6023(v7 0.5882). Public LB 0.563(v7 0.556).
 
-## 9. v9: LoRA Stage 1을 Open Pool 전체로 (v8 위, 학습 중)
+## 9. v9: LoRA Stage 1을 Open Pool 전체로 (v8 위)
 
-**구조**: v8과 같습니다. 그림은 [v8 구조](figures/arch_v8.png)를 보면 됩니다. 블렌드 가중치(`blend3`)는 아직 v7 값이고, LoRA OOF가 나오면 다시 고릅니다.
+**구조**: v8과 같습니다. 그림은 [v8 구조](figures/arch_v8.png)를 보면 됩니다. 블렌드 가중치(`blend3`, lora 0.6 / deb 0.2 / ng 0.2)와 게이트 α도 그대로입니다. 학습 뒤 OOF로 다시 봤지만 nested로 확인되는 더 나은 값이 없어 바꾸지 않았습니다.
 
 **데이터와 학습**
 - LoRA Stage 1 데이터를 라벨당 2,500개 표본(45,000개)에서 Open Pool 전체로 늘렸습니다. 출처의 프롬프트 id가 train `prompt_id`와 같은 86행을 빼서 230,950행입니다.
 - 라벨마다 3,541 ~ 23,537행으로 개수가 달라서, 손실에 라벨 균형 가중치(0.545 ~ 3.623, 평균 1)를 줍니다.
-- Stage 1은 28,869스텝이고 10분마다 체크포인트를 남겨 끊긴 자리에서 이어 합니다. Stage 2는 v4와 같이 fold 5개와 전체입니다.
+- Stage 1은 1 epoch, 28,869스텝(v4의 5.1배)이고 10분마다 체크포인트를 남겨 끊긴 자리에서 이어 합니다. Stage 2는 v4와 같이 fold 5개와 전체입니다.
+- 전부 T4(fp16)에서 학습했습니다. Stage 1에만 13.3시간이 걸렸고, Colab VM이 8시간에서 끊겨 체크포인트로 한 번 이어 했습니다. fold 모델 5개는 Colab에서, 테스트를 예측하는 전체 학습 모델은 Kaggle에서 학습했습니다.
+- Open Pool은 학습 도중 갱신됐지만(238,750행), v9는 갱신 전 판(231,036행)을 고정해 씁니다.
 - n-gram은 v8, DeBERTa는 v7 가중치를 그대로 씁니다.
 
-**결과**: 아직 없습니다. 진행 상황은 [5. v1 → v9 변경과 개선 분석](05_version_history.md)의 7장에 있습니다.
+**결과**: LoRA 단독 OOF 0.6072(v4 LoRA 0.5631), 3분기 블렌드 0.6164(v8 0.5982), 게이트 뒤 0.6231(v8 0.6023). Public LB **0.595**(v8 0.563).
 
-## 10. 한 표로 보기
+## 10. v10: DeBERTa Stage 1을 Open Pool 전체로 (v9 위)
+
+**구조**: v9와 같습니다. 그림은 [v8 구조](figures/arch_v8.png)를 보면 됩니다. `blend3`(0.6 / 0.2 / 0.2)와 게이트 α도 그대로이고, 이번 OOF로 nested를 돌리면 다섯 fold가 모두 이 가중치를 골랐습니다.
+
+**데이터와 학습**
+- v9가 LoRA에 한 것과 같은 변경을 DeBERTa에 했습니다. Stage 1 데이터를 라벨당 2,500개 표본(45,000행)에서 Open Pool 전체(230,950행, v9와 같은 행)로 늘렸고, 손실에 같은 라벨 균형 가중치를 줍니다.
+- Stage 1은 1 epoch, 14,435스텝(v7의 5.1배)입니다. 학습률, warmup, 배치, max_len 512 같은 나머지 설정은 v7과 같습니다.
+- 정밀도를 fp32에서 **fp16 autocast + GradScaler**로 바꿨습니다(T4 기준. compute capability 8 이상이면 bf16). 속도가 약 2.5배가 되어 Stage 1이 283분에 끝났습니다. 비정상 손실은 0회였습니다.
+- Stage 1은 30분마다 체크포인트를 남기고, 학습 중에 train 2,699개로 검증 손실과 BA를 기록합니다(`deb_curve.csv`). Stage 2(fold 5개 + 전체)는 v7과 같은 설정입니다.
+- Open Pool은 v9와 같은 고정판(231,036행)입니다. n-gram은 v8, LoRA는 v9 가중치를 그대로 씁니다.
+
+**결과**: DeBERTa 단독 OOF 0.5765(v7 DeBERTa 0.5053), 3분기 블렌드 0.6320(v9 0.6164), 게이트 뒤 0.6383(v9 0.6231). Public LB **0.608**(v9 0.595).
+
+## 11. 한 표로 보기
 
 | 버전 | 분기 | n-gram 구조 | LoRA 입력 | 블렌드 | 블렌드 뒤 | LB |
 |:-:|---|---|---|---|---|:-:|
@@ -178,7 +194,8 @@ flowchart TD
 | v6 | 〃 | 4뷰 TF-IDF | 〃 | 〃 → 회사 게이트 | 〃 | 0.552 |
 | v7 | + DeBERTa | 〃 | 〃 | 0.6 / 0.2 / 0.2 → 회사 게이트(3분기 입력) | 〃 | 0.556 |
 | v8 | 〃 | + 문체 피처 27개 | 〃 | 〃 | 〃 | 0.563 |
-| v9 | 〃 | 〃 | 〃 | 〃 (학습 뒤 다시 고를 예정) | 〃 | 학습 중 |
+| v9 | 〃 | 〃 | 〃 | 〃 | 〃 | 0.595 |
+| v10 | 〃 | 〃 | 〃 | 〃 | 〃 | 0.608 |
 
 데이터와 학습 쪽 변화만 따로 모으면 다음과 같습니다.
 
@@ -193,10 +210,11 @@ flowchart TD
 | v7 | 〃 | v4 가중치 | Stage 1(풀) → fold별 Stage 2 |
 | v8 | train + 풀 88,107개(라벨당 최대 5,000개, 라벨 균형 가중치), train 가중치 12 | v4 가중치 | v7 가중치 |
 | v9 | 〃 | Stage 1(풀 전체 230,950행, 라벨 균형 손실 가중치) → Stage 2를 fold 5개 + 전체로 | v7 가중치 |
+| v10 | 〃 | v9 가중치 | Stage 1(풀 전체 230,950행, 라벨 균형 손실 가중치, fp16) → fold별 Stage 2 + 전체 |
 
-## 11. 근거 파일
+## 12. 근거 파일
 
 - 그림을 그린 스크립트: [figures/make_architecture.py](figures/make_architecture.py). `python docs/figures/make_architecture.py`로 `figures/arch_v1.png` ~ `arch_v8.png`를 다시 만듭니다.
-- 노트북: [v1](../name_that_llm_v1.ipynb), [v2](../name_that_llm_v2.ipynb), [v3](../name_that_llm_v3.ipynb), [v4](../name_that_llm_v4.ipynb), [v5](../name_that_llm_v5.ipynb), [v6](../name_that_llm_v6.ipynb), [v7](../name_that_llm_v7.ipynb), [v8](../name_that_llm_v8.ipynb), [v9](../name_that_llm_v9.ipynb). 셀 순서는 v3 이후 "3. n-gram → 4. LoRA → (4-2. DeBERTa) → 5. 블렌딩 → (5-1. 회사 게이트) → 6. 프롬프트 중심화 → 7. Sinkhorn → 8. 제출"입니다.
-- v8 노트북을 만든 스크립트와 점검: [analysis_v8/make_v8.py](../analysis_v8/make_v8.py), [analysis_v8/logs/](../analysis_v8/logs/). v9는 [analysis_v9/make_v9.py](../analysis_v9/make_v9.py).
-- 버전별 변경 매트릭스(v9까지): [5. v1 → v9 변경과 개선 분석](05_version_history.md)의 2장.
+- 노트북: [v1](../name_that_llm_v1.ipynb), [v2](../name_that_llm_v2.ipynb), [v3](../name_that_llm_v3.ipynb), [v4](../name_that_llm_v4.ipynb), [v5](../name_that_llm_v5.ipynb), [v6](../name_that_llm_v6.ipynb), [v7](../name_that_llm_v7.ipynb), [v8](../name_that_llm_v8.ipynb), [v9](../name_that_llm_v9.ipynb), [v10](../name_that_llm_v10.ipynb). 셀 순서는 v3 이후 "3. n-gram → 4. LoRA → (4-2. DeBERTa) → 5. 블렌딩 → (5-1. 회사 게이트) → 6. 프롬프트 중심화 → 7. Sinkhorn → 8. 제출"입니다.
+- v8 노트북을 만든 스크립트와 점검: [analysis_v8/make_v8.py](../analysis_v8/make_v8.py), [analysis_v8/logs/](../analysis_v8/logs/). v9는 [analysis_v9/make_v9.py](../analysis_v9/make_v9.py), v10은 [analysis_v10/make_v10.py](../analysis_v10/make_v10.py).
+- 버전별 변경 매트릭스(v9까지, v9는 학습 중 시점): [5. v1 → v9 변경과 개선 분석](05_version_history.md)의 2장. v9 결과와 v10은 [EXPERIMENTS.md](../EXPERIMENTS.md) 실험 9·10.
