@@ -5,7 +5,8 @@
 import re
 from pathlib import Path
 
-import nbformat
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -13,8 +14,10 @@ ROOT = Path(__file__).resolve().parent.parent
 CORPUS = ROOT / "data" / "response-corpus"
 OUT = ROOT / "out" / "corpus"
 
-_nb = nbformat.read(ROOT / "name_that_llm_v5.ipynb", as_version=4)
-NB_CELLS = [c.source for c in _nb.cells if c.cell_type == "code"]
+# nbformat 없이 읽습니다(코드 셀의 source는 줄 목록이라 이어 붙임). nbformat.read(...).cells[i].source와 같은 문자열입니다.
+_nb = json.loads((ROOT / "name_that_llm_v5.ipynb").read_text())
+NB_CELLS = ["".join(c["source"]) if isinstance(c["source"], list) else c["source"]
+            for c in _nb["cells"] if c["cell_type"] == "code"]
 
 
 def nb_cell(prefix):

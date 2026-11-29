@@ -6,6 +6,11 @@
 두 단계로 나눠 한 번에 프로세스 하나만 돌립니다.
   prepare <n>     v5 노트북의 설정·데이터·n-gram 셀(벡터화까지)을 ngram_pool_per_label=n으로 실행하고
                   행렬을 out/pool/cache_n<n>/에 저장합니다. 표본이 train에서 얼마나 멀어졌는지도 같이 잽니다.
+  prepare <n>src  같은 표본에서 SRC_LABELS(claude-fable-5, glm-5.3, glm-5.3-flash) 세 라벨의 행만 출처 균형 표본으로
+                  바꿉니다(docs/08_hard_pairs.md 5.5절). 세 모델이 모두 있는 출처만 쓰고, 출처마다 세 라벨의 행 수를
+                  같게(그 출처에서 가장 적은 라벨의 수) 맞춘 뒤, 라벨당 합이 n을 넘으면 출처마다 같은 비율로 줄입니다.
+                  출처 안에서는 match_weight에 비례해 비복원 추출합니다. 다른 15개 라벨의 행은 기준선 표본과 같습니다.
+                  캐시는 out/pool/cache_n<n>src/, fit 이름은 n<n>src[_bal]...
   fit <이름>      저장한 행렬로 5-fold OOF를 냅니다. 이름: n<n>[_bal][_tw][_lk|_lk10]
                     _bal  풀 행에 라벨별 가중치를 줘서 모든 라벨의 풀 가중치 합을 같게 함
                     _tw   train 가중치를 12 x (풀 행 수 / 45,000)으로 키워 train의 가중치 몫을 기준선과 같게 함
@@ -14,6 +19,7 @@
                     _lk10 같은 방식으로 코사인 0.10 이상을 뺌 (훨씬 넓게: fold마다 풀 행의 약 15~20%)
   selftest        메모리 절약 행렬 조립이 노트북 방식(hstack -> vstack -> float64)과 비트 단위로 같은지 확인
 
+macOS처럼 /proc가 없으면 메모리는 psutil로 잽니다(RssAnon 대신 RSS).
 메모리: 풀 행렬은 디스크에 두고 mmap으로 읽고, fold마다 float64 CSR을 직접 조립합니다(노트북 방식의 중간 복사본 없음).
 fit의 최대 사용량은 약 1.5GB + 28바이트 x (학습 행렬의 0 아닌 원소 수)입니다. 시작 전과 fold마다
 MemAvailable이 예상 사용량 + 3GB 이상인지 확인하고, 모자라면 시작하지 않습니다.
@@ -29,6 +35,7 @@ sys.path.insert(0, str(HERE.parent / "analysis_corpus"))
 import matplotlib
 matplotlib.use("Agg")
 import numpy as np
+import pandas as pd
 import scipy.sparse as sparse
 
 from common import LABELS, ROOT, STYLO_NAMES, nb_cell
@@ -39,6 +46,9 @@ BASE_ROWS = 45_000  # 기준선 표본(라벨당 2,500개)의 행 수
 
 
 def mem_available_gb():
+    if not os.path.exists("/proc/meminfo"):
+        import psutil
+        return psutil.virtual_memory().available / 2**30
     for line in open("/proc/meminfo"):
         if line.startswith("MemAvailable"):
             return int(line.split()[1]) / 2**20
@@ -54,6 +64,13 @@ class PeakMemory(threading.Thread):
         self.start()
 
     def run(self):
+        if not os.path.exists("/proc/self/status"):
+            import psutil
+            proc = psutil.Process()
+            while True:
+                rss = proc.memory_info().rss / 2**30
+                self.anon, self.rss = max(self.anon, rss), max(self.rss, rss)
+                time.sleep(1)
         while True:
             for line in open("/proc/self/status"):
                 if line.startswith("RssAnon"):
@@ -76,10 +93,10 @@ def require_memory(need_gb, what, wait_min=0):
         time.sleep(20)
 
 
-def run_notebook(cells, cfg):
+def run_notebook(cells, cfg, extra=None):
     os.environ.setdefault("NTL_INPUT", str(ROOT / "data"))
     os.environ["NTL_CFG"] = json.dumps({"use_lora": False, "ngram_train_weights": [12.0], "stylo_alpha": 0.2, **cfg})
-    G = {"__name__": "ntl"}
+    G = {"__name__": "ntl", **(extra or {})}
     for src in cells:
         exec(src, G)
     return G
@@ -147,10 +164,40 @@ def drift(S_train, y_train, S_pool, y_pool):
     return float(roc_auc_score(t, p)), float(np.mean(dist)), float(np.max(dist))
 
 
+SRC_LABELS = ["claude-fable-5", "glm-5.3", "glm-5.3-flash"]
+
+
+def source_balanced(base, pool, n, seed=1):
+    """base(노트북 sample_pool의 표본)에서 SRC_LABELS의 행만 출처 균형 표본으로 바꿉니다. 행 순서는 라벨 순(groupby 순)을 지킵니다."""
+    rng = np.random.default_rng(seed)
+    q = pool[pool.model.isin(SRC_LABELS) & (pool.match_weight.fillna(0) > 0)]
+    tab = q.groupby(["source_dataset", "model"]).size().unstack(fill_value=0).reindex(columns=SRC_LABELS, fill_value=0)
+    tab = tab[(tab > 0).all(axis=1)]
+    k = tab.min(axis=1)
+    scale = min(1.0, n / k.sum())
+    k = np.floor(k * scale).astype(int)
+    new = {}
+    for lab in SRC_LABELS:
+        picks = []
+        for src, ks in k.items():
+            g = q[(q.model == lab) & (q.source_dataset == src)]
+            w = g.match_weight.to_numpy(dtype=float)
+            picks.append(g.index.to_numpy()[rng.choice(len(g), ks, replace=False, p=w / w.sum())])
+        new[lab] = pool.loc[np.concatenate(picks)]
+    parts = [new[lab] if lab in new else g for lab, g in base.groupby("model", sort=True)]
+    out = pd.concat(parts).reset_index(drop=True)
+    info = dict(sources=k.to_dict(), per_label={lab: int(len(v)) for lab, v in new.items()}, scale=float(scale))
+    print(f"출처 균형: 세 모델이 모두 있는 출처 {len(k)}개, 출처별 라벨당 행 수 {info['sources']}, 라벨당 {info['per_label']}", flush=True)
+    return out, info
+
+
 def prepare(n):
-    cache = OUT / f"cache_n{n}"
+    src = str(n).endswith("src")
+    n = int(str(n).removesuffix("src"))
+    key = f"{n}src" if src else f"{n}"
+    cache = OUT / f"cache_n{key}"
     if (cache / "meta.json").exists():
-        print(f"prepare n={n}: 이미 있음 ({cache})"); return
+        print(f"prepare n={key}: 이미 있음 ({cache})"); return
     pool_sizes = [3541, 4566, 9880, 10513, 10516, 11168, 11841, 12158, 12450, 12745, 12773, 13248, 14315, 14720, 15719,
                   18447, 18894, 23542]  # 라벨별 Open Pool 행 수(메모리 예상에만 씀)
     rows_est = sum(min(n, s) for s in pool_sizes)
@@ -161,8 +208,15 @@ def prepare(n):
     avail = require_memory(need, f"prepare n={n} (약 {rows_est:,}행)")
     print(f"prepare n={n}: 약 {rows_est:,}행, 예상 최대 메모리 {need:.1f}GB, 남은 메모리 {avail:.1f}GB", flush=True)
     peak, t0 = PeakMemory(), time.time()
-    G = run_notebook([nb_cell("import gc, glob"), nb_cell("COMP = locate_competition_dir()"),
-                      nb_cell("FUNCTION_WORDS").split("weight_grid = ")[0]], {"ngram_pool_per_label": n})
+    data_cell, ngram_cell = nb_cell("COMP = locate_competition_dir()"), nb_cell("FUNCTION_WORDS").split("weight_grid = ")[0]
+    extra = None
+    if src:  # 출처 열을 같이 읽고, 표본을 뽑은 직후 세 라벨만 바꿉니다
+        old_cols, old_pick = 'columns=["text", "model", "match_weight"]', 'ng_pool = sample_pool(CFG["ngram_pool_per_label"])'
+        assert data_cell.count(old_cols) == 1 and ngram_cell.count(old_pick) == 1
+        data_cell = data_cell.replace(old_cols, 'columns=["text", "model", "match_weight", "source_dataset"]')
+        ngram_cell = ngram_cell.replace(old_pick, 'ng_pool, SRC_INFO = SOURCE_BALANCED(sample_pool(CFG["ngram_pool_per_label"]), pool, CFG["ngram_pool_per_label"])')
+        extra = {"SOURCE_BALANCED": source_balanced}
+    G = run_notebook([nb_cell("import gc, glob"), data_cell, ngram_cell], {"ngram_pool_per_label": n}, extra)
     ng, Xp, Xt = G["ng_pool"], G["X_pool"], G["X_train"]
     assert Xp.dtype == np.float32 and Xp.indices.dtype == np.int32 and G["LABELS"] == LABELS
     Xp.sort_indices()  # 값은 그대로, 행 안의 원소 순서만 열 번호 순으로 (stack_blocks 설명 참고)
@@ -181,9 +235,10 @@ def prepare(n):
                 match_weight_by_label=[float(mw[G["y_pool"] == k].mean()) for k in range(len(LABELS))],
                 share_used=[float(c / s) for c, s in zip(counts, G["pool"].groupby("model").size().reindex(LABELS))],
                 drift_auc=auc, drift_label_dist_mean=dist_mean, drift_label_dist_max=dist_max,
-                prepare_min=(time.time() - t0) / 60, prepare_peak_anon_gb=peak.anon)
+                prepare_min=(time.time() - t0) / 60, prepare_peak_anon_gb=peak.anon,
+                source_balance=G.get("SRC_INFO"))
     (cache / "meta.json").write_text(json.dumps(meta, indent=1))
-    print(f"prepare n={n}: 풀 표본 {meta['rows']:,}행 (라벨별 {meta['counts']}), 특성 {meta['n_features']:,}개, "
+    print(f"prepare n={key}: 풀 표본 {meta['rows']:,}행 (라벨별 {meta['counts']}), 특성 {meta['n_features']:,}개, "
           f"풀 행렬 nnz {meta['nnz_pool'] / 1e6:.0f}M | match_weight 평균 {meta['match_weight_mean']:.3f} "
           f"중앙값 {meta['match_weight_median']:.3f} | train 대 표본 AUC {auc:.3f}, 라벨 평균 거리 {dist_mean:.3f} (최대 {dist_max:.3f}) "
           f"| {meta['prepare_min']:.1f}분, 최대 메모리 {peak.anon:.1f}GB", flush=True)
@@ -228,11 +283,12 @@ def selftest():
 
 def fit(name):
     spec = name.split("_")
-    n, balanced, scale_tw = int(spec[0][1:]), "bal" in spec[1:], "tw" in spec[1:]
+    key = spec[0][1:]  # 5000 또는 5000src (캐시 이름)
+    n, balanced, scale_tw = int(key.removesuffix("src")), "bal" in spec[1:], "tw" in spec[1:]
     leak_tau = "lk" if "lk" in spec[1:] else 0.10 if "lk10" in spec[1:] else None
-    if not (OUT / f"cache_n{n}" / "meta.json").exists():
-        print(f"건너뜀: fit {name} (prepare {n}의 결과가 없음)", flush=True); sys.exit(3)
-    meta = json.loads((OUT / f"cache_n{n}" / "meta.json").read_text())
+    if not (OUT / f"cache_n{key}" / "meta.json").exists():
+        print(f"건너뜀: fit {name} (prepare {key}의 결과가 없음)", flush=True); sys.exit(3)
+    meta = json.loads((OUT / f"cache_n{key}" / "meta.json").read_text())
     nnz_fit = meta["nnz_pool"] + meta["nnz_train"] * 0.8 + (meta["rows"] + 2160) * 27
     need = 1.5 + 28 * nnz_fit / 2**30
     avail = require_memory(need, f"fit {name}")
@@ -242,13 +298,13 @@ def fit(name):
     peak, t0 = PeakMemory(), time.time()
     G = notebook_defs()
     y, K = G["y"], len(LABELS)
-    _, Xp, Xt, St, Sp, yp = load_cache(n)
+    _, Xp, Xt, St, Sp, yp = load_cache(key)
     counts = np.bincount(yp, minlength=K)
     w_pool = (len(yp) / K / counts)[yp] if balanced else np.ones(len(yp))
     BA = G["balanced_accuracy_score"]
     oof, n_iter, fold_min, dropped = np.zeros((len(y), K)), [], [], []
     if leak_tau is not None:
-        leak = np.load(OUT / f"cache_n{n}" / "leak.npz", allow_pickle=True)
+        leak = np.load(OUT / f"cache_n{key}" / "leak.npz", allow_pickle=True)
         leak_tau = float(leak["tau1"]) if leak_tau == "lk" else leak_tau
         prompt_col = {p: i for i, p in enumerate(leak["prompt_ids"])}
     for a, b in G["cv_folds"]:
@@ -294,7 +350,7 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     cmd, args = sys.argv[1], sys.argv[2:]
     if cmd == "prepare":
-        prepare(int(args[0]))
+        prepare(args[0])
     elif cmd == "fit":
         fit(args[0])
     elif cmd == "selftest":
