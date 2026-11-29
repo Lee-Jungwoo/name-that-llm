@@ -9,7 +9,7 @@
 > [!NOTE]
 > **수치 기준** · 이 문서의 검증 수치는 모두 **LB 점수를 낸 제출 커널(Kaggle T4, fp16) 로그**에서 가져왔습니다. LoRA를 학습한 Colab L4(bf16) 실행과는 LoRA 출력이 조금 달라서 지문 1~2개(BA 0.002~0.004) 차이가 납니다. 노트북에 저장된 출력은 Colab 학습 때 실행이라 이 문서와 숫자가 다를 수 있습니다. 제출 커널이 아니라 로컬 CPU에서 잰 값(실험 5~8의 비교 실험)은 그 자리에 "로컬"이라고 적었습니다.
 
-## 한눈에 보기 (11/17~26)
+## 한눈에 보기 (11/17~29)
 
 | | 실험 | 바꾼 것 | 핵심 결과 | Public LB |
 |:-:|---|---|---|:-:|
@@ -21,14 +21,15 @@
 | **6** | v6 | 블렌드 뒤 회사 게이트(v4 full, 새 풀, 문체 블록 없음) | 블렌드 OOF 0.5719 → 0.5786(+0.0067). nested로는 +0.0044이고 구간이 0을 포함 | 0.545 → **0.552** |
 | **7** | v7 | v6 + DeBERTa-v3-large 세 번째 분기(Colab T4에서 학습) | DeBERTa OOF 0.5053. 3분기 블렌드 0.5868(v6 가중치 0.5719, nested +0.011), 게이트 뒤 0.5882 | 0.552 → **0.556** |
 | **8** | v8 | v7의 n-gram 분기에 문체 블록 + 풀 표본 라벨당 5,000개(라벨 균형 가중치). 재학습 없음 | n-gram OOF 0.4693 → 0.5016, 3분기 블렌드 0.5868 → 0.5982, 게이트 뒤 0.6023. OOF로는 이득의 대부분이 풀 크기. LB 오름폭은 OOF의 절반 | 0.556 → 0.563 |
-| **9** | v9 | v8의 LoRA Stage 1을 Open Pool 전체(230,950개, 라벨 균형 가중치)로 다시 학습. Colab T4 13.3시간 | LoRA OOF 0.5631 → 0.6072, 3분기 블렌드 0.5982 → 0.6164, 게이트 뒤 0.6231. 이번에는 LB가 OOF보다 더 오름 | 0.563 → **0.595** |
+| **9** | v9 | v8의 LoRA Stage 1을 Open Pool 전체(230,950개, 라벨 균형 가중치)로 다시 학습. Colab T4 13.3시간 | LoRA OOF 0.5631 → 0.6072, 3분기 블렌드 0.5982 → 0.6164, 게이트 뒤 0.6231. 이번에는 LB가 OOF보다 더 오름 | 0.563 → 0.595 |
+| **10** | v10 | v9의 DeBERTa Stage 1을 Open Pool 전체(230,950개, 라벨 균형 가중치)로 다시 학습. Colab T4 fp16 4.7시간 | DeBERTa OOF 0.5053 → 0.5765, 3분기 블렌드 0.6164 → 0.6320, 게이트 뒤 0.6383. nested도 같은 가중치 | 0.595 → **0.608** |
 
 ```mermaid
 xychart-beta
     title "Public LB 추이"
-    x-axis ["v1", "v2", "v3 − Sinkhorn", "v3", "v4 folds", "v4 full", "v5", "v6", "v7", "v8", "v9"]
-    y-axis "Public LB" 0.44 --> 0.60
-    bar [0.451, 0.507, 0.532, 0.536, 0.543, 0.545, 0.550, 0.552, 0.556, 0.563, 0.595]
+    x-axis ["v1", "v2", "v3 − Sinkhorn", "v3", "v4 folds", "v4 full", "v5", "v6", "v7", "v8", "v9", "v10"]
+    y-axis "Public LB" 0.44 --> 0.62
+    bar [0.451, 0.507, 0.532, 0.536, 0.543, 0.545, 0.550, 0.552, 0.556, 0.563, 0.595, 0.608]
 ```
 
 ---
@@ -992,6 +993,134 @@ fold마다 **그 fold의 검증 프롬프트와 가까운 풀 행을 학습에�
 > - **`gate_alpha`.** v9에서는 네 회사 모두 고정값이 해롭지 않았습니다. 그대로 둡니다.
 > - 실험 7·8에서 넘어온 것: DeBERTa Stage 2 설정, bf16 경로(L4·A100은 이번에도 배정되지 않음), `stylo_alpha = 0` 비교 제출.
 
+## 실험 10. v10: DeBERTa Stage 1을 Open Pool 전체로 (v9에서 DeBERTa 분기만 변경)
+
+> [!NOTE]
+> **요약** · v9에서 DeBERTa 분기만 바꿨습니다. v9가 LoRA 분기에 한 것과 같은 변경입니다. Stage 1 데이터를 라벨당 2,500개 표본(45,000행)에서 **Open Pool 전체(230,950행, 라벨 균형 가중치)** 로 늘렸습니다. T4에서는 fp32 대신 **fp16 autocast + GradScaler**로 학습했습니다. n-gram, LoRA, 블렌드 가중치, 게이트 \(\alpha\), Open Pool 판은 v9 그대로입니다. DeBERTa 단독 OOF는 **0.5053 → 0.5765 (+0.071)**, 3분기 블렌드는 **0.6164 → 0.6320 (+0.016)**, 게이트 뒤는 **0.6231 → 0.6383 (+0.015)** 입니다(제출 커널). Public LB는 **0.595 → 0.608 (+0.013)** 으로 지금까지 가장 높습니다(v4 full 0.545보다 +0.063). LB 오름폭이 게이트 뒤 OOF 오름폭과 거의 같습니다. 학습은 Colab T4에서 Stage 1 283분, Stage 2 44분이 걸렸고 7.81 CU를 썼습니다. fp16 덕분에 v9 LoRA(13.3시간)보다 훨씬 짧았습니다.
+
+> [!IMPORTANT]
+> - **비교 기준은 v9 커널입니다.** 두 커널은 n-gram OOF(0.5016), LoRA OOF(0.6072), `blend3`, `gate_alpha`, Open Pool 고정판(231,036행, `ntl-open-pool-20261118`)이 같고 DeBERTa 가중치만 다릅니다.
+> - **세 가지를 한 번에 바꿨습니다.** 풀 전체, 라벨 균형 가중치, 정밀도(fp32 → fp16)입니다. 따로 재지 않았습니다.
+> - **블렌드 가중치는 이번 OOF로 다시 확인했고 바꾸지 않았습니다.** nested에서 다섯 fold가 모두 고정값(lora 0.6 / deb 0.2 / ng 0.2)을 골랐습니다. 그래서 v10의 OOF 수치에는 가중치 선택에서 오는 낙관이 없습니다.
+
+### 변한 점
+- **Stage 1 데이터.** `deb_pool_mode = "full"`. LoRA v9와 같은 230,950행(출처의 프롬프트 id가 train `prompt_id`와 같은 86행 제외)을 1 epoch 학습합니다. 스텝 수는 2,813에서 **14,435**(5.1배)가 됐습니다. 학습률(2e-5, 헤드 20배), warmup 10% + cosine, 실효 배치 16(8 × 2), label smoothing 0.05, max_len 512는 그대로입니다. 풀 지문의 DeBERTa 토큰 수는 평균 141, p99 309, 최대 512이고 512에서 잘리는 지문은 거의 없습니다(0.00%).
+- **라벨 균형 가중치.** `deb_pool_balance = True`. LoRA v9와 같은 식이라 가중치도 같습니다(최소 0.545, 최대 3.623, 평균 1).
+- **정밀도.** `deb_amp = "auto"`: compute capability 8 이상은 bf16, T4는 fp16 autocast + GradScaler입니다. 가중치와 AdamW 상태는 fp32 그대로입니다. v7은 DeBERTa-v3의 fp16 NaN 사례를 피하려고 fp32로 돌렸는데, 이번 학습에서 비정상 손실은 0회였고 GradScaler가 inf gradient로 건너뛴 갱신은 Stage 1에서 7회(14,435회 중), 전체 학습 모델에서 1회였습니다. gradient checkpointing은 그대로 켰습니다(끄면 폭 512 배치에서 OOM).
+- **체크포인트와 이어 하기.** Stage 1은 30분마다 가중치(fp16), AdamW 모멘트(bf16), 스케줄러, GradScaler 상태와 위치를 저장합니다(2.6GB). `NTL_STOP_AT`이나 시간 예산에 닿으면 체크포인트를 저장하고 멈춥니다(덜 학습된 Stage 1로 Stage 2를 하지 않음). Stage 2는 fold마다 OOF를 부분 파일로 저장하고, 다시 실행하면 끝난 fold와 전체 학습 모델을 건너뜁니다.
+- **검증 손실을 학습 중에 기록.** v9에서는 Stage 1의 검증 손실 곡선을 학습 뒤에 만들지 못했습니다. 이번에는 Stage 1이 30번, fold마다 10번 검증 손실과 BA를 재서 `deb_curve.csv`에 씁니다. Stage 1의 검증 세트는 train 2,699개 전체(Stage 1이 보지 않은 데이터), fold는 그 fold의 검증 지문입니다. 기록만 하고 선택에는 쓰지 않았습니다.
+- **파일.** `ntl_deb_v10_stage1.pt`, `ntl_deb_v10_full.pt`, `ntl_deb_v10_oof.npz`(키 `oof`, `ids`, `y`, `fold`), `ntl_deb_base/`. 저장된 가중치의 `deb_pool_mode`가 설정과 다르면 불러오지 않습니다.
+- **그대로인 것.** Stage 2 설정(2 epoch, lr 1e-5), n-gram(v8), LoRA(`ntl-lora-weights-v9-fullpool`), `blend3`, `gate_alpha`, 중심화, Sinkhorn, `deb_test = "full"`, `lora_test = "full"`.
+
+### 실험 세팅
+| 단계 | 환경 | 비고 |
+|---|---|---|
+| 속도 측정 | Colab T4 | [analysis_v10/colab/speedtest.py](analysis_v10/colab/speedtest.py). 풀의 실제 길이 분포로 만든 배치 60개. 마이크로 배치당 fp32 + ckpt 1.265초(Stage 1 추정 10.1시간), **fp16 + ckpt 0.508초(4.1시간)**, fp16 ckpt 없음 0.398초(3.2시간, 폭 512에서 OOM) |
+| 통과 점검 | Colab T4 | 라벨당 40개로 Stage 1 예산 중단 → 체크포인트에서 이어 하기 → Stage 2 fold 5개·전체 학습·OOF 저장까지. 로그는 `analysis_v10/logs/colab_smoke_*.log` |
+| Stage 1, 첫 실행 | Colab T4(11/26 VM), fp16 | 0 → 14,149스텝, 276분. 사용자 요청으로 VM을 내리면서 30분 주기 체크포인트 저장 직후 멈춤 |
+| Stage 1, 이어 하기 + Stage 2 | Colab T4(11/29 VM), fp16 | 14,149 → 14,435스텝(7분), fold당 270스텝 약 6.5분, 전체 학습 338스텝 6.5분. 실행 51분 |
+| 평가 | 로컬 CPU | [analysis_v10/eval_v10.py](analysis_v10/eval_v10.py). DeBERTa OOF만 v10으로 바꾸고 n-gram·LoRA는 v9 커널이 저장한 OOF. v7 DeBERTa를 넣으면 v9의 0.6164 / 0.6235(커널 0.6231) / 0.6238이 그대로 나옴 |
+| v10 제출 | Kaggle T4, 세 분기 모두 추론만 | 커널 `name-that-llm-v10-debfull` 버전 1, 33.0분. 입력은 `ntl-open-pool-20261118`, `ntl-lora-weights-v9-fullpool`, `ntl-deberta-v10-fullpool`(모두 비공개) |
+
+- **L4·A100은 요청하지 않았습니다.** v7·v9에서 한 번도 배정되지 않았습니다. T4는 두 번 모두 요청하고 몇 초 안에 잡혔습니다.
+- **첫 VM은 사용자 요청으로 내렸습니다**(11/26 18:24). 실행 중에 바로 체크포인트를 저장하게 하는 방법이 없어서 다음 30분 주기 저장(14,149스텝)을 기다렸다가 멈췄습니다. 2.6GB 체크포인트는 서버로 받아 md5를 확인했고, 11/29에 새 VM에 다시 올려 같은 마이크로 배치 위치(28,298)에서 이어 했습니다. 이어 한 뒤 첫 손실 기록(14,400스텝 1.260)은 멈추기 전의 흐름과 이어집니다.
+- **fold는 커널의 분할입니다.** 실행 사본은 `analysis_v4/oof_v4.npz`의 `fold`를 읽고, Colab(scikit-learn 1.6.1)의 분할이 그것과 같음을 확인했습니다. 로그의 "프롬프트 그룹 KFold BA"는 0.3145입니다.
+- 받은 파일은 모두 VM 쪽 md5와 비교했습니다. Colab compute unit은 7.81을 썼습니다(T4 시간당 1.24).
+- 차이의 구간은 프롬프트 150개 단위 paired bootstrap 1,000회입니다. 로컬 계산의 게이트는 이 서버의 scikit-learn(1.9.1)으로 LR을 다시 학습합니다.
+
+노트북: [name_that_llm_v10.ipynb](name_that_llm_v10.ipynb) (v9 노트북에서 [analysis_v10/make_v10.py](analysis_v10/make_v10.py)로 만듦)
+
+### 결과
+
+#### 학습 곡선 (Colab, 학습 중 기록)
+
+![v10 학습 loss](analysis_v10/loss_v10.png)
+
+| Stage 1 스텝 | 0 | 962 | 2,886 | 4,810 | 8,658 | 12,025 | 14,435 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 검증 손실 (train 2,699개) | 3.021 | 1.931 | 1.468 | 1.384 | 1.250 | 1.168 | **1.168** |
+| 검증 BA | 0.054 | 0.280 | 0.451 | 0.496 | 0.530 | 0.557 | **0.557** |
+
+- 학습 손실은 label smoothing과 라벨 가중치가 들어간 이동 평균이라 검증 손실보다 높게 나옵니다. 검증 손실은 12,000스텝쯤부터 1.17 근처에서 평평합니다(cosine 일정이라 끝에서는 학습률이 0에 가까움).
+- **Stage 1만 끝난 모델의 fold 0 BA는 0.5296**입니다. v7은 0.4981이었습니다.
+- Stage 2는 fold마다 검증 손실을 평균 1.168 → 1.112로 낮췄고, BA는 fold 0 / 1 / 2 / 3 / 4에서 0.530 → 0.583, 0.550 → 0.561, 0.576 → 0.600, 0.559 → 0.570, 0.572 → 0.569입니다. v7에서는 Stage 2가 fold 0을 지문 1개만 움직였는데, 이번에는 넷이 오르고 하나는 조금 내렸습니다(−0.004). 두 번째 epoch에서 학습 손실이 검증 손실 아래로 내려갑니다.
+
+#### DeBERTa 단독 (로컬 계산, Colab 실행이 저장한 OOF)
+
+| | v7 DeBERTa (45,000행, fp32) | **v10 DeBERTa (풀 전체, fp16)** | 차이 |
+|---|:-:|:-:|:-:|
+| OOF BA [95% 구간] | 0.5053 [0.490, 0.522] | **0.5765** [0.558, 0.595] | 🟢 +0.0712 [+0.054, +0.086] |
+| fold 0 / 1 / 2 / 3 / 4 | 0.5000 / 0.4889 / 0.5185 / 0.5305 / 0.4889 | 0.5833 / 0.5611 / 0.6000 / 0.5697 / 0.5685 | 다섯 fold 모두 오름 |
+| 검증 손실 (OOF cross-entropy, 온도 1) | 1.2965 | 1.1116 | −0.185 |
+| LoRA(v9)와 1순위가 다른 지문 | 43.0% | 35.6% | |
+| LoRA와 DeBERTa 중 하나라도 맞힘 | 70.1% | 71.3% | |
+
+- 라벨별 recall은 18개 중 12개가 올랐습니다. 많이 오른 라벨은 gpt-5.6-sol(0.213 → 0.433), gemini-3.6-flash(0.567 → 0.780), claude-fable-5(0.329 → 0.510), claude-opus-4-8(0.447 → 0.613), gemini-3.7-flash(0.307 → 0.453)입니다. 내린 라벨은 glm-5.3-flash(−0.073), gemini-3.8-flash(−0.067), kimi-k3(−0.053), gemini-3.1-pro-preview·glm-5.3(−0.020), claude-opus-5(−0.013)입니다.
+- DeBERTa(0.5765)가 v9 LoRA(0.6072)에 0.031까지 다가왔습니다. 대신 LoRA와 1순위가 다른 지문이 43.0%에서 35.6%로 줄어, 두 분기가 더 비슷해졌습니다.
+
+#### 블렌드, 게이트, Sinkhorn
+
+| 항목 | v9 커널 | v10 로컬 예상 | **v10 커널** | v9 대비 [95% 구간] |
+|---|:-:|:-:|:-:|:-:|
+| 프롬프트 그룹 KFold BA (분할 확인용) | 0.3145 | 0.3145 | 0.3145 | |
+| n-gram / LoRA OOF BA | 0.5016 / 0.6072 | (v9 커널 OOF) | 0.5016 / 0.6072 | 같은 값 |
+| **DeBERTa OOF BA** | 0.5053 | 0.5765 | **0.5765** | 🟢 +0.0712 [+0.054, +0.086] |
+| 3분기 블렌드 (lora 0.6 / deb 0.2 / ng 0.2) | 0.6164 | 0.6320 | **0.6320** | 🟢 +0.0156 [+0.008, +0.022] |
+| 블렌드, fold별 | 0.5944 / 0.6444 / 0.6241 / 0.6115 / 0.6074 | 0.6037 / 0.6556 / 0.6574 / 0.6172 / 0.6259 | | 다섯 fold 모두 오름 |
+| nested BA (가중치를 fold 밖에서 선택) | 0.6142 | 0.6320 | | 🟢 +0.0178 [+0.008, +0.027] (nested끼리) |
+| 게이트 뒤 OOF BA | 0.6231 (로컬 0.6235) | 0.6383 | **0.6383** | 🟢 +0.0148 [+0.005, +0.025] (로컬) |
+| 게이트 + Sinkhorn(ρ = 0.35) | 0.6238 | 0.6390 | 0.6390 | 🟢 +0.0152 [+0.006, +0.026] (로컬) |
+| 게이트가 바꾼 OOF 지문 | 164개 | 199개 | 199개 | |
+| 실행 시간 | 32.1분 | - | 33.0분 | |
+| **Public LB** | 0.595 | - | **0.608** | 🟢 +0.013 (v8 대비 +0.045) |
+
+- **커널 수치는 로컬 예상과 같습니다.** DeBERTa OOF, 블렌드, 게이트 뒤, 게이트 + Sinkhorn이 모두 소수 넷째 자리까지 같습니다. 커널이 저장한 OOF는 [analysis_v10/oof_v10.npz](analysis_v10/oof_v10.npz)입니다.
+- 블렌드 예측이 바뀐 지문은 187개이고 78개를 고치고 36개를 망쳤습니다(로컬).
+- **DeBERTa의 몫이 커졌습니다.** DeBERTa를 뺀 2분기(lora 0.6 / ng 0.4, 0.6105)와의 차이는 v9 +0.0059 [−0.003, +0.015]에서 v10 +0.0215 [+0.012, +0.031]이 됐습니다.
+
+3분기 가중치별 블렌드 OOF BA (로컬 계산, 상위):
+
+| lora | deb | ng | OOF BA | |
+|:-:|:-:|:-:|:-:|---|
+| **0.6** | **0.2** | **0.2** | **0.6320** | 고정값 = OOF 최고 |
+| 0.5 | 0.3 | 0.2 | 0.6298 | |
+| 0.4 | 0.3 | 0.3 | 0.6279 | |
+| 0.7 | 0.2 | 0.1 | 0.6275 | |
+| 0.5 | 0.4 | 0.1 | 0.6268 | |
+
+- **`blend3`은 바꾸지 않았습니다.** nested에서 다섯 fold가 모두 (0.6 / 0.2 / 0.2)를 골랐습니다. v9에서는 fold마다 (0.5 / 0.2 / 0.3)부터 (0.8 / 0.1 / 0.1)까지 흩어졌고 OOF 최고가 LoRA 0.8 쪽이었습니다. DeBERTa 가중치를 정해 두고 나머지를 자유롭게 고른 최고값은 deb 0 / 0.1 / 0.2 / 0.3 / 0.4 / 0.5 = 0.6145 / 0.6242 / 0.6320 / 0.6298 / 0.6268 / 0.6224입니다.
+
+회사 게이트 (v10 커널 로그. `gate_alpha`는 v6 ~ v9와 같음):
+
+| 회사 | 고정 \(\alpha\) | 회사 안 정확도: 블렌드 → 특화 LR | \(\alpha\)별 OOF BA: 0 / 0.25 / 0.5 / 0.75 / 1.0 |
+|---|:-:|:-:|:-:|
+| GPT | 0.75 | 0.676 → 0.683 | 0.6320 / 0.6331 / 0.6342 / **0.6349** / 0.6331 |
+| Gemini | 0.25 | 0.700 → 0.665 | 0.6349 / **0.6353** / 0.6346 / 0.6331 / 0.6286 |
+| Claude | 0.5 | 0.770 → 0.785 | 0.6353 / 0.6379 / **0.6375** / 0.6387 / 0.6368 |
+| GLM | 1.0 | 0.590 → 0.593 | 0.6375 / 0.6368 / 0.6379 / 0.6390 / **0.6383** |
+
+- 게이트가 더하는 양은 +0.0063(0.6320 → 0.6383)으로 v9(+0.0067)와 비슷합니다. 네 회사 모두 고정 \(\alpha\)에서 내려가지 않았습니다.
+- Sinkhorn은 ρ = 0.35에서 0.6383 → 0.6390입니다. 커널이 함께 출력한 ρ = 0.7은 0.6409이지만 OOF로 고르는 값이라 바꾸지 않았습니다.
+
+게이트 뒤 라벨별 recall (v9 → v10, 로컬 LR): 18개 중 15개가 오르고 2개가 같으며 glm-5.3만 내렸습니다(0.273 → 0.240). 많이 오른 라벨은 claude-fable-5(0.322 → 0.376), claude-opus-4-8(0.680 → 0.720), gpt-5.5(0.613 → 0.647)입니다. 근거 로그는 [analysis_v10/logs/eval_v10.log](analysis_v10/logs/eval_v10.log)입니다.
+
+### 해석
+- **확실한 것.** v9와 v10은 n-gram OOF, LoRA OOF, 블렌드 가중치, 게이트 \(\alpha\), 중심화, Sinkhorn, Open Pool 판이 모두 같고 DeBERTa 가중치만 다릅니다. OOF에서는 DeBERTa 단독(+0.071), 블렌드(+0.016), 게이트 뒤(+0.015)의 95% 구간이 모두 0을 벗어나고, 블렌드는 다섯 fold 모두에서 올랐습니다. 가중치는 OOF를 보기 전에 정한 값이고 nested도 같은 값을 골랐으므로, v10의 OOF 이득에는 가중치 선택에서 오는 낙관이 없습니다.
+- **Stage 1 데이터 양이 DeBERTa 분기에서도 병목이었습니다.** v9의 LoRA(+0.044)에 이어 DeBERTa에서도 같은 변경이 단독 OOF를 크게 올렸습니다(+0.071). Stage 1만 끝난 모델의 fold 0 BA(0.5296)가 이미 v7의 최종 OOF(0.5053)보다 높습니다.
+- **Stage 2가 이번에는 일을 했습니다.** v7에서는 Stage 2가 거의 아무것도 하지 않았는데(실험 7의 약한 점 1), 이번에는 다섯 fold 중 넷에서 BA가 올랐습니다(평균 +0.019). Stage 2 설정은 같으므로 Stage 1 모델이 달라진 것이 원인으로 보입니다(추정). 다만 두 번째 epoch에서 학습 손실이 검증 손실 아래로 내려가고 검증 손실은 평평해서, epoch을 늘려도 이득은 작을 것으로 봅니다(추정).
+- **LB도 같은 폭으로 올랐습니다.** Public LB는 0.595 → **0.608**(+0.013)로 지금까지 가장 높습니다. 게이트 뒤 OOF의 오름폭(+0.015)과 거의 같습니다. 게이트 뒤 OOF − Public LB 간격은 v9 0.028에서 0.030(0.6383 − 0.608)으로 비슷합니다. v9처럼 이번 설정도 OOF를 보기 전에 정한 값을 한 번 학습한 것이고, 블렌드 가중치도 바꾸지 않았습니다. Public LB 한 번의 관찰이므로 크기는 조심해서 봅니다.**
+- **풀 전체, 라벨 균형 가중치, fp16을 나눌 수 없습니다.** 셋을 한 번의 학습에 넣었습니다. fp16은 속도(2.5배)를 위한 것이고 손실이 비정상이 된 적은 없지만, fp32와 점수를 비교하지는 않았습니다.
+- **약한 점 1: 학습 한 번, seed 하나입니다.** 같은 설정을 다시 학습했을 때의 흔들림은 재지 않았습니다.
+- **약한 점 2: Stage 1이 두 VM에 걸쳐 있습니다.** 옵티마이저·스케줄러·GradScaler 상태와 배치 위치까지 이어 받았지만, 이어 할 때 가중치는 fp16, AdamW 모멘트는 bf16으로 한 번 반올림됐습니다. 이어 한 뒤의 손실은 멈추기 전의 흐름과 이어집니다.
+- **약한 점 3: 두 신경망 분기가 비슷해졌습니다.** LoRA와 DeBERTa의 1순위가 갈리는 지문이 43.0%에서 35.6%로 줄었습니다. 둘 다 같은 풀 전체로 Stage 1을 학습했기 때문으로 보입니다(추정). 단독 OOF 이득(+0.071)에 비해 블렌드 이득(+0.016)이 작은 이유의 일부일 수 있습니다.
+
+> [!TIP]
+> **다음 할 일**
+> - **새 Open Pool(238,750행).** v9·v10은 11/18 판을 고정해 썼습니다. 새 판은 Claude 지문이 7,714행 많습니다. 판을 바꾸면 세 분기가 모두 바뀌므로, 비용이 작은 n-gram부터 따로 비교합니다.
+> - **Stage 2 설정.** 이번 곡선에서 두 번째 epoch의 이득이 작았습니다. lr이나 epoch을 바꾸는 비교는 fold당 6.5분이라 싸졌습니다.
+> - **게이트 \(\alpha\)와 Sinkhorn ρ.** v10에서도 고정 \(\alpha\)는 해롭지 않았습니다. ρ = 0.7이 OOF에서 +0.002 높지만 잡음 수준이라, 바꾸려면 nested로 먼저 확인합니다.
+> - **헷갈리는 쌍.** [docs/08_hard_pairs.md](docs/08_hard_pairs.md)에 정리된 쌍(glm-5.3, claude-fable-5 등)은 v10에서도 가장 낮은 라벨입니다.
+
 ---
 
 ## 정리
@@ -1008,7 +1137,8 @@ fold마다 **그 fold의 검증 프롬프트와 가까운 풀 행을 학습에�
 | v6 (11/25) | v4 full + 회사 게이트, 새 Open Pool (문체 블록 없음) | 0.5786 (OOF, 고정 α) / 0.5764 (nested) | 0.552 |
 | v7 (11/25) | v6 + DeBERTa-v3-large 분기, 3분기 블렌드(lora 0.6 / deb 0.2 / ng 0.2) | 0.5882 (OOF, 게이트 뒤) / 0.5868 (게이트 전, 가중치 nested로는 0.5827) | 0.556 |
 | v8 (11/25) | v7 + n-gram에 문체 피처 27개, 풀 표본 라벨당 5,000개(라벨 균형 가중치) | 0.6023 (OOF, 게이트 뒤) / 0.5982 (게이트 전, 가중치 nested로는 0.5920) | 0.563 |
-| v9 (11/26) | v8 + LoRA Stage 1을 Open Pool 전체로(라벨 균형 가중치). LoRA만 다시 학습 | 0.6231 (OOF, 게이트 뒤) / 0.6164 (게이트 전, 가중치 nested로는 0.6142) | **0.595** |
+| v9 (11/26) | v8 + LoRA Stage 1을 Open Pool 전체로(라벨 균형 가중치). LoRA만 다시 학습 | 0.6231 (OOF, 게이트 뒤) / 0.6164 (게이트 전, 가중치 nested로는 0.6142) | 0.595 |
+| v10 (11/29) | v9 + DeBERTa Stage 1을 Open Pool 전체로(라벨 균형 가중치, T4 fp16). DeBERTa만 다시 학습 | 0.6383 (OOF, 게이트 뒤) / 0.6320 (게이트 전, 가중치 nested로도 0.6320) | **0.608** |
 
 - 검증 BA는 Sinkhorn을 적용하기 전 값입니다. v4의 fold 0만 보면 0.5593입니다.
 - v5와 v6의 검증 BA는 갱신된 Open Pool(231,036개) 기준이라 옛 풀로 잰 v4와 바로 비교할 수 없습니다. 같은 풀에서 문체 블록도 게이트도 없는 기준선은 로컬에서 0.5716(실험 5), v6 커널의 게이트 전 값으로 0.5719(실험 6)입니다.
@@ -1016,10 +1146,11 @@ fold마다 **그 fold의 검증 프롬프트와 가까운 풀 행을 학습에�
 - v7은 v6과 같은 풀, 같은 LoRA 가중치, 같은 게이트 α를 씁니다. 같은 커널에서 v6 가중치(lora 0.6 / ng 0.4)의 게이트 전 블렌드는 0.5719입니다. v7의 블렌드 가중치는 그 OOF에서 고른 값이라 0.5868은 낙관적이고, fold 밖에서 고르면 0.5827입니다.
 - v8은 v7과 같은 LoRA·DeBERTa 가중치, 같은 블렌드 가중치와 게이트 α를 쓰고 n-gram 분기만 다릅니다. n-gram 표본 크기(5,000)는 로컬 OOF를 보고 고른 값이라 0.5982도 낙관적일 수 있습니다. 게이트 뒤 OOF와 Public LB의 간격은 v6 0.027, v7 0.032, v8 0.039로 벌어지고 있습니다.
 - v9는 v8과 같은 n-gram·DeBERTa OOF, 같은 블렌드 가중치와 게이트 α를 쓰고 LoRA 가중치만 다릅니다(LoRA OOF 0.5631 → 0.6072). Open Pool은 11/25에 갱신되기 전 판(231,036행)을 고정해 붙였습니다. 게이트 뒤 OOF와 Public LB의 간격은 0.028로 줄었습니다. v9의 설정은 OOF를 보기 전에 정했습니다.
+- v10은 v9와 같은 n-gram·LoRA OOF, 같은 블렌드 가중치와 게이트 α, 같은 Open Pool 고정판을 쓰고 DeBERTa 가중치만 다릅니다(DeBERTa OOF 0.5053 → 0.5765). 블렌드 가중치는 nested에서도 다섯 fold가 모두 같은 값을 골랐습니다.
 
 ## 재현용 파일
 
-- 노트북: [v1](name_that_llm_v1.ipynb), [v2](name_that_llm_v2.ipynb), [v3](name_that_llm_v3.ipynb), [v4](name_that_llm_v4.ipynb), [v5](name_that_llm_v5.ipynb), [v6](name_that_llm_v6.ipynb), [v7](name_that_llm_v7.ipynb), [v8](name_that_llm_v8.ipynb), [v9](name_that_llm_v9.ipynb)
+- 노트북: [v1](name_that_llm_v1.ipynb), [v2](name_that_llm_v2.ipynb), [v3](name_that_llm_v3.ipynb), [v4](name_that_llm_v4.ipynb), [v5](name_that_llm_v5.ipynb), [v6](name_that_llm_v6.ipynb), [v7](name_that_llm_v7.ipynb), [v8](name_that_llm_v8.ipynb), [v9](name_that_llm_v9.ipynb), [v10](name_that_llm_v10.ipynb)
 - 가중치는 `weights_v4/`, `ntl_lora_v*.pt`(git 제외)와 Kaggle 데이터셋에 있습니다.
   - v1: `ntl-lora-weights`
   - v2: `ntl-lora-weights-pool`
@@ -1028,10 +1159,12 @@ fold마다 **그 fold의 검증 프롬프트와 가까운 풀 행을 학습에�
   - v9 LoRA: `ntl-lora-weights-v9-fullpool` (`ntl_lora_v9_stage1.pt`, `ntl_lora_v9_fold0~4.pt`, `ntl_lora_v9_full.pt`. 비공개). 서버에는 `out/v9/`(git 제외)에 같은 파일과 Stage 1 체크포인트 42개(`ckpt_history/`)가 있습니다.
   - Open Pool 고정판: `ntl-open-pool-20261118` (11/25 갱신 전의 `ntl_open_pool.parquet`, 231,036행, md5 `10d1c13b5a9f9a8c3c2cf64a1d4508b8`. 비공개, CC BY-SA 4.0, 원본은 `crtproduction/name-that-llm-open-pool`). v9 제출 커널이 원본 대신 이것을 붙입니다.
   - v7 DeBERTa: `ntl-deberta-v7` (`ntl_deb_oof.npz`, `ntl_deb_full.pt`, `ntl_deb_base/`. 비공개. v8도 이 파일을 씀). Stage 1 가중치 `ntl_deb_stage1.pt`는 데이터셋에 없고 서버의 `out/v7/colab/`(git 제외)에만 있습니다.
-- Kaggle 커널: `name-that-llm-lora`(버전 1 = v1, 버전 2 = v2, 버전 3 = v3, 버전 4 = v3 − Sinkhorn), `name-that-llm-v4-echo`, `name-that-llm-v4-echo-full`, `name-that-llm-v5-stylo`(v5), `name-that-llm-v6-gate`(v6), `name-that-llm-v7-deberta`(v7), `name-that-llm-v8-pool`(v8), `name-that-llm-v9-lorafull`(v9), `ntl-v9-lora-full-train`(v9의 전체 학습 모델만 학습한 비공개 커널)
+  - v10 DeBERTa: `ntl-deberta-v10-fullpool` (`ntl_deb_v10_oof.npz`, `ntl_deb_v10_full.pt`, `ntl_deb_base/`. 비공개). Stage 1 가중치 `ntl_deb_v10_stage1.pt`와 마지막 Stage 1 체크포인트는 서버의 `out/v10/`(git 제외)에만 있습니다.
+- Kaggle 커널: `name-that-llm-lora`(버전 1 = v1, 버전 2 = v2, 버전 3 = v3, 버전 4 = v3 − Sinkhorn), `name-that-llm-v4-echo`, `name-that-llm-v4-echo-full`, `name-that-llm-v5-stylo`(v5), `name-that-llm-v6-gate`(v6), `name-that-llm-v7-deberta`(v7), `name-that-llm-v8-pool`(v8), `name-that-llm-v9-lorafull`(v9), `ntl-v9-lora-full-train`(v9의 전체 학습 모델만 학습한 비공개 커널), `name-that-llm-v10-debfull`(v10)
 - v5의 로컬 비교: [v5_stylo/](v5_stylo/)에 스크립트(`alpha_sweep.py`, `blend.py`, `compare_oof.py`, `length_check.py`), 실행 로그, 커널 fold 분할로 잰 n-gram OOF(`ngram_oof_alpha0_kernelfold.npz`, `ngram_oof_alpha0.2_kernelfold.npz`)가 있습니다. `ngram_oof_alpha0_pool231k.npz`와 `baseline_alpha0_run.log`는 로컬 fold 분할로 잰 처음 기준선이고, `alpha_sweep_localfold_run.log`는 로컬 분할로 돌린 α 비교입니다(메모리 부족으로 α = 0.2와 0.4만 끝남).
 - v6: 커널 메타데이터는 [analysis_v6/kernel/](analysis_v6/kernel/)에 있습니다. 노트북의 게이트 셀 바로 뒤 셀이 OOF를 `oof_v6.npz`로 저장합니다. 커널이 저장한 OOF와 커널 로그, 새 풀 재확인 로그는 [analysis_v6/newpool/](analysis_v6/newpool/)(`oof_v6.npz`, `kernel.log`, `gate2.log`, `check_gate.log`)에 있습니다. 옛 풀로 한 방식 비교는 [analysis_v6/report.md](analysis_v6/report.md)와 `analysis_v6/out/`에 있습니다. 다시 계산할 때는 `python analysis_v6/gate2.py . - analysis_v6/newpool/oof_v6.npz`처럼 OOF 경로를 세 번째 인자로 줍니다(`check_gate.py`도 같음).
 - v7: [analysis_v7/](analysis_v7/)에 있습니다. 커널 메타데이터는 `kernel/`, 커널이 저장한 세 분기의 OOF 로짓은 `oof_v7.npz`(키 `ng_logits`, `lora_logits`, `deb_logits`, `y`, `ids`)입니다. `blend3_local.py`는 저장된 OOF로 노트북 5장·5-1장 셀을 실행하고(가중치를 다시 고르려면 둘째 인자로 `'{"blend3": null}'`), `whatif_ngram.py`는 n-gram OOF만 바꿔 3분기 블렌드·nested·게이트·bootstrap을 계산합니다. `colab/`은 Colab 실행 도구(DeBERTa만 학습하는 실행 사본을 만드는 `make_deb_run.py`, T4 메모리 측정 `memtest.py`, 파일 받기·세션 유지 스크립트)이고, `logs/`에 Colab 학습 로그(`colab_deberta_t4.log`), 메모리 측정, 커널 로그(`kaggle_kernel_v1.log`), 로컬 계산 로그가 있습니다.
 - v8: [analysis_v8/](analysis_v8/)에 있습니다. `make_v8.py`가 v7 노트북에서 v8 노트북을 만들고, `verify_v8.py`가 노트북의 n-gram 셀을 로컬 CPU에서 커널 fold로 실행해 풀 크기 실험의 OOF와 비교합니다(`ngram`), 저장된 OOF로 5장 이후 셀만 돌릴 수도 있습니다(`downstream`). 커널 메타데이터는 `kernel/`, 커널이 저장한 세 분기의 OOF 로짓은 `oof_v8.npz`(키는 `oof_v7.npz`와 같음), `compare_v7.py`는 v7·v8 커널 OOF의 fold별 BA와 라벨별 recall을 비교합니다. `logs/`에 커널 로그(`kaggle_kernel_v1.log`), 로컬 점검 로그(`verify_ngram_local.log`, `verify_downstream_local.log`), 비교 로그(`compare_v7.log`, `whatif_v8.log`)가 있습니다.
 - v9: [analysis_v9/](analysis_v9/)에 있습니다. `make_v9.py`가 v8 노트북에서 v9 노트북을 만듭니다. `colab/`은 Colab 실행 도구입니다: LoRA만 학습하는 실행 사본을 만드는 `make_lora_run.py`(넷째 인자 `kaggle`이면 Kaggle 커널용), 새 VM에 입력과 받아 둔 체크포인트·가중치를 올리고 실행을 시작하는 `bootstrap.sh`(풀은 기본값대로 서버에서 올림. `POOL=download`로 준비 셀이 받게 하면 원본이 갱신됐을 때 이어 하기가 멈춤), 결과를 서버로 받는 `fetcher.sh`와 VM 쪽 `vm_daemon.py`, 세션 유지 `pinger.sh`, 체크포인트 보관 `keep_ckpts.sh`, 배치 폭 점검 `batch_widths.py`, Stage 1 검증 손실 `vm_val_stage1.py`(실행해 보지 않음). `eval_v9.py`는 LoRA OOF를 v4와 비교하고 3분기 블렌드·nested·게이트·bootstrap을 계산합니다(인자로 커널의 `oof_v9.npz`를 주면 커널 OOF 기준). `plot_loss.py`는 학습 로그에서 `loss_v9.png`를 그립니다. 커널 메타데이터는 `kernel/`, 커널이 저장한 세 분기의 OOF 로짓은 `oof_v9.npz`, Kaggle 학습 커널이 저장한 LoRA OOF와 테스트 로짓은 `ntl_lora_v9_oof.npz`입니다. `logs/`에 통과 점검(`colab_smoke_*.log`), Colab 학습(`colab_lora_t4_run1.log`, `colab_lora_t4_run2.log`, 새 풀에서 멈춘 `colab_lora_t4_run2_newpool_assert.log`), Kaggle 학습 커널(`kaggle_train_kernel_v1.log`), 제출 커널(`kaggle_kernel_v1.log`), 로컬 계산(`eval_v9.log`, `eval_v9_kernel.log`) 로그가 있습니다.
+- v10: [analysis_v10/](analysis_v10/)에 있습니다. `make_v10.py`가 v9 노트북에서 v10 노트북을 만듭니다. `colab/`은 Colab 실행 도구입니다: DeBERTa만 학습하는 실행 사본을 만드는 `make_deb_run.py`(넷째 인자는 작업 폴더, 다섯째 인자 `kaggle`이면 Kaggle 커널용), 새 VM에 입력·고정판 풀·받아 둔 체크포인트를 올리고 실행을 시작하는 `bootstrap.sh`(`STOP_AT`으로 멈출 시각 지정), 업로드 함수 `up.sh`, 결과를 서버로 받는 `fetcher.sh`와 VM 쪽 `vm_daemon.py`, 세션 유지 `pinger.sh`, T4 속도 측정 `speedtest.py`. `eval_v10.py`는 DeBERTa OOF를 v7과 비교하고 3분기 블렌드·nested·게이트·Sinkhorn·bootstrap을 계산합니다. `plot_loss.py`는 학습 중 기록한 `deb_curve.csv`로 `loss_v10.png`를 그립니다. 커널 메타데이터는 `kernel/`, Colab 실행이 저장한 DeBERTa OOF는 `ntl_deb_v10_oof.npz`, 제출 커널이 저장한 세 분기의 OOF 로짓은 `oof_v10.npz`입니다. `logs/`에 속도 측정, 통과 점검, Colab 학습(`colab_deb_t4_run1.log`, `colab_deb_t4_run2.log`), 학습 곡선(`deb_curve.csv`), 평가(`eval_v10.log`), 제출 커널(`kaggle_kernel_v1.log`) 로그가 있습니다.
 - v8의 근거 실험: [analysis_pool/](analysis_pool/)에 풀 표본 크기 실험이 있습니다. `pool_oof.py prepare <n>`이 표본과 행렬을 `out/pool/cache_n<n>/`(git 제외)에 만들고, `pool_oof.py fit <이름>`이 5-fold OOF를 냅니다(이름 뒤에 `_bal` 라벨 균형, `_tw` train 가중치 조정, `_lk`·`_lk10` 누수 통제). `leak_check.py`는 풀 지문과 train 프롬프트의 주제 거리를 재고, `evaluate.py`는 블렌드·bootstrap·라벨별 recall·비용을 정리합니다. 로그는 `logs/`에 있고 OOF 파일(`out/pool/ngram_oof_*.npz`)은 git에 없습니다. 외부 Response Corpus 실험은 [analysis_corpus/](analysis_corpus/)에 있습니다(`inspect_corpus.py`, `corpus_oof.py`, `evaluate.py`, `logs/`).

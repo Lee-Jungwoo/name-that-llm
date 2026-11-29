@@ -86,11 +86,11 @@ def main():
         ax.legend(frameon=False, ncol=2, fontsize=8)
     ax = axes[2]
     if s1:
-        ax.plot([x / s1["n"] for x in s1["vstep"]], s1["ba"], "o-", color=SERIES[0], lw=2, ms=4, label="Stage 1 (train 2,699)")
+        ax.plot([x / s1["n"] for x in s1["vstep"]], s1["ba"], "o-", color=INK, lw=2, ms=4, label="Stage 1 (train 2,699)")
     for i, name in enumerate(sorted(k for k in s2 if not k.endswith("full"))):
         v = s2[name]
-        if v["ba"]:
-            ax.plot([x / v["n"] for x in v["vstep"]], v["ba"], "o-", color=SERIES[(i + 1) % len(SERIES)], lw=1.5, ms=3,
+        if v["ba"]:  # fold 색은 가운데 패널과 같게 (fold k = SERIES[k])
+            ax.plot([x / v["n"] for x in v["vstep"]], v["ba"], "o-", color=SERIES[i % len(SERIES)], lw=1.5, ms=3,
                     label=name.replace("deb-stage2-", "Stage 2 "))
     style(ax, "val balanced accuracy", T("진행률 (단계 안 스텝 / 전체)", "progress within stage"))
     ax.legend(frameon=False, fontsize=8)
