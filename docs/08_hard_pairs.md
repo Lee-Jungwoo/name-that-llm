@@ -8,7 +8,7 @@ v9가 바꾸는 것은 LoRA 분기뿐이므로, 그 밖의 부분이 같은 v8 O
 2. **이 네 쌍에서 v8이 틀린 지문은 길이로 많이 설명됩니다.** v8은 glm-5.3 지문이 짧으면 맞히고(평균 98.5단어) 길면 flash나 fable-5로 보냅니다(148단어, 135단어). gemini-3.7-flash는 길면 맞히고(142.8단어) 짧으면 3.8-flash로 보냅니다(98.3단어). 그런데 같은 프롬프트로 짝지으면 두 모델의 길이 차이는 작습니다. v8은 실제로는 약한 길이 신호에 기대고 있고, 길이가 반대로 나온 지문에서 틀립니다(추정).
 3. **나머지 네 쌍은 경향은 뚜렷하지만 지문마다 겹칩니다.** kimi-k3는 em dash를 쓰고(train 지문의 52%, gpt-5.5는 13%) gpt-5.6-terra는 `rather than`과 `small`을 씁니다. v8이 틀린 지문은 대개 **자기 모델의 표지가 빠졌거나 상대 모델의 표지가 들어간 지문**입니다. 예를 들어 gpt-5.5로 틀린 kimi-k3 지문에는 em dash가 9%에만 있습니다(맞힌 kimi-k3 지문은 56%).
 
-**v10 OOF로 다시 본 결과(5장).** v9(LoRA)와 v10(DeBERTa)이 Stage 1을 풀 전체로 늘려 게이트 뒤 OOF BA가 0.6023 → 0.6387로 올랐지만, **위 네 쌍의 쌍 AUC는 오르지 않았습니다**(v8 0.65~0.70 → v10 0.63~0.69). 오른 몫은 원래 갈리던 쌍에서 나왔고, fable-5 · GLM 세 라벨 안의 오답이 BA 손실에서 차지하는 비율은 15%에서 18%로 커졌습니다. 길이 의존(2번)도 v10에 그대로 남아 있습니다. 풀로 보면 네 쌍은 두 종류입니다. glm-5.3 · glm-5.3-flash는 풀 안에서도 AUC 0.59라 지문만으로는 거의 갈리지 않습니다. gemini-3.7 · 3.8과 fable-5 · GLM은 풀에서 0.70~0.73으로 갈리지만, 그 일부는 두 모델이 서로 다른 출처(`source_dataset`)에서 온 데서 생긴 차이입니다. 출처만으로 AUC가 0.87~0.94이고, 같은 출처 안에서 재면 0.61~0.64로 train 값과 비슷합니다. n-gram 분기의 풀 표본에서 fable-5 · GLM 세 라벨만 출처 균형 표본으로 바꿔 봤지만 나아지지 않았습니다(5.6절). 게이트 뒤 OOF BA가 0.6390에서 0.6357로 0.0033 내렸고(프롬프트 단위 bootstrap 95% 구간 [−0.0085, +0.0019]), 세 라벨 안 BA 손실은 0.0649에서 0.0683으로 늘었습니다.
+**v10 OOF로 다시 본 결과(5장).** v9(LoRA)와 v10(DeBERTa)이 Stage 1을 풀 전체로 늘려 게이트 뒤 OOF BA가 0.6023 → 0.6387로 올랐지만, **위 네 쌍의 쌍 AUC는 오르지 않았습니다**(v8 0.65~0.70 → v10 0.63~0.69). 오른 몫은 원래 갈리던 쌍에서 나왔고, fable-5 · GLM 세 라벨 안의 오답이 BA 손실에서 차지하는 비율은 15%에서 18%로 커졌습니다. 길이 의존(2번)도 v10에 그대로 남아 있습니다. 풀로 보면 네 쌍은 두 종류입니다. glm-5.3 · glm-5.3-flash는 풀 안에서도 AUC 0.59라 지문만으로는 거의 갈리지 않습니다. gemini-3.7 · 3.8과 fable-5 · GLM은 풀에서 0.70~0.73으로 갈리지만, 그 일부는 두 모델이 서로 다른 출처(`source_dataset`)에서 온 데서 생긴 차이입니다. 출처만으로 AUC가 0.87~0.94이고, 같은 출처 안에서 재면 0.61~0.64로 train 값과 비슷합니다. n-gram 분기의 풀 표본에서 fable-5 · GLM 세 라벨만 출처 균형 표본으로 바꿔 봤지만 나아지지 않았습니다(5.6절). 게이트 뒤 OOF BA가 0.6390에서 0.6357로 0.0033 내렸고(프롬프트 단위 bootstrap 95% 구간 [−0.0085, +0.0019]), 세 라벨 안 BA 손실은 0.0649에서 0.0683으로 늘었습니다. 길이 의존은 n-gram에서는 train의 약한 실제 신호에서, DeBERTa에서는 train을 보기 전(Stage 1)부터 생깁니다. 길이 몫을 지우거나 다시 매기면 쌍 AUC와 BA가 모두 내려서 고칠 대상이 아닙니다(5.7절, 게이트 뒤 OOF BA 0.6387 → 0.6294~0.6327).
 
 > [!NOTE]
 > **기준**
@@ -415,6 +415,83 @@ BA 손실(= 1 − BA, 라벨별 오답률의 평균)을 나누면 다음과 같�
 - 출처 균형을 fable-5 대 GLM에만 적용합니다. glm-5.3 · flash끼리는 기준선처럼 15개 출처를 모두 쓰게 둡니다. 이번에 잃은 몫이 glm-5.3 · flash에서 나왔기 때문입니다. 다만 얻은 몫(쌍 AUC +0.003~0.005)도 작아서 기대는 크지 않습니다(추정).
 - 행을 버리지 않고 출처 × 라벨 가중치로 출처 신호를 지우는 방법(5.5절)도 있습니다. 이 방법은 GLM 출처 다양성을 줄이지 않습니다.
 
+### 5.7 길이 의존은 어디서 오는가
+
+5.2절의 "길면 gemini-3.7-flash, 길면 glm-5.3-flash"가 어느 분기에서 나오는지, 그리고 모델이 그 규칙을 어디서 배웠는지 봤습니다. 결론은 다음과 같습니다.
+- 풀에는 길이 신호가 없습니다. 출처가 섞여서 생긴 길이 신호도 없습니다.
+- n-gram은 길이 규칙을 train에서 배웁니다.
+- DeBERTa는 train을 보기 전(Stage 1)에 이미 규칙의 절반 이상을 가지고 있습니다.
+- 길이 몫을 지우거나 다시 매기면 쌍 AUC도 BA도 모두 내립니다. 그래서 **고칠 대상이 아니라고 봅니다.** "풀 지문을 무작위 길이로 잘라 학습하는 길이 증강"은 하지 않습니다.
+
+숫자는 [length_diag.log](../analysis_hard_pairs/logs/length_diag.log)에 있습니다. 지표는 쌍마다 A·B의 train 지문 약 300개로 잽니다.
+- **쌍 점수** s = log p(A) − log p(B)
+- **라벨 안 ρ**: A 지문끼리, B 지문끼리 잰 Spearman ρ(s, 단어 수)를 지문 수로 가중 평균한 값입니다. 라벨이 같은데도 길이를 따라 점수가 움직이는 정도입니다. 점수가 라벨을 통해서만 길이와 엮였다면 ±0.05 안쪽이어야 합니다(로그의 "기대 ρ" 열).
+
+**1) 분기별 길이 의존 (v10 OOF)**
+
+| 쌍 (A · B) | 라벨 안 ρ: n-gram / LoRA / DeBERTa / 게이트 뒤 | 쌍 AUC 게이트 뒤 | 단어 수 사분위 구간 안 AUC | 길이 회귀 잔차 AUC |
+|---|:-:|:-:|:-:|:-:|
+| gemini-3.7-flash · gemini-3.8-flash | +0.12 / +0.35 / **+0.42** / +0.31 | 0.690 | 0.676 | 0.675 |
+| glm-5.3 · glm-5.3-flash | −0.07 / −0.35 / **−0.38** / −0.35 | 0.627 | 0.627 | 0.622 |
+| claude-fable-5 · glm-5.3-flash | −0.10 / −0.05 / −0.13 / −0.06 | 0.688 | 0.686 | 0.688 |
+| claude-fable-5 · glm-5.3 | −0.02 / +0.03 / −0.02 / +0.05 | 0.633 | 0.636 | 0.631 |
+
+- 길이 의존은 **신경망 두 분기**에서 나옵니다. n-gram은 약합니다. 블렌드에서 LoRA가 0.6을 차지해서, 게이트 뒤에도 거의 그대로 남습니다.
+- 같은 프롬프트 짝으로 봐도 같습니다. 짝 차이 ρ(Δs와 Δ단어 수의 ρ)가 gemini 쌍은 LoRA +0.27, DeBERTa +0.38이고, glm 쌍은 −0.45, −0.37입니다. 주제나 요구 길이 때문이 아니라 같은 프롬프트 안에서도 긴 쪽이 A(또는 B)로 갑니다.
+- 그런데 길이로 얻는 AUC(쌍 AUC − 구간 안 AUC)는 게이트 뒤 +0.014, −0.000뿐입니다.
+
+**2) train과 풀의 실제 길이 신호** (단어 수만으로 낸 AUC. +면 A가 김. 풀은 11/18 고정판 205,292행이고, 11/25 판으로 재도 소수 셋째 자리까지 같음)
+
+| 쌍 | train | train 짝에서 A가 더 긴 비율 | 풀 전체 (a) | 같은 출처 안 (b) | 같은 `prompt_canon` 짝 안 (c) | 출처 평균 길이만 | 출처만 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| gemini-3.7 · 3.8 | **0.583** | 0.600 | 0.518 | 0.487 | 0.505 | 0.773 | 0.940 |
+| glm-5.3 · flash | **0.457** | 0.467 | 0.486 | 0.488 | 0.486 | 0.498 | 0.516 |
+| fable-5 · glm-5.3-flash | 0.463 | 0.456 | 0.489 | 0.482 | 0.487 | 0.385 | 0.874 |
+| fable-5 · glm-5.3 | 0.508 | 0.487 | 0.509 | 0.506 | 0.507 | 0.368 | 0.872 |
+
+- 풀은 (a), (b), (c) 어디서 재도 0.48~0.52입니다. **풀에서 길이로 라벨을 맞힐 수는 없습니다.**
+- gemini 쌍만 출처의 평균 길이가 라벨과 엮여 있습니다(0.773). 3.8만 있는 짧은 출처(`drjcfmd/ntl-generated-v2` 85단어 등)가 있기 때문입니다. 하지만 지문 하나하나의 길이로는 갈리지 않습니다(0.518). glm 쌍은 출처 신호 자체가 없습니다(0.498, 0.516).
+- train에는 약한 실제 신호가 있습니다. gemini 0.583, glm 0.457로, 방향이 모델의 규칙과 같습니다.
+
+**3) 학습 데이터를 바꾼 예전 OOF와 Stage 1만 모델** (라벨 안 ρ, gemini 쌍 / glm 쌍)
+
+| 분기 | 학습 데이터 | gemini 쌍 | glm 쌍 |
+|---|---|:-:|:-:|
+| n-gram v1 | train만 | **+0.43** | −0.10 |
+| n-gram v5 | train + 풀 45k | +0.15 | −0.06 |
+| n-gram v8~v10 | train + 풀 88k | +0.12 | −0.07 |
+| 쌍별 TF-IDF + LR | 풀만 (무작위 표본, 클래스당 3,055 / 11,740) | +0.00 | −0.00 |
+| 쌍별 TF-IDF + LR | 풀만 (출처 균형 표본) | −0.26 | −0.00 |
+| DeBERTa v10 | **Stage 1만**(풀 230,950행, train을 보지 않음) | **+0.23** | **−0.29** |
+| DeBERTa v10 | Stage 1 + Stage 2(train fold) | +0.42 | −0.38 |
+| DeBERTa v7~v9 | Stage 1 풀 45k + Stage 2 | +0.38 | −0.38 |
+| LoRA v4~v8 / v9~v10 | Stage 1 풀 45k / 231k + Stage 2 | +0.35 / +0.35 | −0.30 / −0.35 |
+
+- **n-gram은 train에서 배웁니다.** train만으로 학습하면 +0.43이고, 풀을 섞을수록 줄어듭니다. 풀만으로 학습한 TF-IDF는 길이 규칙이 없습니다. 출처를 맞춘 표본에서는 gemini 쪽 부호가 오히려 반대입니다(−0.26).
+- **DeBERTa는 풀에서도 배웁니다.** Stage 1만 모델(train BA 0.5572, 학습 중 기록과 같음)이 이미 +0.23 / −0.29입니다. Stage 2가 +0.19 / −0.09를 더합니다. 풀에는 길이–라벨 상관이 없으므로(2번 표), 풀에서 배운 것은 길이 자체가 아니라 길이와 함께 늘어나는 표지로 보입니다(추정). 예를 들어 하이픈 복합어는 긴 지문에 많고 3.7·flash 쪽에 조금 많습니다(2.1·2.2절). 그 표지가 쌓이는 만큼 긴 지문의 점수가 한쪽으로 갑니다. LoRA는 Stage 1만 모델이 없어 재지 못했고, 풀 크기를 5.1배로 늘려도 그대로였습니다.
+
+**4) 길이 몫을 고치면 나아지는가** (커널 fold 밖에서 학습)
+
+| 시도 | 결과 |
+|---|---|
+| 쌍 점수에서 라벨 안 기울기 빼기 | 네 쌍 × 다섯 분기 20칸 모두 쌍 AUC 하락. 게이트 뒤 gemini 0.690 → 0.679, glm 0.627 → 0.618 |
+| 쌍 점수 + 단어 수로 LR 다시 맞추기 | 20칸 중 19칸 하락(n-gram gemini만 0.645 → 0.646). 게이트 뒤 gemini 0.683, glm 0.615 |
+| 18라벨 게이트 뒤 log p + 라벨별 β·log 단어 수 (L2 λ 0 / 0.001 / 0.01) | 게이트 뒤 OOF BA 0.6387 → 0.6294 / 0.6294 / 0.6327 |
+| 위에 라벨별 bias c를 더함 | 0.6257 / 0.6283 / 0.6312 |
+
+- 고칠수록 나빠집니다. 전체 지문으로 맞춘 β도 ±0.09 이하로 작습니다. 모델이 길이를 지나치게 쓰고 있다는 증거는 없습니다.
+
+**원인 판단**
+
+| 분기 | train의 실제 신호 | 풀의 출처 교란 | 그 밖 |
+|---|---|---|---|
+| n-gram | **주 원인.** train만 +0.43, 풀이 섞이면 줄어듦 | 아님. 출처 균형 표본에서 부호가 반대 | - |
+| DeBERTa | Stage 2가 일부를 더함(+0.19 / −0.09) | gemini만 가능성 있음(출처 평균 길이 0.773). glm은 출처 신호가 없는데도 −0.29 | **주 원인(추정).** 풀로 학습한 표현에서 길이와 함께 쌓이는 표지 |
+| LoRA | 재지 못함 | 재지 못함 | DeBERTa와 같을 것으로 봄(추정. 풀 크기와 무관) |
+| 블렌드·게이트 뒤 | 위 분기를 물려받음 | | |
+
+- **할 일 없음으로 둡니다.** 길이 증강은 풀에 없는 길이–라벨 상관을 지우는 일이라 겨냥할 대상이 없습니다. 쌍 AUC와 BA도 길이 몫을 남겨 둘 때가 가장 높습니다. 5.2절의 오답(길이가 반대로 나온 지문)은 이 쌍들이 표지로 잘 갈리지 않아서 생기는 결과로 봅니다(추정). 길이 때문에 생긴 것은 아닙니다.
+
 ## 6. 파일과 재현
 
 - [analysis_hard_pairs/hard_pairs.py](../analysis_hard_pairs/hard_pairs.py): 쌍 고르기, 문체 dz, 표지 토큰, 설명 가능한 분류기, 길이·하이픈, 틀린 지문 프로필, 예시 지문을 모두 계산합니다. CPU로 약 8분 걸립니다.
@@ -441,5 +518,8 @@ nohup bash analysis_hard_pairs/run_source_balance.sh > analysis_hard_pairs/logs/
 - [analysis_hard_pairs/ngram_source_balance_eval.py](../analysis_hard_pairs/ngram_source_balance_eval.py): 5.6절의 평가입니다. n-gram 단독과 v10 블렌드·게이트 뒤의 BA, 세 라벨 recall, 쌍 AUC, 세 라벨 안 BA 손실, 프롬프트 단위 paired bootstrap을 계산합니다.
 - [analysis_hard_pairs/logs/ngram_source_balance.log](../analysis_hard_pairs/logs/ngram_source_balance.log): 5.6절 실행 전체 로그(표본 구성, 출처별 행 수, fit 시간·메모리)
 - [analysis_hard_pairs/logs/ngram_source_balance_eval.log](../analysis_hard_pairs/logs/ngram_source_balance_eval.log): 5.6절의 모든 수치
+- [analysis_hard_pairs/length_diag.py](../analysis_hard_pairs/length_diag.py): 5.7절 전체입니다. 분기별 길이 지표, train과 풀의 길이 신호, 예전 OOF, 풀만으로 학습한 TF-IDF, 길이 몫 제거·재보정, Stage 1만 DeBERTa, 18라벨 길이 보정을 계산합니다. CPU 약 6분이 걸립니다. `python -I -W ignore analysis_hard_pairs/length_diag.py data/open-pool/ntl_open_pool.parquet [out/pool_new_20261125/ntl_open_pool.parquet] > analysis_hard_pairs/logs/length_diag.log`
+- [analysis_hard_pairs/deb_stage1_train_logits.py](../analysis_hard_pairs/deb_stage1_train_logits.py): DeBERTa v10 Stage 1 가중치(`out/v10/ntl_deb_v10_stage1.pt`, git 제외)로 train 2,699개의 로짓을 냅니다. `torch`와 `transformers`가 필요합니다(저장소 `.venv`에는 없음). CPU 4코어로 87분 걸립니다. 결과는 `analysis_hard_pairs/out/deb_stage1_train_logits.npz`이고, `length_diag.py` 7절이 읽습니다.
+- [analysis_hard_pairs/logs/length_diag.log](../analysis_hard_pairs/logs/length_diag.log), [deb_stage1_train_logits.log](../analysis_hard_pairs/logs/deb_stage1_train_logits.log): 5.7절의 모든 수치
 - [analysis_hard_pairs/out/](../analysis_hard_pairs/out/): `pairs.csv`(쌍 요약), `stylo.csv`(문체 dz), `tokens.csv`(표지 DF와 짝 z). v10 OOF로 낸 것은 `pairs_oof_v10.csv`처럼 이름 뒤에 OOF 이름이 붙습니다.
 - 필요한 패키지: `pandas`, `pyarrow`, `scikit-learn`, `scipy`. 문체 피처는 [analysis_intra_org/features.py](../analysis_intra_org/features.py)의 `feats`를 그대로 씁니다.
