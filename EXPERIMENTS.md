@@ -1563,6 +1563,13 @@ Claude 5개 = claude-fable-5 · opus-4-6 · opus-4-8 · opus-5 · sonnet-5. 약�
 
 파일: [analysis_v11/H6_gamma_nc/](analysis_v11/H6_gamma_nc/) (`design.md`, `result.md`, `gamma_cell.py`, `sim_h6.py`, `run_h6.sh`, `logs/sim_h6.log`). 반복별 값은 `out/v11/H6/sim_runs.csv`(git 제외)입니다.
 
+### v11 후보 (G2)
+| 항목 | 값 |
+|---|---|
+| 노트북 | [name_that_llm_v11_H6.ipynb](name_that_llm_v11_H6.ipynb) = v10 + 셀 30 중심화만 γ(n_c) 판(`make_v11_H6.py G2`, CFG `center_gamma` = "G2"). v10과 다른 셀은 0·1·8·30뿐 |
+| 셀 점검 | `check_cell.py`: 노트북 셀 예측이 m18(2,699행)·m6 seed 0(900행)에서 시뮬레이션 G2와 달라진 지문 0개. `center_gamma` = "const"는 v10 BASE와 0개 |
+| 커널 | 비공개 폴더 `analysis_v11/H6_gamma_nc/kernel/` (`name-that-llm-v11-h6`, v10 가중치로 추론만, Kaggle T4 약 33분 예상). 아직 push·실행·제출하지 않았습니다. 제출은 S1이 정합니다 |
+
 ## 정리
 
 | 제출 | 핵심 변경 | 검증 BA | Public LB |
