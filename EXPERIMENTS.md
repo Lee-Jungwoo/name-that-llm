@@ -1777,7 +1777,7 @@ M0 = n-gram 단독, Mb = 블렌드, M2 = 게이트 뒤(판정), M3 = test 경로
 ## 실험 11-H4. DeBERTa Stage 1을 한 epoch 더 (v10 Stage 1 가중치에서 이어서, DeBERTa 분기만, Colab T4)
 
 > [!NOTE]
-> **요약** · v10 DeBERTa Stage 1 가중치에서 시작해 같은 풀 230,950행을 1 epoch 더 학습했습니다(최대 lr 1e-5, warmup 5% + cosine). Stage 2는 v10과 같은 설정으로 다시 했습니다. DeBERTa 단독 OOF BA는 **0.5765 → 0.5972 (+0.0207, P 1.000)** 로 올랐습니다. 하지만 DeBERTa OOF만 바꾼 v10 블렌드 + 게이트 뒤 OOF BA는 **0.6383 → 0.6420 (+0.0037 [−0.0044, +0.0115], P(Δ>0) 0.820)** 입니다. 미리 정한 기준으로 **보류**입니다. P가 0.90에 못 미치고, Δ가 Stage 2만 다시 돌린 대조군 C0의 흔들림(0.0041)보다 작습니다. 제출하지 않았습니다.
+> **요약** · v10 DeBERTa Stage 1 가중치에서 시작해 같은 풀 230,950행을 1 epoch 더 학습했습니다(최대 lr 1e-5, warmup 5% + cosine). Stage 2는 v10과 같은 설정으로 다시 했습니다. DeBERTa 단독 OOF BA는 **0.5765 → 0.5972 (+0.0207, P 1.000)** 로 올랐습니다. 하지만 DeBERTa OOF만 바꾼 v10 블렌드 + 게이트 뒤 OOF BA는 **0.6383 → 0.6420 (+0.0037 [−0.0044, +0.0115], P(Δ>0) 0.820)** 입니다. 미리 정한 기준으로 **보류**입니다. P가 0.90에 못 미치고, Δ가 Stage 2만 다시 돌린 대조군 C0의 흔들림(0.0041)보다 작습니다. S1 결정으로 낸 탐색 제출의 Public LB는 **0.609**(v10 0.608)로, 미리 정한 해석 기준의 "차이 없음"입니다.
 
 > [!IMPORTANT]
 > - **판정 기준은 실험 전에 정했습니다**([analysis_v11/H4_deb_stage1_ep2/design.md](analysis_v11/H4_deb_stage1_ep2/design.md) 4장, 커밋 c4ed368).
@@ -1853,13 +1853,30 @@ M0 = n-gram 단독, Mb = 블렌드, M2 = 게이트 뒤(판정), M3 = test 경로
 - 다른 지표(게이트 + Sinkhorn P 0.903, M3 +0.0100 P 0.997, nested +0.0067 P 0.923)는 모두 H4 쪽입니다. 판정 지표가 아니라 참고로만 둡니다.
 - **약한 점:** 학습 한 번, seed 하나입니다. Stage 2 잡음(C0)이 Δ와 같은 크기라, 한 번의 비교로는 게이트 뒤 차이를 가를 수 없습니다.
 
-> [!TIP]
-> **다음 할 일 (S1이 정함)**
-> - LB 탐색 제출 후보: H4 DeBERTa 가중치만 바꾼 커널(LoRA v9, n-gram v8). 만들려면 S3에 2단계(비공개 데이터셋·커널, 추론만)를 맡깁니다. 약 1시간(Kaggle T4 추론 약 33분 포함).
-> - 블렌드 가중치를 H4 기준으로 다시 고르는 일(nested가 lora 0.4 / deb 0.3 / ng 0.3을 고름)은 OOF 선택이라 별도 가설로 다룹니다.
-> - Stage 2 잡음이 Δ와 같은 크기이므로, DeBERTa 분기를 비교하는 다음 실험에도 C0 같은 대조군을 둡니다.
+### 탐색 제출 (S1 결정, H4 판정과 별개)
 
-파일: [analysis_v11/H4_deb_stage1_ep2/](analysis_v11/H4_deb_stage1_ep2/) (`design.md`, `make_v11_H4.py`, `colab/`, `h4_eval.py`, `logs/h4_eval.log`, `logs/colab_v11h4.log`, `logs/colab_v11c0.log`, `logs/deb_curve_v11h4.csv`). 노트북 [name_that_llm_v11_H4.ipynb](name_that_llm_v11_H4.ipynb). 산출물은 `out/v11/H4/`(git 제외)입니다.
+S1이 H4 판정(보류)은 그대로 두고 LB 탐색 제출을 한 번 하기로 정했습니다. 해석 기준은 제출 전에 정했습니다([design.md](analysis_v11/H4_deb_stage1_ep2/design.md) 7장, 커밋 143c989, v10 Public LB 0.608 기준): **≥ 0.612 이득 확인 / 0.604 ~ 0.611 차이 없음 / ≤ 0.603 해로움**.
+
+| 항목 | 값 |
+|---|---|
+| 데이터셋 | `blkbeansoymilk/ntl-deberta-v11h4` 버전 1 (비공개). `ntl_deb_v11h4_full.pt`(md5 `59f93430…`), `ntl_deb_v11h4_oof.npz`, `ntl_deb_base/` |
+| 커널 | `blkbeansoymilk/name-that-llm-v11-h4` **버전 1** (비공개), 추론만, 32.4분. v10 노트북 대비 코드 차이는 DeBERTa 파일 이름 한 줄뿐. LoRA v9, n-gram v8, `blend3`, `gate_alpha`, 점수 중심화 γ 0.5, Sinkhorn은 v10 그대로(H6 G2 없음) |
+| 커널 OOF BA | n-gram 0.5016 / LoRA 0.6072 / DeBERTa 0.5972 / 블렌드 0.6342 / **게이트 뒤 0.6427** / 게이트 + Sinkhorn 0.6446 |
+| 제출 | ref **59123936**, 메시지 "v11 H4 DeBERTa Stage 1b (S1 결정)", 2026-11-30 06:42 KST |
+| **Public LB** | **0.609** (v10 0.608, +0.001) → **차이 없음** |
+
+- 커널 게이트 뒤(0.6427)가 로컬(0.6420)보다 +0.0007 높습니다. 세 분기 로짓은 로컬 입력과 최대 차이 0.0이고, 차이는 회사별 게이트 LR을 Kaggle의 scikit-learn으로 다시 학습하는 데서만 납니다(v9 커널 0.6231 / 로컬 0.6235와 같은 종류). 판정은 로컬 수치(4장)로 했습니다.
+- 같은 날 다른 탐색 제출: H1 V3 0.607, H6 G2 0.607. 셋 다 v10과 ±0.001 안입니다.
+- **해석.** OOF에서 DeBERTa 단독은 +0.0207 올랐지만 게이트 뒤 +0.0037(P 0.820)이었고, LB도 +0.001로 같은 결론입니다. DeBERTa 분기만 더 세게 해서는 블렌드 점수가 거의 오르지 않습니다(추정: LoRA와 정보가 겹침). H4 DeBERTa는 v11 후보로 올리지 않습니다.
+
+> [!TIP]
+> **다음 할 일**
+> - v10 DeBERTa와 H4 DeBERTa를 섞는 가설(Dual-DeBERTa)은 S1이 따로 띄웁니다. 두 가중치와 OOF(`analysis_v10/oof_v10.npz`, `out/v11/H4/ntl_deb_v11h4_oof.npz`)가 준비돼 있습니다.
+> - 블렌드 가중치를 H4 기준으로 다시 고르는 일(nested가 lora 0.4 / deb 0.3 / ng 0.3을 고름)은 OOF 선택이라 별도 가설로 다룹니다.
+> - Stage 2 재실행 잡음(게이트 뒤 0.004)이 Δ와 같은 크기이므로, DeBERTa 분기를 비교하는 다음 실험에도 C0 같은 대조군을 둡니다.
+> - Stage 1b 체크포인트 2개(`out/v11/H4/`, 각 2.6GB)는 S1 지시로 남겨 둡니다.
+
+파일: [analysis_v11/H4_deb_stage1_ep2/](analysis_v11/H4_deb_stage1_ep2/) (`design.md`, `make_v11_H4.py`, `colab/`, `h4_eval.py`, `logs/h4_eval.log`, `logs/colab_v11h4.log`, `logs/colab_v11c0.log`, `logs/deb_curve_v11h4.csv`, `make_kernel_H4.py`, `kernel/`, `logs/kaggle_kernel_v1.log`, `logs/kaggle_submit.log`). 노트북 [name_that_llm_v11_H4.ipynb](name_that_llm_v11_H4.ipynb). 산출물은 `out/v11/H4/`(git 제외)입니다.
 
 ## 실험 11-H10. 동결 DeBERTa Stage 1 피처 위 LR 분기 추가 (CPU, 출처: 리포트 §3.2 Twin 1·§2 Branch B)
 
