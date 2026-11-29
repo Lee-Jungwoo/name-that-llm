@@ -1,0 +1,13 @@
+H2 cent fit: k = 2000, 남은 풀 행 47,907, 학습 행렬 nnz 최대 160.7M | 예상 최대 메모리 2.00GB, 남은 메모리 7.5GB
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+fold: notebook_defs()의 cv_folds (기준선 n5000_bal과 같은 함수) = analysis_v4 fold: True, 검증 행 수 [540, 540, 540, 539, 540]
+SMOKE: 풀 남은 행 앞 3000개, fold 0만
+  fold 0: 학습 행 5,159, nnz 16.7M | n-gram 단독 BA (cent 점수 argmax) 정답 묶음 0.4537, 군집 묶음(n_c >= 6인 528행) 0.4532 | 반복 20 | 0.5분, 지금까지 최대 메모리 1.6GB
+cent fit 끝: n-gram 단독 OOF BA (cent 점수 argmax, 모든 지문) 정답 0.1352, 군집 0.1337 | fit 0.5분, 전체 1.4분, 최대 메모리(RssAnon) 1.63GB (예상 2.00GB)
+CENT_FIT_DONE
