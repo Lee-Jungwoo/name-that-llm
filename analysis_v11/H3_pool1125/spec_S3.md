@@ -22,13 +22,14 @@
    - `h3_eval.py`: ngram_source_balance_eval.py의 `lsm`, `best_t`, `gated`, bootstrap 방식을 그대로 써서 네 군(A0, A1, B0, B1)마다 n-gram 단독 BA, 게이트 뒤 BA, 18개 라벨 recall(n-gram 단독, 게이트 뒤)을 낸다. 판 효과 Δ = ½[(B0 − A0) + (B1 − A1)], 시드 잡음 = ½[|A1 − A0| + |B1 − B0|]를 게이트 뒤 BA와 n-gram 단독 BA, Claude 5개 평균 recall, 약한 셋(claude-fable-5 · glm-5.3 · glm-5.3-flash) 평균 recall에 대해 낸다. 구간은 프롬프트 150개 단위 paired bootstrap 1,000회(seed 0): 매 회 같은 표본으로 네 군을 모두 재서 Δ를 계산하고 2.5/97.5 분위와 P(Δ>0)를 적는다. 두 시드 짝 각각(B0 − A0, B1 − A1)의 차이와 구간도 적는다. 마지막에 설계 6장의 조건 (1)~(6)을 하나씩 참/거짓으로 찍는다(판정 자체는 S2가 한다).
    - `run_h3.sh`: 위를 한 작업으로 차례로 돌린다(md5 확인 → A1, B0, B1 prepare+fit → 누수 진단 → 평가). 단계마다 시각 표시. `set -euo pipefail`. 끝 표시 `### ... 끝`, 실패 시 `### ... 실패`.
    - 큰 작업 전에 작은 확인을 한다(예: 시드 0·11/18 판으로 다시 뽑은 표본이 `out/pool/cache_n5000/y_pool.npy`와 같은지 — 감싸기 코드가 노트북과 같은지 확인. 표본 뽑기만이라 가벼움).
-2. 실행은 S4 큐에 맡긴다. 직접 무거운 작업(prepare/fit)을 돌리지 않는다. S4 dispatch id: **`ctx_ea59e09f0ee3`**. 요청은 `ORCA orchestration send --to dispatch:ctx_ea59e09f0ee3 --type dispatch --subject "..." --body-file <파일>`로 하고, 본문은 PROTOCOL.md "S4 실행 요청 형식"을 따른다. **본문 첫 줄 `요청자:`에 네 dispatch id를 넣는다** (`요청자: v11 실험 H3 (dispatch:<네 id>)`). 종류 cpu, 예상: 약 1.5~2시간, 최대 메모리 약 6.5GB(fit), 4코어. 무거운 작업이라 S4가 다른 가설 작업 뒤에 줄 세울 수 있다. 기다린다(폴링하지 않는다. Orca가 깨운다).
+2. 실행은 큐에 맡긴다. 직접 무거운 작업(prepare/fit)을 돌리지 않는다. **규칙 v4 (2026-11-29)부터 CPU 작업은 expq 데몬이 맡는다**: `.venv/bin/python tools/exp_queue/expq.py submit --file <json>` (필드는 `tools/exp_queue/README.md`, PROTOCOL.md '## expq 요청' 절). `requester_dispatch`에 **네 dispatch id**를 넣는다. kind cpu, cmd는 `bash -c`로 저장소 루트에서 돈다(`.venv/bin/python` 경로, `set -e`, 끝 표시 줄, 작업마다 다른 로그 경로). 예상: 약 1.5~2시간, 최대 메모리 약 6.5GB(fit), 4코어. 상태 표 `out/orchestration/cpu_queue.md`. 확인은 PROTOCOL '## S3의 큐 반영 확인'의 expq 1~4번. 처음 요청은 S4(dispatch `ctx_ea59e09f0ee3`)에 보냈고, S4가 expq로 옮겨 새 작업 id를 알려 준다(중복 제출하지 않는다). S4는 이제 Colab GPU만 받는다. 기다린다(메일 폴링하지 않는다. Orca가 깨운다).
 3. 결과 수집: 로그는 `analysis_v11/H3_pool1125/logs/`에 둔다. `analysis_v11/H3_pool1125/result.md`에 표로 요약한다(숫자는 로그에서 그대로, 추측에는 "(추정)", 존댓말·짧은 문장·표).
 4. 커밋: 자기 파일만(`analysis_v11/H3_pool1125/` 안에서 네가 만든 것, design.md는 S2 파일이니 커밋하지 않는다). `git add <경로들>` 뒤 `git commit -m ... -- <경로들>`, 푸시 전 `git pull --ff-only --rebase=false`. 커밋 메시지 한국어, 끝에 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. `EXPERIMENTS.md`는 S2가 쓴다.
 
-## 승인 규칙 (2026-11-29 바뀜, PROTOCOL.md '승인' 절)
-- GPU 학습은 승인 없이 한다(이 실험은 GPU를 쓰지 않는다).
-- 사용자 승인이 필요한 일: 이 구조가 만들지 않은 기존 파일의 삭제나 통째 덮어쓰기(커밋된 파일, `out/`·`data/`의 기존 결과·가중치·캐시 포함), 이 구조가 만들지 않은 Colab 세션 정리, Kaggle 대회 제출. 이 실험에서는 어느 것도 하지 않는다. 필요해 보이면 S2에게 `ask`로 올린다.
+## 승인 규칙 (2026-11-29 사용자 최종 지시, PROTOCOL.md '승인' 절)
+- 사용자 승인이 필요한 일은 기존 파일 삭제(이 구조가 만들지 않은 파일을 지우거나 통째로 덮어쓰기, `out/`·`data/`의 기존 결과·캐시 포함) 하나뿐이다. 이 실험에서는 하지 않는다. 필요해 보이면 S2에게 `ask`로 올린다.
+- CPU·GPU 작업은 승인 없이 한다. Kaggle 제출은 S1이 정한다(이 실험은 제출하지 않는다). 모르는 Colab 세션은 건드리지 않는다.
+- expq 데몬이 멈춘 것 같으면 직접 띄우지 말고 S2에게 escalation으로 보고한다.
 
 ## 보고
 - 중간 보고는 필요 없다. 질문은 `ORCA orchestration ask`, 막히면 `send --type escalation`.
