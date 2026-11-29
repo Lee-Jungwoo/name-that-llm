@@ -42,6 +42,7 @@ AUTH_ERR_RE = re.compile(r"Authentication required|Invalid credentials|status co
                          r"Permission 'kernels\.get' was denied")
 MAX_DEFER = 12
 REMAINING_RE = re.compile(r"Remaining today:\s*(\d+)")
+SUBMIT_REF_RE = re.compile(r"Submission ref:\s*\d+", re.I)
 
 WRAP = (
     'ef=$1; root=$2; shift 2; '
@@ -399,7 +400,7 @@ def newest_mtime(p):
     return m
 
 
-def judge(cfg, job, exit_code, logs, extra_reasons=(), offsets=None):
+def judge(cfg, job, exit_code, logs, extra_reasons=(), offsets=None, check_mtime=True):
     info = scan_logs(logs, job.get("done_marker"), job.get("fail_marker"), offsets)
     reasons = list(extra_reasons)
     if exit_code is None:
@@ -417,7 +418,7 @@ def judge(cfg, job, exit_code, logs, extra_reasons=(), offsets=None):
         m = newest_mtime(cfg.path(o))
         if m is None:
             reasons.append(f"산출물 없음: {o}")
-        elif m < start:
+        elif check_mtime and m < start:
             reasons.append(f"산출물이 실행 전 파일입니다 (mtime이 시작보다 이전): {o}")
     info["ok"] = not reasons
     info["reason"] = "; ".join(reasons)
@@ -921,12 +922,14 @@ class Queue:
             self.log(f"{job['job_id']} output 다운로드 인증/권한 실패 ({job['output_errors']}회), 다시 시도합니다")
             return
         job["ended_at"] = now_ts()
-        logs = [self.cfg.path(job["log"])] + [p for p in sorted(dl.glob("*.log"))
-                                              if p.stat().st_mtime >= job["started_at"]]
+        # download_dir는 시작 때 비어 있어야 했으므로 안의 파일은 모두 이번 실행분입니다.
+        # kaggle kernels output은 파일 시각을 서버 쪽 시각으로 두므로 mtime으로 거르지 않습니다.
+        logs = [self.cfg.path(job["log"])] + sorted(dl.glob("*.log"))
         extra = []
         if st != "complete":
             extra.append(f"커널 상태: {st}")
-        info = judge(self.cfg, job, 0 if rc2 == 0 else rc2, logs, extra, [job.get("log_offset", 0)])
+        info = judge(self.cfg, job, 0 if rc2 == 0 else rc2, logs, extra, [job.get("log_offset", 0)],
+                     check_mtime=False)
         if rc2 != 0 and info["ok"] is False:
             info["reason"] = "kernels output 다운로드 실패; " + info["reason"]
         self.apply_result(job, info)
@@ -956,9 +959,12 @@ class Queue:
         self.state["submits"].append(now_ts())
         job["ended_at"] = now_ts()
         job["exit_code"] = rc
-        ok = rc == 0 and "successfully submitted" in out.lower()
-        reason = "" if ok else (f"제출 실패 (종료 코드 {rc})" if rc != 0 else "출력에 'Successfully submitted'가 없습니다")
-        done_line = next((l for l in out.splitlines() if "successfully submitted" in l.lower()), None)
+        # kaggle CLI 판에 따라 'Successfully submitted ...' 또는 'Submission ref: <번호>'를 찍습니다.
+        done_line = next((l for l in out.splitlines()
+                          if "successfully submitted" in l.lower() or SUBMIT_REF_RE.search(l)), None)
+        ok = rc == 0 and done_line is not None
+        reason = "" if ok else (f"제출 실패 (종료 코드 {rc})" if rc != 0 else
+                                "출력에 'Successfully submitted'나 'Submission ref:'가 없습니다")
         job["submit_detail"] = detail
         self.notify(job, "running", f"Kaggle 제출을 실행했습니다 (S1 결정 확인됨).\n{detail}")
         self.apply_result(job, {"ok": ok, "reason": reason, "max_rss_kb": None, "done_line": done_line,

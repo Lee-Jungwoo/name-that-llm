@@ -20,8 +20,11 @@ case "$1 $2" in
   "kernels status") echo "x has status \"KernelWorkerStatus.${FAKE_STATUS:-COMPLETE}\"" ;;
   "kernels output")
     d=""; while [ $# -gt 0 ]; do [ "$1" = "-p" ] && d="$2"; shift; done
-    mkdir -p "$d"; echo "ALL DONE" > "$d/k.log"; echo r > "$d/result.txt" ;;
-  "competitions submit") echo "Successfully submitted to Name that LLM"; echo "Submission ref: 123" ;;
+    mkdir -p "$d"; echo "ALL DONE" > "$d/k.log"; echo r > "$d/result.txt"
+    if [ -n "$FAKE_OLD_MTIME" ]; then touch -d "2020-01-01" "$d/k.log" "$d/result.txt"; fi ;;
+  "competitions submit")
+    if [ -n "$FAKE_SUBMIT_REF_ONLY" ]; then echo "Submission ref: 59100395"; echo "4 submissions remaining today.";
+    else echo "Successfully submitted to Name that LLM"; echo "Submission ref: 123"; fi ;;
   "competitions submission-limits") echo "Submissions today: 0"; echo "Lifetime submissions: 9"; echo "Remaining today: ${FAKE_REMAINING:-5}" ;;
 esac
 '''
@@ -44,6 +47,8 @@ class Base(unittest.TestCase):
         os.environ.pop("FAKE_STATUS", None)
         os.environ.pop("FAKE_AUTH_FAIL", None)
         os.environ.pop("FAKE_REMAINING", None)
+        os.environ.pop("FAKE_OLD_MTIME", None)
+        os.environ.pop("FAKE_SUBMIT_REF_ONLY", None)
         self.cfg = expq.Config(state_dir=str(self.state), repo_root=str(self.root),
                                notify_file=str(self.notify), kaggle=str(self.kaggle),
                                meminfo=str(self.meminfo), kaggle_poll=0, notify_backoff=0)
@@ -186,6 +191,25 @@ class TestSubmitGate(Base):
         self.assertIn("kernels push", calls)
         self.assertIn("kernels output me/slug", calls)
         self.assertNotIn("competitions submit", calls)
+
+    def test_kernel_output_with_server_mtime_is_done(self):
+        # kaggle kernels output은 파일 시각을 서버 시각(실행 전)으로 둔다. 그래도 done이어야 한다.
+        os.environ["FAKE_OLD_MTIME"] = "1"
+        kd = self.kdir()
+        jid = self.drop(kind="kaggle_kernel", kernel_dir=kd, download_dir="out_old", cmd=None, log=None,
+                        outputs=["out_old/result.txt"], done_marker="ALL DONE", est_mem_gb=None, est_cores=None)
+        self.assertTrue(self.wait(lambda: self.status(jid) in ("done", "failed")))
+        self.assertEqual(self.status(jid), "done", self.q.jobs[jid].get("reason"))
+
+    def test_submit_ref_only_output_is_done(self):
+        # 새 kaggle CLI는 'Successfully submitted' 없이 'Submission ref: <번호>'만 찍는다.
+        os.environ["FAKE_SUBMIT_REF_ONLY"] = "1"
+        jid = self.drop(kind="kaggle_submit", s1_decision=True, competition="name-that-llm",
+                        kernel="me/slug", kernel_version=1, file="submission.parquet", message="m",
+                        cmd=None, log=None, est_mem_gb=None, est_cores=None)
+        self.assertTrue(self.wait(lambda: self.status(jid) in ("done", "failed")))
+        self.assertEqual(self.status(jid), "done", self.q.jobs[jid].get("reason"))
+        self.assertIn("Submission ref: 59100395", self.q.jobs[jid].get("done_line") or "")
 
     def test_kernel_error_status_fails(self):
         os.environ["FAKE_STATUS"] = "ERROR"
