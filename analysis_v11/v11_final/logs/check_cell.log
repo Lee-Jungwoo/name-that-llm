@@ -1,0 +1,51 @@
+===== expq v11_final_check 시작 2026-11-30 08:26:50 =====
+== v11 check_cell 시작 2026. 11. 30. (월) 08:26:50 KST
+노트북 name_that_llm_v11.ipynb: 셀 30(중심화), 32(Sinkhorn), 34(제출). CFG center_gamma=G2, cluster_distance=0.9, sinkhorn rho/iters/damping/min_rows=0.35/10/0.5/200
+셀 30에 gamma_cell.py가 글자 그대로 있음: True
+
+[m18] 2699행
+  center_gamma=G2 (노트북 기본값): sim_h6 G2와 예측 완전히 같음 True (달라진 지문 0개) | 군집 라벨 같음 True | BA 노트북 0.669754, sim_runs.csv ba_G2 0.669754 -> 통과
+    셀 출력: 테스트 묶음 197개, 중심화 대상 지문 2569개 / 2699개 | 중심화 강도 γ(n_c) = G2 / 테스트에 적용: 예측이 바뀐 지문 105개 / 2699개 | 클래스별 예측 수 최소 76 / 최대 210
+  center_gamma=const: v10 BASE (H1 base_lp)와 예측 완전히 같음 True (달라진 지문 0개) | 군집 라벨 같음 True | BA 노트북 0.658643, sim_runs.csv ba_BASE 0.658643 -> 통과
+    셀 출력: 테스트 묶음 197개, 중심화 대상 지문 2569개 / 2699개 | 중심화 강도 γ(n_c) = const / 테스트에 적용: 예측이 바뀐 지문 61개 / 2699개 | 클래스별 예측 수 최소 87 / 최대 181
+  center_gamma=G1: sim_h6 G1와 예측 완전히 같음 True (달라진 지문 0개) | 군집 라벨 같음 True | BA 노트북 0.659016, sim_runs.csv ba_G1 0.659016 -> 통과
+    셀 출력: 테스트 묶음 197개, 중심화 대상 지문 2569개 / 2699개 | 중심화 강도 γ(n_c) = G1 / 테스트에 적용: 예측이 바뀐 지문 52개 / 2699개 | 클래스별 예측 수 최소 89 / 최대 182
+
+[m6 seed 0] 900행
+  center_gamma=G2 (노트북 기본값): sim_h6 G2와 예측 완전히 같음 True (달라진 지문 0개) | 군집 라벨 같음 True | BA 노트북 0.663395, sim_runs.csv ba_G2 0.663395 -> 통과
+    셀 출력: 테스트 묶음 174개, 중심화 대상 지문 878개 / 900개 | 중심화 강도 γ(n_c) = G2 / 테스트에 적용: 예측이 바뀐 지문 22개 / 900개 | 클래스별 예측 수 최소 29 / 최대 62
+  center_gamma=const: v10 BASE (H1 base_lp)와 예측 완전히 같음 True (달라진 지문 0개) | 군집 라벨 같음 True | BA 노트북 0.663583, sim_runs.csv ba_BASE 0.663583 -> 통과
+    셀 출력: 테스트 묶음 174개, 중심화 대상 지문 878개 / 900개 | 중심화 강도 γ(n_c) = const / 테스트에 적용: 예측이 바뀐 지문 24개 / 900개 | 클래스별 예측 수 최소 29 / 최대 62
+  center_gamma=G1: sim_h6 G1와 예측 완전히 같음 True (달라진 지문 0개) | 군집 라벨 같음 True | BA 노트북 0.669135, sim_runs.csv ba_G1 0.669135 -> 통과
+    셀 출력: 테스트 묶음 174개, 중심화 대상 지문 878개 / 900개 | 중심화 강도 γ(n_c) = G1 / 테스트에 적용: 예측이 바뀐 지문 25개 / 900개 | 클래스별 예측 수 최소 30 / 최대 61
+
+test 0행: 통과, final_lp (0, 18) | 테스트 묶음 0개, 중심화 대상 지문 0개 / 0개 | 중심화 강도 γ(n_c) = G2 / 테스트 지문 0개 < 200개라 테스트에는 적용하지 않습니다.
+test 1행: 통과, final_lp (1, 18) | 테스트 묶음 1개, 중심화 대상 지문 0개 / 1개 | 중심화 강도 γ(n_c) = G2 / 테스트 지문 1개 < 200개라 테스트에는 적용하지 않습니다.
+test 2행: 통과, final_lp (2, 18) | 테스트 묶음 2개, 중심화 대상 지문 0개 / 2개 | 중심화 강도 γ(n_c) = G2 / 테스트 지문 2개 < 200개라 테스트에는 적용하지 않습니다.
+test 3행: 통과, final_lp (3, 18) | 테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2 / 테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+test 5행: 통과, final_lp (5, 18) | 테스트 묶음 4개, 중심화 대상 지문 2개 / 5개 | 중심화 강도 γ(n_c) = G2 / 테스트 지문 5개 < 200개라 테스트에는 적용하지 않습니다.
+check_cell 결과: 모두 같음
+== v11 check_cell 끝 2026. 11. 30. (월) 08:29:05 KST
+	Command being timed: "bash -c bash analysis_v11/v11_final/run_check.sh"
+	User time (seconds): 139.12
+	System time (seconds): 0.43
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:14.82
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 792380
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 106530
+	Voluntary context switches: 24
+	Involuntary context switches: 3438
+	Swaps: 0
+	File system inputs: 200
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

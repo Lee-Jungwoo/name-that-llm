@@ -1,0 +1,35 @@
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/name_that_llm_v11.ipynb | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v11/v11_final/kernel/name-that-llm-v11.ipynb
+셀 8이 H6 커널 노트북 셀 8과 글자 그대로 같음: True
+셀 30이 H6 커널 노트북 셀 30과 글자 그대로 같음: True
+
+== v11-H4 커널 노트북 대비 코드 셀 diff
+-- 셀 8
+@@ -76 +76,2 @@
+-    center_strength=0.5,
++    center_strength=0.5,         # v11-H6에서는 쓰지 않음 (center_gamma="const"가 이 값 0.5와 같음)
++    center_gamma="G2",           # v11-H6: 중심화 강도 γ(n_c). "const" 0.5 (v10) / "G1" 0.5·(n−1)/n / "G2" 0.5 + 0.5·(n−2)/16 (analysis_v11/H6_gamma_nc/design.md)
+-- 셀 30
+@@ -9 +9,9 @@
+-def center_by_cluster(lp, clusters, strength):
++# v11-H6: 묶음 크기 n_c에 따른 중심화 강도 γ(n_c) (analysis_v11/H6_gamma_nc/gamma_cell.py 그대로)
++GAMMA_FNS = {
++    "const": lambda n: 0.5,                          # v10 (CFG center_strength 0.5와 같음)
++    "G1": lambda n: 0.5 * (n - 1) / n,               # 리포트 §6.1·§8-5
++    "G2": lambda n: 0.5 + 0.5 * (n - 2) / 16,        # n = 2에서 0.5, n = 18에서 1.0
++}
++
++
++def center_by_cluster_gamma(lp, clusters, gamma_fn, min_size=2, max_size=18):
+@@ -13,2 +21,3 @@
+-        if 2 <= len(idx) <= 18:
+-            out[idx] = lp[idx] - strength * lp[idx].mean(0)
++        n = len(idx)
++        if min_size <= n <= max_size:
++            out[idx] = lp[idx] - gamma_fn(n) * lp[idx].mean(0)
+@@ -22,2 +31,3 @@
+-    print(f"테스트 묶음 {len(sizes)}개, 중심화 대상 지문 {sizes[(sizes >= 2) & (sizes <= 18)].sum()}개 / {len(test)}개")
+-    final_lp = center_by_cluster(test_lp, clusters, CFG["center_strength"])
++    print(f"테스트 묶음 {len(sizes)}개, 중심화 대상 지문 {sizes[(sizes >= 2) & (sizes <= 18)].sum()}개 / {len(test)}개"
++          f" | 중심화 강도 γ(n_c) = {CFG['center_gamma']}")
++    final_lp = center_by_cluster_gamma(test_lp, clusters, GAMMA_FNS[CFG["center_gamma"]])
+== 바뀐 코드 셀 [8, 30], 코드에서 바뀐 줄 23개(+/- 합), 바뀐 마크다운 셀 [0], 셀 수 36 -> 36
