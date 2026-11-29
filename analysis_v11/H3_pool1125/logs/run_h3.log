@@ -1,0 +1,51 @@
+===== expq v11_h3_run_h3 시작 2026-11-29 20:04:51 =====
+### 2026-11-29 20:04:51 H3 시작 (commit f69a83a)
+### 2026-11-29 20:04:51 입력 폴더와 풀 md5 확인
+10d1c13b5a9f9a8c3c2cf64a1d4508b8  data/open-pool/ntl_open_pool.parquet
+d140c8c1e601546782c56bc89be4ed9a  out/pool_new_20261125/ntl_open_pool.parquet
+입력 폴더 out/v11_H3/input_1118: 풀 파일 1개 out/v11_H3/input_1118/open-pool/ntl_open_pool.parquet -> data/open-pool/ntl_open_pool.parquet, md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 일치
+입력 폴더 out/v11_H3/input_1125: 풀 파일 1개 out/v11_H3/input_1125/open-pool/ntl_open_pool.parquet -> out/pool_new_20261125/ntl_open_pool.parquet, md5 d140c8c1e601546782c56bc89be4ed9a 일치
+### 2026-11-29 20:04:54 작은 확인: 감싼 노트북 셀로 다시 뽑은 A0 표본이 out/pool/cache_n5000과 같은가
+A0 meta.json: 행 88,107 (기대 88,107: True), 라벨별 수가 y_pool과 같은가: True
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+시드 0: 노트북 셀로 뽑은 표본 88,107행, 라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+시드 1: 노트북 셀로 뽑은 표본 88,107행, 라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+  시드 0 (노트북 셀): 다시 뽑은 표본 88,107행이 out/pool/cache_n5000의 표본과 같은가: True
+  diag의 재추출: 필터 뒤 풀이 노트북과 같은가 True, 표본이 같은가 (시드 0, 1) [True, True]
+  시드 0과 시드 1 표본의 겹치는 지문 47,667개 / 88,107행
+check 통과
+### 2026-11-29 20:05:38 군 A1 prepare (판 1118)
+군 A1: 판 1118, 추출 시드 1, 풀 out/v11_H3/input_1118/open-pool/ntl_open_pool.parquet md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8
+건너뜀: prepare n=5000 (약 88,107행)의 예상 최대 메모리 6.0GB + 여유 3GB > 남은 메모리 7.4GB
+### 2026-11-29 20:05:40 H3 실패 (줄 31, 종료 코드 3)
+Command exited with non-zero status 3
+	Command being timed: "bash -c bash analysis_v11/H3_pool1125/run_h3.sh"
+	User time (seconds): 43.21
+	System time (seconds): 3.80
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:48.40
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1962120
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 14
+	Minor (reclaiming a frame) page faults: 916854
+	Voluntary context switches: 193
+	Involuntary context switches: 5286
+	Swaps: 0
+	File system inputs: 37728
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 3
