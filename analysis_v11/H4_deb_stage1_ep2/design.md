@@ -136,3 +136,19 @@ n-gram(v8), LoRA(v9) 로짓은 모든 비교에서 `analysis_v10/oof_v10.npz`의
 - 설계(S2): `analysis_v11/H4_deb_stage1_ep2/design.md`, S3 스펙 `spec_S3.md`.
 - 코드·로그(S3): `analysis_v11/H4_deb_stage1_ep2/` (`make_v11_H4.py`, `colab/`, `h4_eval.py`, `logs/`). 노트북 `name_that_llm_v11_H4.ipynb`.
 - 산출물(git 제외): `out/v11/H4/`.
+
+## 7. LB 탐색 제출 (S1 결정, 2026-11-30, 제출 전에 씀)
+
+H4 판정은 **보류 그대로**입니다(4.2절). S1이 LB 탐색 제출을 한 번 하기로 정했습니다.
+
+- 커널: H4 DeBERTa 가중치(`out/v11/H4/ntl_deb_v11h4_full.pt`, md5 `59f93430…`)만 바꾼 v10 커널. 추론만. LoRA v9, n-gram v8, `blend3`, `gate_alpha`, 점수 중심화 γ 0.5, Sinkhorn은 v10 그대로(H6 G2 넣지 않음). 요소 하나만 바꾸기 위함.
+- 실행: 비공개 데이터셋 + 비공개 커널, expq `kaggle_kernel`(timeout_h 8), 확인 뒤 expq `kaggle_submit`(`s1_decision: true`, 메시지 "v11 H4 DeBERTa Stage 1b (S1 결정)").
+- 커널 점검: 커널 로그의 DeBERTa OOF BA 0.5972, 게이트 뒤 OOF BA 0.6420이 로컬 평가(`logs/h4_eval.log`)와 같아야 함(±0.0005).
+
+LB 해석 기준 (S1이 제출 전에 정함, v10 Public LB 0.608 기준):
+
+| Public LB | 해석 |
+|---|---|
+| ≥ 0.612 | 이득 확인. H4 DeBERTa를 v11 후보로 |
+| 0.604 ~ 0.611 | 차이 없음 |
+| ≤ 0.603 | 해로움 |
