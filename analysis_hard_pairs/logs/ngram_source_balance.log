@@ -1,0 +1,46 @@
+### 2026-11-29 16:42:08 시작 (commit 3593114)
+### 2026-11-29 16:42:08 풀 확인: data/open-pool/ntl_open_pool.parquet md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8
+### 2026-11-29 16:42:08 기준선 OOF 있음: out/pool/ngram_oof_n5000_bal.npz (실험 8, OOF BA 0.5012)
+### 2026-11-29 16:42:08 prepare 5000src
+prepare n=5000: 약 88,107행, 예상 최대 메모리 6.0GB, 남은 메모리 14.0GB
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+출처 균형: 세 모델이 모두 있는 출처 10개, 출처별 라벨당 행 수 {'abdullah1afify/ntl-generations': 786, 'arxitekton/ntl-claude-gen-v1': 827, 'drjcfmd/ntl-generated-v2': 1015, 'earthmaker/ntl-own-prompt-generations': 12, 'elliotthankinson/ntl-exact-gens-v3': 1393, 'lxdlxdlxd/ntl-synth-generations-v1': 261, 'michaelsemenoff/ntl-own-extra-v1': 145, 'michaelsemenoff/ntl-pool-v3': 541, 'nuridudak/ntl-130k-clean-passages': 7, 'zeminglii/ntl-own-exact-route-generations': 8}, 라벨당 {'claude-fable-5': 4995, 'glm-5.3': 4995, 'glm-5.3-flash': 4995}
+특성 수: 494119 | 5.2분
+문체 피처 27개, alpha=0.2 | 5.9분
+prepare n=5000src: 풀 표본 88,092행 (라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 4995, 5000, 5000, 5000, 5000, 4566, 4995, 4995, 5000]), 특성 494,119개, 풀 행렬 nnz 191M | match_weight 평균 1.398 중앙값 1.161 | train 대 표본 AUC 0.712, 라벨 평균 거리 0.140 (최대 0.183) | 6.2분, 최대 메모리 5.5GB
+### 2026-11-29 16:48:20 fit n5000src_bal
+fit n5000src_bal: 풀 88,092행, train 가중치 12.00, 라벨 균형 가중치 True | 예상 최대 메모리 6.7GB, 남은 메모리 14.4GB
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+n5000src_bal: n-gram OOF BA 0.5016 (fold별 [0.48, 0.535, 0.502, 0.504, 0.487]) | train 가중치 몫 0.269 | liblinear 반복 수 [31, 32, 31, 31, 31] | fit 22.7분 (fold당 4.5분), 전체 23.4분, 최대 메모리 6.4GB
+### 2026-11-29 17:11:46 평가
+== 1. n-gram 단독 (argmax)
+                          OOF BA | claude-fable-5 recall/예측 수 | glm-5.3 recall/예측 수 | glm-5.3-flash recall/예측 수 | 쌍 AUC claude-fable-5 · glm-5.3, claude-fable-5 · glm-5.3-flash, glm-5.3 · glm-5.3-flash
+  커널 n-gram (v8)          0.5016 | 0.215 / 111 | 0.200 / 105 | 0.247 / 126 | 0.626, 0.613, 0.597
+  n5000_bal               0.5012 | 0.215 / 109 | 0.200 / 106 | 0.247 / 124 | 0.626, 0.613, 0.597
+  n5000src_bal            0.5016 | 0.201 / 111 | 0.213 /  97 | 0.240 / 113 | 0.631, 0.617, 0.573
+  로컬 기준선과 커널 n-gram의 argmax가 다른 지문: 10개
+  출처 균형 − 기준선 (n-gram 단독 BA): +0.0004 [-0.0081, +0.0096] P>0 0.51
+  출처 균형 − 기준선 (세 라벨 평균 recall): -0.0023
+
+== 2. v10 블렌드 + 회사 게이트에서 n-gram OOF만 바꿈
+                             블렌드    게이트 뒤 | 세 라벨 recall (게이트 뒤) | 세 라벨 안 BA 손실 | 최종 쌍 AUC claude-fable-5 · glm-5.3, claude-fable-5 · glm-5.3-flash, glm-5.3 · glm-5.3-flash
+  커널 n-gram (v8)          0.6320   0.6387 | 0.376 / 0.240 / 0.473 | 0.0653 | 0.633, 0.688, 0.627
+  n5000_bal               0.6320   0.6390 | 0.376 / 0.247 / 0.473 | 0.0649 | 0.634, 0.688, 0.627
+  n5000src_bal            0.6279   0.6357 | 0.376 / 0.227 / 0.460 | 0.0683 | 0.637, 0.693, 0.600
+  출처 균형 − 기준선 (게이트 뒤 BA): -0.0033 [-0.0085, +0.0019] P>0 0.09
+  게이트 뒤 예측이 바뀐 지문 81개 | 고침 17, 망침 26 | 바뀐 지문 중 정답이 세 라벨인 것 56개
+  라벨별 recall 변화 (게이트 뒤, |변화| ≥ 0.01):
+    gpt-6-astra              -0.013
+    claude-opus-5            -0.013
+    glm-5.3                  -0.020
+    glm-5.3-flash            -0.013
+### 2026-11-29 17:12:01 끝

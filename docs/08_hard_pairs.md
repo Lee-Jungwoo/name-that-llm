@@ -8,7 +8,7 @@ v9가 바꾸는 것은 LoRA 분기뿐이므로, 그 밖의 부분이 같은 v8 O
 2. **이 네 쌍에서 v8이 틀린 지문은 길이로 많이 설명됩니다.** v8은 glm-5.3 지문이 짧으면 맞히고(평균 98.5단어) 길면 flash나 fable-5로 보냅니다(148단어, 135단어). gemini-3.7-flash는 길면 맞히고(142.8단어) 짧으면 3.8-flash로 보냅니다(98.3단어). 그런데 같은 프롬프트로 짝지으면 두 모델의 길이 차이는 작습니다. v8은 실제로는 약한 길이 신호에 기대고 있고, 길이가 반대로 나온 지문에서 틀립니다(추정).
 3. **나머지 네 쌍은 경향은 뚜렷하지만 지문마다 겹칩니다.** kimi-k3는 em dash를 쓰고(train 지문의 52%, gpt-5.5는 13%) gpt-5.6-terra는 `rather than`과 `small`을 씁니다. v8이 틀린 지문은 대개 **자기 모델의 표지가 빠졌거나 상대 모델의 표지가 들어간 지문**입니다. 예를 들어 gpt-5.5로 틀린 kimi-k3 지문에는 em dash가 9%에만 있습니다(맞힌 kimi-k3 지문은 56%).
 
-**v10 OOF로 다시 본 결과(5장).** v9(LoRA)와 v10(DeBERTa)이 Stage 1을 풀 전체로 늘려 게이트 뒤 OOF BA가 0.6023 → 0.6387로 올랐지만, **위 네 쌍의 쌍 AUC는 오르지 않았습니다**(v8 0.65~0.70 → v10 0.63~0.69). 오른 몫은 원래 갈리던 쌍에서 나왔고, fable-5 · GLM 세 라벨 안의 오답이 BA 손실에서 차지하는 비율은 15%에서 18%로 커졌습니다. 길이 의존(2번)도 v10에 그대로 남아 있습니다. 풀로 보면 네 쌍은 두 종류입니다. glm-5.3 · glm-5.3-flash는 풀 안에서도 AUC 0.59라 지문만으로는 거의 갈리지 않습니다. gemini-3.7 · 3.8과 fable-5 · GLM은 풀에서 0.70~0.73으로 갈리지만, 그 일부는 두 모델이 서로 다른 출처(`source_dataset`)에서 온 데서 생긴 차이입니다. 출처만으로 AUC가 0.87~0.94이고, 같은 출처 안에서 재면 0.61~0.64로 train 값과 비슷합니다.
+**v10 OOF로 다시 본 결과(5장).** v9(LoRA)와 v10(DeBERTa)이 Stage 1을 풀 전체로 늘려 게이트 뒤 OOF BA가 0.6023 → 0.6387로 올랐지만, **위 네 쌍의 쌍 AUC는 오르지 않았습니다**(v8 0.65~0.70 → v10 0.63~0.69). 오른 몫은 원래 갈리던 쌍에서 나왔고, fable-5 · GLM 세 라벨 안의 오답이 BA 손실에서 차지하는 비율은 15%에서 18%로 커졌습니다. 길이 의존(2번)도 v10에 그대로 남아 있습니다. 풀로 보면 네 쌍은 두 종류입니다. glm-5.3 · glm-5.3-flash는 풀 안에서도 AUC 0.59라 지문만으로는 거의 갈리지 않습니다. gemini-3.7 · 3.8과 fable-5 · GLM은 풀에서 0.70~0.73으로 갈리지만, 그 일부는 두 모델이 서로 다른 출처(`source_dataset`)에서 온 데서 생긴 차이입니다. 출처만으로 AUC가 0.87~0.94이고, 같은 출처 안에서 재면 0.61~0.64로 train 값과 비슷합니다. n-gram 분기의 풀 표본에서 fable-5 · GLM 세 라벨만 출처 균형 표본으로 바꿔 봤지만 나아지지 않았습니다(5.6절). 게이트 뒤 OOF BA가 0.6390에서 0.6357로 0.0033 내렸고(프롬프트 단위 bootstrap 95% 구간 [−0.0085, +0.0019]), 세 라벨 안 BA 손실은 0.0649에서 0.0683으로 늘었습니다.
 
 > [!NOTE]
 > **기준**
@@ -348,12 +348,72 @@ BA 손실(= 1 − BA, 라벨별 오답률의 평균)을 나누면 다음과 같�
 
 ### 5.5 다음에 할 수 있는 것
 
-아래는 제안이고, 아직 실험하지 않았습니다.
+아래는 v10 분석 직후에 적은 제안입니다. 세 번째 항목(n-gram 분기의 출처 균형 표본)은 5.6절에서 실험했고 효과가 없었습니다. 나머지는 아직 실험하지 않았습니다.
 
 - **같은 풀을 더 쓰는 방향은 이 네 쌍을 풀지 못합니다.** 풀 전체로 늘린 v9·v10에서 오른 것은 원래 갈리던 쌍이었습니다. Stage 1을 더 학습하거나 백본을 키우는 것도 같은 결과일 가능성이 큽니다(추정).
 - **glm-5.3 · glm-5.3-flash는 바닥에 가깝다고 보고 둡니다**(추정). 이 쌍의 BA 손실(v10에서 상호 오답 64개, 약 0.024)은 남은 손실의 7%입니다.
 - **fable-5 · GLM은 출처 균형 표본을 비용이 작은 n-gram 분기에서 먼저 시험합니다.** 5.4절에서 유일하게 오른 쌍이 fable-5 · glm-5.3이었습니다. n-gram 분기의 풀 표본에서 claude-fable-5 · glm-5.3 · glm-5.3-flash만 공유 출처 + 출처 안 균형으로 바꾸고, CPU에서 OOF를 비교합니다. 오르면 LoRA·DeBERTa Stage 1에도 같은 표본 규칙을 씁니다. 지문을 버리지 않고 출처 × 라벨 가중치로 같은 효과를 내는 방법도 함께 비교할 수 있습니다.
 - **길이 의존은 남아 있지만 손댈 방법이 마땅치 않습니다.** 풀에서는 같은 프롬프트의 두 지문 길이가 거의 같은데 train에서만 차이가 있으므로(2.1절), 길이를 지워서 학습하면 train에서 쓰이는 신호도 지워질 수 있습니다(추정).
+
+### 5.6 n-gram 출처 균형 실험: 효과 없음
+
+5.5절의 세 번째 제안을 해 봤습니다. 결과는 **효과 없음**이고, 오히려 조금 나빠졌습니다. 미리 정한 기준 세 개를 하나도 넘지 못했습니다.
+
+**무엇을 바꿨나.** 기준선은 `n5000_bal`입니다. v8 n-gram과 설정이 같습니다(풀에서 라벨당 최대 5,000행, 라벨 균형 가중치). 비교 대상 `n5000src_bal`은 기준선 표본에서 claude-fable-5 · glm-5.3 · glm-5.3-flash 행만 바꿨습니다.
+- 세 모델이 모두 있는 출처 10개(전체 23개 중)만 씁니다.
+- 출처마다 세 라벨의 행 수를 그 출처에서 가장 적은 라벨의 수에 맞춥니다. 이 합이 라벨당 6,108행이라, 출처마다 같은 비율로 줄여 라벨당 4,995행으로 맞췄습니다.
+- 출처 안에서는 `match_weight`에 비례해 비복원 추출합니다.
+- 나머지 15개 라벨의 행은 기준선과 같습니다.
+
+풀은 v8~v10 커널과 같은 11/18 고정판입니다(231,036행, md5 `10d1c13b…`). n-gram OOF를 다시 학습하는 데 23.4분, 최대 메모리 6.4GB가 들었습니다(서버 4코어, CPU). 평가는 v10 블렌드(LoRA 0.6 / DeBERTa 0.2 / n-gram 0.2) + 회사 게이트에서 n-gram OOF만 바꿔서 했습니다. 차이 구간은 프롬프트 150개 단위 paired bootstrap 1,000회의 95% 구간입니다.
+
+**판단 기준과 결과**
+
+| 기준 (미리 정함) | 결과 | 충족 |
+|---|---|:-:|
+| 게이트 뒤 OOF BA 차이(출처 균형 − 기준선) > 0 | −0.0033 [−0.0085, +0.0019] | ✗ |
+| bootstrap P(차이 > 0) ≥ 0.9 | 0.09 | ✗ |
+| 세 라벨 안 BA 손실 감소 | 0.0649 → 0.0683 (+0.0034) | ✗ |
+
+"세 라벨 안 BA 손실"은 세 라벨끼리 서로 틀린 지문 몫입니다. 정답 i, 예측 j(i ≠ j, 둘 다 세 라벨 중 하나)인 지문 수를 정답 i의 지문 수로 나눠 모두 더하고, 18로 나눈 값입니다. BA에서 이 몫만큼 깎입니다.
+
+**n-gram 단독 (argmax)**
+
+"쌍 AUC"는 두 라벨의 지문만 놓고 로짓 차 s(A) − s(B)로 줄 세운 AUC입니다.
+
+| | OOF BA | recall fable-5 / glm-5.3 / flash | 예측 수 fable-5 / glm-5.3 / flash | 쌍 AUC fable-5 · glm-5.3 | 쌍 AUC fable-5 · flash | 쌍 AUC glm-5.3 · flash |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| 커널 n-gram (v8) | 0.5016 | 0.215 / 0.200 / 0.247 | 111 / 105 / 126 | 0.626 | 0.613 | 0.597 |
+| 기준선 `n5000_bal` | 0.5012 | 0.215 / 0.200 / 0.247 | 109 / 106 / 124 | 0.626 | 0.613 | 0.597 |
+| 출처 균형 `n5000src_bal` | 0.5016 | 0.201 / 0.213 / 0.240 | 111 / 97 / 113 | 0.631 | 0.617 | **0.573** |
+
+- n-gram 단독 OOF BA 차이는 +0.0004 [−0.0081, +0.0096], P(차이 > 0) 0.51입니다. 잡음 수준입니다.
+- 세 라벨의 평균 recall은 −0.0023으로 거의 그대로입니다. fable-5는 −0.014, glm-5.3은 +0.013, flash는 −0.007입니다(지문 하나가 recall 0.0067).
+- fable-5와 GLM의 쌍 AUC는 조금 올랐습니다(+0.005, +0.004). glm-5.3 · flash는 0.597에서 0.573으로 내렸습니다(−0.024).
+
+**v10 블렌드 + 회사 게이트에서 n-gram만 바꿈**
+
+| | 블렌드 OOF BA | 게이트 뒤 OOF BA | 게이트 뒤 recall fable-5 / glm-5.3 / flash | 세 라벨 안 BA 손실 | 쌍 AUC fable-5 · glm-5.3 | 쌍 AUC fable-5 · flash | 쌍 AUC glm-5.3 · flash |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 커널 n-gram (v8) = v10 | 0.6320 | 0.6387 | 0.376 / 0.240 / 0.473 | 0.0653 | 0.633 | 0.688 | 0.627 |
+| 기준선 `n5000_bal` | 0.6320 | 0.6390 | 0.376 / 0.247 / 0.473 | 0.0649 | 0.634 | 0.688 | 0.627 |
+| 출처 균형 `n5000src_bal` | 0.6279 | 0.6357 | 0.376 / 0.227 / 0.460 | 0.0683 | 0.637 | 0.693 | **0.600** |
+
+- 여기서 쌍 AUC는 게이트 뒤 log p(A) − log p(B)로 줄 세운 값입니다.
+- 게이트 뒤 예측이 바뀐 지문은 81개입니다. 그중 17개를 고치고 26개를 망쳤습니다. 바뀐 81개 중 56개는 정답이 세 라벨 중 하나입니다.
+- 게이트 뒤 recall이 0.01 넘게 바뀐 라벨은 모두 내렸습니다. glm-5.3 −0.020, glm-5.3-flash −0.013, gpt-6-astra −0.013, claude-opus-5 −0.013입니다.
+- 로컬 기준선과 커널 n-gram은 argmax가 지문 10개에서 다르지만, 게이트 뒤 BA는 0.6390과 0.6387로 거의 같습니다. 비교는 같은 코드로 만든 로컬 기준선 `n5000_bal`과 했습니다.
+
+**읽는 법**
+- 노린 효과(fable-5와 GLM을 가르는 것)는 쌍 AUC로 +0.003~0.005만 나왔습니다. 대신 glm-5.3 · flash가 n-gram 단독 −0.024, 게이트 뒤 −0.027로 더 크게 나빠졌습니다. 전체로는 손해입니다.
+- glm-5.3 · flash가 나빠진 이유는 이렇게 봅니다(추정). 기준선에서 두 GLM은 15개 출처에 고루 섞여 있었고, 출처만으로 내는 AUC가 0.516이라 출처 교란이 없었습니다(5.4절). 출처 균형 표본은 세 모델이 모두 있는 10개 출처만 쓰고, 출처마다 행 수를 fable-5 쪽에 맞추므로 GLM 지문의 출처 구성이 좁아졌습니다. 라벨당 행 수는 5,000에서 4,995로 거의 그대로입니다.
+- 블렌드에서 n-gram 몫은 0.2뿐이지만, 이번에는 n-gram 단독에서도 BA와 세 라벨 recall이 잡음 수준이었습니다. "블렌드에 묻혀서 안 보인다"고 보기는 어렵습니다.
+- 5.4절의 TF-IDF 비교(fable-5 · glm-5.3 train AUC +0.059)는 두 라벨만 따로 학습한 이진 분류였습니다. 18라벨 n-gram 분기에서는 그만큼 나오지 않았습니다.
+- 그래서 **같은 표본 규칙을 LoRA·DeBERTa Stage 1에 쓰는 GPU 재학습은 하지 않는 쪽이 맞다**고 봅니다(추정). n-gram만 바꾼 v11 제출도 OOF가 낮아지므로 후보가 아닙니다.
+
+**남은 변형** (실험하지 않음)
+- 출처 균형을 fable-5 대 GLM에만 적용합니다. glm-5.3 · flash끼리는 기준선처럼 15개 출처를 모두 쓰게 둡니다. 이번에 잃은 몫이 glm-5.3 · flash에서 나왔기 때문입니다. 다만 얻은 몫(쌍 AUC +0.003~0.005)도 작아서 기대는 크지 않습니다(추정).
+- 행을 버리지 않고 출처 × 라벨 가중치로 출처 신호를 지우는 방법(5.5절)도 있습니다. 이 방법은 GLM 출처 다양성을 줄이지 않습니다.
 
 ## 6. 파일과 재현
 
@@ -368,6 +428,8 @@ python analysis_hard_pairs/hard_pairs.py <폴더>/ntl_open_pool.parquet > analys
 python analysis_hard_pairs/hard_pairs.py <폴더>/ntl_open_pool.parquet analysis_v10/oof_v10.npz > analysis_hard_pairs/logs/hard_pairs_v10.log
 # 5장의 나머지 (v8·v9·v10 OOF를 모두 읽음, CPU 약 15분)
 python analysis_hard_pairs/v10_followup.py <폴더>/ntl_open_pool.parquet > analysis_hard_pairs/logs/v10_followup.log
+# 5.6절 (풀을 data/open-pool/에 두고, CPU 약 30분, 최대 메모리 약 6.5GB)
+nohup bash analysis_hard_pairs/run_source_balance.sh > analysis_hard_pairs/logs/ngram_source_balance.log 2>&1 &
 ```
 
 - [analysis_hard_pairs/v10_followup.py](../analysis_hard_pairs/v10_followup.py): 5장의 BA 손실 분해, 분기별 예측 수, 쌍 AUC(v8~v10), 학습 없는 후처리, 묶음 전용 분류기, 풀 안·출처 점검, 출처 균형 비교를 계산합니다. 풀은 hard_pairs.py와 같은 211,219개에서 train 지문과 같은 지문을 뺀 것입니다(빠진 지문은 0개).
@@ -375,5 +437,9 @@ python analysis_hard_pairs/v10_followup.py <폴더>/ntl_open_pool.parquet > anal
 - [analysis_hard_pairs/logs/hard_pairs.log](../analysis_hard_pairs/logs/hard_pairs.log): 1~4장의 모든 수치(쌍마다 문체 상위 10개, 쪽마다 표지 12개, 분류기 계수, 틀린 지문 프로필, 같은 프롬프트 예시 지문)
 - [analysis_hard_pairs/logs/hard_pairs_v10.log](../analysis_hard_pairs/logs/hard_pairs_v10.log): 같은 계산을 v10 OOF로 한 것(5.2절). 로그 안의 "v8"이라는 이름표는 인자로 넣은 OOF(여기서는 v10)를 뜻합니다.
 - [analysis_hard_pairs/logs/v10_followup.log](../analysis_hard_pairs/logs/v10_followup.log): 5장의 나머지 수치
+- [analysis_hard_pairs/run_source_balance.sh](../analysis_hard_pairs/run_source_balance.sh): 5.6절 실험을 한 번에 돌립니다. 순서는 풀 md5 확인(11/18 고정판) → 기준선 OOF가 없으면 만들기 → [analysis_pool/pool_oof.py](../analysis_pool/pool_oof.py) `prepare 5000src` → `fit n5000src_bal` → 평가입니다. n-gram OOF는 `out/pool/ngram_oof_n5000src_bal.npz`에 저장되고, git에서는 빠집니다.
+- [analysis_hard_pairs/ngram_source_balance_eval.py](../analysis_hard_pairs/ngram_source_balance_eval.py): 5.6절의 평가입니다. n-gram 단독과 v10 블렌드·게이트 뒤의 BA, 세 라벨 recall, 쌍 AUC, 세 라벨 안 BA 손실, 프롬프트 단위 paired bootstrap을 계산합니다.
+- [analysis_hard_pairs/logs/ngram_source_balance.log](../analysis_hard_pairs/logs/ngram_source_balance.log): 5.6절 실행 전체 로그(표본 구성, 출처별 행 수, fit 시간·메모리)
+- [analysis_hard_pairs/logs/ngram_source_balance_eval.log](../analysis_hard_pairs/logs/ngram_source_balance_eval.log): 5.6절의 모든 수치
 - [analysis_hard_pairs/out/](../analysis_hard_pairs/out/): `pairs.csv`(쌍 요약), `stylo.csv`(문체 dz), `tokens.csv`(표지 DF와 짝 z). v10 OOF로 낸 것은 `pairs_oof_v10.csv`처럼 이름 뒤에 OOF 이름이 붙습니다.
 - 필요한 패키지: `pandas`, `pyarrow`, `scikit-learn`, `scipy`. 문체 피처는 [analysis_intra_org/features.py](../analysis_intra_org/features.py)의 `feats`를 그대로 씁니다.
