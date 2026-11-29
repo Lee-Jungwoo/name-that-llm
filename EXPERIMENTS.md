@@ -1333,6 +1333,24 @@ test의 프롬프트당 지문 수(m)가 18보다 작으면 군집이 작아지�
 - m3·m2에서는 크기 6 이상 군집이 거의 없어 cent 점수를 쓰는 지문이 7.5% / 0.6%뿐이고, 결과는 기준선과 거의 같습니다.
 - 반복별 값은 `out/v11/H2/sim/sim_runs.csv`(git 제외), 로그는 [analysis_v11/H2_centered_twins/sim/logs/sim_h2.log](analysis_v11/H2_centered_twins/sim/logs/sim_h2.log)입니다.
 
+### 추가: v11-H2 제출 후보 노트북 (실행·제출 안 함)
+
+- 노트북 [name_that_llm_v11_H2.ipynb](name_that_llm_v11_H2.ipynb)는 `make_v11_H2.py`로 v10에서 만들었습니다. n-gram 분기에 3-1 셀(`twins_cell.py`, Twins β 0.5)만 더했습니다. LoRA(v9)·DeBERTa(v10)는 추론만 하고, 블렌드·게이트·중심화·Sinkhorn은 v10 그대로입니다.
+- 비공개 커널 폴더는 [analysis_v11/H2_centered_twins/kernel/](analysis_v11/H2_centered_twins/kernel/)입니다(`blkbeansoymilk/name-that-llm-v11-h2`, `is_private: true`). 아직 push하지 않았습니다.
+- 노트북 셀을 로컬에서 그대로 돌린 점검(`logs/verify_full_r2.log`) 결과입니다.
+
+| 항목 | 노트북 대 실험 |
+|---|---|
+| raw n-gram OOF | 최대 차이 0, argmax 다른 행 0 / 2,699 |
+| cent OOF(군집) | 최대 차이 0, argmax 다른 행 0 / 2,699 |
+| Twins L_tw | 최대 차이 3.55e-15, argmax 다른 행 0 |
+| 게이트 뒤 OOF BA | 0.6401 (실험 0.6401) |
+| M3(Sinkhorn 없음) | 0.6624 (실험 0.6620). 게이트 전 블렌드의 float32 반올림 차이(최대 2.3e-6)가 게이트 LR에서 커진 것입니다 |
+| test 경로(가짜 test 540행) | 실험 코드와 최대 차이 0 |
+
+- 로컬 실행은 54.1분, 최대 RSS 8.25GB였습니다. Kaggle 실행은 약 50분으로 예상합니다(추정).
+- 첫 점검은 노트북 버그(3-1 셀이 블렌드 셀의 `best_temperature`를 먼저 씀)로 실패했고, 고친 뒤 다시 돌렸습니다.
+
 ## 실험 11-H3. n-gram 풀 표본을 11/25 판에서 (n-gram 분기만, CPU)
 
 > [!NOTE]
