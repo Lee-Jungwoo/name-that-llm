@@ -139,3 +139,5 @@ test(커널)에서도 같은 연산입니다(6장): 가짜 라벨은 test의 게
 - 코드: `analysis_v11/H8_pseudo_ngram/` (S3가 씀). 예비 확인 `pl_precheck.py`와 이 문서는 S2 파일입니다.
 - 로그: `analysis_v11/H8_pseudo_ngram/logs/`. 산출물(npz): `out/v11/H8/` (git 제외).
 - 결과 요약: `analysis_v11/H8_pseudo_ngram/result.md` (S3). 판정은 `EXPERIMENTS.md` "실험 11-H8" (S2).
+
+**보충 (2026-11-30, 결과를 보기 전, S3 질문 msg_68abbff6d66e에 대한 S2 답):** 3.3절 4번의 0.6586은 v10 커널 n-gram 경로(`gated(z["ng_logits"])` + `base_lp`)의 값입니다. 같은 후처리에 n-gram만 `n5000_bal`로 넣으면 M3 0.6579입니다(S3 실측, 같은 197묶음). 그래서 점검 4는 커널 경로 M3 = 0.6586으로 확인하고, M3 Δ의 BASE는 M2와 같은 `n5000_bal` 경로 0.6579를 씁니다. 커널 경로 기준 M3 Δ도 참고로 한 줄 적습니다. M3는 판정 밖이므로 5장 판정 기준은 바뀌지 않습니다.
