@@ -94,3 +94,33 @@
 - 상수 R100(γ 1.0)은 큰 묶음에서 G2와 비슷하지만, 작은 묶음(m3 −0.0314, m2 −0.0661)에서 크게 나빠집니다. R0(중심화 없음)은 모든 P 시나리오에서 −0.017 ~ −0.022입니다(m3 −0.0027). 중심화 자체는 필요합니다.
 - G1(리포트 권고, 작은 묶음에서 약하게)은 BASE와 거의 같습니다(달라진 지문 16~21개, 고침과 망침이 비슷).
 - S 시나리오 iid에서 G2는 −0.0084입니다. 프롬프트 안 라벨이 고르지 않은 경우(test 구조와 다름)에는 강한 중심화가 해롭다는 뜻으로 보입니다(추정). 판정에는 쓰지 않는 시나리오입니다.
+
+## 단계 B: 제출 후보 노트북과 비공개 커널 폴더 (S2 판정 G2 채택 뒤)
+
+S2가 설계 4장 규칙대로 G2를 채택했습니다. 커널 push·실행·제출은 하지 않았습니다(S1이 정합니다).
+
+| 항목 | 값 |
+|---|---|
+| 생성 도구 | `make_v11_H6.py G2 --kernel analysis_v11/H6_gamma_nc/kernel` |
+| 노트북 | `name_that_llm_v11_H6.ipynb` (셀 36개, v10과 다른 셀은 0·1·8·30뿐) |
+| 바뀐 것 | 셀 0·1 v11-H6 한 줄, 셀 8 CFG `center_gamma="G2"`, 셀 30 `center_by_cluster` → `gamma_cell.py` 그대로(`GAMMA_FNS`, `center_by_cluster_gamma`), 호출부 `GAMMA_FNS[CFG["center_gamma"]]` |
+| 커널 폴더 | `analysis_v11/H6_gamma_nc/kernel/` (`kernel-metadata.json`: id `blkbeansoymilk/name-that-llm-v11-h6`, `"is_private": true`, 데이터·모델 소스·docker·T4는 H1 커널과 같음; `name-that-llm-v11-h6.ipynb`는 노트북 사본, 바이트까지 같음) |
+| 추론 | v10 가중치(`ntl-lora-weights-v9-fullpool`, `ntl-deberta-v10-fullpool`)로 추론만. Kaggle T4 약 33분(설계 6장 추정) |
+
+### 노트북 셀 OOF 점검 (`check_cell.py`, `logs/check_cell.log`)
+
+노트북 셀 30·32를 그대로 실행했습니다(test_lp = 게이트 뒤 OOF, test.text = 남긴 train text). 비교 기준은 sim_h6.py와 같은 계산과 `out/v11/H6/sim_runs.csv`의 BA입니다.
+
+| 표본 | center_gamma | 비교 기준 | 달라진 지문 | BA 노트북 / sim_runs.csv | 판정 |
+|---|---|---|---:|---|---|
+| m18 (2,699행) | G2 (기본값) | sim_h6 G2 | 0 | 0.669754 / 0.669754 | 통과 |
+| m18 | const (0.5) | v10 BASE (H1 base_lp) | 0 | 0.658643 / 0.658643 | 통과 |
+| m18 | G1 | sim_h6 G1 | 0 | 0.659016 / 0.659016 | 통과 |
+| m6 seed 0 (900행) | G2 (기본값) | sim_h6 G2 | 0 | 0.663395 / 0.663395 | 통과 |
+| m6 seed 0 | const (0.5) | v10 BASE | 0 | 0.663583 / 0.663583 | 통과 |
+| m6 seed 0 | G1 | sim_h6 G1 | 0 | 0.669135 / 0.669135 | 통과 |
+
+- 노트북 `topic_clusters`의 군집 라벨은 시뮬레이션의 `fast_clusters`와 모두 같았습니다.
+- 셀 30에 `gamma_cell.py`가 글자 그대로 들어 있습니다.
+- 작은 test(0·1·2·3·5행)에서도 셀 30·32가 죽지 않았습니다.
+- 결과: `check_cell 결과: 모두 같음`.
