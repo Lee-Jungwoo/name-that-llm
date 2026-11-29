@@ -2,6 +2,66 @@
 
 작성 2026-11-24. v5~v7 실험은 서버에서 끝까지 진행합니다(Colab 학습, Kaggle 제출 포함). 이 문서는 지금 상태와 바로 다음에 할 일을 정리한 것입니다.
 
+## 0. 지금 이어서 할 일 (2026-11-29, 로컬 세션에서 서버로 인계)
+
+> 로컬(맥) 세션이 하던 작업을 서버 세션이 그대로 이어 받습니다. 맥은 메모리가 모자라 n-gram 학습을 돌릴 수 없어서 넘깁니다. 이 절만 읽고 시작하면 됩니다. 아래 1~6장은 11/24에 쓴 옛 인계 문서이고, 최신 상태는 1장 표의 v10 줄과 [EXPERIMENTS.md](EXPERIMENTS.md) 실험 10입니다.
+
+### 0.1 여기까지 온 과정
+
+- **v10까지 제출함.** Public LB 0.608, 게이트 뒤 OOF BA 0.6383(로컬 계산 0.6387). v9는 LoRA, v10은 DeBERTa의 Stage 1을 Open Pool 전체로 늘린 것이고 구조는 v8과 같습니다. [docs/07_architecture_by_version.md](docs/07_architecture_by_version.md)에 v10까지 정리돼 있습니다.
+- **v10 OOF를 다시 분석했습니다.** [docs/08_hard_pairs.md](docs/08_hard_pairs.md) 5장에 있습니다. 요점은 다음과 같습니다.
+  - 가장 헷갈리는 네 쌍(gemini-3.7·3.8, glm-5.3·flash, fable-5·glm-5.3, fable-5·glm-5.3-flash)은 v9·v10에서도 쌍 AUC가 오르지 않았습니다(v8 0.65~0.70 → v10 0.63~0.69).
+  - claude-fable-5 · glm-5.3 · glm-5.3-flash 세 라벨 안에서 서로 틀린 몫이 BA 손실의 15%(v8)에서 18%(v10)로 커졌습니다. glm-5.3 recall 0.240, claude-fable-5 recall 0.376이 18개 라벨 중 가장 낮습니다.
+  - 학습 없이 할 수 있는 후처리(스태킹, 라벨 bias, 3-way 게이트)는 이득이 없습니다.
+  - 풀에서 fable-5 · GLM은 출처(`source_dataset`)만으로 AUC 0.87이 나옵니다. 두 모델이 대체로 다른 출처에서 왔기 때문입니다. 같은 출처 안에서 재면 0.63~0.64로 train 값과 비슷합니다.
+  - TF-IDF 로지스틱 회귀로 "공유 출처 + 출처 안 균형" 표본과 같은 크기의 무작위 표본을 비교했습니다. train 쌍 AUC가 오른 쌍은 fable-5 · glm-5.3 하나뿐입니다(0.552 → 0.611).
+- 그래서 5.5절의 제안을 실제로 해 보기로 했습니다. **n-gram 분기의 풀 표본에서 이 세 라벨만 출처 균형 표본으로 바꾸고 OOF를 비교**합니다. 비용이 작은 n-gram에서 먼저 보고, 효과가 있으면 신경망 Stage 1에도 같은 규칙을 쓸지 정합니다.
+
+### 0.2 실험 내용 (도구는 f4e0226에 커밋됨)
+
+- 기준선은 `n5000_bal`입니다. v8 n-gram과 같은 설정이고, 실험 8에서 서버가 만든 OOF가 `out/pool/ngram_oof_n5000_bal.npz`에 있습니다(BA 0.5012, 커널 0.5016).
+- 비교 대상은 `n5000src_bal`입니다. [analysis_pool/pool_oof.py](analysis_pool/pool_oof.py)의 `prepare 5000src`가 기준선 표본에서 세 라벨의 행만 바꿉니다.
+  - 세 모델이 모두 있는 출처는 10개입니다(전체 23개 중).
+  - 출처마다 세 라벨의 행 수를 그 출처에서 가장 적은 라벨의 수에 맞춥니다. 합이 라벨당 6,108행이라, 5,000에 맞게 출처마다 같은 비율로 줄여 라벨당 4,995행입니다.
+  - 출처 안에서는 `match_weight`에 비례해 비복원 추출합니다.
+  - 나머지 15개 라벨의 행은 기준선과 똑같습니다. 로컬에서 확인했습니다.
+- 풀은 v8~v10 커널과 같은 11/18 고정판입니다(`data/open-pool/ntl_open_pool.parquet`, md5 `10d1c13b5a9f9a8c3c2cf64a1d4508b8`).
+- 평가는 [analysis_hard_pairs/ngram_source_balance_eval.py](analysis_hard_pairs/ngram_source_balance_eval.py)가 합니다.
+  - n-gram 단독 BA, 세 라벨 recall과 예측 수, 세 라벨끼리의 쌍 AUC
+  - v10 블렌드(lora 0.6 / deb 0.2 / ng 0.2) + 회사 게이트에서 n-gram OOF만 바꿨을 때의 BA, 세 라벨 recall, 세 라벨 안 BA 손실
+  - 프롬프트 150개 단위 paired bootstrap 구간
+  - 로컬에서 가짜 입력으로 돌려 v10 값(블렌드 0.6320, 게이트 뒤 0.6387)이 그대로 나오는 것을 확인했습니다.
+
+### 0.3 할 일
+
+1. `git pull --ff-only` 뒤 실행합니다. CPU만 쓰고 약 35분, 최대 메모리 약 6.5GB입니다. 순서는 풀 md5 확인 → `prepare 5000src` → `fit n5000src_bal` → 평가입니다.
+   ```bash
+   nohup bash analysis_hard_pairs/run_source_balance.sh > analysis_hard_pairs/logs/ngram_source_balance.log 2>&1 &
+   ```
+   기다릴 때는 끝(`### ... 끝`)과 실패(`FAILED`, `Traceback`, `건너뜀`)를 함께 감시합니다. 실패하면 원인을 고쳐 다시 돌립니다. 고친 내용은 커밋 메시지에 적습니다.
+2. 결과를 해석합니다. 판단 기준은 이렇게 미리 정해 둡니다.
+   - **효과 있음**: 게이트 뒤 BA 차이가 양수이고 bootstrap P(차이 > 0) ≥ 0.9이며, 세 라벨 안 BA 손실이 줄어든 경우입니다.
+     - 다음 후보는 두 가지입니다. 하나는 n-gram만 바꾼 v11 제출입니다. Kaggle CPU에서 약 34분이고, 신경망은 v10 가중치를 그대로 씁니다. 다른 하나는 LoRA·DeBERTa Stage 1에 같은 표본 규칙을 쓰는 것으로, GPU 재학습이라 비쌉니다.
+     - **제출과 GPU 학습은 사용자에게 먼저 묻습니다.**
+   - **효과 없음 또는 잡음 수준**: 부정적 결과로 기록합니다. n-gram 단독에서 세 라벨 recall이나 쌍 AUC가 바뀌었는지는 따로 적습니다. 블렌드에서 n-gram 몫이 0.2뿐이라 묻혔을 수 있기 때문입니다.
+3. [docs/08_hard_pairs.md](docs/08_hard_pairs.md)를 고칩니다.
+   - 5.5절 끝에 결과를 넣습니다. 절을 나눠도 됩니다(예: "5.6 n-gram 출처 균형 실험").
+   - 맨 앞 결론의 "v10 OOF로 다시 본 결과" 문단에 한 줄을 붙입니다.
+   - 6장 "파일과 재현"에 `run_source_balance.sh`, `ngram_source_balance_eval.py`, 로그 두 개를 넣습니다.
+   - 숫자는 로그에서 그대로 옮기고, 추측에는 "(추정)"을 붙입니다.
+4. 로그 두 개(`analysis_hard_pairs/logs/ngram_source_balance.log`, `ngram_source_balance_eval.log`)와 문서를 main에 커밋하고 푸시합니다. `out/`은 git 제외입니다.
+5. 사용자에게 결과를 한국어로 짧게 보고합니다. 결론, 핵심 숫자 표, 다음 후보 순서로 씁니다.
+
+### 0.4 사용자 선호와 주의점
+
+- 설명할 때 숫자에는 그 양의 이름과 정의를 붙입니다. 예: "게이트 뒤 OOF BA 0.6387", "쌍 AUC(log p(A) − log p(B)로 줄 세운 AUC) 0.633".
+- 브랜치 없이 main에 바로 커밋·푸시합니다. 커밋 메시지는 한국어로 쓰고 끝에 `Co-Authored-By:` 줄을 붙입니다.
+- 긴 작업은 nohup으로 돌려 세션이 끊겨도 끝나게 합니다. 기다리는 동안 완료와 실패를 함께 감시합니다.
+- 알려진 것:
+  - `analysis_hard_pairs/logs/hard_pairs_v10.log` 안의 "v8"이라는 이름표는 인자로 넣은 v10 OOF를 뜻합니다(스크립트 출력 문구가 고정).
+  - [docs/05_version_history.md](docs/05_version_history.md)는 아직 v9 학습 중 시점에 멈춰 있습니다. 이번 작업 범위는 아닙니다.
+  - `analysis_corpus/common.py`는 이제 nbformat 없이 노트북을 json으로 읽습니다(같은 셀 문자열).
+
 ## 1. 지금 상태
 
 | 항목 | 상태 |
