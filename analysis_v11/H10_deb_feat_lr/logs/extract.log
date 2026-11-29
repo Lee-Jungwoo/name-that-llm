@@ -1,0 +1,48 @@
+===== expq v11_h10_extract 시작 2026-11-30 04:36:33 =====
+### 2026-11-30 04:36:33 H10 추출 시작 (af9d5d3)
+### 2026-11-30 04:36:41 H10 추출 시작 | torch 2.15.0+cpu, 스레드 4
+  저장된 설정: {'deb_pooling': 'mean', 'deb_pool_mode': 'full', 'deb_max_len': 512, 'deb_pool_balance': True}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+  모델 올림 (층 24, hidden 1024, max_len 512) [0.5분]
+  16 / 2699 [0.6분]
+  336 / 2699 [4.2분]
+  656 / 2699 [7.8분]
+  976 / 2699 [12.2분]
+  1296 / 2699 [17.2분]
+  1616 / 2699 [23.1분]
+  1936 / 2699 [29.8분]
+  2256 / 2699 [38.1분]
+  2576 / 2699 [48.4분]
+  저장 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H10/feats_stage1_train.npz (38.9MB) [53.3분]
+
+== 재현 점검 E1~E3 [53.3분]
+  E1: head_logits vs deb_stage1_train_logits.npz logits: argmax가 다른 지문 0개 (기준 0), 최대 절대 차이 0 (기준 ≤ 1e-3), Stage 1 헤드 train BA 0.5572 (기대 0.5572) -> 통과
+  E2: feat_layers 깊이 24 (float16) − feat 최대 절대 차이 0.00391 (기준 ≤ 1e-2) -> 통과 | 참고: 저장 전 float32 차이 0, |feat| 최대 12.9
+  E3: ids가 train.csv 순서 True, oof_v10.npz ids와 같음 True, S1 npz ids와 같음 True -> 통과
+  참고: 토큰 길이 최소 44, 중앙 125, 최대 351, 512로 잘린 지문 0개
+
+### H10 추출 끝 [53.3분]
+### 2026-11-30 05:29:59 H10 run_extract.sh 정상 종료
+	Command being timed: "bash -c bash analysis_v11/H10_deb_feat_lr/run_extract.sh"
+	User time (seconds): 9908.66
+	System time (seconds): 715.18
+	Percent of CPU this job got: 331%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 53:25.93
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5021336
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 415
+	Minor (reclaiming a frame) page faults: 329642550
+	Voluntary context switches: 2998104
+	Involuntary context switches: 1644144
+	Swaps: 0
+	File system inputs: 2563992
+	File system outputs: 76792
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
