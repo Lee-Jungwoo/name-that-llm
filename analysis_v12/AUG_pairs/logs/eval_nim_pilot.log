@@ -1,0 +1,37 @@
+===== expq s5_v12_eval_nim_pilot 시작 2026-11-30 16:20:55 =====
+  [cmp_nim_glm53flash_default_n30.parquet] model=glm-5.3-flash ok=30/30 drift=0.7371 fid_svc=1.0 fid_lr=0.385 top=[('claude-sonnet-5', 0.2667), ('glm-5.3-flash', 0.1667), ('claude-opus-5', 0.1333), ('claude-opus-4-6', 0.1333)]
+    transfer glm-5.3 vs glm-5.3-flash: base=0.6001 -> +gen=0.6052
+    transfer claude-fable-5 vs glm-5.3-flash: base=0.6309 -> +gen=0.6331
+  [cmp_nim_glm53flash_t10_p095_n30.parquet] model=glm-5.3-flash ok=30/30 drift=0.7267 fid_svc=0.8 fid_lr=0.385 top=[('glm-5.3', 0.2333), ('claude-opus-5', 0.2), ('glm-5.3-flash', 0.1333), ('claude-sonnet-5', 0.1)]
+    transfer glm-5.3 vs glm-5.3-flash: base=0.6001 -> +gen=0.6032
+    transfer claude-fable-5 vs glm-5.3-flash: base=0.6309 -> +gen=0.6314
+  [pilot_ais_g36_default_n20.parquet] model=gemini-3.6-flash ok=20/20 drift=0.6993 fid_svc=0.526 fid_lr=1.0 top=[('gemini-3.7-flash', 0.4), ('gemini-3.1-pro-preview', 0.25), ('gemini-3.6-flash', 0.2), ('claude-opus-4-6', 0.1)]
+    transfer gemini-3.6-flash vs gemini-3.7-flash: base=0.8407 -> +gen=0.8396
+  [pilot_nim_glm53flash_t10_p095_n150.parquet] model=glm-5.3-flash ok=148/150 drift=0.7831 fid_svc=0.568 fid_lr=0.429 top=[('claude-opus-5', 0.3176), ('glm-5.3', 0.1892), ('claude-sonnet-5', 0.1351), ('claude-fable-5', 0.1014)]
+    transfer glm-5.3 vs glm-5.3-flash: base=0.6001 -> +gen=0.6056
+    transfer claude-fable-5 vs glm-5.3-flash: base=0.6309 -> +gen=0.6347
+완료 (1196.7s) -> out/aug_pairs/v12_nim_pilot_eval.json
+== S5_V12_GEN_EVAL_DONE ==
+	Command being timed: "bash -c bash analysis_v12/AUG_pairs/run_eval_nim_pilot.sh"
+	User time (seconds): 1166.51
+	System time (seconds): 24.23
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 19:59.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3267096
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 4693198
+	Voluntary context switches: 752
+	Involuntary context switches: 80987
+	Swaps: 0
+	File system inputs: 231272
+	File system outputs: 80
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,48 @@
+===== expq s5_v12_eval_nim_final 시작 2026-11-30 17:18:13 =====
+=== S5 v12 NVIDIA NIM glm-5.3-flash 통합 최종 품질·전이 평가 ===
+원본 시도=536, status={'ok': 520, 'http_error': 14, 'empty': 2}, 중복 제거·format_ok=519
+정제 parquet 저장 완료: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/aug_pairs/gen_glm-5_3-flash/nim_glm53flash_v12_clean.parquet (rows=519)
+  [all_clean       ] n= 519 | drift=0.7482 | fid_svc=0.717 (fam=0.310) | fid_lr=0.534
+  [F3_typo_clean   ] n= 446 | drift=0.7277 | fid_svc=0.78 (fam=0.332) | fid_lr=0.556
+  [F6_stylo_prop70 ] n= 363 | drift=0.6817 | fid_svc=0.727 (fam=0.275) | fid_lr=0.62
+  [짝 분석 vs ref glm-5.3] {'n_pairs': 489, 'ws_dz': -0.0304, 'sent_len_dz': 0.1148, 'word_len_dz': 0.1719, 'long_word_dz': 0.1809, 'em_dash_dz': 0.1166}
+  [transfer glm_53_vs_flash]
+    pool25_only                   : {'n_a': 12450, 'n_b': 12745, 'train_auc': 0.6001, 'train_pair_acc': 0.5667}
+    pool30_nobad_only             : {'n_a': 11947, 'n_b': 12234, 'train_auc': 0.6004, 'train_pair_acc': 0.6133}
+    matched_pairs_alone           : {'n_a': 489, 'n_b': 519, 'train_auc': 0.4794, 'train_pair_acc': 0.5}
+    pool25_plus_nim_all           : {'n_a': 12450, 'n_b': 13264, 'train_auc': 0.6042, 'train_pair_acc': 0.58}
+    pool25_plus_nim_F3            : {'n_a': 12450, 'n_b': 13191, 'train_auc': 0.6033, 'train_pair_acc': 0.5867}
+    pool25_plus_nim_F6_70         : {'n_a': 12450, 'n_b': 13108, 'train_auc': 0.6078, 'train_pair_acc': 0.5867}
+    pool30_nobad_plus_nim_all     : {'n_a': 11947, 'n_b': 12753, 'train_auc': 0.5928, 'train_pair_acc': 0.5867}
+    pool30_nobad_plus_nim_F3      : {'n_a': 11947, 'n_b': 12680, 'train_auc': 0.6002, 'train_pair_acc': 0.62}
+  [transfer fable_5_vs_flash]
+    pool25_only                   : {'n_a': 12773, 'n_b': 12745, 'train_auc': 0.6309, 'train_pair_acc': 0.6711}
+    pool30_nobad_only             : {'n_a': 12773, 'n_b': 12234, 'train_auc': 0.6315, 'train_pair_acc': 0.6443}
+    pool25_plus_nim_all           : {'n_a': 12773, 'n_b': 13264, 'train_auc': 0.6305, 'train_pair_acc': 0.6443}
+    pool25_plus_nim_F3            : {'n_a': 12773, 'n_b': 13191, 'train_auc': 0.6336, 'train_pair_acc': 0.6644}
+    pool30_nobad_plus_nim_all     : {'n_a': 12773, 'n_b': 12753, 'train_auc': 0.6273, 'train_pair_acc': 0.6242}
+완료 (1156.7s) -> /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/aug_pairs/v12_nim_final_eval.json
+== S5_V12_NIM_FINAL_DONE ==
+	Command being timed: "bash -c bash analysis_v12/AUG_pairs/run_eval_nim_final.sh"
+	User time (seconds): 1090.47
+	System time (seconds): 47.00
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 19:19.50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3642688
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 9505315
+	Voluntary context switches: 744
+	Involuntary context switches: 116072
+	Swaps: 0
+	File system inputs: 247344
+	File system outputs: 784
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
