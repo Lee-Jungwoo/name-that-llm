@@ -1,0 +1,31 @@
+K2 로그: out/v12/H6/stage2 (11,089자) | 프로세스 로그 [3405, 3493]자
+PASS T1 fold 분할 | ['True', 'True', 'True', 'True', 'True']
+PASS T2 config 4096 / 36 / 18 / 72 (두 프로세스) | [('4096', '36', '18', '72'), ('4096', '36', '18', '72'), ('4096', '36', '18', '72'), ('4096', '36', '18', '72')]
+  GPU 수(nvidia-smi): 2 | 병렬
+  프로세스 0 시작: fold [0, 1, 2], CUDA_VISIBLE_DEVICES=0, 로그 h6_stage2_gpu0.log | 0.6분
+  프로세스 1 시작: fold [3, 4, 'full'], CUDA_VISIBLE_DEVICES=1, 로그 h6_stage2_gpu1.log | 3.9분
+  탐침 결과를 씁니다(/kaggle/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage1/probe.json): P2 마이크로 배치 1 x 누적 8, checkpointing False
+  탐침 결과를 씁니다(/kaggle/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage1/probe.json): P2 마이크로 배치 1 x 누적 8, checkpointing False
+  탐침 결과를 씁니다(/kaggle/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage1/probe.json): P2 마이크로 배치 1 x 누적 8, checkpointing False
+  탐침 결과를 씁니다(/kaggle/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage1/probe.json): P2 마이크로 배치 1 x 누적 8, checkpointing False
+  Stage 2: [('stage2-fold2', '540', '0', '29.2'), ('stage2-fold0', '540', '0', '29.6'), ('stage2-fold1', '540', '0', '29.3'), ('stage2-fold2', '540', '0', '29.2'), ('stage2-fold3', '540', '0', '26.9'), ('stage2-fold4', '540', '0', '27.0'), ('stage2-full', '676', '0', '34.0'), ('stage2-fold0', '540', '0', '29.6'), ('stage2-fold1', '540', '0', '29.3'), ('stage2-fold2', '540', '0', '29.2'), ('stage2-fold3', '540', '0', '26.9'), ('stage2-fold4', '540', '0', '27.0'), ('stage2-full', '676', '0', '34.0')]
+PASS T6 fold마다 540스텝, 전체 676스텝, 건너뜀 0 근처 | {'stage2-fold2': 540, 'stage2-fold0': 540, 'stage2-fold1': 540, 'stage2-fold3': 540, 'stage2-fold4': 540, 'stage2-full': 676}
+PASS Stage 2 시간 예산에 닿지 않음 | []
+  fold 0: LoRA BA 0.5630 | 조각 ntl_lora_v12h6_8b_oof_fold0.npz | 32.3분
+  fold 1: LoRA BA 0.5907 | 조각 ntl_lora_v12h6_8b_oof_fold1.npz | 63.2분
+  fold 2: LoRA BA 0.6000 | 조각 ntl_lora_v12h6_8b_oof_fold2.npz | 93.9분
+  fold 3: LoRA BA 0.5837 | 조각 ntl_lora_v12h6_8b_oof_fold3.npz | 28.9분
+  fold 4: LoRA BA 0.5796 | 조각 ntl_lora_v12h6_8b_oof_fold4.npz | 57.3분
+  테스트 로짓: train 전체로 학습한 모델 1개
+  합친 LoRA OOF BA: 0.5834 | fold별 0.5630 0.5907 0.6000 0.5837 0.5796 | 저장: ntl_lora_v12h6_8b_oof.npz
+  fold 0: LoRA BA 0.5630 | 조각 ntl_lora_v12h6_8b_oof_fold0.npz | 32.3분
+  fold 1: LoRA BA 0.5907 | 조각 ntl_lora_v12h6_8b_oof_fold1.npz | 63.2분
+  fold 2: LoRA BA 0.6000 | 조각 ntl_lora_v12h6_8b_oof_fold2.npz | 93.9분
+  fold 3: LoRA BA 0.5837 | 조각 ntl_lora_v12h6_8b_oof_fold3.npz | 28.9분
+  fold 4: LoRA BA 0.5796 | 조각 ntl_lora_v12h6_8b_oof_fold4.npz | 57.3분
+  테스트 로짓: train 전체로 학습한 모델 1개
+PASS T8 OOF 키·모양, fold·y·ids = oof_v10·oof_v4 | {'oof': (2699, 18), 'test': (3, 18), 'y': (2699,), 'fold': (2699,), 'ids': (2699,), 'test_ids': (3,)}
+PASS 가중치 파일 fold 5개 + full | ['ntl_lora_v12h6_8b_fold0.pt', 'ntl_lora_v12h6_8b_fold1.pt', 'ntl_lora_v12h6_8b_fold2.pt', 'ntl_lora_v12h6_8b_fold3.pt', 'ntl_lora_v12h6_8b_fold4.pt', 'ntl_lora_v12h6_8b_full.pt']
+  끝 표시 줄: ['DONE']
+
+학습 점검 통과

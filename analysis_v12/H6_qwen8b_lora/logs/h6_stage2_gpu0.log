@@ -1,0 +1,58 @@
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: True | scikit-learn 1.6.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cuda:0, base=/kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1, LoRA 실행=True
+GPU: Tesla T4 | capability (7, 5) | torch 2.11.0+cu130 | transformers 5.20.2 | 정밀도 fp16 + GradScaler | GPU 수 1
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:   0%|          | 1/200 [00:10<34:04, 10.28s/it]Loading weights:  50%|████▉     | 99/200 [00:10<00:07, 13.47it/s]Loading weights:  87%|████████▋ | 174/200 [00:15<00:01, 14.38it/s]Loading weights: 100%|██████████| 200/200 [00:16<00:00, 12.04it/s]
+LoRA 층 72개, 학습 파라미터 8,241,170개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 백본 config: hidden_size 4096 / num_hidden_layers 36 / 남긴 층 18 / LoRA 층 72
+저장된 Stage 1 가중치를 사용합니다: /kaggle/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage1/ntl_lora_v12h6_8b_stage1.pt
+탐침 결과를 씁니다(/kaggle/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage1/probe.json): P2 마이크로 배치 1 x 누적 8, checkpointing False
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 57470f0cb9dc / 실행 seed 42 57470f0cb9dc
+[stage2-fold0] 첫 갱신 LoRA B grad norm 2.710e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8
+[stage2-fold0] 54/540 loss 1.687 | 2.8분
+[stage2-fold0] 108/540 loss 1.476 | 5.8분
+[stage2-fold0] 162/540 loss 1.482 | 8.8분
+[stage2-fold0] 216/540 loss 1.486 | 11.7분
+[stage2-fold0] 270/540 loss 1.516 | 14.8분
+[stage2-fold0] 324/540 loss 1.123 | 17.8분
+[stage2-fold0] 378/540 loss 1.128 | 20.7분
+[stage2-fold0] 432/540 loss 1.128 | 23.5분
+[stage2-fold0] 486/540 loss 1.125 | 26.5분
+[stage2-fold0] 540/540 loss 1.190 | 29.6분
+[stage2-fold0] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 29.6분
+fold 0: LoRA BA 0.5630 | 조각 ntl_lora_v12h6_8b_oof_fold0.npz | 32.3분
+[stage2-fold1] 첫 epoch 배치 순서 해시: seed 42 1a382f18d371 / 실행 seed 42 1a382f18d371
+[stage2-fold1] 첫 갱신 LoRA B grad norm 3.118e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8
+[stage2-fold1] 54/540 loss 1.540 | 2.9분
+[stage2-fold1] 108/540 loss 1.533 | 5.8분
+[stage2-fold1] 162/540 loss 1.431 | 8.7분
+[stage2-fold1] 216/540 loss 1.502 | 11.7분
+[stage2-fold1] 270/540 loss 1.549 | 14.7분
+[stage2-fold1] 324/540 loss 1.059 | 17.6분
+[stage2-fold1] 378/540 loss 1.350 | 20.5분
+[stage2-fold1] 432/540 loss 1.212 | 23.4분
+[stage2-fold1] 486/540 loss 1.288 | 26.4분
+[stage2-fold1] 540/540 loss 1.179 | 29.3분
+[stage2-fold1] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 29.3분
+fold 1: LoRA BA 0.5907 | 조각 ntl_lora_v12h6_8b_oof_fold1.npz | 63.2분
+[stage2-fold2] 첫 epoch 배치 순서 해시: seed 42 a92fc7f5ff94 / 실행 seed 42 a92fc7f5ff94
+[stage2-fold2] 첫 갱신 LoRA B grad norm 2.568e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8
+[stage2-fold2] 54/540 loss 1.572 | 2.9분
+[stage2-fold2] 108/540 loss 1.630 | 5.8분
+[stage2-fold2] 162/540 loss 1.460 | 8.7분
+[stage2-fold2] 216/540 loss 1.523 | 11.6분
+[stage2-fold2] 270/540 loss 1.400 | 14.6분
+[stage2-fold2] 324/540 loss 1.225 | 17.5분
+[stage2-fold2] 378/540 loss 1.184 | 20.3분
+[stage2-fold2] 432/540 loss 1.254 | 23.2분
+[stage2-fold2] 486/540 loss 1.151 | 26.2분
+[stage2-fold2] 540/540 loss 1.102 | 29.2분
+[stage2-fold2] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 29.2분
+fold 2: LoRA BA 0.6000 | 조각 ntl_lora_v12h6_8b_oof_fold2.npz | 93.9분
+fold 부분 실행 [0, 1, 2] 끝. OOF는 fold별 조각으로 저장했습니다. | 93.9분

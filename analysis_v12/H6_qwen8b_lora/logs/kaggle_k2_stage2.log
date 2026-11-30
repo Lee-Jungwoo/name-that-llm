@@ -1,0 +1,187 @@
+[{"stream_name":"stderr","time":10.746562652,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":10.746606636,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":12.205038687,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.205066803,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.205077822,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.205081788,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.960196375,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.960242995,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.960248331,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.960253087,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.428795054,"data":"train (2699, 4), 프롬프트 150개, test (3, 2)\n"}
+,{"stream_name":"stdout","time":19.428837562,"data":"Open Pool: 없음 (train만 사용)\n"}
+,{"stream_name":"stdout","time":19.428843512,"data":"프롬프트당 지문 수: {18: 149, 17: 1}\n"}
+,{"stream_name":"stdout","time":19.428847258,"data":"단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}\n"}
+,{"stream_name":"stdout","time":19.611642056,"data":"StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: True | scikit-learn 1.6.1\n"}
+,{"stream_name":"stdout","time":31.056531822,"data":"프롬프트 그룹 KFold BA: 0.3145\n"}
+,{"stream_name":"stdout","time":42.139721558,"data":"일반 KFold BA        : 0.1530\n"}
+,{"stream_name":"stdout","time":42.139765113,"data":"무작위 추측 BA       : 0.0556\n"}
+,{"stream_name":"stdout","time":55.753805235,"data":"Stage 1 가중치(입력): /kaggle/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage1/ntl_lora_v12h6_8b_stage1.pt | 탐침 결과: P2\n"}
+,{"stream_name":"stdout","time":55.753837197,"data":"GPU 수(nvidia-smi): 2 | 병렬\n"}
+,{"stream_name":"stdout","time":55.753847774,"data":"프로세스 0 시작: fold [0, 1, 2], CUDA_VISIBLE_DEVICES=0, 로그 h6_stage2_gpu0.log | 0.6분\n"}
+,{"stream_name":"stdout","time":255.764479691,"data":"프로세스 1 시작: fold [3, 4, 'full'], CUDA_VISIBLE_DEVICES=1, 로그 h6_stage2_gpu1.log | 3.9분\n"}
+,{"stream_name":"stdout","time":855.779571797,"data":"[프로세스 0] ['[stage2-fold0] 216/540 loss 1.486 | 11.7분'] | 13.9분\n"}
+,{"stream_name":"stdout","time":855.780890139,"data":"[프로세스 1] ['[stage2-fold3] 162/540 loss 1.566 | 7.7분'] | 13.9분\n"}
+,{"stream_name":"stdout","time":1455.792438984,"data":"[프로세스 0] ['[stage2-fold0] 378/540 loss 1.128 | 20.7분'] | 23.9분\n"}
+,{"stream_name":"stdout","time":1455.793350291,"data":"[프로세스 1] ['[stage2-fold3] 378/540 loss 1.215 | 18.7분'] | 23.9분\n"}
+,{"stream_name":"stdout","time":2055.804394602,"data":"[프로세스 0] ['[stage2-fold1] 첫 갱신 LoRA B grad norm 3.118e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8'] | 33.9분\n"}
+,{"stream_name":"stdout","time":2055.805738557,"data":"[프로세스 1] ['[stage2-fold4] 첫 갱신 LoRA B grad norm 3.191e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8'] | 33.9분\n"}
+,{"stream_name":"stdout","time":2655.814871142,"data":"[프로세스 0] ['[stage2-fold1] 162/540 loss 1.431 | 8.7분'] | 43.9분\n"}
+,{"stream_name":"stdout","time":2655.815870758,"data":"[프로세스 1] ['[stage2-fold4] 216/540 loss 1.501 | 10.7분'] | 43.9분\n"}
+,{"stream_name":"stdout","time":3255.829938976,"data":"[프로세스 0] ['[stage2-fold1] 378/540 loss 1.350 | 20.5분'] | 53.9분\n"}
+,{"stream_name":"stdout","time":3255.83108585,"data":"[프로세스 1] ['[stage2-fold4] 378/540 loss 1.242 | 18.8분'] | 53.9분\n"}
+,{"stream_name":"stdout","time":3855.83957655,"data":"[프로세스 0] ['[stage2-fold2] 첫 갱신 LoRA B grad norm 2.568e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8'] | 63.9분\n"}
+,{"stream_name":"stdout","time":3855.840749838,"data":"[프로세스 1] ['[stage2-full] 첫 갱신 LoRA B grad norm 2.483e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8'] | 63.9분\n"}
+,{"stream_name":"stdout","time":4455.850859554,"data":"[프로세스 0] ['[stage2-fold2] 162/540 loss 1.460 | 8.7분'] | 73.9분\n"}
+,{"stream_name":"stdout","time":4455.851857005,"data":"[프로세스 1] ['[stage2-full] 201/676 loss 1.580 | 10.1분'] | 73.9분\n"}
+,{"stream_name":"stdout","time":5055.86184321,"data":"[프로세스 0] ['[stage2-fold2] 324/540 loss 1.225 | 17.5분'] | 83.9분\n"}
+,{"stream_name":"stdout","time":5055.862751612,"data":"[프로세스 1] ['[stage2-full] 402/676 loss 1.047 | 20.1분'] | 83.9분\n"}
+,{"stream_name":"stdout","time":5655.876405019,"data":"[프로세스 0] ['[stage2-fold2] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 29.2분'] | 93.9분\n"}
+,{"stream_name":"stdout","time":5655.877522887,"data":"[프로세스 1] ['[stage2-full] 603/676 loss 1.290 | 30.2분'] | 93.9분\n"}
+,{"stream_name":"stdout","time":5745.876868277,"data":"\n"}
+,{"stream_name":"stdout","time":5745.876922358,"data":"==== 프로세스 0 로그 (fold [0, 1, 2], 종료 코드 0) ====\n"}
+,{"stream_name":"stdout","time":5745.876930132,"data":"train (2699, 4), 프롬프트 150개, test (3, 2)\n"}
+,{"stream_name":"stdout","time":5745.876935254,"data":"Open Pool: 없음 (train만 사용)\n"}
+,{"stream_name":"stdout","time":5745.87694076,"data":"프롬프트당 지문 수: {18: 149, 17: 1}\n"}
+,{"stream_name":"stdout","time":5745.876945472,"data":"단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}\n"}
+,{"stream_name":"stdout","time":5745.876950154,"data":"StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: True | scikit-learn 1.6.1\n"}
+,{"stream_name":"stdout","time":5745.876954951,"data":"프롬프트 그룹 KFold BA: 0.3145\n"}
+,{"stream_name":"stdout","time":5745.876959479,"data":"일반 KFold BA        : 0.1530\n"}
+,{"stream_name":"stdout","time":5745.876963959,"data":"무작위 추측 BA       : 0.0556\n"}
+,{"stream_name":"stdout","time":5745.876968442,"data":"device=cuda:0, base=/kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1, LoRA 실행=True\n"}
+,{"stream_name":"stdout","time":5745.876973094,"data":"GPU: Tesla T4 | capability (7, 5) | torch 2.11.0+cu130 | transformers 5.20.2 | 정밀도 fp16 + GradScaler | GPU 수 1\n"}
+,{"stream_name":"stdout","time":5745.876977868,"data":"\n"}
+,{"stream_name":"stdout","time":5745.876982148,"data":"Loading weights:   0%|          | 0/200 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":5745.876988861,"data":"Loading weights:   0%|          | 1/200 [00:10\u003c34:04, 10.28s/it]\n"}
+,{"stream_name":"stdout","time":5745.877028004,"data":"Loading weights:  50%|████▉     | 99/200 [00:10\u003c00:07, 13.47it/s]\n"}
+,{"stream_name":"stdout","time":5745.877033229,"data":"Loading weights:  87%|████████▋ | 174/200 [00:15\u003c00:01, 14.38it/s]\n"}
+,{"stream_name":"stdout","time":5745.87703777,"data":"Loading weights: 100%|██████████| 200/200 [00:16\u003c00:00, 12.04it/s]\n"}
+,{"stream_name":"stdout","time":5745.877042213,"data":"LoRA 층 72개, 학습 파라미터 8,241,170개, 깊이 [2, 4, 6, 9, 12, 15, 18]\n"}
+,{"stream_name":"stdout","time":5745.877046164,"data":"T2 백본 config: hidden_size 4096 / num_hidden_layers 36 / 남긴 층 18 / LoRA 층 72\n"}
+,{"stream_name":"stdout","time":5745.877050032,"data":"저장된 Stage 1 가중치를 사용합니다: /kaggle/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage1/ntl_lora_v12h6_8b_stage1.pt\n"}
+,{"stream_name":"stdout","time":5745.877054305,"data":"탐침 결과를 씁니다(/kaggle/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage1/probe.json): P2 마이크로 배치 1 x 누적 8, checkpointing False\n"}
+,{"stream_name":"stdout","time":5745.877058579,"data":"[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 57470f0cb9dc / 실행 seed 42 57470f0cb9dc\n"}
+,{"stream_name":"stdout","time":5745.877062445,"data":"[stage2-fold0] 첫 갱신 LoRA B grad norm 2.710e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8\n"}
+,{"stream_name":"stdout","time":5745.877066504,"data":"[stage2-fold0] 54/540 loss 1.687 | 2.8분\n"}
+,{"stream_name":"stdout","time":5745.877072164,"data":"[stage2-fold0] 108/540 loss 1.476 | 5.8분\n"}
+,{"stream_name":"stdout","time":5745.877075846,"data":"[stage2-fold0] 162/540 loss 1.482 | 8.8분\n"}
+,{"stream_name":"stdout","time":5745.877079403,"data":"[stage2-fold0] 216/540 loss 1.486 | 11.7분\n"}
+,{"stream_name":"stdout","time":5745.877083604,"data":"[stage2-fold0] 270/540 loss 1.516 | 14.8분\n"}
+,{"stream_name":"stdout","time":5745.877087138,"data":"[stage2-fold0] 324/540 loss 1.123 | 17.8분\n"}
+,{"stream_name":"stdout","time":5745.877090729,"data":"[stage2-fold0] 378/540 loss 1.128 | 20.7분\n"}
+,{"stream_name":"stdout","time":5745.877095827,"data":"[stage2-fold0] 432/540 loss 1.128 | 23.5분\n"}
+,{"stream_name":"stdout","time":5745.877104408,"data":"[stage2-fold0] 486/540 loss 1.125 | 26.5분\n"}
+,{"stream_name":"stdout","time":5745.877108416,"data":"[stage2-fold0] 540/540 loss 1.190 | 29.6분\n"}
+,{"stream_name":"stdout","time":5745.877124276,"data":"[stage2-fold0] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 29.6분\n"}
+,{"stream_name":"stdout","time":5745.87712906,"data":"fold 0: LoRA BA 0.5630 | 조각 ntl_lora_v12h6_8b_oof_fold0.npz | 32.3분\n"}
+,{"stream_name":"stdout","time":5745.877133554,"data":"[stage2-fold1] 첫 epoch 배치 순서 해시: seed 42 1a382f18d371 / 실행 seed 42 1a382f18d371\n"}
+,{"stream_name":"stdout","time":5745.877138252,"data":"[stage2-fold1] 첫 갱신 LoRA B grad norm 3.118e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8\n"}
+,{"stream_name":"stdout","time":5745.87714274,"data":"[stage2-fold1] 54/540 loss 1.540 | 2.9분\n"}
+,{"stream_name":"stdout","time":5745.87714633,"data":"[stage2-fold1] 108/540 loss 1.533 | 5.8분\n"}
+,{"stream_name":"stdout","time":5745.877149836,"data":"[stage2-fold1] 162/540 loss 1.431 | 8.7분\n"}
+,{"stream_name":"stdout","time":5745.877153359,"data":"[stage2-fold1] 216/540 loss 1.502 | 11.7분\n"}
+,{"stream_name":"stdout","time":5745.877156797,"data":"[stage2-fold1] 270/540 loss 1.549 | 14.7분\n"}
+,{"stream_name":"stdout","time":5745.877160255,"data":"[stage2-fold1] 324/540 loss 1.059 | 17.6분\n"}
+,{"stream_name":"stdout","time":5745.877168272,"data":"[stage2-fold1] 378/540 loss 1.350 | 20.5분\n"}
+,{"stream_name":"stdout","time":5745.877171796,"data":"[stage2-fold1] 432/540 loss 1.212 | 23.4분\n"}
+,{"stream_name":"stdout","time":5745.8771752,"data":"[stage2-fold1] 486/540 loss 1.288 | 26.4분\n"}
+,{"stream_name":"stdout","time":5745.87717864,"data":"[stage2-fold1] 540/540 loss 1.179 | 29.3분\n"}
+,{"stream_name":"stdout","time":5745.87718209,"data":"[stage2-fold1] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 29.3분\n"}
+,{"stream_name":"stdout","time":5745.877185762,"data":"fold 1: LoRA BA 0.5907 | 조각 ntl_lora_v12h6_8b_oof_fold1.npz | 63.2분\n"}
+,{"stream_name":"stdout","time":5745.877189377,"data":"[stage2-fold2] 첫 epoch 배치 순서 해시: seed 42 a92fc7f5ff94 / 실행 seed 42 a92fc7f5ff94\n"}
+,{"stream_name":"stdout","time":5745.877193153,"data":"[stage2-fold2] 첫 갱신 LoRA B grad norm 2.568e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8\n"}
+,{"stream_name":"stdout","time":5745.877202318,"data":"[stage2-fold2] 54/540 loss 1.572 | 2.9분\n"}
+,{"stream_name":"stdout","time":5745.87720586,"data":"[stage2-fold2] 108/540 loss 1.630 | 5.8분\n"}
+,{"stream_name":"stdout","time":5745.87722148,"data":"[stage2-fold2] 162/540 loss 1.460 | 8.7분\n"}
+,{"stream_name":"stdout","time":5745.877225989,"data":"[stage2-fold2] 216/540 loss 1.523 | 11.6분\n"}
+,{"stream_name":"stdout","time":5745.877230084,"data":"[stage2-fold2] 270/540 loss 1.400 | 14.6분\n"}
+,{"stream_name":"stdout","time":5745.877234323,"data":"[stage2-fold2] 324/540 loss 1.225 | 17.5분\n"}
+,{"stream_name":"stdout","time":5745.87724332,"data":"[stage2-fold2] 378/540 loss 1.184 | 20.3분\n"}
+,{"stream_name":"stdout","time":5745.877246978,"data":"[stage2-fold2] 432/540 loss 1.254 | 23.2분\n"}
+,{"stream_name":"stdout","time":5745.877250454,"data":"[stage2-fold2] 486/540 loss 1.151 | 26.2분\n"}
+,{"stream_name":"stdout","time":5745.87725392,"data":"[stage2-fold2] 540/540 loss 1.102 | 29.2분\n"}
+,{"stream_name":"stdout","time":5745.877257421,"data":"[stage2-fold2] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 29.2분\n"}
+,{"stream_name":"stdout","time":5745.877261143,"data":"fold 2: LoRA BA 0.6000 | 조각 ntl_lora_v12h6_8b_oof_fold2.npz | 93.9분\n"}
+,{"stream_name":"stdout","time":5745.877264776,"data":"fold 부분 실행 [0, 1, 2] 끝. OOF는 fold별 조각으로 저장했습니다. | 93.9분\n"}
+,{"stream_name":"stdout","time":5745.877268841,"data":"\n"}
+,{"stream_name":"stdout","time":5745.877272141,"data":"\n"}
+,{"stream_name":"stdout","time":5745.877275828,"data":"==== 프로세스 1 로그 (fold [3, 4, 'full'], 종료 코드 0) ====\n"}
+,{"stream_name":"stdout","time":5745.877279631,"data":"train (2699, 4), 프롬프트 150개, test (3, 2)\n"}
+,{"stream_name":"stdout","time":5745.877283246,"data":"Open Pool: 없음 (train만 사용)\n"}
+,{"stream_name":"stdout","time":5745.877286794,"data":"프롬프트당 지문 수: {18: 149, 17: 1}\n"}
+,{"stream_name":"stdout","time":5745.877290366,"data":"단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}\n"}
+,{"stream_name":"stdout","time":5745.8772939,"data":"StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: True | scikit-learn 1.6.1\n"}
+,{"stream_name":"stdout","time":5745.877297732,"data":"프롬프트 그룹 KFold BA: 0.3145\n"}
+,{"stream_name":"stdout","time":5745.877317008,"data":"일반 KFold BA        : 0.1530\n"}
+,{"stream_name":"stdout","time":5745.877321688,"data":"무작위 추측 BA       : 0.0556\n"}
+,{"stream_name":"stdout","time":5745.877326134,"data":"device=cuda:0, base=/kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1, LoRA 실행=True\n"}
+,{"stream_name":"stdout","time":5745.87733479,"data":"GPU: Tesla T4 | capability (7, 5) | torch 2.11.0+cu130 | transformers 5.20.2 | 정밀도 fp16 + GradScaler | GPU 수 1\n"}
+,{"stream_name":"stdout","time":5745.877338808,"data":"\n"}
+,{"stream_name":"stdout","time":5745.877342104,"data":"Loading weights:   0%|          | 0/200 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":5745.877345766,"data":"Loading weights:   0%|          | 1/200 [00:02\u003c08:11,  2.47s/it]\n"}
+,{"stream_name":"stdout","time":5745.877349466,"data":"Loading weights:  51%|█████     | 102/200 [00:02\u003c00:01, 54.52it/s]\n"}
+,{"stream_name":"stdout","time":5745.877353162,"data":"Loading weights:  73%|███████▎  | 146/200 [00:03\u003c00:00, 54.14it/s]\n"}
+,{"stream_name":"stdout","time":5745.87735693,"data":"Loading weights:  86%|████████▋ | 173/200 [00:03\u003c00:00, 53.44it/s]\n"}
+,{"stream_name":"stdout","time":5745.877360629,"data":"Loading weights:  96%|█████████▌| 191/200 [00:04\u003c00:00, 52.61it/s]\n"}
+,{"stream_name":"stdout","time":5745.877364336,"data":"Loading weights: 100%|██████████| 200/200 [00:04\u003c00:00, 46.21it/s]\n"}
+,{"stream_name":"stdout","time":5745.877367948,"data":"LoRA 층 72개, 학습 파라미터 8,241,170개, 깊이 [2, 4, 6, 9, 12, 15, 18]\n"}
+,{"stream_name":"stdout","time":5745.877371715,"data":"T2 백본 config: hidden_size 4096 / num_hidden_layers 36 / 남긴 층 18 / LoRA 층 72\n"}
+,{"stream_name":"stdout","time":5745.877375617,"data":"저장된 Stage 1 가중치를 사용합니다: /kaggle/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage1/ntl_lora_v12h6_8b_stage1.pt\n"}
+,{"stream_name":"stdout","time":5745.877379788,"data":"탐침 결과를 씁니다(/kaggle/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage1/probe.json): P2 마이크로 배치 1 x 누적 8, checkpointing False\n"}
+,{"stream_name":"stdout","time":5745.877383796,"data":"[stage2-fold3] 첫 epoch 배치 순서 해시: seed 42 724b5e4d4e8f / 실행 seed 42 724b5e4d4e8f\n"}
+,{"stream_name":"stdout","time":5745.877387725,"data":"[stage2-fold3] 첫 갱신 LoRA B grad norm 3.921e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8\n"}
+,{"stream_name":"stdout","time":5745.877397671,"data":"[stage2-fold3] 54/540 loss 1.579 | 2.4분\n"}
+,{"stream_name":"stdout","time":5745.877414073,"data":"[stage2-fold3] 108/540 loss 1.541 | 5.0분\n"}
+,{"stream_name":"stdout","time":5745.877418385,"data":"[stage2-fold3] 162/540 loss 1.566 | 7.7분\n"}
+,{"stream_name":"stdout","time":5745.87742352,"data":"[stage2-fold3] 216/540 loss 1.404 | 10.4분\n"}
+,{"stream_name":"stdout","time":5745.877427918,"data":"[stage2-fold3] 270/540 loss 1.527 | 13.2분\n"}
+,{"stream_name":"stdout","time":5745.877432014,"data":"[stage2-fold3] 324/540 loss 1.306 | 15.9분\n"}
+,{"stream_name":"stdout","time":5745.877435645,"data":"[stage2-fold3] 378/540 loss 1.215 | 18.7분\n"}
+,{"stream_name":"stdout","time":5745.877439102,"data":"[stage2-fold3] 432/540 loss 1.065 | 21.4분\n"}
+,{"stream_name":"stdout","time":5745.877442649,"data":"[stage2-fold3] 486/540 loss 1.228 | 24.1분\n"}
+,{"stream_name":"stdout","time":5745.877446108,"data":"[stage2-fold3] 540/540 loss 1.051 | 26.9분\n"}
+,{"stream_name":"stdout","time":5745.877449624,"data":"[stage2-fold3] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 26.9분\n"}
+,{"stream_name":"stdout","time":5745.877453316,"data":"fold 3: LoRA BA 0.5837 | 조각 ntl_lora_v12h6_8b_oof_fold3.npz | 28.9분\n"}
+,{"stream_name":"stdout","time":5745.877456986,"data":"[stage2-fold4] 첫 epoch 배치 순서 해시: seed 42 fd058ca6321d / 실행 seed 42 fd058ca6321d\n"}
+,{"stream_name":"stdout","time":5745.877460797,"data":"[stage2-fold4] 첫 갱신 LoRA B grad norm 3.191e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8\n"}
+,{"stream_name":"stdout","time":5745.877468602,"data":"[stage2-fold4] 54/540 loss 1.392 | 2.6분\n"}
+,{"stream_name":"stdout","time":5745.877472168,"data":"[stage2-fold4] 108/540 loss 1.513 | 5.3분\n"}
+,{"stream_name":"stdout","time":5745.877475606,"data":"[stage2-fold4] 162/540 loss 1.622 | 8.0분\n"}
+,{"stream_name":"stdout","time":5745.877479047,"data":"[stage2-fold4] 216/540 loss 1.501 | 10.7분\n"}
+,{"stream_name":"stdout","time":5745.877483683,"data":"[stage2-fold4] 270/540 loss 1.546 | 13.5분\n"}
+,{"stream_name":"stdout","time":5745.877487301,"data":"[stage2-fold4] 324/540 loss 1.220 | 16.2분\n"}
+,{"stream_name":"stdout","time":5745.877496679,"data":"[stage2-fold4] 378/540 loss 1.242 | 18.8분\n"}
+,{"stream_name":"stdout","time":5745.877500275,"data":"[stage2-fold4] 432/540 loss 1.199 | 21.5분\n"}
+,{"stream_name":"stdout","time":5745.877516333,"data":"[stage2-fold4] 486/540 loss 1.131 | 24.2분\n"}
+,{"stream_name":"stdout","time":5745.877520839,"data":"[stage2-fold4] 540/540 loss 1.095 | 27.0분\n"}
+,{"stream_name":"stdout","time":5745.877524865,"data":"[stage2-fold4] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 27.0분\n"}
+,{"stream_name":"stdout","time":5745.877529365,"data":"fold 4: LoRA BA 0.5796 | 조각 ntl_lora_v12h6_8b_oof_fold4.npz | 57.3분\n"}
+,{"stream_name":"stdout","time":5745.877533631,"data":"[stage2-full] 첫 epoch 배치 순서 해시: seed 42 e2e50ef35368 / 실행 seed 42 e2e50ef35368\n"}
+,{"stream_name":"stdout","time":5745.877537693,"data":"[stage2-full] 첫 갱신 LoRA B grad norm 2.483e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8\n"}
+,{"stream_name":"stdout","time":5745.877542518,"data":"[stage2-full] 67/676 loss 1.772 | 3.4분\n"}
+,{"stream_name":"stdout","time":5745.877546014,"data":"[stage2-full] 134/676 loss 1.465 | 6.7분\n"}
+,{"stream_name":"stdout","time":5745.877549477,"data":"[stage2-full] 201/676 loss 1.580 | 10.1분\n"}
+,{"stream_name":"stdout","time":5745.877552913,"data":"[stage2-full] 268/676 loss 1.535 | 13.5분\n"}
+,{"stream_name":"stdout","time":5745.877556375,"data":"[stage2-full] 335/676 loss 1.418 | 16.9분\n"}
+,{"stream_name":"stdout","time":5745.87755981,"data":"[stage2-full] 402/676 loss 1.047 | 20.1분\n"}
+,{"stream_name":"stdout","time":5745.877563169,"data":"[stage2-full] 469/676 loss 1.238 | 23.3분\n"}
+,{"stream_name":"stdout","time":5745.877566696,"data":"[stage2-full] 536/676 loss 1.279 | 26.7분\n"}
+,{"stream_name":"stdout","time":5745.877570138,"data":"[stage2-full] 603/676 loss 1.290 | 30.2분\n"}
+,{"stream_name":"stdout","time":5745.877573864,"data":"[stage2-full] 670/676 loss 1.256 | 33.7분\n"}
+,{"stream_name":"stdout","time":5745.877577294,"data":"[stage2-full] 완료: 676스텝, 비정상 손실로 건너뜀 0회, 34.0분\n"}
+,{"stream_name":"stdout","time":5745.877581054,"data":"테스트 로짓: train 전체로 학습한 모델 1개\n"}
+,{"stream_name":"stdout","time":5745.877585195,"data":"fold 부분 실행 [3, 4, 'full'] 끝. OOF는 fold별 조각으로 저장했습니다. | 91.3분\n"}
+,{"stream_name":"stdout","time":5745.87760796,"data":"\n"}
+,{"stream_name":"stdout","time":5745.922595372,"data":"합친 LoRA OOF BA: 0.5834 | fold별 0.5630 0.5907 0.6000 0.5837 0.5796 | 저장: ntl_lora_v12h6_8b_oof.npz\n"}
+,{"stream_name":"stdout","time":5745.922623261,"data":"OOF 파일: ntl_lora_v12h6_8b_oof.npz {'oof': (2699, 18), 'test': (3, 18), 'y': (2699,), 'fold': (2699,), 'ids': (2699,), 'test_ids': (3,)}\n"}
+,{"stream_name":"stdout","time":5745.922628125,"data":"저장된 가중치: ['ntl_lora_v12h6_8b_fold0.pt', 'ntl_lora_v12h6_8b_fold1.pt', 'ntl_lora_v12h6_8b_fold2.pt', 'ntl_lora_v12h6_8b_fold3.pt', 'ntl_lora_v12h6_8b_fold4.pt', 'ntl_lora_v12h6_8b_full.pt']\n"}
+,{"stream_name":"stdout","time":5745.922648768,"data":"== H6 STAGE2 DONE == 95.4분\n"}
+,{"stream_name":"stderr","time":5749.192119565,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5749.192151247,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5749.413259327,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5749.413284743,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5750.429376675,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":5750.5125586,"data":"[NbConvertApp] Writing 141729 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":5753.230288492,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5754.042566708,"data":"[NbConvertApp] Writing 694651 bytes to __results__.html\n"}
+]
