@@ -32,13 +32,14 @@
 5. **selftest**(설계 R1~R5, 8B 자리에 v9 4B 로짓을 넣은 가짜 입력)를 expq `cpu`로 돌려 `logs/h6_selftest.log`에 남긴다.
 6. 1단계가 끝나면 S2에게 `send --to dispatch:ctx_53d1f5fbc537 --type status`로 짧게 알린다(CPU 점검·selftest 로그 끝, D4B 숫자, 커널 폴더 경로). 그다음 S2의 GPU 알림을 기다린다(턴을 끝낸다).
 
-### 2단계: GPU 실행 — **S2가 S1 승인을 알릴 때만**
-- S2가 "GPU 승인"을 보내기 전에는 커널을 push하지 않는다. Kaggle GPU는 v12-H4가 18:40쯤까지 쓴다.
-- K1: expq `kaggle_kernel`(`kernel_dir` = `analysis_v12/H6_qwen8b_lora/kernel_stage1`, `download_dir` = 빈 새 폴더 `out/v12/H6/stage1/`, `timeout_h` **13**, `done_marker` = K1 끝 표시 줄). PROTOCOL "S3의 큐 반영 확인 — expq" 1~4번을 한다.
+### 2단계: GPU 실행 — **S1 승인됨 (2026-11-30, 설계 3.7절 조건)**
+- S1이 승인했다. 1단계(selftest 포함)가 끝나고 **v12-H4 Kaggle 커널이 끝난 뒤**(`out/orchestration/cpu_queue.md`의 `v12_h4_kaggle_train` 줄이 done/failed) K1을 낸다. Kaggle GPU는 v12-H4가 18:40쯤까지 쓴다.
+- S1 조건(설계 3.7절): Stage 1 체크포인트 **1시간마다**(`stage1_ckpt_min` 60) 출력에 저장. K1은 Stage 1 스텝의 10%마다 train fold 0(540행)으로 검증 손실·BA를 재서 로그에 남긴다(10점). **K1이 끝나면 K2를 내기 전에** 그 10점을 S2에게 status로 보내고 **S2의 "K2 진행" 답을 기다린다**(S2가 S1에 한 줄 알린 뒤 답함).
+- K1: expq `kaggle_kernel`(`kernel_dir` = `analysis_v12/H6_qwen8b_lora/kernel_stage1`, `download_dir` = 빈 새 폴더 `out/v12/H6/stage1/`, `timeout_h` **12**, `done_marker` = K1 끝 표시 줄). PROTOCOL "S3의 큐 반영 확인 — expq" 1~4번을 한다.
   - K1 로그에서 탐침 결과(T9)를 보면 바로 S2에게 status로 알린다(고른 설정, s/스텝, 예상 Stage 1 시간, 그것으로 다시 계산한 K2 예상 시간).
   - "STAGE1 미완료"면 K1 출력을 `kernel_sources`로 받는 이어 하기 커널 K1b(id `blkbeansoymilk/ntl-v12h6-8b-stage1b`)를 S2에게 알리고 낸다.
   - 탐침 멈춤(설계 3.3절)이면 멈추고 S2에게 escalation.
-- K2: K1(또는 K1b)이 끝나고 Stage 1 가중치를 직접 확인한 뒤 낸다(`download_dir` = `out/v12/H6/stage2/`, `timeout_h` **13**). K2의 `kernel_sources`가 K1b면 metadata를 그에 맞게 바꾼다.
+- K2: K1(또는 K1b)이 끝나고 Stage 1 가중치를 직접 확인한 뒤 낸다(`download_dir` = `out/v12/H6/stage2/`, `timeout_h` **8**). K2의 `kernel_sources`가 K1b면 metadata를 그에 맞게 바꾼다.
 - Kaggle에서 3시간 넘게 QUEUED이면 다시 push하지 말고 S2에게 `ask`한다.
 - 학습 점검 T1~T9(설계 4.4절)를 로그로 확인한다. 어긋나면 멈추고 S2에 알린다.
 - **Colab(S4)은 S2가 따로 알릴 때만** 쓴다. 그때는 **S4 `ctx_ea59e09f0ee3`**에 PROTOCOL "S4 실행 요청 형식"(종류: colab)으로 `send --to dispatch:ctx_ea59e09f0ee3 --type dispatch`로 요청하고, **`out/orchestration/requests.md`에 한 줄** 적고, PROTOCOL "S3의 큐 반영 확인 — S4" 절을 그대로 한다. 모르는 Colab 세션(`pgv4-*`)은 절대 건드리지 않는다.
