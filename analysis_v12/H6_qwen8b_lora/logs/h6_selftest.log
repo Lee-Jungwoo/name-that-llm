@@ -1,0 +1,52 @@
+===== expq v12_h6_selftest 시작 2026-11-30 17:36:19 =====
+### 2026-11-30 17:36:19 H6 run 시작 (selftest, f6cf5f5)
+### 2026-11-30 17:36:19 h6_eval.py 시작 -> analysis_v12/H6_qwen8b_lora/logs/h6_eval_selftest.log
+### 2026-11-30 17:37:30 h6_eval.py 끝
+### 2026-11-30 17:37:30 sim_h6.py 시작 -> analysis_v12/H6_qwen8b_lora/logs/sim_h6_selftest.log
+### 2026-11-30 17:38:49 sim_h6.py 끝
+--- 판정 입력 (h6_eval_selftest.log)
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) — selftest(8B = v9 4B 가짜 입력) [1.1분]
+  N_L = 0.0040 (0.004000), 출처: 기본값 0.004 (/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v12/H4_lora_seed_avg/logs/h4_eval.log 없음) | C1 기준 Δ ≥ max(+0.0030, N_L) = +0.0040
+  C1 Δ_SK(H6 − V11) +0.0000 (+0.000000) (기준 ≥ +0.0040) -> 거짓 | P(Δ>0) 0.000 (기준 ≥ 0.90) -> 거짓 | Δ>0 fold 0/5 (기준 ≥ 4) -> 거짓 | 95% 구간 [+0.0000, +0.0000] | fold별 +0.0000 / +0.0000 / +0.0000 / +0.0000 / +0.0000 | C1 -> 거짓
+  C2 Δ_SK(H6 − D4B) -0.0033 (-0.003343) (기준 > 0) -> 거짓 | P(Δ>0) 0.099, Δ>0 fold 2/5 | 95% 구간 [-0.0089, +0.0022]
+  C3·C4: sim_h6.log '판정 입력' 줄
+  C5 주 목표 쌍 4개 SK 경로 상호 오답 V11 → H6: gemini-3.7-flash·gemini-3.8-flash 87 → 87, glm-5.3·glm-5.3-flash 70 → 70, claude-fable-5·glm-5.3-flash 54 → 54, claude-fable-5·glm-5.3 59 → 59 | 줄어든 쌍 0/4 (기준 ≥ 2) -> 거짓
+  (기각 규칙) Δ_SK(H6 − V11) ≤ 0 -> 참 | P(Δ>0) < 0.70 -> 참 | Δ_SK(H6 − D4B) ≤ 0 -> 참 | (C3의 Δ̄ < −0.0020은 sim_h6.log)
+  (S1 보고용) D4B: 추가 분기 단독 0.5631, M1 0.6375, M2 0.6446, SK 0.6479 | Δ_SK(D4B − V11) +0.0033 [-0.0022, +0.0089] P(Δ>0) 0.896 | fold별 -0.0019 / +0.0093 / +0.0130 / +0.0002 / -0.0037 | Δ>0 fold 3/5
+  재현 점검: R1 맞음, R2 맞음, R4 맞음, R5 맞음 (R5는 기록만), R3은 sim_h6.log
+  selftest: 8B 자리에 v9 4B를 넣었으므로 H6 블렌드 = 4B 0.4 + 같은 4B 0.2 = V11 블렌드(온도가 같을 때). 온도 같음 True (8B 자리 1, v9 4B 1) | SK argmax가 V11과 다른 지문 0개 (온도가 같으면 부동소수 차이로만 생김) | H6 − V11 SK +0.0000
+
+### H6 평가 끝 [1.1분]
+--- 판정 입력 (sim_h6_selftest.log)
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) — selftest(8B = v9 4B 가짜 입력) [1.3분]
+  C3 G2 test 경로 P 6개 Δ̄ (H6 − V11, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) +0.0000 (+0.000000) (기준 ≥ 0) -> 참 | Δ̄ bootstrap 2.5 / 97.5 백분위수 +0.0000 / +0.0000
+  C4 G2 test 경로 P 7개(+ imb) 시나리오 평균 Δ(H6 − V11)의 최솟값 +0.0000 (+0.000000) (기준 ≥ −0.0030) -> 참 | m18 +0.0000, m12 +0.0000, m9 +0.0000, m6 +0.0000, m3 +0.0000, mvar +0.0000, imb +0.0000
+  (기각 규칙) C3의 Δ̄ < −0.0020 -> 거짓
+  (참고) D4B − V11: P 6개 Δ̄ -0.0004, P 7개 최솟값 -0.0018 | m18 -0.0018, m12 -0.0006, m9 -0.0017, m6 +0.0005, m3 +0.0003, mvar +0.0008, imb +0.0006
+  재현 점검 R3 맞음 (위 3장), R6 맞음 (위 1장)
+
+### H6 시뮬레이션 끝 [1.3분]
+### H6 run 끝
+	Command being timed: "bash -c bash analysis_v12/H6_qwen8b_lora/run_h6.sh selftest"
+	User time (seconds): 154.37
+	System time (seconds): 1.96
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:29.10
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 456180
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 25
+	Minor (reclaiming a frame) page faults: 658322
+	Voluntary context switches: 90
+	Involuntary context switches: 5848
+	Swaps: 0
+	File system inputs: 1224
+	File system outputs: 160
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
