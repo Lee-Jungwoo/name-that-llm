@@ -1,0 +1,45 @@
+===== expq v12_h3_eval 시작 2026-11-30 14:21:46 =====
+### 2026-11-30 14:21:46 H3 run 시작 (eaceb83)
+### 2026-11-30 14:21:46 h3_eval.py 시작 -> analysis_v12/H3_gbdt_meta/logs/h3_eval.log
+### 2026-11-30 14:57:15 h3_eval.py 끝: ### H3 평가 끝 [35.4분]
+### 2026-11-30 14:57:15 sim_h3.py 시작 -> analysis_v12/H3_gbdt_meta/logs/sim_h3.log
+### 2026-11-30 14:58:34 sim_h3.py 끝: ### H3 시뮬레이션 끝 [1.3분]
+--- 판정 입력 (h3_eval.log)
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) [35.4분]
+  C1 H4 META 게이트 뒤 Δ +0.0048 (+0.004817) [+0.0004, +0.0096] (≥ +0.0030), P(Δ>0) 0.981 (≥ 0.90), Δ>0 fold 4/5 (≥ 4/5) -> 참
+  G1 C0 DeBERTa(메타 다시 학습) META − BASE 게이트 뒤 Δ +0.0011 (+0.001109) (≥ 0) -> 참
+  G2 v10 DeBERTa(메타 다시 학습) META − BASE 게이트 뒤 Δ -0.0022 (-0.002235) (≥ −0.0020) -> 거짓
+  (기각 규칙 확인용) C1의 Δ ≤ 0 -> 거짓. C2·C3은 sim_h3.log
+
+### H3 평가 끝 [35.4분]
+--- 판정 입력 (sim_h3.log)
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) [1.3분]
+  C2 test 경로 P 6개 Δ̄ (META − BASE, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) +0.0002 (+0.000155) (기준 ≥ 0) -> 참
+  C3 test 경로 P 7개(+ imb) 시나리오 평균 Δ의 최솟값 -0.0012 (-0.001233) (기준 ≥ −0.0030) -> 참
+  (기각 규칙 확인용) C2의 Δ̄ < −0.0020 -> 거짓
+
+### H3 시뮬레이션 끝 [1.3분]
+### H3 run 끝
+	Command being timed: "bash -c bash analysis_v12/H3_gbdt_meta/run_h3.sh"
+	User time (seconds): 3519.69
+	System time (seconds): 72.46
+	Percent of CPU this job got: 162%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 36:48.25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 452312
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 59
+	Minor (reclaiming a frame) page faults: 535000
+	Voluntary context switches: 2098795
+	Involuntary context switches: 794570
+	Swaps: 0
+	File system inputs: 17440
+	File system outputs: 7072
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
