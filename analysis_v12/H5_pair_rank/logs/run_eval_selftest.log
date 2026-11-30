@@ -1,0 +1,50 @@
+===== expq v12_h5_eval_selftest 시작 2026-11-30 16:14:21 =====
+### 2026-11-30 16:14:21 H5 run 시작 (selftest, 6fb3e16)
+### 2026-11-30 16:14:21 h5_eval.py 시작 -> analysis_v12/H5_pair_rank/logs/h5_eval_selftest.log
+### 2026-11-30 16:15:43 h5_eval.py 끝
+### 2026-11-30 16:15:43 sim_h5.py 시작 -> analysis_v12/H5_pair_rank/logs/sim_h5_selftest.log
+### 2026-11-30 16:17:25 sim_h5.py 끝
+--- 판정 입력 (h5_eval_selftest.log)
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) — selftest [1.3분]
+  C1 Δ_SK(H5 − V11) +0.0000 (+0.000000) (기준 ≥ +0.0030) -> 거짓 | P(Δ>0) 0.000 (기준 ≥ 0.90) -> 거짓 | Δ>0 fold 0/5 (기준 ≥ 4) -> 거짓 | 95% 구간 [+0.0000, +0.0000] | C1 -> 거짓
+  C2 Δ_SK(H5 − C0) +0.0000 (+0.000000) (기준 > 0) -> 거짓 | P(Δ>0) 0.000, Δ>0 fold 0/5
+  C5 주 목표 쌍 4개 중 게이트 뒤 상호 오답이 V11보다 줄어든 쌍 0/4 (기준 ≥ 3) -> 거짓 | gemini-3.7-flash·gemini-3.8-flash 86 → 86, glm-5.3·glm-5.3-flash 70 → 70, claude-fable-5·glm-5.3-flash 57 → 57, claude-fable-5·glm-5.3 58 → 58
+  C3·C4: sim_h5.log '판정 입력' 줄
+  (기각 규칙) Δ_SK(H5 − V11) ≤ 0 -> 참 | Δ_SK(H5 − C0) ≤ 0 -> 참 | (C3의 Δ̄ < −0.0020은 sim_h5.log)
+  재현 점검: R1 맞음, R2 맞음 (test 경로 표 같음, 기록만)
+  selftest: 모든 Δ(점 추정·fold별)와 8쌍 표가 정확히 0 / 같음 -> 맞음
+
+### H5 평가 끝 [1.3분]
+--- 판정 입력 (sim_h5_selftest.log)
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) — 참고용 실행 [1.7분]
+  C3 G2 test 경로 P 6개 Δ̄ (H5 − V11, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) +0.0000 (+0.000000) (기준 ≥ 0) -> 참 | Δ̄ bootstrap 2.5 / 97.5 백분위수 +0.0000 / +0.0000
+  C4 G2 test 경로 P 7개(+ imb) 시나리오 평균 Δ(H5 − V11)의 최솟값 +0.0000 (+0.000000) (기준 ≥ −0.0030) -> 참 | m18 +0.0000, m12 +0.0000, m9 +0.0000, m6 +0.0000, m3 +0.0000, mvar +0.0000, imb +0.0000
+  (기각 규칙) C3의 Δ̄ < −0.0020 -> 거짓
+  (참고) H5 − C0: P 6개 Δ̄ +0.0000, P 7개 최솟값 +0.0000 | C0 − V11: P 6개 Δ̄ +0.0000
+  selftest: 모든 (시나리오, seed)의 Δ가 정확히 0, 바뀐 지문 0 -> 맞음
+
+### H5 시뮬레이션 끝 [1.7분]
+### H5 run 끝
+	Command being timed: "bash -c bash analysis_v12/H5_pair_rank/run_eval.sh selftest"
+	User time (seconds): 183.22
+	System time (seconds): 10.08
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:04.50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 457220
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 38
+	Minor (reclaiming a frame) page faults: 1782531
+	Voluntary context switches: 770
+	Involuntary context switches: 31215
+	Swaps: 0
+	File system inputs: 24856
+	File system outputs: 192
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
