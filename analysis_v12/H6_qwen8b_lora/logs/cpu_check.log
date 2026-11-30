@@ -1,0 +1,438 @@
+===== expq v12_h6_cpu_check 시작 2026-11-30 17:16:42 =====
+### 2026-11-30 17:16:42 H6 CPU 점검 시작 (f6cf5f5)
+-    print("저장:", WORK_DIR / LORA_OOF_FILE)
++        print(f"LoRA 학습을 마치지 못했습니다(STAGE1 미완료 또는 탐침 멈춤). | {elapsed()}")
+바뀐 코드 셀: 3개 (셀 [8, 18, 19])
+out/v12/H6/run/stage1.ipynb 9 cells stage1 NTL_CFG {'batch_size': 4, 'grad_accum': 2, 'ngram_train_weights': [12.0], 'use_deberta': False, 'lora_fold_subset': []}
+out/v12/H6/run/stage1b.ipynb 10 cells stage1b NTL_CFG {'batch_size': 4, 'grad_accum': 2, 'ngram_train_weights': [12.0], 'use_deberta': False, 'lora_fold_subset': []}
+out/v12/H6/run/stage2.ipynb 8 cells stage2 NTL_CFG {'batch_size': 4, 'grad_accum': 2, 'ngram_train_weights': [12.0], 'use_deberta': False}
+커널 폴더 K1 노트북 = 점검 사본
+커널 폴더 K2 노트북 = 점검 사본
+c62d2de34eb126018c981b7d66efb37e  name_that_llm_v12_H6.ipynb
+a825941fafadd571908ea93a30f8cbf5  out/v12/H6/run/stage1b.ipynb
+eefff0563758ea5c63301954e502ca2e  out/v12/H6/run/stage1.ipynb
+c1414085f6b9d37b6a07763e601b8639  out/v12/H6/run/stage2.ipynb
+== 0. 탐침 고르는 규칙 (가짜 표) ==
+
+######## A K1: stage1.ipynb | 입력 input_A | 실행 폴더 k1_A | 0.0분
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_fold_subset": [], "force_lora": true, "stage1_budget_h": 0.005}
+[cpu_check] A K1 셀 0 끝 | 0.0분
+[cpu_check] A K1 셀 1 끝 | 0.0분
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+[cpu_check] A K1 셀 2 끝 | 0.2분
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+[cpu_check] A K1 셀 3 끝 | 0.7분
+[cpu_check] A K1 셀 4 끝 | 0.7분
+[cpu_check] A K1 셀 5 끝 | 0.7분
+== H6 STAGE1 START == | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/k1_A | 파일 ntl_lora_v12h6_8b_stage1.pt ntl_lora_v12h6_8b_stage1_ckpt.pt probe.json | stage1_budget_h 0.005 | stage1_ckpt_min 60 | 0.7분
+[cpu_check] A K1 셀 6 끝 | 0.7분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/tiny_qwen3, LoRA 실행=True
+CPU 점검: 8B config assert 끔 (hidden_size 32, num_hidden_layers 18)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3257.65it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 백본 config: hidden_size 32 / num_hidden_layers 18 / 남긴 층 18 / LoRA 층 72
+Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다.
+Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.001 / 평균 1.000 | 라벨별 가중치 합 2,499.1 ~ 2,499.1
+Stage 1 데이터 (sample): 44,984행 | 라벨별 최소 2,496 / 최대 2,500 | gpt-5.5 2,500, gpt-5.6-luna 2,496, gpt-5.6-sol 2,500, gpt-5.6-terra 2,496, gpt-6-astra 2,500, gemini-3.1-pro-preview 2,500, gemini-3.6-flash 2,500, gemini-3.7-flash 2,500, gemini-3.8-flash 2,499, claude-fable-5 2,497, claude-opus-4-6 2,500, claude-opus-4-8 2,500, claude-opus-5 2,500, claude-sonnet-5 2,496, qwen3.8-max 2,500, glm-5.3 2,500, glm-5.3-flash 2,500, kimi-k3 2,500
+[probe] Stage 1 데이터 44,984행, echo 뒤 최대 769토큰. 후보 ['P1', 'P2', 'P3']
+[probe] P1 마이크로 배치 2 x 누적 4, checkpointing False | OOM False | 최대 메모리(가장 긴 배치 769토큰) 14.60GiB / 갱신 20번 뒤 14.60GiB | 1.068 s/스텝 | 14.0GiB 이하 False
+[probe] P2 마이크로 배치 1 x 누적 8, checkpointing False | OOM False | 최대 메모리(가장 긴 배치 769토큰) 11.00GiB / 갱신 20번 뒤 11.00GiB | 1.673 s/스텝 | 14.0GiB 이하 True
+[probe] P3 마이크로 배치 4 x 누적 2, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 761토큰) 9.50GiB / 갱신 20번 뒤 9.50GiB | 1.334 s/스텝 | 14.0GiB 이하 True
+[probe] 고른 설정: P3 (가장 빠른 1.334 s/스텝의 5% 안 후보 중 순서상 처음) | 마이크로 배치 4 x 누적 2, checkpointing True | 1.334 s/스텝 x 5623스텝 = 예상 Stage 1 2.08시간 | 탐침 1.9분
+[probe] 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/k1_A/probe.json
+[stage1] 첫 갱신 LoRA B grad norm 1.824e+01 (0보다 커야 함) | gradient checkpointing True | 마이크로 배치 4 x 누적 2
+[stage1] 시간 예산 도달, 14/5623 스텝에서 중단
+[stage1] 체크포인트 저장: 14/5623 스텝 | 0.4분
+STAGE1 미완료: 시간 예산 0.005시간에 닿았습니다. 체크포인트 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/k1_A/ntl_lora_v12h6_8b_stage1_ckpt.pt만 남기고 Stage 1 가중치 파일은 쓰지 않습니다(이어 하기 커널로 마저 함).
+LoRA 학습을 마치지 못했습니다(STAGE1 미완료 또는 탐침 멈춤). | 3.4분
+[cpu_check] A K1 셀 7 끝 | 3.5분
+[T7용] Stage 1 표본을 같은 규칙으로 다시 뽑아 지문 md5를 저장합니다(아래 두 줄은 위 Stage 1 데이터 줄과 같아야 함).
+Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다.
+Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.001 / 평균 1.000 | 라벨별 가중치 합 2,499.1 ~ 2,499.1
+Stage 1 데이터 (sample): 44,984행 | 라벨별 최소 2,496 / 최대 2,500 | gpt-5.5 2,500, gpt-5.6-luna 2,496, gpt-5.6-sol 2,500, gpt-5.6-terra 2,496, gpt-6-astra 2,500, gemini-3.1-pro-preview 2,500, gemini-3.6-flash 2,500, gemini-3.7-flash 2,500, gemini-3.8-flash 2,499, claude-fable-5 2,497, claude-opus-4-6 2,500, claude-opus-4-8 2,500, claude-opus-5 2,500, claude-sonnet-5 2,496, qwen3.8-max 2,500, glm-5.3 2,500, glm-5.3-flash 2,500, kimi-k3 2,500
+Stage 1 검증 점(fold 0): []
+실행 폴더 파일: [('ntl_lora_v12h6_8b_stage1_ckpt.pt', 1025301), ('ntl_lora_v12h6_8b_stage1_rows.npz', 6118326), ('probe.json', 1128)]
+STAGE1 미완료: 체크포인트만 남김. == H6 STAGE1 INCOMPLETE == 3.4분
+[cpu_check] A K1 셀 8 끝 | 3.5분
+PASS 규칙: 모두 맞음 → 가장 빠른 P1 | 고름 P1 (P1 (가장 빠른 3.800 s/스텝의 5% 안 후보 중 순서상 처음))
+PASS 규칙: P1 14.6GiB → P2 | 고름 P2 (P2 (가장 빠른 4.300 s/스텝의 5% 안 후보 중 순서상 처음))
+PASS 규칙: P1 OOM, P3가 P2보다 2% 빠름 → 동률이라 P2 | 고름 P2 (P2 (가장 빠른 4.220 s/스텝의 5% 안 후보 중 순서상 처음))
+PASS 규칙: P2가 P1보다 4% 빠름 → 동률이라 P1 | 고름 P1 (P1 (가장 빠른 3.750 s/스텝의 5% 안 후보 중 순서상 처음))
+PASS 규칙: P2가 P1보다 6% 빠름 → P2 | 고름 P2 (P2 (가장 빠른 3.760 s/스텝의 5% 안 후보 중 순서상 처음))
+PASS 규칙: 14.0GiB 딱 → 맞음 | 고름 P1 (P1 (가장 빠른 3.800 s/스텝의 5% 안 후보 중 순서상 처음))
+PASS 규칙: 셋 다 OOM → 멈춤 | 고름 None (후보 셋 모두 OOM이거나 최대 메모리 14.0GiB 초과)
+PASS 규칙: 맞는 것이 P3 7.0 s/스텝(10.9시간) → 멈춤 | 고름 None (P3의 예상 Stage 1 10.93시간이 10.0시간을 넘음)
+PASS 규칙: P3 6.3 s/스텝(9.84시간) → P3 | 고름 P3 (P3 (가장 빠른 6.300 s/스텝의 5% 안 후보 중 순서상 처음))
+
+== A. K1 점검 ==
+PASS T3 Stage 1 데이터 45,000행 이하·안팎 Stage 1 데이터 (sample): 44,984행 | 라벨별 최소 2,496 / 최대 2,500
+PASS T3 라벨별 2,500 안팎 
+PASS T3 행 가중치 1 안팎 Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.001 / 평균 1.000
+PASS train 프롬프트 id 행 제외 줄 Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다
+PASS T2 줄 (가짜 모델 값) 
+PASS T1 fold 줄 
+probe.json: {"chosen": "P3", "reason": "P3 (가장 빠른 1.334 s/스텝의 5% 안 후보 중 순서상 처음)", "n_rows": 44984, "rule": "OOM 없고 최대 메모리 <= 14.0GiB 중 s/스텝 최소, 5% 안 동률이면 P1 > P2 > P3, 예상 Stage 1 > 10.0시간이면 멈춤", "minutes": 1.8843870679537456, "batch_size": 4, "grad_accum": 2, "lora_grad_ckpt": true, "n_steps": 5623, "est_stage1_h": 2.083041272050415}
+  후보: {'name': 'P1', 'batch_size': 2, 'grad_accum': 4, 'grad_ckpt': False, 'oom': False, 'peak_gib': 14.6, 's_per_step': 1.068236365037806, 'longest_tokens': 769}
+  후보: {'name': 'P2', 'batch_size': 1, 'grad_accum': 8, 'grad_ckpt': False, 'oom': False, 'peak_gib': 11.0, 's_per_step': 1.673332607044893, 'longest_tokens': 769}
+  후보: {'name': 'P3', 'batch_size': 4, 'grad_accum': 2, 'grad_ckpt': True, 'oom': False, 'peak_gib': 9.5, 's_per_step': 1.3336205903221579, 'longest_tokens': 761}
+PASS 탐침 후보 3개 (P1, P2, P3) 
+PASS 탐침 가장 긴 배치 = echo 뒤 최대 길이 [769, 769, 761]
+PASS 탐침 고른 설정 = 규칙 재계산 P3
+PASS 탐침 고른 설정이 CFG에 들어감 
+PASS 탐침 뒤 LoRA·헤드 가중치 복원 [True]
+PASS 첫 갱신 LoRA B grad norm > 0 [stage1] 첫 갱신 LoRA B grad norm 1.824e+01
+PASS 예산 도달 → 체크포인트 있음 
+PASS 예산 도달 → Stage 1 가중치 파일 없음 
+PASS STAGE1 미완료 표시 
+PASS T7용 표본 md5 파일 
+A 체크포인트: 14/5623 스텝, epoch 0, 마이크로 배치 28, 배치 4 x 2
+PASS 체크포인트가 갱신 경계 
+T7 (보고만, 로컬 재현): H6 Stage 1 표본 44,984행 중 v4 표본(45,000행)과 겹침 44,984행
+
+######## B K1b: stage1b.ipynb | 입력 input_B | 실행 폴더 k1b_B | 3.5분
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_fold_subset": [], "force_lora": true, "stage1_budget_h": 0.005}
+[cpu_check] B K1b 셀 0 끝 | 3.5분
+[cpu_check] B K1b 셀 1 끝 | 3.5분
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+[cpu_check] B K1b 셀 2 끝 | 3.7분
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+[cpu_check] B K1b 셀 3 끝 | 4.2분
+[cpu_check] B K1b 셀 4 끝 | 4.2분
+[cpu_check] B K1b 셀 5 끝 | 4.2분
+이어 하기 입력 복사: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/input_B/k1_A_out/ntl_lora_v12h6_8b_stage1_ckpt.pt -> /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/k1b_B/ntl_lora_v12h6_8b_stage1_ckpt.pt
+이어 하기 입력 복사: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/input_B/k1_A_out/probe.json -> /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/k1b_B/probe.json
+이어 할 체크포인트: 14/5623 스텝, 마이크로 배치 4 x 누적 2
+[cpu_check] B K1b 셀 6 끝 | 4.2분
+== H6 STAGE1B START == | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/k1b_B | 파일 ntl_lora_v12h6_8b_stage1.pt ntl_lora_v12h6_8b_stage1_ckpt.pt probe.json | stage1_budget_h 0.005 | stage1_ckpt_min 60 | 0.7분
+[cpu_check] B K1b 셀 7 끝 | 4.2분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/tiny_qwen3, LoRA 실행=True
+CPU 점검: 8B config assert 끔 (hidden_size 32, num_hidden_layers 18)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 4539.98it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 백본 config: hidden_size 32 / num_hidden_layers 18 / 남긴 층 18 / LoRA 층 72
+Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다.
+Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.001 / 평균 1.000 | 라벨별 가중치 합 2,499.1 ~ 2,499.1
+Stage 1 데이터 (sample): 44,984행 | 라벨별 최소 2,496 / 최대 2,500 | gpt-5.5 2,500, gpt-5.6-luna 2,496, gpt-5.6-sol 2,500, gpt-5.6-terra 2,496, gpt-6-astra 2,500, gemini-3.1-pro-preview 2,500, gemini-3.6-flash 2,500, gemini-3.7-flash 2,500, gemini-3.8-flash 2,499, claude-fable-5 2,497, claude-opus-4-6 2,500, claude-opus-4-8 2,500, claude-opus-5 2,500, claude-sonnet-5 2,496, qwen3.8-max 2,500, glm-5.3 2,500, glm-5.3-flash 2,500, kimi-k3 2,500
+탐침 결과를 씁니다(/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/input_B/k1_A_out/probe.json): P3 마이크로 배치 4 x 누적 2, checkpointing True
+[stage1] 체크포인트에서 이어 하기: 14/5623 스텝 (epoch 0, 마이크로 배치 28부터), loss 3.079
+[stage1] 첫 갱신 LoRA B grad norm 1.574e+01 (0보다 커야 함) | gradient checkpointing True | 마이크로 배치 4 x 누적 2
+[stage1] 시간 예산 도달, 27/5623 스텝에서 중단
+[stage1] 체크포인트 저장: 27/5623 스텝 | 0.3분
+STAGE1 미완료: 시간 예산 0.005시간에 닿았습니다. 체크포인트 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/k1b_B/ntl_lora_v12h6_8b_stage1_ckpt.pt만 남기고 Stage 1 가중치 파일은 쓰지 않습니다(이어 하기 커널로 마저 함).
+LoRA 학습을 마치지 못했습니다(STAGE1 미완료 또는 탐침 멈춤). | 1.5분
+[cpu_check] B K1b 셀 8 끝 | 4.9분
+[T7용] Stage 1 표본을 같은 규칙으로 다시 뽑아 지문 md5를 저장합니다(아래 두 줄은 위 Stage 1 데이터 줄과 같아야 함).
+Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다.
+Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.001 / 평균 1.000 | 라벨별 가중치 합 2,499.1 ~ 2,499.1
+Stage 1 데이터 (sample): 44,984행 | 라벨별 최소 2,496 / 최대 2,500 | gpt-5.5 2,500, gpt-5.6-luna 2,496, gpt-5.6-sol 2,500, gpt-5.6-terra 2,496, gpt-6-astra 2,500, gemini-3.1-pro-preview 2,500, gemini-3.6-flash 2,500, gemini-3.7-flash 2,500, gemini-3.8-flash 2,499, claude-fable-5 2,497, claude-opus-4-6 2,500, claude-opus-4-8 2,500, claude-opus-5 2,500, claude-sonnet-5 2,496, qwen3.8-max 2,500, glm-5.3 2,500, glm-5.3-flash 2,500, kimi-k3 2,500
+Stage 1 검증 점(fold 0): []
+실행 폴더 파일: [('ntl_lora_v12h6_8b_stage1_ckpt.pt', 1025301), ('ntl_lora_v12h6_8b_stage1_rows.npz', 6118326), ('probe.json', 1128)]
+STAGE1 미완료: 체크포인트만 남김. == H6 STAGE1 INCOMPLETE == 1.5분
+[cpu_check] B K1b 셀 9 끝 | 5.0분
+
+== B. K1b 점검 ==
+PASS 이어 하기가 A 체크포인트 자리에서 시작 [stage1] 체크포인트에서 이어 하기: 14/5623 스텝 (epoch 0, 마이크로 배치 28부터)
+PASS 이어 하기는 탐침을 다시 하지 않고 probe.json을 씀 
+PASS B 체크포인트 스텝 > A 14 → 27
+PASS B도 STAGE1 미완료(예산) 
+
+######## C K1 작은 풀: stage1.ipynb | 입력 input_C | 실행 폴더 k1_C | 5.0분
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_fold_subset": [], "force_lora": true, "lora_pool_per_label": 30, "stage1_budget_h": 2.0}
+[cpu_check] C K1 작은 풀 셀 0 끝 | 5.0분
+[cpu_check] C K1 작은 풀 셀 1 끝 | 5.0분
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+[cpu_check] C K1 작은 풀 셀 2 끝 | 5.2분
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+[cpu_check] C K1 작은 풀 셀 3 끝 | 5.6분
+[cpu_check] C K1 작은 풀 셀 4 끝 | 5.6분
+[cpu_check] C K1 작은 풀 셀 5 끝 | 5.6분
+== H6 STAGE1 START == | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/k1_C | 파일 ntl_lora_v12h6_8b_stage1.pt ntl_lora_v12h6_8b_stage1_ckpt.pt probe.json | stage1_budget_h 2.0 | stage1_ckpt_min 60 | 0.7분
+[cpu_check] C K1 작은 풀 셀 6 끝 | 5.6분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/tiny_qwen3, LoRA 실행=True
+CPU 점검: 8B config assert 끔 (hidden_size 32, num_hidden_layers 18)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 6132.25it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 백본 config: hidden_size 32 / num_hidden_layers 18 / 남긴 층 18 / LoRA 층 72
+Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.000 / 평균 1.000 | 라벨별 가중치 합 30.0 ~ 30.0
+Stage 1 데이터 (sample): 540행 | 라벨별 최소 30 / 최대 30 | gpt-5.5 30, gpt-5.6-luna 30, gpt-5.6-sol 30, gpt-5.6-terra 30, gpt-6-astra 30, gemini-3.1-pro-preview 30, gemini-3.6-flash 30, gemini-3.7-flash 30, gemini-3.8-flash 30, claude-fable-5 30, claude-opus-4-6 30, claude-opus-4-8 30, claude-opus-5 30, claude-sonnet-5 30, qwen3.8-max 30, glm-5.3 30, glm-5.3-flash 30, kimi-k3 30
+[probe] Stage 1 데이터 540행, echo 뒤 최대 701토큰. 후보 ['P1', 'P2', 'P3']
+[probe] P1 마이크로 배치 2 x 누적 4, checkpointing False | OOM False | 최대 메모리(가장 긴 배치 699토큰) 14.60GiB / 갱신 20번 뒤 14.60GiB | 1.143 s/스텝 | 14.0GiB 이하 False
+[probe] P2 마이크로 배치 1 x 누적 8, checkpointing False | OOM False | 최대 메모리(가장 긴 배치 701토큰) 11.00GiB / 갱신 20번 뒤 11.00GiB | 1.795 s/스텝 | 14.0GiB 이하 True
+[probe] P3 마이크로 배치 4 x 누적 2, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 673토큰) 9.50GiB / 갱신 20번 뒤 9.50GiB | 1.329 s/스텝 | 14.0GiB 이하 True
+[probe] 고른 설정: P3 (가장 빠른 1.329 s/스텝의 5% 안 후보 중 순서상 처음) | 마이크로 배치 4 x 누적 2, checkpointing True | 1.329 s/스텝 x 68스텝 = 예상 Stage 1 0.03시간 | 탐침 1.6분
+[probe] 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/k1_C/probe.json
+[stage1] 첫 갱신 LoRA B grad norm 1.779e+01 (0보다 커야 함) | gradient checkpointing True | 마이크로 배치 4 x 누적 2
+[stage1] 1/68 loss 2.817 | 0.0분
+[stage1] 2/68 loss 2.836 | 0.1분
+[stage1] 3/68 loss 2.845 | 0.1분
+[stage1] 4/68 loss 2.847 | 0.1분
+[stage1] 5/68 loss 2.856 | 0.1분
+[stage1] 6/68 loss 2.855 | 0.2분
+[stage1-val] 6/68 (9%) | fold 0 검증 손실 3.0406 | BA 0.0630 | 0.3분 걸림 | 2.7분
+[stage1] 7/68 loss 2.861 | 0.5분
+[stage1] 8/68 loss 2.864 | 0.5분
+[stage1] 9/68 loss 2.861 | 0.5분
+[stage1] 10/68 loss 2.863 | 0.5분
+[stage1] 11/68 loss 2.861 | 0.6분
+[stage1] 12/68 loss 2.857 | 0.6분
+[stage1-val] 12/68 (18%) | fold 0 검증 손실 3.0340 | BA 0.0500 | 0.3분 걸림 | 3.1분
+[stage1] 13/68 loss 2.869 | 0.9분
+[stage1] 14/68 loss 2.874 | 0.9분
+[stage1] 15/68 loss 2.872 | 0.9분
+[stage1] 16/68 loss 2.882 | 1.0분
+[stage1] 17/68 loss 2.879 | 1.0분
+[stage1] 18/68 loss 2.888 | 1.0분
+[stage1-val] 18/68 (26%) | fold 0 검증 손실 3.0176 | BA 0.0778 | 0.3분 걸림 | 3.6분
+[stage1] 19/68 loss 2.891 | 1.3분
+[stage1] 20/68 loss 2.897 | 1.4분
+[stage1] 21/68 loss 2.908 | 1.4분
+[stage1] 22/68 loss 2.903 | 1.4분
+[stage1] 23/68 loss 2.906 | 1.5분
+[stage1] 24/68 loss 2.910 | 1.5분
+[stage1-val] 24/68 (35%) | fold 0 검증 손실 2.9884 | BA 0.0648 | 0.3분 걸림 | 4.0분
+[stage1] 25/68 loss 2.913 | 1.8분
+[stage1] 26/68 loss 2.912 | 1.8분
+[stage1] 27/68 loss 2.921 | 1.8분
+[stage1] 28/68 loss 2.924 | 1.9분
+[stage1] 29/68 loss 2.931 | 1.9분
+[stage1] 30/68 loss 2.937 | 1.9분
+[stage1-val] 30/68 (44%) | fold 0 검증 손실 2.9731 | BA 0.0685 | 0.3분 걸림 | 4.5분
+[stage1] 31/68 loss 2.951 | 2.2분
+[stage1] 32/68 loss 2.952 | 2.3분
+[stage1] 33/68 loss 2.949 | 2.3분
+[stage1] 34/68 loss 2.960 | 2.3분
+[stage1] 35/68 loss 2.963 | 2.3분
+[stage1] 36/68 loss 2.974 | 2.3분
+[stage1-val] 36/68 (53%) | fold 0 검증 손실 2.9501 | BA 0.0611 | 0.3분 걸림 | 4.9분
+[stage1] 37/68 loss 2.970 | 2.7분
+[stage1] 38/68 loss 2.986 | 2.7분
+[stage1] 39/68 loss 2.993 | 2.7분
+[stage1] 40/68 loss 2.983 | 2.8분
+[stage1] 41/68 loss 2.984 | 2.8분
+[stage1] 42/68 loss 2.977 | 2.8분
+[stage1-val] 42/68 (62%) | fold 0 검증 손실 2.9338 | BA 0.0648 | 0.3분 걸림 | 5.3분
+[stage1] 43/68 loss 2.979 | 3.1분
+[stage1] 44/68 loss 2.976 | 3.1분
+[stage1] 45/68 loss 2.969 | 3.1분
+[stage1] 46/68 loss 2.967 | 3.2분
+[stage1] 47/68 loss 2.975 | 3.2분
+[stage1] 48/68 loss 2.963 | 3.2분
+[stage1-val] 48/68 (71%) | fold 0 검증 손실 2.9269 | BA 0.0722 | 0.3분 걸림 | 5.8분
+[stage1] 49/68 loss 2.971 | 3.5분
+[stage1] 50/68 loss 2.977 | 3.5분
+[stage1] 51/68 loss 2.988 | 3.6분
+[stage1] 52/68 loss 2.974 | 3.6분
+[stage1] 53/68 loss 2.968 | 3.6분
+[stage1] 54/68 loss 2.967 | 3.6분
+[stage1-val] 54/68 (79%) | fold 0 검증 손실 2.9234 | BA 0.0741 | 0.2분 걸림 | 6.1분
+[stage1] 55/68 loss 2.960 | 3.9분
+[stage1] 56/68 loss 2.974 | 3.9분
+[stage1] 57/68 loss 2.970 | 3.9분
+[stage1] 58/68 loss 2.975 | 4.0분
+[stage1] 59/68 loss 2.981 | 4.0분
+[stage1] 60/68 loss 2.978 | 4.0분
+[stage1-val] 60/68 (88%) | fold 0 검증 손실 2.9218 | BA 0.0741 | 0.3분 걸림 | 6.6분
+[stage1] 61/68 loss 2.980 | 4.3분
+[stage1] 62/68 loss 2.983 | 4.4분
+[stage1] 63/68 loss 2.982 | 4.4분
+[stage1] 64/68 loss 2.993 | 4.4분
+[stage1] 65/68 loss 2.988 | 4.4분
+[stage1] 66/68 loss 2.997 | 4.5분
+[stage1] 67/68 loss 2.996 | 4.5분
+[stage1] 68/68 loss 3.004 | 4.5분
+[stage1] 완료: 68스텝, 비정상 손실로 건너뜀 0회, 4.5분
+stage1 fold 0 BA: 0.0741 | 7.0분
+fold 부분 실행 [] 끝. OOF는 fold별 조각으로 저장했습니다. | 7.0분
+[cpu_check] C K1 작은 풀 셀 7 끝 | 12.0분
+[T7용] Stage 1 표본을 같은 규칙으로 다시 뽑아 지문 md5를 저장합니다(아래 두 줄은 위 Stage 1 데이터 줄과 같아야 함).
+Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.000 / 평균 1.000 | 라벨별 가중치 합 30.0 ~ 30.0
+Stage 1 데이터 (sample): 540행 | 라벨별 최소 30 / 최대 30 | gpt-5.5 30, gpt-5.6-luna 30, gpt-5.6-sol 30, gpt-5.6-terra 30, gpt-6-astra 30, gemini-3.1-pro-preview 30, gemini-3.6-flash 30, gemini-3.7-flash 30, gemini-3.8-flash 30, claude-fable-5 30, claude-opus-4-6 30, claude-opus-4-8 30, claude-opus-5 30, claude-sonnet-5 30, qwen3.8-max 30, glm-5.3 30, glm-5.3-flash 30, kimi-k3 30
+Stage 1 검증 점(fold 0): [(6, 3.0406, 0.063), (12, 3.034, 0.05), (18, 3.0176, 0.0778), (24, 2.9884, 0.0648), (30, 2.9731, 0.0685), (36, 2.9501, 0.0611), (42, 2.9338, 0.0648), (48, 2.9269, 0.0722), (54, 2.9234, 0.0741), (60, 2.9218, 0.0741)]
+실행 폴더 파일: [('ntl_lora_v12h6_8b_stage1.pt', 332165), ('ntl_lora_v12h6_8b_stage1_rows.npz', 73942), ('ntl_lora_v12h6_8b_stage1_val.jsonl', 1038), ('probe.json', 1127)]
+== H6 STAGE1 DONE == ntl_lora_v12h6_8b_stage1.pt 7.0분
+[cpu_check] C K1 작은 풀 셀 8 끝 | 12.0분
+
+== C. K1 (작은 풀, 끝까지) 점검 ==
+PASS C Stage 1 가중치 있음, 체크포인트 지움 
+PASS C 끝 표시 줄 
+PASS C stage1 fold 0 BA 줄 
+PASS C Stage 1 검증 10점 [(6, 3.041, 0.063), (12, 3.034, 0.05), (18, 3.018, 0.078), (24, 2.988, 0.065), (30, 2.973, 0.069), (36, 2.95, 0.061), (42, 2.934, 0.065), (48, 2.927, 0.072), (54, 2.923, 0.074), (60, 2.922, 0.074)]
+PASS C 탐침 뒤 가중치 복원 [True]
+
+######## D K2: stage2.ipynb | 입력 input_D | 실행 폴더 k2_D | 12.0분
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "force_lora": true, "stage2_budget_h": 0.002}
+[cpu_check] D K2 셀 0 끝 | 12.0분
+[cpu_check] D K2 셀 1 끝 | 12.0분
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+[cpu_check] D K2 셀 2 끝 | 12.0분
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+[cpu_check] D K2 셀 3 끝 | 12.5분
+[cpu_check] D K2 셀 4 끝 | 12.5분
+[cpu_check] D K2 셀 5 끝 | 12.5분
+Stage 1 가중치(입력): /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/input_D/k1_C_out/ntl_lora_v12h6_8b_stage1.pt | 탐침 결과: P3
+GPU 수(nvidia-smi): 0 | 순차
+프로세스 0 시작: fold [0, 1, 2], CUDA_VISIBLE_DEVICES=0, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/k2_D/h6_stage2_gpu0.log | 0.5분
+프로세스 1 시작: fold [3, 4, 'full'], CUDA_VISIBLE_DEVICES=0, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/k2_D/h6_stage2_gpu1.log | 2.5분
+
+==== 프로세스 0 로그 (fold [0, 1, 2], 종료 코드 0) ====
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/tiny_qwen3, LoRA 실행=True
+CPU 점검: 8B config assert 끔 (hidden_size 32, num_hidden_layers 18)
+
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 200/200 [00:00<00:00, 5577.61it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 백본 config: hidden_size 32 / num_hidden_layers 18 / 남긴 층 18 / LoRA 층 72
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+저장된 Stage 1 가중치를 사용합니다: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/input_D/k1_C_out/ntl_lora_v12h6_8b_stage1.pt
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+탐침 결과를 씁니다(/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/input_D/k1_C_out/probe.json): P3 마이크로 배치 4 x 누적 2, checkpointing True
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 efe8513b28b4 / 실행 seed 42 efe8513b28b4
+[stage2-fold0] 첫 갱신 LoRA B grad norm 1.586e+01 (0보다 커야 함) | gradient checkpointing True | 마이크로 배치 4 x 누적 2
+[stage2-fold0] 시간 예산 도달, 5/540 스텝에서 중단
+fold 0: LoRA BA 0.0741 | 조각 ntl_lora_v12h6_8b_oof_fold0.npz | 1.0분
+[stage2-fold1] 첫 epoch 배치 순서 해시: seed 42 df0c0e4e3e5d / 실행 seed 42 df0c0e4e3e5d
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[stage2-fold1] 첫 갱신 LoRA B grad norm 1.484e+01 (0보다 커야 함) | gradient checkpointing True | 마이크로 배치 4 x 누적 2
+[stage2-fold1] 시간 예산 도달, 5/540 스텝에서 중단
+fold 1: LoRA BA 0.0704 | 조각 ntl_lora_v12h6_8b_oof_fold1.npz | 1.4분
+[stage2-fold2] 첫 epoch 배치 순서 해시: seed 42 402e7d8fe2bb / 실행 seed 42 402e7d8fe2bb
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[stage2-fold2] 첫 갱신 LoRA B grad norm 1.337e+01 (0보다 커야 함) | gradient checkpointing True | 마이크로 배치 4 x 누적 2
+[stage2-fold2] 시간 예산 도달, 6/540 스텝에서 중단
+fold 2: LoRA BA 0.0833 | 조각 ntl_lora_v12h6_8b_oof_fold2.npz | 1.8분
+fold 부분 실행 [0, 1, 2] 끝. OOF는 fold별 조각으로 저장했습니다. | 1.8분
+
+
+==== 프로세스 1 로그 (fold [3, 4, 'full'], 종료 코드 0) ====
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/tiny_qwen3, LoRA 실행=True
+CPU 점검: 8B config assert 끔 (hidden_size 32, num_hidden_layers 18)
+
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3450.53it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 백본 config: hidden_size 32 / num_hidden_layers 18 / 남긴 층 18 / LoRA 층 72
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+저장된 Stage 1 가중치를 사용합니다: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/input_D/k1_C_out/ntl_lora_v12h6_8b_stage1.pt
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+탐침 결과를 씁니다(/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/input_D/k1_C_out/probe.json): P3 마이크로 배치 4 x 누적 2, checkpointing True
+[stage2-fold3] 첫 epoch 배치 순서 해시: seed 42 15490f0738f3 / 실행 seed 42 15490f0738f3
+[stage2-fold3] 첫 갱신 LoRA B grad norm 1.282e+01 (0보다 커야 함) | gradient checkpointing True | 마이크로 배치 4 x 누적 2
+[stage2-fold3] 시간 예산 도달, 3/540 스텝에서 중단
+fold 3: LoRA BA 0.0574 | 조각 ntl_lora_v12h6_8b_oof_fold3.npz | 1.0분
+[stage2-fold4] 첫 epoch 배치 순서 해시: seed 42 e990d6f80026 / 실행 seed 42 e990d6f80026
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[stage2-fold4] 첫 갱신 LoRA B grad norm 1.270e+01 (0보다 커야 함) | gradient checkpointing True | 마이크로 배치 4 x 누적 2
+[stage2-fold4] 시간 예산 도달, 6/540 스텝에서 중단
+fold 4: LoRA BA 0.0685 | 조각 ntl_lora_v12h6_8b_oof_fold4.npz | 1.4분
+[stage2-full] 첫 epoch 배치 순서 해시: seed 42 50a2d75b1136 / 실행 seed 42 50a2d75b1136
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[stage2-full] 첫 갱신 LoRA B grad norm 1.297e+01 (0보다 커야 함) | gradient checkpointing True | 마이크로 배치 4 x 누적 2
+[stage2-full] 시간 예산 도달, 5/676 스텝에서 중단
+테스트 로짓: train 전체로 학습한 모델 1개
+fold 부분 실행 [3, 4, 'full'] 끝. OOF는 fold별 조각으로 저장했습니다. | 1.6분
+
+[cpu_check] D K2 셀 6 끝 | 16.1분
+합친 LoRA OOF BA: 0.0708 | fold별 0.0741 0.0704 0.0833 0.0574 0.0685 | 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/k2_D/ntl_lora_v12h6_8b_oof.npz
+OOF 파일: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H6/cpu_check/k2_D/ntl_lora_v12h6_8b_oof.npz {'oof': (2699, 18), 'test': (3, 18), 'y': (2699,), 'fold': (2699,), 'ids': (2699,), 'test_ids': (3,)}
+저장된 가중치: ['ntl_lora_v12h6_8b_fold0.pt', 'ntl_lora_v12h6_8b_fold1.pt', 'ntl_lora_v12h6_8b_fold2.pt', 'ntl_lora_v12h6_8b_fold3.pt', 'ntl_lora_v12h6_8b_fold4.pt', 'ntl_lora_v12h6_8b_full.pt']
+== H6 STAGE2 DONE == 4.1분
+[cpu_check] D K2 셀 7 끝 | 16.1분
+
+== D. K2 점검 ==
+PASS D 순차 실행 (GPU 없음) 
+PASS D 프로세스 0 로그: fold [0, 1, 2], 탐침 결과 씀, Traceback 없음 
+PASS D 프로세스 1 로그: fold [3, 4, 'full'], 탐침 결과 씀, Traceback 없음 
+PASS D 파일 이름 ['ntl_lora_v12h6_8b_fold0.pt', 'ntl_lora_v12h6_8b_fold1.pt', 'ntl_lora_v12h6_8b_fold2.pt', 'ntl_lora_v12h6_8b_fold3.pt', 'ntl_lora_v12h6_8b_fold4.pt', 'ntl_lora_v12h6_8b_full.pt', 'ntl_lora_v12h6_8b_oof.npz', 'ntl_lora_v12h6_8b_oof_fold0.npz', 'ntl_lora_v12h6_8b_oof_fold1.npz', 'ntl_lora_v12h6_8b_oof_fold2.npz', 'ntl_lora_v12h6_8b_oof_fold3.npz', 'ntl_lora_v12h6_8b_oof_fold4.npz', 'ntl_lora_v12h6_8b_test_full.npz']
+PASS D Stage 1 파일을 다시 쓰지 않음 
+PASS D 끝 표시 줄 
+PASS D fold 가중치 cfg: 태그·탐침 배치 설정·sample 모드 {'lora_file_tag': 'v12h6_8b', 'batch_size': 4, 'grad_accum': 2, 'lora_grad_ckpt': True, 'lora_fold_subset': [0, 1, 2]}
+
+######## E: 같은 작업 스크립트를 lora_fold_subset=None으로 한 번에
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+PASS E 종료 코드 0 0
+PASS 합친 OOF 키 = 한 번에 돈 OOF 키 = v9 키 (['oof', 'test', 'y', 'fold', 'ids', 'test_ids'], ['oof', 'test', 'y', 'fold', 'ids', 'test_ids'])
+PASS 합친 OOF 모양 [2,699 x 18] float32, 한 번과 같음 
+PASS 합친 OOF ids·fold·y·test_ids = 한 번 
+PASS T8 fold·y·ids = oof_v4·oof_v10 
+(참고) 합친 OOF와 한 번 OOF의 로짓 최대 차 0.01604 (Stage 2를 시간으로 끊어 같을 필요 없음)
+
+CPU 점검 통과 | 19.2분
+### H6 CPU 점검 끝
+	Command being timed: "bash -c bash analysis_v12/H6_qwen8b_lora/cpu_check.sh"
+	User time (seconds): 1593.42
+	System time (seconds): 40.84
+	Percent of CPU this job got: 141%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 19:16.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2267744
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 92
+	Minor (reclaiming a frame) page faults: 9433713
+	Voluntary context switches: 540095
+	Involuntary context switches: 305909
+	Swaps: 0
+	File system inputs: 118544
+	File system outputs: 120128
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
