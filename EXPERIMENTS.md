@@ -27,6 +27,7 @@
 | **11-H6** | v10 + 묶음 크기별 중심화 강도 γ(n_c) (OOF 시뮬레이션) | γ = 0.5 + 0.5·(n_c − 2)/16 (G2). 리포트 공식 G1은 기각 | P 평균 Δ +0.0051 (m18 +0.0111, m3 −0.0005). 미리 정한 기준으로 G2 채택. S1 결정으로 제출: LB 차이 없음, G2는 v11 구성에 남김 | 0.608 → 0.607 |
 | **11-H4** | v10 + DeBERTa Stage 1을 한 epoch 더 (v10 Stage 1에서 이어서, lr 1e-5) | Stage 1b 14,435스텝 + Stage 2 다시. Colab T4 6.1시간 | DeBERTa OOF 0.5765 → 0.5972(+0.021), 게이트 뒤 +0.0037(P 0.820), Stage 2 재실행 대조군 −0.0041. 미리 정한 기준으로 보류. S1 결정으로 제출: LB 차이 없음 | 0.608 → 0.609 |
 | **11-final** | **v11** = v10 + H4 DeBERTa + H6 G2 (추론만) | DeBERTa 가중치(H4)와 test 중심화 강도(G2)만 바꿈 | 커널 게이트 뒤 OOF 0.6427. 제출 전 기준(≥ 0.604)으로 v11 확정 | 0.608 → **0.610** |
+| **12-H1** | v11 + 블렌드 가중치 lora 0.4 / deb 0.3 / ng 0.3 (CPU만) | CFG `blend3` 하나 | OOF 게이트 뒤 +0.0030(P 0.845), test 경로(G2) −0.0008. 미리 정한 기준으로 보류 | (제출 안 함) |
 
 ```mermaid
 xychart-beta
@@ -2181,3 +2182,54 @@ fold별 게이트 뒤 Δ(H11 − BASE)는 −0.0074 / −0.0019 / −0.0019 / +0
 - v9: [analysis_v9/](analysis_v9/)에 있습니다. `make_v9.py`가 v8 노트북에서 v9 노트북을 만듭니다. `colab/`은 Colab 실행 도구입니다: LoRA만 학습하는 실행 사본을 만드는 `make_lora_run.py`(넷째 인자 `kaggle`이면 Kaggle 커널용), 새 VM에 입력과 받아 둔 체크포인트·가중치를 올리고 실행을 시작하는 `bootstrap.sh`(풀은 기본값대로 서버에서 올림. `POOL=download`로 준비 셀이 받게 하면 원본이 갱신됐을 때 이어 하기가 멈춤), 결과를 서버로 받는 `fetcher.sh`와 VM 쪽 `vm_daemon.py`, 세션 유지 `pinger.sh`, 체크포인트 보관 `keep_ckpts.sh`, 배치 폭 점검 `batch_widths.py`, Stage 1 검증 손실 `vm_val_stage1.py`(실행해 보지 않음). `eval_v9.py`는 LoRA OOF를 v4와 비교하고 3분기 블렌드·nested·게이트·bootstrap을 계산합니다(인자로 커널의 `oof_v9.npz`를 주면 커널 OOF 기준). `plot_loss.py`는 학습 로그에서 `loss_v9.png`를 그립니다. 커널 메타데이터는 `kernel/`, 커널이 저장한 세 분기의 OOF 로짓은 `oof_v9.npz`, Kaggle 학습 커널이 저장한 LoRA OOF와 테스트 로짓은 `ntl_lora_v9_oof.npz`입니다. `logs/`에 통과 점검(`colab_smoke_*.log`), Colab 학습(`colab_lora_t4_run1.log`, `colab_lora_t4_run2.log`, 새 풀에서 멈춘 `colab_lora_t4_run2_newpool_assert.log`), Kaggle 학습 커널(`kaggle_train_kernel_v1.log`), 제출 커널(`kaggle_kernel_v1.log`), 로컬 계산(`eval_v9.log`, `eval_v9_kernel.log`) 로그가 있습니다.
 - v10: [analysis_v10/](analysis_v10/)에 있습니다. `make_v10.py`가 v9 노트북에서 v10 노트북을 만듭니다. `colab/`은 Colab 실행 도구입니다: DeBERTa만 학습하는 실행 사본을 만드는 `make_deb_run.py`(넷째 인자는 작업 폴더, 다섯째 인자 `kaggle`이면 Kaggle 커널용), 새 VM에 입력·고정판 풀·받아 둔 체크포인트를 올리고 실행을 시작하는 `bootstrap.sh`(`STOP_AT`으로 멈출 시각 지정), 업로드 함수 `up.sh`, 결과를 서버로 받는 `fetcher.sh`와 VM 쪽 `vm_daemon.py`, 세션 유지 `pinger.sh`, T4 속도 측정 `speedtest.py`. `eval_v10.py`는 DeBERTa OOF를 v7과 비교하고 3분기 블렌드·nested·게이트·Sinkhorn·bootstrap을 계산합니다. `plot_loss.py`는 학습 중 기록한 `deb_curve.csv`로 `loss_v10.png`를 그립니다. 커널 메타데이터는 `kernel/`, Colab 실행이 저장한 DeBERTa OOF는 `ntl_deb_v10_oof.npz`, 제출 커널이 저장한 세 분기의 OOF 로짓은 `oof_v10.npz`입니다. `logs/`에 속도 측정, 통과 점검, Colab 학습(`colab_deb_t4_run1.log`, `colab_deb_t4_run2.log`), 학습 곡선(`deb_curve.csv`), 평가(`eval_v10.log`), 제출 커널(`kaggle_kernel_v1.log`) 로그가 있습니다.
 - v8의 근거 실험: [analysis_pool/](analysis_pool/)에 풀 표본 크기 실험이 있습니다. `pool_oof.py prepare <n>`이 표본과 행렬을 `out/pool/cache_n<n>/`(git 제외)에 만들고, `pool_oof.py fit <이름>`이 5-fold OOF를 냅니다(이름 뒤에 `_bal` 라벨 균형, `_tw` train 가중치 조정, `_lk`·`_lk10` 누수 통제). `leak_check.py`는 풀 지문과 train 프롬프트의 주제 거리를 재고, `evaluate.py`는 블렌드·bootstrap·라벨별 recall·비용을 정리합니다. 로그는 `logs/`에 있고 OOF 파일(`out/pool/ngram_oof_*.npz`)은 git에 없습니다. 외부 Response Corpus 실험은 [analysis_corpus/](analysis_corpus/)에 있습니다(`inspect_corpus.py`, `corpus_oof.py`, `evaluate.py`, `logs/`).
+
+---
+
+## 실험 12-H1. v11 분기에 맞춰 블렌드 가중치 다시 정하기 (lora 0.4 / deb 0.3 / ng 0.3, CPU만)
+
+> [!NOTE]
+> **요약** · v11은 DeBERTa를 H4로 바꿨지만 블렌드 가중치는 v7 값(lora 0.6 / deb 0.2 / ng 0.2)을 그대로 씁니다. 가중치만 lora 0.4 / deb 0.3 / ng 0.3으로 바꿔 봤습니다. OOF 게이트 뒤는 **+0.0030**(다섯 fold 모두 양수)이지만 P(Δ>0)가 0.845로 기준(0.90)에 못 미칩니다. G2 후처리를 넣은 test 경로 시뮬레이션에서는 **−0.0008**입니다. 미리 정한 기준으로 **보류**입니다. 커널은 만들지 않았습니다.
+
+> [!IMPORTANT]
+> - **판정 기준은 실행 전에 정했습니다**(`analysis_v12/H1_blend_w/design.md` 5장). 주 판정은 nested(fold 밖에서 고른 가중치)입니다. 고정 0.4/0.3/0.3은 같은 OOF에서 고른 값이라 더 엄격한 P(≥ 0.95)를 뒀습니다.
+> - nested가 다섯 fold 모두 0.4/0.3/0.3을 골라서, nested와 고정값의 예측이 같습니다.
+> - 블렌드 가중치의 이득은 Sinkhorn·G2 중심화 뒤에 거의 남지 않았습니다(추정).
+
+### 실험 세팅
+| 항목 | 값 |
+|---|---|
+| 바꾼 것 | 블렌드 가중치(CFG `blend3`) 하나. 분기 로짓(n-gram v8, LoRA v9, DeBERTa H4), 온도, 게이트 α, G2, Sinkhorn은 v11 그대로 |
+| 군 | BASE = v11(0.6/0.2/0.2), A1 = 고정 0.4/0.3/0.3, A2 = nested(0.1 간격 66개 조합, 게이트 전 블렌드 BA로 선택) |
+| OOF 평가 | h4_eval.py와 같은 계산. 프롬프트 150개 단위 paired bootstrap 1,000회(seed 0) |
+| test 경로 | H6 시나리오(m18, m12, m9, m6, m3, mvar 등)에서 게이트 뒤 → G2 중심화 → Sinkhorn |
+| 가드 | C0·v10 DeBERTa에서 같은 가중치 변경이 0.004보다 크게 잃지 않는지, H4 이웃 9칸 평균 |
+| 실행 | expq `v12_h1_eval` (CPU 1코어, 3분 38초, RSS 0.43GB) |
+| 재현 점검 | v11 BASE 게이트 뒤 0.6420, nested 0.6450 등 R1~R6 모두 맞음. v11 커널이 저장한 로짓도 로컬 OOF와 같음(R7) |
+
+### 결과 (OOF BA, DeBERTa H4)
+| 군 | 블렌드 | 게이트 뒤 | 게이트 + Sinkhorn |
+|---|:-:|:-:|:-:|
+| BASE (v11, 0.6/0.2/0.2) | 0.6342 | 0.6420 | 0.6446 |
+| A1 = A2 (0.4/0.3/0.3) | 0.6390 | **0.6450** | 0.6453 |
+
+### 판정 입력 (실행 전 고정)
+| # | 조건 | 값 | 기준 | 결과 |
+|:-:|---|---|---|:-:|
+| C1 | nested가 0.4/0.3/0.3을 고른 fold 수 | 5/5 | ≥ 4/5 | 참 |
+| C2 (주) | nested 게이트 뒤 Δ, P(Δ>0), Δ>0 fold | +0.0030, P 0.845, 5/5 | ≥ +0.0020, P ≥ 0.90, ≥ 4/5 | 거짓 |
+| C3 | 고정 게이트 뒤 Δ, P(Δ>0), Δ>0 fold | +0.0030, P 0.845, 5/5 | ≥ +0.0020, P ≥ 0.95, ≥ 4/5 | 거짓 |
+| C4 | test 경로 P 6개 평균 Δ̄ | −0.0008 | ≥ 0 | 거짓 |
+| C5 | test 경로 P 7개 평균 Δ 최솟값 | −0.0030 (m18, −0.002953) | ≥ −0.0030 | 참 |
+| G1 | C0 DeBERTa에서 게이트 뒤 Δ | +0.0011 | ≥ −0.0040 | 참 |
+| G2 | v10 DeBERTa에서 게이트 뒤 Δ | −0.0037 | ≥ −0.0040 | 참 |
+| N | H4 이웃 9칸 게이트 뒤 평균 | 0.6411 | ≥ 0.6420 | 거짓 |
+
+- 기각 규칙(C2 Δ ≤ 0 또는 C4 Δ̄ < −0.0020)에는 해당하지 않습니다. 그래서 **보류**입니다.
+- 게이트 + Sinkhorn Δ는 +0.0008(P 0.627)입니다. 게이트 뒤 이득 대부분이 Sinkhorn 뒤에 사라집니다.
+- 이웃 9칸에서는 0.4/0.4/0.2가 0.6468로 더 높지만, 0.3/0.3/0.4는 0.6316입니다. 0.4/0.3/0.3은 넓은 평지가 아니라 좁은 봉우리에 가깝습니다(추정).
+
+### 해석
+- OOF 게이트 뒤 +0.0030은 fold마다 지문 1~2개 수준이고, test 후처리 뒤에는 남지 않습니다. 가중치를 바꿔도 LB가 오를 근거는 약합니다(추정).
+- v12 후보 노트북과 커널은 만들지 않았습니다. LB 탐색 제출을 할지는 S1이 정합니다.
+
+파일: [analysis_v12/H1_blend_w/](analysis_v12/H1_blend_w/) (`design.md`, `result.md`, `h1lib.py`, `h1_eval.py`, `sim_h1.py`, `run_h1.sh`, `logs/`). 반복별 값은 `out/v12/H1/`(git 제외)에 있습니다.
