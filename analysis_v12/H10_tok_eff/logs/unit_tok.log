@@ -1,0 +1,49 @@
+== 0. 토크나이저 올리기 (out/v12/H10/tokenizers, 인터넷 없음) [0.0초]
+  tokenizers 0.23.3, tiktoken 0.14.0 | glm hf V 154820, qwen hf V 248044, gemma hf V 262144, kimi tt V 163584, o200k tt V 199998, cl100k tt V 100256
+  피처 이름 42개: ['tpw_glm', 'cpt_glm', 'split2_glm', 'split3_glm', 'logid_glm', 'rare_glm', 'tpw_qwen', 'cpt_qwen', 'split2_qwen', 'split3_qwen', 'logid_qwen', 'rare_qwen', 'tpw_gemma', 'cpt_gemma', 'split2_gemma', 'split3_gemma', 'logid_gemma', 'rare_gemma', 'tpw_kimi', 'cpt_kimi', 'split2_kimi', 'split3_kimi', 'logid_kimi', 'rare_kimi', 'tpw_o200k', 'cpt_o200k', 'split2_o200k', 'split3_o200k', 'logid_o200k', 'rare_o200k', 'tpw_cl100k', 'cpt_cl100k', 'split2_cl100k', 'split3_cl100k', 'logid_cl100k', 'rare_cl100k', 'clr_glm', 'clr_qwen', 'clr_gemma', 'clr_kimi', 'clr_o200k', 'clr_cl100k']
+
+== A. tok_feats 42개 vs 따로 짠 계산 (기준 ≤ 1e-12) [3.7초]
+  맞음 모양·이름 (3, 42)
+  맞음 지문 0 최대 차이 1.776e-15 (logid_qwen) | log n_w 차이 0.0e+00, log n_c 차이 0.0e+00 | 단어 8개, 문자 70, 토큰 수 [22, 25, 26, 21, 21, 22]
+  맞음 지문 0 log n_w·log n_c·토큰 수 
+    tpw_glm 2.7500, cpt_glm 3.1818, split2_glm 0.3750, split3_glm 0.1250, logid_glm 7.0956, rare_glm 0.0909, tpw_qwen 3.1250, cpt_qwen 2.8000, split2_qwen 0.3750, split3_qwen 0.1250, logid_qwen 6.1675, rare_qwen 0.0000, tpw_gemma 3.2500, cpt_gemma 2.6923, split2_gemma 0.3750, split3_gemma 0.3750, logid_gemma 10.2277, rare_gemma 0.5385, tpw_kimi 2.6250, cpt_kimi 3.3333, split2_kimi 0.2500, split3_kimi 0.1250, logid_kimi 7.6178, rare_kimi 0.0952, tpw_o200k 2.6250, cpt_o200k 3.3333, split2_o200k 0.2500, split3_o200k 0.1250, logid_o200k 7.2408, rare_o200k 0.0952, tpw_cl100k 2.7500, cpt_cl100k 3.1818, split2_cl100k 0.3750, split3_cl100k 0.1250, logid_cl100k 6.9647, rare_cl100k 0.0455, clr_glm -0.0336, clr_qwen 0.0942, clr_gemma 0.1334, clr_kimi -0.0802, clr_o200k -0.0802, clr_cl100k -0.0336
+    [glm] 토큰 ['I', ' don', '’t', ' think', ' it', "'s", ' ', '123', '4', ' —', ' ant', 'idis', 'establish', 'ment', 'arian', 'ism', ',', ' ok', '?\n\n', 'New', ' para', '.']
+    [gemma] 토큰 ['I', ' don', '’', 't', ' think', ' it', "'", 's', ' ', '1', '2', '3', '4', ' —', ' ant', 'idis', 'establishment', 'arian', 'ism', ',', ' ok', '?', '\n\n', 'New', ' para', '.']
+    [o200k] 토큰 ['I', ' don', '’t', ' think', " it's", ' ', '123', '4', ' —', ' ant', 'idis', 'est', 'ablishment', 'arian', 'ism', ',', ' ok', '?\n\n', 'New', ' para', '.']
+  맞음 지문 1 최대 차이 8.882e-16 (logid_o200k) | log n_w 차이 0.0e+00, log n_c 차이 0.0e+00 | 단어 17개, 문자 170, 토큰 수 [64, 70, 72, 63, 60, 64]
+  맞음 지문 1 log n_w·log n_c·토큰 수 
+    tpw_glm 3.7647, cpt_glm 2.6562, split2_glm 0.2941, split3_glm 0.1176, logid_glm 7.3478, rare_glm 0.1562, tpw_qwen 4.1176, cpt_qwen 2.4286, split2_qwen 0.2941, split3_qwen 0.1176, logid_qwen 6.2147, rare_qwen 0.0429, tpw_gemma 4.2353, cpt_gemma 2.3611, split2_gemma 0.2353, split3_gemma 0.1765, logid_gemma 10.5108, rare_gemma 0.5694, tpw_kimi 3.7059, cpt_kimi 2.6984, split2_kimi 0.2941, split3_kimi 0.1176, logid_kimi 7.2993, rare_kimi 0.0794, tpw_o200k 3.5294, cpt_o200k 2.8333, split2_o200k 0.2941, split3_o200k 0.0588, logid_o200k 7.4161, rare_o200k 0.0667, tpw_cl100k 3.7647, cpt_cl100k 2.6562, split2_cl100k 0.2941, split3_cl100k 0.1176, logid_cl100k 6.9341, rare_cl100k 0.0938, clr_glm -0.0212, clr_qwen 0.0684, clr_gemma 0.0966, clr_kimi -0.0369, clr_o200k -0.0857, clr_cl100k -0.0212
+    [glm] 토큰 ['The', ' well', '-known', ' café', '’s', ' ', '3', '.', '141', '59', ' results', '—', 'sur', 'prisingly', '—', 'wer', 'en', "'t", ' repro', 'ducible', ';', ' e', '.g', '.,', ' ', '202', '6', '-', '11', '-', '30', ' at', ' ', '07', ':', '45', '.', ' “', 'Yes', ',”']
+    [gemma] 토큰 ['The', ' well', '-', 'known', ' café', '’', 's', ' ', '3', '.', '1', '4', '1', '5', '9', ' results', '—', 'surprisingly', '—', 'wer', 'en', "'", 't', ' reproducible', ';', ' e', '.', 'g', '.,', ' ', '2', '0', '2', '6', '-', '1', '1', '-', '3', '0']
+    [o200k] 토큰 ['The', ' well', '-known', ' café', '’s', ' ', '3', '.', '141', '59', ' results', '—', 'sur', 'prisingly', '—', 'weren', "'t", ' reproduc', 'ible', ';', ' e', '.g', '.,', ' ', '202', '6', '-', '11', '-', '30', ' at', ' ', '07', ':', '45', '.', ' “', 'Yes', ',”', ' she']
+  맞음 지문 2 최대 차이 8.882e-16 (logid_qwen) | log n_w 차이 0.0e+00, log n_c 차이 0.0e+00 | 단어 19개, 문자 129, 토큰 수 [45, 51, 53, 47, 44, 45]
+  맞음 지문 2 log n_w·log n_c·토큰 수 
+    tpw_glm 2.3684, cpt_glm 2.8667, split2_glm 0.1053, split3_glm 0.0000, logid_glm 7.0282, rare_glm 0.0889, tpw_qwen 2.6842, cpt_qwen 2.5294, split2_qwen 0.1053, split3_qwen 0.0000, logid_qwen 6.1154, rare_qwen 0.0000, tpw_gemma 2.7895, cpt_gemma 2.4340, split2_gemma 0.1053, split3_gemma 0.1053, logid_gemma 9.9090, rare_gemma 0.4906, tpw_kimi 2.4737, cpt_kimi 2.7447, split2_kimi 0.0526, split3_kimi 0.0000, logid_kimi 7.0319, rare_kimi 0.0638, tpw_o200k 2.3158, cpt_o200k 2.9318, split2_o200k 0.0526, split3_o200k 0.0000, logid_o200k 7.0674, rare_o200k 0.0682, tpw_cl100k 2.3684, cpt_cl100k 2.8667, split2_cl100k 0.1053, split3_cl100k 0.0000, logid_cl100k 6.8320, rare_cl100k 0.1111, clr_glm -0.0516, clr_qwen 0.0735, clr_gemma 0.1120, clr_kimi -0.0081, clr_o200k -0.0741, clr_cl100k -0.0516
+    [glm] 토큰 ['##', ' Heading', '\n\n', '-', ' Item', ' one', ':', ' ', '1', ',', '000', ',', '000', ' tokens', '\n', '-', ' Item', ' two', ':', '  ', ' spaced', '  ', ' out', '\t', '(tab', ')\n\n', 'Here', '’s', ' the', ' thing', ' —', ' we', "'ll", ' see', '.', ' ¿', 'Qué', '?', ' naï', 've']
+    [gemma] 토큰 ['##', ' Heading', '\n\n', '-', ' Item', ' one', ':', ' ', '1', ',', '0', '0', '0', ',', '0', '0', '0', ' tokens', '\n', '-', ' Item', ' two', ':', '   ', 'spaced', '   ', 'out', '\t', '(', 'tab', ')', '\n\n', 'Here', '’', 's', ' the', ' thing', ' —', ' we', "'"]
+    [o200k] 토큰 ['##', ' Heading', '\n\n', '-', ' Item', ' one', ':', ' ', '1', ',', '000', ',', '000', ' tokens', '\n', '-', ' Item', ' two', ':', '  ', ' spaced', '  ', ' out', '\t', '(tab', ')\n\n', 'Here', '’s', ' the', ' thing', ' —', " we'll", ' see', '.', ' ¿', 'Qué', '?', ' naï', 've', ' CO']
+
+== B. tiktoken 구간이 text를 빈틈없이 덮는지 + 바이트 위치로 따로 계산한 구간과 같은지 (정확히) [3.7초]
+  맞음 kimi 지문 0 토큰 21개, 덮음 True, 바이트 위치 계산과 같음 True
+  맞음 kimi 지문 1 토큰 63개, 덮음 True, 바이트 위치 계산과 같음 True
+  맞음 kimi 지문 2 토큰 47개, 덮음 True, 바이트 위치 계산과 같음 True
+  맞음 o200k 지문 0 토큰 21개, 덮음 True, 바이트 위치 계산과 같음 True
+  맞음 o200k 지문 1 토큰 60개, 덮음 True, 바이트 위치 계산과 같음 True
+  맞음 o200k 지문 2 토큰 44개, 덮음 True, 바이트 위치 계산과 같음 True
+  맞음 cl100k 지문 0 토큰 22개, 덮음 True, 바이트 위치 계산과 같음 True
+  맞음 cl100k 지문 1 토큰 64개, 덮음 True, 바이트 위치 계산과 같음 True
+  맞음 cl100k 지문 2 토큰 45개, 덮음 True, 바이트 위치 계산과 같음 True
+
+== C. HF 구간 (참고, 기록만) [3.7초]
+  glm 지문 0: 토큰 22개, 범위 안 True, 구간 이은 문자열 = text True, 빈틈 0곳, 왕복 decode == text True
+  glm 지문 1: 토큰 64개, 범위 안 True, 구간 이은 문자열 = text True, 빈틈 0곳, 왕복 decode == text True
+  glm 지문 2: 토큰 45개, 범위 안 True, 구간 이은 문자열 = text True, 빈틈 0곳, 왕복 decode == text True
+  qwen 지문 0: 토큰 25개, 범위 안 True, 구간 이은 문자열 = text True, 빈틈 0곳, 왕복 decode == text True
+  qwen 지문 1: 토큰 70개, 범위 안 True, 구간 이은 문자열 = text True, 빈틈 0곳, 왕복 decode == text True
+  qwen 지문 2: 토큰 51개, 범위 안 True, 구간 이은 문자열 = text True, 빈틈 0곳, 왕복 decode == text True
+  gemma 지문 0: 토큰 26개, 범위 안 True, 구간 이은 문자열 = text True, 빈틈 0곳, 왕복 decode == text True
+  gemma 지문 1: 토큰 72개, 범위 안 True, 구간 이은 문자열 = text True, 빈틈 0곳, 왕복 decode == text True
+  gemma 지문 2: 토큰 53개, 범위 안 True, 구간 이은 문자열 = text True, 빈틈 0곳, 왕복 decode == text True
+
+종합: 모두 맞음 [3.7초]
+### H10 단위 점검 끝

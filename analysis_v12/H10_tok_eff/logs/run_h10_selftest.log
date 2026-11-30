@@ -1,0 +1,50 @@
+===== expq v12_h10_selftest 시작 2026-11-30 23:30:29 =====
+### 2026-11-30 23:30:29 H10 run 시작 selftest (a1a128e)
+### 2026-11-30 23:30:29 h10_eval.py --selftest 시작 -> analysis_v12/H10_tok_eff/logs/h10_eval_selftest.log
+### 2026-11-30 23:31:27 h10_eval.py 끝: ### H10 평가 끝 [0.9분]
+### 2026-11-30 23:31:27 sim_h10.py --selftest 시작 -> analysis_v12/H10_tok_eff/logs/sim_h10_selftest.log
+### 2026-11-30 23:32:44 sim_h10.py 끝: ### H10 시뮬레이션 끝 [1.3분]
+--- 판정 입력 (analysis_v12/H10_tok_eff/logs/h10_eval_selftest.log)
+== 판정 입력 (design 7장, 실행 전 고정. 판정은 S2) — SELFTEST (가짜 피처, w = 0) [0.9분]
+  P0 주 목표 4쌍 d_P = AUC(STY+TOK) − AUC(STY): gemini-3.7-flash · gemini-3.8-flash -0.0189 (0.5816 − 0.6005), glm-5.3 · glm-5.3-flash -0.0143 (0.5716 − 0.5859), claude-fable-5 · glm-5.3-flash +0.0130 (0.5951 − 0.5821), claude-fable-5 · glm-5.3 -0.0313 (0.4821 − 0.5134) | +0.010 이상 1개 (기준 ≥ 1개) -> 참
+  C1 H4 Δ_SK(TKS − BASE) +0.0000 (+0.000000) [+0.0000, +0.0000] (≥ +0.0040), P(Δ>0) 0.000 (≥ 0.90), Δ>0 fold 0/5 (≥ 4/5) -> 거짓
+  C4 주 목표 4쌍 중 게이트 뒤 상호 오답이 BASE보다 줄어든 쌍 0/4 (gemini-3.7-flash · gemini-3.8-flash 86 → 86, glm-5.3 · glm-5.3-flash 70 → 70, claude-fable-5 · glm-5.3-flash 57 → 57, claude-fable-5 · glm-5.3 58 → 58) (≥ 2/4) -> 거짓
+  C5 H4 Δ_SK(TKR − BASE) +0.0000 (+0.000000) (> 0) -> 거짓
+  C6 H4 Δ_SK(STK − STY) +0.0000 (+0.000000) (> 0) -> 거짓
+  G1 C0 DeBERTa(블렌드·게이트 다시, M 그대로) Δ_SK(TKS − BASE) +0.0000 (+0.000000) (≥ 0) -> 참
+  G2 v10 DeBERTa(블렌드·게이트 다시, M 그대로) Δ_SK(TKS − BASE) +0.0000 (+0.000000) (≥ −0.0020) -> 참
+  (기각 규칙 확인용) P0 거짓 -> 거짓 | Δ_SK(TKS − BASE) ≤ 0 -> 참. C2·C3은 sim_h10.log
+
+### H10 평가 끝 [0.9분]
+--- 판정 입력 (analysis_v12/H10_tok_eff/logs/sim_h10_selftest.log)
+== 판정 입력 (design 7장, 실행 전 고정. 판정은 S2) — 참고용 실행 [1.3분]
+  C2 test 경로 P 6개 Δ̄ (TKS − BASE, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) +0.0000 (+0.000000) (기준 ≥ 0) -> 참
+  C3 test 경로 P 7개(+ imb) 시나리오 평균 Δ(TKS − BASE)의 최솟값 +0.0000 (+0.000000) (기준 ≥ −0.0030) -> 참
+  참고 TKR − BASE: P 6개 Δ̄ +0.0000, P 7개 최솟값 +0.0000
+  (기각 규칙 확인용) C2의 Δ̄ < −0.0020 -> 거짓
+
+### H10 시뮬레이션 끝 [1.3분]
+### H10 run 끝
+	Command being timed: "bash -c bash analysis_v12/H10_tok_eff/run_h10.sh selftest"
+	User time (seconds): 149.55
+	System time (seconds): 1.76
+	Percent of CPU this job got: 112%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:15.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 460928
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 271
+	Minor (reclaiming a frame) page faults: 488037
+	Voluntary context switches: 1951
+	Involuntary context switches: 4152
+	Swaps: 0
+	File system inputs: 414720
+	File system outputs: 7424
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

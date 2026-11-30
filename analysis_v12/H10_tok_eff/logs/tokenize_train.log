@@ -1,0 +1,102 @@
+===== expq v12_h10_tokenize 시작 2026-11-30 23:26:58 =====
+== 0. 입력 [0.0초]
+  text: data/name-that-llm/train.csv → analysis_v10/oof_v10.npz ids 순서, 지문 2699개, 문자 수 합 2,038,526
+  python 3.12.3, numpy 2.5.5, tokenizers 0.23.3, tiktoken 0.14.0 | TIKTOKEN_CACHE_DIR /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H10/.tiktoken_cache
+
+== 1. 토크나이저 올리기 (파일만, 인터넷 없음)와 R2a [0.1초]
+  올리기 3.7초, 최대 RSS 0.50GB
+  R2a glm    hf V_k 154,820 | sha256 19e773648cb4e65de8660ea6365e10acca112d42a854923df93db4a6f333a82d | 설계 3.1 표·manifest와 같음 | https://huggingface.co/zai-org/GLM-5.3-Flash/resolve/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/tokenizer.json (2026-11-30T23:23:17+09:00)
+  R2a qwen   hf V_k 248,044 | sha256 0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3 | 설계 3.1 표·manifest와 같음 | https://huggingface.co/Qwen/Qwen3.8-27B/resolve/37561816e66b5b9153b1b64c10968c18c1e6f4a0/tokenizer.json (2026-11-30T23:23:18+09:00)
+  R2a gemma  hf V_k 262,144 | sha256 7b512484de7440c449024ae8686cb8dbab12f2cf59bb53aaa89760cd6d86320a | 설계 3.1 표·manifest와 같음 | https://huggingface.co/google/gemma-4-E4B/resolve/11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd/tokenizer.json (2026-11-30T23:23:20+09:00)
+  R2a kimi   tt V_k 163,584 | sha256 b6c497a7469b33ced9c38afb1ad6e47f03f5e5dc05f15930799210ec050c5103 | 설계 3.1 표·manifest와 같음 | https://huggingface.co/moonshotai/Kimi-K3/resolve/c7945ea0e737dcaddd22c68ddb7639b1407c081c/tiktoken.model (2026-11-30T23:23:22+09:00)
+  R2a o200k  tt V_k 199,998 | sha256 446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d | 설계 3.1 표·manifest와 같음 | https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken (2026-11-30T23:23:29+09:00)
+  R2a cl100k tt V_k 100,256 | sha256 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7 | 설계 3.1 표·manifest와 같음 | https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken (2026-11-30T23:23:34+09:00)
+  R2a -> 맞음
+
+== 2. 토크나이저별 인코딩, 왕복(R2c), 통계 [3.8초]
+  glm    V_k 154,820 | 총 토큰  395,617 | 평균 tpw 1.2791 | 토큰 수 최소 44 최대 381 | 서로 다른 id 18,046 | id ≥ V_k 토큰 0 | id–출현 빈도 Spearman ρ -0.3023 | 인코딩 1.1초 | 왕복 같음 2699/2699
+  qwen   V_k 248,044 | 총 토큰  395,474 | 평균 tpw 1.2787 | 토큰 수 최소 44 최대 378 | 서로 다른 id 18,093 | id ≥ V_k 토큰 0 | id–출현 빈도 Spearman ρ -0.3065 | 인코딩 1.4초 | 왕복 같음 2699/2699
+  gemma  V_k 262,144 | 총 토큰  381,839 | 평균 tpw 1.2330 | 토큰 수 최소 44 최대 361 | 서로 다른 id 19,988 | id ≥ V_k 토큰 0 | id–출현 빈도 Spearman ρ -0.3191 | 인코딩 1.2초 | 왕복 같음 2699/2699 (기록만)
+  kimi   V_k 163,584 | 총 토큰  397,033 | 평균 tpw 1.2842 | 토큰 수 최소 44 최대 386 | 서로 다른 id 17,977 | id ≥ V_k 토큰 0 | id–출현 빈도 Spearman ρ -0.3121 | 인코딩 0.9초 | 왕복 같음 2699/2699
+  o200k  V_k 199,998 | 총 토큰  392,283 | 평균 tpw 1.2680 | 토큰 수 최소 44 최대 376 | 서로 다른 id 18,532 | id ≥ V_k 토큰 0 | id–출현 빈도 Spearman ρ -0.2830 | 인코딩 0.9초 | 왕복 같음 2699/2699
+  cl100k V_k 100,256 | 총 토큰  395,690 | 평균 tpw 1.2793 | 토큰 수 최소 44 최대 381 | 서로 다른 id 18,022 | id ≥ V_k 토큰 0 | id–출현 빈도 Spearman ρ -0.2971 | 인코딩 0.9초 | 왕복 같음 2699/2699
+  R2c (tiktoken 3개·glm·qwen 2,699/2,699) -> 맞음 | 최대 RSS 0.50GB
+
+== 3. R2b: 파일로 만든 Encoding vs tiktoken.get_encoding(이름)의 encode_ordinary ids, 2699개 전부 [11.4초]
+  o200k: get_encoding('o200k_base') (n_vocab 200019) vs 파일 Encoding: ids가 다른 지문 0/2699 (5.0초) -> 맞음
+  cl100k: get_encoding('cl100k_base') (n_vocab 100277) vs 파일 Encoding: ids가 다른 지문 0/2699 (3.3초) -> 맞음
+  R2b -> 맞음
+
+== 4. 피처 42개 (h10tok.tok_feats) [19.7초]
+  tok_feats 9.5초 | 모양 (2699, 42), 모두 유한값 True, 토큰 수 = 2절 인코딩 True -> 맞음 | 최대 RSS 0.54GB
+  log n_w 평균 4.6189 (n_w 37~278), log n_c 평균 6.4999
+  피처 42개: 이름, 평균, 표준편차, 최소, 최대
+     1 tpw_glm          +1.27909   0.08428   +1.07254   +1.71795
+     2 cpt_glm          +5.15797   0.44047   +3.92442   +7.10127
+     3 split2_glm       +0.09905   0.05254   +0.00000   +0.34328
+     4 split3_glm       +0.01897   0.01797   +0.00000   +0.12308
+     5 logid_glm        +7.59141   0.26338   +6.43437   +8.72861
+     6 rare_glm         +0.02945   0.01907   +0.00000   +0.12727
+     7 tpw_qwen         +1.27873   0.08513   +1.07254   +1.76923
+     8 cpt_qwen         +5.15985   0.44312   +3.92442   +7.10127
+     9 split2_qwen      +0.09847   0.05226   +0.00000   +0.34328
+    10 split3_qwen      +0.01812   0.01742   +0.00000   +0.12000
+    11 logid_qwen       +7.56576   0.26952   +6.41628   +8.71057
+    12 rare_qwen        +0.00189   0.00413   +0.00000   +0.03448
+    13 tpw_gemma        +1.23304   0.07177   +1.05181   +1.82051
+    14 cpt_gemma        +5.34947   0.47161   +3.85915   +7.21368
+    15 split2_gemma     +0.05069   0.03208   +0.00000   +0.19048
+    16 split3_gemma     +0.01460   0.01510   +0.00000   +0.12500
+    17 logid_gemma      +9.12274   0.32438   +8.19796  +10.31534
+    18 rare_gemma       +0.17949   0.04110   +0.03883   +0.38356
+    19 tpw_kimi         +1.28422   0.08673   +1.06736   +1.75000
+    20 cpt_kimi         +5.13815   0.44211   +3.97674   +7.15254
+    21 split2_kimi      +0.10067   0.05342   +0.00000   +0.37931
+    22 split3_kimi      +0.02209   0.02001   +0.00000   +0.16667
+    23 logid_kimi       +7.84332   0.27138   +6.61986   +8.86530
+    24 rare_kimi        +0.07431   0.03270   +0.00000   +0.22667
+    25 tpw_o200k        +1.26796   0.07975   +1.05699   +1.71795
+    26 cpt_o200k        +5.20178   0.43828   +3.99408   +7.21368
+    27 split2_o200k     +0.09080   0.04924   +0.00000   +0.31707
+    28 split3_o200k     +0.01651   0.01627   +0.00000   +0.12000
+    29 logid_o200k      +7.86669   0.28900   +6.57877   +8.96207
+    30 rare_o200k       +0.07225   0.03306   +0.00000   +0.22857
+    31 tpw_cl100k       +1.27934   0.08450   +1.07254   +1.71795
+    32 cpt_cl100k       +5.15703   0.44046   +3.92442   +7.10127
+    33 split2_cl100k    +0.09907   0.05254   +0.00000   +0.34328
+    34 split3_cl100k    +0.01921   0.01805   +0.00000   +0.12308
+    35 logid_cl100k     +7.60342   0.26430   +6.44593   +8.74893
+    36 rare_cl100k      +0.08682   0.03690   +0.00000   +0.25455
+    37 clr_glm          +0.00683   0.00848   -0.02903   +0.05031
+    38 clr_qwen         +0.00651   0.00855   -0.02846   +0.04849
+    39 clr_gemma        -0.02936   0.02709   -0.20781   +0.07135
+    40 clr_kimi         +0.01073   0.01411   -0.03475   +0.10193
+    41 clr_o200k        -0.00172   0.01015   -0.04849   +0.05476
+    42 clr_cl100k       +0.00701   0.00864   -0.02903   +0.05031
+  저장 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H10/tok_feats.npz (ids, X, names, logwc, lognc, ntok, tok_meta, keys)
+
+== 요약: R2a 맞음, R2b 맞음, R2c 맞음, 피처 모양·유한값 맞음 | 전체 29.2초, 최대 RSS 0.54GB
+### H10 토큰화 끝
+	Command being timed: "bash -c TIKTOKEN_CACHE_DIR=out/v12/H10/.tiktoken_cache out/v11/H4/smoke/venv/bin/python -I analysis_v12/H10_tok_eff/tokenize_train.py"
+	User time (seconds): 22.59
+	System time (seconds): 0.42
+	Percent of CPU this job got: 76%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:30.14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 565236
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 166087
+	Voluntary context switches: 112
+	Involuntary context switches: 637
+	Swaps: 0
+	File system inputs: 488
+	File system outputs: 11344
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
