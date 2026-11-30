@@ -207,3 +207,9 @@ DeBERTa = H4. Δ는 같은 DeBERTa의 BASE 대비입니다.
 
 - GPU: Colab T4 약 30분(최대 45분), VRAM 약 10GB(3.1절).
 - CPU: 평가 수 분 + test 경로 약 3분(추정), RSS 1.5GB 이하(추정). expq `cpu` 한 작업(est_mem_gb 1.5, est_cores 2, OMP_NUM_THREADS=2, timeout_h 1). R3 단위 점검은 작은 무작위 Qwen3로 `out/v11/H4/smoke/venv`(torch 2.15 CPU, transformers 5.24.1)에서 돌립니다(1GB 이하).
+
+## 10. GPU 결정 (S1, 2026-11-30, 실행 전)
+
+- S1이 **Colab T4 1대, 최대 45분**을 승인했습니다. S4(`ctx_ea59e09f0ee3`)에 '종류: colab'으로 요청하고 `out/orchestration/requests.md`에 적습니다.
+- v12-H9(약 5~6시간)가 뒤에 Colab을 씁니다. H8을 먼저 짧게 끝내고 VM을 바로 반납합니다.
+- 판정 기준(7장)은 바꾸지 않습니다. P0에서 기각되면 블렌드 평가 없이 끝내도 된다고 S1이 허락했지만, CPU 몇 분이라 h8_eval·sim_h8는 그대로 돌리고 판정에는 쓰지 않습니다(7장 규칙대로).
