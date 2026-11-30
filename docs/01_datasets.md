@@ -1,4 +1,4 @@
-# 1. 사용 데이터셋 (v1~v9 공통)
+# 1. 사용 데이터셋 (v1~v11 공통)
 
 [← 전체 문서](README.md)
 
@@ -68,7 +68,7 @@ flowchart LR
 
 ### 1.3 제출 형식
 
-`sample_submission.parquet`은 `id`, `model` 두 열이고, 3행 모두 `gpt-5.5`로 채워져 있습니다. 노트북은 같은 두 열로 `submission.parquet`을 만듭니다. 마지막 셀은 9개 버전 모두 다음을 확인하고 저장합니다.
+`sample_submission.parquet`은 `id`, `model` 두 열이고, 3행 모두 `gpt-5.5`로 채워져 있습니다. 노트북은 같은 두 열로 `submission.parquet`을 만듭니다. 마지막 셀은 11개 버전 모두 다음을 확인하고 저장합니다.
 
 ```python
 submission = pd.DataFrame({"id": test["id"].values, "model": [LABELS[i] for i in final_lp.argmax(1)]})
@@ -157,7 +157,7 @@ submission.to_parquet(WORK_DIR / "submission.parquet", index=False)
 
 ### 3.4 학습에 넣기 전: 거르기와 표본 추출
 
-**1) 읽기와 거르기** (데이터 셀, v1~v8 동일. v9는 `prompt_group` 열도 함께 읽음)
+**1) 읽기와 거르기** (데이터 셀, v1~v8 동일. v9~v11은 `prompt_group` 열도 함께 읽음)
 
 ```python
 pool = pd.read_parquet(pool_path, columns=["text", "model", "match_weight"])
@@ -171,7 +171,7 @@ pool = pool[~pool.text.map(norm).isin(set(train.text.map(norm)))].reset_index(dr
 - 이 정규화는 **중복 판정에만** 씁니다. 학습에는 원문 그대로 들어갑니다.
 - 지금 판에서는 이 단계에서 **빠지는 지문이 0개**입니다(231,036 → 231,036). 노트북이 출력하는 "Open Pool: N개 지문"은 거른 뒤의 수입니다.
 
-**2) 표본 추출** (`sample_pool`, 9개 버전 동일)
+**2) 표본 추출** (`sample_pool`, 11개 버전 동일)
 
 ```python
 def sample_pool(n_per_label, seed=0):
@@ -200,12 +200,12 @@ def sample_pool(n_per_label, seed=0):
 |:-:|---|
 | 223,840 | [v2 노트북](../name_that_llm_v2.ipynb)에 저장된 출력 |
 | 226,191 | [v3 노트북](../name_that_llm_v3.ipynb)에 저장된 출력, [EXPERIMENTS.md](../EXPERIMENTS.md) 실험 1 |
-| 231,036 | v5~v8 제출 커널 로그, 로컬 파일(11/18 내려받음) |
-| 238,750 | 11/25에 다시 내려받은 판(서버의 `out/pool_new_20261125/`, git 제외). 가장 적은 라벨은 그대로 `gemini-3.7-flash` 3,541개. 아직 어느 제출에도 쓰지 않았음 |
+| 231,036 | v5~v11 제출 커널 로그, 로컬 파일(11/18 내려받음). v9부터는 이 판을 복사한 비공개 데이터셋 `ntl-open-pool-20261118`(md5 `10d1c13b…`)을 붙임 |
+| 238,750 | 11/25에 다시 내려받은 판(서버의 `out/pool_new_20261125/`, git 제외). 가장 적은 라벨은 그대로 `gemini-3.7-flash` 3,541개. 늘어난 7,714행은 대부분 Claude 지문. 어느 제출에도 쓰지 않았음(n-gram 풀을 이 판으로 바꾼 v11-H3은 게이트 뒤 −0.0028로 기각) |
 
 [name_that_llm_high_scorers_report.md](../name_that_llm_high_scorers_report.md)는 이보다 앞선 판을 198k~211k행으로 적고 있습니다(이 저장소에서 쓴 적은 없음).
 
-- 238,750행은 train과 겹치는 지문을 거르기 전의 수입니다. v9의 Colab 학습이 이 판으로 Stage 1을 이어 하려다, 행 수가 체크포인트와 달라 멈췄습니다(`238,664개 / 29833스텝` 대 `230,950개 / 28869스텝`). 그래서 v9는 231,036행 판으로 학습하고 있습니다.
+- 238,750행은 train과 겹치는 지문을 거르기 전의 수입니다. v9의 Colab 학습이 이 판으로 Stage 1을 이어 하려다, 행 수가 체크포인트와 달라 멈췄습니다(`238,664개 / 29833스텝` 대 `230,950개 / 28869스텝`). 그래서 v9는 231,036행 판으로 학습했고, v10·v11도 같은 판을 씁니다.
 - Kaggle 커널은 입력으로 붙인 시점의 데이터셋 판을 씁니다. 다음 제출 커널이 어느 판을 붙였는지는 로그의 `Open Pool: …개 지문` 줄로 확인합니다.
 
 ## 4. 검토했지만 넣지 않은 데이터: Response Corpus
@@ -237,7 +237,7 @@ def sample_pool(n_per_label, seed=0):
 - 미러의 풀은 Kaggle의 Open Pool과 **다른 표본**입니다(49,050개 대 231,036개, `match_weight` 열 없음). 이 파일로 낸 수치는 제출 노트북의 풀 수치와 바로 비교할 수 없습니다. [analysis_v6/report.md](../analysis_v6/report.md)의 회사 전용 SVC 실험도 이 미러 풀을 썼습니다.
 - 지금은 서버에 원본 `train.csv`가 있으므로(`data/name-that-llm/`), 새 분석에는 원본을 쓰면 됩니다.
 
-## 6. 읽기와 전처리 (v1~v9 공통)
+## 6. 읽기와 전처리 (v1~v11 공통)
 
 ### 6.1 경로 찾기
 
@@ -290,13 +290,16 @@ groups = train.prompt_id.values                       # fold를 나눌 묶음
 | `ntl-lora-weights-v3` | LoRA 가중치 | v3 |
 | `blkbeansoymilk/ntl-lora-weights-v4-echo-cv` | `ntl_lora_fold0.pt` ~ `fold4.pt`, `ntl_lora_full.pt` (개당 약 25MB). 서버의 `data/weights_v4/`와 같은 파일 | v4 ~ v8 |
 | `blkbeansoymilk/ntl-deberta-v7` | DeBERTa OOF와 가중치, 토크나이저 | v7, v8, v9 |
-| (아직 없음) | v9 LoRA 가중치 `ntl_lora_v9_*.pt`와 OOF `ntl_lora_v9_oof.npz`. Colab에서 학습 중 | v9 |
+| `blkbeansoymilk/ntl-open-pool-20261118` | 11/25 갱신 전 Open Pool(231,036행)의 고정판. 원본 대신 붙임 | v9 ~ v11 |
+| `blkbeansoymilk/ntl-lora-weights-v9-fullpool` | v9 LoRA 가중치(`ntl_lora_v9_stage1.pt`, `fold0~4`, `full`)와 OOF `ntl_lora_v9_oof.npz` | v9 ~ v11 |
+| `blkbeansoymilk/ntl-deberta-v10-fullpool` | v10 DeBERTa OOF(`ntl_deb_v10_oof.npz`)와 가중치(`ntl_deb_v10_full.pt`), 토크나이저 | v10 |
+| `blkbeansoymilk/ntl-deberta-v11h4` | v11-H4 DeBERTa(Stage 1b) OOF와 가중치, 토크나이저 | v11 |
 
 함께 붙이는 사전학습 모델은 Kaggle 모델 `qwen-lm/qwen-3`(Transformers, `4b-base`)이고, Colab에서는 Hugging Face의 `Qwen/Qwen3-4B-Base`를 받습니다. 데이터셋 이름은 [EXPERIMENTS.md](../EXPERIMENTS.md)의 "재현용 파일"과 커널 메타데이터([analysis_v6/kernel/kernel-metadata.json](../analysis_v6/kernel/kernel-metadata.json))에서 가져왔습니다.
 
 ## 버전마다 다른 점
 
-데이터를 읽고 거르고 뽑는 **코드는 9개 버전이 거의 같습니다**(v9만 열 하나를 더 읽음). 달라진 것은 입력에 무엇을 붙였는지, 그 시점의 풀, 그리고 분기마다 풀에서 몇 개를 어떻게 쓰는지입니다. 자세한 내용은 [05_version_history.md](05_version_history.md)에 있습니다.
+데이터를 읽고 거르고 뽑는 **코드는 11개 버전이 거의 같습니다**(v9부터 열 하나를 더 읽음). 달라진 것은 입력에 무엇을 붙였는지, 그 시점의 풀, 그리고 분기마다 풀에서 몇 개를 어떻게 쓰는지입니다. 자세한 내용은 [05_version_history.md](05_version_history.md)에 있습니다.
 
 - **v1**: Open Pool을 입력에 붙이지 않아 train만으로 학습했습니다.
 - **v2**: Open Pool을 처음 썼습니다(223,840개).
@@ -305,6 +308,9 @@ groups = train.prompt_id.values                       # fold를 나눌 묶음
 - **v6**: 제출 전 분석은 옛 풀(226,191개) 시점의 v4 OOF로 했고, 제출 커널은 새 풀(231,036개)에서 돌았습니다.
 - **v7**: Open Pool 표본을 세 번째 분기(DeBERTa)의 Stage 1에도 씁니다(`deb_pool_per_label`, LoRA와 같은 seed라 같은 표본).
 - **v8**: n-gram 분기의 풀 표본을 라벨당 5,000개로 늘리고(`ngram_pool_per_label`), 풀 행에 라벨 균형 가중치를 줍니다(`ngram_pool_balance`). gemini-3.7-flash와 qwen3.8-max는 풀이 5,000개보다 적어서 표본은 88,107행입니다.
-- **v9**: LoRA 분기의 Stage 1이 표본이 아니라 **Open Pool 전체**를 쓰고(`lora_pool_mode = "full"`), 손실에 라벨 균형 가중치를 줍니다. 출처의 프롬프트 id가 train `prompt_id`와 같은 풀 행 86개를 뺍니다(`lora_drop_train_prompt_ids`). 이 판단에 쓰려고 데이터 셀이 `prompt_group` 열을 읽습니다.
+- **v9**: LoRA 분기의 Stage 1이 표본이 아니라 **Open Pool 전체**를 쓰고(`lora_pool_mode = "full"`), 손실에 라벨 균형 가중치를 줍니다. 출처의 프롬프트 id가 train `prompt_id`와 같은 풀 행 86개를 뺍니다(`lora_drop_train_prompt_ids`). 이 판단에 쓰려고 데이터 셀이 `prompt_group` 열을 읽습니다. 제출 커널에는 원본 대신 11/25 갱신 전 판의 사본(`ntl-open-pool-20261118`)을 붙였습니다.
+- **v10**: DeBERTa 분기의 Stage 1도 Open Pool 전체(v9와 같은 230,950행, 같은 라벨 균형 가중치)를 씁니다(`deb_pool_mode = "full"`, `deb_pool_balance`, `deb_drop_train_prompt_ids`). 이제 표본을 뽑는 분기는 n-gram(라벨당 5,000개)뿐입니다.
+- **v11**: 데이터는 v10과 같습니다. DeBERTa 가중치는 v10 Stage 1에서 같은 230,950행을 1 epoch 더 학습한(Stage 1b) v11-H4 가중치입니다.
+- **v11·v12 가설 실험의 외부 데이터**: n-gram 풀에 gemini 공개 짝 데이터(v11-H9), DeBERTa Stage 2에 공개 데이터 2,400행(v11-H11), 정제한 풀 + NVIDIA NIM으로 만든 glm-5.3-flash 519행 등으로 DeBERTa Stage 1b(v12-H9)를 시험했고 모두 기각했습니다. 조사 내용은 [9. 난제 쌍 데이터 증강 조사](09_aug_pairs.md)와 [10. v12 난제 쌍 데이터 증강](10_aug_pairs_v12.md), 판정은 [11. 가설 실험 (v11·v12)](11_hypotheses_v11_v12.md)에 있습니다.
 - **train 행 가중치**: n-gram 분기에서 train 지문과 풀 지문의 무게를 다르게 주는 것은 v3부터입니다.
 - **Response Corpus**: v5의 n-gram 설정 위에서 시험했고 어느 버전에도 넣지 않았습니다.

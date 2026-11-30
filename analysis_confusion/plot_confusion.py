@@ -1,9 +1,13 @@
-"""회사(기업) 내부 혼동 행렬을 v4, v7, v8에 대해 같은 기준(OOF 2,699개)으로 다시 그립니다.
+"""회사(기업) 내부 혼동 행렬을 v4, v8, v11에 대해 같은 기준(OOF 2,699개)으로 다시 그립니다(v7은 수치만).
 
   v4 예측: analysis_v4/oof_v4.npz 의 eval_lp (n-gram + LoRA 블렌드, w = 0.6)
-  v7·v8 예측: analysis_v7/oof_v7.npz, analysis_v8/oof_v8.npz (제출 커널이 저장한 세 분기의 OOF 로짓)에
-           그 버전 노트북의 5장(3분기 블렌드)과 5-1장(회사 게이트) 셀을 그대로 실행한 결과
-둘 다 Sinkhorn을 적용하기 전의 argmax입니다. fold는 oof_v4.npz의 fold(= 제출 커널의 분할)를 씁니다.
+  v7·v8·v11 예측: 제출 커널이 저장한 세 분기의 OOF 로짓에 그 버전 노트북의 5장(3분기 블렌드)과
+           5-1장(회사 게이트) 셀을 그대로 실행한 결과
+           v7 analysis_v7/oof_v7.npz, v8 analysis_v8/oof_v8.npz,
+           v11 analysis_confusion/oof_v11_kernel.npz (커널 blkbeansoymilk/name-that-llm-v11 v1이 oof_v10.npz라는
+           이름으로 저장한 파일의 사본. 원본은 서버의 out/v11/final_kernel_out/, md5 28ae2940…)
+모두 Sinkhorn을 적용하기 전의 argmax입니다. fold는 oof_v4.npz의 fold(= 제출 커널의 분할)를 씁니다.
+v11의 테스트 중심화 강도 G2는 테스트에만 작용하므로 이 OOF 예측에는 영향이 없습니다.
 
 사용: python analysis_confusion/plot_confusion.py    # 그림은 analysis_confusion/figures/, 수치는 표준 출력
 """
@@ -40,10 +44,10 @@ def v4_pred():
     return d["y"], d["fold"], d["eval_lp"].argmax(1), [str(l) for l in d["labels"]]
 
 
-def nb_pred(v, y, fold, labels):
-    """v7·v8 노트북의 블렌드 셀과 게이트 셀을 저장된 OOF 로짓으로 실행해 (블렌드 예측, 게이트 뒤 예측)을 돌려줍니다."""
+def nb_pred(v, y, fold, labels, oof_path=None):
+    """v7 이후 노트북의 블렌드 셀과 게이트 셀을 저장된 OOF 로짓으로 실행해 (블렌드 예측, 게이트 뒤 예측)을 돌려줍니다."""
     import pandas as pd
-    d = np.load(ROOT / f"analysis_v{v}/oof_v{v}.npz", allow_pickle=True)
+    d = np.load(oof_path or ROOT / f"analysis_v{v}/oof_v{v}.npz", allow_pickle=True)
     assert (d["y"] == y).all(), f"oof_v{v}.npz의 지문 순서가 oof_v4.npz와 다릅니다."
     os.environ.update(NTL_WORK=tempfile.mkdtemp(), NTL_CFG="{}", MPLBACKEND="Agg")
     nb = json.load(open(ROOT / f"name_that_llm_v{v}.ipynb"))
@@ -136,13 +140,18 @@ if __name__ == "__main__":
     p8_blend, p8 = nb_pred(8, y, fold, labels)
     print(f"v8 재현 확인: 블렌드 OOF BA {balanced_accuracy_score(y, p8_blend):.4f} -> 게이트 {balanced_accuracy_score(y, p8):.4f} "
           "(제출 커널 로그: 0.5982 -> 0.6023)")
-    preds = [("v4 · n-gram + LoRA", p4), ("v7 · + DeBERTa, 회사 게이트", p7), ("v8 · + n-gram 풀 5,000, 문체", p8)]
+    p11_blend, p11 = nb_pred(11, y, fold, labels, Path(__file__).resolve().parent / "oof_v11_kernel.npz")
+    print(f"v11 재현 확인: 블렌드 OOF BA {balanced_accuracy_score(y, p11_blend):.4f} -> 게이트 {balanced_accuracy_score(y, p11):.4f} "
+          "(제출 커널 로그: 0.6342 -> 0.6427. 게이트 LR을 이 서버의 scikit-learn으로 다시 학습하므로 지문 몇 개 다를 수 있음)")
+    preds = [("v4 · n-gram + LoRA", p4), ("v8 · + DeBERTa, 게이트, n-gram 풀 5,000", p8),
+             ("v11 · + LoRA·DeBERTa Stage 1 풀 전체", p11)]
     for org, prefix in MULTI:
         plot_org(y, preds, labels, org, prefix, OUT / f"cm_{prefix}.png")
         print("저장:", (OUT / f"cm_{prefix}.png").relative_to(ROOT))
     report("v4", y, p4, labels)
     report("v7", y, p7, labels)
     report("v8", y, p8, labels)
+    report("v11", y, p11, labels)
     for org, prefix in MULTI:
         for name, p in preds:
             cm, short = org_matrix(y, p, labels, prefix)
