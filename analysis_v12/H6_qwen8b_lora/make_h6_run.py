@@ -27,6 +27,8 @@ nb = json.load(open(src, encoding="utf-8"))
 BASE = {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": False}
 if MODE.startswith("stage1"):
     BASE["lora_fold_subset"] = []  # Stage 1만
+else:
+    BASE["stage2_budget_h"] = 2.0  # K2만: 안전 장치(v9 1.0시간이면 P3에서 전체 676스텝이 닿을 수 있음). S2 허용 msg_2fb3894769ec. 학습 내용은 같음
 SUBSETS = [[0, 1, 2], [3, 4, "full"]]
 
 
