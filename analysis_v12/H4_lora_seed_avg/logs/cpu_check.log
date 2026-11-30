@@ -1,0 +1,139 @@
+===== expq v12_h4_cpu_check 시작 2026-11-30 14:25:47 =====
+### 2026-11-30 14:25:47 H4 CPU 점검 시작 (eaceb83)
+out/v12/H4/run/v12h4_lora_kaggle.ipynb 11 cells kaggle seeds [43, 44] NTL_CFG {'batch_size': 4, 'grad_accum': 2, 'ngram_train_weights': [12.0], 'use_deberta': False, 'lora_stage2_seed': 43, 'lora_file_tag': 'v12h4_s43'}
+a91f6933ab86c91065acf1c96e4d9a47  out/v12/H4/run/v12h4_lora_kaggle.ipynb
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 74.69it/s]
+가짜 모델: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H4/cpu_check/tiny_qwen3 | model_type qwen3
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_stage2_seed": 43, "lora_file_tag": "v12h4_s43", "force_lora": true, "stage2_budget_h": 0.002}
+[cpu_check] 셀 0 끝 | 0.1분
+[cpu_check] 셀 1 끝 | 0.1분
+[cpu_check] 셀 2 끝 | 0.1분
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+[cpu_check] 셀 3 끝 | 0.2분
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+[cpu_check] 셀 4 끝 | 0.6분
+[cpu_check] 셀 5 끝 | 0.6분
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3385.26it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+가짜 Stage 1 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H4/cpu_check/input/lora_v9/ntl_lora_v9_stage1.pt
+[cpu_check] 셀 6 끝 | 0.7분
+== SEED START == v12h4_s43 | CFG seed 42 | lora_stage2_seed 43 | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H4/cpu_check/work | 파일 ntl_lora_v12h4_s43_fold0.pt ntl_lora_v12h4_s43_full.pt ntl_lora_v12h4_s43_oof.npz | 0.5분
+[cpu_check] 셀 7 끝 | 0.7분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H4/cpu_check/tiny_qwen3, LoRA 실행=True
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 4756.50it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+저장된 Stage 1 가중치를 사용합니다: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H4/cpu_check/input/lora_v9/ntl_lora_v9_stage1.pt
+stage1 fold 0 BA: 0.0463 | 0.9분
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 efe8513b28b4 / 실행 seed 43 cf4b58a7b925
+[stage2-fold0] 시간 예산 도달, 6/540 스텝에서 중단
+fold 0: LoRA BA 0.0500 | 1.6분
+[stage2-fold1] 첫 epoch 배치 순서 해시: seed 42 df0c0e4e3e5d / 실행 seed 43 da28212a3f27
+[stage2-fold1] 시간 예산 도달, 3/540 스텝에서 중단
+fold 1: LoRA BA 0.0500 | 2.2분
+[stage2-fold2] 첫 epoch 배치 순서 해시: seed 42 402e7d8fe2bb / 실행 seed 43 ec725c379026
+[stage2-fold2] 시간 예산 도달, 6/540 스텝에서 중단
+fold 2: LoRA BA 0.0685 | 2.9분
+[stage2-fold3] 첫 epoch 배치 순서 해시: seed 42 15490f0738f3 / 실행 seed 43 2ca2c6b89862
+[stage2-fold3] 시간 예산 도달, 3/540 스텝에서 중단
+fold 3: LoRA BA 0.0519 | 3.4분
+[stage2-fold4] 첫 epoch 배치 순서 해시: seed 42 e990d6f80026 / 실행 seed 43 833bdcc79f15
+[stage2-fold4] 시간 예산 도달, 7/540 스텝에서 중단
+fold 4: LoRA BA 0.0519 | 4.1분
+[stage2-full] 첫 epoch 배치 순서 해시: seed 42 50a2d75b1136 / 실행 seed 43 bce898835513
+[stage2-full] 시간 예산 도달, 6/676 스텝에서 중단
+테스트 로짓: train 전체로 학습한 모델 1개
+LoRA OOF BA: 0.0545 (fold 0: 0.0500) | 4.2분
+저장: ntl_lora_v12h4_s43_oof.npz
+OOF 파일: ntl_lora_v12h4_s43_oof.npz {'oof': (2699, 18), 'test': (3, 18), 'y': (2699,), 'fold': (2699,), 'ids': (2699,), 'test_ids': (3,)}
+저장된 가중치: ['ntl_lora_v12h4_s43_fold0.pt', 'ntl_lora_v12h4_s43_fold1.pt', 'ntl_lora_v12h4_s43_fold2.pt', 'ntl_lora_v12h4_s43_fold3.pt', 'ntl_lora_v12h4_s43_fold4.pt', 'ntl_lora_v12h4_s43_full.pt']
+== SEED DONE == v12h4_s43 4.2분
+[cpu_check] 셀 8 끝 | 4.4분
+== SEED START == v12h4_s44 | CFG seed 42 | lora_stage2_seed 44 | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H4/cpu_check/work | 파일 ntl_lora_v12h4_s44_fold0.pt ntl_lora_v12h4_s44_full.pt ntl_lora_v12h4_s44_oof.npz | 4.2분
+[cpu_check] 셀 9 끝 | 4.4분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H4/cpu_check/tiny_qwen3, LoRA 실행=True
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 4607.33it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+저장된 Stage 1 가중치를 사용합니다: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H4/cpu_check/input/lora_v9/ntl_lora_v9_stage1.pt
+stage1 fold 0 BA: 0.0463 | 4.6분
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 efe8513b28b4 / 실행 seed 44 526d9f9c70e2
+[stage2-fold0] 시간 예산 도달, 6/540 스텝에서 중단
+fold 0: LoRA BA 0.0463 | 5.2분
+[stage2-fold1] 첫 epoch 배치 순서 해시: seed 42 df0c0e4e3e5d / 실행 seed 44 7cff8ada9589
+[stage2-fold1] 시간 예산 도달, 6/540 스텝에서 중단
+fold 1: LoRA BA 0.0500 | 5.7분
+[stage2-fold2] 첫 epoch 배치 순서 해시: seed 42 402e7d8fe2bb / 실행 seed 44 6cb8b54e2b18
+[stage2-fold2] 시간 예산 도달, 7/540 스텝에서 중단
+fold 2: LoRA BA 0.0722 | 6.2분
+[stage2-fold3] 첫 epoch 배치 순서 해시: seed 42 15490f0738f3 / 실행 seed 44 27189ec6056a
+[stage2-fold3] 시간 예산 도달, 6/540 스텝에서 중단
+fold 3: LoRA BA 0.0519 | 6.7분
+[stage2-fold4] 첫 epoch 배치 순서 해시: seed 42 e990d6f80026 / 실행 seed 44 21acc1b6bc47
+[stage2-fold4] 시간 예산 도달, 7/540 스텝에서 중단
+fold 4: LoRA BA 0.0537 | 7.2분
+[stage2-full] 첫 epoch 배치 순서 해시: seed 42 50a2d75b1136 / 실행 seed 44 dce5070d92e0
+[stage2-full] 시간 예산 도달, 8/676 스텝에서 중단
+테스트 로짓: train 전체로 학습한 모델 1개
+LoRA OOF BA: 0.0548 (fold 0: 0.0463) | 7.4분
+저장: ntl_lora_v12h4_s44_oof.npz
+OOF 파일: ntl_lora_v12h4_s44_oof.npz {'oof': (2699, 18), 'test': (3, 18), 'y': (2699,), 'fold': (2699,), 'ids': (2699,), 'test_ids': (3,)}
+저장된 가중치: ['ntl_lora_v12h4_s44_fold0.pt', 'ntl_lora_v12h4_s44_fold1.pt', 'ntl_lora_v12h4_s44_fold2.pt', 'ntl_lora_v12h4_s44_fold3.pt', 'ntl_lora_v12h4_s44_fold4.pt', 'ntl_lora_v12h4_s44_full.pt']
+== SEED DONE == v12h4_s44 7.4분
+== LORA RUN DONE == 7.4분
+[cpu_check] 셀 10 끝 | 7.5분
+
+== 점검 ==
+PASS T1 fold 줄 있음 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+PASS T5 CFG seed 42
+PASS T4 해시 줄 수 (시드 2개 x fold 5 + full) 12
+PASS T4 stage2-fold0 seed42 efe8513b28b4 / s43 cf4b58a7b925 / s44 526d9f9c70e2
+PASS T4 stage2-fold1 seed42 df0c0e4e3e5d / s43 da28212a3f27 / s44 7cff8ada9589
+PASS T4 stage2-fold2 seed42 402e7d8fe2bb / s43 ec725c379026 / s44 6cb8b54e2b18
+PASS T4 stage2-fold3 seed42 15490f0738f3 / s43 2ca2c6b89862 / s44 27189ec6056a
+PASS T4 stage2-fold4 seed42 e990d6f80026 / s43 833bdcc79f15 / s44 21acc1b6bc47
+PASS T4 stage2-full seed42 50a2d75b1136 / s43 bce898835513 / s44 dce5070d92e0
+PASS T2 Stage 1 줄 
+PASS v12h4_s43 파일 이름 ['ntl_lora_v12h4_s43_fold0.pt', 'ntl_lora_v12h4_s43_fold1.pt', 'ntl_lora_v12h4_s43_fold2.pt', 'ntl_lora_v12h4_s43_fold3.pt', 'ntl_lora_v12h4_s43_fold4.pt', 'ntl_lora_v12h4_s43_full.pt', 'ntl_lora_v12h4_s43_oof.npz']
+PASS v12h4_s43 OOF 키 ['oof', 'test', 'y', 'fold', 'ids', 'test_ids']
+PASS v12h4_s43 OOF 모양 ((2699, 18), dtype('float32'))
+PASS v12h4_s43 T6 fold·y·ids 
+PASS v12h4_s43 저장 cfg {'seed': 42, 'lora_stage2_seed': 43, 'lora_file_tag': 'v12h4_s43'}
+PASS v12h4_s44 파일 이름 ['ntl_lora_v12h4_s44_fold0.pt', 'ntl_lora_v12h4_s44_fold1.pt', 'ntl_lora_v12h4_s44_fold2.pt', 'ntl_lora_v12h4_s44_fold3.pt', 'ntl_lora_v12h4_s44_fold4.pt', 'ntl_lora_v12h4_s44_full.pt', 'ntl_lora_v12h4_s44_oof.npz']
+PASS v12h4_s44 OOF 키 ['oof', 'test', 'y', 'fold', 'ids', 'test_ids']
+PASS v12h4_s44 OOF 모양 ((2699, 18), dtype('float32'))
+PASS v12h4_s44 T6 fold·y·ids 
+PASS v12h4_s44 저장 cfg {'seed': 42, 'lora_stage2_seed': 44, 'lora_file_tag': 'v12h4_s44'}
+PASS == SEED DONE == 2개 
+PASS == LORA RUN DONE == 
+PASS v9 파일 이름 없음(Stage 1 사본 말고) 
+
+CPU 점검 통과 | 7.5분
+### H4 CPU 점검 끝
+	Command being timed: "bash -c bash analysis_v12/H4_lora_seed_avg/cpu_check.sh"
+	User time (seconds): 547.14
+	System time (seconds): 26.05
+	Percent of CPU this job got: 126%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:33.34
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1266112
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7
+	Minor (reclaiming a frame) page faults: 7632440
+	Voluntary context switches: 425523
+	Involuntary context switches: 286549
+	Swaps: 0
+	File system inputs: 24824
+	File system outputs: 73112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
