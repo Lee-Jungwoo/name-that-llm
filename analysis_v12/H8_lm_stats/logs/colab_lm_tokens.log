@@ -1,0 +1,40 @@
+== 0. 환경 [0.1분]
+  torch 2.14.1+cu130, transformers 5.22.1, numpy 2.4.6, 장치 cuda (Tesla T4) | dtype fp16 | attn sdpa | 토큰 예산 4096 | NTL_STOP_AT 1796039589
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:  10%|█         | 1/10 [00:00<00:01,  6.84it/s]Fetching 10 files:  50%|█████     | 5/10 [00:00<00:00, 22.31it/s]Fetching 10 files:  80%|████████  | 8/10 [00:02<00:00,  2.18it/s]Fetching 10 files:  80%|████████  | 8/10 [00:20<00:00,  2.18it/s]Fetching 10 files:  90%|█████████ | 9/10 [01:05<00:11, 11.99s/it]Fetching 10 files: 100%|██████████| 10/10 [01:06<00:00,  9.72s/it]Fetching 10 files: 100%|██████████| 10/10 [01:06<00:00,  6.69s/it]
+  HF Qwen/Qwen3-4B-Base 받음: /root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 (67초)
+  모델 폴더 /root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 | sha 906bfd4b4dc7f14ee4320094d8b41684abff8539 | safetensors 3개 8.04GB (이름·크기 md5 e02f1bb287414a194c97183fa3ad00fd)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:05<36:05,  5.46s/it]Loading weights:  26%|██▌       | 104/398 [00:05<00:11, 25.81it/s]Loading weights:  34%|███▍      | 135/398 [00:07<00:13, 20.16it/s]Loading weights:  38%|███▊      | 153/398 [00:09<00:12, 18.86it/s]Loading weights:  41%|████      | 164/398 [00:09<00:13, 17.88it/s]Loading weights:  43%|████▎     | 172/398 [00:10<00:14, 16.11it/s]Loading weights:  45%|████▍     | 179/398 [00:11<00:13, 16.33it/s]Loading weights:  46%|████▌     | 184/398 [00:11<00:13, 15.74it/s]Loading weights:  48%|████▊     | 190/398 [00:12<00:13, 15.41it/s]Loading weights:  48%|████▊     | 193/398 [00:12<00:14, 13.79it/s]Loading weights:  51%|█████     | 201/398 [00:12<00:12, 15.19it/s]Loading weights:  51%|█████▏    | 204/398 [00:13<00:14, 13.27it/s]Loading weights:  53%|█████▎    | 212/398 [00:13<00:12, 14.88it/s]Loading weights:  54%|█████▍    | 214/398 [00:14<00:15, 12.16it/s]Loading weights:  56%|█████▌    | 223/398 [00:14<00:11, 14.95it/s]Loading weights:  57%|█████▋    | 225/398 [00:14<00:14, 12.14it/s]Loading weights:  59%|█████▉    | 234/398 [00:15<00:11, 14.86it/s]Loading weights:  59%|█████▉    | 236/398 [00:15<00:13, 12.07it/s]Loading weights:  62%|██████▏   | 245/398 [00:16<00:10, 15.12it/s]Loading weights:  62%|██████▏   | 247/398 [00:16<00:12, 12.13it/s]Loading weights:  64%|██████▍   | 256/398 [00:16<00:09, 15.10it/s]Loading weights:  65%|██████▍   | 258/398 [00:17<00:11, 12.11it/s]Loading weights:  67%|██████▋   | 267/398 [00:17<00:08, 14.75it/s]Loading weights:  68%|██████▊   | 269/398 [00:18<00:11, 11.53it/s]Loading weights:  70%|██████▉   | 278/398 [00:18<00:08, 13.73it/s]Loading weights:  70%|███████   | 280/398 [00:19<00:11, 10.67it/s]Loading weights:  73%|███████▎  | 289/398 [00:19<00:08, 13.26it/s]Loading weights:  73%|███████▎  | 291/398 [00:20<00:09, 10.91it/s]Loading weights:  75%|███████▌  | 300/398 [00:20<00:06, 14.59it/s]Loading weights:  76%|███████▌  | 302/398 [00:20<00:08, 11.71it/s]Loading weights:  78%|███████▊  | 311/398 [00:21<00:05, 14.77it/s]Loading weights:  79%|███████▊  | 313/398 [00:21<00:07, 11.90it/s]Loading weights:  81%|████████  | 322/398 [00:22<00:05, 14.81it/s]Loading weights:  81%|████████▏ | 324/398 [00:22<00:06, 11.96it/s]Loading weights:  84%|████████▎ | 333/398 [00:22<00:04, 15.11it/s]Loading weights:  84%|████████▍ | 335/398 [00:23<00:05, 12.12it/s]Loading weights:  86%|████████▋ | 344/398 [00:23<00:03, 15.04it/s]Loading weights:  87%|████████▋ | 346/398 [00:24<00:04, 12.07it/s]Loading weights:  89%|████████▉ | 355/398 [00:24<00:02, 15.18it/s]Loading weights:  90%|████████▉ | 357/398 [00:24<00:03, 12.10it/s]Loading weights:  92%|█████████▏| 366/398 [00:25<00:02, 14.96it/s]Loading weights:  92%|█████████▏| 368/398 [00:25<00:02, 11.98it/s]Loading weights:  95%|█████████▍| 377/398 [00:26<00:01, 14.86it/s]Loading weights:  95%|█████████▌| 379/398 [00:26<00:01, 11.94it/s]Loading weights:  97%|█████████▋| 388/398 [00:26<00:00, 14.94it/s]Loading weights:  98%|█████████▊| 390/398 [00:27<00:00, 12.01it/s]Loading weights: 100%|██████████| 398/398 [00:27<00:00, 14.57it/s]
+  모델 qwen3 Qwen3ForCausalLM, 층 36, hidden 2560, vocab 151936, 파라미터 4.022B, 올리기 39초 [1.8분]
+  첫 토큰 <|endoftext|> id 151643 (패딩 id도 같음, attention mask로 가림)
+  입력 /content/data/name-that-llm/train.csv: 지문 2699개 | 텍스트 토큰 합 396215, 평균 146.8, 최소 44, 최대 381 | 잘린 지문(텍스트 토큰 > 512) 0개 | t ≥ 9 토큰 수 최솟값 36
+
+== 1. 재현 점검 R2 (앞 20개 지문) [1.9분]
+  R2 배치 2개 (크기 [17, 3], 오른쪽 패딩 섞임)
+  지문 0 (토큰 229): mean lp -3.628258 vs −loss -3.628205, 차이 5.36e-05
+  지문 1 (토큰 77): mean lp -2.788279 vs −loss -2.788977, 차이 6.99e-04
+  지문 2 (토큰 101): mean lp -3.316420 vs −loss -3.317845, 차이 1.43e-03
+  R2 mean lp(한 배치, 패딩 섞임) vs model(labels=)의 −loss(지문 하나씩): 20개 지문 최대 절대 차이 1.977e-03, 평균 6.621e-04 (기준 ≤ 0.002) -> 맞음
+
+== 2. 토큰 값 계산 [2.0분]
+  배치 101개 (크기 최소 6, 최대 71)
+  배치 1/101 (지문 71개, 길이 57) [2.0분] | VRAM 최대 9.28GiB
+[W1130 10:25:51.273577316 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1245708288 bytes (free: 842858496, total: 15637086208).
+  배치 11/101 (지문 48개, 길이 84) [2.3분] | VRAM 최대 9.29GiB
+  배치 21/101 (지문 37개, 길이 109) [2.6분] | VRAM 최대 9.29GiB
+  배치 31/101 (지문 30개, 길이 134) [3.0분] | VRAM 최대 9.29GiB
+[W1130 10:26:49.108502946 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 165675008 bytes (free: 29163520, total: 15637086208).
+  배치 41/101 (지문 25개, 길이 160) [3.3분] | VRAM 최대 9.29GiB
+  배치 51/101 (지문 22개, 길이 184) [3.7분] | VRAM 최대 9.29GiB
+  배치 61/101 (지문 19개, 길이 209) [4.0분] | VRAM 최대 9.31GiB
+  배치 71/101 (지문 17개, 길이 237) [4.4분] | VRAM 최대 9.40GiB
+  배치 81/101 (지문 15개, 길이 262) [4.7분] | VRAM 최대 9.46GiB
+  배치 91/101 (지문 14개, 길이 286) [5.1분] | VRAM 최대 9.53GiB
+  배치 101/101 (지문 6개, 길이 382) [5.4분] | VRAM 최대 9.67GiB
+  순전파+계산 208초 | 최대 VRAM 9.67GiB | R2 지문 20개에서 본 계산 lp − R2 배치 lp 최대 절대 차이 5.503e-02 (기록용)
+  토큰 396215개 | 단어 시작(ws) 비율 0.774 | 유한값: {'lp': True, 'H': True, 'V': True, 'r': True, 'm': True}
+  토큰 평균: lp -3.1393, H 2.9148, V 5.1654, r=1 비율 0.4031, m 0.4260 | V 최솟값 1.219e-04 (음수면 float32 반올림)
+  저장 /content/out/lm_tokens_train.npz (6.9MB), 키 ids offsets lp H V r m ws tok n_tok trunc model_sha dtype r2_max fwd_sec peak_vram_gib weights_digest
+
+요약: 모델 sha 906bfd4b4dc7f14ee4320094d8b41684abff8539 | 지문 2699개, 텍스트 토큰 396215개 | 잘린 지문 0개 | t ≥ 9 토큰 수 최솟값 36 | R2 최대 차이 1.977e-03 | 순전파 208초 | 최대 VRAM 9.67GiB
+### H8 LM 토큰 끝 [5.4분]

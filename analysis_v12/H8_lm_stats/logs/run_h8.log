@@ -1,0 +1,49 @@
+===== expq v12_h8_run 시작 2026-11-30 19:33:10 =====
+### 2026-11-30 19:33:10 H8 run 시작 본 평가 (4a79ffa)
+### 2026-11-30 19:33:10 h8_eval.py  시작 -> analysis_v12/H8_lm_stats/logs/h8_eval.log
+### 2026-11-30 19:34:38 h8_eval.py 끝: ### H8 평가 끝 [1.4분]
+### 2026-11-30 19:34:38 sim_h8.py  시작 -> analysis_v12/H8_lm_stats/logs/sim_h8.log
+### 2026-11-30 19:36:01 sim_h8.py 끝: ### H8 시뮬레이션 끝 [1.4분]
+--- 판정 입력 (analysis_v12/H8_lm_stats/logs/h8_eval.log)
+== 판정 입력 (design 7장, 실행 전 고정. 판정은 S2) [1.4분]
+  P0 주 목표 4쌍 LMS 쌍 LR AUC: gemini-3.7-flash · gemini-3.8-flash 0.5740, glm-5.3 · glm-5.3-flash 0.5112, claude-fable-5 · glm-5.3-flash 0.5781, claude-fable-5 · glm-5.3 0.5468 | 0.55 이상 2개 (기준 ≥ 1개) -> 참
+  C1 H4 Δ_SK(LMS − BASE) +0.0000 (+0.000000) [-0.0022, +0.0019] (≥ +0.0040), P(Δ>0) 0.448 (≥ 0.90), Δ>0 fold 2/5 (≥ 4/5) -> 거짓
+  C4 주 목표 4쌍 중 게이트 뒤 상호 오답이 BASE보다 줄어든 쌍 2/4 (gemini-3.7-flash · gemini-3.8-flash 86 → 86, glm-5.3 · glm-5.3-flash 70 → 71, claude-fable-5 · glm-5.3-flash 57 → 56, claude-fable-5 · glm-5.3 58 → 57) (≥ 2/4) -> 참
+  C5 H4 Δ_SK(LMR − BASE) +0.0000 (+0.000000) (> 0) -> 거짓
+  G1 C0 DeBERTa(블렌드·게이트 다시, M 그대로) Δ_SK(LMS − BASE) +0.0004 (+0.000375) (≥ 0) -> 참
+  G2 v10 DeBERTa(블렌드·게이트 다시, M 그대로) Δ_SK(LMS − BASE) -0.0011 (-0.001109) (≥ −0.0020) -> 참
+  (기각 규칙 확인용) P0 거짓 -> 거짓 | Δ_SK(LMS − BASE) ≤ 0 -> 참. C2·C3은 sim_h8.log
+
+### H8 평가 끝 [1.4분]
+--- 판정 입력 (analysis_v12/H8_lm_stats/logs/sim_h8.log)
+== 판정 입력 (design 7장, 실행 전 고정. 판정은 S2) [1.4분]
+  C2 test 경로 P 6개 Δ̄ (LMS − BASE, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) -0.0000 (-0.000034) (기준 ≥ 0) -> 거짓
+  C3 test 경로 P 7개(+ imb) 시나리오 평균 Δ(LMS − BASE)의 최솟값 -0.0008 (-0.000777) (기준 ≥ −0.0030) -> 참
+  참고 LMR − BASE: P 6개 Δ̄ +0.0004, P 7개 최솟값 -0.0006
+  (기각 규칙 확인용) C2의 Δ̄ < −0.0020 -> 거짓
+
+### H8 시뮬레이션 끝 [1.4분]
+### H8 run 끝
+	Command being timed: "bash -c bash analysis_v12/H8_lm_stats/run_h8.sh"
+	User time (seconds): 185.95
+	System time (seconds): 3.61
+	Percent of CPU this job got: 110%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:50.90
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 450372
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 846420
+	Voluntary context switches: 411
+	Involuntary context switches: 23194
+	Swaps: 0
+	File system inputs: 616
+	File system outputs: 5488
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

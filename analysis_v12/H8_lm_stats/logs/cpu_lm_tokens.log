@@ -1,0 +1,27 @@
+== 0. 환경 [0.0분]
+  torch 2.15.0+cpu, transformers 5.24.1, numpy 2.5.5, 장치 cpu | dtype fp32 | attn sdpa | 토큰 예산 512 | NTL_STOP_AT -
+  모델 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H8/unit/tiny_lm | sha local:/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H8/unit/tiny_lm | safetensors 1개 0.04GB (이름·크기 md5 e80996f265f6aab5aeeeb3f329c14c94)
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|██████████| 25/25 [00:00<00:00, 3354.91it/s]
+  모델 qwen3 Qwen3ForCausalLM, 층 2, hidden 32, vocab 151936, 파라미터 0.010B, 올리기 3초 [0.1분]
+  첫 토큰 <|endoftext|> id 151643 (패딩 id도 같음, attention mask로 가림)
+  입력 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/name-that-llm/train.csv: 지문 20개 | 텍스트 토큰 합 1270, 평균 63.5, 최소 60, 최대 64 | 잘린 지문(텍스트 토큰 > 64) 17개 | t ≥ 9 토큰 수 최솟값 52
+
+== 1. 재현 점검 R2 (앞 20개 지문) [0.1분]
+  R2 배치 3개 (크기 [7, 7, 6], 오른쪽 패딩 섞임)
+  지문 0 (토큰 64): mean lp -49.756078 vs −loss -49.756081, 차이 2.40e-06
+  지문 1 (토큰 64): mean lp -49.834167 vs −loss -49.834167, 차이 3.73e-07
+  지문 2 (토큰 64): mean lp -50.322919 vs −loss -50.322918, 차이 1.51e-06
+  R2 mean lp(한 배치, 패딩 섞임) vs model(labels=)의 −loss(지문 하나씩): 20개 지문 최대 절대 차이 6.571e-06, 평균 2.383e-06 (기준 ≤ 0.002) -> 맞음
+
+== 2. 토큰 값 계산 [0.1분]
+  배치 3개 (크기 최소 6, 최대 7)
+  배치 1/3 (지문 7개, 길이 65) [0.2분]
+  배치 2/3 (지문 7개, 길이 65) [0.2분]
+  배치 3/3 (지문 6개, 길이 65) [0.2분]
+  순전파+계산 2초 | 최대 VRAM nanGiB | R2 지문 20개에서 본 계산 lp − R2 배치 lp 최대 절대 차이 0.000e+00 (기록용)
+  토큰 1270개 | 단어 시작(ws) 비율 0.748 | 유한값: {'lp': True, 'H': True, 'V': True, 'r': True, 'm': True}
+  토큰 평균: lp -50.4444, H 1.0744, V 1.2160, r=1 비율 0.0157, m 0.7051 | V 최솟값 2.274e-11 (음수면 float32 반올림)
+  저장 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H8/unit/lm_tokens_tiny.npz (0.0MB), 키 ids offsets lp H V r m ws tok n_tok trunc model_sha dtype r2_max fwd_sec peak_vram_gib weights_digest
+
+요약: 모델 sha local:/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H8/unit/tiny_lm | 지문 20개, 텍스트 토큰 1270개 | 잘린 지문 17개 | t ≥ 9 토큰 수 최솟값 52 | R2 최대 차이 6.571e-06 | 순전파 2초 | 최대 VRAM nanGiB
+### H8 LM 토큰 끝 [0.2분]

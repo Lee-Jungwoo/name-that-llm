@@ -1,0 +1,74 @@
+===== expq v12_h8_unit 시작 2026-11-30 19:25:33 =====
+== 0. 환경: torch 2.15.0+cpu, transformers 5.24.1, numpy 2.5.5
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 11.24it/s]
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|██████████| 25/25 [00:00<00:00, 3113.90it/s]
+  작은 무작위 Qwen3: 층 2, hidden 32, vocab 151936, init 0.5, lm_head × 4.0(분포를 실제 LM처럼 뾰족하게), 저장 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H8/unit/tiny_lm | 토크나이저 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H4/cpu_check/tiny_qwen3 (len 151665)
+  지문 6개 입력 길이 [65, 30, 65, 55, 65, 65] (지문 1·3은 길이를 줄여 패딩이 생기게)
+
+== A1. token_values vs naive 토큰별 루프 (지문 하나씩, 패딩 없음)
+  맞음 지문 0 (토큰 64) 최대 절대 차이 lp 4.4e-06, H 4.4e-06, V 3.7e-06, m 2.1e-06, r 다른 토큰 0 | 평균 lp -49.756, H 1.066, r=1 비율 0.016
+    (기록만) 같은 지문 logits ÷ 4(거의 평평한 분포)에서 float32 vs float64: lp 3.6e-05, H 2.2e-04, V 3.7e-04, m 4.7e-06 — 어휘 151,936개 합의 float32 누적 오차, 판정 아님
+  맞음 지문 1 (토큰 29) 최대 절대 차이 lp 4.0e-06, H 4.4e-06, V 4.7e-06, m 1.1e-06, r 다른 토큰 0 | 평균 lp -49.628, H 1.481, r=1 비율 0.034
+  맞음 지문 2 (토큰 64) 최대 절대 차이 lp 5.4e-06, H 4.4e-06, V 8.6e-06, m 1.4e-06, r 다른 토큰 0 | 평균 lp -50.323, H 1.157, r=1 비율 0.016
+  맞음 지문 3 (토큰 54) 최대 절대 차이 lp 5.6e-06, H 4.4e-06, V 4.7e-06, m 1.1e-06, r 다른 토큰 0 | 평균 lp -51.600, H 0.969, r=1 비율 0.019
+  맞음 지문 4 (토큰 64) 최대 절대 차이 lp 6.3e-06, H 4.4e-06, V 2.5e-06, m 1.0e-06, r 다른 토큰 0 | 평균 lp -49.192, H 1.093, r=1 비율 0.016
+  맞음 지문 5 (토큰 64) 최대 절대 차이 lp 8.0e-06, H 4.4e-06, V 7.4e-06, m 1.7e-06, r 다른 토큰 0 | 평균 lp -49.868, H 1.275, r=1 비율 0.016
+
+== A2. 위치 맞춤: 앞부분만 넣은 순전파의 마지막 logits로 lp_t (지문 1, 모든 t)
+  맞음 토큰 29개 최대 절대 차이 1.66e-05
+
+== A3. 배치 1개 vs 길이가 다른 지문 4개를 섞은 오른쪽 패딩 배치 (lm_tokens.batch_values)
+  맞음 배치 [0, 1, 2, 3] 중 지문 0 (토큰 64) 최대 절대 차이 0.00e+00, r 다른 토큰 0
+  맞음 배치 [0, 1, 2, 3] 중 지문 1 (토큰 29) 최대 절대 차이 3.81e-06, r 다른 토큰 0
+  맞음 배치 [0, 1, 2, 3] 중 지문 2 (토큰 64) 최대 절대 차이 0.00e+00, r 다른 토큰 0
+  맞음 배치 [0, 1, 2, 3] 중 지문 3 (토큰 54) 최대 절대 차이 3.05e-05, r 다른 토큰 0
+  맞음 배치 [1, 3, 4, 5] 중 지문 1 (토큰 29) 최대 절대 차이 3.81e-06, r 다른 토큰 0
+  맞음 배치 [1, 3, 4, 5] 중 지문 3 (토큰 54) 최대 절대 차이 3.05e-05, r 다른 토큰 0
+  맞음 배치 [1, 3, 4, 5] 중 지문 4 (토큰 64) 최대 절대 차이 0.00e+00, r 다른 토큰 0
+  맞음 배치 [1, 3, 4, 5] 중 지문 5 (토큰 64) 최대 절대 차이 0.00e+00, r 다른 토큰 0
+  맞음 make_batches (길이 정렬, 예산 100) [[0, 5, 2], [3, 4], [1]]
+
+== B. h8lib.lm_feats vs 손으로 계산한 통계 26개
+  맞음 이름·순서 ['lp_mean', 'lp_std', 'lp_q05', 'lp_q10', 'lp_q25', 'lp_q50', 'lp_q75', 'lp_q90', 'H_mean', 'H_std', 'H_med', 'lpH_mean', 'fdg', 'V_mean', 'top1', 'top5', 'top10', 'rank_gt100', 'logr_mean', 'logr_std', 'maxp_mean', 'p_mean', 'surp_frac', 'lp_drift', 'ws_lp_mean', 'ws_top1']
+  맞음 쓴 토큰 수(앞 8개 버림) [7, 12, 3], [15, 20, 11]
+  맞음 통계 26개 × 지문 3개 최대 절대 차이 4.44e-16 (기준 ≤ 1e-12)
+  맞음 lp_drift 홀수 길이(가운데 토큰은 뒤 절반) 
+  맞음 fdg = mean(lp + H) / sqrt(mean V) 
+
+== C. ws_table (실제 Qwen3 토크나이저)
+  맞음 ' world' 참, 'Hello' 거짓, '\n' 참, ' the' 참 {"' world'": True, "'Hello'": False, "'\\n'": True, "' the'": True}
+
+== D. lm_tokens.py CPU 끝까지 (작은 모델, fp32, 지문 20개) -> logs/cpu_lm_tokens.log
+  맞음 종료 코드 0, 끝 표시, Traceback 없음 rc 0
+   로그 R2 줄: R2 mean lp(한 배치, 패딩 섞임) vs model(labels=)의 −loss(지문 하나씩): 20개 지문 최대 절대 차이 6.571e-06, 평균 2.383e-06 (기준 ≤ 0.002) -> 맞음
+  맞음 npz 키 ['H', 'V', 'dtype', 'fwd_sec', 'ids', 'lp', 'm', 'model_sha', 'n_tok', 'offsets', 'peak_vram_gib', 'r', 'r2_max', 'tok', 'trunc', 'weights_digest', 'ws']
+  맞음 모양: 지문 20개, offsets 21개, 토큰 배열 길이 = offsets[-1], n_tok = diff(offsets) 토큰 1270, dtype lp float32 r int32 ws bool, ids 앞 ['0018b3765972', '0041ac86ee93'] = csv ['0018b3765972', '0041ac86ee93']
+  맞음 ids = csv 앞 20개 id 
+  맞음 npz 지문 0 lp = A1 지문 0 lp (앞부분) 최대 절대 차이 0.00e+00
+  맞음 lm_feats 모양 (20, 26), 유한값 쓴 토큰 수 최솟값 52, 통계 평균 앞 5개 [-51.126, 11.762, -69.834, -65.366, -59.308]
+
+종합: 모두 맞음 (22초)
+### H8 단위 점검 끝
+	Command being timed: "bash -c bash -c 'set -e; export OMP_NUM_THREADS=2; out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v12/H8_lm_stats/unit_tokens.py'"
+	User time (seconds): 27.44
+	System time (seconds): 4.39
+	Percent of CPU this job got: 116%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:27.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1123776
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1280135
+	Voluntary context switches: 2349
+	Involuntary context switches: 5921
+	Swaps: 0
+	File system inputs: 120
+	File system outputs: 98560
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
