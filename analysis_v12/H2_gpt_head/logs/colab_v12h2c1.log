@@ -1,0 +1,325 @@
+Input Notebook:  v12h2c1_deb.ipynb
+Output Notebook: /content/out/v12h2c1_deb_executed.ipynb
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:138: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+
+Downloading bytes:           |  0.00B            
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Open Pool: 115MB, md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 (고정판)
+v12-H2: /content/out에 있는 DeBERTa 파일(있으면 그 자리에서 이어 함): ['deb_curve_v12h2.csv', 'deb_curve_v12h2s43.csv', 'ntl_deb_v12h2_full.pt', 'ntl_deb_v12h2_g1.pt', 'ntl_deb_v12h2_oof.npz', 'ntl_deb_v12h2_oof_partial.npz', 'ntl_deb_v12h2_test.npy', 'ntl_deb_v12h2s43_oof.npz', 'ntl_deb_v12h2s43_oof_partial.npz']
+v12-H2: 시작 가중치: ['/content/data/deb-init/ntl_deb_v11h4_stage1.pt']
+
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: True | scikit-learn 1.6.1
+
+프롬프트 그룹 KFold BA: 0.3145
+
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+device=cuda:0, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+DeBERTa 폴더=/content/models/deberta-v3-large, 실행=True
+
+GPU: Tesla T4 | capability (7, 5) | torch 2.14.1+cu130 | transformers 5.22.1 | deb_amp auto | grad ckpt True
+
+/usr/local/lib/python3.13/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/390 [00:00<?, ?it/s]
+DeBERTa: /content/models/deberta-v3-large | 파라미터 434,030,610개 (전부 학습) | 연산 정밀도 torch.float16 | 풀링 mean
+v12-H2: GPT 라벨 ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra'] (LABELS 열 [0, 1, 2, 3, 4]) | train GPT 행 750개 | 파일 태그 v12h2c1 | G1 건너뜀(C1) | G2 배치 seed 42
+
+GPT 헤드 시작 가중치: /content/data/deb-init/ntl_deb_v11h4_stage1.pt (md5 7e8c71a25a23d3d0ec04957bab563d6c)
+
+v12-H2 0스텝 점검 (train GPT 750행): 18-way 로짓의 GPT 5열 vs 5-way 로짓 최대 절대 차이 0.000000 (허용 0.05) -> 통과 | 시작 가중치의 5-way 정확도 0.6507, BA 0.6507
+
+v12-H2 C1: G1 없이 시작 가중치의 헤드를 잘라 바로 G2를 합니다.
+
+G2 시작 모델의 train GPT 750행 5-way 정확도 0.6507, BA 0.6507 (학습에 쓴 행이라 참고만) | 1.4분
+
+[deb-g2-fold0] 행 600개 | 스텝 76 (epoch 2, 실효 배치 16) | warmup 7 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-g2-fold0] val 0/76: loss 0.8971, BA 0.6200 (train loss 0.000) | 0.0분
+
+[deb-g2-fold0] 7/76 loss 0.838 | 0.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold0] val 7/76: loss 1.1061, BA 0.5800 (train loss 0.838) | 0.2분
+
+[deb-g2-fold0] 14/76 loss 0.895 | 0.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold0] val 14/76: loss 0.9080, BA 0.6333 (train loss 0.895) | 0.4분
+
+[deb-g2-fold0] 21/76 loss 0.924 | 0.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold0] val 21/76: loss 0.8775, BA 0.6200 (train loss 0.924) | 0.6분
+
+[deb-g2-fold0] 28/76 loss 0.978 | 0.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold0] val 28/76: loss 0.9122, BA 0.6133 (train loss 0.978) | 0.7분
+
+[deb-g2-fold0] 35/76 loss 0.975 | 0.9분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold0] val 35/76: loss 0.9670, BA 0.5800 (train loss 0.975) | 0.9분
+
+[deb-g2-fold0] 42/76 loss 0.928 | 1.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold0] val 42/76: loss 0.9362, BA 0.6000 (train loss 0.928) | 1.0분
+
+[deb-g2-fold0] 49/76 loss 0.879 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold0] val 49/76: loss 0.8986, BA 0.6267 (train loss 0.879) | 1.2분
+
+[deb-g2-fold0] 56/76 loss 0.821 | 1.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold0] val 56/76: loss 0.8705, BA 0.6333 (train loss 0.821) | 1.4분
+
+[deb-g2-fold0] 63/76 loss 0.773 | 1.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold0] val 63/76: loss 0.8849, BA 0.6133 (train loss 0.773) | 1.5분
+
+[deb-g2-fold0] 70/76 loss 0.728 | 1.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold0] val 70/76: loss 0.8903, BA 0.6333 (train loss 0.728) | 1.7분
+
+[deb-g2-fold0] val 76/76: loss 0.8910, BA 0.6333 (train loss 0.703) | 1.9분
+
+[deb-g2-fold0] 완료: 76스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.9분
+
+fold 0: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.6333 | 3.5분
+
+[deb-g2-fold1] 행 600개 | 스텝 76 (epoch 2, 실효 배치 16) | warmup 7 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-g2-fold1] val 0/76: loss 0.8452, BA 0.6933 (train loss 0.000) | 0.0분
+
+[deb-g2-fold1] 7/76 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold1] val 7/76: loss 0.9480, BA 0.6400 (train loss 0.769) | 0.2분
+
+[deb-g2-fold1] 14/76 loss 0.824 | 0.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold1] val 14/76: loss 0.9562, BA 0.6400 (train loss 0.824) | 0.4분
+
+[deb-g2-fold1] 21/76 loss 0.859 | 0.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold1] val 21/76: loss 0.8720, BA 0.6333 (train loss 0.859) | 0.5분
+
+[deb-g2-fold1] 28/76 loss 0.958 | 0.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold1] val 28/76: loss 0.8774, BA 0.6533 (train loss 0.958) | 0.7분
+
+[deb-g2-fold1] 35/76 loss 0.959 | 0.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold1] val 35/76: loss 0.8789, BA 0.6533 (train loss 0.959) | 0.9분
+
+[deb-g2-fold1] 42/76 loss 0.925 | 1.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold1] val 42/76: loss 0.8402, BA 0.6467 (train loss 0.925) | 1.0분
+
+[deb-g2-fold1] 49/76 loss 0.876 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold1] val 49/76: loss 0.8604, BA 0.6467 (train loss 0.876) | 1.2분
+
+[deb-g2-fold1] 56/76 loss 0.820 | 1.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold1] val 56/76: loss 0.8433, BA 0.7000 (train loss 0.820) | 1.4분
+
+[deb-g2-fold1] 63/76 loss 0.792 | 1.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold1] val 63/76: loss 0.8594, BA 0.6733 (train loss 0.792) | 1.5분
+
+[deb-g2-fold1] 70/76 loss 0.741 | 1.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold1] val 70/76: loss 0.8602, BA 0.6667 (train loss 0.741) | 1.7분
+
+[deb-g2-fold1] val 76/76: loss 0.8600, BA 0.6667 (train loss 0.717) | 1.9분
+
+[deb-g2-fold1] 완료: 76스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.9분
+
+fold 1: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.6667 | 5.5분
+
+[deb-g2-fold2] 행 600개 | 스텝 76 (epoch 2, 실효 배치 16) | warmup 7 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-g2-fold2] val 0/76: loss 0.7941, BA 0.6533 (train loss 0.000) | 0.0분
+
+[deb-g2-fold2] 7/76 loss 0.930 | 0.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold2] val 7/76: loss 0.9643, BA 0.6067 (train loss 0.930) | 0.2분
+
+[deb-g2-fold2] 14/76 loss 0.955 | 0.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold2] val 14/76: loss 0.9158, BA 0.6200 (train loss 0.955) | 0.4분
+
+[deb-g2-fold2] 21/76 loss 1.000 | 0.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold2] val 21/76: loss 0.8319, BA 0.6400 (train loss 1.000) | 0.6분
+
+[deb-g2-fold2] 28/76 loss 1.043 | 0.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold2] val 28/76: loss 0.8590, BA 0.6267 (train loss 1.043) | 0.7분
+
+[deb-g2-fold2] 35/76 loss 1.035 | 0.9분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold2] val 35/76: loss 0.8370, BA 0.6733 (train loss 1.035) | 0.9분
+
+[deb-g2-fold2] 42/76 loss 0.981 | 1.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold2] val 42/76: loss 0.8581, BA 0.6533 (train loss 0.981) | 1.1분
+
+[deb-g2-fold2] 49/76 loss 0.943 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold2] val 49/76: loss 0.8526, BA 0.6533 (train loss 0.943) | 1.2분
+
+[deb-g2-fold2] 56/76 loss 0.873 | 1.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold2] val 56/76: loss 0.8070, BA 0.6867 (train loss 0.873) | 1.4분
+
+[deb-g2-fold2] 63/76 loss 0.834 | 1.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold2] val 63/76: loss 0.8112, BA 0.6867 (train loss 0.834) | 1.6분
+
+[deb-g2-fold2] 70/76 loss 0.783 | 1.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold2] val 70/76: loss 0.8134, BA 0.6800 (train loss 0.783) | 1.7분
+
+[deb-g2-fold2] val 76/76: loss 0.8133, BA 0.6733 (train loss 0.752) | 1.9분
+
+[deb-g2-fold2] 완료: 76스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.9분
+
+fold 2: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.6733 | 7.5분
+
+[deb-g2-fold3] 행 600개 | 스텝 76 (epoch 2, 실효 배치 16) | warmup 7 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-g2-fold3] val 0/76: loss 0.8474, BA 0.6067 (train loss 0.000) | 0.0분
+
+[deb-g2-fold3] 7/76 loss 1.171 | 0.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold3] val 7/76: loss 0.8881, BA 0.6200 (train loss 1.171) | 0.2분
+
+[deb-g2-fold3] 14/76 loss 1.132 | 0.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold3] val 14/76: loss 0.8027, BA 0.6733 (train loss 1.132) | 0.4분
+
+[deb-g2-fold3] 21/76 loss 1.108 | 0.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold3] val 21/76: loss 0.8343, BA 0.6933 (train loss 1.108) | 0.5분
+
+[deb-g2-fold3] 28/76 loss 1.107 | 0.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold3] val 28/76: loss 0.8341, BA 0.6733 (train loss 1.107) | 0.7분
+
+[deb-g2-fold3] 35/76 loss 1.056 | 0.9분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold3] val 35/76: loss 0.9781, BA 0.5467 (train loss 1.056) | 0.9분
+
+[deb-g2-fold3] 42/76 loss 0.995 | 1.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold3] val 42/76: loss 0.8766, BA 0.6400 (train loss 0.995) | 1.0분
+
+[deb-g2-fold3] 49/76 loss 0.929 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold3] val 49/76: loss 0.8495, BA 0.6667 (train loss 0.929) | 1.2분
+
+[deb-g2-fold3] 56/76 loss 0.866 | 1.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold3] val 56/76: loss 0.8230, BA 0.6800 (train loss 0.866) | 1.4분
+
+[deb-g2-fold3] 63/76 loss 0.814 | 1.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold3] val 63/76: loss 0.8244, BA 0.6733 (train loss 0.814) | 1.6분
+
+[deb-g2-fold3] 70/76 loss 0.795 | 1.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold3] val 70/76: loss 0.8279, BA 0.6733 (train loss 0.795) | 1.7분
+
+[deb-g2-fold3] val 76/76: loss 0.8284, BA 0.6733 (train loss 0.766) | 1.9분
+
+[deb-g2-fold3] 완료: 76스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.9분
+
+fold 3: 학습 GPT 행 600개, 예측 행 539개(GPT 150개) | GPT 5-way BA 0.6733 | 9.6분
+
+[deb-g2-fold4] 행 600개 | 스텝 76 (epoch 2, 실효 배치 16) | warmup 7 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-g2-fold4] val 0/76: loss 0.8654, BA 0.6800 (train loss 0.000) | 0.0분
+
+[deb-g2-fold4] 7/76 loss 0.945 | 0.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold4] val 7/76: loss 0.9581, BA 0.6067 (train loss 0.945) | 0.2분
+
+[deb-g2-fold4] 14/76 loss 0.944 | 0.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold4] val 14/76: loss 0.9486, BA 0.6333 (train loss 0.944) | 0.4분
+
+[deb-g2-fold4] 21/76 loss 0.956 | 0.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold4] val 21/76: loss 0.9507, BA 0.6667 (train loss 0.956) | 0.6분
+
+[deb-g2-fold4] 28/76 loss 1.031 | 0.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold4] val 28/76: loss 0.8907, BA 0.6667 (train loss 1.031) | 0.7분
+
+[deb-g2-fold4] 35/76 loss 1.007 | 0.9분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold4] val 35/76: loss 0.9224, BA 0.6133 (train loss 1.007) | 0.9분
+
+[deb-g2-fold4] 42/76 loss 0.973 | 1.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold4] val 42/76: loss 0.9851, BA 0.5800 (train loss 0.973) | 1.0분
+
+[deb-g2-fold4] 49/76 loss 0.895 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold4] val 49/76: loss 0.8550, BA 0.6800 (train loss 0.895) | 1.2분
+
+[deb-g2-fold4] 56/76 loss 0.852 | 1.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold4] val 56/76: loss 0.8416, BA 0.6533 (train loss 0.852) | 1.4분
+
+[deb-g2-fold4] 63/76 loss 0.820 | 1.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold4] val 63/76: loss 0.8457, BA 0.6933 (train loss 0.820) | 1.5분
+
+[deb-g2-fold4] 70/76 loss 0.757 | 1.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-g2-fold4] val 70/76: loss 0.8566, BA 0.6733 (train loss 0.757) | 1.7분
+
+[deb-g2-fold4] val 76/76: loss 0.8592, BA 0.6733 (train loss 0.751) | 1.9분
+
+[deb-g2-fold4] 완료: 76스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.9분
+
+fold 4: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.6733 | 11.6분
+
+저장: /content/out/ntl_deb_v12h2c1_oof.npz (oof (2699, 5))
+deb_skip_full: 전체 학습 모델을 건너뜁니다(테스트 로짓 없음).
+GPT 헤드 OOF (정답 GPT 750행): 5-way 정확도 0.6640, BA 0.6640 | OOF (2699, 5) | test 없음 (deb_skip_full) | 11.6분
+DeBERTa 구간 GPU 메모리 최대 사용량: 8.1GB
+
+== DEB RUN DONE == 11.6분
+
+Ending Cell 9------------------------------------------
