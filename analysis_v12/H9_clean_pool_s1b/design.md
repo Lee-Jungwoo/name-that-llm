@@ -252,3 +252,12 @@
 - 설계(S2): `analysis_v12/H9_clean_pool_s1b/design.md`, S3 스펙 `spec_S3.md`.
 - 코드·로그(S3): `analysis_v12/H9_clean_pool_s1b/` (`prep_pool_h9.py`, `make_v12_H9.py`, `colab/`, `smoke_cpu.py`, `h9_eval.py`, `sim_h9.py`, `logs/`, `result.md`). 학습 노트북 `name_that_llm_v12_H9_train.ipynb`(H4 노트북에서 만듦). 채택 뒤 후보 노트북 `name_that_llm_v12_H9.ipynb`.
 - 산출물(git 제외): `out/v12/H9/`.
+
+## 10. GPU 결정 (S1, 2026-11-30, 실행 전)
+
+- S1이 **Colab T4 1대, 약 6.4시간**을 승인했습니다. v12-H8(최대 45분) 다음 순서로 S4에 요청하고 requests.md에 적습니다. Kaggle은 쓰지 않습니다.
+- S1 조건:
+  1. Stage 1b 30분 체크포인트와 이어 하기를 켭니다. VM이 끊기면 끝난 단계부터 다시 합니다. H9r은 마지막에 두고, 시간이 모자라면 뺄 수 있습니다. H9r이 빠지면 결과에 그 사실을 적고 최대 '보류'로 판정합니다(6장 규칙과 같음).
+  2. V11 재실행 C0를 새로 돌리지 않고 기존 두 실현(V11, C0h5)을 잡음으로 쓰는 것, 문턱 +0.004를 받아들였습니다.
+  3. 데이터 표(2장: 제거·추가 행 수, 233,002행)는 고정된 그대로 씁니다.
+- 판정 기준(6장)은 바꾸지 않습니다.
