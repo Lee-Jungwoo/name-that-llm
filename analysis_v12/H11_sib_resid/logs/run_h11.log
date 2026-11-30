@@ -1,0 +1,48 @@
+===== expq v12_h11_run 시작 2026-11-30 23:54:06 =====
+### 2026-11-30 23:54:06 H11 run 시작 (8dfe92f)
+### 2026-11-30 23:54:06 h11_eval.py 시작 -> analysis_v12/H11_sib_resid/logs/h11_eval.log
+### 2026-11-30 23:56:34 h11_eval.py 끝: ### H11 평가 끝 [2.4분]
+### 2026-11-30 23:56:34 sim_h11.py 시작 -> analysis_v12/H11_sib_resid/logs/sim_h11.log
+### 2026-11-30 23:58:50 sim_h11.py 끝: ### H11 시뮬레이션 끝 [2.2분]
+--- 판정 입력 (h11_eval.log)
+== 판정 입력 (design 7장, 실행 전 고정. 판정은 S2) [2.4분]
+  C1 H4 Δ_SK(RES_S − BASE) +0.0000 (+0.000000) [+0.0000, +0.0000] (≥ +0.0040), P(Δ>0) 0.000 (≥ 0.90), Δ>0 fold 0/5 (≥ 4/5) -> 거짓
+  C2 H4 Δ_SK(RES_S − RES_L) +0.0015 (+0.001464) (> 0) -> 참
+  C5 목표 쌍 5개 중 Sinkhorn 전(R_nested) 상호 오답이 BASE보다 줄어든 쌍 0/5 (gpt-5.6-luna · gpt-5.6-sol 42 → 42, gpt-5.6-sol · gpt-5.6-terra 36 → 36, gemini-3.7-flash · gemini-3.8-flash 86 → 86, gemini-3.6-flash · gemini-3.7-flash 32 → 32, glm-5.3 · glm-5.3-flash 70 → 70), 5쌍 합 266 → 266 (≥ 3/5 이고 합이 줄어듦) -> 거짓
+  G1 C0 DeBERTa(블렌드·게이트·nested α 다시) Δ_SK(RES_S − BASE) -0.0015 (-0.001481) (≥ 0) -> 거짓
+  G2 v10 DeBERTa(블렌드·게이트·nested α 다시) Δ_SK(RES_S − BASE) -0.0022 (-0.002232) (≥ −0.0020) -> 거짓
+  (기각 규칙 확인용) Δ_SK(RES_S − BASE) ≤ 0 -> 참 | Δ_SK(RES_S − RES_L) ≤ 0 -> 거짓 | H4 RES_S nested α가 모든 fold에서 모두 0 -> 참. C3·C4는 sim_h11.log
+
+### H11 평가 끝 [2.4분]
+--- 판정 입력 (sim_h11.log)
+== 판정 입력 (design 7장, 실행 전 고정. 판정은 S2) [2.2분]
+  C3 test 경로 P 6개 Δ̄ (RES_S − BASE, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) +0.0000 (+0.000000) (기준 ≥ 0) -> 참
+  C4 test 경로 P 7개(+ imb) 시나리오 평균 Δ(RES_S − BASE)의 최솟값 +0.0000 (+0.000000) (기준 ≥ −0.0030) -> 참
+  참고 RES_L − BASE: P 6개 Δ̄ -0.0141, P 7개 최솟값 -0.0248
+  (기각 규칙 확인용) C3의 Δ̄ < −0.0020 -> 거짓
+
+### H11 시뮬레이션 끝 [2.2분]
+### H11 run 끝
+	Command being timed: "bash -c bash analysis_v12/H11_sib_resid/run_h11.sh"
+	User time (seconds): 293.39
+	System time (seconds): 1.68
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:44.10
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 471864
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 596189
+	Voluntary context switches: 62
+	Involuntary context switches: 5450
+	Swaps: 0
+	File system inputs: 736
+	File system outputs: 6176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
