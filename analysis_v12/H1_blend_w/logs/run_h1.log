@@ -1,0 +1,47 @@
+===== expq v12_h1_eval 시작 2026-11-30 14:03:42 =====
+### 2026-11-30 14:03:42 H1 run 시작 (9292ce9)
+### 2026-11-30 14:03:42 h1_eval.py 시작 -> analysis_v12/H1_blend_w/logs/h1_eval.log
+### 2026-11-30 14:05:52 h1_eval.py 끝: ### H1 평가 끝 [2.1분]
+### 2026-11-30 14:05:52 sim_h1.py 시작 -> analysis_v12/H1_blend_w/logs/sim_h1.log
+### 2026-11-30 14:07:20 sim_h1.py 끝: ### H1 시뮬레이션 끝 [1.4분]
+--- 판정 입력 (h1_eval.log)
+== 판정 입력 (design 5장, 실행 전 고정. 판정은 S2) [2.1분]
+  C1 A2 nested가 lora 0.4 / deb 0.3 / ng 0.3를 고른 fold 수 5/5 (기준 ≥ 4/5) -> 참
+  C2 A2 nested 게이트 뒤 Δ +0.0030 (+0.002983) (≥ +0.0020), P(Δ>0) 0.845 (≥ 0.90), Δ>0 fold 5/5 (≥ 4/5) -> 거짓
+  C3 A1 고정 게이트 뒤 Δ +0.0030 (+0.002983) (≥ +0.0020), P(Δ>0) 0.845 (≥ 0.95), Δ>0 fold 5/5 (≥ 4/5) -> 거짓
+  G1 C0 DeBERTa A1 − BASE 게이트 뒤 Δ +0.0011 (+0.001116) (≥ −0.0040) -> 참
+  G2 v10 DeBERTa A1 − BASE 게이트 뒤 Δ -0.0037 (-0.003699) (≥ −0.0040) -> 참
+  N  H4 이웃 9칸 게이트 뒤 BA 평균 0.6411 (0.641059) (≥ H4 BASE 게이트 뒤 0.6420 (0.641991)) -> 거짓
+  (sim_h1용) H4 nested 선택이 A1과 다른 fold: 없음
+
+### H1 평가 끝 [2.1분]
+--- 판정 입력 (sim_h1.log)
+== 판정 입력 (design 5장, 실행 전 고정. 판정은 S2) [1.4분]
+  C4 test 경로 P 평균 Δ̄ (A1 − BASE, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) -0.0008 (-0.000833) (기준 ≥ 0) -> 거짓
+  C5 test 경로 P 7개(+ imb) 시나리오 평균 Δ의 최솟값 -0.0030 (-0.002953) (기준 ≥ −0.0030) -> 참
+
+### H1 시뮬레이션 끝 [1.4분]
+### H1 run 끝
+	Command being timed: "bash -c bash analysis_v12/H1_blend_w/run_h1.sh"
+	User time (seconds): 208.32
+	System time (seconds): 9.23
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:38.48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 454768
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 2055195
+	Voluntary context switches: 652
+	Involuntary context switches: 6215
+	Swaps: 0
+	File system inputs: 336
+	File system outputs: 216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
