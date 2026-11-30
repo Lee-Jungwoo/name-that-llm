@@ -1,0 +1,942 @@
+===== expq v12_h2_smoke_cpu 시작 2026-11-30 14:05:42 =====
+풀(정리 뒤) 231,036행 | G1 GPT 행 75,447 | 라벨별 {'gpt-5.6-luna': 18874, 'gpt-5.6-terra': 15697, 'gpt-5.6-sol': 14720, 'gpt-5.5': 14315, 'gpt-6-astra': 11841} | 뺀 GPT 행 42 {'gpt-5.6-terra': 22, 'gpt-5.6-luna': 20} | 가중치 최소 0.799 / 최대 1.274
+[점검] 맞음: G1 행 수 75,447, 라벨별 수, 뺀 GPT 행 42 (설계 3.2절)
+[점검] 맞음: G1 가중치 최소 0.799 / 최대 1.274
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 43.08it/s]
+작은 풀 720행, 작은 DeBERTa config /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base, 시작 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/input/deb-init/smk_init.pt
+
+######## A (H2, 즉시 멈춤): v12h2_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_g1_val_points": 3, "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "smka", "deb_g1_file": "ntl_deb_smka_g1.pt", "deb_stage1_init": "smk_init.pt"} | NTL_STOP_AT 1
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+v12-H2: GPT 라벨 ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra'] (LABELS 열 [0, 1, 2, 3, 4]) | train GPT 행 750개 | 파일 태그 smka | G1 ntl_deb_smka_g1.pt | G2 배치 seed 42
+GPT 헤드 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/input/deb-init/smk_init.pt (md5 ba18ba54a14c6f8297d47fe8dae064d2)
+v12-H2 0스텝 점검 (train GPT 750행): 18-way 로짓의 GPT 5열 vs 5-way 로짓 최대 절대 차이 0.000001 (허용 0.05) -> 통과 | 시작 가중치의 5-way 정확도 0.2000, BA 0.2000
+Stage G1: 출처의 프롬프트 id가 train prompt_id와 같은 GPT 풀 행 0개를 뺍니다 {}
+Stage G1 데이터: 200행 | 라벨별 gpt-5.5 40, gpt-5.6-luna 40, gpt-5.6-sol 40, gpt-5.6-terra 40, gpt-6-astra 40 | 행 가중치(라벨 균형) 최소 1.000 / 최대 1.000 / 평균 1.000
+[deb-g1] 행 200개 | 스텝 13 (epoch 1, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g1] val 0/13: loss 1.7788, BA 0.2000 (train loss 0.000) | 0.1분
+[deb-g1] NTL_STOP_AT 도달: 0/13 스텝에서 체크포인트를 저장하고 멈춤 | 0.1분
+SystemExit (cell 8): Stage G1이 끝나지 않았습니다. 체크포인트(ntl_deb_smka_g1_ckpt.pt)에서 이어 하세요.
+######## A (H2, 즉시 멈춤) 끝: 종료 코드 3, 49초
+[점검] 맞음: A G1 체크포인트 저장 후 멈춤
+[점검] 맞음: A 0스텝 점검 통과, GPT 750행 (('750', '0.000001'))
+[점검] 맞음: A 시작 가중치 경로·md5 출력
+A G1 학습 줄 ('200', '13', '1', '1e-05', '0.0002', '42'), G1 데이터 200행
+[점검] 맞음: A G1 행 = GPT 풀 행, 스텝 = ceil(ceil(행/8)/2), warmup = int(스텝 x 0.05), lr 1e-5 / 2e-4, 배치 seed 42
+[점검] 맞음: A G1 0스텝 검증 기록
+
+######## B (H2, 체크포인트에서 이어 하기): v12h2_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_g1_val_points": 3, "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "smka", "deb_g1_file": "ntl_deb_smka_g1.pt", "deb_stage1_init": "smk_init.pt"}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+v12-H2: GPT 라벨 ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra'] (LABELS 열 [0, 1, 2, 3, 4]) | train GPT 행 750개 | 파일 태그 smka | G1 ntl_deb_smka_g1.pt | G2 배치 seed 42
+GPT 헤드 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/input/deb-init/smk_init.pt (md5 ba18ba54a14c6f8297d47fe8dae064d2)
+v12-H2 0스텝 점검 (train GPT 750행): 18-way 로짓의 GPT 5열 vs 5-way 로짓 최대 절대 차이 0.000001 (허용 0.05) -> 통과 | 시작 가중치의 5-way 정확도 0.2000, BA 0.2000
+Stage G1: 출처의 프롬프트 id가 train prompt_id와 같은 GPT 풀 행 0개를 뺍니다 {}
+Stage G1 데이터: 200행 | 라벨별 gpt-5.5 40, gpt-5.6-luna 40, gpt-5.6-sol 40, gpt-5.6-terra 40, gpt-6-astra 40 | 행 가중치(라벨 균형) 최소 1.000 / 최대 1.000 / 평균 1.000
+[deb-g1] 행 200개 | 스텝 13 (epoch 1, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g1] 체크포인트에서 이어 하기: 0/13 스텝 (epoch 0, 마이크로 배치 0부터), loss 0.000
+[deb-g1] val 0/13: loss 1.7788, BA 0.2000 (train loss 0.000) | 0.1분
+[deb-g1] 1/13 loss 1.955 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 2/13 loss 1.947 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 3/13 loss 1.936 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 4/13 loss 1.925 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] val 4/13: loss 1.7741, BA 0.2000 (train loss 1.925) | 0.1분
+[deb-g1] 5/13 loss 1.915 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 6/13 loss 1.904 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 7/13 loss 1.908 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 8/13 loss 1.905 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] val 8/13: loss 1.7713, BA 0.2000 (train loss 1.905) | 0.2분
+[deb-g1] 9/13 loss 1.899 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 10/13 loss 1.900 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 11/13 loss 1.896 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 12/13 loss 1.895 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] val 12/13: loss 1.7703, BA 0.2013 (train loss 1.895) | 0.3분
+[deb-g1] 13/13 loss 1.890 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] val 13/13: loss 1.7703, BA 0.2013 (train loss 1.890) | 0.4분
+[deb-g1] 완료: 13스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.4분
+G2 시작 모델의 train GPT 750행 5-way 정확도 0.2013, BA 0.2013 (학습에 쓴 행이라 참고만) | 1.1분
+[deb-g2-fold0] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold0] val 0/38: loss 1.7576, BA 0.2200 (train loss 0.000) | 0.0분
+[deb-g2-fold0] 3/38 loss 1.628 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 6/38 loss 1.655 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 9/38 loss 1.658 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 12/38 loss 1.675 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 15/38 loss 1.697 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 18/38 loss 1.725 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] val 19/38: loss 1.7420, BA 0.2200 (train loss 1.724) | 0.1분
+[deb-g2-fold0] 21/38 loss 1.721 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 24/38 loss 1.735 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 27/38 loss 1.733 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 30/38 loss 1.729 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 33/38 loss 1.734 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 36/38 loss 1.744 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] val 38/38: loss 1.7372, BA 0.2200 (train loss 1.736) | 0.3분
+[deb-g2-fold0] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 0: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2200 | 1.4분
+[deb-g2-fold1] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold1] val 0/38: loss 1.7880, BA 0.1867 (train loss 0.000) | 0.0분
+[deb-g2-fold1] 3/38 loss 1.920 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 6/38 loss 1.909 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 9/38 loss 1.889 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 12/38 loss 1.864 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 15/38 loss 1.854 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 18/38 loss 1.854 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] val 19/38: loss 1.7689, BA 0.1933 (train loss 1.842) | 0.1분
+[deb-g2-fold1] 21/38 loss 1.831 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 24/38 loss 1.821 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 27/38 loss 1.819 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 30/38 loss 1.810 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 33/38 loss 1.812 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 36/38 loss 1.796 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] val 38/38: loss 1.7645, BA 0.1867 (train loss 1.795) | 0.3분
+[deb-g2-fold1] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 1: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.1867 | 1.7분
+[deb-g2-fold2] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold2] val 0/38: loss 1.7686, BA 0.1933 (train loss 0.000) | 0.0분
+[deb-g2-fold2] 3/38 loss 1.872 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 6/38 loss 1.863 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 9/38 loss 1.844 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 12/38 loss 1.838 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 15/38 loss 1.837 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 18/38 loss 1.836 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] val 19/38: loss 1.7524, BA 0.2000 (train loss 1.826) | 0.1분
+[deb-g2-fold2] 21/38 loss 1.816 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 24/38 loss 1.824 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 27/38 loss 1.809 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 30/38 loss 1.812 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 33/38 loss 1.802 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 36/38 loss 1.790 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] val 38/38: loss 1.7482, BA 0.2000 (train loss 1.798) | 0.3분
+[deb-g2-fold2] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 2: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2000 | 2.0분
+[deb-g2-fold3] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold3] val 0/38: loss 1.7690, BA 0.2267 (train loss 0.000) | 0.0분
+[deb-g2-fold3] 3/38 loss 1.952 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 6/38 loss 1.937 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 9/38 loss 1.908 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 12/38 loss 1.893 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 15/38 loss 1.887 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 18/38 loss 1.883 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] val 19/38: loss 1.7515, BA 0.2133 (train loss 1.880) | 0.1분
+[deb-g2-fold3] 21/38 loss 1.864 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 24/38 loss 1.850 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 27/38 loss 1.832 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 30/38 loss 1.829 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 33/38 loss 1.824 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 36/38 loss 1.824 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] val 38/38: loss 1.7472, BA 0.2133 (train loss 1.816) | 0.3분
+[deb-g2-fold3] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 3: 학습 GPT 행 600개, 예측 행 539개(GPT 150개) | GPT 5-way BA 0.2133 | 2.3분
+[deb-g2-fold4] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold4] val 0/38: loss 1.7689, BA 0.1800 (train loss 0.000) | 0.0분
+[deb-g2-fold4] 3/38 loss 1.919 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 6/38 loss 1.891 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 9/38 loss 1.862 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 12/38 loss 1.847 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 15/38 loss 1.842 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 18/38 loss 1.850 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] val 19/38: loss 1.7526, BA 0.1800 (train loss 1.841) | 0.1분
+[deb-g2-fold4] 21/38 loss 1.822 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 24/38 loss 1.824 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 27/38 loss 1.824 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 30/38 loss 1.832 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 33/38 loss 1.831 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 36/38 loss 1.809 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] val 38/38: loss 1.7481, BA 0.2000 (train loss 1.795) | 0.3분
+[deb-g2-fold4] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 4: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2000 | 2.6분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work/ntl_deb_smka_oof.npz (oof (2699, 5))
+[deb-g2-full] 행 750개 | 스텝 47 (epoch 1, 실효 배치 16) | warmup 4 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-full] 4/47 loss 1.292 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 8/47 loss 1.360 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 12/47 loss 1.434 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 16/47 loss 1.481 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 20/47 loss 1.512 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 24/47 loss 1.548 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 28/47 loss 1.570 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 32/47 loss 1.609 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 36/47 loss 1.628 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 40/47 loss 1.659 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 44/47 loss 1.673 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 완료: 47스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work/ntl_deb_smka_full.pt, /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work/ntl_deb_smka_test.npy (test (3, 5))
+GPT 헤드 OOF (정답 GPT 750행): 5-way 정확도 0.2040, BA 0.2040 | OOF (2699, 5) | test (3, 5) | 2.9분
+== DEB RUN DONE == 2.9분
+######## B (H2, 체크포인트에서 이어 하기) 끝: 종료 코드 0, 179초
+[점검] 맞음: B 이어 해서 끝까지
+[점검] 맞음: B 파일 (G1·전체·OOF·test·곡선, 체크포인트는 지워짐)
+[점검] 맞음: B OOF 키 ['cols', 'fold', 'ids', 'oof', 'y'], 모양 (2699, 5) float32, cols, ids, y, fold(= Kaggle 분할)
+[점검] 맞음: B OOF 모든 행(GPT가 아닌 행 포함)에 값이 있음
+[점검] 맞음: B test 모양 (3, 5) (기대 (3, 5))
+[점검] 맞음: 저장 cfg에 deb_gpt_head / deb_stage1_init / G1 설정, labels = GPT 5, 헤드 [5 x hidden]
+[점검] 맞음: G1이 헤드를 바꿈 (시작 헤드 GPT 5행과 최대 차이 0.00146)
+[점검] 맞음: B G2 fold별 학습 GPT 행 / 예측 행 / fold GPT 행 = [('0', '600', '540', '150'), ('1', '600', '540', '150'), ('2', '600', '540', '150'), ('3', '600', '539', '150'), ('4', '600', '540', '150')]
+[점검] 맞음: B G2 학습 줄 행 수, 배치 seed 42
+[점검] 틀림: B fold 분할 = Kaggle 커널
+
+######## C (S43): v12h2s43_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_g1_val_points": 3, "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_g2_seed": 43, "deb_file_tag": "smks", "deb_skip_full": true, "deb_g1_must_exist": true, "deb_g1_file": "ntl_deb_smka_g1.pt", "deb_stage1_init": "smk_init.pt"}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+v12-H2: GPT 라벨 ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra'] (LABELS 열 [0, 1, 2, 3, 4]) | train GPT 행 750개 | 파일 태그 smks | G1 ntl_deb_smka_g1.pt | G2 배치 seed 43
+저장된 G1 가중치를 사용합니다(G1 건너뜀): /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work/ntl_deb_smka_g1.pt (md5 41efdd8ddea19c36439c9e37c79950e7)
+G2 시작 모델의 train GPT 750행 5-way 정확도 0.2013, BA 0.2013 (학습에 쓴 행이라 참고만) | 0.6분
+[deb-g2-fold0] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-g2-fold0] val 0/38: loss 1.7576, BA 0.2200 (train loss 0.000) | 0.0분
+[deb-g2-fold0] 3/38 loss 1.693 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 6/38 loss 1.703 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 9/38 loss 1.718 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 12/38 loss 1.728 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 15/38 loss 1.742 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 18/38 loss 1.744 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] val 19/38: loss 1.7372, BA 0.2200 (train loss 1.738) | 0.1분
+[deb-g2-fold0] 21/38 loss 1.746 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 24/38 loss 1.741 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 27/38 loss 1.757 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 30/38 loss 1.761 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 33/38 loss 1.759 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 36/38 loss 1.757 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] val 38/38: loss 1.7326, BA 0.2133 (train loss 1.743) | 0.2분
+[deb-g2-fold0] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.2분
+fold 0: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2133 | 0.9분
+[deb-g2-fold1] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-g2-fold1] val 0/38: loss 1.7880, BA 0.1867 (train loss 0.000) | 0.0분
+[deb-g2-fold1] 3/38 loss 1.629 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 6/38 loss 1.652 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 9/38 loss 1.667 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 12/38 loss 1.688 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 15/38 loss 1.695 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 18/38 loss 1.676 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] val 19/38: loss 1.7687, BA 0.1933 (train loss 1.682) | 0.1분
+[deb-g2-fold1] 21/38 loss 1.692 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 24/38 loss 1.698 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 27/38 loss 1.717 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 30/38 loss 1.731 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 33/38 loss 1.743 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 36/38 loss 1.748 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] val 38/38: loss 1.7646, BA 0.1867 (train loss 1.742) | 0.3분
+[deb-g2-fold1] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 1: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.1867 | 1.2분
+[deb-g2-fold2] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-g2-fold2] val 0/38: loss 1.7686, BA 0.1933 (train loss 0.000) | 0.0분
+[deb-g2-fold2] 3/38 loss 1.607 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 6/38 loss 1.628 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 9/38 loss 1.638 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 12/38 loss 1.657 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 15/38 loss 1.691 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 18/38 loss 1.694 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] val 19/38: loss 1.7495, BA 0.2000 (train loss 1.698) | 0.1분
+[deb-g2-fold2] 21/38 loss 1.716 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 24/38 loss 1.729 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 27/38 loss 1.737 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 30/38 loss 1.725 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 33/38 loss 1.729 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 36/38 loss 1.728 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] val 38/38: loss 1.7452, BA 0.2000 (train loss 1.721) | 0.3분
+[deb-g2-fold2] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 2: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2000 | 1.6분
+[deb-g2-fold3] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-g2-fold3] val 0/38: loss 1.7690, BA 0.2267 (train loss 0.000) | 0.0분
+[deb-g2-fold3] 3/38 loss 1.790 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 6/38 loss 1.790 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 9/38 loss 1.793 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 12/38 loss 1.811 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 15/38 loss 1.807 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 18/38 loss 1.792 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] val 19/38: loss 1.7493, BA 0.2133 (train loss 1.786) | 0.1분
+[deb-g2-fold3] 21/38 loss 1.791 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 24/38 loss 1.782 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 27/38 loss 1.780 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 30/38 loss 1.783 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 33/38 loss 1.768 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 36/38 loss 1.757 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] val 38/38: loss 1.7454, BA 0.2133 (train loss 1.746) | 0.3분
+[deb-g2-fold3] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 3: 학습 GPT 행 600개, 예측 행 539개(GPT 150개) | GPT 5-way BA 0.2133 | 1.9분
+[deb-g2-fold4] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-g2-fold4] val 0/38: loss 1.7689, BA 0.1800 (train loss 0.000) | 0.0분
+[deb-g2-fold4] 3/38 loss 1.887 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 6/38 loss 1.874 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 9/38 loss 1.869 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 12/38 loss 1.862 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 15/38 loss 1.841 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 18/38 loss 1.836 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] val 19/38: loss 1.7513, BA 0.1867 (train loss 1.837) | 0.1분
+[deb-g2-fold4] 21/38 loss 1.852 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 24/38 loss 1.848 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 27/38 loss 1.831 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 30/38 loss 1.829 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 33/38 loss 1.822 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 36/38 loss 1.797 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] val 38/38: loss 1.7467, BA 0.2000 (train loss 1.787) | 0.3분
+[deb-g2-fold4] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 4: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2000 | 2.2분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work/ntl_deb_smks_oof.npz (oof (2699, 5))
+deb_skip_full: 전체 학습 모델을 건너뜁니다(테스트 로짓 없음).
+GPT 헤드 OOF (정답 GPT 750행): 5-way 정확도 0.2027, BA 0.2027 | OOF (2699, 5) | test 없음 (deb_skip_full) | 2.2분
+== DEB RUN DONE == 2.2분
+######## C (S43) 끝: 종료 코드 0, 136초
+[점검] 맞음: C 끝까지, G1 건너뜀, 전체 학습 건너뜀
+[점검] 맞음: C G2 배치 seed 43
+[점검] 맞음: C의 G2 시작 모델 = B의 G2 시작 모델 (('0.2013', '0.2013') / ('0.2013', '0.2013'))
+[점검] 맞음: C 파일 (OOF만, B와 다른 값)
+
+######## D (C1): v12h2c1_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_g1_val_points": 3, "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_g1_skip": true, "deb_file_tag": "smkc", "deb_skip_full": true, "deb_g1_file": "ntl_deb_smka_g1.pt", "deb_stage1_init": "smk_init.pt"}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+v12-H2: GPT 라벨 ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra'] (LABELS 열 [0, 1, 2, 3, 4]) | train GPT 행 750개 | 파일 태그 smkc | G1 건너뜀(C1) | G2 배치 seed 42
+GPT 헤드 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/input/deb-init/smk_init.pt (md5 ba18ba54a14c6f8297d47fe8dae064d2)
+v12-H2 0스텝 점검 (train GPT 750행): 18-way 로짓의 GPT 5열 vs 5-way 로짓 최대 절대 차이 0.000001 (허용 0.05) -> 통과 | 시작 가중치의 5-way 정확도 0.2000, BA 0.2000
+v12-H2 C1: G1 없이 시작 가중치의 헤드를 잘라 바로 G2를 합니다.
+G2 시작 모델의 train GPT 750행 5-way 정확도 0.2000, BA 0.2000 (학습에 쓴 행이라 참고만) | 0.7분
+[deb-g2-fold0] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold0] val 0/38: loss 1.7662, BA 0.2200 (train loss 0.000) | 0.0분
+[deb-g2-fold0] 3/38 loss 1.583 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 6/38 loss 1.609 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 9/38 loss 1.620 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 12/38 loss 1.640 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 15/38 loss 1.665 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 18/38 loss 1.693 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] val 19/38: loss 1.7495, BA 0.2200 (train loss 1.693) | 0.1분
+[deb-g2-fold0] 21/38 loss 1.695 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 24/38 loss 1.713 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 27/38 loss 1.718 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 30/38 loss 1.715 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 33/38 loss 1.723 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 36/38 loss 1.736 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] val 38/38: loss 1.7445, BA 0.2200 (train loss 1.728) | 0.2분
+[deb-g2-fold0] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.2분
+fold 0: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2200 | 1.0분
+[deb-g2-fold1] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold1] val 0/38: loss 1.7967, BA 0.1933 (train loss 0.000) | 0.0분
+[deb-g2-fold1] 3/38 loss 1.931 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 6/38 loss 1.916 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 9/38 loss 1.899 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 12/38 loss 1.876 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 15/38 loss 1.869 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 18/38 loss 1.870 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] val 19/38: loss 1.7766, BA 0.2000 (train loss 1.856) | 0.1분
+[deb-g2-fold1] 21/38 loss 1.845 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 24/38 loss 1.836 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 27/38 loss 1.832 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 30/38 loss 1.827 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 33/38 loss 1.827 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 36/38 loss 1.815 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] val 38/38: loss 1.7719, BA 0.1933 (train loss 1.812) | 0.3분
+[deb-g2-fold1] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 1: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.1933 | 1.3분
+[deb-g2-fold2] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold2] val 0/38: loss 1.7768, BA 0.1800 (train loss 0.000) | 0.0분
+[deb-g2-fold2] 3/38 loss 1.886 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 6/38 loss 1.871 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 9/38 loss 1.853 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 12/38 loss 1.845 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 15/38 loss 1.844 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 18/38 loss 1.843 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] val 19/38: loss 1.7598, BA 0.2000 (train loss 1.832) | 0.1분
+[deb-g2-fold2] 21/38 loss 1.824 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 24/38 loss 1.829 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 27/38 loss 1.818 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 30/38 loss 1.826 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 33/38 loss 1.814 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 36/38 loss 1.802 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] val 38/38: loss 1.7554, BA 0.2000 (train loss 1.809) | 0.3분
+[deb-g2-fold2] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 2: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2000 | 1.6분
+[deb-g2-fold3] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold3] val 0/38: loss 1.7771, BA 0.2200 (train loss 0.000) | 0.0분
+[deb-g2-fold3] 3/38 loss 1.944 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 6/38 loss 1.925 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 9/38 loss 1.896 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 12/38 loss 1.882 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 15/38 loss 1.872 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 18/38 loss 1.875 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] val 19/38: loss 1.7588, BA 0.2200 (train loss 1.868) | 0.1분
+[deb-g2-fold3] 21/38 loss 1.852 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 24/38 loss 1.842 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 27/38 loss 1.830 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 30/38 loss 1.827 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 33/38 loss 1.818 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 36/38 loss 1.818 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] val 38/38: loss 1.7544, BA 0.2200 (train loss 1.810) | 0.3분
+[deb-g2-fold3] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 3: 학습 GPT 행 600개, 예측 행 539개(GPT 150개) | GPT 5-way BA 0.2200 | 1.9분
+[deb-g2-fold4] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold4] val 0/38: loss 1.7772, BA 0.1867 (train loss 0.000) | 0.0분
+[deb-g2-fold4] 3/38 loss 1.898 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 6/38 loss 1.874 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 9/38 loss 1.845 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 12/38 loss 1.837 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 15/38 loss 1.838 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 18/38 loss 1.848 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] val 19/38: loss 1.7602, BA 0.1800 (train loss 1.841) | 0.1분
+[deb-g2-fold4] 21/38 loss 1.823 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 24/38 loss 1.833 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 27/38 loss 1.832 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 30/38 loss 1.842 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 33/38 loss 1.840 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 36/38 loss 1.814 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] val 38/38: loss 1.7557, BA 0.1800 (train loss 1.798) | 0.3분
+[deb-g2-fold4] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 4: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.1800 | 2.2분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work/ntl_deb_smkc_oof.npz (oof (2699, 5))
+deb_skip_full: 전체 학습 모델을 건너뜁니다(테스트 로짓 없음).
+GPT 헤드 OOF (정답 GPT 750행): 5-way 정확도 0.2027, BA 0.2027 | OOF (2699, 5) | test 없음 (deb_skip_full) | 2.2분
+== DEB RUN DONE == 2.2분
+######## D (C1) 끝: 종료 코드 0, 137초
+[점검] 맞음: D 끝까지, 0스텝 점검 뒤 G1 없이 G2
+[점검] 맞음: D 파일 (OOF만, G1 파일을 만들거나 덮지 않음)
+
+######## E (S43, G1 파일 없음): v12h2s43_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_g1_val_points": 3, "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_g2_seed": 43, "deb_file_tag": "smke", "deb_skip_full": true, "deb_g1_must_exist": true, "deb_g1_file": "ntl_deb_nothere_g1.pt", "deb_stage1_init": "smk_init.pt"}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+v12-H2: GPT 라벨 ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra'] (LABELS 열 [0, 1, 2, 3, 4]) | train GPT 행 750개 | 파일 태그 smke | G1 ntl_deb_nothere_g1.pt | G2 배치 seed 43
+AssertionError (cell 8): G1 결과 ntl_deb_nothere_g1.pt가 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/input 아래나 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work에 없습니다(deb_g1_must_exist).
+######## E (S43, G1 파일 없음) 끝: 종료 코드 4, 38초
+[점검] 맞음: E G1 결과가 없으면 멈춤 (G1을 다시 학습하지 않음)
+
+점검 23/24 맞음, 560초
+== SMOKE 실패 ==
+	Command being timed: "bash -c set -e; OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 out/v11/H4/smoke/venv/bin/python -I analysis_v12/H2_gpt_head/smoke_cpu.py"
+	User time (seconds): 520.87
+	System time (seconds): 44.21
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:21.58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1710372
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 24226288
+	Voluntary context switches: 5644
+	Involuntary context switches: 30335
+	Swaps: 0
+	File system inputs: 400
+	File system outputs: 202848
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+===== expq v12_h2_smoke_cpu_r2 시작 2026-11-30 14:15:45 =====
+풀(정리 뒤) 231,036행 | G1 GPT 행 75,447 | 라벨별 {'gpt-5.6-luna': 18874, 'gpt-5.6-terra': 15697, 'gpt-5.6-sol': 14720, 'gpt-5.5': 14315, 'gpt-6-astra': 11841} | 뺀 GPT 행 42 {'gpt-5.6-terra': 22, 'gpt-5.6-luna': 20} | 가중치 최소 0.799 / 최대 1.274
+[점검] 맞음: G1 행 수 75,447, 라벨별 수, 뺀 GPT 행 42 (설계 3.2절)
+[점검] 맞음: G1 가중치 최소 0.799 / 최대 1.274
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 167.42it/s]
+작은 풀 720행, 작은 DeBERTa config /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base, 시작 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/input/deb-init/smk_init.pt
+
+######## A (H2, 즉시 멈춤): v12h2_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_g1_val_points": 3, "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "smka", "deb_g1_file": "ntl_deb_smka_g1.pt", "deb_stage1_init": "smk_init.pt"} | NTL_STOP_AT 1
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+v12-H2: GPT 라벨 ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra'] (LABELS 열 [0, 1, 2, 3, 4]) | train GPT 행 750개 | 파일 태그 smka | G1 ntl_deb_smka_g1.pt | G2 배치 seed 42
+GPT 헤드 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/input/deb-init/smk_init.pt (md5 ba18ba54a14c6f8297d47fe8dae064d2)
+v12-H2 0스텝 점검 (train GPT 750행): 18-way 로짓의 GPT 5열 vs 5-way 로짓 최대 절대 차이 0.000001 (허용 0.05) -> 통과 | 시작 가중치의 5-way 정확도 0.2000, BA 0.2000
+Stage G1: 출처의 프롬프트 id가 train prompt_id와 같은 GPT 풀 행 0개를 뺍니다 {}
+Stage G1 데이터: 200행 | 라벨별 gpt-5.5 40, gpt-5.6-luna 40, gpt-5.6-sol 40, gpt-5.6-terra 40, gpt-6-astra 40 | 행 가중치(라벨 균형) 최소 1.000 / 최대 1.000 / 평균 1.000
+[deb-g1] 행 200개 | 스텝 13 (epoch 1, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g1] val 0/13: loss 1.7788, BA 0.2000 (train loss 0.000) | 0.1분
+[deb-g1] NTL_STOP_AT 도달: 0/13 스텝에서 체크포인트를 저장하고 멈춤 | 0.1분
+SystemExit (cell 8): Stage G1이 끝나지 않았습니다. 체크포인트(ntl_deb_smka_g1_ckpt.pt)에서 이어 하세요.
+######## A (H2, 즉시 멈춤) 끝: 종료 코드 3, 49초
+[점검] 맞음: A G1 체크포인트 저장 후 멈춤
+[점검] 맞음: A 0스텝 점검 통과, GPT 750행 (('750', '0.000001'))
+[점검] 맞음: A 시작 가중치 경로·md5 출력
+A G1 학습 줄 ('200', '13', '1', '1e-05', '0.0002', '42'), G1 데이터 200행
+[점검] 맞음: A G1 행 = GPT 풀 행, 스텝 = ceil(ceil(행/8)/2), warmup = int(스텝 x 0.05), lr 1e-5 / 2e-4, 배치 seed 42
+[점검] 맞음: A G1 0스텝 검증 기록
+
+######## B (H2, 체크포인트에서 이어 하기): v12h2_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_g1_val_points": 3, "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "smka", "deb_g1_file": "ntl_deb_smka_g1.pt", "deb_stage1_init": "smk_init.pt"}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+v12-H2: GPT 라벨 ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra'] (LABELS 열 [0, 1, 2, 3, 4]) | train GPT 행 750개 | 파일 태그 smka | G1 ntl_deb_smka_g1.pt | G2 배치 seed 42
+GPT 헤드 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/input/deb-init/smk_init.pt (md5 ba18ba54a14c6f8297d47fe8dae064d2)
+v12-H2 0스텝 점검 (train GPT 750행): 18-way 로짓의 GPT 5열 vs 5-way 로짓 최대 절대 차이 0.000001 (허용 0.05) -> 통과 | 시작 가중치의 5-way 정확도 0.2000, BA 0.2000
+Stage G1: 출처의 프롬프트 id가 train prompt_id와 같은 GPT 풀 행 0개를 뺍니다 {}
+Stage G1 데이터: 200행 | 라벨별 gpt-5.5 40, gpt-5.6-luna 40, gpt-5.6-sol 40, gpt-5.6-terra 40, gpt-6-astra 40 | 행 가중치(라벨 균형) 최소 1.000 / 최대 1.000 / 평균 1.000
+[deb-g1] 행 200개 | 스텝 13 (epoch 1, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g1] 체크포인트에서 이어 하기: 0/13 스텝 (epoch 0, 마이크로 배치 0부터), loss 0.000
+[deb-g1] val 0/13: loss 1.7788, BA 0.2000 (train loss 0.000) | 0.1분
+[deb-g1] 1/13 loss 2.016 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 2/13 loss 2.006 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 3/13 loss 1.992 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 4/13 loss 1.981 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] val 4/13: loss 1.7740, BA 0.2000 (train loss 1.981) | 0.1분
+[deb-g1] 5/13 loss 1.971 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 6/13 loss 1.961 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 7/13 loss 1.962 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 8/13 loss 1.959 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] val 8/13: loss 1.7712, BA 0.2000 (train loss 1.959) | 0.2분
+[deb-g1] 9/13 loss 1.957 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 10/13 loss 1.956 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 11/13 loss 1.948 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] 12/13 loss 1.945 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] val 12/13: loss 1.7703, BA 0.2000 (train loss 1.945) | 0.3분
+[deb-g1] 13/13 loss 1.939 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-g1] val 13/13: loss 1.7702, BA 0.2000 (train loss 1.939) | 0.4분
+[deb-g1] 완료: 13스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.4분
+G2 시작 모델의 train GPT 750행 5-way 정확도 0.2000, BA 0.2000 (학습에 쓴 행이라 참고만) | 1.1분
+[deb-g2-fold0] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold0] val 0/38: loss 1.7576, BA 0.2200 (train loss 0.000) | 0.0분
+[deb-g2-fold0] 3/38 loss 1.690 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 6/38 loss 1.706 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 9/38 loss 1.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 12/38 loss 1.722 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 15/38 loss 1.736 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 18/38 loss 1.758 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] val 19/38: loss 1.7423, BA 0.2200 (train loss 1.754) | 0.1분
+[deb-g2-fold0] 21/38 loss 1.749 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 24/38 loss 1.767 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 27/38 loss 1.762 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 30/38 loss 1.756 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 33/38 loss 1.761 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 36/38 loss 1.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] val 38/38: loss 1.7375, BA 0.2200 (train loss 1.761) | 0.3분
+[deb-g2-fold0] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 0: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2200 | 1.4분
+[deb-g2-fold1] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold1] val 0/38: loss 1.7880, BA 0.1867 (train loss 0.000) | 0.0분
+[deb-g2-fold1] 3/38 loss 1.852 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 6/38 loss 1.846 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 9/38 loss 1.828 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 12/38 loss 1.818 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 15/38 loss 1.812 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 18/38 loss 1.815 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] val 19/38: loss 1.7690, BA 0.1933 (train loss 1.805) | 0.1분
+[deb-g2-fold1] 21/38 loss 1.795 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 24/38 loss 1.783 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 27/38 loss 1.781 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 30/38 loss 1.779 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 33/38 loss 1.779 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 36/38 loss 1.775 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] val 38/38: loss 1.7645, BA 0.1867 (train loss 1.771) | 0.3분
+[deb-g2-fold1] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 1: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.1867 | 1.7분
+[deb-g2-fold2] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold2] val 0/38: loss 1.7686, BA 0.1867 (train loss 0.000) | 0.0분
+[deb-g2-fold2] 3/38 loss 1.880 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 6/38 loss 1.865 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 9/38 loss 1.846 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 12/38 loss 1.839 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 15/38 loss 1.837 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 18/38 loss 1.831 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] val 19/38: loss 1.7524, BA 0.2000 (train loss 1.819) | 0.1분
+[deb-g2-fold2] 21/38 loss 1.812 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 24/38 loss 1.826 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 27/38 loss 1.814 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 30/38 loss 1.815 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 33/38 loss 1.810 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 36/38 loss 1.797 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] val 38/38: loss 1.7483, BA 0.2000 (train loss 1.807) | 0.3분
+[deb-g2-fold2] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 2: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2000 | 2.0분
+[deb-g2-fold3] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold3] val 0/38: loss 1.7690, BA 0.2267 (train loss 0.000) | 0.0분
+[deb-g2-fold3] 3/38 loss 1.995 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 6/38 loss 1.970 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 9/38 loss 1.938 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 12/38 loss 1.923 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 15/38 loss 1.913 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 18/38 loss 1.905 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] val 19/38: loss 1.7520, BA 0.2267 (train loss 1.897) | 0.2분
+[deb-g2-fold3] 21/38 loss 1.878 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 24/38 loss 1.865 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 27/38 loss 1.846 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 30/38 loss 1.838 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 33/38 loss 1.827 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 36/38 loss 1.826 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] val 38/38: loss 1.7477, BA 0.2133 (train loss 1.819) | 0.3분
+[deb-g2-fold3] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 3: 학습 GPT 행 600개, 예측 행 539개(GPT 150개) | GPT 5-way BA 0.2133 | 2.4분
+[deb-g2-fold4] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold4] val 0/38: loss 1.7689, BA 0.1800 (train loss 0.000) | 0.0분
+[deb-g2-fold4] 3/38 loss 1.877 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 6/38 loss 1.859 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 9/38 loss 1.834 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 12/38 loss 1.826 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 15/38 loss 1.821 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 18/38 loss 1.828 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] val 19/38: loss 1.7530, BA 0.1800 (train loss 1.819) | 0.2분
+[deb-g2-fold4] 21/38 loss 1.810 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 24/38 loss 1.821 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 27/38 loss 1.829 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 30/38 loss 1.837 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 33/38 loss 1.834 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 36/38 loss 1.815 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] val 38/38: loss 1.7487, BA 0.1867 (train loss 1.802) | 0.3분
+[deb-g2-fold4] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 4: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.1867 | 2.7분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work/ntl_deb_smka_oof.npz (oof (2699, 5))
+[deb-g2-full] 행 750개 | 스텝 47 (epoch 1, 실효 배치 16) | warmup 4 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-full] 4/47 loss 1.443 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 8/47 loss 1.486 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 12/47 loss 1.534 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 16/47 loss 1.571 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 20/47 loss 1.589 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 24/47 loss 1.615 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 28/47 loss 1.629 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 32/47 loss 1.658 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 36/47 loss 1.675 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 40/47 loss 1.699 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 44/47 loss 1.708 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-full] 완료: 47스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work/ntl_deb_smka_full.pt, /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work/ntl_deb_smka_test.npy (test (3, 5))
+GPT 헤드 OOF (정답 GPT 750행): 5-way 정확도 0.2013, BA 0.2013 | OOF (2699, 5) | test (3, 5) | 3.0분
+== DEB RUN DONE == 3.0분
+######## B (H2, 체크포인트에서 이어 하기) 끝: 종료 코드 0, 183초
+[점검] 맞음: B 이어 해서 끝까지
+[점검] 맞음: B 파일 (G1·전체·OOF·test·곡선, 체크포인트는 지워짐)
+[점검] 맞음: B OOF 키 ['cols', 'fold', 'ids', 'oof', 'y'], 모양 (2699, 5) float32, cols, ids, y, fold(= Kaggle 분할)
+[점검] 맞음: B OOF 모든 행(GPT가 아닌 행 포함)에 값이 있음
+[점검] 맞음: B test 모양 (3, 5) (기대 (3, 5))
+[점검] 맞음: 저장 cfg에 deb_gpt_head / deb_stage1_init / G1 설정, labels = GPT 5, 헤드 [5 x hidden]
+[점검] 맞음: G1이 헤드를 바꿈 (시작 헤드 GPT 5행과 최대 차이 0.00146)
+[점검] 맞음: B G2 fold별 학습 GPT 행 / 예측 행 / fold GPT 행 = [('0', '600', '540', '150'), ('1', '600', '540', '150'), ('2', '600', '540', '150'), ('3', '600', '539', '150'), ('4', '600', '540', '150')]
+[점검] 맞음: B G2 학습 줄 행 수, 배치 seed 42
+[점검] 맞음: B fold 분할 = Kaggle 커널 (oof_v4 분할로 바꾼 뒤 KFold BA 0.3145, OOF fold는 위에서 확인)
+
+######## C (S43): v12h2s43_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_g1_val_points": 3, "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_g2_seed": 43, "deb_file_tag": "smks", "deb_skip_full": true, "deb_g1_must_exist": true, "deb_g1_file": "ntl_deb_smka_g1.pt", "deb_stage1_init": "smk_init.pt"}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+v12-H2: GPT 라벨 ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra'] (LABELS 열 [0, 1, 2, 3, 4]) | train GPT 행 750개 | 파일 태그 smks | G1 ntl_deb_smka_g1.pt | G2 배치 seed 43
+저장된 G1 가중치를 사용합니다(G1 건너뜀): /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work/ntl_deb_smka_g1.pt (md5 7497f71c247f7b7192075e352a943f8b)
+G2 시작 모델의 train GPT 750행 5-way 정확도 0.2000, BA 0.2000 (학습에 쓴 행이라 참고만) | 0.6분
+[deb-g2-fold0] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-g2-fold0] val 0/38: loss 1.7576, BA 0.2200 (train loss 0.000) | 0.0분
+[deb-g2-fold0] 3/38 loss 1.534 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 6/38 loss 1.557 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 9/38 loss 1.598 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 12/38 loss 1.619 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 15/38 loss 1.645 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 18/38 loss 1.651 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] val 19/38: loss 1.7372, BA 0.2200 (train loss 1.655) | 0.1분
+[deb-g2-fold0] 21/38 loss 1.667 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 24/38 loss 1.670 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 27/38 loss 1.689 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 30/38 loss 1.695 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 33/38 loss 1.697 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 36/38 loss 1.706 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] val 38/38: loss 1.7327, BA 0.2133 (train loss 1.695) | 0.2분
+[deb-g2-fold0] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.2분
+fold 0: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2133 | 0.9분
+[deb-g2-fold1] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-g2-fold1] val 0/38: loss 1.7880, BA 0.1867 (train loss 0.000) | 0.0분
+[deb-g2-fold1] 3/38 loss 1.492 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 6/38 loss 1.524 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 9/38 loss 1.556 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 12/38 loss 1.590 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 15/38 loss 1.608 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 18/38 loss 1.596 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] val 19/38: loss 1.7689, BA 0.1933 (train loss 1.602) | 0.1분
+[deb-g2-fold1] 21/38 loss 1.620 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 24/38 loss 1.634 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 27/38 loss 1.667 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 30/38 loss 1.682 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 33/38 loss 1.694 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 36/38 loss 1.698 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] val 38/38: loss 1.7650, BA 0.1867 (train loss 1.693) | 0.3분
+[deb-g2-fold1] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 1: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.1867 | 1.2분
+[deb-g2-fold2] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-g2-fold2] val 0/38: loss 1.7686, BA 0.1867 (train loss 0.000) | 0.0분
+[deb-g2-fold2] 3/38 loss 1.674 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 6/38 loss 1.684 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 9/38 loss 1.688 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 12/38 loss 1.698 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 15/38 loss 1.722 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 18/38 loss 1.727 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] val 19/38: loss 1.7493, BA 0.2000 (train loss 1.730) | 0.1분
+[deb-g2-fold2] 21/38 loss 1.744 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 24/38 loss 1.751 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 27/38 loss 1.756 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 30/38 loss 1.740 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 33/38 loss 1.741 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 36/38 loss 1.739 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] val 38/38: loss 1.7450, BA 0.2000 (train loss 1.729) | 0.3분
+[deb-g2-fold2] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 2: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2000 | 1.5분
+[deb-g2-fold3] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-g2-fold3] val 0/38: loss 1.7690, BA 0.2267 (train loss 0.000) | 0.0분
+[deb-g2-fold3] 3/38 loss 1.862 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 6/38 loss 1.851 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 9/38 loss 1.850 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 12/38 loss 1.865 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 15/38 loss 1.850 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 18/38 loss 1.833 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] val 19/38: loss 1.7496, BA 0.2133 (train loss 1.825) | 0.1분
+[deb-g2-fold3] 21/38 loss 1.831 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 24/38 loss 1.814 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 27/38 loss 1.809 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 30/38 loss 1.808 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 33/38 loss 1.787 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 36/38 loss 1.776 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] val 38/38: loss 1.7456, BA 0.2133 (train loss 1.764) | 0.3분
+[deb-g2-fold3] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 3: 학습 GPT 행 600개, 예측 행 539개(GPT 150개) | GPT 5-way BA 0.2133 | 1.8분
+[deb-g2-fold4] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-g2-fold4] val 0/38: loss 1.7689, BA 0.1800 (train loss 0.000) | 0.0분
+[deb-g2-fold4] 3/38 loss 1.809 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 6/38 loss 1.812 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 9/38 loss 1.820 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 12/38 loss 1.820 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 15/38 loss 1.799 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 18/38 loss 1.799 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] val 19/38: loss 1.7513, BA 0.1933 (train loss 1.803) | 0.1분
+[deb-g2-fold4] 21/38 loss 1.821 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 24/38 loss 1.821 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 27/38 loss 1.810 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 30/38 loss 1.813 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 33/38 loss 1.808 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 36/38 loss 1.787 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] val 38/38: loss 1.7466, BA 0.2000 (train loss 1.778) | 0.3분
+[deb-g2-fold4] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 4: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2000 | 2.2분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work/ntl_deb_smks_oof.npz (oof (2699, 5))
+deb_skip_full: 전체 학습 모델을 건너뜁니다(테스트 로짓 없음).
+GPT 헤드 OOF (정답 GPT 750행): 5-way 정확도 0.2027, BA 0.2027 | OOF (2699, 5) | test 없음 (deb_skip_full) | 2.2분
+== DEB RUN DONE == 2.2분
+######## C (S43) 끝: 종료 코드 0, 134초
+[점검] 맞음: C 끝까지, G1 건너뜀, 전체 학습 건너뜀
+[점검] 맞음: C G2 배치 seed 43
+[점검] 맞음: C의 G2 시작 모델 = B의 G2 시작 모델 (('0.2000', '0.2000') / ('0.2000', '0.2000'))
+[점검] 맞음: C 파일 (OOF만, B와 다른 값)
+
+######## D (C1): v12h2c1_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_g1_val_points": 3, "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_g1_skip": true, "deb_file_tag": "smkc", "deb_skip_full": true, "deb_g1_file": "ntl_deb_smka_g1.pt", "deb_stage1_init": "smk_init.pt"}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+v12-H2: GPT 라벨 ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra'] (LABELS 열 [0, 1, 2, 3, 4]) | train GPT 행 750개 | 파일 태그 smkc | G1 건너뜀(C1) | G2 배치 seed 42
+GPT 헤드 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/input/deb-init/smk_init.pt (md5 ba18ba54a14c6f8297d47fe8dae064d2)
+v12-H2 0스텝 점검 (train GPT 750행): 18-way 로짓의 GPT 5열 vs 5-way 로짓 최대 절대 차이 0.000001 (허용 0.05) -> 통과 | 시작 가중치의 5-way 정확도 0.2000, BA 0.2000
+v12-H2 C1: G1 없이 시작 가중치의 헤드를 잘라 바로 G2를 합니다.
+G2 시작 모델의 train GPT 750행 5-way 정확도 0.2000, BA 0.2000 (학습에 쓴 행이라 참고만) | 0.8분
+[deb-g2-fold0] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold0] val 0/38: loss 1.7662, BA 0.2200 (train loss 0.000) | 0.0분
+[deb-g2-fold0] 3/38 loss 1.657 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 6/38 loss 1.682 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 9/38 loss 1.684 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 12/38 loss 1.699 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 15/38 loss 1.717 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 18/38 loss 1.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] val 19/38: loss 1.7500, BA 0.2200 (train loss 1.735) | 0.1분
+[deb-g2-fold0] 21/38 loss 1.734 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 24/38 loss 1.745 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 27/38 loss 1.747 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 30/38 loss 1.741 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 33/38 loss 1.750 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] 36/38 loss 1.753 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold0] val 38/38: loss 1.7450, BA 0.2200 (train loss 1.746) | 0.3분
+[deb-g2-fold0] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 0: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2200 | 1.1분
+[deb-g2-fold1] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold1] val 0/38: loss 1.7967, BA 0.1933 (train loss 0.000) | 0.0분
+[deb-g2-fold1] 3/38 loss 1.894 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 6/38 loss 1.881 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 9/38 loss 1.862 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 12/38 loss 1.839 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 15/38 loss 1.828 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 18/38 loss 1.835 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] val 19/38: loss 1.7767, BA 0.2000 (train loss 1.825) | 0.1분
+[deb-g2-fold1] 21/38 loss 1.817 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 24/38 loss 1.810 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 27/38 loss 1.802 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 30/38 loss 1.800 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 33/38 loss 1.797 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] 36/38 loss 1.792 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold1] val 38/38: loss 1.7719, BA 0.1933 (train loss 1.789) | 0.3분
+[deb-g2-fold1] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 1: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.1933 | 1.4분
+[deb-g2-fold2] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold2] val 0/38: loss 1.7768, BA 0.1800 (train loss 0.000) | 0.0분
+[deb-g2-fold2] 3/38 loss 1.905 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 6/38 loss 1.894 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 9/38 loss 1.870 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 12/38 loss 1.863 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 15/38 loss 1.859 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 18/38 loss 1.856 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] val 19/38: loss 1.7599, BA 0.2000 (train loss 1.843) | 0.1분
+[deb-g2-fold2] 21/38 loss 1.837 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 24/38 loss 1.841 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 27/38 loss 1.830 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 30/38 loss 1.835 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 33/38 loss 1.824 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] 36/38 loss 1.814 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold2] val 38/38: loss 1.7555, BA 0.2000 (train loss 1.820) | 0.3분
+[deb-g2-fold2] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 2: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.2000 | 1.7분
+[deb-g2-fold3] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold3] val 0/38: loss 1.7771, BA 0.2200 (train loss 0.000) | 0.0분
+[deb-g2-fold3] 3/38 loss 1.982 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 6/38 loss 1.964 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 9/38 loss 1.930 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 12/38 loss 1.912 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 15/38 loss 1.905 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 18/38 loss 1.903 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] val 19/38: loss 1.7594, BA 0.2200 (train loss 1.896) | 0.1분
+[deb-g2-fold3] 21/38 loss 1.876 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 24/38 loss 1.863 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 27/38 loss 1.849 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 30/38 loss 1.842 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 33/38 loss 1.833 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] 36/38 loss 1.832 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold3] val 38/38: loss 1.7548, BA 0.2200 (train loss 1.826) | 0.3분
+[deb-g2-fold3] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 3: 학습 GPT 행 600개, 예측 행 539개(GPT 150개) | GPT 5-way BA 0.2200 | 2.0분
+[deb-g2-fold4] 행 600개 | 스텝 38 (epoch 1, 실효 배치 16) | warmup 3 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-g2-fold4] val 0/38: loss 1.7772, BA 0.1867 (train loss 0.000) | 0.0분
+[deb-g2-fold4] 3/38 loss 1.899 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 6/38 loss 1.873 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 9/38 loss 1.848 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 12/38 loss 1.836 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 15/38 loss 1.833 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 18/38 loss 1.841 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] val 19/38: loss 1.7603, BA 0.1800 (train loss 1.834) | 0.1분
+[deb-g2-fold4] 21/38 loss 1.820 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 24/38 loss 1.831 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 27/38 loss 1.830 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 30/38 loss 1.844 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 33/38 loss 1.845 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] 36/38 loss 1.822 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-g2-fold4] val 38/38: loss 1.7558, BA 0.1800 (train loss 1.809) | 0.3분
+[deb-g2-fold4] 완료: 38스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.3분
+fold 4: 학습 GPT 행 600개, 예측 행 540개(GPT 150개) | GPT 5-way BA 0.1800 | 2.4분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work/ntl_deb_smkc_oof.npz (oof (2699, 5))
+deb_skip_full: 전체 학습 모델을 건너뜁니다(테스트 로짓 없음).
+GPT 헤드 OOF (정답 GPT 750행): 5-way 정확도 0.2027, BA 0.2027 | OOF (2699, 5) | test 없음 (deb_skip_full) | 2.4분
+== DEB RUN DONE == 2.4분
+######## D (C1) 끝: 종료 코드 0, 146초
+[점검] 맞음: D 끝까지, 0스텝 점검 뒤 G1 없이 G2
+[점검] 맞음: D 파일 (OOF만, G1 파일을 만들거나 덮지 않음)
+
+######## E (S43, G1 파일 없음): v12h2s43_deb.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [4, 2], "deb_g1_val_points": 3, "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_g2_seed": 43, "deb_file_tag": "smke", "deb_skip_full": true, "deb_g1_must_exist": true, "deb_g1_file": "ntl_deb_nothere_g1.pt", "deb_stage1_init": "smk_init.pt"}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+v12-H2: GPT 라벨 ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra'] (LABELS 열 [0, 1, 2, 3, 4]) | train GPT 행 750개 | 파일 태그 smke | G1 ntl_deb_nothere_g1.pt | G2 배치 seed 43
+AssertionError (cell 8): G1 결과 ntl_deb_nothere_g1.pt가 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/input 아래나 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H2/smoke/work에 없습니다(deb_g1_must_exist).
+######## E (S43, G1 파일 없음) 끝: 종료 코드 4, 40초
+[점검] 맞음: E G1 결과가 없으면 멈춤 (G1을 다시 학습하지 않음)
+
+점검 24/24 맞음, 571초
+== SMOKE 끝 ==
+	Command being timed: "bash -c set -e; OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 out/v11/H4/smoke/venv/bin/python -I analysis_v12/H2_gpt_head/smoke_cpu.py"
+	User time (seconds): 523.01
+	System time (seconds): 49.58
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:32.19
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1848516
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 32
+	Minor (reclaiming a frame) page faults: 27632324
+	Voluntary context switches: 5167
+	Involuntary context switches: 50867
+	Swaps: 0
+	File system inputs: 20128
+	File system outputs: 202848
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
