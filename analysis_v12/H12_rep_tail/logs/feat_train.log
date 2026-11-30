@@ -1,0 +1,93 @@
+== 0. 입력 [1.2초]
+  data/name-that-llm/train.csv -> oof_v10 ids 순서 2699행 | 라벨 확인 맞음 | zlib 1.3
+
+== 1. rt_feats 두 번 계산 (R7 결정성) [1.2초]
+  첫 계산 2.2초 | 모양 (2699, 21) float64 | 이름 = design 3.3 순서 맞음
+  피처 21개: 번호, 이름, 평균, 표준편차, 최솟값, 최댓값, 0 아닌 행 수
+     1 rep2        +0.00932 0.01415 +0.00000 +0.15758 1304
+     2 rep3        +0.00094 0.00381 +0.00000 +0.06098 241
+     3 rep4        +0.00016 0.00149 +0.00000 +0.03681 43
+     4 rep_cw      +0.04709 0.04748 +0.00000 +0.39423 2063
+     5 start_rep   +0.04073 0.10509 +0.00000 +1.00000 447
+     6 zlib        +0.60327 0.04772 +0.46833 +0.76087 2699
+     7 ttr_diff    +0.01110 0.06172 -0.28125 +0.25926 2041
+     8 novel_back  +0.76999 0.11025 +0.43902 +1.00000 2699
+     9 novel_diff  -0.07249 0.09358 -0.40000 +0.34783 2565
+    10 echo2_back  +0.01178 0.02149 +0.00000 +0.18519 855
+    11 sl_corr     -0.01912 0.49770 -1.00000 +1.00000 2305
+    12 wl_diff     +0.18038 0.67388 -2.00000 +3.10526 2647
+    13 last_ratio  +1.07964 0.29044 +0.14706 +2.33333 2699
+    14 end_q       +0.00519 0.07183 +0.00000 +1.00000 14
+    15 end_excl    +0.00037 0.01925 +0.00000 +1.00000 1
+    16 end_open    +0.00074 0.02721 +0.00000 +1.00000 2
+    17 end_quote   +0.00259 0.05086 +0.00000 +1.00000 7
+    18 last_echo   +0.07492 0.08961 +0.00000 +0.64286 1550
+    19 bookend     +0.01848 0.02817 +0.00000 +0.23810 1084
+    20 last_conn   +0.09781 0.29706 +0.00000 +1.00000 264
+    21 last_you    +0.00529 0.02430 -0.10476 +0.19359 1128
+  logwc 평균 4.6189 (단어 37~278), lognc 평균 6.4999
+
+== 2. T0 잘림 점검 (end_open = 1 비율; design 4.1) [3.1초]
+  | 라벨 | 행 | end_open 행 | 비율 |
+  |---|---|---|---|
+  | gpt-5.5 | 150 | 0 | 0.0000 |
+  | gpt-5.6-luna | 150 | 0 | 0.0000 |
+  | gpt-5.6-sol | 150 | 0 | 0.0000 |
+  | gpt-5.6-terra | 150 | 0 | 0.0000 |
+  | gpt-6-astra | 150 | 0 | 0.0000 |
+  | gemini-3.1-pro-preview | 150 | 0 | 0.0000 |
+  | gemini-3.6-flash | 150 | 0 | 0.0000 |
+  | gemini-3.7-flash | 150 | 0 | 0.0000 |
+  | gemini-3.8-flash | 150 | 0 | 0.0000 |
+  | claude-fable-5 | 149 | 0 | 0.0000 |
+  | claude-opus-4-6 | 150 | 0 | 0.0000 |
+  | claude-opus-4-8 | 150 | 0 | 0.0000 |
+  | claude-opus-5 | 150 | 0 | 0.0000 |
+  | claude-sonnet-5 | 150 | 0 | 0.0000 |
+  | qwen3.8-max | 150 | 0 | 0.0000 |
+  | glm-5.3 | 150 | 0 | 0.0000 |
+  | glm-5.3-flash | 150 | 0 | 0.0000 |
+  | kimi-k3 | 150 | 2 | 0.0133 |
+  | 전체 | 2699 | 2 | 0.0007 |
+  train 전체 비율 0.0007 (문턱 > 0.02) | 라벨 최대 kimi-k3 0.0133 (문턱 > 0.05)
+  T0 결과: RT21 (RT 21개 그대로 진행)
+  공개 test 3행: id, end_open, end_q, end_quote, 끝 문자
+    00353fb1c541: end_open 0, end_q 0, end_quote 0, 끝 문자 '.'
+    005f5a9a6139: end_open 0, end_q 0, end_quote 0, 끝 문자 '.'
+    0062a53d5487: end_open 0, end_q 0, end_quote 0, 끝 문자 '.'
+  공개 test end_open 비율 0.0000
+  참고: 공개 test 3행 피처 21개
+    rep2 +0.0213, rep3 +0.0000, rep4 +0.0000, rep_cw +0.1389, start_rep +0.0000, zlib +0.6293, ttr_diff +0.1250, novel_back +0.8750, novel_diff +0.0000, echo2_back +0.0000, sl_corr +0.0000, wl_diff +0.6875, last_ratio +0.8750, end_q +0.0000, end_excl +0.0000, end_open +0.0000, end_quote +0.0000, last_echo +0.1667, bookend +0.0645, last_conn +1.0000, last_you -0.0417
+    rep2 +0.0091, rep3 +0.0000, rep4 +0.0000, rep_cw +0.1053, start_rep +0.0000, zlib +0.5995, ttr_diff +0.1081, novel_back +0.7838, novel_diff -0.0270, echo2_back +0.0000, sl_corr +0.1478, wl_diff +0.3514, last_ratio +1.4865, end_q +0.0000, end_excl +0.0000, end_open +0.0000, end_quote +0.0000, last_echo +0.0435, bookend +0.0000, last_conn +0.0000, last_you +0.0000
+    rep2 +0.0068, rep3 +0.0000, rep4 +0.0000, rep_cw +0.0550, start_rep +0.0000, zlib +0.5525, ttr_diff -0.1020, novel_back +0.6939, novel_diff -0.0708, echo2_back +0.0208, sl_corr +0.1846, wl_diff -0.3265, last_ratio +1.6443, end_q +0.0000, end_excl +0.0000, end_open +0.0000, end_quote +0.0000, last_echo +0.0400, bookend +0.0000, last_conn +0.0000, last_you +0.0000
+
+  라벨별 끝 문자 분포 (끝 공백을 지운 원문의 마지막 문자):
+  | 라벨 | . | ? | ! | 닫는따옴표 | 기타 |
+  |---|---|---|---|---|---|
+  | gpt-5.5 | 148 | 1 | 0 | 1 | 0 |
+  | gpt-5.6-luna | 150 | 0 | 0 | 0 | 0 |
+  | gpt-5.6-sol | 148 | 0 | 0 | 2 | 0 |
+  | gpt-5.6-terra | 150 | 0 | 0 | 0 | 0 |
+  | gpt-6-astra | 145 | 2 | 0 | 3 | 0 |
+  | gemini-3.1-pro-preview | 148 | 2 | 0 | 0 | 0 |
+  | gemini-3.6-flash | 148 | 2 | 0 | 0 | 0 |
+  | gemini-3.7-flash | 149 | 1 | 0 | 0 | 0 |
+  | gemini-3.8-flash | 149 | 1 | 0 | 0 | 0 |
+  | claude-fable-5 | 148 | 1 | 0 | 0 | 0 |
+  | claude-opus-4-6 | 150 | 0 | 0 | 0 | 0 |
+  | claude-opus-4-8 | 148 | 1 | 0 | 1 | 0 |
+  | claude-opus-5 | 149 | 1 | 0 | 0 | 0 |
+  | claude-sonnet-5 | 150 | 0 | 0 | 0 | 0 |
+  | qwen3.8-max | 150 | 0 | 0 | 0 | 0 |
+  | glm-5.3 | 150 | 0 | 0 | 0 | 0 |
+  | glm-5.3-flash | 150 | 0 | 0 | 0 | 0 |
+  | kimi-k3 | 147 | 1 | 0 | 0 | 2 |
+  | 전체 | 2677 | 13 | 0 | 7 | 2 |
+  end_open = 1 지문 2개: [('2bb124419619', 'kimi-k3', "'anyone existed to hear it'"), ('d390114d1710', 'kimi-k3', "' umbrella spelling almost'")]
+  기타 끝 문자 지문: [('kimi-k3', "'t'"), ('kimi-k3', "'t'")]
+
+== 3. 저장 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H12/rt_feats.npz (키 ['X', 'ids', 'lognc', 'logwc', 'names', 'zlib_version']) [3.1초]
+  R7: 저장 ids = oof_v10 ids 맞음, 저장 X = 계산 X 맞음, 2,699행 × 21 모두 유한값 맞음, 두 번 계산한 X 같음 맞음, 모양·형 맞음 -> 맞음
+  최대 RSS 0.19 GB
+
+### H12 피처 끝 [3.1초]
