@@ -1,0 +1,39 @@
+로그: analysis_v12/H4_lora_seed_avg/logs/kaggle_train_v1.log (10,851자) | 끝난 시드 [43, 44] | LORA RUN DONE True
+PASS 끝난 시드 | [43, 44]
+PASS T1 fold 분할 | [('True', '1.6.1')]
+PASS T2 Stage 1 줄 | ['/kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_stage1.pt', '/kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_stage1.pt']
+PASS T2 stage1 fold 0 BA = 0.5611 ± 0.003 | [0.5611, 0.5611]
+PASS T3 Stage 2 완료 줄 수 | 12줄
+PASS T3 스텝 수·건너뜀 | stage2-fold0 540스텝 건너뜀 0 15.8분; stage2-fold1 540스텝 건너뜀 0 15.7분; stage2-fold2 540스텝 건너뜀 0 15.6분; stage2-fold3 540스텝 건너뜀 0 15.8분; stage2-fold4 540스텝 건너뜀 0 15.6분; stage2-full 676스텝 건너뜀 0 19.6분; stage2-fold0 540스텝 건너뜀 0 15.8분; stage2-fold1 540스텝 건너뜀 0 15.7분; stage2-fold2 540스텝 건너뜀 0 15.6분; stage2-fold3 540스텝 건너뜀 0 15.8분; stage2-fold4 540스텝 건너뜀 0 15.6분; stage2-full 676스텝 건너뜀 0 19.7분
+PASS T3 시간 예산 도달 없음 | 
+  stage2-fold0: seed 42 036883cbd234 | s43 e9879d16e55b | s44 a97df0aada65
+  stage2-fold1: seed 42 cd3d3ad9a86e | s43 5806ad1d92f0 | s44 9d48e0804819
+  stage2-fold2: seed 42 5e75bb32e3ee | s43 8a45e49e8244 | s44 b0bf64e0bb70
+  stage2-fold3: seed 42 6deceadb1f84 | s43 34506c0a0a00 | s44 09b356df206d
+  stage2-fold4: seed 42 42c162270d50 | s43 dc3d0f6f0d74 | s44 0abb70e445d4
+  stage2-full: seed 42 4b6af9fbef49 | s43 77079f3461d3 | s44 d0cd7cc06c5d
+PASS T4 시드 해시가 seed 42와 다르고 시드끼리 다름 | 12줄
+PASS T5 CFG seed 42 | [('43', '42', '43'), ('44', '42', '44')]
+PASS T6 s43 fold·y·ids | {'fold': True, 'y': True, 'ids': True} 모양 (2699, 18) 키 ['oof', 'test', 'y', 'fold', 'ids', 'test_ids']
+PASS T6 s44 fold·y·ids | {'fold': True, 'y': True, 'ids': True} 모양 (2699, 18) 키 ['oof', 'test', 'y', 'fold', 'ids', 'test_ids']
+  로그: == SEED START == v12h4_s43 | CFG seed 42 | lora_stage2_seed 43 | 실행 폴더 /kaggle/working | 파일 ntl_lora_v12h4_s43_fold0.pt ntl_lora_v12h4_s43_full.pt ntl_lora_v12h4_s43_oof.npz | 0.5분
+  로그: GPU: Tesla T4 | capability (7, 5) | torch 2.11.0+cu130 | transformers 5.20.2 | 정밀도 fp16 + GradScaler
+  로그: LoRA 층 72개, 학습 파라미터 6,256,658개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+  로그: fold 0: LoRA BA 0.5759 | 18.4분
+  로그: fold 1: LoRA BA 0.6315 | 35.0분
+  로그: fold 2: LoRA BA 0.6259 | 51.4분
+  로그: fold 3: LoRA BA 0.5838 | 68.1분
+  로그: fold 4: LoRA BA 0.5833 | 84.6분
+  로그: LoRA OOF BA: 0.6001 (fold 0: 0.5759) | 104.2분
+  로그: == SEED DONE == v12h4_s43 104.3분
+  로그: == SEED START == v12h4_s44 | CFG seed 42 | lora_stage2_seed 44 | 실행 폴더 /kaggle/working | 파일 ntl_lora_v12h4_s44_fold0.pt ntl_lora_v12h4_s44_full.pt ntl_lora_v12h4_s44_oof.npz | 104.3분
+  로그: GPU: Tesla T4 | capability (7, 5) | torch 2.11.0+cu130 | transformers 5.20.2 | 정밀도 fp16 + GradScaler
+  로그: LoRA 층 72개, 학습 파라미터 6,256,658개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+  로그: fold 0: LoRA BA 0.5704 | 121.8분
+  로그: fold 1: LoRA BA 0.6333 | 138.4분
+  로그: fold 2: LoRA BA 0.6222 | 154.9분
+  로그: fold 3: LoRA BA 0.5950 | 171.6분
+  로그: fold 4: LoRA BA 0.6000 | 188.1분
+  로그: LoRA OOF BA: 0.6042 (fold 0: 0.5704) | 207.8분
+  로그: == SEED DONE == v12h4_s44 207.8분
+학습 점검 T1~T6: 모두 통과

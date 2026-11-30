@@ -1,0 +1,53 @@
+===== expq v12_h4_eval 시작 2026-11-30 18:45:49 =====
+### 2026-11-30 18:45:49 H4 run 시작 (run, 3a790e4)
+### 2026-11-30 18:45:49 h4_eval.py  시작 -> analysis_v12/H4_lora_seed_avg/logs/h4_eval.log
+### 2026-11-30 18:47:54 h4_eval.py 끝: ### H4 평가 끝 [2.0분]
+### 2026-11-30 18:47:54 sim_h4.py  시작 -> analysis_v12/H4_lora_seed_avg/logs/sim_h4.log
+### 2026-11-30 18:49:08 sim_h4.py 끝: ### H4 시뮬레이션 끝 [1.2분]
+--- 재현 점검 (analysis_v12/H4_lora_seed_avg/logs/h4_eval.log)
+  R1 BASE LoRA 단독: 0.6072 (기대 0.6072 ± 0.0005) 맞음
+  R1 BASE M1 블렌드: 0.6342 (기대 0.6342 ± 0.0005) 맞음
+  R1 BASE 게이트 뒤: 0.6420 (기대 0.6420 ± 0.0005) 맞음
+  R1 BASE 게이트 + Sinkhorn: 0.6446 (기대 0.6446 ± 0.0005) 맞음
+  R2: selftest에서 확인 (logs/h4_selftest.log)
+  R1: 모두 맞음
+--- 재현 점검 (analysis_v12/H4_lora_seed_avg/logs/sim_h4.log)
+  (scen, seed) 302개 (기대 302) | 최대 절대 차이 0 | H1에 없는 표본 0개 (기준 ≤ 1e-9) -> 맞음
+--- 판정 입력 (analysis_v12/H4_lora_seed_avg/logs/h4_eval.log)
+== 판정 입력 (design 5장, 실행 전 고정. 판정은 S2) [2.0분]
+  C1 AVG3 게이트 뒤 OOF BA 0.6427 (BASE 0.6420) | Δ +0.0007 (+0.000736) [-0.0037, +0.0052] (기준 ≥ +0.0030) | P(Δ>0) 0.588 (기준 ≥ 0.90) | Δ>0 fold 3/5 (기준 ≥ 4/5) -> 거짓
+  C3 평균 이득 +0.0006 (+0.000612) (기준 ≥ +0.0015) -> 거짓
+  기각 조건 일부: Δ ≤ 0 거짓, P(Δ>0) < 0.70 참 (C2 Δ̄ < −0.0020은 sim_h4.log)
+
+### H4 평가 끝 [2.0분]
+--- 판정 입력 (analysis_v12/H4_lora_seed_avg/logs/sim_h4.log)
+== 판정 입력 (design 5장, 실행 전 고정. 판정은 S2) [1.2분]
+  C2 test 경로 P 6개 Δ̄ (AVG3 − BASE, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) -0.0004 (-0.000379) (기준 ≥ 0) -> 거짓 | 기각 조건 Δ̄ < −0.0020 거짓
+  C2 test 경로 P 7개(+ imb) 시나리오 평균 Δ의 최솟값 -0.0021 (-0.002059) (기준 ≥ −0.0030) -> 참
+  참고 Δ̄ bootstrap 2.5 / 97.5 백분위수 -0.0019 / +0.0010
+
+### H4 시뮬레이션 끝 [1.2분]
+### H4 run 끝 (run)
+	Command being timed: "bash -c bash analysis_v12/H4_lora_seed_avg/run_h4.sh"
+	User time (seconds): 196.28
+	System time (seconds): 2.08
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:18.67
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 452460
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 725336
+	Voluntary context switches: 56
+	Involuntary context switches: 3625
+	Swaps: 0
+	File system inputs: 776
+	File system outputs: 176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

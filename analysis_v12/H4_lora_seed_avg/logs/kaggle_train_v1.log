@@ -1,0 +1,206 @@
+[{"stream_name":"stderr","time":5.54935874,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.549407531,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.331276784,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.331306299,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.331323376,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.331327832,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.88108489,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.881114124,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.881119144,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.881127769,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.712430281,"data":"train (2699, 4), 프롬프트 150개, test (3, 2)\n"}
+,{"stream_name":"stdout","time":10.712465026,"data":"Open Pool: 없음 (train만 사용)\n"}
+,{"stream_name":"stdout","time":10.712470307,"data":"프롬프트당 지문 수: {18: 149, 17: 1}\n"}
+,{"stream_name":"stdout","time":10.712474456,"data":"단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}\n"}
+,{"stream_name":"stdout","time":10.890786674,"data":"StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: True | scikit-learn 1.6.1\n"}
+,{"stream_name":"stdout","time":22.858079578,"data":"프롬프트 그룹 KFold BA: 0.3145\n"}
+,{"stream_name":"stdout","time":34.191714404,"data":"일반 KFold BA        : 0.1530\n"}
+,{"stream_name":"stdout","time":34.191753864,"data":"무작위 추측 BA       : 0.0556\n"}
+,{"stream_name":"stdout","time":39.16104074,"data":"== SEED START == v12h4_s43 | CFG seed 42 | lora_stage2_seed 43 | 실행 폴더 /kaggle/working | 파일 ntl_lora_v12h4_s43_fold0.pt ntl_lora_v12h4_s43_full.pt ntl_lora_v12h4_s43_oof.npz | 0.5분\n"}
+,{"stream_name":"stdout","time":39.685212042,"data":"device=cuda:0, base=/kaggle/input/models/qwen-lm/qwen-3/transformers/4b-base/1, LoRA 실행=True\n"}
+,{"stream_name":"stdout","time":49.170866117,"data":"GPU: Tesla T4 | capability (7, 5) | torch 2.11.0+cu130 | transformers 5.20.2 | 정밀도 fp16 + GradScaler\n"}
+,{"stream_name":"stdout","time":68.472454993,"data":"LoRA 층 72개, 학습 파라미터 6,256,658개, 깊이 [2, 4, 6, 9, 12, 15, 18]\n"}
+,{"stream_name":"stdout","time":68.472489756,"data":"저장된 Stage 1 가중치를 사용합니다: /kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_stage1.pt\n"}
+,{"stream_name":"stdout","time":113.034929582,"data":"stage1 fold 0 BA: 0.5611 | 1.7분\n"}
+,{"stream_name":"stdout","time":113.295753621,"data":"[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 036883cbd234 / 실행 seed 43 e9879d16e55b\n"}
+,{"stream_name":"stdout","time":204.559765687,"data":"[stage2-fold0] 54/540 loss 1.405 | 1.5분\n"}
+,{"stream_name":"stdout","time":315.133119965,"data":"[stage2-fold0] 108/540 loss 1.258 | 3.4분\n"}
+,{"stream_name":"stdout","time":405.894497431,"data":"[stage2-fold0] 162/540 loss 1.417 | 4.9분\n"}
+,{"stream_name":"stdout","time":494.915677829,"data":"[stage2-fold0] 216/540 loss 1.357 | 6.4분\n"}
+,{"stream_name":"stdout","time":588.620532226,"data":"[stage2-fold0] 270/540 loss 1.356 | 7.9분\n"}
+,{"stream_name":"stdout","time":681.01621896,"data":"[stage2-fold0] 324/540 loss 1.107 | 9.5분\n"}
+,{"stream_name":"stdout","time":773.641153134,"data":"[stage2-fold0] 378/540 loss 1.068 | 11.0분\n"}
+,{"stream_name":"stdout","time":870.374746828,"data":"[stage2-fold0] 432/540 loss 1.047 | 12.6분\n"}
+,{"stream_name":"stdout","time":964.105596003,"data":"[stage2-fold0] 486/540 loss 1.047 | 14.2분\n"}
+,{"stream_name":"stdout","time":1062.388168269,"data":"[stage2-fold0] 540/540 loss 1.032 | 15.8분\n"}
+,{"stream_name":"stdout","time":1062.583522932,"data":"[stage2-fold0] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 15.8분\n"}
+,{"stream_name":"stdout","time":1113.212375734,"data":"fold 0: LoRA BA 0.5759 | 18.4분\n"}
+,{"stream_name":"stdout","time":1113.423014186,"data":"[stage2-fold1] 첫 epoch 배치 순서 해시: seed 42 cd3d3ad9a86e / 실행 seed 43 5806ad1d92f0\n"}
+,{"stream_name":"stdout","time":1204.429967926,"data":"[stage2-fold1] 54/540 loss 1.336 | 1.5분\n"}
+,{"stream_name":"stdout","time":1313.466358053,"data":"[stage2-fold1] 108/540 loss 1.309 | 3.3분\n"}
+,{"stream_name":"stdout","time":1404.573319354,"data":"[stage2-fold1] 162/540 loss 1.370 | 4.9분\n"}
+,{"stream_name":"stdout","time":1492.163559793,"data":"[stage2-fold1] 216/540 loss 1.326 | 6.3분\n"}
+,{"stream_name":"stdout","time":1586.516069625,"data":"[stage2-fold1] 270/540 loss 1.370 | 7.9분\n"}
+,{"stream_name":"stdout","time":1679.658502177,"data":"[stage2-fold1] 324/540 loss 1.120 | 9.4분\n"}
+,{"stream_name":"stdout","time":1771.242642994,"data":"[stage2-fold1] 378/540 loss 1.093 | 11.0분\n"}
+,{"stream_name":"stdout","time":1867.344574115,"data":"[stage2-fold1] 432/540 loss 1.021 | 12.6분\n"}
+,{"stream_name":"stdout","time":1959.722030941,"data":"[stage2-fold1] 486/540 loss 1.075 | 14.1분\n"}
+,{"stream_name":"stdout","time":2056.979387683,"data":"[stage2-fold1] 540/540 loss 1.039 | 15.7분\n"}
+,{"stream_name":"stdout","time":2057.171961043,"data":"[stage2-fold1] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 15.7분\n"}
+,{"stream_name":"stdout","time":2108.539929984,"data":"fold 1: LoRA BA 0.6315 | 35.0분\n"}
+,{"stream_name":"stdout","time":2108.755825629,"data":"[stage2-fold2] 첫 epoch 배치 순서 해시: seed 42 5e75bb32e3ee / 실행 seed 43 8a45e49e8244\n"}
+,{"stream_name":"stdout","time":2197.691845887,"data":"[stage2-fold2] 54/540 loss 1.377 | 1.5분\n"}
+,{"stream_name":"stdout","time":2306.771128518,"data":"[stage2-fold2] 108/540 loss 1.360 | 3.3분\n"}
+,{"stream_name":"stdout","time":2396.427878127,"data":"[stage2-fold2] 162/540 loss 1.356 | 4.8분\n"}
+,{"stream_name":"stdout","time":2483.257632715,"data":"[stage2-fold2] 216/540 loss 1.389 | 6.2분\n"}
+,{"stream_name":"stdout","time":2574.758793847,"data":"[stage2-fold2] 270/540 loss 1.383 | 7.8분\n"}
+,{"stream_name":"stdout","time":2666.597336356,"data":"[stage2-fold2] 324/540 loss 1.110 | 9.3분\n"}
+,{"stream_name":"stdout","time":2757.669025498,"data":"[stage2-fold2] 378/540 loss 1.057 | 10.8분\n"}
+,{"stream_name":"stdout","time":2853.328777298,"data":"[stage2-fold2] 432/540 loss 1.033 | 12.4분\n"}
+,{"stream_name":"stdout","time":2947.012837796,"data":"[stage2-fold2] 486/540 loss 1.059 | 14.0분\n"}
+,{"stream_name":"stdout","time":3043.4434964,"data":"[stage2-fold2] 540/540 loss 1.081 | 15.6분\n"}
+,{"stream_name":"stdout","time":3043.64080173,"data":"[stage2-fold2] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 15.6분\n"}
+,{"stream_name":"stdout","time":3096.672529864,"data":"fold 2: LoRA BA 0.6259 | 51.4분\n"}
+,{"stream_name":"stdout","time":3096.900764997,"data":"[stage2-fold3] 첫 epoch 배치 순서 해시: seed 42 6deceadb1f84 / 실행 seed 43 34506c0a0a00\n"}
+,{"stream_name":"stdout","time":3186.806965121,"data":"[stage2-fold3] 54/540 loss 1.456 | 1.5분\n"}
+,{"stream_name":"stdout","time":3297.422861941,"data":"[stage2-fold3] 108/540 loss 1.237 | 3.3분\n"}
+,{"stream_name":"stdout","time":3388.390724853,"data":"[stage2-fold3] 162/540 loss 1.356 | 4.9분\n"}
+,{"stream_name":"stdout","time":3477.402596416,"data":"[stage2-fold3] 216/540 loss 1.380 | 6.3분\n"}
+,{"stream_name":"stdout","time":3571.175056854,"data":"[stage2-fold3] 270/540 loss 1.418 | 7.9분\n"}
+,{"stream_name":"stdout","time":3663.986243859,"data":"[stage2-fold3] 324/540 loss 1.150 | 9.5분\n"}
+,{"stream_name":"stdout","time":3757.318962384,"data":"[stage2-fold3] 378/540 loss 1.045 | 11.0분\n"}
+,{"stream_name":"stdout","time":3854.054271205,"data":"[stage2-fold3] 432/540 loss 1.106 | 12.6분\n"}
+,{"stream_name":"stdout","time":3947.073550506,"data":"[stage2-fold3] 486/540 loss 1.094 | 14.2분\n"}
+,{"stream_name":"stdout","time":4045.771588392,"data":"[stage2-fold3] 540/540 loss 1.044 | 15.8분\n"}
+,{"stream_name":"stdout","time":4045.9636708,"data":"[stage2-fold3] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 15.8분\n"}
+,{"stream_name":"stdout","time":4096.669376589,"data":"fold 3: LoRA BA 0.5838 | 68.1분\n"}
+,{"stream_name":"stdout","time":4096.904023541,"data":"[stage2-fold4] 첫 epoch 배치 순서 해시: seed 42 42c162270d50 / 실행 seed 43 dc3d0f6f0d74\n"}
+,{"stream_name":"stdout","time":4186.252428632,"data":"[stage2-fold4] 54/540 loss 1.329 | 1.5분\n"}
+,{"stream_name":"stdout","time":4294.868731413,"data":"[stage2-fold4] 108/540 loss 1.283 | 3.3분\n"}
+,{"stream_name":"stdout","time":4385.400434461,"data":"[stage2-fold4] 162/540 loss 1.419 | 4.8분\n"}
+,{"stream_name":"stdout","time":4472.449222121,"data":"[stage2-fold4] 216/540 loss 1.421 | 6.3분\n"}
+,{"stream_name":"stdout","time":4566.081781061,"data":"[stage2-fold4] 270/540 loss 1.344 | 7.8분\n"}
+,{"stream_name":"stdout","time":4657.405951497,"data":"[stage2-fold4] 324/540 loss 1.137 | 9.3분\n"}
+,{"stream_name":"stdout","time":4748.261735595,"data":"[stage2-fold4] 378/540 loss 1.110 | 10.9분\n"}
+,{"stream_name":"stdout","time":4845.276870159,"data":"[stage2-fold4] 432/540 loss 1.053 | 12.5분\n"}
+,{"stream_name":"stdout","time":4938.259341345,"data":"[stage2-fold4] 486/540 loss 1.109 | 14.0분\n"}
+,{"stream_name":"stdout","time":5033.661791413,"data":"[stage2-fold4] 540/540 loss 1.117 | 15.6분\n"}
+,{"stream_name":"stdout","time":5033.856172698,"data":"[stage2-fold4] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 15.6분\n"}
+,{"stream_name":"stdout","time":5086.657689792,"data":"fold 4: LoRA BA 0.5833 | 84.6분\n"}
+,{"stream_name":"stdout","time":5087.01351697,"data":"[stage2-full] 첫 epoch 배치 순서 해시: seed 42 4b6af9fbef49 / 실행 seed 43 77079f3461d3\n"}
+,{"stream_name":"stdout","time":5200.513895623,"data":"[stage2-full] 67/676 loss 1.385 | 1.9분\n"}
+,{"stream_name":"stdout","time":5315.29536573,"data":"[stage2-full] 134/676 loss 1.276 | 3.8분\n"}
+,{"stream_name":"stdout","time":5433.881680138,"data":"[stage2-full] 201/676 loss 1.394 | 5.8분\n"}
+,{"stream_name":"stdout","time":5549.417213869,"data":"[stage2-full] 268/676 loss 1.366 | 7.7분\n"}
+,{"stream_name":"stdout","time":5670.215549951,"data":"[stage2-full] 335/676 loss 1.298 | 9.7분\n"}
+,{"stream_name":"stdout","time":5789.770836477,"data":"[stage2-full] 402/676 loss 1.100 | 11.7분\n"}
+,{"stream_name":"stdout","time":5905.937656825,"data":"[stage2-full] 469/676 loss 1.055 | 13.6분\n"}
+,{"stream_name":"stdout","time":6019.573816059,"data":"[stage2-full] 536/676 loss 1.082 | 15.5분\n"}
+,{"stream_name":"stdout","time":6134.256848731,"data":"[stage2-full] 603/676 loss 1.015 | 17.5분\n"}
+,{"stream_name":"stdout","time":6252.600002934,"data":"[stage2-full] 670/676 loss 1.028 | 19.4분\n"}
+,{"stream_name":"stdout","time":6264.449427286,"data":"[stage2-full] 완료: 676스텝, 비정상 손실로 건너뜀 0회, 19.6분\n"}
+,{"stream_name":"stdout","time":6264.942483578,"data":"테스트 로짓: train 전체로 학습한 모델 1개\n"}
+,{"stream_name":"stdout","time":6264.942525419,"data":"LoRA OOF BA: 0.6001 (fold 0: 0.5759) | 104.2분\n"}
+,{"stream_name":"stdout","time":6264.94253064,"data":"저장: ntl_lora_v12h4_s43_oof.npz\n"}
+,{"stream_name":"stdout","time":6265.376810325,"data":"OOF 파일: ntl_lora_v12h4_s43_oof.npz {'oof': (2699, 18), 'test': (3, 18), 'y': (2699,), 'fold': (2699,), 'ids': (2699,), 'test_ids': (3,)}\n"}
+,{"stream_name":"stdout","time":6265.376837894,"data":"저장된 가중치: ['ntl_lora_v12h4_s43_fold0.pt', 'ntl_lora_v12h4_s43_fold1.pt', 'ntl_lora_v12h4_s43_fold2.pt', 'ntl_lora_v12h4_s43_fold3.pt', 'ntl_lora_v12h4_s43_fold4.pt', 'ntl_lora_v12h4_s43_full.pt']\n"}
+,{"stream_name":"stdout","time":6265.37684583,"data":"== SEED DONE == v12h4_s43 104.3분\n"}
+,{"stream_name":"stdout","time":6265.580523569,"data":"== SEED START == v12h4_s44 | CFG seed 42 | lora_stage2_seed 44 | 실행 폴더 /kaggle/working | 파일 ntl_lora_v12h4_s44_fold0.pt ntl_lora_v12h4_s44_full.pt ntl_lora_v12h4_s44_oof.npz | 104.3분\n"}
+,{"stream_name":"stdout","time":6265.956440029,"data":"device=cuda:0, base=/kaggle/input/models/qwen-lm/qwen-3/transformers/4b-base/1, LoRA 실행=True\n"}
+,{"stream_name":"stdout","time":6265.956474275,"data":"GPU: Tesla T4 | capability (7, 5) | torch 2.11.0+cu130 | transformers 5.20.2 | 정밀도 fp16 + GradScaler\n"}
+,{"stream_name":"stdout","time":6269.740781003,"data":"LoRA 층 72개, 학습 파라미터 6,256,658개, 깊이 [2, 4, 6, 9, 12, 15, 18]\n"}
+,{"stream_name":"stdout","time":6269.740826458,"data":"저장된 Stage 1 가중치를 사용합니다: /kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_stage1.pt\n"}
+,{"stream_name":"stdout","time":6320.767086148,"data":"stage1 fold 0 BA: 0.5611 | 105.2분\n"}
+,{"stream_name":"stdout","time":6320.99918288,"data":"[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 036883cbd234 / 실행 seed 44 a97df0aada65\n"}
+,{"stream_name":"stdout","time":6413.525289391,"data":"[stage2-fold0] 54/540 loss 1.290 | 1.5분\n"}
+,{"stream_name":"stdout","time":6506.813343128,"data":"[stage2-fold0] 108/540 loss 1.330 | 3.1분\n"}
+,{"stream_name":"stdout","time":6603.641701732,"data":"[stage2-fold0] 162/540 loss 1.313 | 4.7분\n"}
+,{"stream_name":"stdout","time":6696.887030035,"data":"[stage2-fold0] 216/540 loss 1.353 | 6.3분\n"}
+,{"stream_name":"stdout","time":6795.17066568,"data":"[stage2-fold0] 270/540 loss 1.269 | 7.9분\n"}
+,{"stream_name":"stdout","time":6893.989044098,"data":"[stage2-fold0] 324/540 loss 1.027 | 9.5분\n"}
+,{"stream_name":"stdout","time":6993.118955276,"data":"[stage2-fold0] 378/540 loss 1.001 | 11.2분\n"}
+,{"stream_name":"stdout","time":7086.545536366,"data":"[stage2-fold0] 432/540 loss 1.072 | 12.8분\n"}
+,{"stream_name":"stdout","time":7177.979925368,"data":"[stage2-fold0] 486/540 loss 1.139 | 14.3분\n"}
+,{"stream_name":"stdout","time":7269.257604199,"data":"[stage2-fold0] 540/540 loss 1.090 | 15.8분\n"}
+,{"stream_name":"stdout","time":7269.450328868,"data":"[stage2-fold0] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 15.8분\n"}
+,{"stream_name":"stdout","time":7320.608864209,"data":"fold 0: LoRA BA 0.5704 | 121.8분\n"}
+,{"stream_name":"stdout","time":7320.825934957,"data":"[stage2-fold1] 첫 epoch 배치 순서 해시: seed 42 cd3d3ad9a86e / 실행 seed 44 9d48e0804819\n"}
+,{"stream_name":"stdout","time":7414.150010988,"data":"[stage2-fold1] 54/540 loss 1.313 | 1.6분\n"}
+,{"stream_name":"stdout","time":7506.08128459,"data":"[stage2-fold1] 108/540 loss 1.376 | 3.1분\n"}
+,{"stream_name":"stdout","time":7602.055936635,"data":"[stage2-fold1] 162/540 loss 1.325 | 4.7분\n"}
+,{"stream_name":"stdout","time":7694.021166272,"data":"[stage2-fold1] 216/540 loss 1.369 | 6.2분\n"}
+,{"stream_name":"stdout","time":7791.708059165,"data":"[stage2-fold1] 270/540 loss 1.352 | 7.8분\n"}
+,{"stream_name":"stdout","time":7889.563546047,"data":"[stage2-fold1] 324/540 loss 1.100 | 9.5분\n"}
+,{"stream_name":"stdout","time":7987.808990591,"data":"[stage2-fold1] 378/540 loss 1.036 | 11.1분\n"}
+,{"stream_name":"stdout","time":8081.947610558,"data":"[stage2-fold1] 432/540 loss 1.124 | 12.7분\n"}
+,{"stream_name":"stdout","time":8173.870560177,"data":"[stage2-fold1] 486/540 loss 1.052 | 14.2분\n"}
+,{"stream_name":"stdout","time":8263.573395769,"data":"[stage2-fold1] 540/540 loss 1.014 | 15.7분\n"}
+,{"stream_name":"stdout","time":8263.766043458,"data":"[stage2-fold1] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 15.7분\n"}
+,{"stream_name":"stdout","time":8314.957265514,"data":"fold 1: LoRA BA 0.6333 | 138.4분\n"}
+,{"stream_name":"stdout","time":8315.160523042,"data":"[stage2-fold2] 첫 epoch 배치 순서 해시: seed 42 5e75bb32e3ee / 실행 seed 44 b0bf64e0bb70\n"}
+,{"stream_name":"stdout","time":8407.014756847,"data":"[stage2-fold2] 54/540 loss 1.304 | 1.5분\n"}
+,{"stream_name":"stdout","time":8497.267955546,"data":"[stage2-fold2] 108/540 loss 1.341 | 3.0분\n"}
+,{"stream_name":"stdout","time":8592.889466818,"data":"[stage2-fold2] 162/540 loss 1.334 | 4.6분\n"}
+,{"stream_name":"stdout","time":8686.306894336,"data":"[stage2-fold2] 216/540 loss 1.308 | 6.2분\n"}
+,{"stream_name":"stdout","time":8782.286485575,"data":"[stage2-fold2] 270/540 loss 1.379 | 7.8분\n"}
+,{"stream_name":"stdout","time":8880.199615243,"data":"[stage2-fold2] 324/540 loss 1.083 | 9.4분\n"}
+,{"stream_name":"stdout","time":8977.612479018,"data":"[stage2-fold2] 378/540 loss 1.068 | 11.0분\n"}
+,{"stream_name":"stdout","time":9070.574752132,"data":"[stage2-fold2] 432/540 loss 1.080 | 12.6분\n"}
+,{"stream_name":"stdout","time":9161.175294841,"data":"[stage2-fold2] 486/540 loss 1.072 | 14.1분\n"}
+,{"stream_name":"stdout","time":9251.728491165,"data":"[stage2-fold2] 540/540 loss 1.061 | 15.6분\n"}
+,{"stream_name":"stdout","time":9251.920715746,"data":"[stage2-fold2] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 15.6분\n"}
+,{"stream_name":"stdout","time":9305.584269722,"data":"fold 2: LoRA BA 0.6222 | 154.9분\n"}
+,{"stream_name":"stdout","time":9305.789925017,"data":"[stage2-fold3] 첫 epoch 배치 순서 해시: seed 42 6deceadb1f84 / 실행 seed 44 09b356df206d\n"}
+,{"stream_name":"stdout","time":9399.538091414,"data":"[stage2-fold3] 54/540 loss 1.537 | 1.6분\n"}
+,{"stream_name":"stdout","time":9492.779814614,"data":"[stage2-fold3] 108/540 loss 1.329 | 3.1분\n"}
+,{"stream_name":"stdout","time":9589.248450525,"data":"[stage2-fold3] 162/540 loss 1.380 | 4.7분\n"}
+,{"stream_name":"stdout","time":9682.322127348,"data":"[stage2-fold3] 216/540 loss 1.380 | 6.3분\n"}
+,{"stream_name":"stdout","time":9780.287841707,"data":"[stage2-fold3] 270/540 loss 1.310 | 7.9분\n"}
+,{"stream_name":"stdout","time":9878.396816738,"data":"[stage2-fold3] 324/540 loss 1.117 | 9.5분\n"}
+,{"stream_name":"stdout","time":9977.142611308,"data":"[stage2-fold3] 378/540 loss 1.078 | 11.2분\n"}
+,{"stream_name":"stdout","time":10072.039033999,"data":"[stage2-fold3] 432/540 loss 1.049 | 12.8분\n"}
+,{"stream_name":"stdout","time":10164.246749091,"data":"[stage2-fold3] 486/540 loss 1.086 | 14.3분\n"}
+,{"stream_name":"stdout","time":10255.193501433,"data":"[stage2-fold3] 540/540 loss 1.075 | 15.8분\n"}
+,{"stream_name":"stdout","time":10255.388847387,"data":"[stage2-fold3] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 15.8분\n"}
+,{"stream_name":"stdout","time":10306.233063099,"data":"fold 3: LoRA BA 0.5950 | 171.6분\n"}
+,{"stream_name":"stdout","time":10306.44021158,"data":"[stage2-fold4] 첫 epoch 배치 순서 해시: seed 42 42c162270d50 / 실행 seed 44 0abb70e445d4\n"}
+,{"stream_name":"stdout","time":10398.328934676,"data":"[stage2-fold4] 54/540 loss 1.362 | 1.5분\n"}
+,{"stream_name":"stdout","time":10490.107684676,"data":"[stage2-fold4] 108/540 loss 1.379 | 3.1분\n"}
+,{"stream_name":"stdout","time":10587.390041252,"data":"[stage2-fold4] 162/540 loss 1.332 | 4.7분\n"}
+,{"stream_name":"stdout","time":10680.231280674,"data":"[stage2-fold4] 216/540 loss 1.376 | 6.2분\n"}
+,{"stream_name":"stdout","time":10776.348970182,"data":"[stage2-fold4] 270/540 loss 1.411 | 7.8분\n"}
+,{"stream_name":"stdout","time":10874.154756555,"data":"[stage2-fold4] 324/540 loss 1.073 | 9.5분\n"}
+,{"stream_name":"stdout","time":10970.534883774,"data":"[stage2-fold4] 378/540 loss 1.101 | 11.1분\n"}
+,{"stream_name":"stdout","time":11063.627415395,"data":"[stage2-fold4] 432/540 loss 1.078 | 12.6분\n"}
+,{"stream_name":"stdout","time":11155.139906537,"data":"[stage2-fold4] 486/540 loss 1.091 | 14.1분\n"}
+,{"stream_name":"stdout","time":11245.412591398,"data":"[stage2-fold4] 540/540 loss 1.056 | 15.6분\n"}
+,{"stream_name":"stdout","time":11245.606330991,"data":"[stage2-fold4] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 15.6분\n"}
+,{"stream_name":"stdout","time":11298.898849759,"data":"fold 4: LoRA BA 0.6000 | 188.1분\n"}
+,{"stream_name":"stdout","time":11299.239019273,"data":"[stage2-full] 첫 epoch 배치 순서 해시: seed 42 4b6af9fbef49 / 실행 seed 44 d0cd7cc06c5d\n"}
+,{"stream_name":"stdout","time":11420.208398433,"data":"[stage2-full] 67/676 loss 1.325 | 2.0분\n"}
+,{"stream_name":"stdout","time":11536.922401146,"data":"[stage2-full] 134/676 loss 1.339 | 4.0분\n"}
+,{"stream_name":"stdout","time":11649.11420638,"data":"[stage2-full] 201/676 loss 1.449 | 5.8분\n"}
+,{"stream_name":"stdout","time":11766.187599641,"data":"[stage2-full] 268/676 loss 1.298 | 7.8분\n"}
+,{"stream_name":"stdout","time":11884.704514607,"data":"[stage2-full] 335/676 loss 1.295 | 9.8분\n"}
+,{"stream_name":"stdout","time":11999.125288228,"data":"[stage2-full] 402/676 loss 1.124 | 11.7분\n"}
+,{"stream_name":"stdout","time":12113.760481733,"data":"[stage2-full] 469/676 loss 1.044 | 13.6분\n"}
+,{"stream_name":"stdout","time":12226.131552164,"data":"[stage2-full] 536/676 loss 0.996 | 15.4분\n"}
+,{"stream_name":"stdout","time":12348.741184124,"data":"[stage2-full] 603/676 loss 1.033 | 17.5분\n"}
+,{"stream_name":"stdout","time":12468.979095915,"data":"[stage2-full] 670/676 loss 1.041 | 19.5분\n"}
+,{"stream_name":"stdout","time":12479.800891469,"data":"[stage2-full] 완료: 676스텝, 비정상 손실로 건너뜀 0회, 19.7분\n"}
+,{"stream_name":"stdout","time":12480.281741282,"data":"테스트 로짓: train 전체로 학습한 모델 1개\n"}
+,{"stream_name":"stdout","time":12480.281775648,"data":"LoRA OOF BA: 0.6042 (fold 0: 0.5704) | 207.8분\n"}
+,{"stream_name":"stdout","time":12480.281781191,"data":"저장: ntl_lora_v12h4_s44_oof.npz\n"}
+,{"stream_name":"stdout","time":12480.730001649,"data":"OOF 파일: ntl_lora_v12h4_s44_oof.npz {'oof': (2699, 18), 'test': (3, 18), 'y': (2699,), 'fold': (2699,), 'ids': (2699,), 'test_ids': (3,)}\n"}
+,{"stream_name":"stdout","time":12480.730049995,"data":"저장된 가중치: ['ntl_lora_v12h4_s44_fold0.pt', 'ntl_lora_v12h4_s44_fold1.pt', 'ntl_lora_v12h4_s44_fold2.pt', 'ntl_lora_v12h4_s44_fold3.pt', 'ntl_lora_v12h4_s44_fold4.pt', 'ntl_lora_v12h4_s44_full.pt']\n"}
+,{"stream_name":"stdout","time":12480.730055262,"data":"== SEED DONE == v12h4_s44 207.8분\n"}
+,{"stream_name":"stdout","time":12480.730858813,"data":"== LORA RUN DONE == 207.8분\n"}
+,{"stream_name":"stderr","time":12485.987478167,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":12485.987506428,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":12486.137038717,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":12486.137062782,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":12486.906701538,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":12487.00344203,"data":"[NbConvertApp] Writing 96402 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":12489.467224344,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":12490.142093971,"data":"[NbConvertApp] Writing 543651 bytes to __results__.html\n"}
+]
