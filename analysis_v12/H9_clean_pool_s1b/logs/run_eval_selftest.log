@@ -1,0 +1,54 @@
+===== expq v12_h9_eval_selftest 시작 2026-11-30 19:28:37 =====
+### 2026-11-30 19:28:37 H9 run 시작 (selftest, 4a79ffa)
+### 2026-11-30 19:28:37 h9_eval.py 시작 -> analysis_v12/H9_clean_pool_s1b/logs/h9_eval_selftest.log
+### 2026-11-30 19:31:15 h9_eval.py 끝
+### 2026-11-30 19:31:15 sim_h9.py 시작 -> analysis_v12/H9_clean_pool_s1b/logs/sim_h9_selftest.log
+### 2026-11-30 19:32:51 sim_h9.py 끝
+--- 판정 입력 (h9_eval_selftest.log)
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) — selftest [2.6분]
+  C1 Δ_SK(H9 − V11) +0.0000 (+0.000000) (기준 ≥ +0.0040) -> 거짓 | P(Δ>0) 0.000 (기준 ≥ 0.90) -> 거짓 | Δ>0 fold 0/5 (기준 ≥ 4) -> 거짓 | 95% 구간 [+0.0000, +0.0000] | C1 -> 거짓
+  C2 Δ_SK(H9 − C0h5) +0.0000 (+0.000002) (기준 ≥ +0.0040) -> 거짓 | P(Δ>0) 0.498, Δ>0 fold 3/5, 95% 구간 [-0.0041, +0.0041]
+  C3 Δ_SK(H9r − V11) +0.0000 (+0.000000) (기준 > 0) -> 거짓 | P(Δ>0) 0.000, Δ>0 fold 0/5
+  C4·C5: sim_h9.log '판정 입력' 줄
+  C6 목표 3쌍 중 게이트 뒤 상호 오답이 V11보다 줄어든 쌍 0/3 (기준 ≥ 2) -> 거짓 | gemini-3.7-flash·gemini-3.8-flash 86 → 86, glm-5.3·glm-5.3-flash 70 → 70, gpt-5.5·kimi-k3 37 → 37
+  C7 건드리지 않은 13개 라벨 게이트 뒤 recall 평균 변화(H9 − V11) +0.0000 (+0.000000) (기준 ≥ −0.005) -> 참
+  (기각 규칙) Δ_SK(H9 − V11) ≤ 0 -> 참 | Δ_SK(H9 − C0h5) ≤ 0 -> 거짓 | (C4의 Δ̄ < −0.0020은 sim_h9.log)
+  재현 점검: R1 맞음, R2 맞음, R3 맞음 (test 경로 표 같음, 기록만) | D4 -
+  selftest: Δ(H9 − V11)·Δ(H9r − V11)·Δ(H9 − H9r)(점 추정·fold별), 8쌍 표, C7이 정확히 0 / 같음 -> 맞음
+
+### H9 평가 끝 [2.6분]
+--- 판정 입력 (sim_h9_selftest.log)
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) — 참고용 실행 [1.6분]
+  C4 G2 test 경로 P 6개 Δ̄ (H9 − V11, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) +0.0000 (+0.000000) (기준 ≥ 0) -> 참 | Δ̄ bootstrap 2.5 / 97.5 백분위수 +0.0000 / +0.0000
+  C5 G2 test 경로 P 7개(+ imb) 시나리오 평균 Δ(H9 − V11)의 최솟값 +0.0000 (+0.000000) (기준 ≥ −0.0030) -> 참 | m18 +0.0000, m12 +0.0000, m9 +0.0000, m6 +0.0000, m3 +0.0000, mvar +0.0000, imb +0.0000
+  (기각 규칙) C4의 Δ̄ < −0.0020 -> 거짓
+  (참고) H9 − C0h5: P 6개 Δ̄ +0.0009, P 7개 최솟값 -0.0002 | Δ̄ bootstrap 2.5 / 97.5 -0.0009 / +0.0026
+  (참고) H9r − V11: P 6개 Δ̄ +0.0000, P 7개 최솟값 +0.0000 | Δ̄ bootstrap 2.5 / 97.5 +0.0000 / +0.0000
+  (참고) C0h5 − V11: P 6개 Δ̄ -0.0009, P 7개 최솟값 -0.0022 | Δ̄ bootstrap 2.5 / 97.5 -0.0026 / +0.0009
+  selftest: 모든 (시나리오, seed)의 Δ(H9 − V11)·Δ(H9r − V11)가 정확히 0, 바뀐 지문 0 -> 맞음
+
+### H9 시뮬레이션 끝 [1.6분]
+### H9 run 끝
+	Command being timed: "bash -c bash analysis_v12/H9_clean_pool_s1b/run_eval.sh selftest"
+	User time (seconds): 254.84
+	System time (seconds): 2.29
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:14.15
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 457820
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 547393
+	Voluntary context switches: 306
+	Involuntary context switches: 45070
+	Swaps: 0
+	File system inputs: 1032
+	File system outputs: 256
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
