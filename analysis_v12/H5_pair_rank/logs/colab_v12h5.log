@@ -1,0 +1,658 @@
+Input Notebook:  v12h5_deb.ipynb
+Output Notebook: /content/out/v12h5_deb_executed.ipynb
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:138: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+
+Downloading bytes:           |  0.00B            
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Open Pool: 115MB, md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 (고정판)
+v12-H5: /content/out에 있는 DeBERTa 파일(있으면 그 자리에서 이어 함): 없음
+v12-H5: 시작 가중치: ['/content/data/deb-init/ntl_deb_v11h4_stage1.pt']
+
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: True | scikit-learn 1.6.1
+
+프롬프트 그룹 KFold BA: 0.3145
+
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+device=cuda:0, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+DeBERTa 폴더=/content/models/deberta-v3-large, 실행=True
+
+GPU: Tesla T4 | capability (7, 5) | torch 2.14.1+cu130 | transformers 5.22.1 | deb_amp auto | grad ckpt True
+
+/usr/local/lib/python3.13/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/390 [00:00<?, ?it/s]
+DeBERTa: /content/models/deberta-v3-large | 파라미터 434,030,610개 (전부 학습) | 연산 정밀도 torch.float16 | 풀링 mean
+
+DeBERTa Stage 1 시작 가중치: /content/data/deb-init/ntl_deb_v11h4_stage1.pt (md5 7e8c71a25a23d3d0ec04957bab563d6c) | Stage 1b 안 함(C0)
+v11-H4 C0: 시작 가중치를 그대로 Stage 1 결과로 씁니다(Stage 1b 없음).
+
+DeBERTa Stage 1 fold 0 BA: 0.5648 | 1.1분
+
+v12-H5 이어 하기 상태: C0 끝난 fold [], H5 끝난 fold [], p_ref 키 []
+
+Stage 1 train 2,699개 DeBERTa BA 0.5698 (학습에 쓴 행이라 참고만) | 1.6분
+
+fold 0: 학습 지문 2159개, 검증 540개 | 학습 짝 958개 (쌍별 gemini-3.7-flash·gemini-3.8-flash 120, glm-5.3·glm-5.3-flash 120, claude-fable-5·glm-5.3-flash 119, claude-fable-5·glm-5.3 119, gpt-5.6-luna·gpt-5.6-sol 120, gemini-3.6-flash·gemini-3.7-flash 120, gpt-5.6-sol·gpt-5.6-terra 120, gpt-5.5·kimi-k3 120) | 짝의 fold 0 행 0개
+
+[deb-c0-fold0] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-c0-fold0] val 0/270: loss 1.2015, BA 0.5648 (train loss 0.000) | 0.1분
+
+[deb-c0-fold0] 27/270 loss 1.511 | 0.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold0] val 27/270: loss 1.2803, BA 0.5370 (train loss 1.511) | 0.7분
+
+[deb-c0-fold0] 54/270 loss 1.407 | 1.1분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold0] val 54/270: loss 1.1532, BA 0.5704 (train loss 1.407) | 1.2분
+
+[deb-c0-fold0] 81/270 loss 1.322 | 1.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold0] val 81/270: loss 1.1215, BA 0.5815 (train loss 1.322) | 1.9분
+
+[deb-c0-fold0] 108/270 loss 1.280 | 2.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold0] val 108/270: loss 1.1311, BA 0.5907 (train loss 1.280) | 2.5분
+
+[deb-c0-fold0] 135/270 loss 1.330 | 3.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold0] val 135/270: loss 1.1598, BA 0.5907 (train loss 1.330) | 3.1분
+
+[deb-c0-fold0] 162/270 loss 1.079 | 3.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold0] val 162/270: loss 1.1039, BA 0.5981 (train loss 1.079) | 3.7분
+
+[deb-c0-fold0] 189/270 loss 0.937 | 4.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold0] val 189/270: loss 1.1438, BA 0.5926 (train loss 0.937) | 4.3분
+
+[deb-c0-fold0] 216/270 loss 0.923 | 4.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold0] val 216/270: loss 1.1345, BA 0.5963 (train loss 0.923) | 4.9분
+
+[deb-c0-fold0] 243/270 loss 0.930 | 5.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold0] val 243/270: loss 1.1149, BA 0.6130 (train loss 0.930) | 5.5분
+
+[deb-c0-fold0] 270/270 loss 0.907 | 6.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold0] val 270/270: loss 1.1142, BA 0.6148 (train loss 0.907) | 6.1분
+
+[deb-c0-fold0] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 6.1분
+
+fold 0: C0 DeBERTa BA 0.6148 (V11 0.6019, 차이 +0.0129, R5 ±0.02 안: 예) | p_ref (2159, 18) 저장 | 8.2분
+
+fold 0: H5 0스텝 KL(p_ref ‖ Stage 1) 0.29542 (학습 지문 2159개 평균) | p_ref 학습 짝 정확도 0.926
+
+[deb-h5-fold0] v12-H5 짝: 958개 | 무작위 마이크로 배치 270개/epoch | 갱신마다 짝 마이크로 배치 2개 x 짝 4개 | λ 0.5 (0 -> 목표 54.0스텝) | m 1.0 | β 0.1 | 짝 seed 1000(+epoch)
+
+[deb-h5-fold0] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-h5-fold0] val 0/270: loss 1.2015, BA 0.5648 (train loss 0.000) | 0.1분 | CE 0.000, 짝 0.000, KL 0.0000, 짝 정확도 0.000, λ 0.000
+
+[deb-h5-fold0] 27/270 loss 1.517 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.470, 짝 0.844, KL 0.3475, 짝 정확도 0.759, λ 0.241
+
+[deb-h5-fold0] val 27/270: loss 1.3316, BA 0.5296 (train loss 1.517) | 1.3분 | CE 1.470, 짝 0.844, KL 0.3475, 짝 정확도 0.759, λ 0.241
+
+[deb-h5-fold0] 54/270 loss 1.438 | 2.4분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 1.399, 짝 0.764, KL 0.3108, 짝 정확도 0.788, λ 0.491
+
+[deb-h5-fold0] val 54/270: loss 1.2032, BA 0.5741 (train loss 1.438) | 2.5분 | CE 1.399, 짝 0.764, KL 0.3108, 짝 정확도 0.788, λ 0.491
+
+[deb-h5-fold0] 81/270 loss 1.314 | 3.7분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 1.280, 짝 0.700, KL 0.2633, 짝 정확도 0.826, λ 0.500
+
+[deb-h5-fold0] val 81/270: loss 1.1435, BA 0.5963 (train loss 1.314) | 3.8분 | CE 1.280, 짝 0.700, KL 0.2633, 짝 정확도 0.826, λ 0.500
+
+[deb-h5-fold0] 108/270 loss 1.251 | 5.0분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 1.222, 짝 0.576, KL 0.2336, 짝 정확도 0.883, λ 0.500
+
+[deb-h5-fold0] val 108/270: loss 1.1422, BA 0.6056 (train loss 1.251) | 5.1분 | CE 1.222, 짝 0.576, KL 0.2336, 짝 정확도 0.883, λ 0.500
+
+[deb-h5-fold0] 135/270 loss 1.257 | 6.2분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 1.232, 짝 0.497, KL 0.1919, 짝 정확도 0.904, λ 0.500
+
+[deb-h5-fold0] val 135/270: loss 1.2132, BA 0.5759 (train loss 1.257) | 6.3분 | CE 1.232, 짝 0.497, KL 0.1919, 짝 정확도 0.904, λ 0.500
+
+[deb-h5-fold0] 162/270 loss 1.007 | 7.4분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 0.988, 짝 0.413, KL 0.1532, 짝 정확도 0.929, λ 0.500
+
+[deb-h5-fold0] val 162/270: loss 1.2208, BA 0.5907 (train loss 1.007) | 7.5분 | CE 0.988, 짝 0.413, KL 0.1532, 짝 정확도 0.929, λ 0.500
+
+[deb-h5-fold0] 189/270 loss 0.874 | 8.7분 | 건너뜀 0, fp16 overflow 2, scale 16384 | CE 0.859, 짝 0.326, KL 0.1374, 짝 정확도 0.943, λ 0.500
+
+[deb-h5-fold0] val 189/270: loss 1.2442, BA 0.5852 (train loss 0.874) | 8.8분 | CE 0.859, 짝 0.326, KL 0.1374, 짝 정확도 0.943, λ 0.500
+
+[deb-h5-fold0] 216/270 loss 0.846 | 10.0분 | 건너뜀 0, fp16 overflow 2, scale 16384 | CE 0.834, 짝 0.297, KL 0.1212, 짝 정확도 0.955, λ 0.500
+
+[deb-h5-fold0] val 216/270: loss 1.2268, BA 0.5889 (train loss 0.846) | 10.1분 | CE 0.834, 짝 0.297, KL 0.1212, 짝 정확도 0.955, λ 0.500
+
+[deb-h5-fold0] 243/270 loss 0.874 | 11.2분 | 건너뜀 0, fp16 overflow 2, scale 16384 | CE 0.862, 짝 0.293, KL 0.1348, 짝 정확도 0.964, λ 0.500
+
+[deb-h5-fold0] val 243/270: loss 1.2107, BA 0.5981 (train loss 0.874) | 11.3분 | CE 0.862, 짝 0.293, KL 0.1348, 짝 정확도 0.964, λ 0.500
+
+[deb-h5-fold0] 270/270 loss 0.850 | 12.4분 | 건너뜀 0, fp16 overflow 2, scale 16384 | CE 0.838, 짝 0.291, KL 0.1332, 짝 정확도 0.951, λ 0.500
+
+[deb-h5-fold0] val 270/270: loss 1.2128, BA 0.6000 (train loss 0.850) | 12.5분 | CE 0.838, 짝 0.291, KL 0.1332, 짝 정확도 0.951, λ 0.500
+
+[deb-h5-fold0] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 2회, 12.5분
+
+[deb-h5-fold0] v12-H5 짝 사용 2,160개 (학습 짝 958개의 2.25배) | 끝 이동 평균 CE 0.8383, 짝 손실 0.2909, KL 0.13324, 학습 짝 정확도 0.951
+
+fold 0: H5 DeBERTa BA 0.6000 (C0 0.6148) | 21.1분
+
+fold 1: 학습 지문 2159개, 검증 540개 | 학습 짝 958개 (쌍별 gemini-3.7-flash·gemini-3.8-flash 120, glm-5.3·glm-5.3-flash 120, claude-fable-5·glm-5.3-flash 119, claude-fable-5·glm-5.3 119, gpt-5.6-luna·gpt-5.6-sol 120, gemini-3.6-flash·gemini-3.7-flash 120, gpt-5.6-sol·gpt-5.6-terra 120, gpt-5.5·kimi-k3 120) | 짝의 fold 1 행 0개
+
+[deb-c0-fold1] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-c0-fold1] val 0/270: loss 1.1516, BA 0.6037 (train loss 0.000) | 0.1분
+
+[deb-c0-fold1] 27/270 loss 1.418 | 0.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold1] val 27/270: loss 1.2670, BA 0.5444 (train loss 1.418) | 0.7분
+
+[deb-c0-fold1] 54/270 loss 1.404 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold1] val 54/270: loss 1.1802, BA 0.5574 (train loss 1.404) | 1.3분
+
+[deb-c0-fold1] 81/270 loss 1.350 | 1.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold1] val 81/270: loss 1.1712, BA 0.5352 (train loss 1.350) | 1.9분
+
+[deb-c0-fold1] 108/270 loss 1.301 | 2.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold1] val 108/270: loss 1.1270, BA 0.5852 (train loss 1.301) | 2.5분
+
+[deb-c0-fold1] 135/270 loss 1.281 | 3.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold1] val 135/270: loss 1.0309, BA 0.6111 (train loss 1.281) | 3.1분
+
+[deb-c0-fold1] 162/270 loss 1.067 | 3.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold1] val 162/270: loss 1.0711, BA 0.5815 (train loss 1.067) | 3.7분
+
+[deb-c0-fold1] 189/270 loss 0.966 | 4.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold1] val 189/270: loss 1.0959, BA 0.5685 (train loss 0.966) | 4.4분
+
+[deb-c0-fold1] 216/270 loss 0.911 | 4.9분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-c0-fold1] val 216/270: loss 1.0902, BA 0.5722 (train loss 0.911) | 5.0분
+
+[deb-c0-fold1] 243/270 loss 0.919 | 5.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-c0-fold1] val 243/270: loss 1.1084, BA 0.5926 (train loss 0.919) | 5.5분
+
+[deb-c0-fold1] 270/270 loss 0.920 | 6.0분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-c0-fold1] val 270/270: loss 1.1046, BA 0.5963 (train loss 0.920) | 6.1분
+
+[deb-c0-fold1] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 6.1분
+
+fold 1: C0 DeBERTa BA 0.5963 (V11 0.5889, 차이 +0.0074, R5 ±0.02 안: 예) | p_ref (2159, 18) 저장 | 27.8분
+
+fold 1: H5 0스텝 KL(p_ref ‖ Stage 1) 0.29724 (학습 지문 2159개 평균) | p_ref 학습 짝 정확도 0.907
+
+[deb-h5-fold1] v12-H5 짝: 958개 | 무작위 마이크로 배치 270개/epoch | 갱신마다 짝 마이크로 배치 2개 x 짝 4개 | λ 0.5 (0 -> 목표 54.0스텝) | m 1.0 | β 0.1 | 짝 seed 1000(+epoch)
+
+[deb-h5-fold1] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-h5-fold1] val 0/270: loss 1.1516, BA 0.6037 (train loss 0.000) | 0.1분 | CE 0.000, 짝 0.000, KL 0.0000, 짝 정확도 0.000, λ 0.000
+
+[deb-h5-fold1] 27/270 loss 1.419 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.377, 짝 1.087, KL 0.3658, 짝 정확도 0.601, λ 0.241
+
+[deb-h5-fold1] val 27/270: loss 1.3200, BA 0.5278 (train loss 1.419) | 1.3분 | CE 1.377, 짝 1.087, KL 0.3658, 짝 정확도 0.601, λ 0.241
+
+[deb-h5-fold1] 54/270 loss 1.385 | 2.4분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.348, 짝 0.860, KL 0.2973, 짝 정확도 0.718, λ 0.491
+
+[deb-h5-fold1] val 54/270: loss 1.1966, BA 0.5463 (train loss 1.385) | 2.6분 | CE 1.348, 짝 0.860, KL 0.2973, 짝 정확도 0.718, λ 0.491
+
+[deb-h5-fold1] 81/270 loss 1.324 | 3.7분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.289, 짝 0.763, KL 0.2549, 짝 정확도 0.798, λ 0.500
+
+[deb-h5-fold1] val 81/270: loss 1.1987, BA 0.5315 (train loss 1.324) | 3.8분 | CE 1.289, 짝 0.763, KL 0.2549, 짝 정확도 0.798, λ 0.500
+
+[deb-h5-fold1] 108/270 loss 1.278 | 5.0분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.245, 짝 0.615, KL 0.2514, 짝 정확도 0.854, λ 0.500
+
+[deb-h5-fold1] val 108/270: loss 1.1182, BA 0.5759 (train loss 1.278) | 5.1분 | CE 1.245, 짝 0.615, KL 0.2514, 짝 정확도 0.854, λ 0.500
+
+[deb-h5-fold1] 135/270 loss 1.223 | 6.2분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.197, 짝 0.552, KL 0.2021, 짝 정확도 0.883, λ 0.500
+
+[deb-h5-fold1] val 135/270: loss 1.0915, BA 0.5870 (train loss 1.223) | 6.3분 | CE 1.197, 짝 0.552, KL 0.2021, 짝 정확도 0.883, λ 0.500
+
+[deb-h5-fold1] 162/270 loss 0.989 | 7.4분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.969, 짝 0.415, KL 0.1785, 짝 정확도 0.929, λ 0.500
+
+[deb-h5-fold1] val 162/270: loss 1.1488, BA 0.5593 (train loss 0.989) | 7.5분 | CE 0.969, 짝 0.415, KL 0.1785, 짝 정확도 0.929, λ 0.500
+
+[deb-h5-fold1] 189/270 loss 0.891 | 8.7분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.874, 짝 0.341, KL 0.1582, 짝 정확도 0.943, λ 0.500
+
+[deb-h5-fold1] val 189/270: loss 1.1498, BA 0.5667 (train loss 0.891) | 8.8분 | CE 0.874, 짝 0.341, KL 0.1582, 짝 정확도 0.943, λ 0.500
+
+[deb-h5-fold1] 216/270 loss 0.826 | 10.0분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.812, 짝 0.315, KL 0.1535, 짝 정확도 0.940, λ 0.500
+
+[deb-h5-fold1] val 216/270: loss 1.1658, BA 0.5537 (train loss 0.826) | 10.1분 | CE 0.812, 짝 0.315, KL 0.1535, 짝 정확도 0.940, λ 0.500
+
+[deb-h5-fold1] 243/270 loss 0.864 | 11.2분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.852, 짝 0.322, KL 0.1355, 짝 정확도 0.950, λ 0.500
+
+[deb-h5-fold1] val 243/270: loss 1.2004, BA 0.5519 (train loss 0.864) | 11.3분 | CE 0.852, 짝 0.322, KL 0.1355, 짝 정확도 0.950, λ 0.500
+
+[deb-h5-fold1] 270/270 loss 0.866 | 12.4분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.853, 짝 0.301, KL 0.1409, 짝 정확도 0.937, λ 0.500
+
+[deb-h5-fold1] val 270/270: loss 1.1901, BA 0.5556 (train loss 0.866) | 12.5분 | CE 0.853, 짝 0.301, KL 0.1409, 짝 정확도 0.937, λ 0.500
+
+[deb-h5-fold1] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 12.5분
+
+[deb-h5-fold1] v12-H5 짝 사용 2,160개 (학습 짝 958개의 2.25배) | 끝 이동 평균 CE 0.8529, 짝 손실 0.3011, KL 0.14093, 학습 짝 정확도 0.937
+
+fold 1: H5 DeBERTa BA 0.5556 (C0 0.5963) | 40.7분
+
+fold 2: 학습 지문 2159개, 검증 540개 | 학습 짝 958개 (쌍별 gemini-3.7-flash·gemini-3.8-flash 120, glm-5.3·glm-5.3-flash 120, claude-fable-5·glm-5.3-flash 119, claude-fable-5·glm-5.3 119, gpt-5.6-luna·gpt-5.6-sol 120, gemini-3.6-flash·gemini-3.7-flash 120, gpt-5.6-sol·gpt-5.6-terra 120, gpt-5.5·kimi-k3 120) | 짝의 fold 2 행 0개
+
+[deb-c0-fold2] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-c0-fold2] val 0/270: loss 1.1511, BA 0.5648 (train loss 0.000) | 0.1분
+
+[deb-c0-fold2] 27/270 loss 1.468 | 0.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold2] val 27/270: loss 1.1258, BA 0.5907 (train loss 1.468) | 0.7분
+
+[deb-c0-fold2] 54/270 loss 1.375 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold2] val 54/270: loss 1.2022, BA 0.5556 (train loss 1.375) | 1.3분
+
+[deb-c0-fold2] 81/270 loss 1.302 | 1.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold2] val 81/270: loss 1.2041, BA 0.5519 (train loss 1.302) | 1.9분
+
+[deb-c0-fold2] 108/270 loss 1.246 | 2.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold2] val 108/270: loss 1.1661, BA 0.5704 (train loss 1.246) | 2.5분
+
+[deb-c0-fold2] 135/270 loss 1.359 | 3.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold2] val 135/270: loss 1.1189, BA 0.5704 (train loss 1.359) | 3.1분
+
+[deb-c0-fold2] 162/270 loss 1.067 | 3.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold2] val 162/270: loss 1.0561, BA 0.6074 (train loss 1.067) | 3.7분
+
+[deb-c0-fold2] 189/270 loss 0.948 | 4.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold2] val 189/270: loss 1.0775, BA 0.5926 (train loss 0.948) | 4.4분
+
+[deb-c0-fold2] 216/270 loss 0.910 | 4.9분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold2] val 216/270: loss 1.0809, BA 0.6000 (train loss 0.910) | 5.0분
+
+[deb-c0-fold2] 243/270 loss 0.995 | 5.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold2] val 243/270: loss 1.0687, BA 0.6074 (train loss 0.995) | 5.6분
+
+[deb-c0-fold2] 270/270 loss 0.926 | 6.1분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold2] val 270/270: loss 1.0709, BA 0.6074 (train loss 0.926) | 6.2분
+
+[deb-c0-fold2] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 6.2분
+
+fold 2: C0 DeBERTa BA 0.6074 (V11 0.6056, 차이 +0.0018, R5 ±0.02 안: 예) | p_ref (2159, 18) 저장 | 47.5분
+
+fold 2: H5 0스텝 KL(p_ref ‖ Stage 1) 0.28590 (학습 지문 2159개 평균) | p_ref 학습 짝 정확도 0.914
+
+[deb-h5-fold2] v12-H5 짝: 958개 | 무작위 마이크로 배치 270개/epoch | 갱신마다 짝 마이크로 배치 2개 x 짝 4개 | λ 0.5 (0 -> 목표 54.0스텝) | m 1.0 | β 0.1 | 짝 seed 1000(+epoch)
+
+[deb-h5-fold2] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-h5-fold2] val 0/270: loss 1.1511, BA 0.5648 (train loss 0.000) | 0.1분 | CE 0.000, 짝 0.000, KL 0.0000, 짝 정확도 0.000, λ 0.000
+
+[deb-h5-fold2] 27/270 loss 1.384 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.346, 짝 1.149, KL 0.3324, 짝 정확도 0.596, λ 0.241
+
+[deb-h5-fold2] val 27/270: loss 1.1264, BA 0.5852 (train loss 1.384) | 1.3분 | CE 1.346, 짝 1.149, KL 0.3324, 짝 정확도 0.596, λ 0.241
+
+[deb-h5-fold2] 54/270 loss 1.348 | 2.5분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.310, 짝 0.891, KL 0.3143, 짝 정확도 0.728, λ 0.491
+
+[deb-h5-fold2] val 54/270: loss 1.1507, BA 0.5981 (train loss 1.348) | 2.6분 | CE 1.310, 짝 0.891, KL 0.3143, 짝 정확도 0.728, λ 0.491
+
+[deb-h5-fold2] 81/270 loss 1.278 | 3.7분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.245, 짝 0.811, KL 0.2566, 짝 정확도 0.772, λ 0.500
+
+[deb-h5-fold2] val 81/270: loss 1.2331, BA 0.5407 (train loss 1.278) | 3.8분 | CE 1.245, 짝 0.811, KL 0.2566, 짝 정확도 0.772, λ 0.500
+
+[deb-h5-fold2] 108/270 loss 1.209 | 5.0분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.179, 짝 0.618, KL 0.2504, 짝 정확도 0.867, λ 0.500
+
+[deb-h5-fold2] val 108/270: loss 1.1971, BA 0.5648 (train loss 1.209) | 5.1분 | CE 1.179, 짝 0.618, KL 0.2504, 짝 정확도 0.867, λ 0.500
+
+[deb-h5-fold2] 135/270 loss 1.270 | 6.2분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 1.245, 짝 0.538, KL 0.2080, 짝 정확도 0.877, λ 0.500
+
+[deb-h5-fold2] val 135/270: loss 1.1527, BA 0.5704 (train loss 1.270) | 6.3분 | CE 1.245, 짝 0.538, KL 0.2080, 짝 정확도 0.877, λ 0.500
+
+[deb-h5-fold2] 162/270 loss 0.978 | 7.4분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 0.960, 짝 0.435, KL 0.1604, 짝 정확도 0.911, λ 0.500
+
+[deb-h5-fold2] val 162/270: loss 1.1026, BA 0.5926 (train loss 0.978) | 7.5분 | CE 0.960, 짝 0.435, KL 0.1604, 짝 정확도 0.911, λ 0.500
+
+[deb-h5-fold2] 189/270 loss 0.883 | 8.7분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 0.868, 짝 0.358, KL 0.1445, 짝 정확도 0.930, λ 0.500
+
+[deb-h5-fold2] val 189/270: loss 1.1535, BA 0.5852 (train loss 0.883) | 8.8분 | CE 0.868, 짝 0.358, KL 0.1445, 짝 정확도 0.930, λ 0.500
+
+[deb-h5-fold2] 216/270 loss 0.842 | 10.0분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 0.829, 짝 0.322, KL 0.1336, 짝 정확도 0.939, λ 0.500
+
+[deb-h5-fold2] val 216/270: loss 1.1712, BA 0.5852 (train loss 0.842) | 10.1분 | CE 0.829, 짝 0.322, KL 0.1336, 짝 정확도 0.939, λ 0.500
+
+[deb-h5-fold2] 243/270 loss 0.929 | 11.2분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 0.917, 짝 0.339, KL 0.1332, 짝 정확도 0.933, λ 0.500
+
+[deb-h5-fold2] val 243/270: loss 1.1581, BA 0.5870 (train loss 0.929) | 11.3분 | CE 0.917, 짝 0.339, KL 0.1332, 짝 정확도 0.933, λ 0.500
+
+[deb-h5-fold2] 270/270 loss 0.850 | 12.4분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 0.838, 짝 0.296, KL 0.1295, 짝 정확도 0.946, λ 0.500
+
+[deb-h5-fold2] val 270/270: loss 1.1585, BA 0.5796 (train loss 0.850) | 12.5분 | CE 0.838, 짝 0.296, KL 0.1295, 짝 정확도 0.946, λ 0.500
+
+[deb-h5-fold2] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 12.5분
+
+[deb-h5-fold2] v12-H5 짝 사용 2,160개 (학습 짝 958개의 2.25배) | 끝 이동 평균 CE 0.8383, 짝 손실 0.2963, KL 0.12954, 학습 짝 정확도 0.946
+
+fold 2: H5 DeBERTa BA 0.5796 (C0 0.6074) | 60.6분
+
+fold 3: 학습 지문 2160개, 검증 539개 | 학습 짝 960개 (쌍별 gemini-3.7-flash·gemini-3.8-flash 120, glm-5.3·glm-5.3-flash 120, claude-fable-5·glm-5.3-flash 120, claude-fable-5·glm-5.3 120, gpt-5.6-luna·gpt-5.6-sol 120, gemini-3.6-flash·gemini-3.7-flash 120, gpt-5.6-sol·gpt-5.6-terra 120, gpt-5.5·kimi-k3 120) | 짝의 fold 3 행 0개
+
+[deb-c0-fold3] 행 2,160개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-c0-fold3] val 0/270: loss 1.1270, BA 0.5585 (train loss 0.000) | 0.1분
+
+[deb-c0-fold3] 27/270 loss 1.333 | 0.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold3] val 27/270: loss 1.2112, BA 0.5419 (train loss 1.333) | 0.7분
+
+[deb-c0-fold3] 54/270 loss 1.352 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold3] val 54/270: loss 1.1871, BA 0.5637 (train loss 1.352) | 1.3분
+
+[deb-c0-fold3] 81/270 loss 1.252 | 1.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold3] val 81/270: loss 1.0498, BA 0.5768 (train loss 1.252) | 1.9분
+
+[deb-c0-fold3] 108/270 loss 1.323 | 2.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-c0-fold3] val 108/270: loss 1.1179, BA 0.5711 (train loss 1.323) | 2.5분
+
+[deb-c0-fold3] 135/270 loss 1.277 | 3.0분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-c0-fold3] val 135/270: loss 1.1328, BA 0.5754 (train loss 1.277) | 3.1분
+
+[deb-c0-fold3] 162/270 loss 1.072 | 3.6분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-c0-fold3] val 162/270: loss 1.1039, BA 0.5749 (train loss 1.072) | 3.7분
+
+[deb-c0-fold3] 189/270 loss 0.958 | 4.2분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-c0-fold3] val 189/270: loss 1.0382, BA 0.5897 (train loss 0.958) | 4.4분
+
+[deb-c0-fold3] 216/270 loss 0.922 | 4.9분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-c0-fold3] val 216/270: loss 1.0594, BA 0.5973 (train loss 0.922) | 5.0분
+
+[deb-c0-fold3] 243/270 loss 0.978 | 5.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-c0-fold3] val 243/270: loss 1.0585, BA 0.5991 (train loss 0.978) | 5.5분
+
+[deb-c0-fold3] 270/270 loss 0.917 | 6.0분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[deb-c0-fold3] val 270/270: loss 1.0592, BA 0.5991 (train loss 0.917) | 6.1분
+
+[deb-c0-fold3] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 6.1분
+
+fold 3: C0 DeBERTa BA 0.5991 (V11 0.5899, 차이 +0.0092, R5 ±0.02 안: 예) | p_ref (2160, 18) 저장 | 67.3분
+
+fold 3: H5 0스텝 KL(p_ref ‖ Stage 1) 0.28511 (학습 지문 2160개 평균) | p_ref 학습 짝 정확도 0.917
+
+[deb-h5-fold3] v12-H5 짝: 960개 | 무작위 마이크로 배치 270개/epoch | 갱신마다 짝 마이크로 배치 2개 x 짝 4개 | λ 0.5 (0 -> 목표 54.0스텝) | m 1.0 | β 0.1 | 짝 seed 1000(+epoch)
+
+[deb-h5-fold3] 행 2,160개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-h5-fold3] val 0/270: loss 1.1270, BA 0.5585 (train loss 0.000) | 0.1분 | CE 0.000, 짝 0.000, KL 0.0000, 짝 정확도 0.000, λ 0.000
+
+[deb-h5-fold3] 27/270 loss 1.334 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.296, 짝 0.905, KL 0.3336, 짝 정확도 0.745, λ 0.241
+
+[deb-h5-fold3] val 27/270: loss 1.2198, BA 0.5345 (train loss 1.334) | 1.3분 | CE 1.296, 짝 0.905, KL 0.3336, 짝 정확도 0.745, λ 0.241
+
+[deb-h5-fold3] 54/270 loss 1.359 | 2.5분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.320, 짝 0.720, KL 0.3464, 짝 정확도 0.819, λ 0.491
+
+[deb-h5-fold3] val 54/270: loss 1.2244, BA 0.5508 (train loss 1.359) | 2.6분 | CE 1.320, 짝 0.720, KL 0.3464, 짝 정확도 0.819, λ 0.491
+
+[deb-h5-fold3] 81/270 loss 1.244 | 3.7분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.211, 짝 0.669, KL 0.2523, 짝 정확도 0.842, λ 0.500
+
+[deb-h5-fold3] val 81/270: loss 1.0876, BA 0.5656 (train loss 1.244) | 3.8분 | CE 1.211, 짝 0.669, KL 0.2523, 짝 정확도 0.842, λ 0.500
+
+[deb-h5-fold3] 108/270 loss 1.278 | 5.0분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.246, 짝 0.606, KL 0.2518, 짝 정확도 0.862, λ 0.500
+
+[deb-h5-fold3] val 108/270: loss 1.1293, BA 0.5767 (train loss 1.278) | 5.1분 | CE 1.246, 짝 0.606, KL 0.2518, 짝 정확도 0.862, λ 0.500
+
+[deb-h5-fold3] 135/270 loss 1.201 | 6.3분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.177, 짝 0.541, KL 0.1659, 짝 정확도 0.871, λ 0.500
+
+[deb-h5-fold3] val 135/270: loss 1.1279, BA 0.5735 (train loss 1.201) | 6.4분 | CE 1.177, 짝 0.541, KL 0.1659, 짝 정확도 0.871, λ 0.500
+
+[deb-h5-fold3] 162/270 loss 1.002 | 7.5분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.984, 짝 0.430, KL 0.1374, 짝 정확도 0.921, λ 0.500
+
+[deb-h5-fold3] val 162/270: loss 1.1358, BA 0.5824 (train loss 1.002) | 7.6분 | CE 0.984, 짝 0.430, KL 0.1374, 짝 정확도 0.921, λ 0.500
+
+[deb-h5-fold3] 189/270 loss 0.874 | 8.8분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.859, 짝 0.324, KL 0.1409, 짝 정확도 0.950, λ 0.500
+
+[deb-h5-fold3] val 189/270: loss 1.1264, BA 0.5713 (train loss 0.874) | 8.9분 | CE 0.859, 짝 0.324, KL 0.1409, 짝 정확도 0.950, λ 0.500
+
+[deb-h5-fold3] 216/270 loss 0.836 | 10.0분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.824, 짝 0.340, KL 0.1289, 짝 정확도 0.951, λ 0.500
+
+[deb-h5-fold3] val 216/270: loss 1.1435, BA 0.5862 (train loss 0.836) | 10.1분 | CE 0.824, 짝 0.340, KL 0.1289, 짝 정확도 0.951, λ 0.500
+
+[deb-h5-fold3] 243/270 loss 0.893 | 11.2분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.880, 짝 0.315, KL 0.1356, 짝 정확도 0.949, λ 0.500
+
+[deb-h5-fold3] val 243/270: loss 1.1382, BA 0.5862 (train loss 0.893) | 11.3분 | CE 0.880, 짝 0.315, KL 0.1356, 짝 정확도 0.949, λ 0.500
+
+[deb-h5-fold3] 270/270 loss 0.832 | 12.5분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.820, 짝 0.301, KL 0.1319, 짝 정확도 0.944, λ 0.500
+
+[deb-h5-fold3] val 270/270: loss 1.1384, BA 0.5825 (train loss 0.832) | 12.6분 | CE 0.820, 짝 0.301, KL 0.1319, 짝 정확도 0.944, λ 0.500
+
+[deb-h5-fold3] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 12.6분
+
+[deb-h5-fold3] v12-H5 짝 사용 2,160개 (학습 짝 960개의 2.25배) | 끝 이동 평균 CE 0.8197, 짝 손실 0.3014, KL 0.13191, 학습 짝 정확도 0.944
+
+fold 3: H5 DeBERTa BA 0.5825 (C0 0.5991) | 80.1분
+
+fold 4: 학습 지문 2159개, 검증 540개 | 학습 짝 958개 (쌍별 gemini-3.7-flash·gemini-3.8-flash 120, glm-5.3·glm-5.3-flash 120, claude-fable-5·glm-5.3-flash 119, claude-fable-5·glm-5.3 119, gpt-5.6-luna·gpt-5.6-sol 120, gemini-3.6-flash·gemini-3.7-flash 120, gpt-5.6-sol·gpt-5.6-terra 120, gpt-5.5·kimi-k3 120) | 짝의 fold 4 행 0개
+
+[deb-c0-fold4] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-c0-fold4] val 0/270: loss 1.2047, BA 0.5574 (train loss 0.000) | 0.1분
+
+[deb-c0-fold4] 27/270 loss 1.444 | 0.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold4] val 27/270: loss 1.2581, BA 0.5556 (train loss 1.444) | 0.7분
+
+[deb-c0-fold4] 54/270 loss 1.440 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold4] val 54/270: loss 1.2115, BA 0.5667 (train loss 1.440) | 1.3분
+
+[deb-c0-fold4] 81/270 loss 1.321 | 1.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold4] val 81/270: loss 1.1788, BA 0.5519 (train loss 1.321) | 1.9분
+
+[deb-c0-fold4] 108/270 loss 1.226 | 2.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold4] val 108/270: loss 1.2273, BA 0.5574 (train loss 1.226) | 2.5분
+
+[deb-c0-fold4] 135/270 loss 1.271 | 3.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold4] val 135/270: loss 1.1748, BA 0.5556 (train loss 1.271) | 3.1분
+
+[deb-c0-fold4] 162/270 loss 1.111 | 3.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold4] val 162/270: loss 1.0855, BA 0.5926 (train loss 1.111) | 3.7분
+
+[deb-c0-fold4] 189/270 loss 0.945 | 4.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold4] val 189/270: loss 1.1165, BA 0.5778 (train loss 0.945) | 4.3분
+
+[deb-c0-fold4] 216/270 loss 0.923 | 4.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold4] val 216/270: loss 1.1000, BA 0.5926 (train loss 0.923) | 5.0분
+
+[deb-c0-fold4] 243/270 loss 0.985 | 5.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold4] val 243/270: loss 1.0958, BA 0.6037 (train loss 0.985) | 5.5분
+
+[deb-c0-fold4] 270/270 loss 0.909 | 6.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-fold4] val 270/270: loss 1.0983, BA 0.6019 (train loss 0.909) | 6.1분
+
+[deb-c0-fold4] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 6.1분
+
+fold 4: C0 DeBERTa BA 0.6019 (V11 0.6000, 차이 +0.0019, R5 ±0.02 안: 예) | p_ref (2159, 18) 저장 | 86.7분
+
+fold 4: H5 0스텝 KL(p_ref ‖ Stage 1) 0.28025 (학습 지문 2159개 평균) | p_ref 학습 짝 정확도 0.911
+
+[deb-h5-fold4] v12-H5 짝: 958개 | 무작위 마이크로 배치 270개/epoch | 갱신마다 짝 마이크로 배치 2개 x 짝 4개 | λ 0.5 (0 -> 목표 54.0스텝) | m 1.0 | β 0.1 | 짝 seed 1000(+epoch)
+
+[deb-h5-fold4] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-h5-fold4] val 0/270: loss 1.2047, BA 0.5574 (train loss 0.000) | 0.1분 | CE 0.000, 짝 0.000, KL 0.0000, 짝 정확도 0.000, λ 0.000
+
+[deb-h5-fold4] 27/270 loss 1.557 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.506, 짝 0.872, KL 0.3879, 짝 정확도 0.616, λ 0.241
+
+[deb-h5-fold4] val 27/270: loss 1.2373, BA 0.5593 (train loss 1.557) | 1.3분 | CE 1.506, 짝 0.872, KL 0.3879, 짝 정확도 0.616, λ 0.241
+
+[deb-h5-fold4] 54/270 loss 1.465 | 2.4분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.424, 짝 0.770, KL 0.3281, 짝 정확도 0.758, λ 0.491
+
+[deb-h5-fold4] val 54/270: loss 1.2503, BA 0.5685 (train loss 1.465) | 2.5분 | CE 1.424, 짝 0.770, KL 0.3281, 짝 정확도 0.758, λ 0.491
+
+[deb-h5-fold4] 81/270 loss 1.315 | 3.7분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.281, 짝 0.715, KL 0.2481, 짝 정확도 0.799, λ 0.500
+
+[deb-h5-fold4] val 81/270: loss 1.2191, BA 0.5519 (train loss 1.315) | 3.8분 | CE 1.281, 짝 0.715, KL 0.2481, 짝 정확도 0.799, λ 0.500
+
+[deb-h5-fold4] 108/270 loss 1.179 | 5.0분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.151, 짝 0.620, KL 0.2122, 짝 정확도 0.851, λ 0.500
+
+[deb-h5-fold4] val 108/270: loss 1.2423, BA 0.5759 (train loss 1.179) | 5.1분 | CE 1.151, 짝 0.620, KL 0.2122, 짝 정확도 0.851, λ 0.500
+
+[deb-h5-fold4] 135/270 loss 1.190 | 6.2분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 1.165, 짝 0.509, KL 0.2040, 짝 정확도 0.882, λ 0.500
+
+[deb-h5-fold4] val 135/270: loss 1.2987, BA 0.5481 (train loss 1.190) | 6.3분 | CE 1.165, 짝 0.509, KL 0.2040, 짝 정확도 0.882, λ 0.500
+
+[deb-h5-fold4] 162/270 loss 1.001 | 7.4분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 0.983, 짝 0.405, KL 0.1663, 짝 정확도 0.918, λ 0.500
+
+[deb-h5-fold4] val 162/270: loss 1.1746, BA 0.5685 (train loss 1.001) | 7.5분 | CE 0.983, 짝 0.405, KL 0.1663, 짝 정확도 0.918, λ 0.500
+
+[deb-h5-fold4] 189/270 loss 0.860 | 8.7분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 0.846, 짝 0.317, KL 0.1432, 짝 정확도 0.942, λ 0.500
+
+[deb-h5-fold4] val 189/270: loss 1.2053, BA 0.5759 (train loss 0.860) | 8.8분 | CE 0.846, 짝 0.317, KL 0.1432, 짝 정확도 0.942, λ 0.500
+
+[deb-h5-fold4] 216/270 loss 0.831 | 10.0분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 0.819, 짝 0.305, KL 0.1292, 짝 정확도 0.945, λ 0.500
+
+[deb-h5-fold4] val 216/270: loss 1.1977, BA 0.5852 (train loss 0.831) | 10.1분 | CE 0.819, 짝 0.305, KL 0.1292, 짝 정확도 0.945, λ 0.500
+
+[deb-h5-fold4] 243/270 loss 0.880 | 11.2분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 0.867, 짝 0.321, KL 0.1451, 짝 정확도 0.936, λ 0.500
+
+[deb-h5-fold4] val 243/270: loss 1.2020, BA 0.5722 (train loss 0.880) | 11.3분 | CE 0.867, 짝 0.321, KL 0.1451, 짝 정확도 0.936, λ 0.500
+
+[deb-h5-fold4] 270/270 loss 0.817 | 12.4분 | 건너뜀 0, fp16 overflow 1, scale 32768 | CE 0.804, 짝 0.310, KL 0.1402, 짝 정확도 0.946, λ 0.500
+
+[deb-h5-fold4] val 270/270: loss 1.2031, BA 0.5778 (train loss 0.817) | 12.5분 | CE 0.804, 짝 0.310, KL 0.1402, 짝 정확도 0.946, λ 0.500
+
+[deb-h5-fold4] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 12.5분
+
+[deb-h5-fold4] v12-H5 짝 사용 2,160개 (학습 짝 958개의 2.25배) | 끝 이동 평균 CE 0.8039, 짝 손실 0.3099, KL 0.14022, 학습 짝 정확도 0.946
+
+fold 4: H5 DeBERTa BA 0.5778 (C0 0.6019) | 99.8분
+
+저장: /content/out/ntl_deb_v12h5c0_oof.npz, /content/out/ntl_deb_v12h5_oof.npz (oof (2699, 18)) | OOF DeBERTa BA C0 0.6039, H5 0.5791 | 99.8분
+
+[deb-c0-full] 행 2,699개 | 스텝 338 (epoch 2, 실효 배치 16) | warmup 33 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-c0-full] 33/338 loss 1.412 | 0.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-full] 66/338 loss 1.358 | 1.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-full] 99/338 loss 1.291 | 1.9분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-full] 132/338 loss 1.300 | 2.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-full] 165/338 loss 1.354 | 3.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-full] 198/338 loss 1.042 | 3.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-full] 231/338 loss 0.979 | 4.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-full] 264/338 loss 0.958 | 4.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-full] 297/338 loss 0.870 | 5.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-full] 330/338 loss 0.902 | 6.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[deb-c0-full] 완료: 338스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 6.1분
+
+저장: p_ref 전체 (2699, 18), /content/out/ntl_deb_v12h5c0_test.npy | 106.5분
+
+전체: 학습 짝 1198개 | H5 0스텝 KL(p_ref ‖ Stage 1) 0.30363
+
+[deb-h5-full] v12-H5 짝: 1198개 | 무작위 마이크로 배치 338개/epoch | 갱신마다 짝 마이크로 배치 2개 x 짝 4개 | λ 0.5 (0 -> 목표 67.6스텝) | m 1.0 | β 0.1 | 짝 seed 1000(+epoch)
+
+[deb-h5-full] 행 2,699개 | 스텝 338 (epoch 2, 실효 배치 16) | warmup 33 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+
+[deb-h5-full] 33/338 loss 1.426 | 1.5분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.389, 짝 0.825, KL 0.3297, 짝 정확도 0.773, λ 0.237
+
+[deb-h5-full] 66/338 loss 1.366 | 2.8분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.326, 짝 0.756, KL 0.3179, 짝 정확도 0.776, λ 0.481
+
+[deb-h5-full] 99/338 loss 1.283 | 4.2분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.249, 짝 0.712, KL 0.2679, 짝 정확도 0.818, λ 0.500
+
+[deb-h5-full] 132/338 loss 1.241 | 5.5분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.209, 짝 0.641, KL 0.2460, 짝 정확도 0.835, λ 0.500
+
+[deb-h5-full] 165/338 loss 1.266 | 6.9분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 1.238, 짝 0.508, KL 0.2220, 짝 정확도 0.900, λ 0.500
+
+[deb-h5-full] 198/338 loss 0.969 | 8.3분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.950, 짝 0.408, KL 0.1667, 짝 정확도 0.924, λ 0.500
+
+[deb-h5-full] 231/338 loss 0.898 | 9.6분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.883, 짝 0.346, KL 0.1556, 짝 정확도 0.941, λ 0.500
+
+[deb-h5-full] 264/338 loss 0.858 | 11.0분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.845, 짝 0.331, KL 0.1456, 짝 정확도 0.928, λ 0.500
+
+[deb-h5-full] 297/338 loss 0.800 | 12.4분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.787, 짝 0.289, KL 0.1365, 짝 정확도 0.963, λ 0.500
+
+[deb-h5-full] 330/338 loss 0.827 | 13.8분 | 건너뜀 0, fp16 overflow 0, scale 65536 | CE 0.813, 짝 0.291, KL 0.1535, 짝 정확도 0.965, λ 0.500
+
+[deb-h5-full] 완료: 338스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 14.1분
+
+[deb-h5-full] v12-H5 짝 사용 2,704개 (학습 짝 1198개의 2.26배) | 끝 이동 평균 CE 0.8226, 짝 손실 0.2739, KL 0.14606, 학습 짝 정확도 0.966
+
+저장: /content/out/ntl_deb_v12h5_full.pt, /content/out/ntl_deb_v12h5_test.npy (test (3, 18)) | 121.0분
+
+테스트 로짓: train 전체로 학습한 모델 1개
+DeBERTa OOF BA: 0.5791 (fold 0: 0.6000) | 121.0분
+DeBERTa 구간 GPU 메모리 최대 사용량: 8.1GB
+
+== DEB RUN DONE == 121.0분
+
+Ending Cell 9------------------------------------------
