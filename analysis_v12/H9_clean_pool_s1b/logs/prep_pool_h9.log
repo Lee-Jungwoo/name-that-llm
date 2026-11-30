@@ -1,0 +1,79 @@
+===== expq v12_h9_prep 시작 2026-11-30 19:21:33 =====
+=== 실험 12-H9 풀 준비 (prep_pool_h9.py) ===
+11/18 풀 md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8
+11/18 풀 231,036행, 열 30개
+라벨 밖 0행, train과 같은 지문(norm) 0행, P0(prompt_group 끝 id = train prompt_id) 86행 제거 -> 230,950행
+H4 풀(P0 뒤) 라벨별 행 수가 설계 2.3 H4 열과 같은가: True
+P1 kimi-k3 gen_reasoning 분포(제거 대상): {'default': 3656, 'unknown': 2054, 'off': 1702, 'other': 374, 'low': 57}
+P1 7843행, P2 1014행 {'glm-5.3-flash': 511, 'glm-5.3': 503} 제거 -> 정제 풀 222,093행
+A1 filtered_v12/colajia_f2_filtered.parquet: 1345행 -> 누수 0, 풀 중복 0, train 중복 0 제거 -> 1345행 {'gemini-3.7-flash': 1345} | 최대 sim 0.18391 / cos 0.22489
+A2 filtered_v12/markbarney_4labels_f2_filtered.parquet: 785행 -> 누수 0, 풀 중복 0, train 중복 0 제거 -> 785행 {'gemini-3.7-flash': 785} | 최대 sim 0.18379 / cos 0.22087
+A3 filtered_v12/markbarney_4labels_f2_filtered.parquet: 905행 -> 누수 0, 풀 중복 0, train 중복 0 제거 -> 905행 {'kimi-k3': 905} | 최대 sim 0.18174 / cos 0.23136
+A4 filtered_v12/c0nn1e_f2_filtered.parquet: 7511행 -> 누수 0, 풀 중복 0, train 중복 0 제거 -> 7511행 {'gemini-3.8-flash': 3889, 'gemini-3.7-flash': 3622} | 최대 sim 0.18393 / cos 0.24945
+A5 gen_glm-5_3-flash/nim_glm53flash_v12_clean.parquet: 363행 -> 누수 0, 풀 중복 0, train 중복 0 제거 -> 363행 {'glm-5.3-flash': 363} | 최대 sim 0.16217 / cos 0.15857
+새 행 10,909행 (새 행끼리 같은 지문 0건, 보고만) | 새 행 P0 0행
+
+라벨별 행 수 (H4 -> H9, 설계 2.3 기대값):
+  gemini-3.8-flash          23,537 ->  27,426 (기대  27,426) OK | 가중치 0.472
+  gpt-5.6-luna              18,874 ->  18,874 (기대  18,874) OK | 가중치 0.686
+  gemini-3.6-flash          18,447 ->  18,447 (기대  18,447) OK | 가중치 0.702
+  gpt-5.6-terra             15,697 ->  15,697 (기대  15,697) OK | 가중치 0.825
+  gpt-5.6-sol               14,720 ->  14,720 (기대  14,720) OK | 가중치 0.879
+  gpt-5.5                   14,315 ->  14,315 (기대  14,315) OK | 가중치 0.904
+  claude-sonnet-5           13,218 ->  13,218 (기대  13,218) OK | 가중치 0.979
+  claude-fable-5            12,764 ->  12,764 (기대  12,764) OK | 가중치 1.014
+  glm-5.3-flash             12,745 ->  12,597 (기대  12,597) OK | 가중치 1.028
+  claude-opus-4-8           12,158 ->  12,158 (기대  12,158) OK | 가중치 1.065
+  glm-5.3                   12,450 ->  11,947 (기대  11,947) OK | 가중치 1.083
+  gpt-6-astra               11,841 ->  11,841 (기대  11,841) OK | 가중치 1.093
+  claude-opus-4-6           11,168 ->  11,168 (기대  11,168) OK | 가중치 1.159
+  gemini-3.1-pro-preview    10,513 ->  10,513 (기대  10,513) OK | 가중치 1.231
+  claude-opus-5              9,880 ->   9,880 (기대   9,880) OK | 가중치 1.310
+  gemini-3.7-flash           3,541 ->   9,293 (기대   9,293) OK | 가중치 1.393
+  qwen3.8-max                4,566 ->   4,566 (기대   4,566) OK | 가중치 2.835
+  kimi-k3                   10,516 ->   3,578 (기대   3,578) OK | 가중치 3.618
+  합계                       230,950 -> 233,002 (기대 233,002) OK
+행 가중치(라벨 균형): 최소 0.472 / 최대 3.618 / 평균 1.000 | 스텝 14563 | warmup 728
+D2 새 행 누수 필터·중복으로 뺀 수: 0 (기대 0)
+
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H9/ntl_pool_v12h9.parquet (116.7MB, md5 aae5fe8eb117cae72eaa50641f117cf9), 매니페스트 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H9/pool_manifest.json | 71초
+D1 OK: 라벨별 행 수가 설계 2.3 표와 같습니다.
+== H9 POOL DONE ==
+aae5fe8eb117cae72eaa50641f117cf9  out/v12/H9/ntl_pool_v12h9.parquet
+=== 실험 12-H9 D3 전이 AUC (H4 풀 vs H9 풀) ===
+H4 풀 230,950행, H9 풀 233,002행
+
+| 쌍 | 역할 | H4 n(A/B) | H4 전이 AUC | H4 짝 정확도 | H9 n(A/B) | H9 전이 AUC | H9 짝 정확도 | Δ AUC | Δ 짝 |
+|---|---|---|:-:|:-:|---|:-:|:-:|:-:|:-:|
+| gemini-3.7-flash · gemini-3.8-flash | 목표 | 3,541/23,537 | 0.6099 | 0.6267 | 9,293/27,426 | 0.6596 | 0.7133 | +0.0497 | +0.0866 |
+| glm-5.3 · glm-5.3-flash | 목표 | 12,450/12,745 | 0.6001 | 0.5667 | 11,947/12,597 | 0.6053 | 0.6133 | +0.0052 | +0.0466 |
+| gpt-5.5 · kimi-k3 | 목표 | 14,315/10,516 | 0.8487 | 0.8800 | 14,315/3,578 | 0.8649 | 0.9000 | +0.0162 | +0.0200 |
+| claude-fable-5 · glm-5.3-flash | 부 | 12,764/12,745 | 0.6302 | 0.6711 | 12,764/12,597 | 0.6256 | 0.6309 | -0.0046 | -0.0402 |
+| claude-fable-5 · glm-5.3 | 부 | 12,764/12,450 | 0.6103 | 0.6443 | 12,764/11,947 | 0.6077 | 0.6040 | -0.0026 | -0.0403 |
+
+저장: out/v12/H9/d3_transfer.json | 804초
+== H9 D3 DONE ==
+== H9 PREP RUN DONE ==
+	Command being timed: "bash -c bash analysis_v12/H9_clean_pool_s1b/run_prep.sh"
+	User time (seconds): 800.42
+	System time (seconds): 44.70
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:38.88
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3616288
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 35
+	Minor (reclaiming a frame) page faults: 10830790
+	Voluntary context switches: 385
+	Involuntary context switches: 94812
+	Swaps: 0
+	File system inputs: 20488
+	File system outputs: 228000
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
