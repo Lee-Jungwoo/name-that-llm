@@ -197,3 +197,9 @@ fold k = 0 … 4마다:
 - 설계(S2): `analysis_v12/H5_pair_rank/design.md`, S3 스펙 `spec_S3.md`.
 - 코드·로그(S3): `analysis_v12/H5_pair_rank/` (`make_v12_H5.py`, `colab/` 또는 `kernel_train/`, `smoke_cpu.py`, `h5_eval.py`, `sim_h5.py`, `logs/`, `result.md`). 학습 노트북 `name_that_llm_v12_H5.ipynb`(H4 노트북에서 만듦). 채택 뒤 후보 노트북 `name_that_llm_v12_H5_kernel.ipynb`.
 - 산출물(git 제외): `out/v12/H5/`.
+
+## 10. GPU 결정 (S1, 2026-11-30, 실행 전)
+
+- S1이 **Colab T4 1대, 약 2.3시간**을 승인했습니다. v12-H2가 끝난 다음 순서로 S4에 요청합니다. Kaggle로는 옮기지 않습니다.
+- S1 추가 지시: fold가 끝날 때마다 OOF와 가중치를 저장해, VM이 끊기면 끝난 fold부터 이어 합니다. 단계별 부분 파일(C0 OOF, p_ref, H5 OOF)은 서버로 받고, H5 fold 가중치(`ntl_deb_v12h5_fold{k}.pt`, fp16)는 VM 출력 폴더에 둡니다(판정에 안 씀).
+- 판정 기준(6장)은 바꾸지 않습니다.
