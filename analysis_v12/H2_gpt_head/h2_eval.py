@@ -335,6 +335,57 @@ if "S43" in HEADS:
 print("  fold별 GPT 5-way BA (정답 GPT 행): " + " | ".join(
     f"{n} " + " / ".join(f"{bas(y5[b][gm[b]], h[b][gm[b]].argmax(1)):.4f}" for _, b in folds) for n, h in HEADS.items()))
 
+# ---- 어려운 쌍 표 (S2 추가 지시 msg_c3a34ac50e04): docs/08의 쌍 8개, PAIRS·pair_stats는 analysis_v12/pair_table/pair_v10_v11.py(feadfb8)에서 복사 ----
+from sklearn.metrics import roc_auc_score  # noqa: E402
+
+L2I = {l: i for i, l in enumerate(LABELS)}
+PAIRS = [("gemini-3.7-flash", "gemini-3.8-flash"), ("glm-5.3", "glm-5.3-flash"), ("claude-fable-5", "glm-5.3-flash"),
+         ("claude-fable-5", "glm-5.3"), ("gpt-5.6-luna", "gpt-5.6-sol"), ("gemini-3.6-flash", "gemini-3.7-flash"),
+         ("gpt-5.6-sol", "gpt-5.6-terra"), ("gpt-5.5", "kimi-k3")]
+PAIR_LP = {"BASE 게이트 뒤": g, **{f"{n} 라우팅 뒤": RES[n]["r"] for n in RES}}
+
+
+def pair_stats(k, a, b):
+    """pair_v10_v11.py의 pair_stats와 같은 식(P, LP 대신 PAIR_LP를 씀): 상호 오답(A→B + B→A), A→B, B→A, recall A, recall B,
+    쌍 AUC(A·B 정답 행에서 log p(A) - log p(B))."""
+    lp = PAIR_LP[k]
+    p = lp.argmax(1)
+    ia, ib = L2I[a], L2I[b]
+    ab, ba_ = int(((y == ia) & (p == ib)).sum()), int(((y == ib) & (p == ia)).sum())
+    ra, rb = (p[y == ia] == ia).mean(), (p[y == ib] == ib).mean()
+    m = np.isin(y, [ia, ib])
+    auc = roc_auc_score(y[m] == ia, lp[m, ia] - lp[m, ib])
+    return ab + ba_, ab, ba_, ra, rb, auc
+
+
+# BASE가 pair_v10_v11.log의 "v10 게이트 뒤 → v11 게이트 뒤" 표에서 → 오른쪽(v11 게이트 뒤) 값과 같은지
+plog = ROOT / "analysis_v12/pair_table/logs/pair_v10_v11.log"
+ref = {}
+if plog.exists():
+    sec = open(plog, encoding="utf-8").read().split("== v10 게이트 뒤 → v11 게이트 뒤")[1].split("\n== ")[0]
+    for line in sec.splitlines():
+        m_ = re.match(r"\| (\S+) · (\S+) \| \d+ → (\d+) .*?\| \d+/\d+ → (\d+)/(\d+) \| [\d.]+ → ([\d.]+) \| [\d.]+ → ([\d.]+) \| [\d.]+ → ([\d.]+) ", line)
+        if m_:
+            ref[(m_.group(1), m_.group(2))] = (int(m_.group(3)), int(m_.group(4)), int(m_.group(5)), float(m_.group(6)), float(m_.group(7)), float(m_.group(8)))
+pair_ok = len(ref) == len(PAIRS)
+for a, b in PAIRS:
+    s = pair_stats("BASE 게이트 뒤", a, b)
+    r_ = ref.get((a, b))
+    pair_ok &= r_ is not None and s[:3] == r_[:3] and all(abs(round(x, 3) - v) < 1e-9 for x, v in zip(s[3:], r_[3:]))
+print(f"\n== 어려운 쌍 표: BASE 재현 점검 ({plog.name}의 v11 게이트 뒤 줄 {len(ref)}개와 비교): {'같음' if pair_ok else '다름'}")
+for name in RES:
+    k = f"{name} 라우팅 뒤"
+    print(f"\n== 어려운 쌍: BASE 게이트 뒤 → {k} (목표 쌍: luna·sol, sol·terra)")
+    print("| 쌍 | 상호 오답 | A→B / B→A | recall A | recall B | 쌍 AUC |")
+    print("|---|---|---|---|---|---|")
+    for a, b in PAIRS:
+        s0, s1 = pair_stats("BASE 게이트 뒤", a, b), pair_stats(k, a, b)
+        print(f"| {a} · {b} | {s0[0]} → {s1[0]} ({s1[0] - s0[0]:+d}) | {s0[1]}/{s0[2]} → {s1[1]}/{s1[2]} | {s0[3]:.3f} → {s1[3]:.3f} | "
+              f"{s0[4]:.3f} → {s1[4]:.3f} | {s0[5]:.3f} → {s1[5]:.3f} ({s1[5] - s0[5]:+.3f}) |")
+    tot0 = sum(pair_stats("BASE 게이트 뒤", a, b)[0] for a, b in PAIRS)
+    tot1 = sum(pair_stats(k, a, b)[0] for a, b in PAIRS)
+    print(f"쌍 8개 상호 오답 합 {tot0} → {tot1} | 전체 오답 {int((B['M2'] != y).sum())} → {int((RES[name]['pred'] != y).sum())}")
+
 
 def curve_report(path, label):
     print(f"\n== 학습 곡선 {label}: {path}")
@@ -377,9 +428,9 @@ if not args.selftest:
             if any(k in line for k in keys) or re.match(r"fold \d: ", line):
                 print("    " + line.strip()[:300])
 else:
-    ok = REPRO_OK and BETA0_OK  # 사전 계산 확인은 참고(설계 2장 숫자와 다르면 S2에 알림)
+    ok = REPRO_OK and BETA0_OK and pair_ok  # 사전 계산 확인은 참고(설계 2장 숫자와 다르면 S2에 알림)
     print(f"\n== selftest 결과: BASE 재현 {'맞음' if REPRO_OK else '틀림'}, β = 0 Δ 정확히 0 {'맞음' if BETA0_OK else '틀림'}, "
-          f"사전 계산 {'맞음' if PRE_OK else '다름'} -> {'통과' if ok else '실패'}")
+          f"사전 계산 {'맞음' if PRE_OK else '다름'}, 쌍 표 BASE {'같음' if pair_ok else '다름'} -> {'통과' if ok else '실패'}")
     if not ok:
         print("== H2 평가 실패 ==")
         raise SystemExit(1)
