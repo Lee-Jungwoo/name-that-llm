@@ -145,3 +145,10 @@ DeBERTa = H4. "게이트 뒤 Δ"는 BASE(v11) 게이트 뒤 대비입니다.
 | 반복별 값 | `out/v12/H3/sim_runs.csv` |
 
 - 비용: CPU 약 45분(추정), RSS 1GB 이하(추정). expq `cpu` 한 작업(est_mem_gb 1.5, est_cores 2, OMP_NUM_THREADS=2, timeout_h 2).
+
+## 9. 추가 보고 (2026-11-30 사용자 지시, S1 전달. 판정 기준은 바꾸지 않음)
+
+- 판정 보고에 docs/08의 어려운 쌍 8개 변화를 함께 적습니다. **참고용이며 6장 판정에 쓰지 않습니다.**
+- 지표(쌍마다, H4, OOF 2,699행): 게이트 뒤 상호 오답(A→B + B→A), 두 recall, 쌍 AUC(log p(A) − log p(B)로 줄 세운 AUC, 게이트 뒤 점수). BASE(v11) → META로 나란히 적고, 8개 쌍 상호 오답 합과 전체 오답 수도 적습니다.
+- 쌍 목록과 지표 함수는 `analysis_v12/pair_table/pair_v10_v11.py`(feadfb8)의 `PAIRS`, `pair_stats`를 옮겨 씁니다(그 파일은 import하면 맨 위에서 실행되므로 import하지 않음). 재현 점검: BASE 줄이 `analysis_v12/pair_table/logs/pair_v10_v11.log`의 "v11 게이트 뒤" 값과 같아야 합니다(어긋나면 기록만 하고 멈추지 않음).
+- 목표 쌍(S1): **전체**와 **claude-fable-5 · glm-5.3-flash, claude-fable-5 · glm-5.3**(다른 방향: v10 → v11에서 55 → 57, 57 → 58로 그대로이거나 나빠짐).
