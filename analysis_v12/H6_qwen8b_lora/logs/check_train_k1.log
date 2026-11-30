@@ -1,0 +1,41 @@
+K1 로그: ['out/v12/H6/stage1'] (8,029자)
+PASS T1 fold 분할 | [('True', '1.6.1')]
+PASS T2 config 4096 / 36 / 18 / 72 | [('4096', '36', '18', '72')]
+  base=/kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1, LoRA 실행=True
+  GPU: Tesla T4 | capability (7, 5) | torch 2.11.0+cu130 | transformers 5.20.2 | 정밀도 fp16 + GradScaler | GPU 수 2
+PASS T3 Stage 1 행 수 ≤ 45,000, 라벨별 2,500 안팎, 가중치 1 안팎 | Stage 1 데이터 (sample): 44,984행 | 라벨별 최소 2,496 / 최대 2,500 | Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.001 / 평균 1.000 | 제외 16행
+  [probe] Stage 1 데이터 44,984행, echo 뒤 최대 769토큰. 후보 ['P1', 'P2', 'P3']
+  [probe] P1 마이크로 배치 2 x 누적 4, checkpointing False | OOM True | 최대 메모리(가장 긴 배치 769토큰) - | 14.0GiB 이하 False
+  [probe] P2 마이크로 배치 1 x 누적 8, checkpointing False | OOM False | 최대 메모리(가장 긴 배치 769토큰) 12.06GiB / 갱신 20번 뒤 12.06GiB | 2.709 s/스텝 | 14.0GiB 이하 True
+  [probe] P3 마이크로 배치 4 x 누적 2, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 761토큰) 9.11GiB / 갱신 20번 뒤 9.11GiB | 3.264 s/스텝 | 14.0GiB 이하 True
+  [probe] 고른 설정: P2 (가장 빠른 2.709 s/스텝의 5% 안 후보 중 순서상 처음) | 마이크로 배치 1 x 누적 8, checkpointing False | 2.709 s/스텝 x 5623스텝 = 예상 Stage 1 4.23시간 | 탐침 2.5분
+  [probe] 저장: probe.json
+  probe.json: {"chosen": "P2", "reason": "P2 (가장 빠른 2.709 s/스텝의 5% 안 후보 중 순서상 처음)", "n_rows": 44984, "rule": "OOM 없고 최대 메모리 <= 14.0GiB 중 s/스텝 최소, 5% 안 동률이면 P1 > P2 > P3, 예상 Stage 1 > 10.0시간이면 멈춤", "minutes": 2.475035039583842, "batch_size": 1, "grad_accum": 8, "lora_grad_ckpt": false, "n_steps": 5623, "est_stage1_h": 4.2307465368704085}
+  | 후보 | 마이크로 배치 x 누적 | checkpointing | OOM | 최대 메모리(가장 긴 배치) GiB | 갱신 20번 뒤 GiB | s/스텝 |
+  | P1 | 2 x 4 | False | True | - | - | - |
+  | P2 | 1 x 8 | False | False | 12.06 | 12.06 | 2.709 |
+  | P3 | 4 x 2 | True | False | 9.11 | 9.11 | 3.264 |
+PASS T9 탐침 고른 설정 = 3.3절 규칙 | 고름 P2 / 규칙 P2 | 예상 Stage 1 4.2307465368704085시간
+PASS LoRA B grad norm > 0 (첫 갱신) | ['3.156e-01']
+PASS T4 Stage 1 스텝 수 / 건너뜀 < 1% / 마지막 실행에 STAGE1 미완료 없음 | 완료 [('5623', '0', '326.3')] | 전체 스텝 ['5623'] | 마지막 실행 미완료 False
+PASS T5 Stage 1 fold 0 BA ≥ 0.45 | ['0.5241']
+  Stage 1 검증 점 10개 (스텝 / 손실 / BA / 걸린 분):
+    562/5623 (10%) 손실 2.3349 BA 0.2759 | 1.5분
+    1124/5623 (20%) 손실 2.2499 BA 0.2889 | 1.5분
+    1686/5623 (30%) 손실 2.1181 BA 0.2870 | 1.5분
+    2248/5623 (40%) 손실 1.6897 BA 0.3963 | 1.5분
+    2810/5623 (50%) 손실 1.6247 BA 0.4111 | 1.5분
+    3372/5623 (60%) 손실 1.4820 BA 0.4667 | 1.5분
+    3934/5623 (70%) 손실 1.4023 BA 0.4889 | 1.5분
+    4496/5623 (80%) 손실 1.3606 BA 0.4981 | 1.5분
+    5058/5623 (90%) 손실 1.3072 BA 0.5296 | 1.5분
+    5620/5623 (100%) 손실 1.3062 BA 0.5259 | 1.5분
+  Stage 1 학습 손실 곡선 10점 (스텝 / 이동 평균 손실 / 분): 112: 3.055 (6.1분); 672: 2.346 (38.7분); 1344: 2.486 (76.6분); 1904: 2.024 (109.3분); 2576: 1.661 (148.1분); 3136: 1.813 (181.2분); 3808: 1.547 (219.8분); 4368: 1.517 (252.4분); 5040: 1.611 (290.8분); 5600: 1.389 (323.4분)
+  Stage 1 GPU 메모리 최대 사용량: 12.1GB
+  out/v12/H6/stage1 파일: [('ntl-v12h6-8b-stage1.log', 16082), ('ntl_lora_v12h6_8b_stage1.pt', 33021253), ('ntl_lora_v12h6_8b_stage1_rows.npz', 6118326), ('ntl_lora_v12h6_8b_stage1_val.jsonl', 1090), ('probe.json', 1370)]
+PASS Stage 1 가중치 파일 | [PosixPath('out/v12/H6/stage1/ntl_lora_v12h6_8b_stage1.pt')]
+  Stage 1 가중치: out/v12/H6/stage1/ntl_lora_v12h6_8b_stage1.pt | 텐서 160 | cfg {'lora_file_tag': 'v12h6_8b', 'lora_pool_mode': 'sample', 'lora_pool_per_label': 2500, 'batch_size': 1, 'grad_accum': 8, 'lora_grad_ckpt': False, 'keep_layers': 18}
+  T7: Stage 1 표본 md5 44,984행 (v4 표본과의 겹침은 cpu_check 로컬 재현: 44,984행 중 44,984행)
+  끝 표시 줄: ['DONE']
+
+학습 점검 통과

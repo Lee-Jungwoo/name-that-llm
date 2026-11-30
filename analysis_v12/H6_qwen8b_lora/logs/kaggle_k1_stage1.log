@@ -1,0 +1,118 @@
+[{"stream_name":"stderr","time":6.986275251,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.986327081,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.928421094,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.928448938,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.92845424,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.928464058,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.518589228,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.518611899,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.518615201,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.51861768,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":27.25297667,"data":"train (2699, 4), 프롬프트 150개, test (3, 2)\n"}
+,{"stream_name":"stdout","time":27.253013306,"data":"Open Pool: 231,036개 지문\n"}
+,{"stream_name":"stdout","time":27.253017756,"data":"프롬프트당 지문 수: {18: 149, 17: 1}\n"}
+,{"stream_name":"stdout","time":27.253021319,"data":"단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}\n"}
+,{"stream_name":"stdout","time":27.438149045,"data":"StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: True | scikit-learn 1.6.1\n"}
+,{"stream_name":"stdout","time":38.598927365,"data":"프롬프트 그룹 KFold BA: 0.3145\n"}
+,{"stream_name":"stdout","time":49.027655958,"data":"일반 KFold BA        : 0.1530\n"}
+,{"stream_name":"stdout","time":49.027715018,"data":"무작위 추측 BA       : 0.0556\n"}
+,{"stream_name":"stdout","time":56.393167226,"data":"== H6 STAGE1 START == | 실행 폴더 /kaggle/working | 파일 ntl_lora_v12h6_8b_stage1.pt ntl_lora_v12h6_8b_stage1_ckpt.pt probe.json | stage1_budget_h 10.5 | stage1_ckpt_min 60 | 0.7분\n"}
+,{"stream_name":"stdout","time":56.928513128,"data":"device=cuda:0, base=/kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1, LoRA 실행=True\n"}
+,{"stream_name":"stdout","time":69.492311585,"data":"GPU: Tesla T4 | capability (7, 5) | torch 2.11.0+cu130 | transformers 5.20.2 | 정밀도 fp16 + GradScaler | GPU 수 2\n"}
+,{"stream_name":"stdout","time":95.968895067,"data":"LoRA 층 72개, 학습 파라미터 8,241,170개, 깊이 [2, 4, 6, 9, 12, 15, 18]\n"}
+,{"stream_name":"stdout","time":95.968944106,"data":"T2 백본 config: hidden_size 4096 / num_hidden_layers 36 / 남긴 층 18 / LoRA 층 72\n"}
+,{"stream_name":"stdout","time":96.291198595,"data":"Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다.\n"}
+,{"stream_name":"stdout","time":96.29123004,"data":"Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.001 / 평균 1.000 | 라벨별 가중치 합 2,499.1 ~ 2,499.1\n"}
+,{"stream_name":"stdout","time":96.291236502,"data":"Stage 1 데이터 (sample): 44,984행 | 라벨별 최소 2,496 / 최대 2,500 | gpt-5.5 2,500, gpt-5.6-luna 2,496, gpt-5.6-sol 2,500, gpt-5.6-terra 2,496, gpt-6-astra 2,500, gemini-3.1-pro-preview 2,500, gemini-3.6-flash 2,500, gemini-3.7-flash 2,500, gemini-3.8-flash 2,499, claude-fable-5 2,497, claude-opus-4-6 2,500, claude-opus-4-8 2,500, claude-opus-5 2,500, claude-sonnet-5 2,496, qwen3.8-max 2,500, glm-5.3 2,500, glm-5.3-flash 2,500, kimi-k3 2,500\n"}
+,{"stream_name":"stdout","time":105.491731301,"data":"[probe] Stage 1 데이터 44,984행, echo 뒤 최대 769토큰. 후보 ['P1', 'P2', 'P3']\n"}
+,{"stream_name":"stdout","time":108.599797979,"data":"[probe] P1 마이크로 배치 2 x 누적 4, checkpointing False | OOM True | 최대 메모리(가장 긴 배치 769토큰) - | 14.0GiB 이하 False\n"}
+,{"stream_name":"stdout","time":165.560536141,"data":"[probe] P2 마이크로 배치 1 x 누적 8, checkpointing False | OOM False | 최대 메모리(가장 긴 배치 769토큰) 12.06GiB / 갱신 20번 뒤 12.06GiB | 2.709 s/스텝 | 14.0GiB 이하 True\n"}
+,{"stream_name":"stdout","time":244.607114014,"data":"[probe] P3 마이크로 배치 4 x 누적 2, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 761토큰) 9.11GiB / 갱신 20번 뒤 9.11GiB | 3.264 s/스텝 | 14.0GiB 이하 True\n"}
+,{"stream_name":"stdout","time":244.607919142,"data":"[probe] 고른 설정: P2 (가장 빠른 2.709 s/스텝의 5% 안 후보 중 순서상 처음) | 마이크로 배치 1 x 누적 8, checkpointing False | 2.709 s/스텝 x 5623스텝 = 예상 Stage 1 4.23시간 | 탐침 2.5분\n"}
+,{"stream_name":"stdout","time":244.805222134,"data":"[probe] 저장: probe.json\n"}
+,{"stream_name":"stdout","time":256.601402332,"data":"[stage1] 첫 갱신 LoRA B grad norm 3.156e-01 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 1 x 누적 8\n"}
+,{"stream_name":"stdout","time":618.608897447,"data":"[stage1] 112/5623 loss 3.055 | 6.1분\n"}
+,{"stream_name":"stdout","time":990.147204091,"data":"[stage1] 224/5623 loss 3.298 | 12.3분\n"}
+,{"stream_name":"stdout","time":1361.259705804,"data":"[stage1] 336/5623 loss 2.695 | 18.5분\n"}
+,{"stream_name":"stdout","time":1736.138709777,"data":"[stage1] 448/5623 loss 2.451 | 24.7분\n"}
+,{"stream_name":"stdout","time":2105.380902738,"data":"[stage1] 560/5623 loss 2.652 | 30.9분\n"}
+,{"stream_name":"stdout","time":2202.770568601,"data":"[stage1-val] 562/5623 (10%) | fold 0 검증 손실 2.3349 | BA 0.2759 | 1.5분 걸림 | 36.5분\n"}
+,{"stream_name":"stdout","time":2577.787614167,"data":"[stage1] 672/5623 loss 2.346 | 38.7분\n"}
+,{"stream_name":"stdout","time":2945.309020372,"data":"[stage1] 784/5623 loss 2.288 | 44.9분\n"}
+,{"stream_name":"stdout","time":3303.654556426,"data":"[stage1] 896/5623 loss 2.599 | 50.8분\n"}
+,{"stream_name":"stdout","time":3663.137468898,"data":"[stage1] 1008/5623 loss 2.307 | 56.8분\n"}
+,{"stream_name":"stdout","time":3857.007919759,"data":"[stage1] 체크포인트 저장: 1072/5623 스텝 | 60.1분\n"}
+,{"stream_name":"stdout","time":4019.513501948,"data":"[stage1] 1120/5623 loss 2.158 | 62.8분\n"}
+,{"stream_name":"stdout","time":4126.000918118,"data":"[stage1-val] 1124/5623 (20%) | fold 0 검증 손실 2.2499 | BA 0.2889 | 1.5분 걸림 | 68.6분\n"}
+,{"stream_name":"stdout","time":4477.617204364,"data":"[stage1] 1232/5623 loss 1.911 | 70.4분\n"}
+,{"stream_name":"stdout","time":4847.42467741,"data":"[stage1] 1344/5623 loss 2.486 | 76.6분\n"}
+,{"stream_name":"stdout","time":5224.001353756,"data":"[stage1] 1456/5623 loss 2.362 | 82.8분\n"}
+,{"stream_name":"stdout","time":5599.249812917,"data":"[stage1] 1568/5623 loss 2.244 | 89.1분\n"}
+,{"stream_name":"stdout","time":5979.137660294,"data":"[stage1] 1680/5623 loss 2.050 | 95.4분\n"}
+,{"stream_name":"stdout","time":6093.791780046,"data":"[stage1-val] 1686/5623 (30%) | fold 0 검증 손실 2.1181 | BA 0.2870 | 1.5분 걸림 | 101.4분\n"}
+,{"stream_name":"stdout","time":6439.068636592,"data":"[stage1] 1792/5623 loss 2.135 | 103.1분\n"}
+,{"stream_name":"stdout","time":6809.274956611,"data":"[stage1] 1904/5623 loss 2.024 | 109.3분\n"}
+,{"stream_name":"stdout","time":7190.424516769,"data":"[stage1] 2016/5623 loss 2.119 | 115.6분\n"}
+,{"stream_name":"stdout","time":7460.165904684,"data":"[stage1] 체크포인트 저장: 2095/5623 스텝 | 120.1분\n"}
+,{"stream_name":"stdout","time":7570.679686035,"data":"[stage1] 2128/5623 loss 1.881 | 121.9분\n"}
+,{"stream_name":"stdout","time":7936.235956458,"data":"[stage1] 2240/5623 loss 1.764 | 128.0분\n"}
+,{"stream_name":"stdout","time":8056.192689699,"data":"[stage1-val] 2248/5623 (40%) | fold 0 검증 손실 1.6897 | BA 0.3963 | 1.5분 걸림 | 134.1분\n"}
+,{"stream_name":"stdout","time":8398.647107447,"data":"[stage1] 2352/5623 loss 1.882 | 135.7분\n"}
+,{"stream_name":"stdout","time":8774.289315118,"data":"[stage1] 2464/5623 loss 1.722 | 142.0분\n"}
+,{"stream_name":"stdout","time":9138.528197362,"data":"[stage1] 2576/5623 loss 1.661 | 148.1분\n"}
+,{"stream_name":"stdout","time":9523.257147798,"data":"[stage1] 2688/5623 loss 1.691 | 154.5분\n"}
+,{"stream_name":"stdout","time":9898.142131618,"data":"[stage1] 2800/5623 loss 1.903 | 160.7분\n"}
+,{"stream_name":"stdout","time":10022.414349817,"data":"[stage1-val] 2810/5623 (50%) | fold 0 검증 손실 1.6247 | BA 0.4111 | 1.5분 걸림 | 166.8분\n"}
+,{"stream_name":"stdout","time":10359.16098055,"data":"[stage1] 2912/5623 loss 2.000 | 168.4분\n"}
+,{"stream_name":"stdout","time":10742.92406843,"data":"[stage1] 3024/5623 loss 1.686 | 174.8분\n"}
+,{"stream_name":"stdout","time":11062.336108338,"data":"[stage1] 체크포인트 저장: 3116/5623 스텝 | 180.1분\n"}
+,{"stream_name":"stdout","time":11124.286098669,"data":"[stage1] 3136/5623 loss 1.813 | 181.2분\n"}
+,{"stream_name":"stdout","time":11487.651869544,"data":"[stage1] 3248/5623 loss 1.943 | 187.2분\n"}
+,{"stream_name":"stdout","time":11847.180496397,"data":"[stage1] 3360/5623 loss 1.666 | 193.2분\n"}
+,{"stream_name":"stdout","time":11979.666172036,"data":"[stage1-val] 3372/5623 (60%) | fold 0 검증 손실 1.4820 | BA 0.4667 | 1.5분 걸림 | 199.4분\n"}
+,{"stream_name":"stdout","time":12320.902279731,"data":"[stage1] 3472/5623 loss 1.886 | 201.1분\n"}
+,{"stream_name":"stdout","time":12696.312193638,"data":"[stage1] 3584/5623 loss 1.629 | 207.4분\n"}
+,{"stream_name":"stdout","time":13065.7875653,"data":"[stage1] 3696/5623 loss 1.445 | 213.5분\n"}
+,{"stream_name":"stdout","time":13440.376545396,"data":"[stage1] 3808/5623 loss 1.547 | 219.8분\n"}
+,{"stream_name":"stdout","time":13816.563328823,"data":"[stage1] 3920/5623 loss 1.648 | 226.0분\n"}
+,{"stream_name":"stdout","time":13956.831838094,"data":"[stage1-val] 3934/5623 (70%) | fold 0 검증 손실 1.4023 | BA 0.4889 | 1.5분 걸림 | 232.4분\n"}
+,{"stream_name":"stdout","time":14278.776911984,"data":"[stage1] 4032/5623 loss 1.428 | 233.7분\n"}
+,{"stream_name":"stdout","time":14656.207867222,"data":"[stage1] 4144/5623 loss 1.699 | 240.0분\n"}
+,{"stream_name":"stdout","time":14662.890334493,"data":"[stage1] 체크포인트 저장: 4146/5623 스텝 | 240.2분\n"}
+,{"stream_name":"stdout","time":15025.100967476,"data":"[stage1] 4256/5623 loss 1.553 | 246.2분\n"}
+,{"stream_name":"stdout","time":15400.138261533,"data":"[stage1] 4368/5623 loss 1.517 | 252.4분\n"}
+,{"stream_name":"stdout","time":15771.097566474,"data":"[stage1] 4480/5623 loss 1.583 | 258.6분\n"}
+,{"stream_name":"stdout","time":15913.872610709,"data":"[stage1-val] 4496/5623 (80%) | fold 0 검증 손실 1.3606 | BA 0.4981 | 1.5분 걸림 | 265.0분\n"}
+,{"stream_name":"stdout","time":16226.312232081,"data":"[stage1] 4592/5623 loss 1.558 | 266.2분\n"}
+,{"stream_name":"stdout","time":16595.398188984,"data":"[stage1] 4704/5623 loss 1.577 | 272.4분\n"}
+,{"stream_name":"stdout","time":16967.641346492,"data":"[stage1] 4816/5623 loss 1.533 | 278.6분\n"}
+,{"stream_name":"stdout","time":17334.564960388,"data":"[stage1] 4928/5623 loss 1.370 | 284.7분\n"}
+,{"stream_name":"stdout","time":17702.507005083,"data":"[stage1] 5040/5623 loss 1.611 | 290.8분\n"}
+,{"stream_name":"stdout","time":17850.954061933,"data":"[stage1-val] 5058/5623 (90%) | fold 0 검증 손실 1.3072 | BA 0.5296 | 1.5분 걸림 | 297.3분\n"}
+,{"stream_name":"stdout","time":18159.48536824,"data":"[stage1] 5152/5623 loss 1.402 | 298.4분\n"}
+,{"stream_name":"stdout","time":18263.56241045,"data":"[stage1] 체크포인트 저장: 5183/5623 스텝 | 300.2분\n"}
+,{"stream_name":"stdout","time":18529.653628,"data":"[stage1] 5264/5623 loss 1.312 | 304.6분\n"}
+,{"stream_name":"stdout","time":18909.42384153,"data":"[stage1] 5376/5623 loss 1.514 | 310.9분\n"}
+,{"stream_name":"stdout","time":19280.068458929,"data":"[stage1] 5488/5623 loss 1.514 | 317.1분\n"}
+,{"stream_name":"stdout","time":19660.403223633,"data":"[stage1] 5600/5623 loss 1.389 | 323.4분\n"}
+,{"stream_name":"stdout","time":19822.447713642,"data":"[stage1-val] 5620/5623 (100%) | fold 0 검증 손실 1.3062 | BA 0.5259 | 1.5분 걸림 | 330.2분\n"}
+,{"stream_name":"stdout","time":19832.229906597,"data":"[stage1] 완료: 5623스텝, 비정상 손실로 건너뜀 0회, 326.3분\n"}
+,{"stream_name":"stdout","time":19832.22999622,"data":"Stage 1 GPU 메모리 최대 사용량: 12.1GB\n"}
+,{"stream_name":"stdout","time":19924.216447394,"data":"stage1 fold 0 BA: 0.5241 | 331.9분\n"}
+,{"stream_name":"stdout","time":19924.216493363,"data":"fold 부분 실행 [] 끝. OOF는 fold별 조각으로 저장했습니다. | 331.9분\n"}
+,{"stream_name":"stdout","time":19924.880900725,"data":"[T7용] Stage 1 표본을 같은 규칙으로 다시 뽑아 지문 md5를 저장합니다(아래 두 줄은 위 Stage 1 데이터 줄과 같아야 함).\n"}
+,{"stream_name":"stdout","time":19924.880944207,"data":"Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다.\n"}
+,{"stream_name":"stdout","time":19924.880951575,"data":"Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.001 / 평균 1.000 | 라벨별 가중치 합 2,499.1 ~ 2,499.1\n"}
+,{"stream_name":"stdout","time":19924.880958548,"data":"Stage 1 데이터 (sample): 44,984행 | 라벨별 최소 2,496 / 최대 2,500 | gpt-5.5 2,500, gpt-5.6-luna 2,496, gpt-5.6-sol 2,500, gpt-5.6-terra 2,496, gpt-6-astra 2,500, gemini-3.1-pro-preview 2,500, gemini-3.6-flash 2,500, gemini-3.7-flash 2,500, gemini-3.8-flash 2,499, claude-fable-5 2,497, claude-opus-4-6 2,500, claude-opus-4-8 2,500, claude-opus-5 2,500, claude-sonnet-5 2,496, qwen3.8-max 2,500, glm-5.3 2,500, glm-5.3-flash 2,500, kimi-k3 2,500\n"}
+,{"stream_name":"stdout","time":19924.943009596,"data":"Stage 1 검증 점(fold 0): [(562, 2.3349, 0.2759), (1124, 2.2499, 0.2889), (1686, 2.1181, 0.287), (2248, 1.6897, 0.3963), (2810, 1.6247, 0.4111), (3372, 1.482, 0.4667), (3934, 1.4023, 0.4889), (4496, 1.3606, 0.4981), (5058, 1.3072, 0.5296), (5620, 1.3062, 0.5259)]\n"}
+,{"stream_name":"stdout","time":19924.943046139,"data":"실행 폴더 파일: [('__notebook__.ipynb', 94787), ('ntl_lora_v12h6_8b_stage1.pt', 33021253), ('ntl_lora_v12h6_8b_stage1_rows.npz', 6118326), ('ntl_lora_v12h6_8b_stage1_val.jsonl', 1090), ('probe.json', 1370)]\n"}
+,{"stream_name":"stdout","time":19924.943053149,"data":"== H6 STAGE1 DONE == ntl_lora_v12h6_8b_stage1.pt 331.9분\n"}
+,{"stream_name":"stderr","time":19931.820872677,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":19931.820929463,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":19932.040561296,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":19932.040592143,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":19933.080928101,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":19933.19045284,"data":"[NbConvertApp] Writing 93513 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":19936.558538008,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":19937.494832557,"data":"[NbConvertApp] Writing 598437 bytes to __results__.html\n"}
+]

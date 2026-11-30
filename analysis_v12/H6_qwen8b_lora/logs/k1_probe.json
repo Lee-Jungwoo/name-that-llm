@@ -1,0 +1,50 @@
+{
+ "candidates": [
+  {
+   "name": "P1",
+   "batch_size": 2,
+   "grad_accum": 4,
+   "grad_ckpt": false,
+   "oom": true,
+   "error": "CUDA out of memory. Tried to allocate 146.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 130.81 MiB is free. Including non-PyTorch memory, this process has 14.43 GiB memory in use. Of the al",
+   "peak_gib": null,
+   "peak_all_gib": null,
+   "s_per_step": null,
+   "longest_tokens": 769
+  },
+  {
+   "name": "P2",
+   "batch_size": 1,
+   "grad_accum": 8,
+   "grad_ckpt": false,
+   "oom": false,
+   "error": null,
+   "peak_gib": 12.056162357330322,
+   "peak_all_gib": 12.056162357330322,
+   "s_per_step": 2.7086408559013817,
+   "longest_tokens": 769
+  },
+  {
+   "name": "P3",
+   "batch_size": 4,
+   "grad_accum": 2,
+   "grad_ckpt": true,
+   "oom": false,
+   "error": null,
+   "peak_gib": 9.111939430236816,
+   "peak_all_gib": 9.111939430236816,
+   "s_per_step": 3.2637405816246483,
+   "longest_tokens": 761
+  }
+ ],
+ "chosen": "P2",
+ "reason": "P2 (가장 빠른 2.709 s/스텝의 5% 안 후보 중 순서상 처음)",
+ "n_rows": 44984,
+ "rule": "OOM 없고 최대 메모리 <= 14.0GiB 중 s/스텝 최소, 5% 안 동률이면 P1 > P2 > P3, 예상 Stage 1 > 10.0시간이면 멈춤",
+ "minutes": 2.475035039583842,
+ "batch_size": 1,
+ "grad_accum": 8,
+ "lora_grad_ckpt": false,
+ "n_steps": 5623,
+ "est_stage1_h": 4.2307465368704085
+}
