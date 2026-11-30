@@ -7,7 +7,7 @@
 2. `out/orchestration/spec_v12.md` (v12 규칙. 기준은 v11).
 3. `/home/ubuntu/.orca/cli/bin/orca skills get orchestration`.
 4. **설계: `analysis_v12/H7_trio_stylo/design.md`** — 이것대로 구현한다. 입력, 3-way 게이트 절차, 적용 순서, 군, 재현 점검, 판정 기준이 모두 여기 있다. 판정 기준과 고정값(C 1.0, α 0.5, 순서)은 고치지 않는다. 판정은 S2가 한다.
-5. 참고 구현(같은 틀): `analysis_v12/H3_gbdt_meta/h3_eval.py`, `sim_h3.py`, `run_h3.sh`, `pair_h3.py`, `result.md`. `analysis_v12/H1_blend_w/h1lib.py`. docs/08 5.3절의 원래 3-way 게이트: `analysis_hard_pairs/v10_followup.py` 163~180행. `tools/exp_queue/README.md`(expq 요청 형식).
+5. 참고 구현(같은 틀): `analysis_v12/H3_gbdt_meta/h3_eval.py`, `sim_h3.py`, `run_h3.sh`, `pair_h3.py`, `result.md`. `analysis_v12/H1_blend_w/h1lib.py`. docs/08 5.3절의 원래 3-way 게이트: `analysis_hard_pairs/v10_followup.py` 165~180행. `tools/exp_queue/README.md`(expq 요청 형식).
 
 ## 할 일
 1. `analysis_v12/H7_trio_stylo/h7_eval.py` (설계 3~6장, R1~R3·R5~R7)
