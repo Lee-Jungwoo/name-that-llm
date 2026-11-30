@@ -122,6 +122,11 @@ LoRA 점수 s만 바꿉니다. 나머지 분기 로짓은 `analysis_v10/oof_v10.
 - **평균 이득** = BA(AVG3) − (세 단독 게이트 뒤 BA의 평균). C3에 씁니다.
 - 참고(판정 안 함): AVG3을 블렌드 0.4/0.3/0.3(v12-H1 A1)에 넣은 게이트 뒤 BA와 그 A1 BASE 대비 Δ. v12-H1이 보류라 S1이 함께 볼 수 있게 남깁니다.
 
+### 4.2b 어려운 쌍 8개 (보고용, 판정 안 함. 사용자 지시 2026-11-30)
+
+- `docs/08_hard_pairs.md`의 쌍 8개마다 BASE(v11)와 AVG3(그리고 S43·S44 단독)의 게이트 뒤 상호 오답 수, 두 모델 recall, 쌍 AUC를 적습니다. 목표 쌍은 "전체(잡음)"입니다.
+- 지표 함수는 `analysis_v12/pair_table/pair_v10_v11.py`(feadfb8)의 `pair_stats`를 import하거나 복사합니다(원본은 고치지 않음). 기준표는 `analysis_v12/pair_table/logs/pair_v10_v11.log`입니다.
+
 ### 4.3 test 경로 (H6 m 시뮬레이션, G2 포함)
 
 - `analysis_v12/H1_blend_w/sim_h1.py`의 방식을 그대로 씁니다(import 또는 복사. H1·H6 파일은 고치지 않음). 시나리오, 난수 규칙 `default_rng([crc32(이름), seed])`, R = 20(m18·merge_m18_f0.3은 R = 1), 묶음 `fast_clusters`(거리 0.9), G2 γ(n_c), 지문 200개 이상이면 Sinkhorn.
