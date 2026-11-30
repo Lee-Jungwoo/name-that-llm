@@ -2095,6 +2095,45 @@ fold별 게이트 뒤 Δ(H11 − BASE)는 −0.0074 / −0.0019 / −0.0019 / +0
 - H2·H7·H8·H9·H10·H12와 같은 양상입니다. 분기 단독의 라벨별 이득이 블렌드·게이트를 거치며 사라집니다.
 - v11 후보(노트북·커널)는 만들지 않습니다. DeBERTa는 v10 그대로 둡니다. Stage 2 재학습 잡음(게이트 뒤 ±0.004 수준)이 이 크기의 이득을 가리므로, DeBERTa Stage 2를 바꾸는 가설은 여러 시드 평균이 없으면 판정하기 어렵습니다.
 
+## 실험 11-final. v11 구성: v10 + H4 DeBERTa(Stage 1b) + H6 G2 γ(n_c) (S1 결정, 추론만)
+
+> [!NOTE]
+> **요약** · S1이 v11을 **v10 + H4 DeBERTa(Stage 1b) + H6 G2 중심화 강도 γ(n_c)** 로 정했습니다(`out/orchestration/hypotheses.md` "v11 구성 결정"). 두 요소는 서로 다른 단계(DeBERTa 분기 / test 후처리)라 겹치지 않습니다. 커널 게이트 뒤 OOF BA는 **0.6427**이고(H4 커널과 같음, G2는 test에만 작용), Public LB는 **0.610**입니다(v10 0.608, H4 단독 0.609, H6 G2 단독 0.607). 제출 전에 정한 기준(≥ 0.604)으로 **이 구성을 v11로 확정**합니다.
+
+> [!IMPORTANT]
+> - **해석 기준은 제출 전에 정했습니다.** LB ≥ 0.604면 이 구성을 v11로 확정합니다. ≤ 0.603이면 해로운 상호작용으로 보고 v11 = H4 단독 커널(v11-h4 v1, 0.609)로 정합니다.
+> - **OOF로는 G2를 잴 수 없습니다.** G2는 test 묶음 중심화의 강도만 바꿉니다. OOF 게이트 뒤는 H4 커널과 같고, G2의 효과는 H6 시뮬레이션(실험 11-H6)과 LB로만 봅니다.
+> - 세 제출(0.607 / 0.609 / 0.610)의 차이는 Public LB 0.001 단위로, 잡음 안입니다(추정). "해가 없음"만 확인한 것입니다.
+
+### 실험 세팅
+| 항목 | 값 |
+|---|---|
+| 노트북 | [name_that_llm_v11.ipynb](name_that_llm_v11.ipynb). [analysis_v11/v11_final/make_v11.py](analysis_v11/v11_final/make_v11.py)가 v11-H4 커널 노트북에 H6 γ(n_c) 셀을 넣어 만듦 |
+| v11-H4 대비 바뀐 것 | 코드 셀 8(CFG `center_gamma="G2"`)과 셀 30(`gamma_cell.py` 그대로, `center_by_cluster_gamma`)뿐, 23줄. 두 셀은 H6 커널 노트북과 글자 그대로 같음. 마크다운은 셀 0 머리말만 |
+| G2 | γ(n_c) = 0.5 + 0.5·(n_c − 2)/16 (n_c 2에서 0.5, 18에서 1.0). 묶음 크기 2~18만 중심화 |
+| 점검 (CPU) | H6 `check_cell.py`를 v11 노트북에 실행. m18(2,699행)·m6 seed 0에서 G2 경로가 H6 시뮬레이션과 예측 완전히 같음(달라진 지문 0개, BA 0.669754 / 0.663395). test 0~5행에서도 셀이 돎. expq `v11_final_check`, 2분 14초 |
+| 커널 | `blkbeansoymilk/name-that-llm-v11` **버전 1** (비공개), 추론만, 35분(실행 32.0분). 입력은 H4 커널과 같음: `ntl-open-pool-20261118`, `ntl-lora-weights-v9-fullpool`, `ntl-deberta-v11h4` |
+| 제출 | ref **59129199**, 메시지 "v11 = v10 + H4 DeBERTa + H6 G2 (S1 결정)", 2026-11-30 09:06 KST, expq `v11_final_submit` |
+
+### 결과
+
+| 커널 | DeBERTa OOF | 블렌드 | 게이트 뒤 OOF | 게이트 + Sinkhorn | Public LB |
+|---|:-:|:-:|:-:|:-:|:-:|
+| v10 (`name-that-llm-v10-debfull` v1) | 0.5765 | 0.6320 | 0.6383 | 0.6390 | 0.608 |
+| H6 G2 단독 (v10 + G2) | 0.5765 | 0.6320 | 0.6383 | 0.6390 | 0.607 |
+| H4 단독 (`name-that-llm-v11-h4` v1) | 0.5972 | 0.6342 | 0.6427 | 0.6446 | 0.609 |
+| **v11 (`name-that-llm-v11` v1)** | **0.5972** | **0.6342** | **0.6427** | **0.6446** | **0.610** |
+
+- n-gram 0.5016, LoRA 0.6072는 모든 커널에서 같습니다. v11 커널이 저장한 세 분기 로짓은 H4 커널과 최대 차이 0.0입니다.
+- 커널 게이트 뒤(0.6427)와 로컬 평가(0.6420)의 차이는 실험 11-H4와 같은 원인입니다(게이트 LR을 Kaggle의 scikit-learn으로 다시 학습).
+- 제출 파일은 3행(id, model), id 순서가 sample_submission과 같습니다. 보이는 test 3행에서는 묶음이 작아 G2가 예측을 바꾸지 않습니다(H4와 같은 예측). 채점 때 숨은 test로 다시 실행됩니다.
+
+### 해석
+- 제출 전 기준으로 **v11 = 이 구성(커널 `name-that-llm-v11` v1, LB 0.610)** 입니다. v10보다 +0.002로 지금까지 가장 높지만 잡음 안의 차이입니다(추정).
+- H4와 G2를 함께 넣어도 해가 없었습니다. 두 요소가 다른 단계에 작용한다는 S1의 판단과 맞습니다.
+
+파일: [analysis_v11/v11_final/](analysis_v11/v11_final/) (`make_v11.py`, `run_check.sh`, `kernel/`, `logs/make_v11.log`, `logs/check_cell.log`, `logs/kaggle_kernel_v1.log`, `logs/kaggle_submit.log`). 커널 산출물은 `out/v11/final_kernel_out/`(git 제외)입니다.
+
 ## 정리
 
 | 제출 | 핵심 변경 | 검증 BA | Public LB |
