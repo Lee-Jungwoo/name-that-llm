@@ -13,7 +13,7 @@
 | P4 | **R1 통과** (아래 2장) | `logs/h1_r1.log` |
 | P5 | 제출 **ref 59217965** (2026-12-02 03:13 KST, expq `v13_h1_submit`, 커널 v1, "3 submissions remaining today") | expq `v13_h1_submit.log` |
 | P6 | 부 지표 (아래 4장) | `logs/h6_eval_v4k.log`, `logs/sim_h6_v4k.log` |
-| P7 | Public LB: **(채점 대기)** | |
+| P7 | **Public LB 0.605** (ref 59217965 COMPLETE, 04:30 KST 확인. 5분 간격 확인이라 채점은 제출 뒤 약 72~77분) | `kaggle competitions submissions` |
 
 ## 2. R1 (커널 OOF를 로컬 h1lib로 잼)
 
@@ -43,7 +43,7 @@
 | commit 실행 시간 | 37.3분 (커널 로그. 설계 추정 약 37분). v4 구간: v9 LoRA 끝 32.7분 → v4 OOF 끝 36.8분 |
 | 산출물 | `out/v13/H1/kernel_out/` `submission.parquet`, `oof_v10.npz`(키 `lora4_logits` 있음), `ntl_lora_v4_oof.npz` |
 | 제출 ref | 59217965 |
-| Public LB | (채점 대기) |
+| Public LB | **0.605** (v11 0.610, ref 59129199) |
 
 ## 4. 부 지표 (판정에 안 씀, 로그의 "H6" 군 = 커널 v4 분기)
 
@@ -67,4 +67,4 @@
 
 ## 5. 남은 것
 
-- Public LB 채점 결과 (ref 59217965). 채점은 약 85~95분(추정).
+- 판정 (S2). 설계 5장 기준표에 Public LB 0.605를 넣는 일입니다. EXPERIMENTS.md "실험 13-H1" 기록.
