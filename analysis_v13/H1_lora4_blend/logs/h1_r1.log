@@ -1,0 +1,46 @@
+== 0. 입력 (커널 출력 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v13/H1/kernel_out)
+  oof_v10.npz 키 ['deb_logits', 'ids', 'lora4_logits', 'lora_logits', 'ng_logits', 'y'] | 수정 시각 2026-12-01 18:10:26
+  ntl_lora_v4_oof.npz 키 ['fold', 'ids', 'oof', 'test', 'test_ids', 'y'], oof (2699, 18) float32, test (3, 18) | 수정 시각 2026-12-01 18:10:26
+  커널 ids·y·fold가 로컬(oof_v10·oof_v4)과 같음 {'ids': True, 'y': True, 'v4_ids': True, 'v4_y': True, 'v4_fold': True}
+
+== 1. 커널 로짓 vs 로컬 (함께 보고, 조건 아님)
+  n-gram                        : 최대 |차이| 0.000e+00, argmax 차이 0개 / 2699
+  LoRA v9                       : 최대 |차이| 0.000e+00, argmax 차이 0개 / 2699
+  DeBERTa H4                    : 최대 |차이| 0.000e+00, argmax 차이 0개 / 2699
+  LoRA v4 (oof_v4.npz lora_oof) : 최대 |차이| 0.000e+00, argmax 차이 0개 / 2699
+  oof_v10.npz lora4_logits = ntl_lora_v4_oof.npz oof: True
+  v4 단독 OOF BA (온도 1 argmax): 커널 0.5631, 로컬 oof_v4 0.5631
+
+== 2. 커널 OOF를 h1lib로 잼 (n = 2,699, 회사 게이트 특화 LR = ng·v9·deb, Sinkhorn rho 0.35)
+  분기 온도 {'ng': 0.2, 'lora': 1, 'deb': 1} | v4 온도 1
+  [V11] ng 0.2 / v9 0.6 / deb 0.2: M1 블렌드 0.6342 | M2 게이트 뒤 0.6420 | SK 게이트 뒤 + Sinkhorn 0.6446
+  [D4B] ng 0.2 / v9 0.4 / v4 0.2 / deb 0.2: M1 블렌드 0.6375 | M2 게이트 뒤 0.6446 | SK 게이트 뒤 + Sinkhorn 0.6479
+  D4B − V11: M1 +0.0033, M2 +0.0026, SK +0.0033
+
+== 3. 커널 로그 줄
+  로그 파일: ['/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v13/H1/kernel_out/name-that-llm-v13-h1.log']
+  | LoRA OOF BA: 0.6072 (fold 0: 0.5870) | 32.7분
+  | v4 fold 0: LoRA BA 0.5426 | 33.6분
+  | v4 fold 1: LoRA BA 0.5759 | 34.3분
+  | v4 fold 2: LoRA BA 0.5815 | 35.2분
+  | v4 fold 3: LoRA BA 0.5598 | 35.9분
+  | v4 fold 4: LoRA BA 0.5556 | 36.7분
+  | v4 LoRA OOF BA 0.5631 (fold 0: 0.5426) | test 로짓 (3, 18) (full 모델 1개) | 36.8분
+  | n-gram 온도: 0.2
+  | LoRA 온도: 1
+  | DeBERTa 온도: 1
+  | v4 LoRA 온도: 1
+  | 고정한 가중치: ng=0.2, lora=0.4, lora4=0.2, deb=0.2
+  | 최종 검증 BA (OOF, n=2699): 0.6375 | fold 0만 (v3과 비교용): 0.6111
+  | 게이트 입력 분기: n-gram, LoRA, DeBERTa
+  | OOF BA: 블렌드 0.6375 -> 게이트 0.6442 | OOF에서 바뀐 지문 219개, 테스트에서 바뀐 지문 0개 / 3개
+  | [블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  |   rho=0.35: BA 0.6479 | 클래스별 예측 수 최소 97 / 최대 173  <- 사용
+  |   rho=0.35: BA 0.5034 | 클래스별 예측 수 최소 99 / 최대 212  <- 사용
+  | submission.parquet 저장 완료: (3, 2) | 총 37.3분
+  마지막 경과 시간 표시: 37.3분
+
+== 4. R1 판정 (design.md 5장)
+  D4B SK 0.6479 (기대 0.6479 ± 0.001, 0.6469 ~ 0.6489) -> 맞음
+  V11 SK 0.6446 (기대 0.6446 ± 0.001, 0.6436 ~ 0.6456) -> 맞음
+R1 통과

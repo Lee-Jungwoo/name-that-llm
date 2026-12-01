@@ -1,0 +1,68 @@
+노트북 name_that_llm_v13_H1.ipynb: 셀 20(v4 추론), 25(블렌드), 27(게이트), 33(Sinkhorn)
+CFG use_lora4=True, lora4_fold_files=['ntl_lora_fold0.pt', 'ntl_lora_fold1.pt', 'ntl_lora_fold2.pt', 'ntl_lora_fold3.pt', 'ntl_lora_fold4.pt'], lora4_full_file=ntl_lora_full.pt, blend3={'ng': 0.2, 'lora': 0.4, 'lora4': 0.2, 'deb': 0.2}, gate_alpha={'gpt': 0.75, 'gemini': 0.25, 'claude': 0.5, 'glm': 1.0}, gate_c=1.0, sinkhorn rho/iters/damping=0.35/10/0.5
+v11 CFG와 다른 키: ['blend3', 'lora4_fold_files', 'lora4_full_file', 'use_lora4']
+
+입력: 지문 2699개 | ng (2699, 18) float64, v9 (2699, 18) float32, deb (2699, 18) float32, v4 (2699, 18) float32 | test 가짜 3행
+h1lib 기준: V11 M1 0.6342 / M2 0.6420 / SK 0.6446 | D4B M1 0.6375 / M2 0.6446 / SK 0.6479 | v4 온도 1, h1lib 분기 온도 {'ng': 0.2, 'lora': 1, 'deb': 1}
+
+== A(a) 노트북 기본 CFG (blend3 {'ng': 0.2, 'lora': 0.4, 'lora4': 0.2, 'deb': 0.2}) vs h1lib D4B
+  통과 | D4B M1: argmax 차이 0개 / 2699행 | 노트북 BA 0.6375, h1lib 0.6375, 기대 0.6375
+  통과 | D4B M2: argmax 차이 0개 / 2699행 | 노트북 BA 0.6446, h1lib 0.6446, 기대 0.6446
+  통과 | D4B SK: argmax 차이 0개 / 2699행 | 노트북 BA 0.6479, h1lib 0.6479, 기대 0.6479
+  통과 | (c) v4 온도 1 | 노트북 T_LORA4 1, h1lib best_t 1
+  통과 | 분기 온도가 h1lib와 같음 | 노트북 ng/lora/deb 0.2/1/1
+  통과 | 게이트 입력은 ng·v9·deb 세 분기 (v4 없음)
+  통과 | oof_v10.npz 키에 lora4_logits | 키 ['deb_logits', 'ids', 'lora4_logits', 'lora_logits', 'ng_logits', 'y']
+  통과 | test 블렌드도 네 분기 (몫 0.2·0.4·0.2·0.2) | test_lps 키 ['ng', 'lora', 'deb', 'lora4']
+  셀 출력 줄: n-gram 온도: 0.2
+  셀 출력 줄: LoRA 온도: 1
+  셀 출력 줄: DeBERTa 온도: 1
+  셀 출력 줄: v4 LoRA 온도: 1
+  셀 출력 줄: 고정한 가중치: ng=0.2, lora=0.4, lora4=0.2, deb=0.2
+  셀 출력 줄: 최종 검증 BA (OOF, n=2699): 0.6375 | fold 0만 (v3과 비교용): 0.6111
+  셀 출력 줄: 게이트 입력 분기: n-gram, LoRA, DeBERTa
+  셀 출력 줄: OOF BA: 블렌드 0.6375 -> 게이트 0.6446 | OOF에서 바뀐 지문 218개, 테스트에서 바뀐 지문 1개 / 3개
+  셀 출력 줄:   rho=0.35: BA 0.6479 | 클래스별 예측 수 최소 97 / 최대 173  <- 사용
+  셀 출력 줄:   rho=0.35: BA 0.5034 | 클래스별 예측 수 최소 99 / 최대 212  <- 사용
+
+== A(b) blend3 ng 0.2 / lora 0.6 / lora4 0 / deb 0.2 vs h1lib V11 (그리고 v11 노트북 셀 24·26)
+  통과 | lora4 몫 0 M1: argmax 차이 0개 / 2699행 | 노트북 BA 0.6342, h1lib 0.6342, 기대 0.6342
+  통과 | lora4 몫 0 M2: argmax 차이 0개 / 2699행 | 노트북 BA 0.6420, h1lib 0.6420, 기대 0.642
+  통과 | lora4 몫 0 SK: argmax 차이 0개 / 2699행 | 노트북 BA 0.6446, h1lib 0.6446, 기대 0.6446
+  통과 | v11 노트북 셀(같은 입력) M1: argmax 차이 0개 / 2699행 | 노트북 BA 0.6342, h1lib 0.6342, 기대 0.6342
+  통과 | v11 노트북 셀(같은 입력) M2: argmax 차이 0개 / 2699행 | 노트북 BA 0.6420, h1lib 0.6420, 기대 0.642
+  통과 | v11 노트북 셀(같은 입력) SK: argmax 차이 0개 / 2699행 | 노트북 BA 0.6446, h1lib 0.6446, 기대 0.6446
+  통과 | lora4 몫 0의 게이트 뒤 OOF 로그 확률 = v11 노트북 (최대 차이) | 0.00e+00
+  통과 | use_lora4=False + v11 blend3 M1: argmax 차이 0개 / 2699행 | 노트북 BA 0.6342, h1lib 0.6342
+  통과 | use_lora4=False + v11 blend3 M2: argmax 차이 0개 / 2699행 | 노트북 BA 0.6420, h1lib 0.6420
+  통과 | use_lora4=False + v11 blend3 SK: argmax 차이 0개 / 2699행 | 노트북 BA 0.6446, h1lib 0.6446
+  통과 | lora4 없는데 blend3에 lora4 0.2 -> assert로 멈춤 | AssertionError ({'ng': 0.2, 'lora': 0.4, 'lora4': 0.2, 'deb': 0.2}, ['ng', 'lora', 'deb'])
+  통과 | blend3 합 1.1 -> assert로 멈춤
+
+== B. v4 추론 셀(셀 20) 단위 점검 (CPU 가짜 상태)
+  실제 v4 full cfg: echo_input=True, keep_layers=18, depths=[2, 4, 6, 9, 12, 15, 18], max_len=384, lora_r=16, lora_alpha=32, lora_pool_mode=None | 'lora_pool_mode' 키 있음 False | 상태 키 160개
+  통과 | 실제 v4 cfg·labels + 맞는 키 -> 불러오고 값이 같음
+  통과 | lora_pool_mode="sample" 명시 -> 통과
+  통과 | lora_pool_mode="full" (v9 가중치) -> assert로 멈춤 | AssertionError: /tmp/tmpe6nq22w7/bad.pt는 lora_pool_mode='full'로 학습된 가중치입니다(v4는 없거나 "sample").
+  통과 | echo_input False -> assert로 멈춤 | AssertionError: /tmp/tmpe6nq22w7/bad.pt: echo_input=False, 지금 설정 True
+  통과 | echo_input 없음 -> assert로 멈춤 | AssertionError: /tmp/tmpe6nq22w7/bad.pt: echo_input=None, 지금 설정 True
+  통과 | keep_layers 20 -> assert로 멈춤 | AssertionError: /tmp/tmpe6nq22w7/bad.pt: keep_layers=20, 지금 설정 18
+  통과 | depths 다름 -> assert로 멈춤 | AssertionError: /tmp/tmpe6nq22w7/bad.pt: depths=[2, 4, 6], 지금 설정 [2, 4, 6, 9, 12, 15, 18]
+  통과 | max_len 512 -> assert로 멈춤 | AssertionError: /tmp/tmpe6nq22w7/bad.pt: max_len=512, 지금 설정 384
+  통과 | lora_r 8 -> assert로 멈춤 | AssertionError: /tmp/tmpe6nq22w7/bad.pt: lora_r=8, 지금 설정 16
+  통과 | lora_alpha 16 -> assert로 멈춤 | AssertionError: /tmp/tmpe6nq22w7/bad.pt: lora_alpha=16, 지금 설정 32
+  통과 | 라벨 순서 다름 -> assert로 멈춤 | AssertionError: /tmp/tmpe6nq22w7/bad.pt: 라벨 순서가 다릅니다.
+  통과 | 남는 키 -> assert로 멈춤 | AssertionError: /tmp/tmpe6nq22w7/bad.pt: 학습 파라미터와 가중치 키가 다릅니다 (없는 키 [], 남는 키 ['extra'])
+  통과 | 없는 키 (head.bias 빠짐) -> assert로 멈춤 | AssertionError: /tmp/tmpe6nq22w7/bad.pt: 학습 파라미터와 가중치 키가 다릅니다 (없는 키 ['head.bias'], 남는 키 [])
+  통과 | 실제 v4 키 160개 = LoRA A·B 144 (18층 × q/k/v/o × 2) + norms 14 (깊이 7 × 2) + head 2 | 160 = 144 + 14 + 2
+  통과 | ntl_lora_v4_oof.npz 키 = oof, test, y, fold, ids, test_ids (v9 커널 OOF 파일과 같은 키) | 키 ['fold', 'ids', 'oof', 'test', 'test_ids', 'y']
+  통과 | npz 값: oof·test 그대로, y·ids·fold가 oof_v10·oof_v4와 같음
+  통과 | GPU 없음 (cpu) -> 멈춤 (AssertionError, 모델을 만들기 전) | v13-H1: v4 LoRA 추론에 GPU가 없습니다(device=namespace(type='cpu')). v11로 조용히 돌아가지 않도록 멈춥니다.
+  통과 | ntl_lora_fold3.pt 없음 -> 멈춤 (FileNotFoundError, 모델을 만들기 전) | v13-H1: v4 가중치가 없습니다: ['ntl_lora_fold3.pt'] (데이터셋 ntl-lora-weights-v4-echo-cv를 확인하세요)
+  통과 | ntl_lora_full.pt 없음 -> 멈춤 (FileNotFoundError, 모델을 만들기 전) | v13-H1: v4 가중치가 없습니다: ['ntl_lora_full.pt'] (데이터셋 ntl-lora-weights-v4-echo-cv를 확인하세요)
+  통과 | 가중치 6개가 다 있으면 build_classifier까지 감
+  통과 | use_lora4=False면 건너뜀 | v4 LoRA를 건너뜁니다 (use_lora4=False).
+
+소요 13초
+check_cell 결과: 모두 통과
+RSS 441788KB 15.58s

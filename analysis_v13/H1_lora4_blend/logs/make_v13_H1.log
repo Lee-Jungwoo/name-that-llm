@@ -1,0 +1,122 @@
+저장: name_that_llm_v13_H1.ipynb 972e8c5d97679692fc531ff960b41d9b | analysis_v13/H1_lora4_blend/kernel/name-that-llm-v13-h1.ipynb 972e8c5d97679692fc531ff960b41d9b | 같음: True
+v11 노트북 md5 (바꾸지 않음): 364593b3664b88d9b0c8a5db81422a2b
+메타데이터: analysis_v13/H1_lora4_blend/kernel/kernel-metadata.json
+{
+  "id": "blkbeansoymilk/name-that-llm-v13-h1",
+  "title": "name-that-llm-v13-h1",
+  "code_file": "name-that-llm-v13-h1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "blkbeansoymilk/ntl-open-pool-20261118",
+    "blkbeansoymilk/ntl-lora-weights-v9-fullpool",
+    "blkbeansoymilk/ntl-deberta-v11h4",
+    "blkbeansoymilk/ntl-lora-weights-v4-echo-cv"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/4b-base/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}
+
+== v11 노트북 대비 코드 셀 diff (새 노트북 셀 번호. 셀 20은 새 셀이라 v11 셀과 비교하지 않음)
+-- 셀 8 (v11 셀 8)
+@@ -45,0 +46,4 @@
++    # v13-H1: 두 번째 LoRA (v4 4B, 데이터셋 ntl-lora-weights-v4-echo-cv). 추론만 함. True인데 가중치·GPU가 없으면 멈춤
++    use_lora4=True,
++    lora4_fold_files=[f"ntl_lora_fold{k}.pt" for k in range(5)],  # fold 모델 5개 -> OOF
++    lora4_full_file="ntl_lora_full.pt",  # train 전체 모델 1개 -> test 로짓 (v11 lora_test="full"과 같은 방식)
+@@ -73 +77 @@
+-    blend3=dict(ng=0.2, lora=0.6, deb=0.2),  # 고정 가중치 (v7에서 Colab 실행의 DeBERTa OOF로 고름. v8, v9, v10도 그대로. v9의 LoRA OOF로 다시 확인: OOF 최고 0.8/0.1/0.1과 0.0026 차이, nested는 더 낮음). None이면 OOF BA가 가장 높은 조합(0.1 간격)
++    blend3=dict(ng=0.2, lora=0.4, lora4=0.2, deb=0.2),  # v13-H1: LoRA 몫을 v9 0.4 + v4 0.2로 나눔 (v11은 ng 0.2 / lora 0.6 / deb 0.2). 아래는 v11까지의 설명. 고정 가중치 (v7에서 Colab 실행의 DeBERTa OOF로 고름. v8, v9, v10도 그대로. v9의 LoRA OOF로 다시 확인: OOF 최고 0.8/0.1/0.1과 0.0026 차이, nested는 더 낮음). None이면 OOF BA가 가장 높은 조합(0.1 간격)
+-- 셀 20 (새 셀, 61줄)
+# v13-H1: v4 LoRA 추론 (네 번째 분기). v4 가중치(ntl-lora-weights-v4-echo-cv)로 fold 모델 5개 OOF와 full 모델 test 로짓을 계산합니다.
+LORA4_OOF_FILE = "ntl_lora_v4_oof.npz"
+LORA4_CFG_KEYS = ("keep_layers", "depths", "max_len", "lora_r", "lora_alpha")
+lora4_oof, lora4_test = None, None
+
+
+def load_lora_v4(model, path):
+    """v4 가중치 전용 로더. v11 load_lora는 lora_pool_mode="full"만 받으므로 따로 둡니다(load_lora는 그대로)."""
+    ckpt = torch.load(path, map_location="cpu", weights_only=True)
+    cfg = ckpt["cfg"]
+    assert cfg.get("echo_input", False) is True and CFG["echo_input"] is True, (
+        f"{path}: echo_input={cfg.get('echo_input')}, 지금 설정 {CFG['echo_input']}")
+    mode = cfg.get("lora_pool_mode", "sample")
+    assert mode == "sample", f"{path}는 lora_pool_mode={mode!r}로 학습된 가중치입니다(v4는 없거나 \"sample\")."
+    for key in LORA4_CFG_KEYS:
+        assert cfg[key] == CFG[key], f"{path}: {key}={cfg[key]!r}, 지금 설정 {CFG[key]!r}"
+    assert list(ckpt["labels"]) == LABELS, f"{path}: 라벨 순서가 다릅니다."
+    need = {n for n, p in model.named_parameters() if p.requires_grad}
+    have = set(ckpt["state"])
+    assert have == need, f"{path}: 학습 파라미터와 가중치 키가 다릅니다 (없는 키 {sorted(need - have)[:3]}, 남는 키 {sorted(have - need)[:3]})"
+    missing = model.load_state_dict(ckpt["state"], strict=False)
+    assert not missing.unexpected_keys, missing.unexpected_keys
+
+
+def save_lora4_npz(path, oof, test_logits):
+    """v9 LoRA OOF 파일(ntl_lora_v9_oof.npz)과 같은 키로 저장합니다."""
+    fold_of = np.zeros(len(train), dtype=int)
+    for k, (_, b) in enumerate(cv_folds):
+        fold_of[b] = k
+    np.savez(path, oof=oof, test=test_logits, y=y, fold=fold_of,
+             ids=train.id.astype(str).values.astype("U"), test_ids=test.id.astype(str).values.astype("U"))
+
+
+if CFG["use_lora4"]:
+    assert device.type == "cuda", f"v13-H1: v4 LoRA 추론에 GPU가 없습니다(device={device}). v11로 조용히 돌아가지 않도록 멈춥니다."
+    assert base_dir is not None, "v13-H1: Qwen3 기반 모델을 찾지 못했습니다."
+    names4 = list(CFG["lora4_fold_files"]) + [CFG["lora4_full_file"]]
+    assert len(names4) == CFG["n_folds"] + 1
+    paths4 = [find_optional(f) for f in names4]
+    lost = [f for f, p in zip(names4, paths4) if p is None]
+    if lost:
+        raise FileNotFoundError(f"v13-H1: v4 가중치가 없습니다: {lost} (데이터셋 ntl-lora-weights-v4-echo-cv를 확인하세요)")
+    print("v4 가중치:", [str(p) for p in paths4])
+    model, tok = build_classifier(base_dir, device)  # v9 셀이 지운 모델 대신 같은 Qwen3-4B-Base, 같은 CFG로 다시 만듦
+    lora4_oof = np.zeros((len(train), K), dtype=np.float32)
+    for k, ((_, b), p) in enumerate(zip(cv_folds, paths4[:-1])):
+        load_lora_v4(model, p)
+        lora4_oof[b] = predict_logits(model, tok, device, train.text.values[b])
+        print(f"v4 fold {k}: LoRA BA {balanced_accuracy_score(y[b], lora4_oof[b].argmax(1)):.4f} | {elapsed()}")
+    load_lora_v4(model, paths4[-1])
+    lora4_test = predict_logits(model, tok, device, test.text.values)
+    print(f"v4 LoRA OOF BA {balanced_accuracy_score(y, lora4_oof.argmax(1)):.4f} "
+          f"(fold 0: {balanced_accuracy_score(y[holdout_idx], lora4_oof[holdout_idx].argmax(1)):.4f}) | "
+          f"test 로짓 {lora4_test.shape} (full 모델 1개) | {elapsed()}")
+    save_lora4_npz(WORK_DIR / LORA4_OOF_FILE, lora4_oof, lora4_test)
+    print("저장:", WORK_DIR / LORA4_OOF_FILE)
+    del model
+    gc.collect()
+    torch.cuda.empty_cache()
+else:
+    print("v4 LoRA를 건너뜁니다 (use_lora4=False).")
+
+-- 셀 25 (v11 셀 24)
+@@ -38,0 +39,6 @@
++lora4_lp = lora4_test_lp = None
++if lora4_oof is not None:  # v13-H1: 네 번째 분기 (v4 LoRA), 자기 온도
++    T_LORA4 = best_temperature(lora4_oof, y)
++    lora4_lp, lora4_test_lp = log_softmax_np(lora4_oof, T_LORA4), log_softmax_np(lora4_test, T_LORA4)
++    oof_lps["lora4"], test_lps["lora4"] = lora4_lp, lora4_test_lp
++    print("v4 LoRA 온도:", T_LORA4)
+@@ -57,0 +64,3 @@
++    # v13-H1: 네 키(ng, lora, lora4, deb), 합 1. 몫이 0이 아닌 분기는 모두 있어야 함
++    assert abs(sum(fixed.values()) - 1) < 1e-9, fixed
++    assert all(k in oof_lps for k, v in fixed.items() if v), (fixed, list(oof_lps))
+@@ -86 +95 @@
+-         **{f"{k}_logits": v for k, v in {"ng": oof_ng, "lora": lora_oof, "deb": deb_oof}.items() if v is not None})
++         **{f"{k}_logits": v for k, v in {"ng": oof_ng, "lora": lora_oof, "deb": deb_oof, "lora4": lora4_oof}.items() if v is not None})
+== 바뀐 코드 셀 [8, 20, 25], 코드에서 바뀐 줄 78개(+/- 합, 새 셀 줄 포함), 바뀐 마크다운 셀 [0], 셀 수 36 -> 37
