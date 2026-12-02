@@ -1,0 +1,1561 @@
+### 2026-12-03 01:22:04 smoke 직접 실행 (S2 지시 msg_a82597ab69c7: 큐 대기 1~2시간이라 서버에서 직접, nice 10, 2코어)
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+작은 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt 4133394 개
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3851.24it/s]
+[점검] 맞음: 작은 Stage 1b 가중치 만듦
+
+######## P: 짝 파일 정제·짝 배치 구조
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+CHECK_PAIRS gem rows 12332 expect 12332 pairs 6166 low 0 leak 0 struct True micro8 True micro_pairs True steps 771 first_micro_labels [0, 1, 0, 1, 0, 1, 0, 1]
+CHECK_TRAIN gem rows 300 units 150 pairs 150 singles 0 ok True
+CHECK_PAIRS glm rows 11660 expect 11660 pairs 5830 low 1223 leak 0 struct True micro8 True micro_pairs True steps 729 first_micro_labels [0, 1, 0, 1, 0, 1, 0, 1]
+CHECK_TRAIN glm rows 300 units 150 pairs 150 singles 0 ok True
+CHECK_PAIRS fg53 rows 6714 expect 6714 pairs 3357 low 1193 leak 0 struct True micro8 True micro_pairs True steps 420 first_micro_labels [0, 1, 0, 1, 0, 1, 0, 1]
+CHECK_TRAIN fg53 rows 299 units 150 pairs 149 singles 1 ok True
+CHECK_PAIRS fgfl rows 9134 expect 9134 pairs 4567 low 0 leak 0 struct True micro8 True micro_pairs True steps 571 first_micro_labels [0, 1, 0, 1, 0, 1, 0, 1]
+CHECK_TRAIN fgfl rows 299 units 150 pairs 149 singles 1 ok True
+[점검] 맞음: gem 정제 뒤 행 수 = 설계 표, 짝 구조, 마이크로 배치 8지문·같은 프롬프트 짝, E1 스텝 771 (('12332', '12332', '6166', '0', '0', 'True', 'True', 'True', '771'))
+[점검] 맞음: gem train 쌍 단위 (150, 0) (('300', '150', '150', '0', 'True'))
+[점검] 맞음: glm 정제 뒤 행 수 = 설계 표, 짝 구조, 마이크로 배치 8지문·같은 프롬프트 짝, E1 스텝 729 (('11660', '11660', '5830', '1223', '0', 'True', 'True', 'True', '729'))
+[점검] 맞음: glm train 쌍 단위 (150, 0) (('300', '150', '150', '0', 'True'))
+[점검] 맞음: fg53 정제 뒤 행 수 = 설계 표, 짝 구조, 마이크로 배치 8지문·같은 프롬프트 짝, E1 스텝 420 (('6714', '6714', '3357', '1193', '0', 'True', 'True', 'True', '420'))
+[점검] 맞음: fg53 train 쌍 단위 (149, 1) (('299', '150', '149', '1', 'True'))
+[점검] 맞음: fgfl 정제 뒤 행 수 = 설계 표, 짝 구조, 마이크로 배치 8지문·같은 프롬프트 짝, E1 스텝 571 (('9134', '9134', '4567', '0', '0', 'True', 'True', 'True', '571'))
+[점검] 맞음: fgfl train 쌍 단위 (149, 1) (('299', '150', '149', '1', 'True'))
+
+######## A (처음부터 끝까지): p0.ipynb | NTL_WORK work_A | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "force_lora": true, "h9_pairs": "gem,fg53", "h9_weights_md5": null, "h9_expect": null, "h9_limit_pairs": 200, "h9_folds": [0, 1], "h9_e2s_folds": [0], "h9_probe": [2, 12], "h9_curve_points": 4}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H9 쌍: ['gem', 'fg53']
+T1 fold별 행 수: [540, 540, 540, 539, 540] (fold = cv_folds. 실행 사본은 위에서 Kaggle 커널 분할 oof_v4.npz와 같은지 찍음)
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 None) -> 맞음
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.0604 (기대 None ± None) -> 맞음 | 14초 | 0.3분
+======== 쌍 gem: gemini-3.7-flash (라벨 0) · gemini-3.8-flash (라벨 1) | 0.3분
+점검용: E1 짝을 앞 200개만 씁니다.
+T4 E1 짝 파일 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/aug_pairs/pair_gemini37_38_matched_clean.parquet: 파일 12,332행 (6,166짝) | glm-5.3 low 0행, train과 같은 지문(소문자·공백 정규화) 0행 (참고: 셀 10 정규화 0행) -> 뺀 짝 0개 | 정제 뒤 12,332행, 학습 400행 (200짝, 라벨 a/b [200, 200]) | 기대 None | 짝 구조(단위마다 같은 프롬프트 두 라벨) True -> 맞음
+T3 학습 전 2칸 z vs 18칸 로짓 a − b (train 앞 64행): 최대 절대 차이 0.00000 (허용 < 0.05) -> 맞음
+[gem-E1] 단위(짝) 200개, 지문 400개 | 스텝 25 (epoch 1, 마이크로 배치 50개/epoch, 짝 4개 × 누적 2) | warmup 2 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-E1] 곡선 0/25: train 쌍 지문 300행 쌍 정확도 0.4633, 손실 0.7233 (train loss 0.000) | 0.0분
+[gem-E1] 1/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 2/25 loss 0.703 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 3/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 4/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 5/25 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 6/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 6/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7226 (train loss 0.704) | 0.1분
+[gem-E1] 7/25 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 8/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 9/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 10/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 11/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 시간 점검: 스텝 2~12 0.494초/스텝 -> 예상 E1 0.2분 (기준 7.0초/스텝)
+[gem-E1] 12/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 12/25: train 쌍 지문 300행 쌍 정확도 0.4733, 손실 0.7221 (train loss 0.701) | 0.1분
+[gem-E1] 13/25 loss 0.700 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 14/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 15/25 loss 0.703 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 16/25 loss 0.706 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 17/25 loss 0.708 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 18/25 loss 0.706 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 18/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7219 (train loss 0.706) | 0.2분
+[gem-E1] 19/25 loss 0.707 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 20/25 loss 0.709 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 21/25 loss 0.707 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 22/25 loss 0.707 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 23/25 loss 0.709 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 24/25 loss 0.709 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 24/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7218 (train loss 0.709) | 0.2분
+[gem-E1] 25/25 loss 0.711 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 25/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7218 (train loss 0.711) | 0.3분
+[gem-E1] 완료: 25스텝, 건너뜀 0/50 마이크로 배치, fp16 overflow 0, 0.3분 (0.661초/스텝)
+E1 가중치 저장·다시 읽기 pairexp_gem_e1.pt | z_e1 쌍 지문 300행 쌍 정확도 0.4700 | 0.7분
+T5 [gem-e20] 학습 행 240개, 그중 fold 0 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-e20] 단위(짝) 120개, 지문 240개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-e20] 1/30 loss 0.866 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 2/30 loss 0.861 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 3/30 loss 0.857 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 4/30 loss 0.852 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 5/30 loss 0.844 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 6/30 loss 0.836 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 7/30 loss 0.834 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 8/30 loss 0.832 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 9/30 loss 0.830 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 10/30 loss 0.825 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 11/30 loss 0.819 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 12/30 loss 0.814 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 13/30 loss 0.812 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 14/30 loss 0.809 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 15/30 loss 0.805 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 16/30 loss 0.803 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 17/30 loss 0.802 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 18/30 loss 0.799 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 19/30 loss 0.797 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 20/30 loss 0.794 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 21/30 loss 0.788 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 22/30 loss 0.784 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 23/30 loss 0.781 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 24/30 loss 0.778 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 25/30 loss 0.775 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 26/30 loss 0.772 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 27/30 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 28/30 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 29/30 loss 0.768 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 30/30 loss 0.767 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.471초/스텝)
+[gem-e20] fold 0 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.5667
+T5 [gem-e21] 학습 행 240개, 그중 fold 1 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-e21] 단위(짝) 120개, 지문 240개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-e21] 1/30 loss 0.742 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 2/30 loss 0.742 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 3/30 loss 0.741 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 4/30 loss 0.741 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 5/30 loss 0.738 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 6/30 loss 0.736 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 7/30 loss 0.739 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 8/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 9/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 10/30 loss 0.737 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 11/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 12/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 13/30 loss 0.742 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 14/30 loss 0.741 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 15/30 loss 0.740 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 16/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 17/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 18/30 loss 0.740 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 19/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 20/30 loss 0.735 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 21/30 loss 0.733 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 22/30 loss 0.731 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 23/30 loss 0.729 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 24/30 loss 0.727 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 25/30 loss 0.728 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 26/30 loss 0.729 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 27/30 loss 0.730 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 28/30 loss 0.736 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 29/30 loss 0.732 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 30/30 loss 0.730 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.425초/스텝)
+[gem-e21] fold 1 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.4167
+T5 [gem-full] 학습 행 300개, 그중 fold None 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-full] 단위(짝) 150개, 지문 300개 | 스텝 38 (epoch 2, 마이크로 배치 38개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-full] 1/38 loss 0.595 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 2/38 loss 0.600 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 3/38 loss 0.604 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 4/38 loss 0.606 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 5/38 loss 0.613 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 6/38 loss 0.618 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 7/38 loss 0.624 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 8/38 loss 0.626 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 9/38 loss 0.629 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 10/38 loss 0.630 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 11/38 loss 0.635 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 12/38 loss 0.641 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 13/38 loss 0.641 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 14/38 loss 0.646 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 15/38 loss 0.649 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 16/38 loss 0.652 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 17/38 loss 0.655 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 18/38 loss 0.657 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 19/38 loss 0.662 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 20/38 loss 0.667 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 21/38 loss 0.669 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 22/38 loss 0.669 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 23/38 loss 0.671 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 24/38 loss 0.674 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 25/38 loss 0.677 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 26/38 loss 0.682 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 27/38 loss 0.685 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 28/38 loss 0.687 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 29/38 loss 0.692 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 30/38 loss 0.694 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 31/38 loss 0.695 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 32/38 loss 0.697 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 33/38 loss 0.695 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 34/38 loss 0.692 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 35/38 loss 0.691 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 36/38 loss 0.692 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 37/38 loss 0.692 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 38/38 loss 0.694 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 완료: 38스텝, 건너뜀 0/76 마이크로 배치, fp16 overflow 0, 0.3분 (0.403초/스텝)
+[gem-full] 전체 가중치 저장 pairexp_gem_full.pt
+T5 [gem-e2s0] 학습 행 240개, 그중 fold 0 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-e2s0] 단위(짝) 120개, 지문 240개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 142(+epoch)
+[gem-e2s0] 1/30 loss 0.687 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 2/30 loss 0.685 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 3/30 loss 0.689 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 4/30 loss 0.688 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 5/30 loss 0.690 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 6/30 loss 0.692 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 7/30 loss 0.694 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 8/30 loss 0.695 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 9/30 loss 0.695 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 10/30 loss 0.697 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 11/30 loss 0.697 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 12/30 loss 0.697 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 13/30 loss 0.699 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 14/30 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 15/30 loss 0.706 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 16/30 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 17/30 loss 0.705 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 18/30 loss 0.705 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 19/30 loss 0.708 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 20/30 loss 0.710 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 21/30 loss 0.710 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 22/30 loss 0.708 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 23/30 loss 0.713 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 24/30 loss 0.715 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 25/30 loss 0.715 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 26/30 loss 0.718 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 27/30 loss 0.716 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 28/30 loss 0.717 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 29/30 loss 0.716 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 30/30 loss 0.715 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.426초/스텝)
+[gem-e2s0] fold 0 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.5500
+T6 비정상 손실로 건너뛴 마이크로 배치 0/306 (0.0000%, 이번 실행 기준, 기준 < 1%) -> 맞음
+  진단 S1H z 단독 쌍 정확도(정답 쌍 안 300행) 0.4633, 손실 0.7233 | fold별 0.5500 / 0.4167 / 0.4333 / 0.4500 / 0.4667
+  진단 E1  z 단독 쌍 정확도(정답 쌍 안 300행) 0.4700, 손실 0.7218 | fold별 0.5667 / 0.4333 / 0.4500 / 0.4333 / 0.4667
+  진단 E2  z 단독 쌍 정확도(정답 쌍 안 120행) 0.4917, 손실 0.7239 | fold별 0.5667 / 0.4167 / nan / nan / nan
+  진단 E2s z 단독 쌍 정확도(정답 쌍 안 60행) 0.5500, 손실 0.7192 | fold별 0.5500 / nan / nan / nan / nan
+== H9 PAIR DONE gem == 1.5분 | 1.7분
+======== 쌍 fg53: claude-fable-5 (라벨 0) · glm-5.3 (라벨 1) | 1.7분
+점검용: E1 짝을 앞 200개만 씁니다.
+T4 E1 짝 파일 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/aug_pairs/pair_fable_glm53_matched_clean.parquet: 파일 9,100행 (4,550짝) | glm-5.3 low 1193행, train과 같은 지문(소문자·공백 정규화) 0행 (참고: 셀 10 정규화 0행) -> 뺀 짝 1193개 | 정제 뒤 6,714행, 학습 400행 (200짝, 라벨 a/b [200, 200]) | 기대 None | 짝 구조(단위마다 같은 프롬프트 두 라벨) True -> 맞음
+T3 학습 전 2칸 z vs 18칸 로짓 a − b (train 앞 64행): 최대 절대 차이 0.00000 (허용 < 0.05) -> 맞음
+[fg53-E1] 단위(짝) 200개, 지문 400개 | 스텝 25 (epoch 1, 마이크로 배치 50개/epoch, 짝 4개 × 누적 2) | warmup 2 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[fg53-E1] 곡선 0/25: train 쌍 지문 299행 쌍 정확도 0.4950, 손실 0.7735 (train loss 0.000) | 0.0분
+[fg53-E1] 1/25 loss 0.840 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 2/25 loss 0.838 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 3/25 loss 0.833 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 4/25 loss 0.828 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 5/25 loss 0.827 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 6/25 loss 0.826 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 곡선 6/25: train 쌍 지문 299행 쌍 정확도 0.4883, 손실 0.7693 (train loss 0.826) | 0.1분
+[fg53-E1] 7/25 loss 0.825 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 8/25 loss 0.822 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 9/25 loss 0.818 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 10/25 loss 0.816 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 11/25 loss 0.814 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 시간 점검: 스텝 2~12 0.753초/스텝 -> 예상 E1 0.3분 (기준 7.0초/스텝)
+[fg53-E1] 12/25 loss 0.809 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 곡선 12/25: train 쌍 지문 299행 쌍 정확도 0.4783, 손실 0.7662 (train loss 0.809) | 0.2분
+[fg53-E1] 13/25 loss 0.808 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 14/25 loss 0.805 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 15/25 loss 0.807 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 16/25 loss 0.802 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 17/25 loss 0.798 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 18/25 loss 0.795 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 곡선 18/25: train 쌍 지문 299행 쌍 정확도 0.4749, 손실 0.7647 (train loss 0.795) | 0.3분
+[fg53-E1] 19/25 loss 0.795 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 20/25 loss 0.791 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 21/25 loss 0.790 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 22/25 loss 0.787 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 23/25 loss 0.787 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 24/25 loss 0.784 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 곡선 24/25: train 쌍 지문 299행 쌍 정확도 0.4749, 손실 0.7644 (train loss 0.784) | 0.3분
+[fg53-E1] 25/25 loss 0.781 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 곡선 25/25: train 쌍 지문 299행 쌍 정확도 0.4749, 손실 0.7644 (train loss 0.781) | 0.4분
+[fg53-E1] 완료: 25스텝, 건너뜀 0/50 마이크로 배치, fp16 overflow 0, 0.4분 (0.879초/스텝)
+E1 가중치 저장·다시 읽기 pairexp_fg53_e1.pt | z_e1 쌍 지문 299행 쌍 정확도 0.4749 | 2.3분
+T5 [fg53-e20] 학습 행 239개, 그중 fold 0 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[fg53-e20] 단위(짝) 120개, 지문 239개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[fg53-e20] 1/30 loss 0.737 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 2/30 loss 0.739 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 3/30 loss 0.742 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 4/30 loss 0.745 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 5/30 loss 0.745 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 6/30 loss 0.743 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 7/30 loss 0.741 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 8/30 loss 0.741 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 9/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 10/30 loss 0.740 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 11/30 loss 0.741 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 12/30 loss 0.743 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 13/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 14/30 loss 0.744 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 15/30 loss 0.743 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 16/30 loss 0.745 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 17/30 loss 0.743 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 18/30 loss 0.743 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 19/30 loss 0.743 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 20/30 loss 0.745 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 21/30 loss 0.745 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 22/30 loss 0.744 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 23/30 loss 0.741 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 24/30 loss 0.744 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 25/30 loss 0.742 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 26/30 loss 0.740 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 27/30 loss 0.741 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 28/30 loss 0.745 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 29/30 loss 0.743 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 30/30 loss 0.742 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.490초/스텝)
+[fg53-e20] fold 0 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.4000
+T5 [fg53-e21] 학습 행 239개, 그중 fold 1 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[fg53-e21] 단위(짝) 120개, 지문 239개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[fg53-e21] 1/30 loss 0.790 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 2/30 loss 0.793 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 3/30 loss 0.795 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 4/30 loss 0.794 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 5/30 loss 0.793 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 6/30 loss 0.792 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 7/30 loss 0.790 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 8/30 loss 0.787 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 9/30 loss 0.782 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 10/30 loss 0.780 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 11/30 loss 0.779 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 12/30 loss 0.779 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 13/30 loss 0.776 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 14/30 loss 0.774 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 15/30 loss 0.771 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 16/30 loss 0.769 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 17/30 loss 0.769 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 18/30 loss 0.770 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 19/30 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 20/30 loss 0.766 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 21/30 loss 0.765 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 22/30 loss 0.766 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 23/30 loss 0.765 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 24/30 loss 0.763 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 25/30 loss 0.758 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 26/30 loss 0.762 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 27/30 loss 0.762 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 28/30 loss 0.763 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 29/30 loss 0.763 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 30/30 loss 0.766 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.488초/스텝)
+[fg53-e21] fold 1 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.4167
+T5 [fg53-full] 학습 행 299개, 그중 fold None 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[fg53-full] 단위(짝) 150개, 지문 299개 | 스텝 38 (epoch 2, 마이크로 배치 38개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[fg53-full] 1/38 loss 0.793 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 2/38 loss 0.791 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 3/38 loss 0.791 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 4/38 loss 0.793 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 5/38 loss 0.790 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 6/38 loss 0.790 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 7/38 loss 0.787 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 8/38 loss 0.787 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 9/38 loss 0.786 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 10/38 loss 0.785 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 11/38 loss 0.782 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 12/38 loss 0.780 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 13/38 loss 0.779 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 14/38 loss 0.776 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 15/38 loss 0.774 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 16/38 loss 0.772 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 17/38 loss 0.770 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 18/38 loss 0.769 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 19/38 loss 0.770 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 20/38 loss 0.772 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 21/38 loss 0.773 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 22/38 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 23/38 loss 0.770 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 24/38 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 25/38 loss 0.764 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 26/38 loss 0.762 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 27/38 loss 0.761 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 28/38 loss 0.758 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 29/38 loss 0.758 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 30/38 loss 0.756 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 31/38 loss 0.758 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 32/38 loss 0.758 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 33/38 loss 0.754 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 34/38 loss 0.753 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 35/38 loss 0.755 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 36/38 loss 0.755 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 37/38 loss 0.755 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 38/38 loss 0.760 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 완료: 38스텝, 건너뜀 0/76 마이크로 배치, fp16 overflow 0, 0.3분 (0.485초/스텝)
+[fg53-full] 전체 가중치 저장 pairexp_fg53_full.pt
+T5 [fg53-e2s0] 학습 행 239개, 그중 fold 0 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[fg53-e2s0] 단위(짝) 120개, 지문 239개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 142(+epoch)
+[fg53-e2s0] 1/30 loss 0.819 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 2/30 loss 0.820 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 3/30 loss 0.817 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 4/30 loss 0.814 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 5/30 loss 0.816 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 6/30 loss 0.816 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 7/30 loss 0.815 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 8/30 loss 0.811 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 9/30 loss 0.811 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 10/30 loss 0.813 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 11/30 loss 0.810 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 12/30 loss 0.806 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 13/30 loss 0.805 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 14/30 loss 0.800 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 15/30 loss 0.800 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 16/30 loss 0.800 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 17/30 loss 0.797 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 18/30 loss 0.795 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 19/30 loss 0.793 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 20/30 loss 0.789 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 21/30 loss 0.786 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 22/30 loss 0.786 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 23/30 loss 0.785 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 24/30 loss 0.782 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 25/30 loss 0.782 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 26/30 loss 0.784 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 27/30 loss 0.781 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 28/30 loss 0.779 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 29/30 loss 0.776 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 30/30 loss 0.778 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.489초/스텝)
+[fg53-e2s0] fold 0 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.4000
+T6 비정상 손실로 건너뛴 마이크로 배치 0/306 (0.0000%, 이번 실행 기준, 기준 < 1%) -> 맞음
+  진단 S1H z 단독 쌍 정확도(정답 쌍 안 299행) 0.4950, 손실 0.7735 | fold별 0.4667 / 0.5333 / 0.5167 / 0.5085 / 0.4500
+  진단 E1  z 단독 쌍 정확도(정답 쌍 안 299행) 0.4749, 손실 0.7645 | fold별 0.4333 / 0.4833 / 0.5167 / 0.5085 / 0.4333
+  진단 E2  z 단독 쌍 정확도(정답 쌍 안 120행) 0.4083, 손실 0.7642 | fold별 0.4000 / 0.4167 / nan / nan / nan
+  진단 E2s z 단독 쌍 정확도(정답 쌍 안 60행) 0.4000, 손실 0.7686 | fold별 0.4000 / nan / nan / nan / nan
+== H9 PAIR DONE fg53 == 1.7분 | 3.4분
+== H9 TRAIN DONE == 3.4분
+######## A (처음부터 끝까지) 끝: 종료 코드 0, 210초
+[점검] 맞음: A 끝 표시, 실패 표시 없음
+[점검] 틀림: T1~T6·시간 점검·쌍 끝 줄 출력
+[점검] 맞음: T3 머리 복사: 학습 전 z = 18칸 로짓 a − b (CPU, ['0.00000', '0.00000'])
+[점검] 맞음: T5 fold 분리, 학습 행 수 ([('gem', 'e20', '240', '0', '0', 'True'), ('gem', 'e21', '240', '1', '0', 'True'), ('gem', 'full', '300', 'None', '0', 'True'), ('gem', 'e2s0', '240', '0', '0', 'True'), ('fg53', 'e20', '239', '0', '0', 'True'), ('fg53', 'e21', '239', '1', '0', 'True'), ('fg53', 'full', '299', 'None', '0', 'True'), ('fg53', 'e2s0', '239', '0', '0', 'True')])
+[점검] 맞음: gem OOF 키·모양·dtype (['fold', 'ids', 'name', 'pair', 'y', 'z', 'z_e1', 'z_s1h', 'zs'])
+[점검] 맞음: gem z는 fold 0·1 행만, zs는 fold 0 행만 값, z_e1·z_s1h는 모든 행
+[점검] 맞음: gem ids·y = oof_v10, fold = oof_v4, pair [np.str_('gemini-3.7-flash'), np.str_('gemini-3.8-flash')]
+[점검] 맞음: gem E1 학습으로 z가 바뀜 (최대 차이 0.053)
+[점검] 맞음: curve_gem.csv 6줄 (step [0, 6, 12, 18, 24, 25])
+[점검] 맞음: 가중치 pairexp_gem_e1.pt
+[점검] 맞음: 가중치 pairexp_gem_full.pt
+[점검] 맞음: fg53 OOF 키·모양·dtype (['fold', 'ids', 'name', 'pair', 'y', 'z', 'z_e1', 'z_s1h', 'zs'])
+[점검] 맞음: fg53 z는 fold 0·1 행만, zs는 fold 0 행만 값, z_e1·z_s1h는 모든 행
+[점검] 맞음: fg53 ids·y = oof_v10, fold = oof_v4, pair [np.str_('claude-fable-5'), np.str_('glm-5.3')]
+[점검] 맞음: fg53 E1 학습으로 z가 바뀜 (최대 차이 0.105)
+[점검] 맞음: curve_fg53.csv 6줄 (step [0, 6, 12, 18, 24, 25])
+[점검] 맞음: 가중치 pairexp_fg53_e1.pt
+[점검] 맞음: 가중치 pairexp_fg53_full.pt
+[점검] 맞음: times.json 점검·학습 기록 (gem E1 단위 200, 스텝 25)
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+CHECK_S1H gem 0.000e+00
+CHECK_S1H fg53 0.000e+00
+CHECK_W head (2, 32) dtype torch.float16 labels ['gemini-3.7-flash', 'gemini-3.8-flash'] pair gem all_fp16 True
+CHECK_W strict load ok
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3569.06it/s]
+[점검] 맞음: z_s1h = 작은 가중치 18칸 로짓 a − b (deb_predict로 따로 계산, [('gem', '0.000e+00'), ('fg53', '0.000e+00')])
+[점검] 맞음: 전체 가중치 fp16, 2칸 머리, 라벨, strict로 다시 읽힘
+
+######## B (다 끝난 뒤 다시): p0.ipynb | NTL_WORK work_A | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "force_lora": true, "h9_pairs": "gem,fg53", "h9_weights_md5": null, "h9_expect": null, "h9_limit_pairs": 200, "h9_folds": [0, 1], "h9_e2s_folds": [0], "h9_probe": [2, 12], "h9_curve_points": 4}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H9 쌍: ['gem', 'fg53']
+T1 fold별 행 수: [540, 540, 540, 539, 540] (fold = cv_folds. 실행 사본은 위에서 Kaggle 커널 분할 oof_v4.npz와 같은지 찍음)
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 None) -> 맞음
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.0604 (기대 None ± None) -> 맞음 | 13초 | 0.3분
+쌍 gem: 저장된 OOF 파일이 있어 건너뜁니다.
+쌍 fg53: 저장된 OOF 파일이 있어 건너뜁니다.
+== H9 TRAIN DONE == 0.3분
+######## B (다 끝난 뒤 다시) 끝: 종료 코드 0, 19초
+[점검] 맞음: B 두 쌍 모두 건너뜀
+
+######## C1 (E2 학습 2개 뒤 멈춤): p0.ipynb | NTL_WORK work_C | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "force_lora": true, "h9_pairs": "gem", "h9_weights_md5": null, "h9_expect": null, "h9_limit_pairs": 200, "h9_folds": [0, 1], "h9_e2s_folds": [0], "h9_probe": [2, 12], "h9_curve_points": 4, "h9_stop_after_runs": 2}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H9 쌍: ['gem']
+T1 fold별 행 수: [540, 540, 540, 539, 540] (fold = cv_folds. 실행 사본은 위에서 Kaggle 커널 분할 oof_v4.npz와 같은지 찍음)
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 None) -> 맞음
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.0604 (기대 None ± None) -> 맞음 | 14초 | 0.3분
+======== 쌍 gem: gemini-3.7-flash (라벨 0) · gemini-3.8-flash (라벨 1) | 0.3분
+점검용: E1 짝을 앞 200개만 씁니다.
+T4 E1 짝 파일 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/aug_pairs/pair_gemini37_38_matched_clean.parquet: 파일 12,332행 (6,166짝) | glm-5.3 low 0행, train과 같은 지문(소문자·공백 정규화) 0행 (참고: 셀 10 정규화 0행) -> 뺀 짝 0개 | 정제 뒤 12,332행, 학습 400행 (200짝, 라벨 a/b [200, 200]) | 기대 None | 짝 구조(단위마다 같은 프롬프트 두 라벨) True -> 맞음
+T3 학습 전 2칸 z vs 18칸 로짓 a − b (train 앞 64행): 최대 절대 차이 0.00000 (허용 < 0.05) -> 맞음
+[gem-E1] 단위(짝) 200개, 지문 400개 | 스텝 25 (epoch 1, 마이크로 배치 50개/epoch, 짝 4개 × 누적 2) | warmup 2 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-E1] 곡선 0/25: train 쌍 지문 300행 쌍 정확도 0.4633, 손실 0.7233 (train loss 0.000) | 0.0분
+[gem-E1] 1/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 2/25 loss 0.703 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 3/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 4/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 5/25 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 6/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 6/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7226 (train loss 0.704) | 0.1분
+[gem-E1] 7/25 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 8/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 9/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 10/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 11/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 시간 점검: 스텝 2~12 0.615초/스텝 -> 예상 E1 0.3분 (기준 7.0초/스텝)
+[gem-E1] 12/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 12/25: train 쌍 지문 300행 쌍 정확도 0.4733, 손실 0.7221 (train loss 0.701) | 0.2분
+[gem-E1] 13/25 loss 0.700 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 14/25 loss 0.701 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 15/25 loss 0.703 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 16/25 loss 0.706 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 17/25 loss 0.708 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 18/25 loss 0.706 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 18/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7219 (train loss 0.706) | 0.2분
+[gem-E1] 19/25 loss 0.707 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 20/25 loss 0.709 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 21/25 loss 0.707 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 22/25 loss 0.707 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 23/25 loss 0.709 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 24/25 loss 0.709 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 24/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7218 (train loss 0.709) | 0.3분
+[gem-E1] 25/25 loss 0.711 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 25/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7218 (train loss 0.711) | 0.3분
+[gem-E1] 완료: 25스텝, 건너뜀 0/50 마이크로 배치, fp16 overflow 0, 0.3분 (0.719초/스텝)
+E1 가중치 저장·다시 읽기 pairexp_gem_e1.pt | z_e1 쌍 지문 300행 쌍 정확도 0.4700 | 0.8분
+T5 [gem-e20] 학습 행 240개, 그중 fold 0 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-e20] 단위(짝) 120개, 지문 240개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-e20] 1/30 loss 0.866 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 2/30 loss 0.861 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 3/30 loss 0.857 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 4/30 loss 0.852 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 5/30 loss 0.844 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 6/30 loss 0.836 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 7/30 loss 0.834 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 8/30 loss 0.832 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 9/30 loss 0.830 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 10/30 loss 0.825 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 11/30 loss 0.819 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 12/30 loss 0.814 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 13/30 loss 0.812 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 14/30 loss 0.809 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 15/30 loss 0.805 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 16/30 loss 0.803 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 17/30 loss 0.802 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 18/30 loss 0.799 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 19/30 loss 0.797 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 20/30 loss 0.794 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 21/30 loss 0.788 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 22/30 loss 0.784 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 23/30 loss 0.781 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 24/30 loss 0.778 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 25/30 loss 0.775 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 26/30 loss 0.772 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 27/30 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 28/30 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 29/30 loss 0.768 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 30/30 loss 0.767 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.451초/스텝)
+[gem-e20] fold 0 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.5667
+T5 [gem-e21] 학습 행 240개, 그중 fold 1 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-e21] 단위(짝) 120개, 지문 240개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-e21] 1/30 loss 0.742 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 2/30 loss 0.742 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 3/30 loss 0.741 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 4/30 loss 0.741 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 5/30 loss 0.738 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 6/30 loss 0.736 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 7/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 8/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 9/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 10/30 loss 0.737 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 11/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 12/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 13/30 loss 0.742 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 14/30 loss 0.741 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 15/30 loss 0.740 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 16/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 17/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 18/30 loss 0.740 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 19/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 20/30 loss 0.735 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 21/30 loss 0.733 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 22/30 loss 0.731 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 23/30 loss 0.729 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 24/30 loss 0.727 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 25/30 loss 0.728 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 26/30 loss 0.729 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 27/30 loss 0.730 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 28/30 loss 0.736 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 29/30 loss 0.732 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 30/30 loss 0.730 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.456초/스텝)
+[gem-e21] fold 1 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.4167
+== H9 FAIL == h9_stop_after_runs (점검용): gem-e21까지 마치고 멈춤 (끝난 학습은 h9_gem_partial.npz에 있음)
+SystemExit (cell 9): h9_stop_after_runs (점검용): gem-e21까지 마치고 멈춤 (끝난 학습은 h9_gem_partial.npz에 있음)
+######## C1 (E2 학습 2개 뒤 멈춤) 끝: 종료 코드 3, 81초
+[점검] 맞음: C1 멈춤: E1 가중치 + 부분 파일(e20, e21)
+
+######## C2 (이어 하기): p0.ipynb | NTL_WORK work_C | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "force_lora": true, "h9_pairs": "gem", "h9_weights_md5": null, "h9_expect": null, "h9_limit_pairs": 200, "h9_folds": [0, 1], "h9_e2s_folds": [0], "h9_probe": [2, 12], "h9_curve_points": 4}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H9 쌍: ['gem']
+T1 fold별 행 수: [540, 540, 540, 539, 540] (fold = cv_folds. 실행 사본은 위에서 Kaggle 커널 분할 oof_v4.npz와 같은지 찍음)
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 None) -> 맞음
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.0604 (기대 None ± None) -> 맞음 | 18초 | 0.3분
+======== 쌍 gem: gemini-3.7-flash (라벨 0) · gemini-3.8-flash (라벨 1) | 0.3분
+점검용: E1 짝을 앞 200개만 씁니다.
+T4 E1 짝 파일 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/aug_pairs/pair_gemini37_38_matched_clean.parquet: 파일 12,332행 (6,166짝) | glm-5.3 low 0행, train과 같은 지문(소문자·공백 정규화) 0행 (참고: 셀 10 정규화 0행) -> 뺀 짝 0개 | 정제 뒤 12,332행, 학습 400행 (200짝, 라벨 a/b [200, 200]) | 기대 None | 짝 구조(단위마다 같은 프롬프트 두 라벨) True -> 맞음
+T3 학습 전 2칸 z vs 18칸 로짓 a − b (train 앞 64행): 최대 절대 차이 0.00000 (허용 < 0.05) -> 맞음
+[gem-E1] 저장된 E1 가중치를 씁니다: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/work_C/pairexp_gem_e1.pt
+E1 가중치 저장·다시 읽기 pairexp_gem_e1.pt | z_e1 쌍 지문 300행 쌍 정확도 0.4700 | 0.6분
+부분 파일에서 이어 함: 끝난 학습 ['e20', 'e21']
+[gem-e20] 이미 끝남, 건너뜀
+[gem-e21] 이미 끝남, 건너뜀
+T5 [gem-full] 학습 행 300개, 그중 fold None 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-full] 단위(짝) 150개, 지문 300개 | 스텝 38 (epoch 2, 마이크로 배치 38개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-full] 1/38 loss 0.595 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 2/38 loss 0.600 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 3/38 loss 0.604 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 4/38 loss 0.606 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 5/38 loss 0.613 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 6/38 loss 0.618 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 7/38 loss 0.624 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 8/38 loss 0.626 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 9/38 loss 0.629 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 10/38 loss 0.630 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 11/38 loss 0.635 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 12/38 loss 0.641 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 13/38 loss 0.641 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 14/38 loss 0.646 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 15/38 loss 0.649 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 16/38 loss 0.652 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 17/38 loss 0.655 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 18/38 loss 0.657 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 19/38 loss 0.662 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 20/38 loss 0.667 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 21/38 loss 0.669 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 22/38 loss 0.669 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 23/38 loss 0.671 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 24/38 loss 0.674 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 25/38 loss 0.677 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 26/38 loss 0.682 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 27/38 loss 0.685 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 28/38 loss 0.687 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 29/38 loss 0.692 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 30/38 loss 0.694 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 31/38 loss 0.695 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 32/38 loss 0.697 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 33/38 loss 0.695 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 34/38 loss 0.692 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 35/38 loss 0.691 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 36/38 loss 0.692 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 37/38 loss 0.692 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 38/38 loss 0.694 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 완료: 38스텝, 건너뜀 0/76 마이크로 배치, fp16 overflow 0, 0.3분 (0.458초/스텝)
+[gem-full] 전체 가중치 저장 pairexp_gem_full.pt
+T5 [gem-e2s0] 학습 행 240개, 그중 fold 0 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-e2s0] 단위(짝) 120개, 지문 240개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 142(+epoch)
+[gem-e2s0] 1/30 loss 0.687 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 2/30 loss 0.685 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 3/30 loss 0.689 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 4/30 loss 0.688 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 5/30 loss 0.690 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 6/30 loss 0.692 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 7/30 loss 0.694 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 8/30 loss 0.695 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 9/30 loss 0.695 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 10/30 loss 0.697 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 11/30 loss 0.697 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 12/30 loss 0.697 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 13/30 loss 0.699 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 14/30 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 15/30 loss 0.706 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 16/30 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 17/30 loss 0.705 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 18/30 loss 0.705 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 19/30 loss 0.708 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 20/30 loss 0.710 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 21/30 loss 0.710 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 22/30 loss 0.708 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 23/30 loss 0.713 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 24/30 loss 0.715 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 25/30 loss 0.715 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 26/30 loss 0.718 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 27/30 loss 0.716 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 28/30 loss 0.717 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 29/30 loss 0.716 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 30/30 loss 0.715 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.421초/스텝)
+[gem-e2s0] fold 0 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.5500
+T6 비정상 손실로 건너뛴 마이크로 배치 0/136 (0.0000%, 이번 실행 기준, 기준 < 1%) -> 맞음
+  진단 S1H z 단독 쌍 정확도(정답 쌍 안 300행) 0.4633, 손실 0.7233 | fold별 0.5500 / 0.4167 / 0.4333 / 0.4500 / 0.4667
+  진단 E1  z 단독 쌍 정확도(정답 쌍 안 300행) 0.4700, 손실 0.7218 | fold별 0.5667 / 0.4333 / 0.4500 / 0.4333 / 0.4667
+  진단 E2  z 단독 쌍 정확도(정답 쌍 안 120행) 0.4917, 손실 0.7239 | fold별 0.5667 / 0.4167 / nan / nan / nan
+  진단 E2s z 단독 쌍 정확도(정답 쌍 안 60행) 0.5500, 손실 0.7192 | fold별 0.5500 / nan / nan / nan / nan
+== H9 PAIR DONE gem == 0.8분 | 1.1분
+== H9 TRAIN DONE == 1.1분
+######## C2 (이어 하기) 끝: 종료 코드 0, 71초
+[점검] 맞음: C2 E1 가중치·부분 파일에서 이어 해서 끝까지 (부분 파일 지워짐)
+[점검] 맞음: C2 산출물 = A (최대 차이 {'z': 0.0, 'zs': 0.0, 'z_e1': 0.0, 'z_s1h': 0.0})
+
+######## D (시간 멈춤): p0.ipynb | NTL_WORK work_D | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "force_lora": true, "h9_pairs": "gem", "h9_weights_md5": null, "h9_expect": null, "h9_limit_pairs": 200, "h9_folds": [0, 1], "h9_e2s_folds": [0], "h9_probe": [2, 12], "h9_curve_points": 4, "h9_max_s_per_step": 1e-09}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H9 쌍: ['gem']
+T1 fold별 행 수: [540, 540, 540, 539, 540] (fold = cv_folds. 실행 사본은 위에서 Kaggle 커널 분할 oof_v4.npz와 같은지 찍음)
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 None) -> 맞음
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.0604 (기대 None ± None) -> 맞음 | 13초 | 0.3분
+======== 쌍 gem: gemini-3.7-flash (라벨 0) · gemini-3.8-flash (라벨 1) | 0.3분
+점검용: E1 짝을 앞 200개만 씁니다.
+T4 E1 짝 파일 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/aug_pairs/pair_gemini37_38_matched_clean.parquet: 파일 12,332행 (6,166짝) | glm-5.3 low 0행, train과 같은 지문(소문자·공백 정규화) 0행 (참고: 셀 10 정규화 0행) -> 뺀 짝 0개 | 정제 뒤 12,332행, 학습 400행 (200짝, 라벨 a/b [200, 200]) | 기대 None | 짝 구조(단위마다 같은 프롬프트 두 라벨) True -> 맞음
+T3 학습 전 2칸 z vs 18칸 로짓 a − b (train 앞 64행): 최대 절대 차이 0.00000 (허용 < 0.05) -> 맞음
+[gem-E1] 단위(짝) 200개, 지문 400개 | 스텝 25 (epoch 1, 마이크로 배치 50개/epoch, 짝 4개 × 누적 2) | warmup 2 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-E1] 곡선 0/25: train 쌍 지문 300행 쌍 정확도 0.4633, 손실 0.7233 (train loss 0.000) | 0.0분
+[gem-E1] 1/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 2/25 loss 0.703 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 3/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 4/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 5/25 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 6/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 6/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7226 (train loss 0.704) | 0.1분
+[gem-E1] 7/25 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 8/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 9/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 10/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 11/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 시간 점검: 스텝 2~12 0.475초/스텝 -> 예상 E1 0.2분 (기준 1e-09초/스텝)
+== H9 FAIL == 시간 멈춤: E1 0.475초/스텝 > 1e-09
+SystemExit (cell 9): 시간 멈춤: E1 0.475초/스텝 > 1e-09
+######## D (시간 멈춤) 끝: 종료 코드 3, 27초
+[점검] 맞음: D 시간 멈춤: E1 가중치 저장 없이 실패 표시
+
+######## E (T2 md5 어긋남): p0.ipynb | NTL_WORK work_E | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "force_lora": true, "h9_pairs": "gem,fg53", "h9_weights_md5": "00000000000000000000000000000000", "h9_expect": null, "h9_limit_pairs": 200, "h9_folds": [0, 1], "h9_e2s_folds": [0], "h9_probe": [2, 12], "h9_curve_points": 4}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H9 쌍: ['gem', 'fg53']
+T1 fold별 행 수: [540, 540, 540, 539, 540] (fold = cv_folds. 실행 사본은 위에서 Kaggle 커널 분할 oof_v4.npz와 같은지 찍음)
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 00000000000000000000000000000000) -> 어긋남
+== H9 FAIL == T2 어긋남: 가중치 md5가 다릅니다.
+SystemExit (cell 9): T2 어긋남: 가중치 md5가 다릅니다.
+######## E (T2 md5 어긋남) 끝: 종료 코드 3, 10초
+[점검] 맞음: E T2 md5 어긋나면 멈춤
+
+점검 35/36 맞음, 469초
+== SMOKE 실패 ==
+### 2026-12-03 01:43:03 smoke 직접 실행 2회차 (T1 검사 문자열 고침, S2 지시 msg_835fe214a432)
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+작은 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt 4133394 개
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3572.34it/s]
+[점검] 맞음: 작은 Stage 1b 가중치 만듦
+
+######## P: 짝 파일 정제·짝 배치 구조
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+CHECK_PAIRS gem rows 12332 expect 12332 pairs 6166 low 0 leak 0 struct True micro8 True micro_pairs True steps 771 first_micro_labels [0, 1, 0, 1, 0, 1, 0, 1]
+CHECK_TRAIN gem rows 300 units 150 pairs 150 singles 0 ok True
+CHECK_PAIRS glm rows 11660 expect 11660 pairs 5830 low 1223 leak 0 struct True micro8 True micro_pairs True steps 729 first_micro_labels [0, 1, 0, 1, 0, 1, 0, 1]
+CHECK_TRAIN glm rows 300 units 150 pairs 150 singles 0 ok True
+CHECK_PAIRS fg53 rows 6714 expect 6714 pairs 3357 low 1193 leak 0 struct True micro8 True micro_pairs True steps 420 first_micro_labels [0, 1, 0, 1, 0, 1, 0, 1]
+CHECK_TRAIN fg53 rows 299 units 150 pairs 149 singles 1 ok True
+CHECK_PAIRS fgfl rows 9134 expect 9134 pairs 4567 low 0 leak 0 struct True micro8 True micro_pairs True steps 571 first_micro_labels [0, 1, 0, 1, 0, 1, 0, 1]
+CHECK_TRAIN fgfl rows 299 units 150 pairs 149 singles 1 ok True
+[점검] 맞음: gem 정제 뒤 행 수 = 설계 표, 짝 구조, 마이크로 배치 8지문·같은 프롬프트 짝, E1 스텝 771 (('12332', '12332', '6166', '0', '0', 'True', 'True', 'True', '771'))
+[점검] 맞음: gem train 쌍 단위 (150, 0) (('300', '150', '150', '0', 'True'))
+[점검] 맞음: glm 정제 뒤 행 수 = 설계 표, 짝 구조, 마이크로 배치 8지문·같은 프롬프트 짝, E1 스텝 729 (('11660', '11660', '5830', '1223', '0', 'True', 'True', 'True', '729'))
+[점검] 맞음: glm train 쌍 단위 (150, 0) (('300', '150', '150', '0', 'True'))
+[점검] 맞음: fg53 정제 뒤 행 수 = 설계 표, 짝 구조, 마이크로 배치 8지문·같은 프롬프트 짝, E1 스텝 420 (('6714', '6714', '3357', '1193', '0', 'True', 'True', 'True', '420'))
+[점검] 맞음: fg53 train 쌍 단위 (149, 1) (('299', '150', '149', '1', 'True'))
+[점검] 맞음: fgfl 정제 뒤 행 수 = 설계 표, 짝 구조, 마이크로 배치 8지문·같은 프롬프트 짝, E1 스텝 571 (('9134', '9134', '4567', '0', '0', 'True', 'True', 'True', '571'))
+[점검] 맞음: fgfl train 쌍 단위 (149, 1) (('299', '150', '149', '1', 'True'))
+
+######## A (처음부터 끝까지): p0.ipynb | NTL_WORK work_A | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "force_lora": true, "h9_pairs": "gem,fg53", "h9_weights_md5": null, "h9_expect": null, "h9_limit_pairs": 200, "h9_folds": [0, 1], "h9_e2s_folds": [0], "h9_probe": [2, 12], "h9_curve_points": 4}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H9 쌍: ['gem', 'fg53']
+T1 fold별 행 수: [540, 540, 540, 539, 540] (fold = cv_folds. 실행 사본은 위에서 Kaggle 커널 분할 oof_v4.npz와 같은지 찍음)
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 None) -> 맞음
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.0604 (기대 None ± None) -> 맞음 | 13초 | 0.3분
+======== 쌍 gem: gemini-3.7-flash (라벨 0) · gemini-3.8-flash (라벨 1) | 0.3분
+점검용: E1 짝을 앞 200개만 씁니다.
+T4 E1 짝 파일 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/aug_pairs/pair_gemini37_38_matched_clean.parquet: 파일 12,332행 (6,166짝) | glm-5.3 low 0행, train과 같은 지문(소문자·공백 정규화) 0행 (참고: 셀 10 정규화 0행) -> 뺀 짝 0개 | 정제 뒤 12,332행, 학습 400행 (200짝, 라벨 a/b [200, 200]) | 기대 None | 짝 구조(단위마다 같은 프롬프트 두 라벨) True -> 맞음
+T3 학습 전 2칸 z vs 18칸 로짓 a − b (train 앞 64행): 최대 절대 차이 0.00000 (허용 < 0.05) -> 맞음
+[gem-E1] 단위(짝) 200개, 지문 400개 | 스텝 25 (epoch 1, 마이크로 배치 50개/epoch, 짝 4개 × 누적 2) | warmup 2 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-E1] 곡선 0/25: train 쌍 지문 300행 쌍 정확도 0.4633, 손실 0.7233 (train loss 0.000) | 0.0분
+[gem-E1] 1/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 2/25 loss 0.703 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 3/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 4/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 5/25 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 6/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 6/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7226 (train loss 0.704) | 0.1분
+[gem-E1] 7/25 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 8/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 9/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 10/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 11/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 시간 점검: 스텝 2~12 0.503초/스텝 -> 예상 E1 0.2분 (기준 7.0초/스텝)
+[gem-E1] 12/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 12/25: train 쌍 지문 300행 쌍 정확도 0.4733, 손실 0.7221 (train loss 0.701) | 0.1분
+[gem-E1] 13/25 loss 0.700 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 14/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 15/25 loss 0.703 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 16/25 loss 0.706 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 17/25 loss 0.708 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 18/25 loss 0.706 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 18/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7219 (train loss 0.706) | 0.2분
+[gem-E1] 19/25 loss 0.707 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 20/25 loss 0.709 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 21/25 loss 0.707 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 22/25 loss 0.707 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 23/25 loss 0.709 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 24/25 loss 0.709 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 24/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7218 (train loss 0.709) | 0.3분
+[gem-E1] 25/25 loss 0.711 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 25/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7218 (train loss 0.711) | 0.3분
+[gem-E1] 완료: 25스텝, 건너뜀 0/50 마이크로 배치, fp16 overflow 0, 0.3분 (0.675초/스텝)
+E1 가중치 저장·다시 읽기 pairexp_gem_e1.pt | z_e1 쌍 지문 300행 쌍 정확도 0.4700 | 0.7분
+T5 [gem-e20] 학습 행 240개, 그중 fold 0 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-e20] 단위(짝) 120개, 지문 240개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-e20] 1/30 loss 0.866 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 2/30 loss 0.861 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 3/30 loss 0.857 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 4/30 loss 0.852 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 5/30 loss 0.844 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 6/30 loss 0.836 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 7/30 loss 0.834 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 8/30 loss 0.832 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 9/30 loss 0.830 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 10/30 loss 0.825 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 11/30 loss 0.819 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 12/30 loss 0.814 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 13/30 loss 0.812 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 14/30 loss 0.809 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 15/30 loss 0.805 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 16/30 loss 0.803 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 17/30 loss 0.802 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 18/30 loss 0.799 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 19/30 loss 0.797 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 20/30 loss 0.794 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 21/30 loss 0.788 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 22/30 loss 0.784 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 23/30 loss 0.781 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 24/30 loss 0.778 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 25/30 loss 0.775 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 26/30 loss 0.772 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 27/30 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 28/30 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 29/30 loss 0.768 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 30/30 loss 0.767 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.497초/스텝)
+[gem-e20] fold 0 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.5667
+T5 [gem-e21] 학습 행 240개, 그중 fold 1 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-e21] 단위(짝) 120개, 지문 240개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-e21] 1/30 loss 0.742 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 2/30 loss 0.742 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 3/30 loss 0.741 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 4/30 loss 0.741 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 5/30 loss 0.738 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 6/30 loss 0.736 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 7/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 8/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 9/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 10/30 loss 0.737 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 11/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 12/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 13/30 loss 0.742 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 14/30 loss 0.741 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 15/30 loss 0.740 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 16/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 17/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 18/30 loss 0.740 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 19/30 loss 0.738 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 20/30 loss 0.735 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 21/30 loss 0.733 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 22/30 loss 0.731 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 23/30 loss 0.729 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 24/30 loss 0.727 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 25/30 loss 0.728 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 26/30 loss 0.729 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 27/30 loss 0.730 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 28/30 loss 0.736 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 29/30 loss 0.732 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 30/30 loss 0.730 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.3분 (0.515초/스텝)
+[gem-e21] fold 1 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.4167
+T5 [gem-full] 학습 행 300개, 그중 fold None 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-full] 단위(짝) 150개, 지문 300개 | 스텝 38 (epoch 2, 마이크로 배치 38개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-full] 1/38 loss 0.595 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 2/38 loss 0.600 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 3/38 loss 0.604 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 4/38 loss 0.606 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 5/38 loss 0.613 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 6/38 loss 0.618 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 7/38 loss 0.624 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 8/38 loss 0.626 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 9/38 loss 0.629 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 10/38 loss 0.630 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 11/38 loss 0.635 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 12/38 loss 0.641 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 13/38 loss 0.641 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 14/38 loss 0.646 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 15/38 loss 0.649 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 16/38 loss 0.652 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 17/38 loss 0.655 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 18/38 loss 0.657 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 19/38 loss 0.662 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 20/38 loss 0.667 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 21/38 loss 0.669 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 22/38 loss 0.669 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 23/38 loss 0.671 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 24/38 loss 0.674 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 25/38 loss 0.677 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 26/38 loss 0.682 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 27/38 loss 0.685 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 28/38 loss 0.687 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 29/38 loss 0.692 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 30/38 loss 0.694 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 31/38 loss 0.695 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 32/38 loss 0.697 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 33/38 loss 0.695 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 34/38 loss 0.692 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 35/38 loss 0.691 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 36/38 loss 0.692 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 37/38 loss 0.692 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 38/38 loss 0.694 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 완료: 38스텝, 건너뜀 0/76 마이크로 배치, fp16 overflow 0, 0.3분 (0.426초/스텝)
+[gem-full] 전체 가중치 저장 pairexp_gem_full.pt
+T5 [gem-e2s0] 학습 행 240개, 그중 fold 0 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-e2s0] 단위(짝) 120개, 지문 240개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 142(+epoch)
+[gem-e2s0] 1/30 loss 0.687 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 2/30 loss 0.685 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 3/30 loss 0.689 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 4/30 loss 0.688 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 5/30 loss 0.690 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 6/30 loss 0.692 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 7/30 loss 0.694 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 8/30 loss 0.695 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 9/30 loss 0.695 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 10/30 loss 0.697 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 11/30 loss 0.697 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 12/30 loss 0.697 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 13/30 loss 0.699 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 14/30 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 15/30 loss 0.706 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 16/30 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 17/30 loss 0.705 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 18/30 loss 0.705 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 19/30 loss 0.708 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 20/30 loss 0.710 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 21/30 loss 0.710 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 22/30 loss 0.708 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 23/30 loss 0.713 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 24/30 loss 0.715 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 25/30 loss 0.715 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 26/30 loss 0.718 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 27/30 loss 0.716 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 28/30 loss 0.717 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 29/30 loss 0.716 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 30/30 loss 0.715 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.461초/스텝)
+[gem-e2s0] fold 0 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.5500
+T6 비정상 손실로 건너뛴 마이크로 배치 0/306 (0.0000%, 이번 실행 기준, 기준 < 1%) -> 맞음
+  진단 S1H z 단독 쌍 정확도(정답 쌍 안 300행) 0.4633, 손실 0.7233 | fold별 0.5500 / 0.4167 / 0.4333 / 0.4500 / 0.4667
+  진단 E1  z 단독 쌍 정확도(정답 쌍 안 300행) 0.4700, 손실 0.7218 | fold별 0.5667 / 0.4333 / 0.4500 / 0.4333 / 0.4667
+  진단 E2  z 단독 쌍 정확도(정답 쌍 안 120행) 0.4917, 손실 0.7239 | fold별 0.5667 / 0.4167 / nan / nan / nan
+  진단 E2s z 단독 쌍 정확도(정답 쌍 안 60행) 0.5500, 손실 0.7192 | fold별 0.5500 / nan / nan / nan / nan
+== H9 PAIR DONE gem == 1.6분 | 1.9분
+======== 쌍 fg53: claude-fable-5 (라벨 0) · glm-5.3 (라벨 1) | 1.9분
+점검용: E1 짝을 앞 200개만 씁니다.
+T4 E1 짝 파일 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/aug_pairs/pair_fable_glm53_matched_clean.parquet: 파일 9,100행 (4,550짝) | glm-5.3 low 1193행, train과 같은 지문(소문자·공백 정규화) 0행 (참고: 셀 10 정규화 0행) -> 뺀 짝 1193개 | 정제 뒤 6,714행, 학습 400행 (200짝, 라벨 a/b [200, 200]) | 기대 None | 짝 구조(단위마다 같은 프롬프트 두 라벨) True -> 맞음
+T3 학습 전 2칸 z vs 18칸 로짓 a − b (train 앞 64행): 최대 절대 차이 0.00000 (허용 < 0.05) -> 맞음
+[fg53-E1] 단위(짝) 200개, 지문 400개 | 스텝 25 (epoch 1, 마이크로 배치 50개/epoch, 짝 4개 × 누적 2) | warmup 2 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[fg53-E1] 곡선 0/25: train 쌍 지문 299행 쌍 정확도 0.4950, 손실 0.7735 (train loss 0.000) | 0.0분
+[fg53-E1] 1/25 loss 0.840 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 2/25 loss 0.838 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 3/25 loss 0.833 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 4/25 loss 0.828 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 5/25 loss 0.827 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 6/25 loss 0.826 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 곡선 6/25: train 쌍 지문 299행 쌍 정확도 0.4883, 손실 0.7693 (train loss 0.826) | 0.1분
+[fg53-E1] 7/25 loss 0.825 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 8/25 loss 0.822 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 9/25 loss 0.818 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 10/25 loss 0.816 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 11/25 loss 0.814 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 시간 점검: 스텝 2~12 0.666초/스텝 -> 예상 E1 0.3분 (기준 7.0초/스텝)
+[fg53-E1] 12/25 loss 0.809 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 곡선 12/25: train 쌍 지문 299행 쌍 정확도 0.4783, 손실 0.7662 (train loss 0.809) | 0.2분
+[fg53-E1] 13/25 loss 0.808 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 14/25 loss 0.805 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 15/25 loss 0.807 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 16/25 loss 0.802 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 17/25 loss 0.798 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 18/25 loss 0.795 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 곡선 18/25: train 쌍 지문 299행 쌍 정확도 0.4749, 손실 0.7647 (train loss 0.795) | 0.2분
+[fg53-E1] 19/25 loss 0.795 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 20/25 loss 0.791 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 21/25 loss 0.790 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 22/25 loss 0.787 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 23/25 loss 0.787 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 24/25 loss 0.784 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 곡선 24/25: train 쌍 지문 299행 쌍 정확도 0.4749, 손실 0.7644 (train loss 0.784) | 0.3분
+[fg53-E1] 25/25 loss 0.781 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-E1] 곡선 25/25: train 쌍 지문 299행 쌍 정확도 0.4749, 손실 0.7644 (train loss 0.781) | 0.4분
+[fg53-E1] 완료: 25스텝, 건너뜀 0/50 마이크로 배치, fp16 overflow 0, 0.4분 (0.876초/스텝)
+E1 가중치 저장·다시 읽기 pairexp_fg53_e1.pt | z_e1 쌍 지문 299행 쌍 정확도 0.4749 | 2.4분
+T5 [fg53-e20] 학습 행 239개, 그중 fold 0 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[fg53-e20] 단위(짝) 120개, 지문 239개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[fg53-e20] 1/30 loss 0.737 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 2/30 loss 0.739 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 3/30 loss 0.742 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 4/30 loss 0.745 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 5/30 loss 0.745 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 6/30 loss 0.743 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 7/30 loss 0.741 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 8/30 loss 0.741 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 9/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 10/30 loss 0.740 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 11/30 loss 0.741 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 12/30 loss 0.743 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 13/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 14/30 loss 0.744 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 15/30 loss 0.743 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 16/30 loss 0.745 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 17/30 loss 0.743 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 18/30 loss 0.743 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 19/30 loss 0.743 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 20/30 loss 0.745 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 21/30 loss 0.745 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 22/30 loss 0.744 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 23/30 loss 0.741 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 24/30 loss 0.744 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 25/30 loss 0.742 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 26/30 loss 0.740 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 27/30 loss 0.741 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 28/30 loss 0.745 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 29/30 loss 0.743 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 30/30 loss 0.742 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-e20] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.3분 (0.553초/스텝)
+[fg53-e20] fold 0 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.4000
+T5 [fg53-e21] 학습 행 239개, 그중 fold 1 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[fg53-e21] 단위(짝) 120개, 지문 239개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[fg53-e21] 1/30 loss 0.790 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 2/30 loss 0.793 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 3/30 loss 0.795 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 4/30 loss 0.794 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 5/30 loss 0.793 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 6/30 loss 0.792 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 7/30 loss 0.790 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 8/30 loss 0.787 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 9/30 loss 0.782 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 10/30 loss 0.780 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 11/30 loss 0.779 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 12/30 loss 0.779 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 13/30 loss 0.776 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 14/30 loss 0.774 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 15/30 loss 0.771 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 16/30 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 17/30 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 18/30 loss 0.770 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 19/30 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 20/30 loss 0.766 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 21/30 loss 0.765 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 22/30 loss 0.766 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 23/30 loss 0.765 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 24/30 loss 0.763 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 25/30 loss 0.758 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 26/30 loss 0.762 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 27/30 loss 0.762 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 28/30 loss 0.763 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 29/30 loss 0.763 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 30/30 loss 0.766 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[fg53-e21] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.4분 (0.730초/스텝)
+[fg53-e21] fold 1 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.4167
+T5 [fg53-full] 학습 행 299개, 그중 fold None 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[fg53-full] 단위(짝) 150개, 지문 299개 | 스텝 38 (epoch 2, 마이크로 배치 38개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[fg53-full] 1/38 loss 0.793 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 2/38 loss 0.791 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 3/38 loss 0.791 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 4/38 loss 0.793 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 5/38 loss 0.790 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 6/38 loss 0.790 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 7/38 loss 0.787 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 8/38 loss 0.787 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 9/38 loss 0.786 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 10/38 loss 0.785 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 11/38 loss 0.782 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 12/38 loss 0.780 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 13/38 loss 0.779 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 14/38 loss 0.776 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 15/38 loss 0.774 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 16/38 loss 0.772 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 17/38 loss 0.770 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 18/38 loss 0.769 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 19/38 loss 0.770 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 20/38 loss 0.772 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 21/38 loss 0.773 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 22/38 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 23/38 loss 0.770 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 24/38 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 25/38 loss 0.764 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 26/38 loss 0.762 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 27/38 loss 0.761 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 28/38 loss 0.758 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 29/38 loss 0.758 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 30/38 loss 0.756 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 31/38 loss 0.758 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 32/38 loss 0.758 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 33/38 loss 0.754 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 34/38 loss 0.753 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 35/38 loss 0.755 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 36/38 loss 0.755 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 37/38 loss 0.755 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 38/38 loss 0.760 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-full] 완료: 38스텝, 건너뜀 0/76 마이크로 배치, fp16 overflow 0, 0.3분 (0.478초/스텝)
+[fg53-full] 전체 가중치 저장 pairexp_fg53_full.pt
+T5 [fg53-e2s0] 학습 행 239개, 그중 fold 0 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[fg53-e2s0] 단위(짝) 120개, 지문 239개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 142(+epoch)
+[fg53-e2s0] 1/30 loss 0.819 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 2/30 loss 0.820 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 3/30 loss 0.817 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 4/30 loss 0.814 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 5/30 loss 0.816 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 6/30 loss 0.816 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 7/30 loss 0.815 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 8/30 loss 0.811 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 9/30 loss 0.811 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 10/30 loss 0.813 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 11/30 loss 0.810 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 12/30 loss 0.806 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 13/30 loss 0.805 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 14/30 loss 0.800 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 15/30 loss 0.800 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 16/30 loss 0.800 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 17/30 loss 0.797 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 18/30 loss 0.795 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 19/30 loss 0.793 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 20/30 loss 0.789 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 21/30 loss 0.786 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 22/30 loss 0.786 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 23/30 loss 0.785 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 24/30 loss 0.782 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 25/30 loss 0.782 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 26/30 loss 0.784 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 27/30 loss 0.781 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 28/30 loss 0.779 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 29/30 loss 0.776 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 30/30 loss 0.778 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[fg53-e2s0] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.3분 (0.519초/스텝)
+[fg53-e2s0] fold 0 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.4000
+T6 비정상 손실로 건너뛴 마이크로 배치 0/306 (0.0000%, 이번 실행 기준, 기준 < 1%) -> 맞음
+  진단 S1H z 단독 쌍 정확도(정답 쌍 안 299행) 0.4950, 손실 0.7735 | fold별 0.4667 / 0.5333 / 0.5167 / 0.5085 / 0.4500
+  진단 E1  z 단독 쌍 정확도(정답 쌍 안 299행) 0.4749, 손실 0.7645 | fold별 0.4333 / 0.4833 / 0.5167 / 0.5085 / 0.4333
+  진단 E2  z 단독 쌍 정확도(정답 쌍 안 120행) 0.4083, 손실 0.7642 | fold별 0.4000 / 0.4167 / nan / nan / nan
+  진단 E2s z 단독 쌍 정확도(정답 쌍 안 60행) 0.4000, 손실 0.7686 | fold별 0.4000 / nan / nan / nan / nan
+== H9 PAIR DONE fg53 == 1.9분 | 3.7분
+== H9 TRAIN DONE == 3.7분
+######## A (처음부터 끝까지) 끝: 종료 코드 0, 227초
+[점검] 맞음: A 끝 표시, 실패 표시 없음
+[점검] 맞음: T1~T6·시간 점검·쌍 끝 줄 출력
+[점검] 맞음: T1 노트북 fold = oof_v4.npz fold (fold별 행 수)
+[점검] 맞음: T3 머리 복사: 학습 전 z = 18칸 로짓 a − b (CPU, ['0.00000', '0.00000'])
+[점검] 맞음: T5 fold 분리, 학습 행 수 ([('gem', 'e20', '240', '0', '0', 'True'), ('gem', 'e21', '240', '1', '0', 'True'), ('gem', 'full', '300', 'None', '0', 'True'), ('gem', 'e2s0', '240', '0', '0', 'True'), ('fg53', 'e20', '239', '0', '0', 'True'), ('fg53', 'e21', '239', '1', '0', 'True'), ('fg53', 'full', '299', 'None', '0', 'True'), ('fg53', 'e2s0', '239', '0', '0', 'True')])
+[점검] 맞음: gem OOF 키·모양·dtype (['fold', 'ids', 'name', 'pair', 'y', 'z', 'z_e1', 'z_s1h', 'zs'])
+[점검] 맞음: gem z는 fold 0·1 행만, zs는 fold 0 행만 값, z_e1·z_s1h는 모든 행
+[점검] 맞음: gem ids·y = oof_v10, fold = oof_v4, pair [np.str_('gemini-3.7-flash'), np.str_('gemini-3.8-flash')]
+[점검] 맞음: gem E1 학습으로 z가 바뀜 (최대 차이 0.053)
+[점검] 맞음: curve_gem.csv 6줄 (step [0, 6, 12, 18, 24, 25])
+[점검] 맞음: 가중치 pairexp_gem_e1.pt
+[점검] 맞음: 가중치 pairexp_gem_full.pt
+[점검] 맞음: fg53 OOF 키·모양·dtype (['fold', 'ids', 'name', 'pair', 'y', 'z', 'z_e1', 'z_s1h', 'zs'])
+[점검] 맞음: fg53 z는 fold 0·1 행만, zs는 fold 0 행만 값, z_e1·z_s1h는 모든 행
+[점검] 맞음: fg53 ids·y = oof_v10, fold = oof_v4, pair [np.str_('claude-fable-5'), np.str_('glm-5.3')]
+[점검] 맞음: fg53 E1 학습으로 z가 바뀜 (최대 차이 0.105)
+[점검] 맞음: curve_fg53.csv 6줄 (step [0, 6, 12, 18, 24, 25])
+[점검] 맞음: 가중치 pairexp_fg53_e1.pt
+[점검] 맞음: 가중치 pairexp_fg53_full.pt
+[점검] 맞음: times.json 점검·학습 기록 (gem E1 단위 200, 스텝 25)
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+CHECK_S1H gem 0.000e+00
+CHECK_S1H fg53 0.000e+00
+CHECK_W head (2, 32) dtype torch.float16 labels ['gemini-3.7-flash', 'gemini-3.8-flash'] pair gem all_fp16 True
+CHECK_W strict load ok
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3825.91it/s]
+[점검] 맞음: z_s1h = 작은 가중치 18칸 로짓 a − b (deb_predict로 따로 계산, [('gem', '0.000e+00'), ('fg53', '0.000e+00')])
+[점검] 맞음: 전체 가중치 fp16, 2칸 머리, 라벨, strict로 다시 읽힘
+
+######## B (다 끝난 뒤 다시): p0.ipynb | NTL_WORK work_A | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "force_lora": true, "h9_pairs": "gem,fg53", "h9_weights_md5": null, "h9_expect": null, "h9_limit_pairs": 200, "h9_folds": [0, 1], "h9_e2s_folds": [0], "h9_probe": [2, 12], "h9_curve_points": 4}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H9 쌍: ['gem', 'fg53']
+T1 fold별 행 수: [540, 540, 540, 539, 540] (fold = cv_folds. 실행 사본은 위에서 Kaggle 커널 분할 oof_v4.npz와 같은지 찍음)
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 None) -> 맞음
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.0604 (기대 None ± None) -> 맞음 | 12초 | 0.3분
+쌍 gem: 저장된 OOF 파일이 있어 건너뜁니다.
+쌍 fg53: 저장된 OOF 파일이 있어 건너뜁니다.
+== H9 TRAIN DONE == 0.3분
+######## B (다 끝난 뒤 다시) 끝: 종료 코드 0, 20초
+[점검] 맞음: B 두 쌍 모두 건너뜀
+
+######## C1 (E2 학습 2개 뒤 멈춤): p0.ipynb | NTL_WORK work_C | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "force_lora": true, "h9_pairs": "gem", "h9_weights_md5": null, "h9_expect": null, "h9_limit_pairs": 200, "h9_folds": [0, 1], "h9_e2s_folds": [0], "h9_probe": [2, 12], "h9_curve_points": 4, "h9_stop_after_runs": 2}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H9 쌍: ['gem']
+T1 fold별 행 수: [540, 540, 540, 539, 540] (fold = cv_folds. 실행 사본은 위에서 Kaggle 커널 분할 oof_v4.npz와 같은지 찍음)
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 None) -> 맞음
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.0604 (기대 None ± None) -> 맞음 | 13초 | 0.3분
+======== 쌍 gem: gemini-3.7-flash (라벨 0) · gemini-3.8-flash (라벨 1) | 0.3분
+점검용: E1 짝을 앞 200개만 씁니다.
+T4 E1 짝 파일 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/aug_pairs/pair_gemini37_38_matched_clean.parquet: 파일 12,332행 (6,166짝) | glm-5.3 low 0행, train과 같은 지문(소문자·공백 정규화) 0행 (참고: 셀 10 정규화 0행) -> 뺀 짝 0개 | 정제 뒤 12,332행, 학습 400행 (200짝, 라벨 a/b [200, 200]) | 기대 None | 짝 구조(단위마다 같은 프롬프트 두 라벨) True -> 맞음
+T3 학습 전 2칸 z vs 18칸 로짓 a − b (train 앞 64행): 최대 절대 차이 0.00000 (허용 < 0.05) -> 맞음
+[gem-E1] 단위(짝) 200개, 지문 400개 | 스텝 25 (epoch 1, 마이크로 배치 50개/epoch, 짝 4개 × 누적 2) | warmup 2 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-E1] 곡선 0/25: train 쌍 지문 300행 쌍 정확도 0.4633, 손실 0.7233 (train loss 0.000) | 0.0분
+[gem-E1] 1/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 2/25 loss 0.703 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 3/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 4/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 5/25 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 6/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 6/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7226 (train loss 0.704) | 0.1분
+[gem-E1] 7/25 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 8/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 9/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 10/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 11/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 시간 점검: 스텝 2~12 0.499초/스텝 -> 예상 E1 0.2분 (기준 7.0초/스텝)
+[gem-E1] 12/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 12/25: train 쌍 지문 300행 쌍 정확도 0.4733, 손실 0.7221 (train loss 0.701) | 0.1분
+[gem-E1] 13/25 loss 0.700 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 14/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 15/25 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 16/25 loss 0.706 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 17/25 loss 0.708 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 18/25 loss 0.706 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 18/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7219 (train loss 0.706) | 0.2분
+[gem-E1] 19/25 loss 0.707 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 20/25 loss 0.709 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 21/25 loss 0.707 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 22/25 loss 0.707 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 23/25 loss 0.709 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 24/25 loss 0.709 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 24/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7218 (train loss 0.709) | 0.2분
+[gem-E1] 25/25 loss 0.711 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 25/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7218 (train loss 0.711) | 0.3분
+[gem-E1] 완료: 25스텝, 건너뜀 0/50 마이크로 배치, fp16 overflow 0, 0.3분 (0.647초/스텝)
+E1 가중치 저장·다시 읽기 pairexp_gem_e1.pt | z_e1 쌍 지문 300행 쌍 정확도 0.4700 | 0.7분
+T5 [gem-e20] 학습 행 240개, 그중 fold 0 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-e20] 단위(짝) 120개, 지문 240개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-e20] 1/30 loss 0.866 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 2/30 loss 0.861 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 3/30 loss 0.857 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 4/30 loss 0.852 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 5/30 loss 0.844 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 6/30 loss 0.836 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 7/30 loss 0.834 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 8/30 loss 0.832 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 9/30 loss 0.830 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 10/30 loss 0.825 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 11/30 loss 0.819 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 12/30 loss 0.814 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 13/30 loss 0.812 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 14/30 loss 0.809 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 15/30 loss 0.805 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 16/30 loss 0.803 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 17/30 loss 0.802 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 18/30 loss 0.799 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 19/30 loss 0.797 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 20/30 loss 0.794 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 21/30 loss 0.788 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 22/30 loss 0.784 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 23/30 loss 0.781 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 24/30 loss 0.778 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 25/30 loss 0.775 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 26/30 loss 0.772 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 27/30 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 28/30 loss 0.769 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 29/30 loss 0.768 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 30/30 loss 0.767 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e20] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.423초/스텝)
+[gem-e20] fold 0 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.5667
+T5 [gem-e21] 학습 행 240개, 그중 fold 1 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-e21] 단위(짝) 120개, 지문 240개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-e21] 1/30 loss 0.742 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 2/30 loss 0.742 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 3/30 loss 0.741 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 4/30 loss 0.741 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 5/30 loss 0.738 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 6/30 loss 0.736 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 7/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 8/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 9/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 10/30 loss 0.737 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 11/30 loss 0.739 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 12/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 13/30 loss 0.742 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 14/30 loss 0.741 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 15/30 loss 0.740 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 16/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 17/30 loss 0.738 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 18/30 loss 0.740 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 19/30 loss 0.738 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 20/30 loss 0.735 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 21/30 loss 0.733 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 22/30 loss 0.731 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 23/30 loss 0.729 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 24/30 loss 0.727 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 25/30 loss 0.728 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 26/30 loss 0.729 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 27/30 loss 0.730 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 28/30 loss 0.736 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 29/30 loss 0.732 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 30/30 loss 0.730 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e21] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.462초/스텝)
+[gem-e21] fold 1 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.4167
+== H9 FAIL == h9_stop_after_runs (점검용): gem-e21까지 마치고 멈춤 (끝난 학습은 h9_gem_partial.npz에 있음)
+SystemExit (cell 9): h9_stop_after_runs (점검용): gem-e21까지 마치고 멈춤 (끝난 학습은 h9_gem_partial.npz에 있음)
+######## C1 (E2 학습 2개 뒤 멈춤) 끝: 종료 코드 3, 76초
+[점검] 맞음: C1 멈춤: E1 가중치 + 부분 파일(e20, e21)
+
+######## C2 (이어 하기): p0.ipynb | NTL_WORK work_C | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "force_lora": true, "h9_pairs": "gem", "h9_weights_md5": null, "h9_expect": null, "h9_limit_pairs": 200, "h9_folds": [0, 1], "h9_e2s_folds": [0], "h9_probe": [2, 12], "h9_curve_points": 4}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H9 쌍: ['gem']
+T1 fold별 행 수: [540, 540, 540, 539, 540] (fold = cv_folds. 실행 사본은 위에서 Kaggle 커널 분할 oof_v4.npz와 같은지 찍음)
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 None) -> 맞음
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.0604 (기대 None ± None) -> 맞음 | 14초 | 0.3분
+======== 쌍 gem: gemini-3.7-flash (라벨 0) · gemini-3.8-flash (라벨 1) | 0.3분
+점검용: E1 짝을 앞 200개만 씁니다.
+T4 E1 짝 파일 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/aug_pairs/pair_gemini37_38_matched_clean.parquet: 파일 12,332행 (6,166짝) | glm-5.3 low 0행, train과 같은 지문(소문자·공백 정규화) 0행 (참고: 셀 10 정규화 0행) -> 뺀 짝 0개 | 정제 뒤 12,332행, 학습 400행 (200짝, 라벨 a/b [200, 200]) | 기대 None | 짝 구조(단위마다 같은 프롬프트 두 라벨) True -> 맞음
+T3 학습 전 2칸 z vs 18칸 로짓 a − b (train 앞 64행): 최대 절대 차이 0.00000 (허용 < 0.05) -> 맞음
+[gem-E1] 저장된 E1 가중치를 씁니다: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/work_C/pairexp_gem_e1.pt
+E1 가중치 저장·다시 읽기 pairexp_gem_e1.pt | z_e1 쌍 지문 300행 쌍 정확도 0.4700 | 0.4분
+부분 파일에서 이어 함: 끝난 학습 ['e20', 'e21']
+[gem-e20] 이미 끝남, 건너뜀
+[gem-e21] 이미 끝남, 건너뜀
+T5 [gem-full] 학습 행 300개, 그중 fold None 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-full] 단위(짝) 150개, 지문 300개 | 스텝 38 (epoch 2, 마이크로 배치 38개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-full] 1/38 loss 0.595 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 2/38 loss 0.600 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 3/38 loss 0.604 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 4/38 loss 0.606 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 5/38 loss 0.613 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 6/38 loss 0.618 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 7/38 loss 0.624 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 8/38 loss 0.626 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 9/38 loss 0.629 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 10/38 loss 0.630 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 11/38 loss 0.635 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 12/38 loss 0.641 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 13/38 loss 0.641 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 14/38 loss 0.646 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 15/38 loss 0.649 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 16/38 loss 0.652 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 17/38 loss 0.655 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 18/38 loss 0.657 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 19/38 loss 0.662 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 20/38 loss 0.667 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 21/38 loss 0.669 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 22/38 loss 0.669 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 23/38 loss 0.671 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 24/38 loss 0.674 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 25/38 loss 0.677 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 26/38 loss 0.682 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 27/38 loss 0.685 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 28/38 loss 0.687 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 29/38 loss 0.692 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 30/38 loss 0.694 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 31/38 loss 0.695 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 32/38 loss 0.697 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 33/38 loss 0.695 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 34/38 loss 0.692 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 35/38 loss 0.691 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 36/38 loss 0.692 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 37/38 loss 0.692 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 38/38 loss 0.694 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[gem-full] 완료: 38스텝, 건너뜀 0/76 마이크로 배치, fp16 overflow 0, 0.3분 (0.458초/스텝)
+[gem-full] 전체 가중치 저장 pairexp_gem_full.pt
+T5 [gem-e2s0] 학습 행 240개, 그중 fold 0 지문 0개 (기대 0), 정답이 모두 쌍 안 True
+[gem-e2s0] 단위(짝) 120개, 지문 240개 | 스텝 30 (epoch 2, 마이크로 배치 30개/epoch, 짝 4개 × 누적 2) | warmup 3 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 142(+epoch)
+[gem-e2s0] 1/30 loss 0.687 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 2/30 loss 0.685 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 3/30 loss 0.689 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 4/30 loss 0.688 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 5/30 loss 0.690 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 6/30 loss 0.692 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 7/30 loss 0.694 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 8/30 loss 0.695 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 9/30 loss 0.695 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 10/30 loss 0.697 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 11/30 loss 0.697 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 12/30 loss 0.697 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 13/30 loss 0.699 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 14/30 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 15/30 loss 0.706 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 16/30 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 17/30 loss 0.705 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 18/30 loss 0.705 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 19/30 loss 0.708 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 20/30 loss 0.710 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 21/30 loss 0.710 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 22/30 loss 0.708 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 23/30 loss 0.713 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 24/30 loss 0.715 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 25/30 loss 0.715 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 26/30 loss 0.718 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 27/30 loss 0.716 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 28/30 loss 0.717 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 29/30 loss 0.716 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 30/30 loss 0.715 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[gem-e2s0] 완료: 30스텝, 건너뜀 0/60 마이크로 배치, fp16 overflow 0, 0.2분 (0.480초/스텝)
+[gem-e2s0] fold 0 지문 540개 z 계산 | 쌍 지문 60행 쌍 정확도 0.5500
+T6 비정상 손실로 건너뛴 마이크로 배치 0/136 (0.0000%, 이번 실행 기준, 기준 < 1%) -> 맞음
+  진단 S1H z 단독 쌍 정확도(정답 쌍 안 300행) 0.4633, 손실 0.7233 | fold별 0.5500 / 0.4167 / 0.4333 / 0.4500 / 0.4667
+  진단 E1  z 단독 쌍 정확도(정답 쌍 안 300행) 0.4700, 손실 0.7218 | fold별 0.5667 / 0.4333 / 0.4500 / 0.4333 / 0.4667
+  진단 E2  z 단독 쌍 정확도(정답 쌍 안 120행) 0.4917, 손실 0.7239 | fold별 0.5667 / 0.4167 / nan / nan / nan
+  진단 E2s z 단독 쌍 정확도(정답 쌍 안 60행) 0.5500, 손실 0.7192 | fold별 0.5500 / nan / nan / nan / nan
+== H9 PAIR DONE gem == 0.7분 | 1.0분
+== H9 TRAIN DONE == 1.0분
+######## C2 (이어 하기) 끝: 종료 코드 0, 65초
+[점검] 맞음: C2 E1 가중치·부분 파일에서 이어 해서 끝까지 (부분 파일 지워짐)
+[점검] 맞음: C2 산출물 = A (최대 차이 {'z': 0.0, 'zs': 0.0, 'z_e1': 0.0, 'z_s1h': 0.0})
+
+######## D (시간 멈춤): p0.ipynb | NTL_WORK work_D | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "force_lora": true, "h9_pairs": "gem", "h9_weights_md5": null, "h9_expect": null, "h9_limit_pairs": 200, "h9_folds": [0, 1], "h9_e2s_folds": [0], "h9_probe": [2, 12], "h9_curve_points": 4, "h9_max_s_per_step": 1e-09}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H9 쌍: ['gem']
+T1 fold별 행 수: [540, 540, 540, 539, 540] (fold = cv_folds. 실행 사본은 위에서 Kaggle 커널 분할 oof_v4.npz와 같은지 찍음)
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 None) -> 맞음
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.0604 (기대 None ± None) -> 맞음 | 13초 | 0.3분
+======== 쌍 gem: gemini-3.7-flash (라벨 0) · gemini-3.8-flash (라벨 1) | 0.3분
+점검용: E1 짝을 앞 200개만 씁니다.
+T4 E1 짝 파일 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/aug_pairs/pair_gemini37_38_matched_clean.parquet: 파일 12,332행 (6,166짝) | glm-5.3 low 0행, train과 같은 지문(소문자·공백 정규화) 0행 (참고: 셀 10 정규화 0행) -> 뺀 짝 0개 | 정제 뒤 12,332행, 학습 400행 (200짝, 라벨 a/b [200, 200]) | 기대 None | 짝 구조(단위마다 같은 프롬프트 두 라벨) True -> 맞음
+T3 학습 전 2칸 z vs 18칸 로짓 a − b (train 앞 64행): 최대 절대 차이 0.00000 (허용 < 0.05) -> 맞음
+[gem-E1] 단위(짝) 200개, 지문 400개 | 스텝 25 (epoch 1, 마이크로 배치 50개/epoch, 짝 4개 × 누적 2) | warmup 2 | lr 본체 1e-05 / 머리 0.0002 | 배치 seed 42(+epoch)
+[gem-E1] 곡선 0/25: train 쌍 지문 300행 쌍 정확도 0.4633, 손실 0.7233 (train loss 0.000) | 0.0분
+[gem-E1] 1/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 2/25 loss 0.703 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 3/25 loss 0.704 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 4/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 5/25 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 6/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 곡선 6/25: train 쌍 지문 300행 쌍 정확도 0.4700, 손실 0.7226 (train loss 0.704) | 0.1분
+[gem-E1] 7/25 loss 0.703 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 8/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 9/25 loss 0.704 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 10/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 11/25 loss 0.701 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[gem-E1] 시간 점검: 스텝 2~12 0.490초/스텝 -> 예상 E1 0.2분 (기준 1e-09초/스텝)
+== H9 FAIL == 시간 멈춤: E1 0.490초/스텝 > 1e-09
+SystemExit (cell 9): 시간 멈춤: E1 0.490초/스텝 > 1e-09
+######## D (시간 멈춤) 끝: 종료 코드 3, 29초
+[점검] 맞음: D 시간 멈춤: E1 가중치 저장 없이 실패 표시
+
+######## E (T2 md5 어긋남): p0.ipynb | NTL_WORK work_E | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "force_lora": true, "h9_pairs": "gem,fg53", "h9_weights_md5": "00000000000000000000000000000000", "h9_expect": null, "h9_limit_pairs": 200, "h9_folds": [0, 1], "h9_e2s_folds": [0], "h9_probe": [2, 12], "h9_curve_points": 4}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H9 쌍: ['gem', 'fg53']
+T1 fold별 행 수: [540, 540, 540, 539, 540] (fold = cv_folds. 실행 사본은 위에서 Kaggle 커널 분할 oof_v4.npz와 같은지 찍음)
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H9/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 00000000000000000000000000000000) -> 어긋남
+== H9 FAIL == T2 어긋남: 가중치 md5가 다릅니다.
+SystemExit (cell 9): T2 어긋남: 가중치 md5가 다릅니다.
+######## E (T2 md5 어긋남) 끝: 종료 코드 3, 11초
+[점검] 맞음: E T2 md5 어긋나면 멈춤
+
+점검 37/37 맞음, 467초
+== SMOKE 끝 ==
