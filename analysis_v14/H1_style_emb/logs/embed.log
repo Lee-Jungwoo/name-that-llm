@@ -1,0 +1,62 @@
+===== expq v14_h1_embed 시작 2026-12-02 20:09:41 =====
+== 0. 입력 [0.0분]
+  torch 2.15.0+cpu, transformers 5.24.1, 스레드 4, CUDA 사용 거짓 (쓰지 않음)
+  모델 out/v14/H1/styledistance (리비전 b7df5f0b0480773c097ba3121d83ca32b71015ca), model.safetensors sha256 6cd0908217a8110f068a1502f7e7157303bffbf965427f4a0b88a48b1b6544b1
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2731.58it/s]
+  토크나이저 RobertaTokenizer | 모델 RobertaModel | 읽기 정보: missing set(), unexpected set(), mismatched set()
+  (pooler 층은 평균 풀링에 쓰지 않음. last_hidden_state만 씀)
+  가중치 dtype torch.float32 (체크포인트는 bf16 저장, config torch_dtype bfloat16. fp32로 올려 읽음: 값 손실 없음, Neoverse-N1은 bf16 행렬곱이 없어 bf16이면 느린 경로로 감)
+  train 2699행 (oof_v10 ids 순서), 문자 수 최대 1900
+  train 묶음 0 (0~2698): 2699행 620초, 토큰 수 중앙값 132, 최대 387, 잘림 0 | 최대 RSS 1.55GB [10.4분]
+  train: 잘린 행 0개 (토큰 > 512), 토큰 수 최대 387, 620초 [10.4분]
+  풀 표본 36000행 (out/v14/H1/pool_sample.parquet, text sha1 확인), 라벨별 2000~2000
+  pool 묶음 0 (0~4999): 5000행 1191초, 토큰 수 중앙값 132, 최대 359, 잘림 0 | 최대 RSS 1.83GB [30.3분]
+  pool 묶음 1 (5000~9999): 5000행 1192초, 토큰 수 중앙값 136, 최대 376, 잘림 0 | 최대 RSS 1.86GB [50.2분]
+  pool 묶음 2 (10000~14999): 5000행 993초, 토큰 수 중앙값 125, 최대 371, 잘림 0 | 최대 RSS 1.88GB [66.8분]
+  pool 묶음 3 (15000~19999): 5000행 1111초, 토큰 수 중앙값 118, 최대 439, 잘림 0 | 최대 RSS 1.98GB [85.3분]
+  pool 묶음 4 (20000~24999): 5000행 1243초, 토큰 수 중앙값 138, 최대 385, 잘림 0 | 최대 RSS 1.98GB [106.0분]
+  pool 묶음 5 (25000~29999): 5000행 1254초, 토큰 수 중앙값 133, 최대 379, 잘림 0 | 최대 RSS 1.98GB [126.9분]
+  pool 묶음 6 (30000~34999): 5000행 1241초, 토큰 수 중앙값 130, 최대 377, 잘림 0 | 최대 RSS 1.98GB [147.6분]
+  pool 묶음 7 (35000~35999): 1000행 224초, 토큰 수 중앙값 125, 최대 368, 잘림 0 | 최대 RSS 1.98GB [151.4분]
+  풀: 잘린 행 0개, 토큰 수 중앙값 131, 최대 439, 8455초 [151.4분]
+  공개 test 3행: 잘린 행 0개, ids ['00353fb1c541', '005f5a9a6139', '0062a53d5487']
+
+== R2 결정성·패딩 무관 (train 앞 64행) [151.4분]
+  배치 1 − 저장값 최대 절대 차이 1.62e-05, 배치 32(긴 지문 16개와 섞음) − 저장값 1.34e-05 (기준 ≤ 1e-4) -> 맞음
+
+== R3 모델 카드 위젯 예시 (기록만) [153.0분]
+  예시 1 (README widget 문장과 같음 참): cos(원문, 같은 문체·다른 내용) 0.9515 vs cos(원문, 같은 내용·다른 문체) 0.6111 -> 앞이 큼 참
+  예시 2 (README widget 문장과 같음 참): cos(원문, 같은 문체·다른 내용) 0.9148 vs cos(원문, 같은 내용·다른 문체) 0.4363 -> 앞이 큼 참
+  R3 -> 참
+
+== R7 정렬·유한·노름 [153.0분]
+  X_train (2699, 768) float32: 유한 참, 행 노름 최소 12.8054 / 평균 21.1996 / 최대 23.4740
+  X_pool (36000, 768) float32: 유한 참, 행 노름 최소 10.9281 / 평균 20.8481 / 최대 23.6251
+  X_test (3, 768) float32: 유한 참, 행 노름 최소 19.8650 / 평균 20.2542 / 최대 20.7211
+  train_ids = oof_v10 ids (순서까지) 참 -> R7 맞음
+
+== 저장 out/v14/H1/se_emb.npz (키 ['X_pool', 'X_test', 'X_train', 'limit', 'max_rss_gb', 'n_trunc_pool', 'n_trunc_test', 'n_trunc_train', 'pool_ids', 'r2_maxdiff', 'r3', 'revision', 'safetensors_sha256', 'sec_pool', 'sec_train', 'test_ids', 'torch_version', 'train_ids', 'transformers_version', 'y_pool']) | 최대 RSS 2.02GB | 걸린 시간 153.0분
+### H1 임베딩 끝 [153.0분]
+	Command being timed: "bash -c set -euo pipefail; export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4; out/v11/H4/smoke/venv/bin/python -I -u analysis_v14/H1_style_emb/embed.py"
+	User time (seconds): 29019.54
+	System time (seconds): 804.20
+	Percent of CPU this job got: 324%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:33:02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2114604
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 73
+	Minor (reclaiming a frame) page faults: 370361851
+	Voluntary context switches: 1275130
+	Involuntary context switches: 6945015
+	Swaps: 0
+	File system inputs: 92384
+	File system outputs: 467208
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

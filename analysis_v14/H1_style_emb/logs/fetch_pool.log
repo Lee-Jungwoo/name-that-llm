@@ -1,0 +1,53 @@
+===== expq v14_h1_fetch_pool 시작 2026-12-02 18:27:30 =====
+== 모델 받기: StyleDistance/styledistance @ b7df5f0b0480773c097ba3121d83ca32b71015ca -> out/v14/H1/styledistance (huggingface_hub 2.5.0, token=False)
+  allow_patterns ['config.json', 'model.safetensors', 'tokenizer.json', 'tokenizer_config.json', 'special_tokens_map.json', 'vocab.json', 'merges.txt', 'modules.json', 'sentence_bert_config.json', '1_Pooling/config.json', 'README.md']
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 11 files:   9%|▉         | 1/11 [00:00<00:02,  3.86it/s]Fetching 11 files:  64%|██████▎   | 7/11 [00:00<00:00, 17.63it/s]Fetching 11 files: 100%|██████████| 11/11 [00:04<00:00,  1.97it/s]Fetching 11 files: 100%|██████████| 11/11 [00:04<00:00,  2.38it/s]
+  snapshot_download 반환 경로 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H1/styledistance (5.2초)
+  model_info(revision 고정).sha b7df5f0b0480773c097ba3121d83ca32b71015ca = 고정 리비전 참
+  저장소의 파일 목록 (참고): ['.gitattributes', '1_Pooling/config.json', 'README.md', 'config.json', 'config_sentence_transformers.json', 'datadreamer.json', 'merges.txt', 'model.safetensors', 'modules.json', 'sentence_bert_config.json', 'special_tokens_map.json', 'tokenizer.json', 'tokenizer_config.json', 'training_args.json', 'vocab.json']
+  받은 파일 11개: ['1_Pooling/config.json', 'README.md', 'config.json', 'merges.txt', 'model.safetensors', 'modules.json', 'sentence_bert_config.json', 'special_tokens_map.json', 'tokenizer.json', 'tokenizer_config.json', 'vocab.json']
+  빠진 파일 [], 목록 밖 파일 []
+  .py·.bin·.pkl 파일 (.cache 포함 전체 폴더): [] -> 없음
+  config.json: auto_map 있음 거짓, architectures ['RobertaModel'], model_type roberta, hidden_size 768, max_position_embeddings 514
+  1_Pooling/config.json: {'word_embedding_dimension': 768, 'pooling_mode_cls_token': False, 'pooling_mode_mean_tokens': True, 'pooling_mode_max_tokens': False, 'pooling_mode_mean_sqrt_len_tokens': False, 'pooling_mode_weightedmean_tokens': False, 'pooling_mode_lasttoken': False, 'include_prompt': True}
+  sentence_bert_config.json: {'max_seq_length': 512, 'do_lower_case': False} | modules.json 종류: ['sentence_transformers.models.Transformer', 'sentence_transformers.models.Pooling']
+  modules.json에 Normalize 층 거짓 (설계 3.2: 정규화하지 않은 평균을 저장, 3.3에서 L2 정규화)
+  model.safetensors sha256 6cd0908217a8110f068a1502f7e7157303bffbf965427f4a0b88a48b1b6544b1 (249313784 바이트) | 저장소 LFS sha256과 같음 참
+  README license 줄: ['license: mit']
+  tokenizer_config.json: tokenizer_class RobertaTokenizer, model_max_length 514, auto_map 있음 거짓
+  F1 -> 맞음
+### H1 모델 받기 끝 (5.7초)
+== 풀 표본 (design 3.1): load_pool(id 열 추가) → sample_pool(pool, 2000, seed=0)
+  load_pool: 231036행, 라벨 18개 | 풀 id 중복 0개 (13.4초)
+  라벨별 풀 행 수 / match_weight > 0 행 수: gpt-5.5 14315/14315, gpt-5.6-luna 18894/18894, gpt-5.6-sol 14720/14720, gpt-5.6-terra 15719/15719, gpt-6-astra 11841/11841, gemini-3.1-pro-preview 10513/10513, gemini-3.6-flash 18447/18447, gemini-3.7-flash 3541/3541, gemini-3.8-flash 23542/23542, claude-fable-5 12773/12773, claude-opus-4-6 11168/11168, claude-opus-4-8 12158/12158, claude-opus-5 9880/9880, claude-sonnet-5 13248/13248, qwen3.8-max 4566/4566, glm-5.3 12450/12450, glm-5.3-flash 12745/12745, kimi-k3 10516/10516
+  R8-1 라벨마다 2000행: 전체 36000행, 라벨별 최소 2000 최대 2000 -> 참
+  R8-2 train과 정규화 텍스트가 같은 행 0개 (기준 0) -> 참
+  R8-3 다시 뽑아 같음: 같은 열(id 포함) 참, 기본 열(text, model, match_weight) 참
+  표본 안 풀 id 중복 0개
+  저장 out/v14/H1/pool_sample.parquet: 36000행, 열 ['id', 'model', 'y', 'text', 'text_sha1'] | 공백 단어 수 중앙값 101, 최대 275 | 문자 수 최대 2123
+  첫 3행: [{'id': 'ntlop_230992', 'model': 'claude-fable-5', 'text_sha1': '5c4707de01ee2a52b99def6ab0811656700826e9'}, {'id': 'ntlop_003569', 'model': 'claude-fable-5', 'text_sha1': '69e914f3bce05e3934884b4467d32817cda29d3f'}, {'id': 'ntlop_000490', 'model': 'claude-fable-5', 'text_sha1': 'b9bfbd5b199da5e557c75f034c9da955e8a74e63'}]
+### H1 표본 끝 (41.1초)
+	Command being timed: "bash -c set -euo pipefail; out/v11/H4/smoke/venv/bin/python -I analysis_v14/H1_style_emb/fetch_model.py; .venv/bin/python -I -W ignore analysis_v14/H1_style_emb/prep_pool.py"
+	User time (seconds): 41.68
+	System time (seconds): 4.36
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:48.84
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1772704
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7
+	Minor (reclaiming a frame) page faults: 847621
+	Voluntary context switches: 10042
+	Involuntary context switches: 2047
+	Swaps: 0
+	File system inputs: 17728
+	File system outputs: 531488
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
