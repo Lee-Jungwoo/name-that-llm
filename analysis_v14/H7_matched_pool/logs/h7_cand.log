@@ -1,0 +1,40 @@
+S5 정제 규칙 LOW_FID_BY_MODEL이 analysis_v14/AUG_pairs/build_matched_pairs_v14.py 원본과 같음: True | 누수 규칙: max_sim_train_prompt < 0.184, max_cos_train < 0.3, flag_near_train_prompt·flag_train_prompt_regen 거짓 (결측은 0·거짓)
+train 2,699행 | 11/18 판 풀 231,036행 → 노트북 필터(라벨 18개, train 정규화 중복 제외) 231,036행
+
+D1: 목표 라벨 후보·정제 단계별 행 수
+| 라벨 | 노트북 필터 전 | 저충실도 | 누수 | 둘 중 하나 | 정제 후 (필터 전 기준, low 제외 전) | 설계 2.1 표 (전/저/누/후) | 같음 | glm-5.3 low (필터 전) | 노트북 필터 뒤 | + 정제 (저충실도·누수·low) | + match_weight > 0 (후보) | colajia |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| claude-fable-5 | 12,773 | 48 | 954 | 992 | 11,781 | 12,773/48/954/11,781 | True | 0 | 12,773 | 11,781 | 11,781 | 0 |
+| glm-5.3 | 12,450 | 503 | 783 | 1,246 | 11,204 | 12,450/503/783/11,204 | True | 1,933 | 12,450 | 9,328 | 9,328 | 0 |
+| glm-5.3-flash | 12,745 | 511 | 825 | 1,282 | 11,463 | 12,745/511/825/11,463 | True | 0 | 12,745 | 11,463 | 11,463 | 0 |
+| gemini-3.7-flash | 3,541 | 266 | 115 | 379 | 3,162 | 3,541/266/115/3,162 | True | 0 | 3,541 | 3,162 | 3,162 | 0 |
+| gemini-3.8-flash | 23,542 | 772 | 1,319 | 2,023 | 21,519 | 23,542/772/1,319/21,519 | True | 0 | 23,542 | 21,519 | 21,519 | 0 |
+설계 2.1 표(설계 전 셈, low 제외 전)와 단계별 행 수가 모두 같음: True (기록) | glm-5.3 gen_reasoning == 'low' (노트북 필터 전) 1,933행 (설계 보완 1,933)
+
+NIM 파일 선택: S5 작업 s5_v14_nim_eval 상태 done | 1순위 data/aug_pairs/gen_glm-5_3-flash/nim_glm53flash_v14_clean.parquet 있음 True → **nim_v14clean** (data/aug_pairs/gen_glm-5_3-flash/nim_glm53flash_v14_clean.parquet, md5 83342e7947b1afb2ae70f7468885f32a)
+  파일 823행 → pass_f6_prop70 == True 576행 (model {'glm-5.3-flash': 576})
+  추가 점검 format_ok 거짓: 0행
+  추가 점검 빈 텍스트: 0행
+  추가 점검 sim_train_prompt ≥ 0.184: 0행
+  추가 점검 max_cos_train ≥ 0.3: 0행
+  추가 점검 train 정규화 중복: 0행
+  추가 점검 11/18 풀(필터 뒤) 정규화 중복: 0행
+  추가 점검 NIM 안 정규화 중복: 0행
+  추가 점검 model ≠ glm-5.3-flash: 0행
+  추가 점검으로 뺀 행 0 (기대 0) → NIM 행 576
+
+D1: 후보 (풀 정제 뒤 + NIM) | n_l = min(5,000, 후보 수) | 빈 prompt_canon 행 | 프롬프트 수 | 텍스트 통계
+  claude-fable-5     후보 11,781 (풀 11,781 + NIM 0) | n_l 5,000 | 빈 prompt_canon 8 | 프롬프트 9,788 | 11,781행, 단어 수 평균 110.1, em dash 있는 행 비율 0.726
+  glm-5.3            후보 9,328 (풀 9,328 + NIM 0) | n_l 5,000 | 빈 prompt_canon 551 | 프롬프트 6,913 | 9,328행, 단어 수 평균 111.1, em dash 있는 행 비율 0.748
+  glm-5.3-flash      후보 12,039 (풀 11,463 + NIM 576) | n_l 5,000 | 빈 prompt_canon 514 | 프롬프트 7,868 | 12,039행, 단어 수 평균 114.8, em dash 있는 행 비율 0.745
+  gemini-3.7-flash   후보 3,162 (풀 3,162 + NIM 0) | n_l 3,162 | 빈 prompt_canon 0 | 프롬프트 3,103 | 3,162행, 단어 수 평균 109.1, em dash 있는 행 비율 0.000
+  gemini-3.8-flash   후보 21,519 (풀 21,519 + NIM 0) | n_l 5,000 | 빈 prompt_canon 148 | 프롬프트 16,475 | 21,519행, 단어 수 평균 104.3, em dash 있는 행 비율 0.000
+  (참고) NIM 행: 576행, 단어 수 평균 111.7, em dash 있는 행 비율 0.731
+  묶음 ['claude-fable-5', 'glm-5.3', 'glm-5.3-flash']: 프롬프트별 라벨 수 k 분포 (NIM 포함) k=3 3,491, k=2 4,082, k=1 5,932 | (풀만) k=3 3,465, k=2 4,018, k=1 6,021 | 둘 이상 7,573
+  묶음 ['gemini-3.7-flash', 'gemini-3.8-flash']: 프롬프트별 라벨 수 k 분포 (NIM 포함) k=2 2,946, k=1 13,686 | (풀만) k=2 2,946, k=1 13,686
+  NIM 프롬프트 576개 중 claude-fable-5 풀 후보 프롬프트와 겹치는 수 513
+  NIM 프롬프트 576개 중 glm-5.3 풀 후보 프롬프트와 겹치는 수 547
+  NIM 프롬프트 576개 중 glm-5.3-flash 풀 후보 프롬프트와 겹치는 수 459
+
+저장: out/v14/H7/cand.parquet (57,829행), out/v14/H7/nim_rows.parquet (576행, nim_v14clean), cand.json | 0.5분
+### H7 cand 끝

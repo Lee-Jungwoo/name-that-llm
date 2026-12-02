@@ -1,0 +1,11 @@
+입력 폴더 out/v14/H7/input_1118: 풀 파일 1개 -> data/open-pool/ntl_open_pool.parquet, md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 일치
+fit: 풀 88,107행 (R0 88,107), train 가중치 12.00, 라벨 균형 가중치 R0/18/counts | 예상 최대 메모리 6.7GB, 남은 메모리 12.9GB
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+  fold 0: 4.6분, liblinear 반복 수 31, 지금까지 최대 메모리 5.8GB, 검증 BA 0.480
+R5: C0 캐시 fold 0 (540행) 새 fit 대 out/pool/ngram_oof_n5000_bal.npz: 최대 절대 차이 0.00e+00 (기준 ≤ 1e-6), argmax 다른 행 0 (기준 0) | 4.6분, 반복 수 31, 최대 메모리 5.8GB → 통과

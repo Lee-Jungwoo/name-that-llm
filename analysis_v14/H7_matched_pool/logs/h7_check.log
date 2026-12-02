@@ -1,0 +1,154 @@
+입력 폴더 out/v14/H7/input_1118: 풀 파일 1개 -> data/open-pool/ntl_open_pool.parquet, md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 일치
+R0: v11 셀 9,617자, pool_oof.nb_cell 셀(analysis_corpus/common.py가 읽는 name_that_llm_v5.ipynb) 8,186자, 글자까지 같음 False
+  v11 셀: def fit_svc 앞 138줄 중 뺀 줄 17개 (주석 1, w_pool 블록 16), 남은 코드 6,328자
+  v5 셀: def fit_svc 앞 136줄 중 뺀 줄 1개 (주석 1, w_pool 블록 0), 남은 코드 6,328자
+  v11 셀에서만 뺀 줄:
+    [w_pool 블록] # v8: 풀 행 가중치. 라벨당 5,000개를 뽑으면 풀이 그보다 작은 라벨(gemini-3.7-flash, qwen3.8-max)은 표본이 적어서
+    [w_pool 블록] # 라벨마다 풀 가중치 합이 달라집니다. 라벨 L의 풀 행에 (풀 행 수 / 라벨 수) / (L의 풀 행 수)를 줘서 합을 같게 맞춥니다.
+    [w_pool 블록] # 평균이 1이라 train 행 가중치(12)와의 비율은 그대로입니다.
+    [w_pool 블록] w_pool = None
+    [w_pool 블록] if X_pool is not None:
+    [w_pool 블록]     pool_counts = np.bincount(y_pool, minlength=K)
+    [w_pool 블록]     if CFG["ngram_pool_balance"]:
+    [w_pool 블록]         w_pool = (len(y_pool) / (pool_counts > 0).sum() / np.maximum(pool_counts, 1))[y_pool]
+    [w_pool 블록]     else:
+    [w_pool 블록]         w_pool = np.ones(len(y_pool))
+    [w_pool 블록]     short = {LABELS[k]: int(c) for k, c in enumerate(pool_counts) if c < CFG["ngram_pool_per_label"]}
+    [w_pool 블록]     print(f"풀 표본 {len(y_pool):,}행 (라벨당 최대 {CFG['ngram_pool_per_label']:,}개) | 라벨별 {pool_counts.tolist()}")
+    [w_pool 블록]     print(f"  {CFG['ngram_pool_per_label']:,}개에 못 미치는 라벨: {short if short else '없음'}")
+    [w_pool 블록]     print(f"풀 행 가중치 (라벨 균형 {'켬' if CFG['ngram_pool_balance'] else '끔'}): 최소 {w_pool.min():.4f} / 최대 {w_pool.max():.4f} "
+    [w_pool 블록]           f"/ 평균 {w_pool.mean():.4f} | 라벨별 가중치 합 최소 {np.bincount(y_pool, weights=w_pool, minlength=K).min():,.1f} "
+    [w_pool 블록]           f"/ 최대 {np.bincount(y_pool, weights=w_pool, minlength=K).max():,.1f}")
+    [주석] # v5: 문체 피처 27개 (analysis_intra_org/features.py의 feats와 같은 정의). v8에서 v7 위에 그대로 넣음
+  v5 셀에서만 뺀 줄:
+    [주석] # v5: 문체 피처 27개 (analysis_intra_org/features.py의 feats와 같은 정의)
+  R0 주석·빈 줄·v8 w_pool 블록을 뺀 def fit_svc 앞 코드가 글자까지 같음: True (6,328자 / 6,328자) | w_pool 식은 R4, fit 경로는 R5
+후보 out/v14/H7/cand.parquet 57,829행, n_l {'claude-fable-5': 5000, 'glm-5.3': 5000, 'glm-5.3-flash': 5000, 'gemini-3.7-flash': 3162, 'gemini-3.8-flash': 5000}
+NIM 행 576 (출처 ['nim_v14clean'])
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+
+시드 0: v11 셀로 뽑은 표본 88,107행 (기대 88,107, C0 meta 88,107), 라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+  R2: 시드 0 v11 셀 표본 대 C0 캐시: 다시 뽑은 표본 88,107행이 out/pool/cache_n5000의 표본과 같은가: True
+  R4: 목표 라벨을 바꾸지 않을 때 3.1-4 식 (R0/18/counts) = v11 식 (len/18/counts) 비트 단위: 표본 True, C0 캐시 y_pool True
+  C0 표본 목표 라벨 행 23,541 (라벨별 [5000, 5000, 5000, 3541, 5000]) | 풀에서 못 찾은 행 0 | (참고) 저충실도 출처 행 773, 누수 행 1,566, glm-5.3 low 행 746
+  D1 C0:
+    C0 claude-fable-5     행 5,000 (NIM 0) | 프롬프트 4,519 | 빈 prompt_canon 4 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.482 | 5,000행, 단어 수 평균 111.7, em dash 있는 행 비율 0.803
+    C0 glm-5.3            행 5,000 (NIM 0) | 프롬프트 4,122 | 빈 prompt_canon 234 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.635 | 5,000행, 단어 수 평균 111.3, em dash 있는 행 비율 0.803
+    C0 glm-5.3-flash      행 5,000 (NIM 0) | 프롬프트 4,046 | 빈 prompt_canon 219 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.655 | 5,000행, 단어 수 평균 116.1, em dash 있는 행 비율 0.772
+    C0 묶음 ['claude-fable-5', 'glm-5.3', 'glm-5.3-flash']: 모든 라벨이 뽑힌 프롬프트 891개
+    C0 gemini-3.7-flash   행 3,541 (NIM 0) | 프롬프트 3,478 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.270 | 3,541행, 단어 수 평균 108.0, em dash 있는 행 비율 0.000
+    C0 gemini-3.8-flash   행 5,000 (NIM 0) | 프롬프트 4,437 | 빈 prompt_canon 52 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.243 | 5,000행, 단어 수 평균 98.0, em dash 있는 행 비율 0.000
+    C0 묶음 ['gemini-3.7-flash', 'gemini-3.8-flash']: 모든 라벨이 뽑힌 프롬프트 922개
+    C0 목표 4쌍 공동 프롬프트 수: gemini-3.7-flash · gemini-3.8-flash 922, glm-5.3 · glm-5.3-flash 2,021, claude-fable-5 · glm-5.3 1,428, claude-fable-5 · glm-5.3-flash 1,444
+
+  M0 (M, s = 0): 목표 행 23,162 (1.1초 × 2) | 결정성 (같은 s로 두 번 뽑아 id·순서 같음) True
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+  R3: M0 표본 87,728행 = 목표 밖 64,566 + 목표 23,162 | 목표 밖 13개 라벨 행이 C0 표본의 같은 라벨 행과 같은 행·같은 상대 순서 True | 끝이 뽑은 목표 행 그대로 True | 라벨별 행 수 = v11 (목표 5개는 n_l) True | NIM 행 576개 전부 있음 True | 선택 행 colajia 0 · 저충실도 0 · 누수 0 · glm-5.3 low 0 | 후보 안 True | id 중복 없음 True → 맞음
+      라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3162, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+  R4: M0 가중치: 목표 밖 행 가중치 = v11 (비트 단위) True | 전체 합 88107.000000 (R0 88,107, 1e-6 상대) True | 목표 라벨 행 가중치 claude-fable-5 0.9790, glm-5.3 0.9790, glm-5.3-flash 0.9790, gemini-3.7-flash 1.5480, gemini-3.8-flash 0.9790 | 라벨별 가중치 합 최소 4894.833 최대 4894.833
+  D1 층별 뽑힌 행 수 (층 0 = NIM, k = 묶음 안 라벨 수):
+    claude-fable-5     층 3 5,000
+    glm-5.3            층 3 5,000
+    glm-5.3-flash      층 0 576, 층 3 4,424
+    gemini-3.7-flash   층 1 157, 층 2 3,005
+    gemini-3.8-flash   층 2 5,000
+  D1 M0:
+    M0 claude-fable-5     행 5,000 (NIM 0) | 프롬프트 3,491 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 1.000 | 5,000행, 단어 수 평균 112.3, em dash 있는 행 비율 0.804
+    M0 glm-5.3            행 5,000 (NIM 0) | 프롬프트 3,491 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 1.000 | 5,000행, 단어 수 평균 110.3, em dash 있는 행 비율 0.773
+    M0 glm-5.3-flash      행 5,000 (NIM 576) | 프롬프트 3,582 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.982 | 5,000행, 단어 수 평균 115.2, em dash 있는 행 비율 0.773
+    M0 묶음 ['claude-fable-5', 'glm-5.3', 'glm-5.3-flash']: 모든 라벨이 뽑힌 프롬프트 3,491개
+    M0 gemini-3.7-flash   행 3,162 (NIM 0) | 프롬프트 3,103 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.950 | 3,162행, 단어 수 평균 109.1, em dash 있는 행 비율 0.000
+    M0 gemini-3.8-flash   행 5,000 (NIM 0) | 프롬프트 2,946 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 1.000 | 5,000행, 단어 수 평균 103.5, em dash 있는 행 비율 0.000
+    M0 묶음 ['gemini-3.7-flash', 'gemini-3.8-flash']: 모든 라벨이 뽑힌 프롬프트 2,946개
+    M0 목표 4쌍 공동 프롬프트 수: gemini-3.7-flash · gemini-3.8-flash 2,946, glm-5.3 · glm-5.3-flash 3,491, claude-fable-5 · glm-5.3 3,491, claude-fable-5 · glm-5.3-flash 3,491
+
+  Q0 (Q, s = 0): 목표 행 23,162 (0.2초 × 2) | 결정성 (같은 s로 두 번 뽑아 id·순서 같음) True
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+  R3: Q0 표본 87,728행 = 목표 밖 64,566 + 목표 23,162 | 목표 밖 13개 라벨 행이 C0 표본의 같은 라벨 행과 같은 행·같은 상대 순서 True | 끝이 뽑은 목표 행 그대로 True | 라벨별 행 수 = v11 (목표 5개는 n_l) True | NIM 행 576개 전부 있음 True | 선택 행 colajia 0 · 저충실도 0 · 누수 0 · glm-5.3 low 0 | 후보 안 True | id 중복 없음 True → 맞음
+      라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3162, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+  R4: Q0 가중치: 목표 밖 행 가중치 = v11 (비트 단위) True | 전체 합 88107.000000 (R0 88,107, 1e-6 상대) True | 목표 라벨 행 가중치 claude-fable-5 0.9790, glm-5.3 0.9790, glm-5.3-flash 0.9790, gemini-3.7-flash 1.5480, gemini-3.8-flash 0.9790 | 라벨별 가중치 합 최소 4894.833 최대 4894.833
+  D1 Q0:
+    Q0 claude-fable-5     행 5,000 (NIM 0) | 프롬프트 4,483 | 빈 prompt_canon 6 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.494 | 5,000행, 단어 수 평균 110.4, em dash 있는 행 비율 0.800
+    Q0 glm-5.3            행 5,000 (NIM 0) | 프롬프트 4,073 | 빈 prompt_canon 298 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.627 | 5,000행, 단어 수 평균 109.0, em dash 있는 행 비율 0.800
+    Q0 glm-5.3-flash      행 5,000 (NIM 576) | 프롬프트 3,737 | 빈 prompt_canon 189 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.723 | 5,000행, 단어 수 평균 114.8, em dash 있는 행 비율 0.767
+    Q0 묶음 ['claude-fable-5', 'glm-5.3', 'glm-5.3-flash']: 모든 라벨이 뽑힌 프롬프트 976개
+    Q0 gemini-3.7-flash   행 3,162 (NIM 0) | 프롬프트 3,103 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.322 | 3,162행, 단어 수 평균 109.1, em dash 있는 행 비율 0.000
+    Q0 gemini-3.8-flash   행 5,000 (NIM 0) | 프롬프트 4,331 | 빈 prompt_canon 52 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.268 | 5,000행, 단어 수 평균 97.1, em dash 있는 행 비율 0.000
+    Q0 묶음 ['gemini-3.7-flash', 'gemini-3.8-flash']: 모든 라벨이 뽑힌 프롬프트 988개
+    Q0 목표 4쌍 공동 프롬프트 수: gemini-3.7-flash · gemini-3.8-flash 988, glm-5.3 · glm-5.3-flash 2,055, claude-fable-5 · glm-5.3 1,450, claude-fable-5 · glm-5.3-flash 1,516
+
+  R3: M0와 Q0 라벨별 행 수 같음 (= n_l) True: [5000, 5000, 5000, 3162, 5000] / [5000, 5000, 5000, 3162, 5000]
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+
+시드 1: v11 셀로 뽑은 표본 88,107행 (기대 88,107, C1 meta 88,107), 라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+  R2: 시드 1 v11 셀 표본 대 C1 캐시: 다시 뽑은 표본 88,107행이 out/v11_H3/A1/cache_n5000의 표본과 같은가: True
+  R4: 목표 라벨을 바꾸지 않을 때 3.1-4 식 (R0/18/counts) = v11 식 (len/18/counts) 비트 단위: 표본 True, C1 캐시 y_pool True
+  C1 표본 목표 라벨 행 23,541 (라벨별 [5000, 5000, 5000, 3541, 5000]) | 풀에서 못 찾은 행 0 | (참고) 저충실도 출처 행 787, 누수 행 1,503, glm-5.3 low 행 729
+  D1 C1:
+    C1 claude-fable-5     행 5,000 (NIM 0) | 프롬프트 4,561 | 빈 prompt_canon 4 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.487 | 5,000행, 단어 수 평균 111.9, em dash 있는 행 비율 0.799
+    C1 glm-5.3            행 5,000 (NIM 0) | 프롬프트 4,110 | 빈 prompt_canon 226 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.638 | 5,000행, 단어 수 평균 110.8, em dash 있는 행 비율 0.796
+    C1 glm-5.3-flash      행 5,000 (NIM 0) | 프롬프트 4,015 | 빈 prompt_canon 211 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.663 | 5,000행, 단어 수 평균 116.2, em dash 있는 행 비율 0.772
+    C1 묶음 ['claude-fable-5', 'glm-5.3', 'glm-5.3-flash']: 모든 라벨이 뽑힌 프롬프트 897개
+    C1 gemini-3.7-flash   행 3,541 (NIM 0) | 프롬프트 3,478 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.285 | 3,541행, 단어 수 평균 108.0, em dash 있는 행 비율 0.000
+    C1 gemini-3.8-flash   행 5,000 (NIM 0) | 프롬프트 4,444 | 빈 prompt_canon 44 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.256 | 5,000행, 단어 수 평균 97.9, em dash 있는 행 비율 0.000
+    C1 묶음 ['gemini-3.7-flash', 'gemini-3.8-flash']: 모든 라벨이 뽑힌 프롬프트 973개
+    C1 목표 4쌍 공동 프롬프트 수: gemini-3.7-flash · gemini-3.8-flash 973, glm-5.3 · glm-5.3-flash 2,008, claude-fable-5 · glm-5.3 1,453, claude-fable-5 · glm-5.3-flash 1,474
+
+  M1 (M, s = 1): 목표 행 23,162 (1.2초 × 2) | 결정성 (같은 s로 두 번 뽑아 id·순서 같음) True
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+  R3: M1 표본 87,728행 = 목표 밖 64,566 + 목표 23,162 | 목표 밖 13개 라벨 행이 C1 표본의 같은 라벨 행과 같은 행·같은 상대 순서 True | 끝이 뽑은 목표 행 그대로 True | 라벨별 행 수 = v11 (목표 5개는 n_l) True | NIM 행 576개 전부 있음 True | 선택 행 colajia 0 · 저충실도 0 · 누수 0 · glm-5.3 low 0 | 후보 안 True | id 중복 없음 True → 맞음
+      라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3162, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+  R4: M1 가중치: 목표 밖 행 가중치 = v11 (비트 단위) True | 전체 합 88107.000000 (R0 88,107, 1e-6 상대) True | 목표 라벨 행 가중치 claude-fable-5 0.9790, glm-5.3 0.9790, glm-5.3-flash 0.9790, gemini-3.7-flash 1.5480, gemini-3.8-flash 0.9790 | 라벨별 가중치 합 최소 4894.833 최대 4894.833
+  D1 층별 뽑힌 행 수 (층 0 = NIM, k = 묶음 안 라벨 수):
+    claude-fable-5     층 3 5,000
+    glm-5.3            층 3 5,000
+    glm-5.3-flash      층 0 576, 층 3 4,424
+    gemini-3.7-flash   층 1 157, 층 2 3,005
+    gemini-3.8-flash   층 2 5,000
+  D1 M1:
+    M1 claude-fable-5     행 5,000 (NIM 0) | 프롬프트 3,491 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 1.000 | 5,000행, 단어 수 평균 112.4, em dash 있는 행 비율 0.806
+    M1 glm-5.3            행 5,000 (NIM 0) | 프롬프트 3,491 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 1.000 | 5,000행, 단어 수 평균 110.4, em dash 있는 행 비율 0.775
+    M1 glm-5.3-flash      행 5,000 (NIM 576) | 프롬프트 3,582 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.982 | 5,000행, 단어 수 평균 115.5, em dash 있는 행 비율 0.775
+    M1 묶음 ['claude-fable-5', 'glm-5.3', 'glm-5.3-flash']: 모든 라벨이 뽑힌 프롬프트 3,491개
+    M1 gemini-3.7-flash   행 3,162 (NIM 0) | 프롬프트 3,103 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.950 | 3,162행, 단어 수 평균 109.1, em dash 있는 행 비율 0.000
+    M1 gemini-3.8-flash   행 5,000 (NIM 0) | 프롬프트 2,946 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 1.000 | 5,000행, 단어 수 평균 103.3, em dash 있는 행 비율 0.000
+    M1 묶음 ['gemini-3.7-flash', 'gemini-3.8-flash']: 모든 라벨이 뽑힌 프롬프트 2,946개
+    M1 목표 4쌍 공동 프롬프트 수: gemini-3.7-flash · gemini-3.8-flash 2,946, glm-5.3 · glm-5.3-flash 3,491, claude-fable-5 · glm-5.3 3,491, claude-fable-5 · glm-5.3-flash 3,491
+
+  Q1 (Q, s = 1): 목표 행 23,162 (0.2초 × 2) | 결정성 (같은 s로 두 번 뽑아 id·순서 같음) True
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+  R3: Q1 표본 87,728행 = 목표 밖 64,566 + 목표 23,162 | 목표 밖 13개 라벨 행이 C1 표본의 같은 라벨 행과 같은 행·같은 상대 순서 True | 끝이 뽑은 목표 행 그대로 True | 라벨별 행 수 = v11 (목표 5개는 n_l) True | NIM 행 576개 전부 있음 True | 선택 행 colajia 0 · 저충실도 0 · 누수 0 · glm-5.3 low 0 | 후보 안 True | id 중복 없음 True → 맞음
+      라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3162, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+  R4: Q1 가중치: 목표 밖 행 가중치 = v11 (비트 단위) True | 전체 합 88107.000000 (R0 88,107, 1e-6 상대) True | 목표 라벨 행 가중치 claude-fable-5 0.9790, glm-5.3 0.9790, glm-5.3-flash 0.9790, gemini-3.7-flash 1.5480, gemini-3.8-flash 0.9790 | 라벨별 가중치 합 최소 4894.833 최대 4894.833
+  D1 Q1:
+    Q1 claude-fable-5     행 5,000 (NIM 0) | 프롬프트 4,487 | 빈 prompt_canon 4 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.499 | 5,000행, 단어 수 평균 109.9, em dash 있는 행 비율 0.793
+    Q1 glm-5.3            행 5,000 (NIM 0) | 프롬프트 4,109 | 빈 prompt_canon 283 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.631 | 5,000행, 단어 수 평균 109.6, em dash 있는 행 비율 0.800
+    Q1 glm-5.3-flash      행 5,000 (NIM 576) | 프롬프트 3,771 | 빈 prompt_canon 183 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.719 | 5,000행, 단어 수 평균 115.8, em dash 있는 행 비율 0.765
+    Q1 묶음 ['claude-fable-5', 'glm-5.3', 'glm-5.3-flash']: 모든 라벨이 뽑힌 프롬프트 959개
+    Q1 gemini-3.7-flash   행 3,162 (NIM 0) | 프롬프트 3,103 | 빈 prompt_canon 0 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.318 | 3,162행, 단어 수 평균 109.1, em dash 있는 행 비율 0.000
+    Q1 gemini-3.8-flash   행 5,000 (NIM 0) | 프롬프트 4,374 | 빈 prompt_canon 44 | 묶음 안 다른 라벨과 프롬프트가 겹치는 행 비율 0.261 | 5,000행, 단어 수 평균 96.7, em dash 있는 행 비율 0.000
+    Q1 묶음 ['gemini-3.7-flash', 'gemini-3.8-flash']: 모든 라벨이 뽑힌 프롬프트 971개
+    Q1 목표 4쌍 공동 프롬프트 수: gemini-3.7-flash · gemini-3.8-flash 971, glm-5.3 · glm-5.3-flash 2,062, claude-fable-5 · glm-5.3 1,471, claude-fable-5 · glm-5.3-flash 1,511
+
+  R3: M1와 Q1 라벨별 행 수 같음 (= n_l) True: [5000, 5000, 5000, 3162, 5000] / [5000, 5000, 5000, 3162, 5000]
+
+저장: out/v14/H7/samples/<군>_target.parquet (C0·C1·M0·M1·Q0·Q1 목표 라벨 행), d1_selection.json
+check 통과 (R0·R2·R3·R4·결정성)
