@@ -1,0 +1,37 @@
+== 0. 입력 [0.0분]
+  OOF 2699행, 라벨 18개, 프롬프트 150개 | γ = G2 (n_c 2 / 6 / 18: 0.500 / 0.625 / 1.000)
+
+== 1. 재현 점검 R6 [0.0분]
+  참고: h6_eval.py 식 lsm(최댓값 빼고 exp 합의 log)의 G − load_oof() G 최대 절대 차이 0.0334, argmax가 다른 지문 1개, 게이트 뒤 BA 0.6383
+  -> 시뮬레이션의 G는 모두 load_oof()와 같은 _lsm(logsumexp)으로 만듭니다(H6 sim_runs.csv의 G와 같은 식). 아래 R6은 같은 _lsm에서 게이트 함수를 비교합니다.
+  h1lib 게이트(v10 DeBERTa, lora 0.6 / deb 0.2 / ng 0.2)의 G − H1 load_oof()의 G 최대 절대 차이 0 (기준 ≤ 1e-9) -> 맞음 | 게이트 뒤 argmax BA 0.6387 / 0.6387
+  H6 Gemma: /home/linux/jw/name-that-llm/out/v14/H6/ntl_lora_v14h6_oof.npz 모양 (2699, 18)
+  H6s Gemma: /home/linux/jw/name-that-llm/out/v14/H6/h6s/ntl_lora_v14h6s_oof.npz 모양 (2699, 18)
+  분기 온도(_lsm) {'ng': 0.2, 'lora': 1, 'deb': 1} | 추가 분기 온도 H6 0.75, H6s 1, D15 1 | H6·H6s·D15 = gate(0.85 · blend(lora 0.6 / deb 0.2 / ng 0.2) + 0.15 · 추가 분기)
+  OOF 게이트 뒤 argmax BA BASE 0.6420
+  OOF 게이트 뒤 argmax BA H6 0.6398
+  OOF 게이트 뒤 argmax BA H6s 0.6424
+  OOF 게이트 뒤 argmax BA D15 0.6442
+
+== 2. 시나리오 × 군 (거리 0.9, R = 20, m18·merge_m18_f0.3은 R = 1) [0.0분]
+  m18             끝 [0.0분]
+  m12             끝 [0.1분]
+  m9              끝 [0.1분]
+  m6              끝 [0.2분]
+  m3              끝 [0.2분]
+  mvar            끝 [0.2분]
+  imb             끝 [0.3분]
+  m2              끝 [0.3분]
+  merge_m18_f0.3  끝 [0.3분]
+  merge_m9_f0.1   끝 [0.3분]
+  dup_f0.25       끝 [0.3분]
+  m1              끝 [0.3분]
+  merge_m9_f0.3   끝 [0.4분]
+  merge_m9_f0.5   끝 [0.4분]
+  dup_f1.0        끝 [0.4분]
+  dup_m6_f0.5     끝 [0.5분]
+  iid             끝 [0.5분]
+
+== 3. 재현 점검 R3: V11(표의 BASE)의 (시나리오, seed)별 BA vs /home/linux/jw/name-that-llm/out/v12/H3/sim_runs.csv ba_BASE (설계 4.3절, 기준 ≤ 1e-9) [0.5분]
+  (scen, seed) 302개 (기대 302) | 최대 절대 차이 0.0111 | H3에 없는 표본 0개 -> R3 틀림
+### H6 시뮬레이션 실패: 재현 점검 R3 어긋남
