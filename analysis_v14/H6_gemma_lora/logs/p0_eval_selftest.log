@@ -1,0 +1,28 @@
+== 0. 기준 (selftest: Gemma 자리 = v4 4B)
+  V11 SK(게이트 뒤 + Sinkhorn) OOF BA 0.6446 (기대 0.6446 ± 0.0005) -> 맞음
+  fold 0 540행, V11 SK 오답 200개
+  8B (v12-H6, 같은 표본 Qwen): /home/linux/jw/name-that-llm/out/v12/H6/stage2/ntl_lora_v12h6_8b_oof.npz
+
+== 1. 재현 점검 R5 (설계 2장 표 v4 4B fold 0 행): 단독 BA 0.5426 / 불일치 vs v9 4B 0.3167 / vs ng 0.5056 / SK 오답 중 정답 40 / vs DeBERTa H4 0.4278 (기대 0.5426 / 0.3167 / 0.5056 / 40 / 0.4278) -> 맞음
+  참고 8B fold 0: 단독 BA 0.5630 / 불일치 vs v9 4B 0.3463 / vs v4 4B 0.3148 (설계 2장 0.3148) / vs ng 0.4611 / vs DeBERTa H4 0.4370 / SK 오답 중 정답 40
+
+== 2. Gemma fold 0 (analysis_v4/oof_v4.npz lora_oof (selftest))
+  단독 BA 0.5426 | 1순위 불일치율 vs v9 4B 0.3167, vs n-gram 0.5056, vs DeBERTa H4 0.4278, vs v4 4B 0.0000, vs 8B 0.3148 | V11 SK 오답 200개 중 단독 정답 40개
+  정답 클래스 log 확률 Spearman (Gemma 온도 1, fold 0에서 고름; v4 4B도 fold 0에서 고름; 나머지는 V11 온도 {'ng': 0.2, 'lora': 1, 'deb': 1}): vs v9 4B 0.8529, vs v4 4B 1.0000, vs DeBERTa H4 0.6942, vs n-gram 0.6292
+  목표 4쌍 fold 0 단독 쌍 AUC (log p(A) − log p(B)로 줄 세운 AUC, 두 라벨 행만):
+    gemini-3.7-flash · gemini-3.8-flash (60행): Gemma 0.567, v4 4B 0.567, 8B 0.502, v9 4B 0.534, DeBERTa H4 0.578, n-gram 0.604
+    glm-5.3 · glm-5.3-flash (60행): Gemma 0.750, v4 4B 0.750, 8B 0.546, v9 4B 0.608, DeBERTa H4 0.569, n-gram 0.586
+    claude-fable-5 · glm-5.3-flash (60행): Gemma 0.751, v4 4B 0.751, 8B 0.687, v9 4B 0.696, DeBERTa H4 0.697, n-gram 0.572
+    claude-fable-5 · glm-5.3 (60행): Gemma 0.624, v4 4B 0.624, 8B 0.614, v9 4B 0.691, DeBERTa H4 0.666, n-gram 0.659
+
+== 판정 입력 (design 3.4절, 실행 전 고정. 판정은 S2) — selftest(Gemma 자리 = v4 4B)
+  P0-1 단독 fold 0 BA 0.5426 (기준 ≥ 0.4926) -> 참
+  P0-2 fold 0 1순위 불일치율 vs v9 4B 0.3167 (171/540 = 0.316667) (기준 ≥ 0.3167; v4 4B 값은 171/540 = 0.316667) -> 거짓 | 주의: 171/540 경계(기준 0.3167은 v4 값을 반올림한 것) -> S2 판단
+  P0-3 fold 0 V11 SK 오답 200개 중 단독 정답 40개 (기준 ≥ 40) -> 참
+  P0-4 fold 0 1순위 불일치율 vs n-gram 0.5056 (273/540) (기준 ≥ 0.4) -> 참
+  P0-5 fold 0 1순위 불일치율 vs DeBERTa H4 0.4278 (231/540 = 0.427778) (기준 ≥ 0.4278; v4 4B 값은 231/540 = 0.427778) -> 거짓 | 주의: 231/540 경계(기준 0.4278은 v4 값을 반올림한 것) -> S2 판단
+  P0 (모두 참) -> 거짓 | 재현 점검 R5 맞음
+  P0-6 참고 (판정 안 함): fold 0 1순위 불일치율 vs v4 4B(같은 표본 Qwen 4B) Gemma 0.0000 (0/540) vs 8B 0.3148 (설계 2장 0.3148) -> Gemma가 크지 않음
+  저장: /home/linux/jw/name-that-llm/out/v14/H6/p0_eval_selftest.json
+
+### H6 P0 평가 끝 [0.0분]

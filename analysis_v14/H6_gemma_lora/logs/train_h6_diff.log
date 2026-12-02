@@ -1,0 +1,836 @@
+# train_h6.py vs name_that_llm_v12_H6.ipynb (줄 단위 unified diff, 문맥 1줄)
+# 셀 앞 머리(단계 고르기·경로·끝 표시)는 새로 쓴 부분입니다: 50줄
+
+######## 셀 8: 원본 124줄, 사본 102줄, 더한 줄 38, 뺀 줄 60
+--- ipynb 셀 8
++++ train_h6.py 셀 8
+@@ -3,11 +3,5 @@
+ 
+-import matplotlib.pyplot as plt
+ import numpy as np
+ import pandas as pd
+-import scipy.sparse as sparse
+-from sklearn.cluster import AgglomerativeClustering
+-from sklearn.feature_extraction.text import TfidfVectorizer
+-from sklearn.metrics import balanced_accuracy_score, confusion_matrix
+-from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
+-from sklearn.svm import LinearSVC
++from sklearn.metrics import balanced_accuracy_score
+ 
+@@ -20,8 +14,2 @@
+     n_folds=5,
+-    # n-gram 모델
+-    ngram_pool_per_label=5000,   # v8: 라벨당 Open Pool 표본 수 (v7까지 2500). 풀이 이보다 작은 라벨은 있는 만큼만 뽑힘
+-    ngram_pool_balance=True,     # v8: 풀 행에 라벨 균형 가중치 (풀 행 수 / 라벨 수) / (그 라벨의 풀 행 수)를 줌. 평균은 1. False면 모든 풀 행이 1.0
+-    ngram_train_weights=[12.0],  # 진짜 train 지문의 샘플 가중치 후보 (OOF로 선택, 풀 행은 평균 1.0). v3부터 매번 12가 뽑혀 12만 둠(blend3도 12 기준). 다시 비교하려면 [1.0, 4.0, 12.0]
+-    svc_c=0.1,
+-    stylo_alpha=0.2,             # v5의 문체 블록(v8에서 v7 위에 넣음): 블록의 행 L2 노름(TF-IDF 블록은 약 1.4). 0이면 블록 없음
+     # LoRA 분류기
+@@ -29,4 +17,3 @@
+     force_lora=False,            # GPU가 없어도 실행(동작 점검용)
+-    base_preference=["8b-base"],  # v12-H6: Qwen3-8B-Base만 (build_classifier가 hidden 4096, 36층인지 확인)
+-    keep_layers=18,              # Qwen3 앞쪽 N개 층만 사용
++    keep_layers=18,              # v14-H6: Gemma-4-E4B 42층 중 앞 18층 (층 17이 전역 주의)
+     depths=[2, 4, 6, 9, 12, 15, 18],  # 풀링할 은닉 상태 깊이
+@@ -36,52 +23,43 @@
+     grad_accum=1,                # 마이크로 배치 몇 개마다 가중치를 갱신할지 (실효 배치 = batch_size * grad_accum)
+-    echo_input=True,             # Qwen에 '지문 + 빈 줄 + 지문'을 넣고 두 번째 사본만 풀링
++    echo_input=True,             # '지문 + 빈 줄 + 지문'을 넣고 두 번째 사본만 풀링
++    bos_id=2,                    # v14-H6: Gemma는 BOS를 전제로 학습됨. 맨 앞에 BOS 하나를 붙임
++    pad_id=0,                    # v14-H6: Gemma 패딩 id
+     lora_test="full",            # 테스트 로짓: "folds" = fold 모델 5개 평균, "full" = train 전체로 Stage 2를 한 번 더 학습한 모델
+-    lora_pool_mode="sample",     # v12-H6: 라벨당 lora_pool_per_label개 표본. v9: "full" = Open Pool 전체로 Stage 1. "sample" = v8까지처럼 라벨당 lora_pool_per_label개를 match_weight 비례로 추출
+-    lora_pool_per_label=2500,    # lora_pool_mode="sample"일 때만 씀 (v12-H6: 2500, 약 45,000행)
+-    lora_pool_balance=True,      # v9: Stage 1 손실에 라벨 균형 가중치 (풀 행 수 / 라벨 수) / (그 라벨의 풀 행 수)를 줌. 평균 1. match_weight는 손실에 쓰지 않음
+-    lora_drop_train_prompt_ids=True,  # v9: 출처의 프롬프트 id(prompt_group의 마지막 부분)가 train prompt_id와 같은 풀 행을 Stage 1에서 뺌
+-    stage1_epochs=1, stage1_lr=2e-4, stage1_budget_h=10.5,  # v12-H6: 10.5 (예산에 닿으면 체크포인트만 남김). v9: 풀 전체라 예산을 크게 잡음(v8까지 3.0). 예산은 실행 한 번 기준이고 이어 하면 다시 셈
+-    stage1_ckpt_min=60,          # v12-H6: 60분 (S1 조건). v9: Stage 1 체크포인트 간격(분). 0이면 저장하지 않음
++    lora_pool_mode="sample",     # 라벨당 lora_pool_per_label개를 match_weight 비례로 추출 (v4·v12-H6·v14-H2·H4와 같은 표본)
++    lora_pool_per_label=2500,    # 약 45,000행
++    lora_pool_balance=True,      # Stage 1 손실에 라벨 균형 가중치 (풀 행 수 / 라벨 수) / (그 라벨의 풀 행 수). 평균 1
++    lora_drop_train_prompt_ids=True,  # 출처의 프롬프트 id가 train prompt_id와 같은 풀 행을 Stage 1에서 뺌
++    stage1_epochs=1, stage1_lr=2e-4, stage1_budget_h=3.2,  # v14-H6: 3.2시간 (예산에 닿으면 체크포인트만 남김)
++    stage1_ckpt_min=30,          # v14-H6: 30분마다 체크포인트
+     stage2_epochs=2, stage2_lr=5e-5, stage2_budget_h=1.0,
+-    lora_stage2_seed=42,         # v12-H4: Stage 2 배치 순서(seed + epoch)와 dropout 난수. 42면 배치 순서가 v9와 같음. CFG["seed"](fold 분할)는 그대로
+-    lora_file_tag="v12h6_8b",    # v12-H6: 모든 LoRA 파일 이름 ntl_lora_{tag}_* (Stage 1·체크포인트 포함). v12-H4: fold·full·OOF 파일 이름
+-    lora_grad_ckpt=False,        # v12-H6: gradient checkpointing (use_reentrant=False). 탐침이 P3를 고르면 True가 됨
+-    lora_mem_probe=True,         # v12-H6: Stage 1 전에 마이크로 배치 설정 P1·P2·P3를 재고 하나를 고름 (probe.json)
+-    lora_fold_subset=None,       # v12-H6: Stage 2에서 학습할 fold (예 [0, 1, 2], [3, 4, "full"]). None = 전부, [] = Stage 1만
+-    lora_stage1_eval_points=10,  # v12-H6: Stage 1 스텝의 10%마다 train fold 0으로 검증 손실·BA (0이면 끔)
+-    # 블렌딩
+-    blend_w=0.6,                 # LoRA 쪽 가중치. None이면 OOF BA가 가장 높은 값을 고름
+-    # 회사 게이트 (v6)
+-    use_gate=True,
+-    gate_c=1.0,                  # 회사 전용 LR의 역정규화 강도
+-    gate_alpha=dict(gpt=0.75, gemini=0.25, claude=0.5, glm=1.0),  # 회사 안 분포를 특화 분류기 쪽으로 옮기는 비율 (v4 OOF에서 선택). None이면 회사마다 OOF 최고값
+-    # DeBERTa 분류기 (v7, 세 번째 분기)
+-    use_deberta=True,
+-    deb_max_len=512,             # [CLS], [SEP] 포함 토큰 수. train 지문의 99%가 약 420토큰 이하
+-    deb_batch_size=8,
+-    deb_grad_accum=2,            # 실효 배치 16
+-    deb_pooling="mean",          # "mean" = 마지막 층 토큰 평균(패딩 제외), "cls" = [CLS] 자리 벡터
+-    deb_pool_per_label=2500,     # Stage 1에 쓸 Open Pool 표본 수 (LoRA와 같은 seed라 같은 표본)
+-    deb_stage1_epochs=1, deb_stage1_lr=2e-5, deb_stage1_budget_h=2.5,
+-    deb_stage2_epochs=2, deb_stage2_lr=1e-5, deb_stage2_budget_h=0.5,
+-    deb_head_lr_mult=20,         # 새로 초기화한 분류 헤드는 본체보다 빠르게 학습
+-    deb_warmup=0.1,              # 전체 갱신 횟수 중 warmup 비율
+-    deb_grad_ckpt=False,         # 메모리가 모자라면 True (대신 느려짐)
+-    deb_test="full",             # "full" = train 전체로 Stage 2를 한 번 더 학습한 모델, "folds" = fold 모델 5개 평균
+-    deb_save_folds=False,        # fold 가중치 저장 여부 (fold당 약 0.9GB). Kaggle에서 "folds"로 추론하려면 True
+-    # 3분기 블렌딩 (v7)
+-    blend3=dict(ng=0.2, lora=0.6, deb=0.2),  # 고정 가중치 (v7에서 Colab 실행의 DeBERTa OOF로 고름. v8, v9도 그대로. v9의 LoRA OOF로 다시 확인: OOF 최고 0.8/0.1/0.1과 0.0026 차이, nested는 더 낮음). None이면 OOF BA가 가장 높은 조합(0.1 간격)
+-    # 프롬프트 중심화
+-    use_centering=True,
+-    center_strength=0.5,
+-    cluster_distance=0.9,
+-    # 클래스 비율 보정 (Sinkhorn)
+-    use_sinkhorn=True,
+-    sinkhorn_rho=0.35,           # 목표 비율 = (1 - rho) * 현재 예측 비율 + rho * 균등
+-    sinkhorn_iters=10,
+-    sinkhorn_damping=0.5,        # 한 번에 남은 차이의 절반만 보정
+-    sinkhorn_min_rows=200,       # 지문이 적으면 비율 추정이 불안정하므로 건너뜀
++    lora_stage2_seed=42,         # Stage 2 배치 순서(seed + epoch)와 dropout 난수. H6s는 142
++    lora_file_tag="v14h6",       # 모든 LoRA 파일 이름 ntl_lora_{tag}_*
++    lora_grad_ckpt=False,        # gradient checkpointing (use_reentrant=False). 탐침이 고른 후보에 따름
++    lora_mem_probe=True,         # Stage 1 전에 마이크로 배치 설정 P1~P4를 재고 하나를 고름 (probe.json)
++    lora_fold_subset=None,       # Stage 2에서 학습할 fold (예 [0], [1, 2, 3, 4, "full"]). None = 전부
++    lora_stage1_eval_points=10,  # Stage 1 스텝의 10%마다 train fold 0으로 검증 손실·BA
++    # v14-H6 추가
++    pool_path="data/open-pool/ntl_open_pool.parquet",  # data/ 아래에 같은 이름 파일이 둘이라 고정판을 직접 지정
++    pool_md5="10d1c13b5a9f9a8c3c2cf64a1d4508b8",
++    gpu_mem_cap_gib=10.5,        # set_per_process_memory_fraction 상한 (WSL에서 넘치면 느려지는 대신 OOM이 나게)
++    stage1_skip_max=0.01,        # T4: 비정상 손실로 건너뛴 마이크로 배치가 Stage 1의 1%를 넘으면 멈춤
++    h6_expect=dict(model_type="gemma4_text", hidden_size=2560, num_hidden_layers=42, hidden_size_per_layer_input=256,
++                   keep=18, last_layer_type="full_attention", n_lora=72, n_trainable=5027858),  # T2
++    h6_expect_stage1_rows=44984,  # T3
++    lora_stage1_src=None,        # H6s: 읽을 Stage 1 가중치 (다른 작업 폴더)
++    lora_probe_src=None,         # H6s: 읽을 probe.json
++    h6_merge_copy_to=None,       # main: 합친 OOF를 복사할 폴더
++    # CPU 점검(smoke_cpu.py) 전용. 실제 실행에서는 모두 None
++    h6_smoke_limit=None,         # Stage 1 행 수와 Stage 2 학습 행 수를 이만큼으로 자름
++    h6_fake_probe=None,          # {후보 이름: 가짜 최대 메모리 GiB}
++    h6_fake_oom=None,            # [가짜 OOM 후보 이름]
++    h6_fake_s_per_step=None,     # {후보 이름: 가짜 s/스텝}
+ )
++CFG.update(STAGE_CFG)
+ CFG.update(json.loads(os.environ.get("NTL_CFG", "{}")))  # 로컬 점검용 덮어쓰기
+ np.random.seed(CFG["seed"])
++print(f"== H6 시작: stage {ARGS.stage} | 작업 폴더 {WORK_DIR} | 백본 {os.environ['NTL_BASE_MODEL']} | "
++      f"tag {CFG['lora_file_tag']} | Stage 2 seed {CFG['lora_stage2_seed']} | fold {CFG['lora_fold_subset']} | lora_test {CFG['lora_test']}",
++      flush=True)
++print("CFG", json.dumps({k: v for k, v in CFG.items()}, ensure_ascii=False, default=str), flush=True)
+ 
+
+######## 셀 10: 원본 25줄, 사본 27줄, 더한 줄 6, 뺀 줄 4
+--- ipynb 셀 10
++++ train_h6.py 셀 10
+@@ -10,8 +10,12 @@
+ 
+-pool_path = find_optional("ntl_open_pool.parquet")
++pool_path = ROOT / CFG["pool_path"]  # v14-H6: find_optional은 data/aug_pairs/의 다른 파일을 먼저 찾으므로 고정판 경로를 씀
+ pool = None
+ if pool_path is not None:
++    import hashlib
+     import pyarrow.parquet as pq
++    md5 = hashlib.md5(pool_path.read_bytes()).hexdigest()
++    print(f"Open Pool 파일 {pool_path} md5 {md5}")
++    assert md5 == CFG["pool_md5"], "Open Pool 고정판이 아닙니다."
+     pool_cols = ["text", "model", "match_weight"] + [c for c in ["prompt_group"] if c in pq.ParquetFile(pool_path).schema_arrow.names]
+-    pool = pd.read_parquet(pool_path, columns=pool_cols)  # v9: prompt_group은 LoRA Stage 1에서만 씀
++    pool = pd.read_parquet(pool_path, columns=pool_cols)  # prompt_group은 LoRA Stage 1에서만 씀
+     pool = pool[pool.model.isin(LABELS)].reset_index(drop=True)
+@@ -23,3 +27 @@
+ print("Open Pool:", f"{len(pool):,}개 지문" if pool is not None else "없음 (train만 사용)")
+-print("프롬프트당 지문 수:", train.groupby("prompt_id").size().value_counts().to_dict())
+-print("단어 수 분포:", train.text.str.split().str.len().describe()[["min", "50%", "max"]].to_dict())
+
+######## 셀 14: 원본 16줄, 사본 12줄, 더한 줄 12, 뺀 줄 16
+--- ipynb 셀 14
++++ train_h6.py 셀 14
+@@ -1,16 +1,12 @@
+-cv_folds = list(StratifiedGroupKFold(CFG["n_folds"], shuffle=True, random_state=CFG["seed"]).split(train, y, groups))
+-random_folds = list(StratifiedKFold(CFG["n_folds"], shuffle=True, random_state=CFG["seed"]).split(train, y))
+-
+-
+-def quick_cv(folds):
+-    X = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), sublinear_tf=True, min_df=2,
+-                        max_features=100_000, lowercase=False).fit_transform(train.text)
+-    pred = np.zeros(len(train), dtype=int)
+-    for a, b in folds:
+-        pred[b] = LinearSVC(C=0.3).fit(X[a], y[a]).predict(X[b])
+-    return balanced_accuracy_score(y, pred)
+-
+-
+-print(f"프롬프트 그룹 KFold BA: {quick_cv(cv_folds):.4f}")
+-print(f"일반 KFold BA        : {quick_cv(random_folds):.4f}")
+-print(f"무작위 추측 BA       : {1 / K:.4f}")
++# v14-H6: 이 PC의 scikit-learn 1.9.1 StratifiedGroupKFold는 Kaggle 분할과 다르므로 analysis_v4/oof_v4.npz의 fold(Kaggle 분할)를 씁니다.
++_v4 = np.load(ROOT / "analysis_v4/oof_v4.npz", allow_pickle=True)
++_v10 = np.load(ROOT / "analysis_v10/oof_v10.npz", allow_pickle=True)
++_t1 = dict(ids_v10=bool((_v10["ids"].astype(str) == train.id.astype(str).values).all()), y_v10=bool((_v10["y"] == y).all()),
++           y_v4=bool((_v4["y"] == y).all()), pid_v4=bool((_v4["prompt_id"].astype(str) == train.prompt_id.astype(str).values).all()),
++           labels_v4=list(_v4["labels"]) == LABELS)
++FOLD_OF = _v4["fold"].astype(int)
++cv_folds = [(np.where(FOLD_OF != k)[0], np.where(FOLD_OF == k)[0]) for k in range(CFG["n_folds"])]
++_t1["group_ok"] = all(len(set(groups[a]) & set(groups[b])) == 0 for a, b in cv_folds)
++print(f"T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음) | 점검 {_t1} | "
++      f"fold별 행 {[len(b) for _, b in cv_folds]}", flush=True)
++assert all(_t1.values()), f"T1 실패: {_t1}"
+
+######## 셀 16: 원본 11줄, 사본 11줄, 더한 줄 0, 뺀 줄 0
+(같음)
+
+######## 셀 18: 원본 672줄, 사본 748줄, 더한 줄 196, 뺀 줄 120
+--- ipynb 셀 18
++++ train_h6.py 셀 18
+@@ -14,16 +14,5 @@
+ def find_base_model():
+-    if os.environ.get("NTL_BASE_MODEL"):
+-        return os.environ["NTL_BASE_MODEL"]
+-    found = []
+-    for cfg_path in glob.glob(str(INPUT_ROOT / "**/config.json"), recursive=True):
+-        try:
+-            if json.load(open(cfg_path)).get("model_type") == "qwen3":
+-                found.append(str(Path(cfg_path).parent))
+-        except (OSError, ValueError):
+-            continue
+-    for wanted in CFG["base_preference"]:
+-        for path in found:
+-            if wanted in path:
+-                return path
+-    return found[0] if found else None
++    # v14-H6: 백본은 NTL_BASE_MODEL(저장소 밖 폴더)로만 받습니다.
++    p = os.environ.get("NTL_BASE_MODEL")
++    return p if p and Path(p, "model.safetensors").exists() else None
+ 
+@@ -60,5 +49,7 @@
+ class StyleClassifier(nn.Module):
+-    def __init__(self, trunk, depths, n_classes, amp_dtype):
++    def __init__(self, trunk, depths, n_classes, amp_dtype, emb, emb_ple, keep, ple):
+         super().__init__()
+         self.trunk, self.depths, self.amp_dtype = trunk, depths, amp_dtype
++        self.tables = (emb, emb_ple)  # v14-H6: 임베딩 두 표는 CPU에 둠(튜플이라 하위 모듈로 등록되지 않아 .to(device)로 옮겨지지 않음)
++        self.keep, self.ple = keep, ple
+         hidden = trunk.config.hidden_size
+@@ -69,4 +60,8 @@
+     def forward(self, input_ids, attention_mask, pool_mask):
++        # v14-H6: input_ids는 CPU에 있음. CPU 표에서 조회해 GPU로 보내고 inputs_embeds + per_layer_inputs로 넘김
++        dev = attention_mask.device
++        ie, pl = lookup(*self.tables, input_ids.cpu(), self.keep, self.ple)
++        ie, pl = ie.to(dev, non_blocking=True), pl.to(dev, non_blocking=True)
+         with torch.autocast("cuda", dtype=self.amp_dtype, enabled=self.amp_dtype is not None):
+-            out = self.trunk(input_ids=input_ids, attention_mask=attention_mask,
++            out = self.trunk(inputs_embeds=ie, per_layer_inputs=pl, attention_mask=attention_mask,
+                              output_hidden_states=True, use_cache=False)
+@@ -82,16 +77,8 @@
+     import transformers
+-    from transformers import AutoConfig, AutoModel, AutoTokenizer
+-    transformers.logging.set_verbosity_error()  # 잘라낸 층에 대한 로드 경고를 숨깁니다.
++    from transformers import AutoTokenizer
++    transformers.logging.set_verbosity_error()
+     tok = AutoTokenizer.from_pretrained(base_dir, padding_side="right")
+-    if tok.pad_token is None:
+-        tok.pad_token = tok.eos_token
+-    mc = AutoConfig.from_pretrained(base_dir)
+-    check_backbone_config(mc)  # v12-H6: 8B인지 확인 (4B를 잘못 읽지 않게)
+-    n_layers_orig = mc.num_hidden_layers
+-    keep = min(CFG["keep_layers"], mc.num_hidden_layers)
+-    mc.num_hidden_layers, mc.use_cache = keep, False
+-    if getattr(mc, "layer_types", None) is not None:
+-        mc.layer_types = mc.layer_types[:keep]
++    assert tok.pad_token_id == CFG["pad_id"] and tok.bos_token_id == CFG["bos_id"], (tok.pad_token_id, tok.bos_token_id)
+     if device.type == "cuda":
+-        # T4(compute capability 7.5)는 bf16 연산이 에뮬레이션이라 느리므로 fp16을 씁니다.
++        # T4(compute capability 7.5)는 bf16 연산이 에뮬레이션이라 느리므로 fp16을 씁니다. RTX 3060(8.6)은 bf16
+         weights = torch.bfloat16 if torch.cuda.get_device_capability(0)[0] >= 8 else torch.float16
+@@ -100,10 +87,21 @@
+         weights, amp = torch.float32, None
+-    trunk = AutoModel.from_pretrained(base_dir, config=mc, dtype=weights)
++    # v14-H6: s2_feas.py 방식으로 앞 keep층과 잘린 PLE만 읽음 (gemma_trunk.py)
++    trunk, emb, emb_ple, info = load_trunk(base_dir, CFG["keep_layers"], weights)
++    keep, ple = info["keep"], info["hidden_size_per_layer_input"]
+     trunk.norm = nn.Identity()  # 마지막 정규화는 쓰지 않고 은닉 상태를 그대로 사용
++    for t in (emb, emb_ple):
++        t.requires_grad_(False)
++        t.eval()
++    torch.manual_seed(CFG["seed"])  # v14-H6: LoRA A·헤드 초기화 난수 고정 (v9에는 없음, 재현용)
+     n_lora = add_lora(trunk)
+     depths = [d for d in CFG["depths"] if d <= keep]
+-    model = StyleClassifier(trunk, depths, K, amp).to(device)
++    model = StyleClassifier(trunk, depths, K, amp, emb, emb_ple, keep, ple).to(device)
+     trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+     print(f"LoRA 층 {n_lora}개, 학습 파라미터 {trainable:,}개, 깊이 {depths}")
+-    print(f"T2 백본 config: hidden_size {mc.hidden_size} / num_hidden_layers {n_layers_orig} / 남긴 층 {keep} / LoRA 층 {n_lora}")
++    info.update(n_lora=n_lora, n_trainable=trainable, attn=trunk.config._attn_implementation)
++    check_backbone_config(info)
++    gpu_w = sum(p.numel() * p.element_size() for p in model.parameters()) / 2**30
++    cpu_w = sum(p.numel() * p.element_size() for t in (emb, emb_ple) for p in t.parameters()) / 2**30
++    print(f"가중치: {device} {gpu_w:.2f}GiB (몸통 + LoRA + 헤드), CPU 임베딩 두 표 {cpu_w:.2f}GiB ({emb.weight.dtype})"
++          + (f" | GPU 할당 {torch.cuda.memory_allocated() / 2**30:.2f}GiB" if device.type == "cuda" else ""), flush=True)
+     set_grad_ckpt(model, CFG["lora_grad_ckpt"])
+@@ -112,6 +110,14 @@
+ 
+-def check_backbone_config(mc):
+-    """v12-H6: 읽은 백본이 Qwen3-8B-Base(hidden 4096, 36층)인지 확인합니다. CPU 점검(작은 가짜 모델)에서만 이 함수를 바꿔 끕니다."""
+-    assert mc.hidden_size == 4096 and mc.num_hidden_layers == 36, (
+-        f"8B가 아닙니다: hidden_size {mc.hidden_size}, num_hidden_layers {mc.num_hidden_layers}")
++def check_backbone_config(info):
++    """v14-H6 T2: 읽은 백본이 Gemma-4-E4B 앞 18층인지 확인합니다. CPU 점검은 h6_expect를 작은 모델 값으로 바꿉니다."""
++    ex = CFG["h6_expect"]
++    got = dict(model_type=info["model_type"], hidden_size=info["hidden_size"], num_hidden_layers=info["num_hidden_layers"],
++               hidden_size_per_layer_input=info["hidden_size_per_layer_input"], keep=info["keep"],
++               last_layer_type=info["last_layer_type"], n_lora=info["n_lora"], n_trainable=info["n_trainable"])
++    print(f"T2 백본 config: model_type {got['model_type']} / hidden {got['hidden_size']} / 원래 층 {got['num_hidden_layers']} / "
++          f"PLE {got['hidden_size_per_layer_input']} / 남긴 층 {got['keep']} / 마지막 층 {got['last_layer_type']} / LoRA 층 {got['n_lora']} / "
++          f"학습 파라미터 {got['n_trainable']:,} / 누락 키 {len(info['missing'])}·남는 키 {len(info['unexpected'])} "
++          f"(읽은 텐서 {info['n_loaded']}, 건너뛴 텐서 {info['n_skipped']}) | 기대 {ex}", flush=True)
++    assert got == ex, f"T2 실패: {got} != {ex}"
++    assert not info["missing"] and not info["unexpected"], (info["missing"][:5], info["unexpected"][:5])
+ 
+@@ -119,3 +125,3 @@
+ def set_grad_ckpt(model, on):
+-    """v12-H6: gradient checkpointing 켜기/끄기 (P3)."""
++    """gradient checkpointing 켜기/끄기."""
+     if on:
+@@ -128,3 +134,3 @@
+ def lora_b_grad_norm(model):
+-    """v12-H6: LoRA B 행렬 기울기의 전체 L2 노름. 0보다 커야 LoRA까지 기울기가 흐르는 것입니다."""
++    """LoRA B 행렬 기울기의 전체 L2 노름. 0보다 커야 LoRA까지 기울기가 흐르는 것입니다."""
+     sq = [m.B.weight.grad.float().norm() ** 2 for m in model.modules()
+@@ -135,3 +141,3 @@
+ def batch_order_hash(batches):
+-    """v12-H4: 배치 순서(배치 경계 포함)의 md5 앞 12자리. 시드가 실제로 바뀌었는지 로그로 확인할 때 씁니다."""
++    """배치 순서(배치 경계 포함)의 md5 앞 12자리. 시드가 실제로 바뀌었는지 로그로 확인할 때 씁니다."""
+     import hashlib
+@@ -161,20 +167,31 @@
+ ECHO_SEP = "\n\n"
+-
+-
+-def tokenize_all(tok, texts, chunk=10000):
++TOK_STATS = {}  # v14-H6: T5·T7 (잘린 지문 수, BOS 첫 토큰)
++
++
++def tokenize_all(tok, texts, chunk=10000, tag=None):
+     """토큰 id 배열(int32) 목록과, 풀링을 시작할 위치(echo면 두 번째 사본의 시작, 아니면 0)를 돌려줍니다.
+-    v9: 풀 전체(약 23만 개)를 다루므로 나눠서 토크나이즈하고 int32 배열로 보관합니다(값은 v8과 같음)."""
++    v14-H6: 맨 앞에 BOS 하나를 붙입니다. 사본마다 max_len으로 자르고, 잘린 지문 수를 셉니다(T5)."""
+     texts = list(texts)
+     sep = tok(ECHO_SEP, add_special_tokens=False)["input_ids"] if CFG["echo_input"] else []
+-    out, starts = [], []
++    bos = [CFG["bos_id"]]
++    out, starts, n_trunc = [], [], 0
+     for i in range(0, len(texts), chunk):
+-        enc = tok(texts[i:i + chunk], truncation=True, max_length=CFG["max_len"], add_special_tokens=False)["input_ids"]
++        enc = tok(texts[i:i + chunk], add_special_tokens=False)["input_ids"]
+         for ids in enc:
+-            ids = ids if ids else [tok.pad_token_id]
++            n_trunc += len(ids) > CFG["max_len"]
++            ids = ids[:CFG["max_len"]]
++            ids = ids if ids else [CFG["pad_id"]]
+             if CFG["echo_input"]:
+-                out.append(np.asarray(ids + sep + ids, dtype=np.int32))
+-                starts.append(len(ids) + len(sep))
++                out.append(np.asarray(bos + ids + sep + ids, dtype=np.int32))
++                starts.append(len(bos) + len(ids) + len(sep))
+             else:
+-                out.append(np.asarray(ids, dtype=np.int32))
+-                starts.append(0)
++                out.append(np.asarray(bos + ids, dtype=np.int32))
++                starts.append(len(bos))
++    bos_ok = all(s[0] == CFG["bos_id"] for s in out)
++    if tag is not None:
++        TOK_STATS[tag] = dict(rows=len(texts), truncated=int(n_trunc), bos_first=bool(bos_ok), max_tokens=int(max(map(len, out))),
++                              sep=list(sep))
++        print(f"[tok] {tag}: {len(texts):,}행 | {CFG['max_len']}토큰 넘어 잘린 지문 {n_trunc}개 ({n_trunc / max(1, len(texts)):.4%}) | "
++              f"BOS가 모든 입력의 첫 토큰 {bos_ok} | echo 뒤 최대 {max(map(len, out))}토큰 | 구분 토큰 {list(sep)}", flush=True)
++    assert bos_ok
+     return out, np.array(starts, dtype=int)
+@@ -192,3 +209,6 @@
+         pool[row, starts[i]:len(s)] = 1
+-    return ids.to(device), mask.to(device), pool.to(device)
++    return ids, mask.to(device), pool.to(device)  # v14-H6: ids는 CPU에 둠 (CPU 임베딩 조회)
++
++
++RUN_STATS = {}  # v14-H6: 단계별 스텝·시간·건너뜀 (times 파일)
+ 
+@@ -196,4 +216,4 @@
+ def train_stage(model, tok, device, texts, labels, epochs, lr, budget_h, name, weights=None, ckpt_path=None, eval_fn=None):
+-    """weights: 행마다 손실 가중치(None이면 모두 1). ckpt_path: 주면 CFG["stage1_ckpt_min"]분마다 저장하고, 파일이 있으면 이어 합니다(v9).
+-    v12-H6: 끝까지 돌면 True, 시간 예산에 닿으면 False. 체크포인트를 쓰면 예산에 닿을 때 갱신 경계에서 그 자리를 저장합니다.
++    """weights: 행마다 손실 가중치(None이면 모두 1). ckpt_path: 주면 CFG["stage1_ckpt_min"]분마다 저장하고, 파일이 있으면 이어 합니다.
++    끝까지 돌면 True, 시간 예산에 닿으면 False. 체크포인트를 쓰면 예산에 닿을 때 갱신 경계에서 그 자리를 저장합니다.
+     eval_fn(step, n_steps): 전체 스텝의 1/CFG["lora_stage1_eval_points"]마다 부릅니다."""
+@@ -204,3 +224,3 @@
+                                {"params": head_params, "lr": lr * CFG["head_lr_mult"]}], weight_decay=0.01)
+-    ids_list, starts = tokenize_all(tok, texts)
++    ids_list, starts = tokenize_all(tok, texts, tag=name)
+     lengths = np.array([len(s) for s in ids_list])
+@@ -208,2 +228,3 @@
+     n_steps = epochs * math.ceil(math.ceil(len(texts) / CFG["batch_size"]) / accum)  # 가중치 갱신 횟수
++    n_micro = epochs * math.ceil(len(texts) / CFG["batch_size"])
+     warmup = max(1, n_steps // 20)
+@@ -218,3 +239,3 @@
+     start, step, skipped, running = time.time(), 0, 0, 0.0
+-    resume_epoch, resume_bi = 0, 0
++    resume_epoch, resume_bi, step0 = 0, 0, 0
+     use_ckpt = ckpt_path is not None and CFG["stage1_ckpt_min"] > 0
+@@ -225,3 +246,3 @@
+         assert (ck.get("batch_size", CFG["batch_size"]), ck.get("grad_accum", accum)) == (CFG["batch_size"], accum), (
+-            f"체크포인트의 배치 설정 {ck.get('batch_size')} x {ck.get('grad_accum')}이 지금 {CFG['batch_size']} x {accum}과 다릅니다.")  # v12-H6
++            f"체크포인트의 배치 설정 {ck.get('batch_size')} x {ck.get('grad_accum')}이 지금 {CFG['batch_size']} x {accum}과 다릅니다.")
+         missing = model.load_state_dict(ck["state"], strict=False)
+@@ -230,3 +251,3 @@
+         sched.load_state_dict(ck["sched"])
+-        if ck["scaler"] and scaler.is_enabled():  # bf16(L4, A100)에서는 스케일러를 쓰지 않아 상태가 비어 있음. GPU 종류가 바뀌어도 이어 할 수 있게 함
++        if ck["scaler"] and scaler.is_enabled():  # bf16에서는 스케일러를 쓰지 않아 상태가 비어 있음
+             scaler.load_state_dict(ck["scaler"])
+@@ -234,2 +255,3 @@
+         step, skipped, running = ck["step"], ck["skipped"], ck["running"]
++        step0 = step
+         print(f"[{name}] 체크포인트에서 이어 하기: {step}/{n_steps} 스텝 (epoch {resume_epoch}, 마이크로 배치 {resume_bi}부터), "
+@@ -238,6 +260,7 @@
+     log_every = max(1, n_steps // (50 if use_ckpt else 10))
+-    eval_every = n_steps // CFG["lora_stage1_eval_points"] if eval_fn is not None and CFG["lora_stage1_eval_points"] > 0 else 0  # v12-H6
+-    grad_printed = False  # v12-H6: 첫 갱신의 LoRA B grad norm을 한 번 출력
+-
+-    def save_ckpt(epoch, next_bi):  # v12-H6: 주기 저장과 예산 도달 저장이 함께 씀 (v9 코드와 같은 내용 + 배치 설정)
++    eval_every = n_steps // CFG["lora_stage1_eval_points"] if eval_fn is not None and CFG["lora_stage1_eval_points"] > 0 else 0
++    grad_printed = False  # 첫 갱신의 LoRA B grad norm을 한 번 출력
++    eval_sec = 0.0
++
++    def save_ckpt(epoch, next_bi):  # 주기 저장과 예산 도달 저장이 함께 씀
+         torch.save({"state": trainable_state(model), "optim": optim.state_dict(), "sched": sched.state_dict(),
+@@ -248,4 +271,10 @@
+         print(f"[{name}] 체크포인트 저장: {step}/{n_steps} 스텝 | {(time.time() - start) / 60:.1f}분", flush=True)
++
++    def record(done):  # v14-H6
++        RUN_STATS[name] = dict(step=step, n_steps=n_steps, rows=len(texts), skipped=skipped, n_micro=n_micro, done=done,
++                               minutes=round((time.time() - start) / 60, 2), eval_minutes=round(eval_sec / 60, 2), resumed_from=step0,
++                               batch_size=CFG["batch_size"], grad_accum=accum, grad_ckpt=CFG["lora_grad_ckpt"],
++                               s_per_step=round((time.time() - start - eval_sec) / max(1, step - step0), 4))
+     batch_seed = CFG["seed"]
+-    if name.startswith("stage2"):  # v12-H4: Stage 2의 배치 순서와 dropout 난수는 lora_stage2_seed로 정함
++    if name.startswith("stage2"):  # Stage 2의 배치 순서와 dropout 난수는 lora_stage2_seed로 정함
+         batch_seed = CFG["lora_stage2_seed"]
+@@ -264,3 +293,3 @@
+             if time.time() - start > budget_h * 3600 and (not use_ckpt or bi % accum == 0):
+-                # v12-H6: 체크포인트를 쓰면 가중치 갱신 경계(누적 시작)에서만 멈추고, 이 자리를 저장해 이어 하기가 여기서 시작하게 함
++                # 체크포인트를 쓰면 가중치 갱신 경계(누적 시작)에서만 멈추고, 이 자리를 저장해 이어 하기가 여기서 시작하게 함
+                 print(f"[{name}] 시간 예산 도달, {step}/{n_steps} 스텝에서 중단")
+@@ -268,8 +297,9 @@
+                     save_ckpt(epoch, bi)
++                record(False)
+                 model.eval()
+                 return False
+-            ids, mask, pool = collate(ids_list, starts, batch, tok.pad_token_id, device)
++            ids, mask, pool = collate(ids_list, starts, batch, CFG["pad_id"], device)
+             if weights is None:
+                 loss = F.cross_entropy(model(ids, mask, pool), labels[batch].to(device), label_smoothing=0.05)
+-            else:  # v9: 가중치 평균이 1이므로 배치 크기로만 나눕니다(가중치 합으로 다시 나누지 않음).
++            else:  # 가중치 평균이 1이므로 배치 크기로만 나눕니다(가중치 합으로 다시 나누지 않음).
+                 per_row = F.cross_entropy(model(ids, mask, pool), labels[batch].to(device), label_smoothing=0.05, reduction="none")
+@@ -281,2 +311,6 @@
+                 skipped += 1  # 이 마이크로 배치만 빼고 누적을 이어갑니다.
++                if name == "stage1" and skipped > CFG["stage1_skip_max"] * n_micro:  # v14-H6 T4
++                    record(False)
++                    raise RuntimeError(f"T4: 비정상 손실로 건너뛴 마이크로 배치 {skipped}개가 Stage 1 전체 {n_micro}개의 "
++                                       f"{CFG['stage1_skip_max']:.0%}를 넘었습니다.")
+             if (bi + 1) % accum and bi + 1 < len(batches):
+@@ -284,7 +318,8 @@
+             scaler.unscale_(optim)
+-            if not grad_printed:  # v12-H6
++            if not grad_printed:
+                 grad_printed = True
+-                print(f"[{name}] 첫 갱신 LoRA B grad norm {lora_b_grad_norm(model):.3e} (0보다 커야 함) | "
++                print(f"[{name}] T7 첫 갱신 LoRA B grad norm {lora_b_grad_norm(model):.3e} (0보다 커야 함) | "
+                       f"gradient checkpointing {bool(getattr(model.trunk, 'is_gradient_checkpointing', False))} | "
+-                      f"마이크로 배치 {CFG['batch_size']} x 누적 {accum}", flush=True)
++                      f"마이크로 배치 {CFG['batch_size']} x 누적 {accum} | 어텐션 {model.trunk.config._attn_implementation} | "
++                      f"패딩 id {CFG['pad_id']}", flush=True)
+             torch.nn.utils.clip_grad_norm_(params, 1.0)
+@@ -296,5 +331,7 @@
+             if step % log_every == 0:
+-                print(f"[{name}] {step}/{n_steps} loss {running:.3f} | {(time.time() - start) / 60:.1f}분", flush=True)
+-            if eval_every and step % eval_every == 0 and step // eval_every <= CFG["lora_stage1_eval_points"]:  # v12-H6
++                print(f"[{name}] {step}/{n_steps} loss {running:.3f} | 건너뜀 {skipped} | {(time.time() - start) / 60:.1f}분", flush=True)
++            if eval_every and step % eval_every == 0 and step // eval_every <= CFG["lora_stage1_eval_points"]:
++                te = time.time()
+                 eval_fn(step, n_steps)
++                eval_sec += time.time() - te
+                 model.train()
+@@ -305,2 +342,3 @@
+     print(f"[{name}] 완료: {step}스텝, 비정상 손실로 건너뜀 {skipped}회, {(time.time() - start) / 60:.1f}분")
++    record(True)
+     model.eval()
+@@ -316,3 +354,3 @@
+     for batch in make_batches(lengths, CFG["batch_size"] * 2, False):
+-        ids, mask, pool = collate(ids_list, starts, batch, tok.pad_token_id, device)
++        ids, mask, pool = collate(ids_list, starts, batch, CFG["pad_id"], device)
+         out[batch] = model(ids, mask, pool).float().cpu().numpy()
+@@ -330,5 +368,2 @@
+ 
+-# v9: v4 가중치(ntl_lora_fold*.pt)와 섞이지 않도록 이름을 바꿈
+-# v12-H4: fold·full·OOF 파일 이름에 lora_file_tag를 씀(기본 "v9"). Stage 1은 v9 파일 이름 그대로
+-# v12-H6: Stage 1·체크포인트 파일 이름에도 태그를 씀. fold별 OOF 조각, 전체 학습 모델의 테스트 로짓, 탐침 결과, Stage 1 검증 점 파일을 더함
+ FOLD_FILES = [f"ntl_lora_{CFG['lora_file_tag']}_fold{k}.pt" for k in range(CFG["n_folds"])]
+@@ -342,2 +377,3 @@
+ STAGE1_VAL_FILE = f"ntl_lora_{CFG['lora_file_tag']}_stage1_val.jsonl"
++TIMES_FILE = f"ntl_lora_{CFG['lora_file_tag']}_times_{ARGS.stage}.json"  # v14-H6
+ 
+@@ -357,4 +393,9 @@
+ def in_subset(k):
+-    """v12-H6: fold k(0~4 또는 "full")를 이 실행에서 학습하는지. lora_fold_subset이 None이면 전부."""
++    """fold k(0~4 또는 "full")를 이 실행에서 학습하는지. lora_fold_subset이 None이면 전부."""
+     return CFG["lora_fold_subset"] is None or k in CFG["lora_fold_subset"]
++
++
++def stage2_rows(a):
++    """v14-H6: CPU 점검에서만 Stage 2 학습 행을 앞 h6_smoke_limit개로 자름."""
++    return a if CFG["h6_smoke_limit"] is None else a[:CFG["h6_smoke_limit"]]
+ 
+@@ -363,5 +404,5 @@
+     """Stage 1 가중치에서 시작해 fold마다 Stage 2를 학습하고, OOF 로짓과 fold 평균 테스트 로짓을 돌려줍니다.
+-    v12-H6: lora_fold_subset에 든 fold만 학습하고, fold마다 OOF 조각 파일을 저장합니다."""
++    lora_fold_subset에 든 fold만 학습하고, fold마다 OOF 조각 파일을 저장합니다."""
+     stage1_state = {k: v.clone() for k, v in trainable_state(model).items()}
+-    if CFG["lora_fold_subset"] is None:  # v12-H6: 부분 실행은 Stage 1 파일이 입력에 있으므로 다시 쓰지 않음 (프로세스 두 개가 같은 파일을 쓰지 않게)
++    if CFG["lora_fold_subset"] is None:
+         torch.save({"state": stage1_state, "cfg": CFG, "labels": LABELS}, WORK_DIR / STAGE1_FILE)
+@@ -374,3 +415,3 @@
+             continue
+-        if (WORK_DIR / FOLD_FILES[k]).exists():  # v9: 이어 하기. 이 실행 폴더에 이미 저장된 fold는 다시 학습하지 않음
++        if (WORK_DIR / FOLD_FILES[k]).exists():  # 이어 하기. 이 실행 폴더에 이미 저장된 fold는 다시 학습하지 않음
+             print(f"fold {k}: 저장된 가중치 {WORK_DIR / FOLD_FILES[k]}를 사용합니다.")
+@@ -379,21 +420,15 @@
+             model.load_state_dict(stage1_state, strict=False)
++            a = stage2_rows(a)
+             train_stage(model, tok, device, train.text.values[a].tolist(), y[a],
+                         CFG["stage2_epochs"], CFG["stage2_lr"], CFG["stage2_budget_h"], f"stage2-fold{k}")
++            assert RUN_STATS[f"stage2-fold{k}"]["done"], f"stage2-fold{k}가 시간 예산 {CFG['stage2_budget_h']}시간 안에 끝나지 않았습니다."
+             torch.save({"state": trainable_state(model), "cfg": CFG, "labels": LABELS}, WORK_DIR / FOLD_FILES[k])
++        t = time.time()
+         oof[b] = predict_logits(model, tok, device, train.text.values[b])
+         tests.append(predict_logits(model, tok, device, test.text.values))
++        RUN_STATS.setdefault("predict", {})[f"fold{k}"] = round((time.time() - t) / 60, 2)
+         np.savez(WORK_DIR / OOF_PIECE_FILES[k], oof=oof[b], idx=b, fold=k, y=y[b], ids=train.id.astype(str).values[b].astype("U"),
+-                 test=tests[-1], test_ids=test.id.astype(str).values.astype("U"))  # v12-H6: fold별 OOF 조각
+-        print(f"fold {k}: LoRA BA {balanced_accuracy_score(y[b], oof[b].argmax(1)):.4f} | 조각 {OOF_PIECE_FILES[k]} | {elapsed()}")
++                 test=tests[-1], test_ids=test.id.astype(str).values.astype("U"))  # fold별 OOF 조각
++        print(f"fold {k}: LoRA BA {balanced_accuracy_score(y[b], oof[b].argmax(1)):.4f} | 조각 {OOF_PIECE_FILES[k]} | {elapsed()}", flush=True)
+     return oof, (np.mean(tests, axis=0) if tests else None)
+-
+-
+-def cv_from_saved(model, tok, device, paths):
+-    """저장된 fold 가중치로 OOF와 테스트 로짓만 계산합니다 (재학습 없음)."""
+-    oof, tests = np.zeros((len(train), K), dtype=np.float32), []
+-    for k, ((_, b), p) in enumerate(zip(cv_folds, paths)):
+-        load_lora(model, p)
+-        oof[b] = predict_logits(model, tok, device, train.text.values[b])
+-        tests.append(predict_logits(model, tok, device, test.text.values))
+-    return oof, np.mean(tests, axis=0)
+ 
+@@ -402,5 +437,3 @@
+     """train 전체로 Stage 2를 학습한 모델의 테스트 로짓. 저장된 FULL_FILE이 있으면 불러오기만 합니다."""
+-    saved = find_optional(FULL_FILE)
+-    if saved is None and (WORK_DIR / FULL_FILE).exists():  # v9: 이어 하기. 이 실행 폴더에 이미 저장된 전체 학습 가중치도 다시 학습하지 않음
+-        saved = WORK_DIR / FULL_FILE
++    saved = WORK_DIR / FULL_FILE if (WORK_DIR / FULL_FILE).exists() else None  # 이어 하기
+     if saved is not None:
+@@ -409,8 +442,9 @@
+     else:
+-        # v9: fold 가중치를 입력 데이터셋에서 읽은 실행(cv_from_saved)에서는 Stage 1 가중치가 실행 폴더가 아니라 입력에 있음
+-        stage1_path = WORK_DIR / STAGE1_FILE if (WORK_DIR / STAGE1_FILE).exists() else find_optional(STAGE1_FILE)
++        stage1_path = stage1_source()
+         assert stage1_path is not None, f"{STAGE1_FILE}가 없어 전체 학습 모델을 만들 수 없습니다."
+         load_lora(model, stage1_path)
+-        train_stage(model, tok, device, train.text.tolist(), y,
++        a = stage2_rows(np.arange(len(train)))
++        train_stage(model, tok, device, train.text.values[a].tolist(), y[a],
+                     CFG["stage2_epochs"], CFG["stage2_lr"], CFG["stage2_budget_h"], "stage2-full")
++        assert RUN_STATS["stage2-full"]["done"], "stage2-full이 시간 예산 안에 끝나지 않았습니다."
+         torch.save({"state": trainable_state(model), "cfg": CFG, "labels": LABELS}, WORK_DIR / FULL_FILE)
+@@ -420,3 +454,3 @@
+ def lora_stage1_pool():
+-    """v9: Stage 1 데이터와 행 가중치. lora_pool_mode="full"이면 풀 전체, "sample"이면 v8까지와 같은 추출."""
++    """Stage 1 데이터와 행 가중치. lora_pool_mode="full"이면 풀 전체, "sample"이면 v8까지와 같은 추출."""
+     if pool is None:
+@@ -436,2 +470,14 @@
+     counts = np.bincount(yl, minlength=K)
++    print(f"T3 Stage 1 데이터 ({CFG['lora_pool_mode']}): {len(lp):,}행 | 라벨별 최소 {counts.min():,} / 최대 {counts.max():,} | "
++          + ", ".join(f"{LABELS[k]} {c:,}" for k, c in enumerate(counts)), flush=True)
++    if CFG["h6_expect_stage1_rows"] is not None:
++        assert len(lp) == CFG["h6_expect_stage1_rows"], f"T3: Stage 1 행 {len(lp)} != {CFG['h6_expect_stage1_rows']}"
++    import hashlib  # v14-H6: Stage 1 표본 지문 md5 (v12-H6 표본 파일과 비교용)
++    np.savez(WORK_DIR / f"ntl_lora_{CFG['lora_file_tag']}_stage1_rows.npz",
++             md5=np.array([hashlib.md5(t.encode()).hexdigest() for t in lp.text], dtype="U32"), label=yl)
++    if CFG["h6_smoke_limit"] is not None:  # CPU 점검 전용
++        lp = lp.sample(n=min(len(lp), CFG["h6_smoke_limit"]), random_state=0).reset_index(drop=True)
++        yl = lp.model.map(L2I).values
++        counts = np.bincount(yl, minlength=K)
++        print(f"(smoke) Stage 1 데이터를 {len(lp)}행으로 자름")
+     w = None
+@@ -442,4 +488,2 @@
+               f"라벨별 가중치 합 {sums.min():,.1f} ~ {sums.max():,.1f}")
+-    print(f"Stage 1 데이터 ({CFG['lora_pool_mode']}): {len(lp):,}행 | 라벨별 최소 {counts.min():,} / 최대 {counts.max():,} | "
+-          + ", ".join(f"{LABELS[k]} {c:,}" for k, c in enumerate(counts)))
+     return lp, w
+@@ -447,5 +491,6 @@
+ 
+-# ---- v12-H6: 메모리 탐침 (설계 3.3절) ----
+-PROBE_CANDIDATES = [("P1", 2, 4, False), ("P2", 1, 8, False), ("P3", 4, 2, True)]  # (이름, 마이크로 배치, 누적, checkpointing). 실효 배치 8
+-PROBE_MAX_GIB, PROBE_TIE, PROBE_MAX_STAGE1_H = 14.0, 0.05, 10.0
++# ---- 메모리 탐침 (설계 3.3절) ----
++# v14-H6: 후보 네 개(실효 배치 8), 최대 메모리 10.0GiB 이하, 예상 Stage 1 3.0시간 넘으면 멈춤
++PROBE_CANDIDATES = [("P1", 2, 4, False), ("P2", 4, 2, True), ("P3", 1, 8, False), ("P4", 8, 1, True)]  # (이름, 마이크로 배치, 누적, checkpointing)
++PROBE_MAX_GIB, PROBE_TIE, PROBE_MAX_STAGE1_H = 10.0, 0.05, 3.0
+ 
+@@ -453,3 +498,3 @@
+ def find_saved(name):
+-    """v12-H6: 입력(이전 커널 출력 포함)이나 실행 폴더에 있는 파일."""
++    """입력이나 실행 폴더에 있는 파일."""
+     p = find_optional(name)
+@@ -458,2 +503,17 @@
+ 
++def stage1_source():
++    """v14-H6: Stage 1 가중치 경로. H6s는 lora_stage1_src(out/v14/H6/run의 파일)를 씀."""
++    if CFG["lora_stage1_src"]:
++        p = Path(CFG["lora_stage1_src"])
++        return p if p.is_absolute() else ROOT / p
++    return WORK_DIR / STAGE1_FILE if (WORK_DIR / STAGE1_FILE).exists() else None
++
++
++def probe_source():
++    if CFG["lora_probe_src"]:
++        p = Path(CFG["lora_probe_src"])
++        return p if p.is_absolute() else ROOT / p
++    return WORK_DIR / PROBE_FILE if (WORK_DIR / PROBE_FILE).exists() else None
++
++
+ def stage1_n_steps(n_rows, batch_size, accum):
+@@ -463,4 +523,4 @@
+ def choose_probe_config(results, n_rows):
+-    """3.3절 규칙: OOM 없고 최대 메모리 14.0GiB 이하인 후보 중 s/스텝이 가장 작은 것. 5% 안 동률이면 P1 → P2 → P3.
+-    예상 Stage 1 시간(s/스텝 x 스텝 수)이 10.0시간을 넘거나 맞는 후보가 없으면 (None, 사유)."""
++    """3.3절 규칙: OOM 없고 최대 메모리 10.0GiB 이하인 후보 중 s/스텝이 가장 작은 것. 5% 안 동률이면 P1 → P2 → P3 → P4.
++    예상 Stage 1 시간(s/스텝 x 스텝 수)이 3.0시간을 넘거나 맞는 후보가 없으면 (None, 사유)."""
+     ok = [r for r in results if not r["oom"] and r["peak_gib"] is not None and r["peak_gib"] <= PROBE_MAX_GIB
+@@ -468,5 +528,5 @@
+     if not ok:
+-        return None, f"후보 셋 모두 OOM이거나 최대 메모리 {PROBE_MAX_GIB}GiB 초과"
++        return None, f"후보 모두 OOM이거나 최대 메모리 {PROBE_MAX_GIB}GiB 초과"
+     best = min(r["s_per_step"] for r in ok)
+-    pick = [r for r in ok if r["s_per_step"] <= best * (1 + PROBE_TIE)][0]  # results는 P1, P2, P3 순서
++    pick = [r for r in ok if r["s_per_step"] <= best * (1 + PROBE_TIE)][0]  # results는 P1, P2, P3, P4 순서
+     est_h = pick["s_per_step"] * stage1_n_steps(n_rows, pick["batch_size"], pick["grad_accum"]) / 3600
+@@ -484,3 +544,5 @@
+ def probe_peak_gib(name, device):
+-    """후보 name의 지금까지 최대 메모리(GiB). CPU 점검에서는 이 함수를 가짜 값으로 바꿉니다."""
++    """후보 name의 지금까지 최대 메모리(GiB). CPU 점검에서는 h6_fake_probe의 가짜 값을 씁니다."""
++    if CFG["h6_fake_probe"] is not None:
++        return float(CFG["h6_fake_probe"][name])
+     return torch.cuda.max_memory_allocated() / 2**30 if device.type == "cuda" else 0.0
+@@ -494,2 +556,4 @@
+ def _probe_one(model, tok, device, ids_list, starts, lengths, labels_t, w_t, name, bs, accum, r):
++    if CFG["h6_fake_oom"] and name in CFG["h6_fake_oom"]:  # CPU 점검 전용
++        raise torch.cuda.OutOfMemoryError(f"(가짜) {name} OOM")
+     params = [p for p in model.parameters() if p.requires_grad]
+@@ -502,3 +566,3 @@
+     def micro(batch):
+-        ids, mask, pool = collate(ids_list, starts, batch, tok.pad_token_id, device)
++        ids, mask, pool = collate(ids_list, starts, batch, CFG["pad_id"], device)
+         per_row = F.cross_entropy(model(ids, mask, pool), labels_t[batch].to(device), label_smoothing=0.05, reduction="none")
+@@ -532,2 +596,4 @@
+     r["s_per_step"] = float(np.mean(times[3:]))  # 앞 3번은 시간에서 뺌
++    if CFG["h6_fake_s_per_step"] is not None and name in CFG["h6_fake_s_per_step"]:  # CPU 점검 전용
++        r["s_per_step"] = float(CFG["h6_fake_s_per_step"][name])
+     r["peak_all_gib"] = probe_peak_gib(name, device)
+@@ -542,3 +608,3 @@
+     rng_cuda = torch.cuda.get_rng_state_all() if device.type == "cuda" else None
+-    ids_list, starts = tokenize_all(tok, texts)
++    ids_list, starts = tokenize_all(tok, texts, tag="probe")
+     lengths = np.array([len(s) for s in ids_list])
+@@ -575,4 +641,6 @@
+     out = dict(candidates=results, chosen=pick["name"] if pick else None, reason=reason, n_rows=len(texts),
+-               rule=f"OOM 없고 최대 메모리 <= {PROBE_MAX_GIB}GiB 중 s/스텝 최소, {PROBE_TIE:.0%} 안 동률이면 P1 > P2 > P3, "
+-                    f"예상 Stage 1 > {PROBE_MAX_STAGE1_H}시간이면 멈춤", minutes=(time.time() - t0) / 60)
++               rule=f"OOM 없고 최대 메모리 <= {PROBE_MAX_GIB}GiB 중 s/스텝 최소, {PROBE_TIE:.0%} 안 동률이면 P1 > P2 > P3 > P4, "
++                    f"예상 Stage 1 > {PROBE_MAX_STAGE1_H}시간이면 멈춤", minutes=(time.time() - t0) / 60,
++               gpu=torch.cuda.get_device_name(0) if device.type == "cuda" else str(device), mem_cap_gib=CFG["gpu_mem_cap_gib"],
++               fake=bool(CFG["h6_fake_probe"] or CFG["h6_fake_oom"] or CFG["h6_fake_s_per_step"]))
+     if pick:
+@@ -580,3 +648,3 @@
+         out.update(batch_size=pick["batch_size"], grad_accum=pick["grad_accum"], lora_grad_ckpt=pick["grad_ckpt"],
+-                   n_steps=n, est_stage1_h=pick["s_per_step"] * n / 3600)
++                   n_steps=n, est_stage1_h=pick["s_per_step"] * n / 3600, s_per_step=pick["s_per_step"], peak_gib=pick["peak_gib"])
+         CFG.update(batch_size=pick["batch_size"], grad_accum=pick["grad_accum"])
+@@ -585,3 +653,3 @@
+               f"checkpointing {pick['grad_ckpt']} | {pick['s_per_step']:.3f} s/스텝 x {n}스텝 = 예상 Stage 1 {out['est_stage1_h']:.2f}시간 "
+-              f"| 탐침 {out['minutes']:.1f}분", flush=True)
++              f"| T8 고른 후보 최대 메모리 {pick['peak_gib']:.2f}GiB (≤ {PROBE_MAX_GIB}) | 탐침 {out['minutes']:.1f}분", flush=True)
+     else:
+@@ -595,3 +663,3 @@
+ def apply_probe(path, model):
+-    """K1 탐침이 고른 설정(probe.json)을 그대로 씁니다(이어 하기, Stage 2). 파일이 없거나 고른 것이 없으면 False."""
++    """탐침이 고른 설정(probe.json)을 그대로 씁니다(이어 하기, Stage 2). 파일이 없거나 고른 것이 없으면 False."""
+     if path is None:
+@@ -611,3 +679,3 @@
+ def run_stage1(model, tok, device, lora_pool, lora_w):
+-    """v12-H6: (이어 하기면 저장된 탐침 결과, 아니면 탐침) → Stage 1 → 끝까지 돌았을 때만 Stage 1 가중치 저장. 끝까지 돌면 True."""
++    """(이어 하기면 저장된 탐침 결과, 아니면 탐침) → Stage 1 → 끝까지 돌았을 때만 Stage 1 가중치 저장. 끝까지 돌면 True."""
+     texts, labels = lora_pool.text.tolist(), lora_pool.model.map(L2I).values
+@@ -623,3 +691,3 @@
+ 
+-    def stage1_val(step, n_steps):  # 3.7절: Stage 1 스텝의 10%마다 train fold 0(Stage 1에 쓰지 않은 지문) 검증 손실·BA
++    def stage1_val(step, n_steps):  # Stage 1 스텝의 10%마다 train fold 0(Stage 1에 쓰지 않은 지문) 검증 손실·BA
+         t = time.time()
+@@ -631,3 +699,4 @@
+         with open(WORK_DIR / STAGE1_VAL_FILE, "a") as f:
+-            f.write(json.dumps(dict(step=step, n_steps=n_steps, val_loss=loss, val_ba=ba, n_rows=len(val_idx))) + "\n")
++            f.write(json.dumps(dict(step=step, n_steps=n_steps, val_loss=loss, val_ba=ba, n_rows=len(val_idx),
++                                    minutes=round((time.time() - T0) / 60, 2))) + "\n")
+ 
+@@ -636,7 +705,11 @@
+     if device.type == "cuda":
+-        print(f"Stage 1 GPU 메모리 최대 사용량: {torch.cuda.max_memory_allocated() / 2**30:.1f}GB")
++        RUN_STATS["stage1_gpu_peak_gib"] = round(torch.cuda.max_memory_allocated() / 2**30, 3)
++        print(f"Stage 1 GPU 메모리 최대 사용량: {torch.cuda.max_memory_allocated() / 2**30:.2f}GiB")
+     if not done:
+         print(f"STAGE1 미완료: 시간 예산 {CFG['stage1_budget_h']}시간에 닿았습니다. 체크포인트 {WORK_DIR / STAGE1_CKPT}만 남기고 "
+-              f"Stage 1 가중치 파일은 쓰지 않습니다(이어 하기 커널로 마저 함).")
++              f"Stage 1 가중치 파일은 쓰지 않습니다(같은 명령으로 이어 함).")
+         return False
++    st = RUN_STATS["stage1"]
++    print(f"T4 Stage 1 스텝 {st['step']}/{st['n_steps']} | 비정상 손실로 건너뜀 {st['skipped']}/{st['n_micro']} "
++          f"({st['skipped'] / max(1, st['n_micro']):.4%}, 기준 < {CFG['stage1_skip_max']:.0%}) | 예산 미완료 없음", flush=True)
+     torch.save({"state": trainable_state(model), "cfg": CFG, "labels": LABELS}, WORK_DIR / STAGE1_FILE)
+@@ -647,3 +720,3 @@
+ def merge_lora_pieces(src_dir=None):
+-    """v12-H6: fold별 OOF 조각(과 전체 학습 모델의 테스트 로짓)을 합쳐 LORA_OOF_FILE(v9 OOF 파일과 같은 키)을 만듭니다."""
++    """fold별 OOF 조각(과 전체 학습 모델의 테스트 로짓)을 합쳐 LORA_OOF_FILE(v9 OOF 파일과 같은 키)을 만듭니다."""
+     src = Path(src_dir) if src_dir is not None else WORK_DIR
+@@ -660,2 +733,3 @@
+     assert (fold_of >= 0).all() and np.isfinite(oof).all()
++    assert (fold_of == FOLD_OF).all()  # v14-H6 T6
+     if CFG["lora_test"] == "full":
+@@ -671,2 +745,4 @@
+           + f" | 저장: {WORK_DIR / LORA_OOF_FILE}")
++    print(f"T6 OOF fold = oof_v4 fold {bool((fold_of == FOLD_OF).all())}, ids = oof_v10 ids "
++          f"{bool((train.id.astype(str).values == _v10['ids'].astype(str)).all())}, y = oof_v10 y {bool((y == _v10['y']).all())}", flush=True)
+     return oof, lora_test_m
+
+######## 셀 19: 원본 57줄, 사본 60줄, 더한 줄 53, 뺀 줄 50
+--- ipynb 셀 19
++++ train_h6.py 셀 19
+@@ -1,4 +1,4 @@
+-holdout_idx = cv_folds[0][1]  # v3(fold 0 홀드아웃)과 비교할 때 씁니다.
++holdout_idx = cv_folds[0][1]
+ lora_oof, lora_test = None, None
+-lora_stage_ok = True  # v12-H6: Stage 1이 끝나지 않았거나(예산) 탐침이 멈추면 False
++lora_stage_ok = True  # Stage 1이 끝나지 않았거나(예산) 탐침이 멈추면 False
+ base_dir = find_base_model()
+@@ -7,51 +7,54 @@
+ print(f"device={device}, base={base_dir}, LoRA 실행={run_lora}")
++assert run_lora, "GPU 또는 백본(NTL_BASE_MODEL)이 없습니다."  # v14-H6: 이 스크립트는 LoRA만 돌림
++if device.type == "cuda":  # v14-H6 T8: WSL은 GPU 메모리를 넘으면 시스템 메모리로 넘쳐 느려지므로 상한을 걸어 진짜 OOM이 나게 함
++    total = torch.cuda.get_device_properties(0).total_memory
++    torch.cuda.set_per_process_memory_fraction(CFG["gpu_mem_cap_gib"] * 2**30 / total, 0)
++    print(f"T8 GPU {torch.cuda.get_device_name(0)} 전체 {total / 2**30:.2f}GiB, 메모리 상한 {CFG['gpu_mem_cap_gib']}GiB 설정 "
++          f"(fraction {CFG['gpu_mem_cap_gib'] * 2**30 / total:.4f})", flush=True)
+ 
+-if run_lora:
+-    model, tok = build_classifier(base_dir, device)
+-    saved = [find_optional(f) for f in FOLD_FILES]
+-    if all(p is not None for p in saved):
+-        print("저장된 fold 가중치를 사용합니다:", [str(p) for p in saved])
+-        lora_oof, lora_test = cv_from_saved(model, tok, device, saved)
+-    else:
+-        stage1_saved = find_optional(STAGE1_FILE)
+-        if stage1_saved is None and (WORK_DIR / STAGE1_FILE).exists():
+-            stage1_saved = WORK_DIR / STAGE1_FILE
+-        if stage1_saved is not None:
+-            print("저장된 Stage 1 가중치를 사용합니다:", stage1_saved)
+-            load_lora(model, stage1_saved)
+-            apply_probe(find_saved(PROBE_FILE), model)  # v12-H6: K1 탐침이 고른 배치 설정을 Stage 2에도 씀
+-        else:
+-            lora_pool, lora_w = lora_stage1_pool()
+-            if lora_pool is not None:
+-                lora_stage_ok = run_stage1(model, tok, device, lora_pool, lora_w)  # v12-H6: 탐침 → Stage 1 → 다 돌았을 때만 저장
+-                del lora_pool, lora_w
+-                gc.collect()
+-        if lora_stage_ok:
+-            lora_oof, lora_test = cv_after_stage1(model, tok, device)
+-    if lora_stage_ok and CFG["lora_test"] == "full" and in_subset("full"):
+-        lora_test = full_test_logits(model, tok, device)
+-        np.savez(WORK_DIR / TEST_FULL_FILE, test=lora_test, test_ids=test.id.astype(str).values.astype("U"))  # v12-H6: 합치기용
+-        print("테스트 로짓: train 전체로 학습한 모델 1개")
+-    elif lora_stage_ok and CFG["lora_test"] != "full":
+-        print(f"테스트 로짓: fold 모델 {CFG['n_folds']}개 평균")
+-    if lora_stage_ok and CFG["lora_fold_subset"] is None:
+-        print(f"LoRA OOF BA: {balanced_accuracy_score(y, lora_oof.argmax(1)):.4f} "
+-              f"(fold 0: {balanced_accuracy_score(y[holdout_idx], lora_oof[holdout_idx].argmax(1)):.4f}) | {elapsed()}")
+-        # v9: 블렌드 가중치를 따로 다시 고를 수 있게 LoRA 결과를 바로 저장합니다.
+-        fold_of = np.zeros(len(train), dtype=int)
+-        for k, (_, b) in enumerate(cv_folds):
+-            fold_of[b] = k
+-        np.savez(WORK_DIR / LORA_OOF_FILE, oof=lora_oof, test=lora_test, y=y, fold=fold_of,
+-                 ids=train.id.astype(str).values.astype("U"), test_ids=test.id.astype(str).values.astype("U"))
+-        print("저장:", WORK_DIR / LORA_OOF_FILE)
+-    elif lora_stage_ok:  # v12-H6: 부분 실행은 조각만 남김. 모두 끝난 뒤 merge_lora_pieces()로 합침
+-        print(f"fold 부분 실행 {CFG['lora_fold_subset']} 끝. OOF는 fold별 조각으로 저장했습니다. | {elapsed()}")
+-        lora_oof, lora_test = None, None
+-    else:
+-        print(f"LoRA 학습을 마치지 못했습니다(STAGE1 미완료 또는 탐침 멈춤). | {elapsed()}")
+-    del model
++model, tok = build_classifier(base_dir, device)
++stage1_saved = stage1_source()
++if ARGS.stage != "p0":  # v14-H6: main·h6s는 Stage 1을 새로 학습하지 않음
++    assert stage1_saved is not None and stage1_saved.exists(), f"Stage 1 가중치가 없습니다: {stage1_saved}"
++if stage1_saved is not None:
++    print("저장된 Stage 1 가중치를 사용합니다:", stage1_saved)
++    load_lora(model, stage1_saved)
++    assert apply_probe(probe_source(), model), "탐침이 고른 설정(probe.json)이 없습니다."
++else:
++    lora_pool, lora_w = lora_stage1_pool()
++    lora_stage_ok = run_stage1(model, tok, device, lora_pool, lora_w)  # 탐침 → Stage 1 → 다 돌았을 때만 저장
++    del lora_pool, lora_w
+     gc.collect()
+-    if device.type == "cuda":
+-        torch.cuda.empty_cache()
+-else:
+-    print("LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.")
++if lora_stage_ok:
++    lora_oof, lora_test = cv_after_stage1(model, tok, device)
++if lora_stage_ok and CFG["lora_test"] == "full" and in_subset("full"):
++    lora_test = full_test_logits(model, tok, device)
++    np.savez(WORK_DIR / TEST_FULL_FILE, test=lora_test, test_ids=test.id.astype(str).values.astype("U"))  # 합치기용
++    print("테스트 로짓: train 전체로 학습한 모델 1개")
++elif lora_stage_ok and CFG["lora_test"] != "full":
++    print(f"테스트 로짓: fold 모델 {CFG['n_folds']}개 평균")
++
++# v14-H6: 시간·메모리 기록과 합치기
++RUN_STATS["total_min"] = round((time.time() - T0) / 60, 2)
++RUN_STATS["peak_rss_gb"] = peak_rss_gb()
++if device.type == "cuda":
++    RUN_STATS["gpu_peak_gib_after_stage1"] = round(torch.cuda.max_memory_allocated() / 2**30, 3)
++RUN_STATS["tok"] = TOK_STATS
++json.dump(RUN_STATS, open(WORK_DIR / TIMES_FILE, "w"), ensure_ascii=False, indent=1)
++print("시간 기록:", WORK_DIR / TIMES_FILE, json.dumps(RUN_STATS, ensure_ascii=False))
++if not lora_stage_ok:
++    print(f"{FAIL_MARK} LoRA 학습을 마치지 못했습니다(STAGE1 미완료 또는 탐침 멈춤). | {elapsed()}", flush=True)
++    sys.exit(1)
++t5 = {k: v["truncated"] for k, v in TOK_STATS.items()}
++print(f"T5 {CFG['max_len']}토큰 넘어 잘린 지문 수 (단계별): {t5}")
++if ARGS.stage in ("main", "h6s"):
++    merge_lora_pieces()
++    if CFG["h6_merge_copy_to"] or ARGS.stage == "main":
++        dst = Path(CFG["h6_merge_copy_to"] or ROOT / "out/v14/H6")
++        dst = dst if dst.is_absolute() else ROOT / dst
++        if dst.resolve() != WORK_DIR.resolve():
++            shutil.copy2(WORK_DIR / LORA_OOF_FILE, dst / LORA_OOF_FILE)
++            print("복사:", dst / LORA_OOF_FILE)
++del model
++gc.collect()
++print(f"{DONE_MARK} | {elapsed()}", flush=True)
+
+# 합계: 더한 줄 305, 뺀 줄 250
