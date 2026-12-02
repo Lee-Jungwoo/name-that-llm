@@ -1,0 +1,201 @@
+== H13 시작: seed 42 | tag v14h13 | 작업 폴더 /home/linux/jw/name-that-llm/out/v14/H13/run | 산출 /home/linux/jw/name-that-llm/out/v14/H13/ntl_fg3_v14h13_oof.npz | 전체 모델 True | 백본 /home/linux/jw/models/Qwen3-4B-Base
+CFG {"seed": 42, "n_folds": 5, "use_lora": true, "force_lora": false, "keep_layers": 18, "depths": [2, 4, 6, 9, 12, 15, 18], "lora_r": 16, "lora_alpha": 32, "lora_dropout": 0.05, "head_lr_mult": 5, "max_len": 384, "batch_size": 1, "grad_accum": 9, "echo_input": true, "lora_pool_balance": true, "stage1_epochs": 1, "stage1_lr": 0.0002, "stage1_budget_h": 3.2, "stage1_ckpt_min": 30, "stage2_epochs": 2, "stage2_lr": 5e-05, "stage2_budget_h": 1.0, "lora_stage2_seed": 42, "lora_grad_ckpt": false, "lora_mem_probe": true, "lora_fold_subset": null, "lora_stage1_eval_points": 10, "labels3": ["claude-fable-5", "glm-5.3", "glm-5.3-flash"], "eff_batch": 9, "predict_batch_size": 16, "e1_path": "out/v14/H13/data/e1_rows.parquet", "e1_md5": "7dcd559cbff7cdcdbeda62e49e1b759d", "e1_expect": {"rows": 39761, "labels": [14566, 11022, 14173], "units": 30085, "triples": 4838}, "e1_expect_steps": 4418, "e1_steps_tol": 50, "gpu_mem_cap_gib": 10.5, "stage1_skip_max": 0.01, "h13_expect": {"model_type": "qwen3", "hidden_size": 2560, "num_hidden_layers": 36, "keep": 18, "n_lora": 72, "n_trainable": 5987843}, "h13_smoke_units": null, "h13_smoke_limit": null, "h13_smoke_step_sleep": null, "h6_fake_probe": null, "h6_fake_oom": null, "h6_fake_s_per_step": null}
+train (2699, 4), 프롬프트 150개, test (3, 2) | 정답 세 라벨 449행
+T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True} | fold별 행 [540, 540, 540, 539, 540] | fold별 세 라벨 행 [90, 90, 90, 89, 90] -> True
+device=cuda:0, base=/home/linux/jw/models/Qwen3-4B-Base, LoRA 실행=True
+T8 GPU NVIDIA GeForce RTX 3060 전체 12.00GiB, 메모리 상한 10.5GiB 설정 (fraction 0.8750)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:  10%|█         | 20/200 [00:00<00:00, 199.69it/s]Loading weights:  23%|██▎       | 46/200 [00:00<00:00, 230.85it/s]Loading weights:  35%|███▌      | 70/200 [00:00<00:00, 208.04it/s]Loading weights:  47%|████▋     | 94/200 [00:00<00:00, 207.60it/s]Loading weights:  60%|█████▉    | 119/200 [00:00<00:00, 216.91it/s]Loading weights:  72%|███████▏  | 143/200 [00:00<00:00, 216.28it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 281.86it/s]
+LoRA 층 72개, 학습 파라미터 5,987,843개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 백본 config: model_type qwen3 / hidden 2560 / 원래 층 36 / 남긴 층 18 / LoRA 층 72 / 학습 파라미터 5,987,843 | 어텐션 sdpa | 누락 키 0 · 남는 키 198(잘라낸 층) | 패딩 '<|endoftext|>' 151643, BOS None | 기대 {'model_type': 'qwen3', 'hidden_size': 2560, 'num_hidden_layers': 36, 'keep': 18, 'n_lora': 72, 'n_trainable': 5987843} -> True
+가중치: cuda:0 4.13GiB (몸통 + LoRA + 헤드, torch.bfloat16) | GPU 할당 4.16GiB
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[tok] train: 2,699행 | 384토큰 넘어 잘린 지문 0개 (0.0000%) | echo 뒤 최대 763토큰 | 구분 토큰 [271]
+T3 E1 /home/linux/jw/name-that-llm/out/v14/H13/data/e1_rows.parquet md5 7dcd559cbff7cdcdbeda62e49e1b759d (기대 7dcd559cbff7cdcdbeda62e49e1b759d) | 39,761행 | 라벨별 [14566, 11022, 14173] (claude-fable-5, glm-5.3, glm-5.3-flash) | unit 30,085개 (3자 짝 4,838) | 3자 짝 unit이 모두 세 라벨 하나씩 True | 짝 없는 unit 1행 True | model = y3 True | 기대 {'rows': 39761, 'labels': [14566, 11022, 14173], 'units': 30085, 'triples': 4838} -> True
+E1 행 가중치(라벨 균형): 라벨별 [0.9099, 1.2025, 0.9351] (설계 0.9099 / 1.2025 / 0.9351) | 평균 1.000 | 라벨별 가중치 합 13,253.7 ~ 13,253.7
+E1 데이터: 39,761행 | claude-fable-5 14,566, glm-5.3 11,022, glm-5.3-flash 14,173 | 출처(짝/단독) cc_fable/단독 1,438, cc_fable/짝 1,347, maniceet/단독 4,374, nim_f6/짝 30, pool30/단독 19,435, pool30/짝 13,137
+[tok] probe: 39,761행 | 384토큰 넘어 잘린 지문 2개 (0.0050%) | echo 뒤 최대 769토큰 | 구분 토큰 [271]
+[probe] E1 데이터 39,761행, E1 스텝 4418, echo 뒤 최대 769토큰. 후보 ['P1', 'P2', 'P3', 'P4']
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[probe] P1 마이크로 배치 3 x 누적 3, checkpointing False | OOM True | 최대 메모리(가장 긴 배치 765토큰) - | 10.0GiB 이하 False
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[probe] P2 마이크로 배치 9 x 누적 1, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 745토큰) 6.48GiB / 갱신 13번 뒤 6.48GiB | 3.376 s/스텝 | 10.0GiB 이하 True
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3289: FutureWarning: `gradient_checkpointing_disable` is deprecated and will be removed in v6. Use `activation_checkpointing_disable` instead.
+  warnings.warn(
+[probe] P3 마이크로 배치 1 x 누적 9, checkpointing False | OOM False | 최대 메모리(가장 긴 배치 769토큰) 6.35GiB / 갱신 13번 뒤 6.35GiB | 1.555 s/스텝 | 10.0GiB 이하 True
+[probe] P4 마이크로 배치 3 x 누적 3, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 765토큰) 4.95GiB / 갱신 13번 뒤 4.95GiB | 2.672 s/스텝 | 10.0GiB 이하 True
+[probe] 고른 설정: P3 (가장 빠른 1.555 s/스텝의 5% 안 후보 중 순서상 처음) | 마이크로 배치 1 x 누적 9, checkpointing False | 1.555 s/스텝 x 4418스텝 = 예상 E1 1.91시간 | T8 고른 후보 최대 메모리 6.35GiB (≤ 10.0) -> True | 탐침 2.0분
+[probe] 저장: /home/linux/jw/name-that-llm/out/v14/H13/run/probe.json
+[tok] e1: 39,761행 | 384토큰 넘어 잘린 지문 2개 (0.0050%) | echo 뒤 최대 769토큰 | 구분 토큰 [271]
+[e1] 39,761행, 1 epoch, 스텝 4418개 (실효 배치 9, 마이크로 배치 1, 마이크로 39761개) | unit 30,085개, 스텝 사이에 나뉜 unit 0개, 9행보다 작은 스텝 1개 | 첫 epoch 순서 해시: seed 42 d32a06cd1fde / 실행 seed 42 d32a06cd1fde
+[e1] T7 첫 갱신 LoRA B grad norm 4.301e-01 (0보다 커야 함) -> True | gradient checkpointing False | 마이크로 배치 1 x 스텝 9행 | 어텐션 sdpa | 패딩 id 151643
+[e1] 88/4418 loss 1.221 | 건너뜀 0 | 2.4분
+[e1] 176/4418 loss 1.336 | 건너뜀 0 | 4.8분
+[e1] 264/4418 loss 1.500 | 건너뜀 0 | 7.2분
+[e1] 352/4418 loss 1.239 | 건너뜀 0 | 9.6분
+[e1] 440/4418 loss 1.246 | 건너뜀 0 | 11.9분
+[e1-curve] 441/4418 (10%) | train 세 라벨 449행 3칸 손실 1.2692 | 3라벨 안 정확도 0.3318 | 0.5분 걸림 | 14.5분
+[e1] 528/4418 loss 1.155 | 건너뜀 0 | 14.8분
+[e1] 616/4418 loss 1.125 | 건너뜀 0 | 17.2분
+[e1] 704/4418 loss 1.149 | 건너뜀 0 | 19.6분
+[e1] 792/4418 loss 1.374 | 건너뜀 0 | 21.9분
+[e1] 880/4418 loss 1.092 | 건너뜀 0 | 24.3분
+[e1-curve] 882/4418 (20%) | train 세 라벨 449행 3칸 손실 1.1402 | 3라벨 안 정확도 0.3563 | 0.5분 걸림 | 26.9분
+[e1] 968/4418 loss 1.315 | 건너뜀 0 | 27.1분
+[e1] 1056/4418 loss 1.137 | 건너뜀 0 | 29.5분
+[e1] 체크포인트 저장: 1074/4418 스텝 | 30.0분
+[e1] 1144/4418 loss 1.149 | 건너뜀 0 | 31.9분
+[e1] 1232/4418 loss 1.095 | 건너뜀 0 | 34.3분
+[e1] 1320/4418 loss 1.226 | 건너뜀 0 | 36.7분
+[e1-curve] 1323/4418 (30%) | train 세 라벨 449행 3칸 손실 1.2674 | 3라벨 안 정확도 0.3408 | 0.5분 걸림 | 39.3분
+[e1] 1408/4418 loss 1.077 | 건너뜀 0 | 39.5분
+[e1] 1496/4418 loss 1.240 | 건너뜀 0 | 41.9분
+[e1] 1584/4418 loss 1.115 | 건너뜀 0 | 44.3분
+[e1] 1672/4418 loss 1.058 | 건너뜀 0 | 46.6분
+[e1] 1760/4418 loss 1.081 | 건너뜀 0 | 49.0분
+[e1-curve] 1764/4418 (40%) | train 세 라벨 449행 3칸 손실 1.1385 | 3라벨 안 정확도 0.3007 | 0.5분 걸림 | 51.7분
+[e1] 1848/4418 loss 1.105 | 건너뜀 0 | 51.9분
+[e1] 1936/4418 loss 1.047 | 건너뜀 0 | 54.3분
+[e1] 2024/4418 loss 1.103 | 건너뜀 0 | 56.7분
+[e1] 2112/4418 loss 1.138 | 건너뜀 0 | 59.1분
+[e1] 체크포인트 저장: 2146/4418 스텝 | 60.0분
+[e1] 2200/4418 loss 1.159 | 건너뜀 0 | 61.5분
+[e1-curve] 2205/4418 (50%) | train 세 라벨 449행 3칸 손실 1.1319 | 3라벨 안 정확도 0.3586 | 0.5분 걸림 | 64.1분
+[e1] 2288/4418 loss 1.031 | 건너뜀 0 | 64.4분
+[e1] 2376/4418 loss 1.015 | 건너뜀 0 | 66.7분
+[e1] 2464/4418 loss 1.117 | 건너뜀 0 | 69.0분
+[e1] 2552/4418 loss 1.087 | 건너뜀 0 | 71.4분
+[e1] 2640/4418 loss 1.038 | 건너뜀 0 | 73.8분
+[e1-curve] 2646/4418 (60%) | train 세 라벨 449행 3칸 손실 1.1460 | 3라벨 안 정확도 0.3630 | 0.5분 걸림 | 76.5분
+[e1] 2728/4418 loss 0.987 | 건너뜀 0 | 76.7분
+[e1] 2816/4418 loss 1.080 | 건너뜀 0 | 79.0분
+[e1] 2904/4418 loss 1.048 | 건너뜀 0 | 81.4분
+[e1] 2992/4418 loss 0.996 | 건너뜀 0 | 83.9분
+[e1] 3080/4418 loss 1.149 | 건너뜀 0 | 86.2분
+[e1-curve] 3087/4418 (70%) | train 세 라벨 449행 3칸 손실 1.1586 | 3라벨 안 정확도 0.3408 | 0.5분 걸림 | 88.9분
+[e1] 3168/4418 loss 0.972 | 건너뜀 0 | 89.0분
+[e1] 체크포인트 저장: 3205/4418 스텝 | 90.0분
+[e1] 3256/4418 loss 1.073 | 건너뜀 0 | 91.4분
+[e1] 3344/4418 loss 1.069 | 건너뜀 0 | 93.7분
+[e1] 3432/4418 loss 1.035 | 건너뜀 0 | 96.1분
+[e1] 3520/4418 loss 0.990 | 건너뜀 0 | 98.5분
+[e1-curve] 3528/4418 (80%) | train 세 라벨 449행 3칸 손실 1.1154 | 3라벨 안 정확도 0.3786 | 0.5분 걸림 | 101.3분
+[e1] 3608/4418 loss 1.012 | 건너뜀 0 | 101.4분
+[e1] 3696/4418 loss 1.040 | 건너뜀 0 | 103.8분
+[e1] 3784/4418 loss 1.019 | 건너뜀 0 | 106.1분
+[e1] 3872/4418 loss 1.077 | 건너뜀 0 | 108.5분
+[e1] 3960/4418 loss 1.023 | 건너뜀 0 | 110.8분
+[e1-curve] 3969/4418 (90%) | train 세 라벨 449행 3칸 손실 1.0822 | 3라벨 안 정확도 0.3964 | 0.5분 걸림 | 113.6분
+[e1] 4048/4418 loss 0.938 | 건너뜀 0 | 113.6분
+[e1] 4136/4418 loss 1.092 | 건너뜀 0 | 116.1분
+[e1] 4224/4418 loss 0.987 | 건너뜀 0 | 118.4분
+[e1] 체크포인트 저장: 4285/4418 스텝 | 120.1분
+[e1] 4312/4418 loss 1.018 | 건너뜀 0 | 120.8분
+[e1] 4400/4418 loss 0.994 | 건너뜀 0 | 123.1분
+[e1-curve] 4410/4418 (100%) | train 세 라벨 449행 3칸 손실 1.0838 | 3라벨 안 정확도 0.3987 | 0.5분 걸림 | 126.0분
+[e1] 완료: 4418스텝, 비정상 손실로 건너뜀 0회, 124.1분
+E1 GPU 메모리 최대 사용량: 6.38GiB
+T4 E1 스텝 4418/4418 (설계 4418 ± 50, 이 행 수의 ceil(행/9) 4418) | 3자 짝이 스텝 사이에 나뉜 수 0 (기대 0) | 비정상 손실로 건너뜀 0/39761 (0.0000%, 기준 < 1%) -> True
+E1 z: train 2699행 | 3라벨 안 정확도 0.3987 (449행) | 128.9분
+T5 fold 0: E2 학습 행 359 (기대 약 359) | fold 0 지문 0행 (기대 0) | 정답이 모두 세 라벨 True
+[tok] e2-fold0: 359행 | 384토큰 넘어 잘린 지문 0개 (0.0000%) | echo 뒤 최대 665토큰 | 구분 토큰 [271]
+[e2-fold0] 359행, 2 epoch, 스텝 80개 (실효 배치 9, 마이크로 배치 1, 마이크로 718개) | 첫 epoch 순서 해시: seed 42 03f70a359599 / 실행 seed 42 03f70a359599
+[e2-fold0] T7 첫 갱신 LoRA B grad norm 2.039e+00 (0보다 커야 함) -> True | gradient checkpointing False | 마이크로 배치 1 x 스텝 9행 | 어텐션 sdpa | 패딩 id 151643
+[e2-fold0] 8/80 loss 0.977 | 건너뜀 0 | 0.2분
+[e2-fold0] 16/80 loss 1.139 | 건너뜀 0 | 0.4분
+[e2-fold0] 24/80 loss 1.123 | 건너뜀 0 | 0.7분
+[e2-fold0] 32/80 loss 1.101 | 건너뜀 0 | 0.9분
+[e2-fold0] 40/80 loss 1.131 | 건너뜀 0 | 1.1분
+[e2-fold0] 48/80 loss 1.048 | 건너뜀 0 | 1.3분
+[e2-fold0] 56/80 loss 1.055 | 건너뜀 0 | 1.5분
+[e2-fold0] 64/80 loss 1.094 | 건너뜀 0 | 1.7분
+[e2-fold0] 72/80 loss 1.105 | 건너뜀 0 | 1.9분
+[e2-fold0] 80/80 loss 1.058 | 건너뜀 0 | 2.1분
+[e2-fold0] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 2.1분
+fold 0: 3라벨 안 정확도 0.4111 (90행) | 예측 540행 | 131.6분
+T5 fold 1: E2 학습 행 359 (기대 약 359) | fold 1 지문 0행 (기대 0) | 정답이 모두 세 라벨 True
+[tok] e2-fold1: 359행 | 384토큰 넘어 잘린 지문 0개 (0.0000%) | echo 뒤 최대 665토큰 | 구분 토큰 [271]
+[e2-fold1] 359행, 2 epoch, 스텝 80개 (실효 배치 9, 마이크로 배치 1, 마이크로 718개) | 첫 epoch 순서 해시: seed 42 ccbf85cef758 / 실행 seed 42 ccbf85cef758
+[e2-fold1] T7 첫 갱신 LoRA B grad norm 1.464e+00 (0보다 커야 함) -> True | gradient checkpointing False | 마이크로 배치 1 x 스텝 9행 | 어텐션 sdpa | 패딩 id 151643
+[e2-fold1] 8/80 loss 1.148 | 건너뜀 0 | 0.2분
+[e2-fold1] 16/80 loss 1.128 | 건너뜀 0 | 0.4분
+[e2-fold1] 24/80 loss 1.144 | 건너뜀 0 | 0.7분
+[e2-fold1] 32/80 loss 1.104 | 건너뜀 0 | 0.9분
+[e2-fold1] 40/80 loss 1.102 | 건너뜀 0 | 1.1분
+[e2-fold1] 48/80 loss 1.063 | 건너뜀 0 | 1.3분
+[e2-fold1] 56/80 loss 1.031 | 건너뜀 0 | 1.6분
+[e2-fold1] 64/80 loss 1.110 | 건너뜀 0 | 1.7분
+[e2-fold1] 72/80 loss 1.079 | 건너뜀 0 | 2.0분
+[e2-fold1] 80/80 loss 1.075 | 건너뜀 0 | 2.2분
+[e2-fold1] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 2.2분
+fold 1: 3라벨 안 정확도 0.3889 (90행) | 예측 540행 | 134.4분
+T5 fold 2: E2 학습 행 359 (기대 약 359) | fold 2 지문 0행 (기대 0) | 정답이 모두 세 라벨 True
+[tok] e2-fold2: 359행 | 384토큰 넘어 잘린 지문 0개 (0.0000%) | echo 뒤 최대 665토큰 | 구분 토큰 [271]
+[e2-fold2] 359행, 2 epoch, 스텝 80개 (실효 배치 9, 마이크로 배치 1, 마이크로 718개) | 첫 epoch 순서 해시: seed 42 f0ec13147704 / 실행 seed 42 f0ec13147704
+[e2-fold2] T7 첫 갱신 LoRA B grad norm 8.425e-01 (0보다 커야 함) -> True | gradient checkpointing False | 마이크로 배치 1 x 스텝 9행 | 어텐션 sdpa | 패딩 id 151643
+[e2-fold2] 8/80 loss 1.213 | 건너뜀 0 | 0.2분
+[e2-fold2] 16/80 loss 1.178 | 건너뜀 0 | 0.4분
+[e2-fold2] 24/80 loss 1.134 | 건너뜀 0 | 0.7분
+[e2-fold2] 32/80 loss 1.152 | 건너뜀 0 | 0.9분
+[e2-fold2] 40/80 loss 1.160 | 건너뜀 0 | 1.1분
+[e2-fold2] 48/80 loss 1.087 | 건너뜀 0 | 1.3분
+[e2-fold2] 56/80 loss 1.086 | 건너뜀 0 | 1.5분
+[e2-fold2] 64/80 loss 1.101 | 건너뜀 0 | 1.7분
+[e2-fold2] 72/80 loss 1.077 | 건너뜀 0 | 1.9분
+[e2-fold2] 80/80 loss 1.072 | 건너뜀 0 | 2.2분
+[e2-fold2] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 2.2분
+fold 2: 3라벨 안 정확도 0.3778 (90행) | 예측 540행 | 137.2분
+T5 fold 3: E2 학습 행 360 (기대 약 359) | fold 3 지문 0행 (기대 0) | 정답이 모두 세 라벨 True
+[tok] e2-fold3: 360행 | 384토큰 넘어 잘린 지문 0개 (0.0000%) | echo 뒤 최대 665토큰 | 구분 토큰 [271]
+[e2-fold3] 360행, 2 epoch, 스텝 80개 (실효 배치 9, 마이크로 배치 1, 마이크로 720개) | 첫 epoch 순서 해시: seed 42 12ac486ca6a7 / 실행 seed 42 12ac486ca6a7
+[e2-fold3] T7 첫 갱신 LoRA B grad norm 1.203e+00 (0보다 커야 함) -> True | gradient checkpointing False | 마이크로 배치 1 x 스텝 9행 | 어텐션 sdpa | 패딩 id 151643
+[e2-fold3] 8/80 loss 1.102 | 건너뜀 0 | 0.2분
+[e2-fold3] 16/80 loss 1.153 | 건너뜀 0 | 0.4분
+[e2-fold3] 24/80 loss 1.120 | 건너뜀 0 | 0.7분
+[e2-fold3] 32/80 loss 1.137 | 건너뜀 0 | 0.9분
+[e2-fold3] 40/80 loss 1.170 | 건너뜀 0 | 1.1분
+[e2-fold3] 48/80 loss 1.114 | 건너뜀 0 | 1.3분
+[e2-fold3] 56/80 loss 1.069 | 건너뜀 0 | 1.6분
+[e2-fold3] 64/80 loss 1.103 | 건너뜀 0 | 1.7분
+[e2-fold3] 72/80 loss 1.062 | 건너뜀 0 | 2.0분
+[e2-fold3] 80/80 loss 1.042 | 건너뜀 0 | 2.2분
+[e2-fold3] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 2.2분
+fold 3: 3라벨 안 정확도 0.4270 (89행) | 예측 539행 | 140.0분
+T5 fold 4: E2 학습 행 359 (기대 약 359) | fold 4 지문 0행 (기대 0) | 정답이 모두 세 라벨 True
+[tok] e2-fold4: 359행 | 384토큰 넘어 잘린 지문 0개 (0.0000%) | echo 뒤 최대 665토큰 | 구분 토큰 [271]
+[e2-fold4] 359행, 2 epoch, 스텝 80개 (실효 배치 9, 마이크로 배치 1, 마이크로 718개) | 첫 epoch 순서 해시: seed 42 efba29595f10 / 실행 seed 42 efba29595f10
+[e2-fold4] T7 첫 갱신 LoRA B grad norm 1.972e+00 (0보다 커야 함) -> True | gradient checkpointing False | 마이크로 배치 1 x 스텝 9행 | 어텐션 sdpa | 패딩 id 151643
+[e2-fold4] 8/80 loss 1.119 | 건너뜀 0 | 0.2분
+[e2-fold4] 16/80 loss 1.109 | 건너뜀 0 | 0.4분
+[e2-fold4] 24/80 loss 1.094 | 건너뜀 0 | 0.7분
+[e2-fold4] 32/80 loss 1.105 | 건너뜀 0 | 0.9분
+[e2-fold4] 40/80 loss 1.110 | 건너뜀 0 | 1.1분
+[e2-fold4] 48/80 loss 1.047 | 건너뜀 0 | 1.3분
+[e2-fold4] 56/80 loss 1.073 | 건너뜀 0 | 1.5분
+[e2-fold4] 64/80 loss 1.074 | 건너뜀 0 | 1.7분
+[e2-fold4] 72/80 loss 1.071 | 건너뜀 0 | 1.9분
+[e2-fold4] 80/80 loss 1.080 | 건너뜀 0 | 2.1분
+[e2-fold4] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 2.1분
+fold 4: 3라벨 안 정확도 0.4111 (90행) | 예측 540행 | 142.7분
+full: E2 학습 행 449 (기대 449), 정답이 모두 세 라벨 True
+[tok] e2-full: 449행 | 384토큰 넘어 잘린 지문 0개 (0.0000%) | echo 뒤 최대 665토큰 | 구분 토큰 [271]
+[e2-full] 449행, 2 epoch, 스텝 100개 (실효 배치 9, 마이크로 배치 1, 마이크로 898개) | 첫 epoch 순서 해시: seed 42 0d327e6dd302 / 실행 seed 42 0d327e6dd302
+[e2-full] T7 첫 갱신 LoRA B grad norm 1.058e+00 (0보다 커야 함) -> True | gradient checkpointing False | 마이크로 배치 1 x 스텝 9행 | 어텐션 sdpa | 패딩 id 151643
+[e2-full] 10/100 loss 1.111 | 건너뜀 0 | 0.3분
+[e2-full] 20/100 loss 1.158 | 건너뜀 0 | 0.6분
+[e2-full] 30/100 loss 1.144 | 건너뜀 0 | 0.9분
+[e2-full] 40/100 loss 1.127 | 건너뜀 0 | 1.1분
+[e2-full] 50/100 loss 1.117 | 건너뜀 0 | 1.4분
+[e2-full] 60/100 loss 1.050 | 건너뜀 0 | 1.7분
+[e2-full] 70/100 loss 1.062 | 건너뜀 0 | 1.9분
+[e2-full] 80/100 loss 1.078 | 건너뜀 0 | 2.2분
+[e2-full] 90/100 loss 1.039 | 건너뜀 0 | 2.4분
+[e2-full] 100/100 loss 1.059 | 건너뜀 0 | 2.7분
+[e2-full] 완료: 100스텝, 비정상 손실로 건너뜀 0회, 2.7분
+테스트 로짓: train 세 라벨 전체로 학습한 모델 1개
+시간 기록: /home/linux/jw/name-that-llm/out/v14/H13/run/times.json {"env": {"torch": "2.15.0+cu132", "transformers": "5.24.1", "gpu": "NVIDIA GeForce RTX 3060", "seed": 42, "tag": "v14h13"}, "probe": {"chosen": "P3", "reason": "P3 (가장 빠른 1.555 s/스텝의 5% 안 후보 중 순서상 처음)", "n_rows": 39761, "n_steps": 4418, "rule": "OOM 없고 최대 메모리 <= 10.0GiB 중 s/스텝 최소, 5% 안 동률이면 P1 > P2 > P3 > P4, 예상 E1 > 3.0시간이면 멈춤", "minutes": 1.955099101861318, "gpu": "NVIDIA GeForce RTX 3060", "mem_cap_gib": 10.5, "fake": false, "batch_size": 1, "grad_accum": 9, "lora_grad_ckpt": false, "est_stage1_h": 1.908147298971812, "s_per_step": 1.5548506736755372, "peak_gib": 6.347532272338867}, "e1_first_grad": 0.43007269501686096, "e1": {"step": 4418, "n_steps": 4418, "rows": 39761, "skipped": 0, "n_micro": 39761, "done": true, "minutes": 124.11, "eval_minutes": 4.78, "resumed_from": 0, "batch_size": 1, "eff_batch": 9, "grad_ckpt": false, "split_units": 0, "order_hash": "d32a06cd1fde", "s_per_step": 1.6206}, "e1_gpu_peak_gib": 6.384, "predict": {"e1_all": 2.77, "fold0": 0.56, "fold1": 0.57, "fold2": 0.59, "fold3": 0.56, "fold4": 0.59}, "e2-fold0_first_grad": 2.0386016368865967, "e2-fold0": {"step": 80, "n_steps": 80, "rows": 359, "skipped": 0, "n_micro": 718, "done": true, "minutes": 2.14, "eval_minutes": 0.0, "resumed_from": 0, "batch_size": 1, "eff_batch": 9, "grad_ckpt": false, "split_units": 0, "order_hash": "03f70a359599", "s_per_step": 1.6075}, "e2-fold1_first_grad": 1.4636294841766357, "e2-fold1": {"step": 80, "n_steps": 80, "rows": 359, "skipped": 0, "n_micro": 718, "done": true, "minutes": 2.21, "eval_minutes": 0.0, "resumed_from": 0, "batch_size": 1, "eff_batch": 9, "grad_ckpt": false, "split_units": 0, "order_hash": "ccbf85cef758", "s_per_step": 1.659}, "e2-fold2_first_grad": 0.842456579208374, "e2-fold2": {"step": 80, "n_steps": 80, "rows": 359, "skipped": 0, "n_micro": 718, "done": true, "minutes": 2.16, "eval_minutes": 0.0, "resumed_from": 0, "batch_size": 1, "eff_batch": 9, "grad_ckpt": false, "split_units": 0, "order_hash": "f0ec13147704", "s_per_step": 1.62}, "e2-fold3_first_grad": 1.2025781869888306, "e2-fold3": {"step": 80, "n_steps": 80, "rows": 360, "skipped": 0, "n_micro": 720, "done": true, "minutes": 2.23, "eval_minutes": 0.0, "resumed_from": 0, "batch_size": 1, "eff_batch": 9, "grad_ckpt": false, "split_units": 0, "order_hash": "12ac486ca6a7", "s_per_step": 1.6702}, "e2-fold4_first_grad": 1.972374677658081, "e2-fold4": {"step": 80, "n_steps": 80, "rows": 359, "skipped": 0, "n_micro": 718, "done": true, "minutes": 2.15, "eval_minutes": 0.0, "resumed_from": 0, "batch_size": 1, "eff_batch": 9, "grad_ckpt": false, "split_units": 0, "order_hash": "efba29595f10", "s_per_step": 1.6108}, "T5": {"0": {"rows": 359, "leak": 0, "all3": true}, "1": {"rows": 359, "leak": 0, "all3": true}, "2": {"rows": 359, "leak": 0, "all3": true}, "3": {"rows": 360, "leak": 0, "all3": true}, "4": {"rows": 359, "leak": 0, "all3": true}}, "e2-full_first_grad": 1.057691216468811, "e2-full": {"step": 100, "n_steps": 100, "rows": 449, "skipped": 0, "n_micro": 898, "done": true, "minutes": 2.73, "eval_minutes": 0.0, "resumed_from": 0, "batch_size": 1, "eff_batch": 9, "grad_ckpt": false, "split_units": 0, "order_hash": "0d327e6dd302", "s_per_step": 1.6387}, "total_min": 145.44, "peak_rss_gb": 4.750617980957031, "gpu_peak_gib_all": 6.384, "tok": {"train": {"rows": 2699, "truncated": 0, "max_tokens": 763, "sep": [271]}, "probe": {"rows": 39761, "truncated": 2, "max_tokens": 769, "sep": [271]}, "e1": {"rows": 39761, "truncated": 2, "max_tokens": 769, "sep": [271]}, "e2-fold0": {"rows": 359, "truncated": 0, "max_tokens": 665, "sep": [271]}, "e2-fold1": {"rows": 359, "truncated": 0, "max_tokens": 665, "sep": [271]}, "e2-fold2": {"rows": 359, "truncated": 0, "max_tokens": 665, "sep": [271]}, "e2-fold3": {"rows": 360, "truncated": 0, "max_tokens": 665, "sep": [271]}, "e2-fold4": {"rows": 359, "truncated": 0, "max_tokens": 665, "sep": [271]}, "e2-full": {"rows": 449, "truncated": 0, "max_tokens": 665, "sep": [271]}}}
+T6 OOF /home/linux/jw/name-that-llm/out/v14/H13/ntl_fg3_v14h13_oof.npz 키 ['fold', 'ids', 'labels3', 'test_ids', 'test_z', 'y', 'z', 'z_e1'] | z (2699, 3), z_e1 (2699, 3), test_z (3, 3) | ids = oof_v10 True, y = oof_v10 True, fold = oof_v4 True, z 유한 True, z_e1 유한 True, test_z 유한 True -> True
+요약: z 단독 3라벨 안 정확도 0.4031 (449행) | T7 384토큰 넘어 잘린 지문 {'train': 0, 'probe': 2, 'e1': 2, 'e2-fold0': 0, 'e2-fold1': 0, 'e2-fold2': 0, 'e2-fold3': 0, 'e2-fold4': 0, 'e2-full': 0} | T7 첫 갱신 LoRA B grad norm e1 0.43007269501686096 | 145.4분
+== H13 P0 DONE == | 145.4분
