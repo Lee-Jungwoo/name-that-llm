@@ -384,6 +384,9 @@ def main():
             log(f"    V11 | (커널) | | | | | | | | {T[a]['ng']}")
             continue
         src = SELF_OF[a] if (args.selftest and a in NEW) else a
+        if not METAS[src].exists():  # out/v11_H3/A1/cache_n5000이 2026-12-03 05:28에 지워짐 (C1 OOF npz는 남음)
+            log(f"    {a} | 캐시 meta 없음 ({rel(METAS[src])}, 지워짐) | | | | | | | | {T[a]['ng']}")
+            continue
         mt = json.loads(METAS[src].read_text())
         cnt = np.array(mt["counts"])
         r0 = mt.get("R0", mt["rows"])

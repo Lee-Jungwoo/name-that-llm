@@ -732,9 +732,13 @@ def cmd_prepare(g):
         sys.exit(4)
     mode, extra = nb_extra(ex)
     add_rows = ex[-1]
-    meta_c = json.loads((CACHES[BASE_OF[g]] / "meta.json").read_text())
+    # 기본 캐시 meta는 YQ(3개 라벨 행 수)에만 씁니다. out/v11_H3/A1/cache_n5000이 2026-12-03 05:28에 지워져 Y1은 읽지 않습니다.
     n_q = len(ex[1]) if mode == "yq" else 0
-    n_base_q = sum(meta_c["counts"][L2I[l]] for l in Q3) if mode == "yq" else 0
+    if mode == "yq":
+        meta_c = json.loads((CACHES[BASE_OF[g]] / "meta.json").read_text())
+        n_base_q = sum(meta_c["counts"][L2I[l]] for l in Q3)
+    else:
+        n_base_q = 0
     rows_est = R0_EXPECT - n_base_q + n_q + len(add_rows)
     above = [(r, gb) for r, gb in pool_oof.PREP_MEASURED if r >= rows_est]
     need = above[0][1] + 0.5 if above else pool_oof.PREP_MEASURED[-1][1] + (rows_est - pool_oof.PREP_MEASURED[-1][0]) * pool_oof.PREP_KB_PER_ROW / 2**20
