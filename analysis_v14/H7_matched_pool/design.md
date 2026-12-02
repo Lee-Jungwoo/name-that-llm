@@ -35,10 +35,12 @@
 - **S5 정제 규칙** (`analysis_v14/AUG_pairs/build_matched_pairs_v14.py`의 `LOW_FID_BY_MODEL`과 `leak_ok`, 그대로 옮김):
   - 저충실도 출처 제외: gemini-3.7 `prvsiyan/prvsiyans-extended-name-that-llm-dataset` / gemini-3.8 `adurey/ntl-proxy-gen-20261031`, `bingli283/ntl-gen-pilot-v1`, `kilupy/ntl-18-model-corpus` / glm-5.3·glm-5.3-flash `kilupy/ntl-18-model-corpus`, `hansamaqht/name-that-llm-glm-extra` / claude-fable-5 `bingli283/ntl-gen-pilot-v1`.
   - 누수 제외: `max_sim_train_prompt` < 0.1840, `max_cos_train` < 0.30, `flag_near_train_prompt`·`flag_train_prompt_regen` 거짓 (결측은 S5처럼 0·거짓).
+  - **glm-5.3 `gen_reasoning == "low"` 제외** (2026-12-03 S5 2차 보고 반영, 실행 전 추가. 11/18 판 1,933행, 다른 필터 전). S5 2차 glm 쌍 최고 구성의 규칙입니다. M과 Q가 같은 후보를 쓰므로 M − Q(짝 추출 몫)에는 영향이 없습니다.
+  - `kilupy/ntl-18-model-corpus`: S5는 전 라벨 제거를 권했지만, 목표 밖 13개 라벨은 v11 그대로 둡니다(요소 하나 규칙). 목표 5개 라벨에서는 위 저충실도 목록에 이미 들어 있습니다(fable-5는 이 출처 행 0).
 - colajia v1·v2: 11/18 판 목표 라벨에 colajia 출처 행은 0행입니다(설계 전 셈). 외부 colajia 파일은 쓰지 않습니다. S3는 선택된 행의 `source_dataset`에 "colajia"가 없음을 확인합니다.
-- markbarney gemini-3.7(S5 2차 gemini 짝 파일에 들어 있음)은 이 가설 요소가 아니라 넣지 않습니다.
+- markbarney gemini-3.7(S5 2차 gemini 짝 파일에 들어 있음, S5 2차 권장 785행)은 이 가설 요소(목표 라벨 선택 규칙 + NIM)가 아닌 새 데이터라 넣지 않습니다.
 
-설계 전 직접 셈 (train 정규화 중복 제외 **전**, 풀 열만 읽음):
+설계 전 직접 셈 (glm-5.3 low 제외 **전** 숫자) (train 정규화 중복 제외 **전**, 풀 열만 읽음):
 
 | 라벨 | 노트북 필터 전 | 저충실도 | 누수 | 정제 후 | v11 표본 행 수 |
 |---|---|---|---|---|---|
@@ -51,7 +53,7 @@
 - 정제 후 같은 프롬프트(`prompt_canon`) 수: fable · glm-5.3 · glm-5.3-flash 셋 다 있는 프롬프트 4,312개, 셋 중 둘 이상 7,546개 / gemini-3.7 · 3.8 둘 다 2,946개.
 
 ### 2.2 NIM glm-5.3-flash 행 (S5 2차)
-- 1순위: `data/aug_pairs/gen_glm-5_3-flash/nim_glm53flash_v14_clean.parquet`(S5 expq `s5_v14_nim_eval`이 만드는 v12 + v14 통합 정제본) 중 `pass_f6_prop70 == True` 행. F6_prop70은 S5 2차 glm 쌍 최고 구성의 필터입니다.
+- 1순위: `data/aug_pairs/gen_glm-5_3-flash/nim_glm53flash_v14_clean.parquet`(S5 expq `s5_v14_nim_eval`이 만드는 v12 + v14 통합 정제본, 823행) 중 `pass_f6_prop70 == True` **576행**(2026-12-03 확인, S5 2차 권장과 같음). F6_prop70은 S5 2차 glm 쌍 최고 구성의 필터입니다.
 - 그 작업이 실패했거나 파일이 없으면(대체): `nim_glm53flash_v12_clean.parquet`의 `pass_f6_prop70 == True` 363행만 씁니다. 어느 쪽을 썼는지 로그와 result.md에 적습니다. (expq가 FIFO라 `s5_v14_nim_eval`은 이 실험 작업보다 먼저 돕니다.)
 - 추가 점검(S3): `format_ok` 참, 텍스트 비어 있지 않음, `sim_train_prompt` < 0.1840, `max_cos_train` < 0.30, 정규화 텍스트가 train·11/18 판 풀(필터 뒤 전체)과 겹치지 않음. 걸리는 행은 빼고 수를 적습니다(S5 필터상 0행 기대).
 - NIM 행의 `prompt_canon`은 11/18 판 프롬프트와 같은 체계입니다(설계 전 셈: v14 304행은 304개 모두 fable·glm-5.3 풀 프롬프트와 겹침, v12 519행은 415 / 489개). `match_weight`는 1.0으로 둡니다.
