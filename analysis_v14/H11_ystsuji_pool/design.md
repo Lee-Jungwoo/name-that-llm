@@ -107,6 +107,17 @@ S5의 `binary_transfer`(`analysis_v12/AUG_pairs/eval_generated.py`, import)로, 
 - **P0-b** (음성 대조): 6쌍 · 2시드 평균 쌍 AUC Δ(R − N) > 0. 같은 행 수에서 S5가 고른 행이 저충실도 행보다 나은지 봅니다.
 - **P0 = P0-a 그리고 P0-b.** 거짓이면 본 fit을 하지 않고 **기각**(P0 거짓)입니다. 짝 정확도, 쌍별·시드별 값, P0-sel 값은 판정과 별개로 모두 적습니다.
 - 주의(미리 적음): P0-sel과 P0-a가 같은 실행을 씁니다. 두 판 중 큰 쪽을 고르므로 P0-a가 조금 낙관적일 수 있습니다. 그래서 YF2 − C와 YF6 − C를 둘 다 적습니다.
+### 5.1 P0-c: 블렌드 SK 방향 점검 (fold 0, 2026-12-03 S1 지시로 실행 전 추가)
+
+- 이유(v14-H3 교훈, `analysis_v14/H3_kimi_pool/result.md`): n-gram 단독 BA +0.0057, 쌍 AUC +0.0206이었지만 블렌드 SK Δ −0.0011이었습니다. 한 라벨 recall을 올린 만큼 짝 라벨을 그쪽으로 보냈습니다. 그래서 n-gram 단독 이득(P0-a·b)이 아니라 **블렌드 뒤 방향**을 본 fit 전에 싸게 봅니다.
+- 순서: P0-a와 P0-b가 참일 때만 합니다(거짓이면 이미 기각). P0-sel로 고른 판으로 Y0을 prepare(캐시 `out/v14/H11/Y0/`, 본 실행이 그대로 다시 씀)하고, **fold 0만** fit합니다(`fit_bal(cache, R0, only_folds=[0])`, R5와 같은 경로). 결과는 `out/v14/H11/Y0/fold0_oof.npz`(본 OOF 파일과 따로).
+- 섞은 n-gram: ng_mix = C0 OOF(`out/pool/ngram_oof_n5000_bal.npz`)에서 fold 0 행만 Y0 fold 0 OOF로 바꾼 것. Blend(ng_mix, LoRA v9, DeBERTa H4) → 블렌드 0.6 / 0.2 / 0.2 → 회사 게이트 → Sinkhorn(2,699행 전체, h1lib, 6장과 같음). 같은 계산을 C0로도 합니다.
+- **P0-c 값** = fold 0 행에서 SK BA(ng_mix) − SK BA(C0). **P0-c: 값 ≥ 0**(참). 근사라서(T_ng는 ng_mix 전체로 다시 맞추고, fold 0 행의 게이트 LR은 fold 1~4의 C0 로짓으로 학습됨) 문턱을 0으로 둡니다. fold 0은 약 540행이라 지문 1개 ≈ BA 0.002입니다.
+- 함께 적음(판정에 안 씀): fold 0의 M0·M2 Δ, 6쌍 상호 오답(SK) Δ, 7개 라벨 SK recall Δ, 바뀐 지문·고침·망침.
+- 비용: prepare 약 8분 + fold 0 fit 약 6분(추정). 점검 작업에 넣습니다(10장).
+
+- **최종 P0 = P0-a 그리고 P0-b 그리고 P0-c.** 하나라도 거짓이면 본 fit 없이 기각입니다.
+
 - 사후 P0(본 fit 뒤, 판정에 안 씀): 18라벨 n-gram 단독 OOF에서 6쌍의 쌍 AUC(두 라벨 정답 행에서 log p(A) − log p(B)로 줄 세운 AUC)와 같은 프롬프트 짝 정확도(v14-H3 5.1 정의), V11·C0·C1·Y0·Y1·YQ0.
 
 ## 6. 지표
@@ -114,6 +125,7 @@ S5의 `binary_transfer`(`analysis_v12/AUG_pairs/eval_generated.py`, import)로, 
 - v14-H3 `design.md` 5.1과 같습니다: **SK (주)** = 게이트 + Sinkhorn OOF BA(ρ 0.35, n_iter 10, damping 0.5, h1lib), M0 = n-gram 단독, M1 = 블렌드, M2 = 게이트 뒤. 프롬프트 150개 단위 paired bootstrap 1,000회(rng seed 0, h4_eval.py `BOOT`와 같은 표본), fold별 판 효과 부호. **G2 test 경로**: v14-H7 `sim_h7.py`(= v14-H3 `sim_h3k.py`)를 복사해 군만 V11 · C0 · C1 · Y0 · Y1 · YQ0으로. **Δ̄** = P 6개(m18, m12, m9, m6, m3, mvar) 시나리오 평균 판 효과 Δ의 평균, **P7 최솟값** = P 7개(+ imb) 시나리오 평균 판 효과 Δ의 최솟값.
 - 쌍 표: 5장의 6쌍(게이트 뒤, SK, test 경로 m18)의 상호 오답, 두 recall, 쌍 AUC. 6쌍 합. 8쌍 표(v12 pair_table)와 8쌍 합, 전체 오답.
 - 라벨: 7개 라벨 SK recall(판 효과 Δ), **손대지 않은 11개 라벨**(7개 밖) SK recall 평균의 판 효과 Δ.
+- **짝 손실 표**(S1 지시, 부 지표, v14-H3 교훈): 6쌍마다 두 라벨의 SK recall Δ와 A→B, B→A 오답 수 Δ(게이트 뒤, SK, m18). 짝 라벨(glm-5.3, glm-5.3-flash, opus-4-8, sonnet-5 등)의 recall이 줄어 이득이 옮겨 가기만 했는지 봅니다. 한 줄 요약: "recall이 오른 라벨 수 / 내린 라벨 수(7개 중), 내린 라벨 Δ 합".
 - 진단(판정에 안 씀): D1 2장 점검 단계별 행 수, 라벨·출처별 단어 수 평균, em dash 비율, 더한 행의 `prompt_canon`이 기본 표본 같은 라벨 프롬프트와 겹치는 비율. D3 표본·fit 정보(라벨별 행 수·행 가중치, 특성 수, liblinear 반복 수, fold별 분, 최대 메모리, T_ng). D4 C0 → Y0 고침·망침(SK), 그중 7개 라벨 정답 지문. D5 Y0 − V11(참고). D6 YQ0 − Y0, YQ0 − C0(SK, M2, Δ̄).
 
 ## 7. 판정 기준 (실행 전 고정. 결과를 본 뒤 바꾸지 않음)
@@ -122,7 +134,7 @@ S5의 `binary_transfer`(`analysis_v12/AUG_pairs/eval_generated.py`, import)로, 
 
 | # | 조건 | 기준 | 판정 |
 |:-:|---|---|---|
-| P0 | 5장 P0-a 그리고 P0-b | 참 | 거짓이면 본 fit 없이 기각 |
+| P0 | 5장 P0-a 그리고 P0-b 그리고 5.1 P0-c | 참 | 거짓이면 본 fit 없이 기각 |
 | **C1 (주)** | Δ_SK, P(Δ > 0), Δ > 0인 fold 수 | Δ ≥ **+0.0040**, P ≥ **0.90**, ≥ **4/5** | 채택 조건 |
 | **C2** | G2 test 경로 P 6개 Δ̄ | **> 0** | 채택 조건 |
 | **C3** | G2 test 경로 P 7개 시나리오 평균 Δ의 최솟값 | **≥ −0.0030** | 채택 조건 |
@@ -134,7 +146,7 @@ S5의 `binary_transfer`(`analysis_v12/AUG_pairs/eval_generated.py`, import)로, 
 - **기각**: P0 거짓, **또는** Δ_SK ≤ 0, **또는** C2의 Δ̄ < −0.0020.
 - **보류**: 그 밖. 숫자와 함께 S1에 올립니다.
 - 표본·fit·평가가 끝나지 못하면 판정하지 않고 `failed`로 보고합니다. Y1이 없으면 C4를 볼 수 없으므로 최대 보류입니다. YQ0이 없어도 판정에는 영향이 없습니다.
-- 꼭 보고(조건 아님): 6쌍 상호 오답(게이트 뒤, SK, m18)과 쌍 AUC, 7개 라벨 recall(특히 fable-5), YQ0 − Y0.
+- 꼭 보고(조건 아님): 6쌍 상호 오답(게이트 뒤, SK, m18)과 쌍 AUC, 7개 라벨 recall(특히 fable-5), 6장 짝 손실 표, YQ0 − Y0.
 - **쌍 AUC는 올랐는데 BA가 안 오르면**: "n-gram 단독 6쌍 평균 쌍 AUC Δ > 0이고 Δ_SK ≤ 0"을 한 줄로 적습니다.
 - 가설의 부분 주장 "fable-5 · GLM 오답이 준다": fable · glm-5.3 + fable · flash SK 상호 오답 합의 판 효과 < 0이고 두 시드 짝 모두 줄면 "지지", ≥ 0이면 "지지 안 됨", 그 밖은 "불분명".
 
@@ -162,8 +174,8 @@ S5의 `binary_transfer`(`analysis_v12/AUG_pairs/eval_generated.py`, import)로, 
 
 - CPU만. GPU·Colab·인터넷 없음.
 - expq 작업 두 개(같은 로그 경로를 함께 쓰지 않음):
-  1. **점검** `run_h11.sh check`: 2장 점검·`add_rows.parquet`, R0·R2~R5, 결정성, P0 60회(프로세스 4개), selftest. 예상 약 30분(v14-H7 점검 12.5분 + P0 2.5배). `est_mem_gb` 8.5, `est_cores` 4, `timeout_h` 2.
-  2. **본 실행** `run_h11.sh` (P0 참일 때만 냄. `p0.json`의 P0가 거짓이면 스크립트가 종료 코드 3으로 멈춤): prepare·fit Y0 → Y1 → YQ0, 평가, 시뮬레이션. 예상: 군마다 prepare 약 8분 + fit 약 32분(v11-H9 96,403행 26분에서 행 수 비례, 추정) × 3 + 평가·시뮬레이션 약 15분 ≈ 2.3시간. 최대 메모리 추정 9GB(v11-H9 96,403행 8.01GB에서 비례) → `est_mem_gb` 9.5, `est_cores` 4, `timeout_h` 6.
+  1. **점검** `run_h11.sh check`: 2장 점검·`add_rows.parquet`, R0·R2~R5, 결정성, P0 60회(프로세스 4개), selftest, (P0-a·b 참이면) Y0 prepare + fold 0 fit + P0-c. 예상 약 45분. `est_mem_gb` 9.5, `est_cores` 4, `timeout_h` 3.
+  2. **본 실행** `run_h11.sh` (최종 P0(a·b·c) 참일 때만 냄. `p0.json`의 최종 P0가 거짓이면 스크립트가 종료 코드 3으로 멈춤): prepare·fit Y0(점검 작업의 Y0 캐시가 있으면 prepare는 건너뜀) → Y1 → YQ0, 평가, 시뮬레이션. 예상: 군마다 prepare 약 8분 + fit 약 32분(v11-H9 96,403행 26분에서 행 수 비례, 추정) × 3 + 평가·시뮬레이션 약 15분 ≈ 2.3시간. 최대 메모리 추정 9GB(v11-H9 96,403행 8.01GB에서 비례) → `est_mem_gb` 9.5, `est_cores` 4, `timeout_h` 6.
 
 ## 11. 파일
 
