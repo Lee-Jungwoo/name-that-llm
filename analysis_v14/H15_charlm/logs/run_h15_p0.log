@@ -1,0 +1,43 @@
+===== expq v14_h15_p0 시작 2026-12-03 07:35:17 =====
+### 2026-12-03 07:35:17 H15 run 시작 (p0, 615a34b, pid 2527502)
+### 2026-12-03 07:35:17 시작: .venv/bin/python -I -W ignore analysis_v14/H15_charlm/h15_lm.py build -> analysis_v14/H15_charlm/logs/h15_lm_build.log
+### 2026-12-03 07:37:56 끝: analysis_v14/H15_charlm/logs/h15_lm_build.log (Maximum resident set size (kbytes): 1510224, Elapsed (wall clock) time (h:mm:ss or m:ss): 2:39.08)
+### 2026-12-03 07:37:56 시작: .venv/bin/python -I -W ignore analysis_v14/H15_charlm/h15_lm.py calib -> analysis_v14/H15_charlm/logs/h15_lm_calib_p0.log
+### 2026-12-03 07:38:00 끝: analysis_v14/H15_charlm/logs/h15_lm_calib_p0.log (Maximum resident set size (kbytes): 187712, Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.03)
+### 2026-12-03 07:38:00 시작: .venv/bin/python -I -W ignore analysis_v14/H15_charlm/p0_eval.py -> analysis_v14/H15_charlm/logs/p0_eval.log
+### 2026-12-03 07:38:03 끝: analysis_v14/H15_charlm/logs/p0_eval.log (Maximum resident set size (kbytes): 192916, Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.37)
+--- 판정 입력 (analysis_v14/H15_charlm/logs/p0_eval.log)
+== 판정 입력 (design 5.3절, 실행 전 고정. 판정은 S2)
+  P0-1 H15 단독 fold 0 BA 0.3370 (기준 ≥ 0.45) -> 거짓
+  P0-2 V11 SK 오답 200개 중 H15 단독 정답 43개 (기준 ≥ 40) -> 참
+  P0-3 fold 0 행만 w 0.1로 섞은 SK: 고침 3 / 망침 1 (바뀐 10, fold 0 SK BA Δ +0.0037) (기준 고침 > 망침) -> 참
+  P0-P1 gem S 215행 쌍 안 정확도(섞은 d′) 0.5349 (115행) (기준 ≥ 0.6765 = 146행 이상) -> 거짓
+  P0-P2 gem 쌍 AUC(정답 쌍 안 300행, 섞은 d′) 0.6401 (기준 ≥ 0.7013) -> 거짓
+  주 P0 (모두 참) -> 거짓 | 부 P0 (모두 참) -> 거짓 | 재현 점검 R4 맞음, R5 맞음, D4P·NGP 맞음
+  판정 숫자 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H15/p0.json
+### H15 P0 평가 끝 [0.0분]
+P0 주 거짓, 부 거짓
+### H15 run p0 끝 2026-12-03 07:38:03
+	Command being timed: "bash -c bash analysis_v14/H15_charlm/run_h15.sh p0"
+	User time (seconds): 166.58
+	System time (seconds): 5.58
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:46.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1510224
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1172449
+	Voluntary context switches: 176
+	Involuntary context switches: 4532
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 6016
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

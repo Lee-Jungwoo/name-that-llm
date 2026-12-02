@@ -1,0 +1,33 @@
+### H15 calib 시작 2026-12-03 07:37:56 | numpy 2.5.5
+== 보정 LR (3.4절: 행마다 18개 평균 빼기 -> fold 밖 StandardScaler + LR(C 1.0, lbfgs, max_iter 3000)) [0.0분]
+  oof <- S_n6: fold별 LR 반복 [72, 73, 70, 75, 77] (max_iter 3000) | R6 누수 (학습 행 중 fold k 행, fold 값 k인 행, prompt_id 교집합) [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)] -> 맞음 | 0.5초
+  oof_n4 <- S_n4: fold별 LR 반복 [90, 92, 92, 93, 96] (max_iter 3000) | R6 누수 (학습 행 중 fold k 행, fold 값 k인 행, prompt_id 교집합) [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)] -> 맞음 | 0.6초
+  oof_n5 <- S_n5: fold별 LR 반복 [79, 78, 79, 83, 80] (max_iter 3000) | R6 누수 (학습 행 중 fold k 행, fold 값 k인 행, prompt_id 교집합) [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)] -> 맞음 | 0.5초
+  oof_n7 <- S_n7: fold별 LR 반복 [67, 65, 71, 71, 71] (max_iter 3000) | R6 누수 (학습 행 중 fold k 행, fold 값 k인 행, prompt_id 교집합) [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)] -> 맞음 | 0.5초
+  oof_r = 100 · (S_n6 − 행 평균) (보정 없음) | T_H15 = best_t(oof, 전체 OOF) 1
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H15/ntl_charlm_v14h15_oof.npz 키 ['oof', 'oof_n4', 'oof_n5', 'oof_n7', 'oof_r'] + T, ids, y, fold
+최대 RSS 0.18GB
+### H15 calib 끝 [0.1분]
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H15_charlm/h15_lm.py calib"
+	User time (seconds): 8.02
+	System time (seconds): 0.27
+	Percent of CPU this job got: 205%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 187712
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 44923
+	Voluntary context switches: 8
+	Involuntary context switches: 1122
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 2376
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,117 @@
+===== expq v14_h15_selftest 시작 2026-12-03 07:22:45 =====
+### 2026-12-03 07:22:45 H15 run 시작 (selftest, 58a451c, pid 2512043)
+### 2026-12-03 07:22:45 시작: .venv/bin/python -I -W ignore analysis_v14/H15_charlm/h15_lm.py selftest -> analysis_v14/H15_charlm/logs/h15_lm_selftest.log
+### 2026-12-03 07:24:58 끝: analysis_v14/H15_charlm/logs/h15_lm_selftest.log (Maximum resident set size (kbytes): 1508764, Elapsed (wall clock) time (h:mm:ss or m:ss): 2:13.14)
+### 2026-12-03 07:24:59 시작: .venv/bin/python -I -W ignore analysis_v14/H15_charlm/p0_eval.py --selftest -> analysis_v14/H15_charlm/logs/p0_eval_selftest.log
+### 2026-12-03 07:25:02 끝: analysis_v14/H15_charlm/logs/p0_eval_selftest.log (Maximum resident set size (kbytes): 193780, Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.38)
+### 2026-12-03 07:25:02 시작: .venv/bin/python -I -W ignore analysis_v14/H15_charlm/p0_eval.py --oof out/v14/H15/selftest/ntl_charlm_v14h15_oof.npz --scores out/v14/H15/selftest/lm_scores.npz --json out/v14/H15/selftest/p0_path.json -> analysis_v14/H15_charlm/logs/p0_eval_selftest_path.log
+### 2026-12-03 07:25:05 끝: analysis_v14/H15_charlm/logs/p0_eval_selftest_path.log (Maximum resident set size (kbytes): 192472, Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.43)
+### 2026-12-03 07:25:05 시작: .venv/bin/python -I -W ignore analysis_v14/H15_charlm/h15_eval.py --selftest -> analysis_v14/H15_charlm/logs/h15_eval_selftest.log
+### 2026-12-03 07:27:06 끝: analysis_v14/H15_charlm/logs/h15_eval_selftest.log (Maximum resident set size (kbytes): 221852, Elapsed (wall clock) time (h:mm:ss or m:ss): 2:00.23)
+### 2026-12-03 07:27:06 시작: .venv/bin/python -I -W ignore analysis_v14/H15_charlm/h15_eval.py --oof out/v14/H15/selftest/ntl_charlm_v14h15_oof.npz --scores out/v14/H15/selftest/lm_scores.npz --json out/v14/H15/selftest/h15_eval_path.json -> analysis_v14/H15_charlm/logs/h15_eval_selftest_path.log
+### 2026-12-03 07:29:07 끝: analysis_v14/H15_charlm/logs/h15_eval_selftest_path.log (Maximum resident set size (kbytes): 223540, Elapsed (wall clock) time (h:mm:ss or m:ss): 2:01.47)
+### 2026-12-03 07:29:07 시작: .venv/bin/python -I -W ignore analysis_v14/H15_charlm/sim_h15.py --selftest -> analysis_v14/H15_charlm/logs/sim_h15_selftest.log
+### 2026-12-03 07:30:30 끝: analysis_v14/H15_charlm/logs/sim_h15_selftest.log (Maximum resident set size (kbytes): 456240, Elapsed (wall clock) time (h:mm:ss or m:ss): 1:23.28)
+### 2026-12-03 07:30:30 시작: .venv/bin/python -I -W ignore analysis_v14/H15_charlm/h15p_eval.py --selftest -> analysis_v14/H15_charlm/logs/h15p_eval_selftest.log
+### 2026-12-03 07:31:44 끝: analysis_v14/H15_charlm/logs/h15p_eval_selftest.log (Maximum resident set size (kbytes): 216712, Elapsed (wall clock) time (h:mm:ss or m:ss): 1:13.86)
+### 2026-12-03 07:31:44 시작: .venv/bin/python -I -W ignore analysis_v14/H15_charlm/h15p_eval.py --scores out/v14/H15/selftest/lm_scores.npz --json out/v14/H15/selftest/h15p_eval_path.json -> analysis_v14/H15_charlm/logs/h15p_eval_selftest_path.log
+### 2026-12-03 07:32:53 끝: analysis_v14/H15_charlm/logs/h15p_eval_selftest_path.log (Maximum resident set size (kbytes): 217468, Elapsed (wall clock) time (h:mm:ss or m:ss): 1:08.42)
+### 2026-12-03 07:32:53 시작: .venv/bin/python -I -W ignore analysis_v14/H15_charlm/sim_h15p.py --selftest -> analysis_v14/H15_charlm/logs/sim_h15p_selftest.log
+### 2026-12-03 07:34:26 끝: analysis_v14/H15_charlm/logs/sim_h15p_selftest.log (Maximum resident set size (kbytes): 457788, Elapsed (wall clock) time (h:mm:ss or m:ss): 1:33.41)
+--- selftest 판정 (h15_lm_selftest.log)
+== selftest 판정: R8 맞음, R7iii 맞음, R7i 맞음, R7ii 맞음, R6 맞음 | 최대 RSS 1.44GB [2.2분]
+--- 판정 입력 (analysis_v14/H15_charlm/logs/p0_eval_selftest.log)
+== 판정 입력 (design 5.3절, 실행 전 고정. 판정은 S2) — selftest(v9 4B 가짜 입력)
+  P0-1 H15 단독 fold 0 BA 0.5870 (기준 ≥ 0.45) -> 참
+  P0-2 V11 SK 오답 200개 중 H15 단독 정답 22개 (기준 ≥ 40) -> 거짓
+  P0-3 fold 0 행만 w 0.1로 섞은 SK: 고침 1 / 망침 3 (바뀐 8, fold 0 SK BA Δ -0.0037) (기준 고침 > 망침) -> 거짓
+  P0-P1 gem S 215행 쌍 안 정확도(섞은 d′) 0.6605 (142행) (기준 ≥ 0.6765 = 146행 이상) -> 거짓
+  P0-P2 gem 쌍 AUC(정답 쌍 안 300행, 섞은 d′) 0.6872 (기준 ≥ 0.7013) -> 거짓
+  주 P0 (모두 참) -> 거짓 | 부 P0 (모두 참) -> 거짓 | 재현 점검 R4 맞음, R5 맞음, D4P·NGP 맞음
+  판정 숫자 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H15/p0_selftest.json
+### H15 P0 평가 끝 [0.0분]
+P0 주 거짓, 부 거짓
+--- 판정 입력 (analysis_v14/H15_charlm/logs/h15_eval_selftest.log)
+== 판정 입력 (design 7.1절, 실행 전 고정. 판정은 S2) — selftest(LM = v9 4B 가짜 입력) [2.0분]
+  C1 Δ_SK(H15 − V11) -0.0011 (-0.001116) (기준 ≥ +0.004) -> 거짓 | P(Δ>0) 0.175 (기준 ≥ 0.90) -> 거짓 | Δ>0 fold 1/5 (기준 ≥ 4) -> 거짓 | 95% 구간 [-0.0037, +0.0015] | fold별 -0.0037 / +0.0019 / -0.0019 / -0.0019 / +0.0000 | C1 -> 거짓
+  C2·C3: sim_h15.log '판정 입력' 줄
+  C4 Δ_SK(H15 − D10) -0.0007 (-0.000743) (기준 > 0) -> 거짓 | P(Δ>0) 0.304, Δ>0 fold 1/5 | 95% 구간 [-0.0041, +0.0030]
+  C5 Δ_SK(H15 − NG10) +0.0033 (+0.003331) (기준 > 0) -> 참 | P(Δ>0) 0.911, Δ>0 fold 5/5 | 95% 구간 [-0.0011, +0.0081]
+  C6 Δ_SK(H15s − V11) -0.0011 (-0.001116) (기준 > 0) -> 거짓 | P(Δ>0) 0.175, Δ>0 fold 1/5 | 95% 구간 [-0.0037, +0.0015]
+  (기각 규칙, 주 셀) Δ_SK(H15 − V11) ≤ 0 -> 참 | P(Δ>0) < 0.70 -> 참 | Δ_SK(H15 − D10) ≤ 0 -> 참 | (C2의 Δ̄ < −0.0020은 sim_h15.log, P0는 p0_eval.log)
+  (S1 보고용) D10: 추가 분기 단독 0.5631, M1 0.6357, M2 0.6438, SK 0.6442 | Δ_SK(D10 − V11) -0.0004 [-0.0041, +0.0033] P(Δ>0) 0.418 | fold별 -0.0037 / +0.0056 / +0.0037 / -0.0074 / +0.0000 | Δ>0 fold 2/5
+  (S1 보고용) NG10: 추가 분기 단독 0.5016, M1 0.6320, M2 0.6394, SK 0.6401 | Δ_SK(NG10 − V11) -0.0044 [-0.0093, +0.0000] P(Δ>0) 0.029 | fold별 -0.0056 / -0.0000 / -0.0056 / -0.0093 / -0.0019 | Δ>0 fold 0/5
+  재현 점검: R1 맞음, R2 맞음, R4 맞음, R3은 sim_h15.log
+  selftest: LM 자리에 v9 4B를 넣었으므로 H15 = H15s (SK argmax 다른 지문 0개, 기대 0), 온도 1 (v9 4B 1)
+  판정 숫자 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H15/h15_eval_selftest.json
+
+### H15 평가 끝 [2.0분]
+--- 판정 입력 (analysis_v14/H15_charlm/logs/sim_h15_selftest.log)
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) — selftest(H15 = v9 4B 가짜 입력) [1.4분]
+  C2 G2 test 경로 P 6개 Δ̄ (H15 − V11, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) -0.0007 (-0.000694) (기준 > 0) -> 거짓 | Δ̄ bootstrap 2.5 / 97.5 백분위수 -0.0020 / +0.0005
+  C3 G2 test 경로 P 7개(+ imb) 시나리오 평균 Δ(H15 − V11)의 최솟값 -0.0015 (-0.001534) (기준 ≥ −0.003) -> 참 | m18 -0.0000, m12 -0.0007, m9 -0.0003, m6 -0.0015, m3 -0.0010, mvar -0.0006, imb -0.0011
+  (기각 규칙) C2의 Δ̄ < −0.0020 -> 거짓
+  (참고) H15s − V11: P 6개 Δ̄ -0.0007, P 7개 최솟값 -0.0015 | m18 -0.0000, m12 -0.0007, m9 -0.0003, m6 -0.0015, m3 -0.0010, mvar -0.0006, imb -0.0011
+  (참고) D10 − V11: P 6개 Δ̄ +0.0002, P 7개 최솟값 -0.0010 | m18 +0.0015, m12 +0.0009, m9 -0.0002, m6 -0.0002, m3 -0.0010, mvar +0.0004, imb +0.0004
+  (참고) NG10 − V11: P 6개 Δ̄ -0.0033, P 7개 최솟값 -0.0045 | m18 -0.0045, m12 -0.0032, m9 -0.0025, m6 -0.0029, m3 -0.0042, mvar -0.0028, imb -0.0024
+  재현 점검 R3 맞음 (위 3장), R6 맞음 (위 1장)
+  종합 (h15_eval_selftest.json에서 C1·C4·C5·C6): C1 거짓 (Δ -0.0011, P 0.175, fold 1/5), C2 거짓, C3 참, C4 거짓 (Δ -0.0007), C5 참 (Δ +0.0033), C6 거짓 (Δ -0.0011) | C1~C6 모두 참 거짓
+  종합 기각 규칙(주 셀): Δ_SK(H15 − V11) ≤ 0 참 | P(Δ>0) < 0.70 참 | Δ_SK(H15 − D10) ≤ 0 참 | C2 Δ̄ < −0.0020 거짓 | 하나라도 참 참 (P0 거짓 여부는 p0_eval.log)
+
+### H15 시뮬레이션 끝 [1.4분]
+--- 판정 입력 (analysis_v14/H15_charlm/logs/h15p_eval_selftest.log)
+== 판정 입력 (design 7.2절, 실행 전 고정. 판정은 S2) — selftest(z = v9 4B 가짜 입력) [1.2분]
+  PC1 Δ_SK(H15P − V11) +0.0004 (+0.000368) (기준 ≥ +0.004) -> 거짓 | P(Δ>0) 0.545 (기준 ≥ 0.90) -> 거짓 | Δ>0 fold 1/5 (기준 ≥ 4) -> 거짓 | 95% 구간 [-0.0030, +0.0037] | fold별 -0.0056 / +0.0000 / +0.0000 / +0.0000 / +0.0074 | PC1 -> 거짓
+  PC2·PC3: sim_h15p.log '판정 입력' 줄
+  PC4 Δ_SK(H15P − D4P) -0.0022 (-0.002222) (기준 > 0) -> 거짓 | P(Δ>0) 0.153, Δ>0 fold 0/5 | 95% 구간 [-0.0067, +0.0019]
+  PC5 Δ_SK(H15Ps − V11) +0.0004 (+0.000368) (기준 > 0) -> 참 | P(Δ>0) 0.545, Δ>0 fold 1/5 | 95% 구간 [-0.0030, +0.0037]
+  PC6 목표 밖 13개 라벨 SK recall 평균 Δ(H15P − V11) -0.0005 (-0.000513) (기준 ≥ −0.005) -> 참
+  (기각 규칙, 부 셀) Δ_SK(H15P − V11) ≤ 0 -> 거짓 | P(Δ>0) < 0.70 -> 참 | Δ_SK(H15P − D4P) ≤ 0 -> 참 | (PC2의 Δ̄ < −0.0020은 sim_h15p.log, P0는 p0_eval.log)
+  (참고) D4P: 게이트 뒤 0.6457, SK 0.6472 | Δ_SK(D4P − V11) +0.0026 [-0.0026, +0.0074] P(Δ>0) 0.846 | fold별 +0.0019 / +0.0019 / +0.0019 / +0.0001 / +0.0074 | Δ>0 fold 5/5
+  (참고) NGP: 게이트 뒤 0.6416, SK 0.6446 | Δ_SK(NGP − V11) +0.0000 [-0.0048, +0.0048] P(Δ>0) 0.479 | fold별 +0.0000 / -0.0037 / -0.0000 / +0.0037 / +0.0000 | Δ>0 fold 3/5
+  (참고) Δ_SK(H15P − NGP) +0.0004 [-0.0056, +0.0059] P(Δ>0) 0.560 | fold별 -0.0056 / +0.0037 / +0.0000 / -0.0037 / +0.0074 | Δ>0 fold 3/5
+  재현 점검: R1 맞음, R2 맞음, R5 (D4P 맞음, gem 맞음, NGP 맞음), R3은 sim_h15p.log
+  selftest: z 자리에 같은 v9 4B를 넣었으므로 H15P = H15Ps (SK argmax 다른 지문 0개, 기대 0)
+  판정 숫자 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H15/h15p_eval_selftest.json
+
+### H15P 평가 끝 [1.2분]
+--- 판정 입력 (analysis_v14/H15_charlm/logs/sim_h15p_selftest.log)
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) — selftest(H15P = v9 4B 가짜 입력) [1.5분]
+  PC2 G2 test 경로 P 6개 Δ̄ (H15P − V11, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) -0.0029 (-0.002869) (기준 > 0) -> 거짓 | Δ̄ bootstrap 2.5 / 97.5 백분위수 -0.0055 / -0.0000
+  PC3 G2 test 경로 P 7개(+ imb) 시나리오 평균 Δ(H15P − V11)의 최솟값 -0.0041 (-0.004077) (기준 ≥ −0.003) -> 거짓 | m18 -0.0041, m12 -0.0021, m9 -0.0017, m6 -0.0033, m3 -0.0032, mvar -0.0027, imb -0.0021
+  (기각 규칙) PC2의 Δ̄ < −0.0020 -> 참
+  (참고) H15Ps − V11: P 6개 Δ̄ -0.0029, P 7개 최솟값 -0.0041 | m18 -0.0041, m12 -0.0021, m9 -0.0017, m6 -0.0033, m3 -0.0032, mvar -0.0027, imb -0.0021
+  (참고) D4P − V11: P 6개 Δ̄ -0.0008, P 7개 최솟값 -0.0022 | m18 -0.0022, m12 -0.0008, m9 -0.0000, m6 -0.0022, m3 +0.0017, mvar -0.0011, imb -0.0018
+  (참고) NGP − V11: P 6개 Δ̄ -0.0023, P 7개 최솟값 -0.0033 | m18 -0.0033, m12 -0.0022, m9 -0.0011, m6 -0.0023, m3 -0.0026, mvar -0.0021, imb -0.0028
+  (참고) b0.25 − V11: P 6개 Δ̄ -0.0005, P 7개 최솟값 -0.0013 | m18 -0.0007, m12 +0.0002, m9 +0.0001, m6 -0.0013, m3 -0.0010, mvar -0.0003, imb +0.0006
+  (참고) b0.75 − V11: P 6개 Δ̄ -0.0054, P 7개 최솟값 -0.0068 | m18 -0.0052, m12 -0.0040, m9 -0.0055, m6 -0.0068, m3 -0.0063, mvar -0.0046, imb -0.0046
+  (참고) b1.0 − V11: P 6개 Δ̄ -0.0055, P 7개 최솟값 -0.0073 | m18 -0.0048, m12 -0.0051, m9 -0.0058, m6 -0.0073, m3 -0.0057, mvar -0.0045, imb -0.0050
+  재현 점검 R3 맞음 (위 3장), 게이트 재현 맞음 (위 1장), R2 맞음 (위 1장 군 만들기)
+  종합 (h15p_eval_selftest.json에서 PC1·PC4·PC5·PC6): PC1 거짓 (Δ +0.0004, P 0.545, fold 1/5), PC2 거짓, PC3 거짓, PC4 거짓 (Δ -0.0022), PC5 참 (Δ +0.0004), PC6 참 (Δ -0.0005) | PC1~PC6 모두 참 거짓
+  종합 기각 규칙(부 셀): Δ_SK(H15P − V11) ≤ 0 거짓 | P(Δ>0) < 0.70 참 | Δ_SK(H15P − D4P) ≤ 0 참 | PC2 Δ̄ < −0.0020 참 | 하나라도 참 참 (P0 거짓 여부는 p0_eval.log)
+
+### H15P 시뮬레이션 끝 [1.5분]
+### H15 run selftest 끝 2026-12-03 07:34:26
+	Command being timed: "bash -c bash analysis_v14/H15_charlm/run_h15.sh selftest"
+	User time (seconds): 718.40
+	System time (seconds): 6.26
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:40.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1508764
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 26
+	Minor (reclaiming a frame) page faults: 1816048
+	Voluntary context switches: 552
+	Involuntary context switches: 21624
+	Swaps: 0
+	File system inputs: 241560
+	File system outputs: 11176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
