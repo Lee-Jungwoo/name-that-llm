@@ -1,0 +1,98 @@
+== 0. 작은 Qwen3 모델 [0초]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 61.95it/s]
+  작은 모델 저장: /home/linux/jw/name-that-llm/out/v14/H13/smoke/tiny | 층 6, 은닉 64, 헤드 2/1, 파일 ['config.json', 'generation_config.json', 'merges.txt', 'model.safetensors', 'tokenizer.json', 'tokenizer_config.json', 'vocab.json']
+  T2 기대값(작은 모델): {'model_type': 'qwen3', 'hidden_size': 64, 'num_hidden_layers': 6, 'keep': 4, 'n_lora': 16, 'n_trainable': 29315}
+
+== U1 잘라 읽기
+Loading weights:   0%|          | 0/68 [00:00<?, ?it/s]Loading weights: 100%|██████████| 68/68 [00:00<00:00, 4467.55it/s]
+Loading weights:   0%|          | 0/46 [00:00<?, ?it/s]Loading weights: 100%|██████████| 46/46 [00:00<00:00, 4411.12it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /home/linux/jw/name-that-llm/out/v14/H13/smoke/tiny
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+model.layers.{4, 5}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{4, 5}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{4, 5}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{4, 5}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{4, 5}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{4, 5}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{4, 5}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{4, 5}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{4, 5}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{4, 5}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{4, 5}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  [통과] U1 누락 키 0 (누락 0, 남는 키 22)
+  [통과] U1 은닉 상태 깊이 0~3 = 전체 모델 (최대 차이 0.00e+00)
+
+== U2 탐침 규칙 (가짜 값)
+  [통과] U2 10.0GiB 넘는 P1 제외, P3·P4 5% 동률 -> 순서로 P3 P3 (가장 빠른 1.550 s/스텝의 5% 안 후보 중 순서상 처음)
+  [통과] U2 가장 빠른 P2 P2 (가장 빠른 1.200 s/스텝의 5% 안 후보 중 순서상 처음)
+  [통과] U2 경계 10.0GiB는 통과, 10.01은 제외 P1 (가장 빠른 1.000 s/스텝의 5% 안 후보 중 순서상 처음)
+  [통과] U2 모두 OOM -> 멈춤 후보 모두 OOM이거나 최대 메모리 10.0GiB 초과
+  [통과] U2 2.5 s/스텝 x 4,418 = 3.07시간 > 3.0 -> 멈춤 P3의 예상 E1 3.07시간이 3.0시간을 넘음
+  [통과] U2 2.4 s/스텝 x 4,418 = 2.95시간 -> 고름 P3 (가장 빠른 2.400 s/스텝의 5% 안 후보 중 순서상 처음)
+
+== U3 unit 묶음 (실제 E1 행)
+  [통과] U3 전체: 스텝 수 4418 (ceil(행/9) 4418, 설계 4,418 ± 50) | 9행 아닌 스텝 1개 (크기 [8, 9])
+  [통과] U3 전체: 모든 행 한 번씩 
+  [통과] U3 전체: 스텝 사이에 나뉜 unit 0 (seed 42 / 142) (0 / 0) | 스텝 안 3자 짝은 세 라벨 하나씩 True
+  [통과] U3 전체: seed 142 순서 해시 ≠ seed 42 (d32a06cd1fde / 1db9e118f56a)
+  [통과] U3 전체: 같은 seed 다시 = 같은 해시 
+  [통과] U3 smoke 300행: 스텝 수 34 (ceil(행/9) 34) | 9행 아닌 스텝 1개 (크기 [3, 9])
+  [통과] U3 smoke 300행: 모든 행 한 번씩 
+  [통과] U3 smoke 300행: 스텝 사이에 나뉜 unit 0 (seed 42 / 142) (0 / 0) | 스텝 안 3자 짝은 세 라벨 하나씩 True
+  [통과] U3 smoke 300행: seed 142 순서 해시 ≠ seed 42 (f38aed1e8442 / 692673262c1f)
+  [통과] U3 smoke 300행: 같은 seed 다시 = 같은 해시 
+
+== A seed 42, 예산 0.001시간 [5초]
+  [A] 종료 코드 1 | 12초 | 마지막 줄:   warnings.warn( | 로그 /home/linux/jw/name-that-llm/out/v14/H13/smoke/log_A.txt
+  [통과] A 종료 코드 1, == H13 FAIL == 
+  [통과] A 예산 도달 -> 체크포인트 저장 | [e1] 시간 예산 도달, 7/34 스텝에서 중단 / [e1] 체크포인트 저장: 7/34 스텝 | 0.1분
+  [통과] A E1 가중치 없음 
+  [통과] A 탐침: P1(11.0GiB) 제외, P2 OOM, P3·P4 동률 -> P3 (1 x 9, checkpointing 끔) P3 (가장 빠른 1.550 s/스텝의 5% 안 후보 중 순서상 처음)
+  [통과] A T1·T2·T3·T8 줄 참 | T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_ | T8 (CPU 점검) 메모리 상한 없음 | T2 백본 config: model_type qwen3 / hidden 64 / 원래 층 6 / 남긴 층 4 / LoRA 층 16 / 학습 파라미터 29,315  | T3 E1 /home/linux/jw/name-that-llm/out/v14/H13/data/e1_rows.parquet md5 7dcd559cbff7cdcdbe
+
+== B 같은 명령 (이어 하기) [17초]
+  [B] 종료 코드 0 | 15초 | 마지막 줄:   warnings.warn( | 로그 /home/linux/jw/name-that-llm/out/v14/H13/smoke/log_B.txt
+  [통과] B 종료 코드 0, == H13 P0 DONE == 
+  [통과] B 체크포인트에서 이어 함 | [e1] 체크포인트에서 이어 하기: 7/34 스텝 (epoch 0, 스텝 7부터), loss 1.146
+  [통과] B 탐침 다시 안 함(probe.json 씀) 
+  [통과] B T4 줄 참 (나뉜 3자 짝 0) | T4 E1 스텝 34/34 (설계 4418 ± 50, 이 행 수의 ceil(행/9) 34) | 3자 짝이 스텝 사이에 나뉜 수 0 (기대 0) | 비정상 손실로 건너뜀 0/300 (0.0000%, 기준 < 1%) -> True
+  [통과] B T5 fold 0·1 (fold k 지문 0행, 모두 세 라벨) | T5 fold 0: E2 학습 행 18 (기대 약 359) | fold 0 지문 0행 (기대 0) | 정답이 모두 세 라벨 True | T5 fold 1: E2 학습 행 18 (기대 약 359) | fold 1 지문 0행 (기대 0) | 정답이 모두 세 라벨 True
+  [통과] B T7 첫 갱신 LoRA B grad norm > 0, sdpa (4줄)
+  [통과] B T6 줄 참 | T6 OOF /home/linux/jw/name-that-llm/out/v14/H13/smoke/ntl_fg3_smk_oof.npz 키 ['fold', 'ids', 'labels3', 'test_ids', 'test_z', 'y', 'z', 'z_e1'] | z (2699, 3), z_e1 (2699, 3), test_z (3, 3) | ids = oof_
+  [통과] B npz 키·모양 ['fold', 'ids', 'labels3', 'test_ids', 'test_z', 'y', 'z', 'z_e1'] z (2699, 3) z_e1 (2699, 3) test_z (3, 3)
+  [통과] B npz ids·y = oof_v10, fold = oof_v4, labels3 
+  [통과] B z: fold 0·1 행 유한, 나머지 NaN (부분 실행), z_e1 전부 유한 
+  [통과] B E1 곡선 10점 (끊기 전 점 + 이어 한 점) step [3, 6, 9, 12, 15, 18, 21, 24, 27, 30]
+  [통과] B 파일 (e1, fold0·1, full, probe, curve, times), 체크포인트 지워짐 ['e1_curve.csv', 'ntl_fg3_smk_e1.pt', 'ntl_fg3_smk_fold0.pt', 'ntl_fg3_smk_fold1.pt', 'ntl_fg3_smk_full.pt', 'probe.json', 'times.json']
+
+== C seed 42, 끊지 않음 [33초]
+  [C] 종료 코드 0 | 21초 | 마지막 줄:   warnings.warn( | 로그 /home/linux/jw/name-that-llm/out/v14/H13/smoke/log_C.txt
+  [통과] C 종료 코드 0 
+  [통과] C E1 가중치 = B (끊기·이어 하기가 결과를 바꾸지 않음) (최대 차이 0)
+  [통과] C z·z_e1·test_z = B 
+  [통과] C E1 곡선 = B 
+
+== D seed 142 --no-full [54초]
+  [D] 종료 코드 0 | 22초 | 마지막 줄:   warnings.warn( | 로그 /home/linux/jw/name-that-llm/out/v14/H13/smoke/log_D.txt
+  [통과] D 종료 코드 0, == H13S DONE == 
+  [통과] D 탐침 P4 (3 x 3, checkpointing) P4 (가장 빠른 1.200 s/스텝의 5% 안 후보 중 순서상 처음)
+  [통과] D E1 unit 순서 해시 seed 142 ≠ seed 42 | , 9행보다 작은 스텝 1개 | 첫 epoch 순서 해시: seed 42 f38aed1e8442 / 실행 seed 142 692673262c1f
+  [통과] D의 seed 42 해시 = B 실제 실행 해시 
+  [통과] D E2 행 순서 해시 seed 142 ≠ seed 42 | 배치 3, 마이크로 12개) | 첫 epoch 순서 해시: seed 42 334bd451d72a / 실행 seed 142 0f7b4de1d620
+  [통과] D z ≠ B z (fold 0·1), test_z는 fold 평균 
+  [통과] D T7 checkpointing True 
+
+== E 모든 후보 가짜 OOM [76초]
+  [E] 종료 코드 1 | 4초 | 마지막 줄:   warnings.warn( | 로그 /home/linux/jw/name-that-llm/out/v14/H13/smoke/log_E.txt
+  [통과] E 탐침 멈춤 -> == H13 FAIL ==, 종료 코드 1, E1 가중치 없음 | [probe] 멈춤: 후보 모두 OOM이거나 최대 메모리 10.0GiB 초과. E1을 시작하지 않습니다(S2에 알림).
+
+== F 가짜 s/스텝 400초 -> 시간 멈춤 [80초]
+  [F] 종료 코드 1 | 10초 | 마지막 줄:   warnings.warn( | 로그 /home/linux/jw/name-that-llm/out/v14/H13/smoke/log_F.txt
+  [통과] F 예상 E1 > 3.0시간 -> == H13 FAIL ==, E1 시작 안 함 | [probe] 멈춤: P1의 예상 E1 3.78시간이 3.0시간을 넘음. E1을 시작하지 않습니다(S2에 알림).
+
+== 요약: 48/48 통과 [90초]
+### H13 smoke 끝
