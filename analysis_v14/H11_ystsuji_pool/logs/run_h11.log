@@ -1,0 +1,63 @@
+===== expq v14_h11_run 시작 2026-12-03 05:27:39 =====
+### 2026-12-03 05:27:39 H11 시작 (commit 7c0be95)
+최종 P0(a·b·c) 참, fable 판 F2 (out/v14/H11/p0.json) → 본 fit 진행
+### 2026-12-03 05:27:39 군 Y0 prepare
+입력 폴더 out/v14/H11/input_1118: 풀 파일 1개 -> data/open-pool/ntl_open_pool.parquet, md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 일치
+prepare Y0: 이미 있음 (out/v14/H11/Y0/cache_n5000, fable 판 F2 = p0.json) → 건너뜀
+### 2026-12-03 05:27:40 군 Y0 fit n5000_bal
+입력 폴더 out/v14/H11/input_1118: 풀 파일 1개 -> data/open-pool/ntl_open_pool.parquet, md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 일치
+fit: 풀 106,486행 (R0 88,107), train 가중치 12.00, 라벨 균형 가중치 R0/18/counts | 예상 최대 메모리 7.8GB, 남은 메모리 12.7GB
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+  fold 0: 5.5분, liblinear 반복 수 31, 지금까지 최대 메모리 6.9GB, 검증 BA 0.498
+  fold 1: 5.4분, liblinear 반복 수 31, 지금까지 최대 메모리 6.9GB, 검증 BA 0.535
+  fold 2: 5.3분, liblinear 반복 수 31, 지금까지 최대 메모리 6.9GB, 검증 BA 0.519
+  fold 3: 5.3분, liblinear 반복 수 31, 지금까지 최대 메모리 6.9GB, 검증 BA 0.502
+  fold 4: 5.3분, liblinear 반복 수 31, 지금까지 최대 메모리 6.9GB, 검증 BA 0.487
+fit Y0 n5000_bal: n-gram OOF BA 0.5082 (fold별 [0.498, 0.535, 0.519, 0.502, 0.487]) | 행 가중치 claude-fable-5 0.6288, claude-opus-4-6 0.6293, claude-opus-4-8 0.6266, claude-opus-5 0.6235, claude-sonnet-5 0.6292, glm-5.3 0.7312, glm-5.3-flash 0.6373, 다른 라벨 0.9790~1.3823 | 라벨별 가중치 합 4894.83~4894.83, 전체 88107.0 | train 가중치 몫 0.269 | liblinear 반복 수 [31, 31, 31, 31, 31] | fold별 [5.5, 5.4, 5.3, 5.3, 5.3]분, 합 26.8분, 전체 27.5분, 최대 메모리 6.9GB
+저장: out/v14/H11/Y0/ngram_oof_n5000_bal.npz
+### 2026-12-03 05:55:13 군 Y1 prepare
+입력 폴더 out/v14/H11/input_1118: 풀 파일 1개 -> data/open-pool/ntl_open_pool.parquet, md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 일치
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v14/H11_ystsuji_pool/h11_pool.py", line 915, in <module>
+    cmd_prepare(args[0])
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v14/H11_ystsuji_pool/h11_pool.py", line 735, in cmd_prepare
+    meta_c = json.loads((CACHES[BASE_OF[g]] / "meta.json").read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.3/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.3/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11_H3/A1/cache_n5000/meta.json'
+### H11 실패 (줄 63, 종료 코드 1, 2026-12-03 05:55:15)
+Command exited with non-zero status 1
+	Command being timed: "bash -c bash analysis_v14/H11_ystsuji_pool/run_h11.sh"
+	User time (seconds): 1604.42
+	System time (seconds): 48.24
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 27:36.58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9129028
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 432
+	Minor (reclaiming a frame) page faults: 11063065
+	Voluntary context switches: 5432
+	Involuntary context switches: 29252
+	Swaps: 0
+	File system inputs: 1783072
+	File system outputs: 768
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

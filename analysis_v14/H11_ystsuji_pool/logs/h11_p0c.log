@@ -1,0 +1,44 @@
+Y0 fold 0 OOF: out/v14/H11/Y0/fold0_oof.npz | fable 판 F2, 풀 106,486행 (R0 88,107), fit 5.6분, 반복 수 31, 최대 메모리 6.9GB
+C0 n-gram: out/pool/ngram_oof_n5000_bal.npz | ng_mix = C0에서 fold 0 행 540개만 Y0 fold 0으로 바꿈 | DeBERTa out/v11/H4/ntl_deb_v11h4_oof.npz | LoRA analysis_v10/oof_v10.npz | 블렌드 lora 0.6 / deb 0.2 / ng 0.2 → 회사 게이트 → Sinkhorn (2,699행 전체)
+온도: C0 {'ng': 0.2, 'lora': 1, 'deb': 1} | ng_mix {'ng': 0.2, 'lora': 1, 'deb': 1} (T_ng는 ng_mix 전체로 다시 맞춤)
+
+== P0-c 지표 (fold 0 행 540개; 참고로 2,699행 전체)
+| 지표 | C0 fold 0 | ng_mix fold 0 | Δ fold 0 | C0 전체 | ng_mix 전체 | Δ 전체 |
+|---|---:|---:|---:|---:|---:|---:|
+| M0 n-gram 단독 | 0.4796 | 0.4981 | +0.0185 | 0.5012 | 0.5049 | +0.0037 |
+| M1 블렌드 | 0.6148 | 0.6167 | +0.0019 | 0.6342 | 0.6346 | +0.0004 |
+| M2 게이트 뒤 | 0.6259 | 0.6259 | +0.0000 | 0.6424 | 0.6427 | +0.0004 |
+| SK 게이트 뒤 + Sinkhorn | 0.6296 | 0.6296 | +0.0000 | 0.6446 | 0.6438 | -0.0007 |
+
+바뀐 지문 (SK): fold 0 14개 (고침 4, 망침 4) | fold 1~4 13개 (고침 2, 망침 4; T_ng·Sinkhorn 편향이 바뀐 몫, 기록만)
+  그중 정답 7개 라벨 (fold 0): 바뀜 14, 고침 4, 망침 4
+
+== 6쌍 SK 상호 오답 (fold 0 행; A→B + B→A) C0 → ng_mix
+  glm-5.3 · glm-5.3-flash: 15 (9 + 6) → 14 (10 + 4) | Δ -1 (A→B +1, B→A -2)
+  claude-fable-5 · glm-5.3: 8 (5 + 3) → 9 (5 + 4) | Δ +1 (A→B +0, B→A +1)
+  claude-fable-5 · glm-5.3-flash: 11 (9 + 2) → 10 (8 + 2) | Δ -1 (A→B -1, B→A +0)
+  claude-opus-4-8 · claude-sonnet-5: 7 (6 + 1) → 7 (6 + 1) | Δ +0 (A→B +0, B→A +0)
+  claude-fable-5 · claude-opus-4-8: 5 (5 + 0) → 5 (5 + 0) | Δ +0 (A→B +0, B→A +0)
+  claude-fable-5 · claude-sonnet-5: 1 (0 + 1) → 2 (0 + 2) | Δ +1 (A→B +0, B→A +1)
+  6쌍 합 47 → 47 (Δ +0)
+
+== 7개 라벨 SK recall (fold 0 행) C0 → ng_mix
+  claude-fable-5       (fold 0 30행) 0.300 → 0.333 (Δ +0.033)
+  claude-opus-4-6      (fold 0 30행) 0.867 → 0.867 (Δ +0.000)
+  claude-opus-4-8      (fold 0 30행) 0.667 → 0.700 (Δ +0.033)
+  claude-opus-5        (fold 0 30행) 0.833 → 0.833 (Δ +0.000)
+  claude-sonnet-5      (fold 0 30행) 0.733 → 0.733 (Δ +0.000)
+  glm-5.3              (fold 0 30행) 0.367 → 0.300 (Δ -0.067)
+  glm-5.3-flash        (fold 0 30행) 0.533 → 0.533 (Δ +0.000)
+  recall 오른 라벨 2개 / 내린 라벨 1개 (7개 중), 내린 라벨 Δ 합 -0.067
+  (기록) 손대지 않은 11개 라벨 fold 0 SK recall 평균 0.6394 → 0.6394 (Δ +0.0000)
+
+== P0 판정 입력 (최종) (design 5장·5.1, 실행 전 고정. 판정은 S2)
+  P0-a 6쌍 · 2시드 평균 쌍 AUC Δ(Y* − C) +0.0186 (+0.018550) > 0 -> 참 (h11_p0.log)
+  P0-b 6쌍 · 2시드 평균 쌍 AUC Δ(R − N) +0.0049 (+0.004942) > 0 -> 참 (h11_p0.log)
+  P0-c fold 0 행 SK BA(ng_mix) − SK BA(C0) = 0.6296 − 0.6296 = +0.0000 (+0.000000) ≥ 0 -> 참 (fable 판 F2)
+  (함께 적음) fold 0 M0 Δ +0.0185, M2 Δ +0.0000 | 6쌍 SK 상호 오답 Δ +0 | 7개 라벨 recall 오른 2 / 내린 1, 내린 Δ 합 -0.067 | 전체 2,699행 SK Δ -0.0007 (참고)
+  최종 P0 = P0-a 그리고 P0-b 그리고 P0-c -> 참
+저장: out/v14/H11/p0.json (p0c, p0c_ok, p0 = 최종, p0c_detail)
+
+### H11 P0-c 끝 [0.0분]
