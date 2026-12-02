@@ -10,7 +10,7 @@
 | v14-H3 | n-gram 분기 kimi-k3 풀을 reasoning=high 정제 출처로(풀 high + markbarney F2 + adisak high F3_typo) | 새 데이터 (CPU) | 자체 (S5 v14 1차) | 진행 | ctx_bf1c3524a6dd |
 | v14-H4 | 영어 웹 현대 인코더(ModernBERT-large) 분기, H2 P0 틀 + DeBERTa 불일치 기준 | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 + H2 S2 제안 | **기각** (P0-3 거짓: SK 오답 중 정답 38 < 40; BA 0.5185, 불일치 vs DeBERTa 0.4500은 통과) | ctx_afee30958222 |
 | v14-H5 | 문단 단위 n-gram 다중 사례(MIL) 분기 | 새 아키텍처 (CPU) | 자체 | 대기 (CPU 1순위) | 스펙 out/orchestration/spec_S2_v14_H5.md |
-| v14-H6 | 다른 계열 디코더(Gemma 계열 4B급) LoRA 분기 | 새 아키텍처 (WSL GPU, RTX 3060, P0 ≤ 4h·본 학습 ≤ 20h 승인) | 자체 | 대기 (**WSL 첫 위임**, W팀장 준비 뒤) | 스펙 spec_S2_v14_H6.md (WSL판) |
+| v14-H6 | 다른 계열 디코더(Gemma 계열 4B급) LoRA 분기 | 새 아키텍처 (WSL GPU, RTX 3060, P0 ≤ 4h·본 학습 ≤ 20h 승인) | 자체 | 진행 (WSL, W팀장) | WSL S2 (W팀장이 띄움) |
 | v14-H7 | glm·gemini·fable 같은 프롬프트 짝 균형 추출(colajia 제외) + S5 NIM glm-flash 짝으로 n-gram 풀 | 새 데이터 (CPU) | 자체 + S5 | 대기 (CPU 2순위, S5 2차 뒤 우선) | 스펙 spec_S2_v14_H7.md |
 | v14-H8 | DeBERTa H4 임베딩 kNN 검색 분기(풀 색인, 비모수) | 새 아키텍처 (GPU 임베딩 + CPU 검색) | 자체 | 진행 | ctx_50d46cd0953e |
 | v14-H9 | 어려운 쌍 이진 신경망 전문가(쌍 합 보존, 쌍 안 비율만 재분배) | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 | 대기 (서버 GPU 1순위) | 스펙 spec_S2_v14_H9.md |
