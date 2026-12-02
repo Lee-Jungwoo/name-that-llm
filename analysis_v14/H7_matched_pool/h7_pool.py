@@ -12,6 +12,7 @@ analysis_pool/pool_oof.py, analysis_v11/H3_pool1125/h3_pool.py, analysis_corpus/
   - fit: w_pool 한 줄만 설계 3.1-4 식 (R0 / 18 / counts)[y_pool], R0 = 88,107로 바꿉니다 (H3과 같음).
 
 추출 (설계 3장, 실험 전 고정):
+  후보 (2.1, 보완 0abf543): S5 저충실도·누수 제외 + glm-5.3 gen_reasoning == "low" 제외 + match_weight > 0 (+ NIM, 2.2).
   M (3.2): 묶음 G1 = {fable, glm-5.3, glm-5.3-flash}, G2 = {gemini-3.7, gemini-3.8}. rng = default_rng(1000 + s) 하나를
      G1 → G2 순서로 씁니다. 묶음마다 층 k = |G| → 1의 프롬프트(키 순으로 정렬한 뒤)를 rng.permutation으로 한 번 섞고(층 순서 k 내림차순),
      라벨 순서(2.1 표 순서)대로: NIM 행(0층, glm-5.3-flash만) 전부 → 위 층부터 회차마다 프롬프트당 한 행(match_weight 비례,
@@ -94,6 +95,8 @@ LOW_FID_BY_MODEL = {
 }
 TAU_SIM, TAU_COS = 0.1840, 0.30
 LEAK_COLS = ["max_sim_train_prompt", "max_cos_train", "flag_near_train_prompt", "flag_train_prompt_regen"]
+# 설계 2.1 보완 (S2 2026-12-03, 커밋 0abf543, 실행 전): glm-5.3 gen_reasoning == "low" 행도 후보에서 뺌 (M·Q 같은 후보)
+LOW_REASON = {"glm-5.3": "low"}
 # 설계 2.1 표 (설계 전 직접 셈, train 정규화 중복 제외 전): 노트북 필터 전, 저충실도, 누수, 정제 후
 DESIGN_COUNTS = {"claude-fable-5": (12773, 48, 954, 11781), "glm-5.3": (12450, 503, 783, 11204), "glm-5.3-flash": (12745, 511, 825, 11463),
                  "gemini-3.7-flash": (3541, 266, 115, 3162), "gemini-3.8-flash": (23542, 772, 1319, 21519)}
@@ -161,6 +164,14 @@ def lowfid_mask(df):
     return bad
 
 
+def lowreason_mask(df):
+    """설계 2.1 보완: glm-5.3 중 gen_reasoning == "low"인 행."""
+    bad = np.zeros(len(df), dtype=bool)
+    for m, r in LOW_REASON.items():
+        bad |= ((df["model"] == m) & (df["gen_reasoning"] == r)).to_numpy()
+    return bad
+
+
 def leak_ok_mask(df):
     """build_matched_pairs_v14.py의 leak_ok 식 그대로 (결측은 0·거짓)."""
     return ((df["max_sim_train_prompt"].fillna(0.0) < TAU_SIM)
@@ -199,19 +210,19 @@ def cmd_cand():
     train = pd.read_csv(TRAIN_CSV)
     train["text"] = train["text"].astype(str)
     tr_norm = set(train.text.map(norm))
-    raw, pool18 = load_pool18(train, ["id", "text", "model", "match_weight", "prompt_canon", "source_dataset", *LEAK_COLS])
+    raw, pool18 = load_pool18(train, ["id", "text", "model", "match_weight", "prompt_canon", "source_dataset", "gen_reasoning", *LEAK_COLS])
     say(f"train {len(train):,}행 | 11/18 판 풀 {POOL_ROWS:,}행 → 노트북 필터(라벨 18개, train 정규화 중복 제외) {len(pool18):,}행")
     assert pool18["id"].is_unique, "풀 id가 유일하지 않음"
 
     say("\nD1: 목표 라벨 후보·정제 단계별 행 수")
-    say("| 라벨 | 노트북 필터 전 | 저충실도 | 누수 | 둘 중 하나 | 정제 후 (필터 전 기준) | 설계 2.1 표 (전/저/누/후) | 같음 | "
-        "노트북 필터 뒤 | + 정제 | + match_weight > 0 (후보) | colajia |")
-    say("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    say("| 라벨 | 노트북 필터 전 | 저충실도 | 누수 | 둘 중 하나 | 정제 후 (필터 전 기준, low 제외 전) | 설계 2.1 표 (전/저/누/후) | 같음 | "
+        "glm-5.3 low (필터 전) | 노트북 필터 뒤 | + 정제 (저충실도·누수·low) | + match_weight > 0 (후보) | colajia |")
+    say("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     rawt = raw[raw.model.isin(TARGETS)].reset_index(drop=True)
-    rb, rl = lowfid_mask(rawt), ~leak_ok_mask(rawt)
+    rb, rl, rr = lowfid_mask(rawt), ~leak_ok_mask(rawt), lowreason_mask(rawt)
     pt = pool18[pool18.model.isin(TARGETS)].reset_index(drop=True)
-    pb, pl = lowfid_mask(pt), ~leak_ok_mask(pt)
-    keep = ~pb & ~pl & (pt.match_weight.fillna(0).to_numpy(dtype=float) > 0)
+    pb, pl, pr = lowfid_mask(pt), ~leak_ok_mask(pt), lowreason_mask(pt)
+    keep = ~pb & ~pl & ~pr & (pt.match_weight.fillna(0).to_numpy(dtype=float) > 0)
     cand_pool = pt[keep].copy()
     d1 = {}
     all_same = True
@@ -220,16 +231,18 @@ def cmd_cand():
         n_raw, n_b, n_l_, n_any = int(mr.sum()), int((mr & rb).sum()), int((mr & rl).sum()), int((mr & (rb | rl)).sum())
         clean_raw = n_raw - n_any
         n_nb = int(mp.sum())
-        n_clean = int((mp & ~pb & ~pl).sum())
+        n_clean = int((mp & ~pb & ~pl & ~pr).sum())
+        n_low = int((mr & rr).sum())
         n_cand = int((mp & keep).sum())
         n_cola = int(cand_pool.source_dataset[cand_pool.model == l].fillna("").str.contains("colajia", case=False).sum())
         same = (n_raw, n_b, n_l_, clean_raw) == DESIGN_COUNTS[l]
         all_same &= same
-        d1[l] = dict(raw=n_raw, lowfid=n_b, leak=n_l_, removed=n_any, clean_raw=clean_raw, nb_filter=n_nb, nb_clean=n_clean, cand_pool=n_cand,
-                     colajia=n_cola)
+        d1[l] = dict(raw=n_raw, lowfid=n_b, leak=n_l_, removed=n_any, clean_raw=clean_raw, low_reason=n_low, nb_filter=n_nb, nb_clean=n_clean,
+                     cand_pool=n_cand, colajia=n_cola)
         say(f"| {l} | {n_raw:,} | {n_b:,} | {n_l_:,} | {n_any:,} | {clean_raw:,} | {'/'.join(f'{x:,}' for x in DESIGN_COUNTS[l])} | {same} | "
-            f"{n_nb:,} | {n_clean:,} | {n_cand:,} | {n_cola} |")
-    say(f"설계 2.1 표(설계 전 셈)와 단계별 행 수가 모두 같음: {all_same} (기록)")
+            f"{n_low:,} | {n_nb:,} | {n_clean:,} | {n_cand:,} | {n_cola} |")
+    say(f"설계 2.1 표(설계 전 셈, low 제외 전)와 단계별 행 수가 모두 같음: {all_same} (기록) | glm-5.3 gen_reasoning == 'low' (노트북 필터 전) "
+        f"{int(((rawt.model == 'glm-5.3').to_numpy() & rr).sum()):,}행 (설계 보완 1,933)")
 
     # NIM (설계 2.2)
     st, line = s5_job_status()
@@ -522,13 +535,13 @@ def cmd_check():
     nl = n_target(cand)
     say(f"후보 {rel(CAND)} {len(cand):,}행, n_l {nl}")
     # 선택 행 출처 점검용: 풀 원본 플래그 (id 기준)
-    flagsrc = pd.read_parquet(POOL_SRC, columns=["id", "model", "source_dataset", *LEAK_COLS])
+    flagsrc = pd.read_parquet(POOL_SRC, columns=["id", "model", "source_dataset", "gen_reasoning", *LEAK_COLS])
     flagsrc["id"] = flagsrc["id"].astype(str)
     flagsrc = flagsrc.set_index("id")
     # C 표본의 prompt_canon·id를 찾기 위한 (text, model) → (id, prompt_canon) (노트북 필터 뒤 풀, 첫 행)
     train = pd.read_csv(TRAIN_CSV)
     train["text"] = train["text"].astype(str)
-    _, p18 = load_pool18(train, ["id", "text", "model", "prompt_canon", "source_dataset", *LEAK_COLS])
+    _, p18 = load_pool18(train, ["id", "text", "model", "prompt_canon", "source_dataset", "gen_reasoning", *LEAK_COLS])
     p18 = p18[p18.model.isin(TARGETS)].drop_duplicates(["text", "model"], keep="first")
     tm2 = p18.set_index(["text", "model"])
     nim_rows = pd.read_parquet(NIM_ROWS)
@@ -558,8 +571,9 @@ def cmd_check():
         ct["source"] = POOL_TAG
         n_lf = int(lowfid_mask(hit.reset_index(drop=True).assign(model=ct.model.values)).sum())
         n_lk = int((~leak_ok_mask(hit.reset_index(drop=True))).sum())
+        n_lr = int(lowreason_mask(hit.reset_index(drop=True).assign(model=ct.model.values)).sum())
         say(f"  {c} 표본 목표 라벨 행 {len(ct):,} (라벨별 {ct.model.value_counts().reindex(TARGETS).tolist()}) | 풀에서 못 찾은 행 {int(hit['id'].isna().sum())} | "
-            f"(참고) 저충실도 출처 행 {n_lf:,}, 누수 행 {n_lk:,}")
+            f"(참고) 저충실도 출처 행 {n_lf:,}, 누수 행 {n_lk:,}, glm-5.3 low 행 {n_lr:,}")
         ct[["id", "text", "model", "prompt_canon", "source_dataset", "source"]].to_parquet(SAMPLES / f"{c}_target.parquet", index=False)
         say(f"  D1 {c}:")
         D1[c] = sel_stats(c, ct)
@@ -592,13 +606,14 @@ def cmd_check():
             sel_cola = int(fr.source_dataset.fillna("").str.contains("colajia", case=False).sum())
             sel_lf = int(lowfid_mask(fr.reset_index(drop=True)).sum())
             sel_lk = int((~leak_ok_mask(fr.reset_index(drop=True))).sum())
+            sel_lr = int(lowreason_mask(fr.reset_index(drop=True)).sum())
             in_cand = bool(set(tr["id"]) <= set(cand["id"]))
             uniq = bool(tr["id"].is_unique)
-            r3 = head and tail and cnt_ok and nim_all and sel_cola == 0 and sel_lf == 0 and sel_lk == 0 and in_cand and uniq
+            r3 = head and tail and cnt_ok and nim_all and sel_cola == 0 and sel_lf == 0 and sel_lk == 0 and sel_lr == 0 and in_cand and uniq
             ok &= r3
             say(f"  R3: {g} 표본 {len(sw):,}행 = 목표 밖 {n_oth:,} + 목표 {len(tr):,} | 목표 밖 13개 라벨 행이 {c} 표본의 같은 라벨 행과 같은 행·같은 상대 순서 {head} | "
                 f"끝이 뽑은 목표 행 그대로 {tail} | 라벨별 행 수 = v11 (목표 5개는 n_l) {cnt_ok} | NIM 행 {len(nim_ids):,}개 전부 있음 {nim_all} | "
-                f"선택 행 colajia {sel_cola} · 저충실도 {sel_lf} · 누수 {sel_lk} | 후보 안 {in_cand} | id 중복 없음 {uniq} → {'맞음' if r3 else '틀림'}")
+                f"선택 행 colajia {sel_cola} · 저충실도 {sel_lf} · 누수 {sel_lk} · glm-5.3 low {sel_lr} | 후보 안 {in_cand} | id 중복 없음 {uniq} → {'맞음' if r3 else '틀림'}")
             say(f"      라벨별 {cnt.tolist()}")
             w = pool_weights(ys, r0)
             oth_mask_b = ~np.isin(yb, [L2I[l] for l in TARGETS])
