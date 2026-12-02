@@ -113,7 +113,7 @@ def main():
         sys.exit(2)
 
     # ------------------------------------------------------------ 군의 G (V11 = 표의 BASE, H8, S1H, D10)
-    bh = Blend(D["ng"], D["lora"], load_deb(DEB_PATHS["H8"], D), y, D["folds"], lsm_fn=_lsm)
+    bh = Blend(D["ng"], D["lora"], load_deb(DEB_PATHS["H4"], D), y, D["folds"], lsm_fn=_lsm)  # V11 기준 DeBERTa = v11-H4 (군 이름 H8과 다름)
     v4 = np.load(ROOT / "analysis_v4/oof_v4.npz", allow_pickle=True)
     assert (v4["y"] == y).all()
     ADD = {"D10": v4["lora_oof"].astype(np.float32)}
