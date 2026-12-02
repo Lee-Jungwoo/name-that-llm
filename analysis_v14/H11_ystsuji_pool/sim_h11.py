@@ -52,6 +52,7 @@ NG_PATHS = {"C0": ROOT / "out/pool/ngram_oof_n5000_bal.npz", "C1": ROOT / "out/v
 NEW = ("Y0", "Y1", "YQ0")
 SELF_OF = {"Y0": "C0", "Y1": "C1", "YQ0": "C0"}
 FABLE = "claude-fable-5"
+TARGETS = [FABLE, "claude-opus-4-6", "claude-opus-4-8", "claude-opus-5", "claude-sonnet-5", "glm-5.3", "glm-5.3-flash"]  # 설계 2장 7개 라벨
 TPAIRS = [("glm-5.3", "glm-5.3-flash"), (FABLE, "glm-5.3"), (FABLE, "glm-5.3-flash"), ("claude-opus-4-8", "claude-sonnet-5"),
           (FABLE, "claude-opus-4-8"), (FABLE, "claude-sonnet-5")]  # 설계 5장 6쌍
 HAS_YQ = args.selftest or NG_PATHS["YQ0"].exists()
@@ -286,7 +287,7 @@ def main():
         return 0.5 * ((d["Y0"] - d["C0"]) + (d["Y1"] - d["C1"]))
 
     log(f"\n== 2. 시나리오 × 군 (거리 {CLUSTER_DISTANCE}, R = {args.R}, m18·merge_m18_f0.3은 R = 1) {el()}")
-    recs, BOOT, STORE, MUT = [], {}, {}, {}
+    recs, BOOT, STORE, MUT, REC7 = [], {}, {}, {}, {}
     for name in ORDER:
         group, _, r1 = SCEN[name]
         R = 1 if r1 else args.R
@@ -330,6 +331,7 @@ def main():
                 MUT = {(a, j): (int(((yy == ia) & (preds[a] == ib)).sum()), int(((yy == ib) & (preds[a] == ia)).sum()),
                                 float((preds[a][yy == ia] == ia).mean()), float((preds[a][yy == ib] == ib).mean()))
                        for a in ARMS for j, (ia, ib) in enumerate(TPI)}
+                REC7 = {(a, l): float((preds[a][yy == HL.index(l)] == HL.index(l)).mean()) for a in ARMS for l in TARGETS}
         log(f"  {name:15s} 끝 {el()}")
     df = pd.DataFrame(recs)
 
@@ -493,6 +495,22 @@ def main():
         log(f"  6쌍 상호 오답 합: " + ", ".join(f"{nmA(a)} {MT6[a]}" for a in ARMS)
             + f" | 판 효과 Δ {effd(MT6):+.1f} (" + ", ".join(f"{h} − {l} {MT6[h] - MT6[l]:+d}" for h, l in DIFFS) + ")")
 
+    LOSS = None
+    if MUT:
+        log(f"\n-- 7b. m18 짝 손실 표 (설계 6장, 부 지표): 판 효과 Δ ½[(Y0 − C0) + (Y1 − C1)] (Y0 − C0 / Y1 − C1)")
+        log("| 쌍 A · B | recall A Δ | recall B Δ | A→B 오답 Δ | B→A 오답 Δ | 상호 오답 Δ |")
+        log("|---|---|---|---|---|---|")
+        for j, (pa_, pb_) in enumerate(TPAIRS):
+            v = {a: (MUT[(a, j)][0] + MUT[(a, j)][1], MUT[(a, j)][2], MUT[(a, j)][3], MUT[(a, j)][0], MUT[(a, j)][1]) for a in ARMS}
+            cellv = lambda t, f: f"{effd({a: v[a][t] for a in COMP}):{f}} ({v['Y0'][t] - v['C0'][t]:{f}} / {v['Y1'][t] - v['C1'][t]:{f}})"
+            log(f"| {pa_} · {pb_} | {cellv(1, '+.3f')} | {cellv(2, '+.3f')} | {cellv(3, '+.1f')} | {cellv(4, '+.1f')} | {cellv(0, '+.1f')} |")
+        d7 = {l: effd({a: REC7[(a, l)] for a in COMP}) for l in TARGETS}
+        up7 = [l for l, x in d7.items() if x > 0]
+        dn7 = [l for l, x in d7.items() if x < 0]
+        LOSS = (len(up7), len(dn7), float(sum(d7[l] for l in dn7)))
+        log(f"  m18 7개 라벨 recall 판 효과 Δ: " + ", ".join(f"{l} {d7[l]:+.4f}" for l in TARGETS))
+        log(f"  요약: recall이 오른 라벨 {LOSS[0]}개 / 내린 라벨 {LOSS[1]}개 (7개 중), 내린 라벨 Δ 합 {LOSS[2]:+.4f}")
+
     log(f"\n== 판정 입력 (design 7장, 실행 전 고정. 판정은 S2){'' if FULL and not args.selftest else ' — 참고용 실행'} {el()}")
     r = RES["eff"]
     log(f"  C2 G2 test 경로 P 6개 Δ̄ (판 효과, m18·m12·m9·m6·m3·mvar 시나리오 평균 판 효과 Δ의 평균) {r['dbar']:+.4f} "
@@ -514,12 +532,15 @@ def main():
                 + (f" | YQ0 − Y0 {mt['YQ0'] - mt['Y0']:+d}" if HAS_YQ else ""))
         log(f"  (꼭 보고) m18 6쌍 상호 오답 합: " + ", ".join(f"{nmA(a)} {MT6[a]}" for a in ARMS) + f" | 판 효과 Δ {effd(MT6):+.1f}"
             + (f" | YQ0 − Y0 {MT6['YQ0'] - MT6['Y0']:+d}" if HAS_YQ else ""))
+    if LOSS:
+        log(f"  (꼭 보고) m18 짝 손실 표 요약: recall 오른 라벨 {LOSS[0]} / 내린 라벨 {LOSS[1]} (7개 중), 내린 라벨 Δ 합 {LOSS[2]:+.4f}")
     if args.selftest:
         cols = ["d_eff"] + [f"d_{h}_{l}" for h, l in DIFFS] + [f"chg_{h}_{l}" for h, l in DIFFS]
         zero = all(float(df[c].abs().max()) == 0.0 for c in cols) and all(float(np.abs(RES[c]["bd"]).max()) == 0.0
                                                                        for c in ["eff"] + [f"{h}_{l}" for h, l in DIFFS])
         zero &= bool((df.mut6_Y0 == df.mut6_C0).all() and (df.mut6_YQ0 == df.mut6_C0).all() and (df.mut6_Y1 == df.mut6_C1).all())
         zero &= all(r_[0] == 0 and r_[1] == 0 for r_ in BOOT.values())
+        zero &= LOSS is None or (LOSS[0] == 0 == LOSS[1])
         log(f"  selftest: 모든 (시나리오, seed)의 판 효과 Δ·" + "·".join(dn) + ", 바뀐 지문, 6쌍 상호 오답, Δ̄ bootstrap이 정확히 0 -> "
             f"{'맞음' if zero else '틀림'}")
         if not zero:

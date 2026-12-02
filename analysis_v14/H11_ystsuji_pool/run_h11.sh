@@ -3,9 +3,10 @@
 # expq가 표준 출력·오류를 로그로 보냅니다 (check: logs/run_h11_check.log, 본 실행: logs/run_h11.log).
 #
 #   bash analysis_v14/H11_ystsuji_pool/run_h11.sh check   추가 행·저충실도 행 (D1) → 점검 R0·R2·R3·R4·결정성 (F2·F6) → R5 (C0 fold 0) → P0 (60회)
-#                                                         → 평가 selftest → 시뮬레이션 selftest
-#   bash analysis_v14/H11_ystsuji_pool/run_h11.sh         P0 참 확인 → prepare·fit Y0 → Y1 → YQ0 → 평가 → 시뮬레이션 (이미 있는 캐시·OOF는 건너뜀)
-# 예상(추정): check 약 30분, 본 실행 약 2.3시간. 최대 메모리 약 9GB(fit), 4코어. 결과: out/v14/H11/ (git 제외)
+#                                                         → (P0-a·b 참이면) Y0 prepare → fold 0 fit → P0-c (설계 5.1) → 평가·시뮬레이션·P0-c selftest
+#   bash analysis_v14/H11_ystsuji_pool/run_h11.sh         최종 P0(a·b·c) 참 확인 → prepare·fit Y0 (점검의 Y0 캐시가 있으면 prepare 건너뜀, fit은 5 fold 새로)
+#                                                         → Y1 → YQ0 → 평가 → 시뮬레이션 (이미 있는 캐시·OOF는 건너뜀)
+# 예상(추정): check 약 45분, 본 실행 약 2.2시간. 최대 메모리 약 9GB(fit), 4코어. 결과: out/v14/H11/ (git 제외)
 # 끝 표시 "### H11 check 끝" / "### H11 끝", 실패 표시 "### H11 실패" (단계 시각 줄은 "### <시각> <단계>")
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -34,17 +35,29 @@ if [[ "${1:-}" == "check" ]]; then
   $PY $H/h11_eval.py --selftest --quick | tee $LOG/h11_eval_selftest.log
   stamp "시뮬레이션 selftest (Y0 = YQ0 = C0, Y1 = C1)"
   $PY $H/sim_h11.py --selftest | tee $LOG/sim_h11_selftest.log
+  stamp "P0-c selftest (Y0 fold 0 = C0)"
+  $PY $H/p0c_h11.py --selftest | tee $LOG/h11_p0c_selftest.log
+  if .venv/bin/python -I -c "import json, sys; sys.exit(0 if json.load(open('out/v14/H11/p0.json')).get('p0_ab') is True else 1)"; then
+    stamp "P0-c 입력: 군 Y0 prepare (P0-sel 판, 본 실행이 다시 씀)"
+    $PY $H/h11_pool.py prepare Y0 | tee $LOG/h11_prepare_y0.log
+    stamp "P0-c 입력: Y0 fold 0만 fit (설계 5.1)"
+    $PY $H/h11_pool.py fold0 | tee $LOG/h11_fold0.log
+    stamp "P0-c (설계 5.1: fold 0 블렌드 SK 방향 점검) → p0.json 최종 P0"
+    $PY $H/p0c_h11.py | tee $LOG/h11_p0c.log
+  else
+    echo "P0-a·P0-b 중 거짓 → P0-c·Y0 prepare 건너뜀, 최종 P0 거짓 (out/v14/H11/p0.json)"
+  fi
   echo "### H11 check 끝 ($(date '+%F %T'))"
   exit 0
 fi
 
 stamp "H11 시작 (commit $(git rev-parse --short HEAD))"
 test -f out/v14/H11/add_rows.parquet -a -f out/v14/H11/lowfid_rows.parquet -a -f out/v14/H11/p0.json
-if ! .venv/bin/python -I -c "import json, sys; d = json.load(open('out/v14/H11/p0.json')); sys.exit(0 if d['p0'] is True and d.get('fable_variant') in ('F2', 'F6') else 3)"; then
-  echo "### H11 실패 (P0 거짓) ($(date '+%F %T'))"
+if ! .venv/bin/python -I -c "import json, sys; d = json.load(open('out/v14/H11/p0.json')); sys.exit(0 if d['p0'] is True and d.get('p0c_ok') is True and d.get('fable_variant') in ('F2', 'F6') else 3)"; then
+  echo "### H11 실패 (최종 P0(a·b·c) 참 아님) ($(date '+%F %T'))"
   exit 3
 fi
-echo "P0 참, fable 판 $(.venv/bin/python -I -c "import json; print(json.load(open('out/v14/H11/p0.json'))['fable_variant'])") (out/v14/H11/p0.json) → 본 fit 진행"
+echo "최종 P0(a·b·c) 참, fable 판 $(.venv/bin/python -I -c "import json; print(json.load(open('out/v14/H11/p0.json'))['fable_variant'])") (out/v14/H11/p0.json) → 본 fit 진행"
 for g in Y0 Y1; do
   stamp "군 $g prepare"
   $PY $H/h11_pool.py prepare $g

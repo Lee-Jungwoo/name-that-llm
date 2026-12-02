@@ -27,6 +27,8 @@ analysis_v12/AUG_pairs/eval_generated.py는 고치지 않고 import해서 씁니
   python -I -W ignore analysis_v14/H11_ystsuji_pool/h11_pool.py p0         설계 5장 P0 (binary_transfer 60회, expq만)
   python -I -W ignore analysis_v14/H11_ystsuji_pool/h11_pool.py prepare Y0 (Y0 | Y1 | YQ0, expq만)
   python -I -W ignore analysis_v14/H11_ystsuji_pool/h11_pool.py fit Y0     (Y0 | Y1 | YQ0, expq만)
+  python -I -W ignore analysis_v14/H11_ystsuji_pool/h11_pool.py fold0      설계 5.1 P0-c 입력: Y0 캐시로 fold 0만 fit → out/v14/H11/Y0/fold0_oof.npz (expq만)
+                                                                            (P0-c 값은 p0c_h11.py가 계산해 p0.json에 최종 P0와 함께 적음)
 
 대회 지문 원문은 출력하지 않습니다.
 """
@@ -88,6 +90,7 @@ C0_OOF = ROOT / "out" / "pool" / "ngram_oof_n5000_bal.npz"
 R0_EXPECT = 88_107
 OLD_PICK = 'ng_pool = sample_pool(CFG["ngram_pool_per_label"])'
 V11_NB = ROOT / "name_that_llm_v11.ipynb"
+FOLD0_FILE = OUT / "Y0" / "fold0_oof.npz"  # 5.1 P0-c (본 OOF 파일과 따로)
 FAIL = "### H11 실패"
 START_WAIT_MIN, FOLD_WAIT_MIN = 120, 30
 
@@ -671,8 +674,10 @@ def cmd_p0():
             f"짝 정확도 Y* − C {m('yc_p'):+.4f}, R − N {m('rn_p'):+.4f}")
     p0a_v, p0b_v = float(np.mean(D["yc"])), float(np.mean(D["rn"]))
     p0a, p0b = p0a_v > 0, p0b_v > 0
-    p0 = p0a and p0b
-    out = dict(rows=rows, fable_variant=fable, p0_sel_yf2=sel2, p0_sel_yf6=sel6, p0a=p0a_v, p0b=p0b_v, p0a_ok=p0a, p0b_ok=p0b, p0=p0,
+    p0_ab = p0a and p0b
+    # 최종 P0 = a·b·c (5.1). a·b가 거짓이면 바로 거짓, 참이면 P0-c 전까지 None (p0c_h11.py가 p0c·p0c_ok·p0를 채움)
+    out = dict(rows=rows, fable_variant=fable, p0_sel_yf2=sel2, p0_sel_yf6=sel6, p0a=p0a_v, p0b=p0b_v, p0a_ok=p0a, p0b_ok=p0b, p0_ab=p0_ab,
+               p0c=None, p0c_ok=None, p0=(None if p0_ab else False),
                yf2_c=float(np.mean(D["y2c"])), yf6_c=float(np.mean(D["y6c"])), pair_acc_yc=float(np.mean(D["yc_p"])),
                pair_acc_rn=float(np.mean(D["rn_p"])), pair_acc_y2c=float(np.mean(D["y2c_p"])), pair_acc_y6c=float(np.mean(D["y6c_p"])),
                minutes=(time.time() - t0) / 60)
@@ -684,7 +689,11 @@ def cmd_p0():
     say(f"  P0-a 6쌍 · 2시드 평균 쌍 AUC Δ(Y* − C) (Y* = Y{fable}) {p0a_v:+.4f} ({p0a_v:+.6f}) > 0 -> {tf(p0a)}")
     say(f"  P0-b 6쌍 · 2시드 평균 쌍 AUC Δ(R − N) {p0b_v:+.4f} ({p0b_v:+.6f}) > 0 -> {tf(p0b)}")
     say(f"  (참고) 평균 짝 정확도 Δ(Y* − C) {out['pair_acc_yc']:+.4f}, Δ(R − N) {out['pair_acc_rn']:+.4f}")
-    say(f"  P0 = P0-a 그리고 P0-b -> {tf(p0)}")
+    say(f"  P0-a 그리고 P0-b -> {tf(p0_ab)}")
+    if p0_ab:
+        say("  P0-c (5.1, 블렌드 SK 방향 점검 fold 0)와 최종 P0 = P0-a 그리고 P0-b 그리고 P0-c: 다음 단계 (logs/h11_p0c.log '== P0 판정 입력 (최종)')")
+    else:
+        say("  P0-c: 하지 않음 (P0-a·P0-b 중 거짓) | 최종 P0 = P0-a 그리고 P0-b 그리고 P0-c -> 거짓")
     say(f"저장: {rel(P0_FILE)} | {(time.time() - t0) / 60:.1f}분")
     say("### H11 P0 끝")
 
@@ -712,7 +721,10 @@ def cmd_prepare(g):
     set_out(g)
     cache = pool_oof.OUT / f"cache_n{N}"
     if (cache / "meta.json").exists():
-        say(f"prepare {g}: 이미 있음 ({rel(cache)})"); return
+        cf = json.loads((cache / "meta.json").read_text()).get("fable_variant")
+        if cf != fab:
+            say(f"{FAIL}: prepare {g} 캐시의 fable 판 {cf} ≠ p0.json {fab} ({rel(cache)})"); sys.exit(2)
+        say(f"prepare {g}: 이미 있음 ({rel(cache)}, fable 판 {cf} = p0.json) → 건너뜀"); return
     try:
         ex = extra_rows(kind, fab, seed)
     except FileNotFoundError as e:
@@ -824,6 +836,35 @@ def cmd_repro():
         sys.exit(2)
 
 
+def cmd_fold0():
+    """설계 5.1 P0-c 입력: P0-sel 판 Y0 캐시로 fold 0만 fit (fit_bal(cache, R0, only_folds=[0]), R5와 같은 경로).
+    결과는 FOLD0_FILE(본 OOF 파일과 따로). 본 실행의 fit Y0는 5 fold 전부 새로 돌립니다."""
+    setup_input()
+    d = json.loads(P0_FILE.read_text()) if P0_FILE.exists() else {}
+    if d.get("p0_ab") is not True:
+        say(f"{FAIL}: fold0 — p0.json의 P0-a·P0-b가 참이 아님 ({d.get('p0_ab')})"); sys.exit(2)
+    fab = fable_variant()
+    cache = CACHES["Y0"]
+    if not (cache / "meta.json").exists():
+        say(f"{FAIL}: fold0 (Y0 prepare 결과 없음 {rel(cache)})"); sys.exit(2)
+    meta = json.loads((cache / "meta.json").read_text())
+    if meta.get("fable_variant") != fab:
+        say(f"{FAIL}: fold0 Y0 캐시의 fable 판 {meta.get('fable_variant')} ≠ p0.json {fab}"); sys.exit(2)
+    if FOLD0_FILE.exists():
+        say(f"fold0: 이미 있음 ({rel(FOLD0_FILE)})"); return
+    oof, info = fit_bal(cache, meta["R0"], only_folds=[0])
+    b = np.asarray(info["G"]["cv_folds"][0][1])
+    y = info["G"]["y"]
+    ba0 = info["G"]["balanced_accuracy_score"](y[b], oof[b].argmax(1))
+    ref = np.load(C0_OOF)["oof_ng"]
+    ba_c0 = info["G"]["balanced_accuracy_score"](y[b], ref[b].argmax(1))
+    np.savez_compressed(FOLD0_FILE, oof_ng=oof, fold=0, fold_rows=b, rows=meta["rows"], R0=meta["R0"], fable_variant=fab,
+                        fit_min=info["fold_min"][0], n_iter=info["n_iter"][0], peak_anon_gb=info["peak_anon_gb"])
+    say(f"fold0 Y0 (fable 판 {fab}, 풀 {meta['rows']:,}행): fold 0 {len(b)}행 n-gram 단독 BA {ba0:.4f} (C0 같은 행 {ba_c0:.4f}, Δ {ba0 - ba_c0:+.4f}) | "
+        f"{info['fold_min'][0]:.1f}분, 반복 수 {info['n_iter'][0]}, 최대 메모리 {info['peak_anon_gb']:.1f}GB")
+    say(f"저장: {rel(FOLD0_FILE)} (oof_ng는 fold 0 행만 채움, 나머지 0)")
+
+
 def cmd_fit(g):
     assert g in GROUPS
     setup_input()
@@ -874,5 +915,7 @@ if __name__ == "__main__":
         cmd_prepare(args[0])
     elif cmd == "fit":
         cmd_fit(args[0])
+    elif cmd == "fold0":
+        cmd_fold0()
     else:
         sys.exit(f"알 수 없는 명령 {cmd}")

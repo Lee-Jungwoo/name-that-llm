@@ -267,7 +267,7 @@ def main():
                 mut, ab, ba_, ra, rb, auc = s[arm]
                 if flip:
                     ab, ba_, ra, rb, auc = ba_, ab, rb, ra, 1 - auc
-                vals[arm] = (mut, ra, rb, auc)
+                vals[arm] = (mut, ra, rb, auc, ab, ba_)
                 log(f"    {arm:4s} | {mut} ({ab} + {ba_}) | {ra:.3f} | {rb:.3f} | {auc:.4f}")
             TP[(kind, a, b)] = vals
             for t, nm in ((0, "상호 오답"), (1, f"recall {a}"), (2, f"recall {b}"), (3, "쌍 AUC")):
@@ -284,6 +284,24 @@ def main():
         TP[(kind, "claim")] = cs
         log(f"  [{lab}] fable · glm-5.3 + fable · flash 상호 오답 합: " + " / ".join(f"{arm} {cs[arm]}" for arm in ARMS)
             + f" | 판 효과 Δ {eff(lambda x: cs[x]):+.1f} (Y0 − C0 {cs['Y0'] - cs['C0']:+d}, Y1 − C1 {cs['Y1'] - cs['C1']:+d})")
+
+    # 짝 손실 표 (설계 6장, S1 지시, 부 지표): 6쌍마다 두 라벨 recall Δ와 A→B, B→A 오답 수 Δ (판 효과, 시드 짝)
+    LOSS = {}
+    for kind, lab in (("gate", "게이트 뒤"), ("sk", "SK")):
+        log(f"\n== 6b. 짝 손실 표 ({lab}, 부 지표): 판 효과 Δ ½[(Y0 − C0) + (Y1 − C1)] (Y0 − C0 / Y1 − C1) {el()}")
+        log("| 쌍 A · B | recall A Δ | recall B Δ | A→B 오답 Δ | B→A 오답 Δ | 상호 오답 Δ |")
+        log("|---|---|---|---|---|---|")
+        for a, b in TPAIRS:
+            vals = TP[(kind, a, b)]
+            cellv = lambda t, f: (f"{eff(lambda x: vals[x][t]):{f}} ({vals['Y0'][t] - vals['C0'][t]:{f}} / {vals['Y1'][t] - vals['C1'][t]:{f}})")
+            log(f"| {a} · {b} | {cellv(1, '+.3f')} | {cellv(2, '+.3f')} | {cellv(4, '+.1f')} | {cellv(5, '+.1f')} | {cellv(0, '+.1f')} |")
+        rk = "SK" if kind == "sk" else "BA2"
+        d7 = {l: eff(lambda x: float((R[x][rk][y == L2I[l]] == L2I[l]).mean())) for l in TARGETS}
+        up7 = [l for l, v in d7.items() if v > 0]
+        dn7 = [l for l, v in d7.items() if v < 0]
+        LOSS[kind] = (len(up7), len(dn7), float(sum(d7[l] for l in dn7)), dn7)
+        log(f"  [{lab}] 요약: recall이 오른 라벨 {len(up7)}개 / 내린 라벨 {len(dn7)}개 (7개 중, 판 효과 Δ), 내린 라벨 Δ 합 {LOSS[kind][2]:+.4f}"
+            + (f" (내린 라벨: " + ", ".join(f"{l} {d7[l]:+.4f}" for l in dn7) + ")" if dn7 else ""))
 
     # 사후 P0 (설계 5장): n-gram 단독 6쌍 쌍 AUC와 같은 프롬프트 짝 정확도 (v14-H3 5.1과 같은 정의, a = A, b = B)
     PK = pd.Series(pid).astype(str).values
@@ -431,6 +449,8 @@ def main():
     log(f"  꼭 보고: 6쌍 상호 오답 합 게이트 뒤 판 효과 Δ {eff(lambda x: TP[('gate', 'sum')][x]):+.1f}, SK {eff(lambda x: TP[('sk', 'sum')][x]):+.1f} | "
         f"7개 라벨 SK recall 평균 판 효과 Δ {eff(lambda a: MT['SK'][a]):+.4f} | fable-5 SK recall 판 효과 Δ {fab_e:+.4f} | "
         f"YQ0 − Y0 SK {yqd_txt} (m18은 sim_h11.log)")
+    log(f"  꼭 보고 (6b 짝 손실 표, SK): recall 오른 라벨 {LOSS['sk'][0]} / 내린 라벨 {LOSS['sk'][1]} (7개 중), 내린 라벨 Δ 합 {LOSS['sk'][2]:+.4f} | "
+        f"게이트 뒤: {LOSS['gate'][0]} / {LOSS['gate'][1]}, {LOSS['gate'][2]:+.4f} (m18은 sim_h11.log)")
     log(f"  재현 점검: R1 {'맞음' if r1 else '틀림'}, R8 {'맞음' if r8 else '틀림'}, R7 {'같음' if r7 else '다름'} (기록만)")
     ok = r1 and r8
     if args.selftest:
@@ -442,6 +462,7 @@ def main():
                     for kind in ("gate", "sk") for a, b in PAIRS)
         zero &= all(TP[(kind, a, b)]["Y0"] == TP[(kind, a, b)]["C0"] == TP[(kind, a, b)]["YQ0"] and TP[(kind, a, b)]["Y1"] == TP[(kind, a, b)]["C1"]
                     for kind in ("gate", "sk") for a, b in TPAIRS)
+        zero &= all(LOSS[k_][0] == 0 == LOSS[k_][1] for k_ in ("gate", "sk"))
         zero &= c5v == 0 and ng_auc_e == 0 and ng_acc_e == 0 and ce == 0 and fab_e == 0
         log(f"  selftest: 판 효과 Δ(점 추정·fold별·bootstrap 구간), Y0 − C0·Y1 − C1·YQ0 − Y0·YQ0 − C0, 8쌍·6쌍 표, C5, n-gram 6쌍 지표, 부분 주장이 "
             f"정확히 0 / 같음 -> {'맞음' if zero else '틀림'}")
