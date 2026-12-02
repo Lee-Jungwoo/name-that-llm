@@ -1,0 +1,13 @@
+config model_type qwen3 hidden 2560 층 36 vocab 151936 pad '<|endoftext|>' 151643 bos None
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 4432.53it/s]
+  warnings.warn(
+읽기 2초, LoRA 층 72, 학습 파라미터 5,987,843, GPU 가중치 4.16GiB
+3자 짝 표본 2,000행 echo 길이 평균 303.5 중앙 275 99% 647 최대 751 | 384 잘림 0.0000
+P1 {'bs': 3, 'accum': 3, 'gc': False, 'oom': True}
+  warnings.warn(
+P2 {'bs': 9, 'accum': 1, 'gc': True, 'oom': True}
+  warnings.warn(
+P3 {'bs': 1, 'accum': 9, 'gc': False, 'peak_gib': 6.3, 's_per_step': 1.57}
+P4 {'bs': 9, 'accum': 1, 'gc': False, 'oom': True}
+추론 (배치 16, 무작위 순서) 8.3행/초
+{"P1": {"bs": 3, "accum": 3, "gc": false, "oom": true}, "P2": {"bs": 9, "accum": 1, "gc": true, "oom": true}, "P3": {"bs": 1, "accum": 9, "gc": false, "peak_gib": 6.3, "s_per_step": 1.57}, "P4": {"bs": 9, "accum": 1, "gc": false, "oom": true}}

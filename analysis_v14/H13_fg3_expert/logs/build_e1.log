@@ -1,0 +1,15 @@
+pool30 세 라벨 [12773, 12450, 12745] | train 정규화 중복 0 | 저충실도 출처 1062 | 누수 엄격 2562 | glm-5.3 low 1933 | v9 train prompt id 9
+  S5 p30_nolow 세 라벨: [11781, 9328, 11463] (S5 JSON: fable 11,781 / glm-5.3 9,328 / flash 11,463)
+합치기: train 정규화 중복 0행 뺌, 서로 중복 14484행 뺌
+
+라벨 × 출처 (행 수):
+is_triple         False                     True                  All
+origin         cc_fable maniceet pool30 cc_fable nim_f6 pool30       
+model                                                                
+claude-fable-5     1438        0   8290     1347      0   3491  14566
+glm-5.3               0     1694   4490        0      0   4838  11022
+glm-5.3-flash         0     2680   6655        0     30   4808  14173
+All                1438     4374  19435     1347     30  13137  39761
+
+E1 39,761행, unit 30,085개 (3자 짝 4,838) | 라벨별 [14566, 11022, 14173] | 라벨 균형 행 가중치 [0.9099, 1.2025, 0.9351] | 프롬프트 수(라벨별) [12574, 6914, 7782]
+저장 /home/linux/jw/name-that-llm/out/v14/H13/data/e1_rows.parquet md5 7dcd559cbff7cdcdbeda62e49e1b759d
