@@ -7,14 +7,14 @@
 | v14-H1 | 동결 저자 문체 임베딩(내용과 분리) + LR 분기 | 새 아키텍처 (CPU) | 자체 | **기각** (P0-2 거짓: 목표 4쌍 AUC 0.5555 < 문체 27개 0.6067, SK −0.0022 P 0.103 0/5, G2 Δ̄ −0.0022) | ctx_57f10c0414db |
 | v14-H2 | 문자 수준 인코더(CANINE/ByT5) 분기 | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 | **기각** (P0 거짓: 단독 fold 0 BA 0.3593 < 0.4926, SK 오답 중 정답 36 < 40) | ctx_5015c583c527 |
 | (S5 요청) | 어려운 쌍 같은 프롬프트 짝 데이터 수집 | 새 데이터 | S5 v14 (agy, 오케스트레이터가 띄움) | 3차까지 받음(ystsuji: Claude Code 5종 14,005행 · maniceet GLM 4,374행 추천, Codex GPT·nlm_v5 gemini 제외), 결합 레시피 검증 중 | S5 ctx_798dd65b59d8 |
-| v14-H3 | n-gram 분기 kimi-k3 풀을 reasoning=high 정제 출처로(풀 high + markbarney F2 + adisak high F3_typo) | 새 데이터 (CPU) | 자체 (S5 v14 1차) | 진행 | ctx_bf1c3524a6dd |
+| v14-H3 | n-gram 분기 kimi-k3 풀을 reasoning=high 정제 출처로(풀 high + markbarney F2 + adisak high F3_typo) | 새 데이터 (CPU) | 자체 (S5 v14 1차) | **기각** (SK −0.0011 P 0.204 1/5; n-gram 단독 BA +0.0057은 블렌드에서 사라짐) | ctx_bf1c3524a6dd |
 | v14-H4 | 영어 웹 현대 인코더(ModernBERT-large) 분기, H2 P0 틀 + DeBERTa 불일치 기준 | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 + H2 S2 제안 | **기각** (P0-3 거짓: SK 오답 중 정답 38 < 40; BA 0.5185, 불일치 vs DeBERTa 0.4500은 통과) | ctx_afee30958222 |
 | v14-H5 | 문단 단위 n-gram 다중 사례(MIL) 분기 | 새 아키텍처 (CPU) | 자체 | 대기 (CPU 2순위, H1 교훈으로 내림) | 스펙 out/orchestration/spec_S2_v14_H5.md |
 | v14-H6 | 다른 계열 디코더(Gemma 계열 4B급) LoRA 분기 | 새 아키텍처 (WSL GPU, RTX 3060, P0 ≤ 4h·본 학습 ≤ 20h 승인) | 자체 | 진행 (WSL, W팀장) | WSL S2 (W팀장이 띄움) |
 | v14-H7 | glm·gemini·fable 같은 프롬프트 짝 균형 추출(colajia 제외) + S5 NIM glm-flash 짝으로 n-gram 풀 | 새 데이터 (CPU) | 자체 + S5 | **기각** (P0 거짓: 쌍 AUC M−C −0.0068, M−Q −0.0101) | ctx_81eeafba2737 |
 | v14-H8 | DeBERTa H4 임베딩 kNN 검색 분기(풀 색인, 비모수) | 새 아키텍처 (GPU 임베딩 + CPU 검색) | 자체 | **기각** (P0 모두 참, SK −0.0019 P 0.257 fold 2/5, D10 대비 −0.0015; G2 Δ̄ +0.0006) | ctx_50d46cd0953e |
 | v14-H9 | 어려운 쌍 이진 신경망 전문가(쌍 합 보존, 쌍 안 비율만 재분배) | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 | **기각** (P0 거짓: 섞은 쌍 안 정확도 0.6419 < 0.6765, 단독 AUC 0.6725는 참) | ctx_72d5331174e1 |
-| v14-H10 | 어려운 쌍 n-gram 이진 전문가(쌍 합 보존 재분배, H9의 CPU판) | 새 아키텍처 (CPU) | 자체 | 대기 (CPU 1순위) | 스펙 spec_S2_v14_H10.md |
+| v14-H10 | 어려운 쌍 n-gram 이진 전문가(쌍 합 보존 재분배, H9의 CPU판) | 새 아키텍처 (CPU) | 자체 | 진행 | ctx_73859d277185 |
 | v14-H11 | ystsuji 새 공개 데이터(Claude Code 5종·maniceet GLM, GPT 제외) 정제 행으로 n-gram 풀 보강 | 새 데이터 (CPU) | 자체 + S5 3차 | 진행 | ctx_1820e60af711 |
 | v14-H12 | LoRA v9 Stage 1 풀에 S5 v14 정제 규칙·추가 행 반영(colajia 제외) | 새 데이터 (GPU) | 자체 + S5 | 진행 | ctx_3cad1c35641e |
 | v14-H13 | fable-5·glm-5.3·flash 3라벨 전용 Qwen3-4B QLoRA 전문가(S5 3차 3자 짝 1,646 + maniceet GLM), 질량 보존 재분배 | 새 아키텍처 + 새 데이터 (GPU, 12GB) | 자체 + S5 3차 | 대기 (WSL GPU 1순위) | 스펙 spec_S2_v14_H13.md |
@@ -40,3 +40,4 @@
 - S5 3차(12-03): ystsuji 공식 Claude Code claude-fable-5 2,785행(같은 프롬프트 glm 3자 짝 1,646개)으로 fable·glm-5.3 쌍 AUC 0.5918 → 0.6138, fable·flash 0.6197 → 0.6472. Codex GPT는 sol·terra −0.0132라 제외. H11을 CPU 1순위(H10 앞)로 올림 — 지금까지 fable-5 고품질 행이 0건이던 공백을 메우는 첫 데이터라서. H12 스펙에도 반영.
 - H7 기각 뒤(12-03): 같은 프롬프트 짝 맞추기로 라벨별 프롬프트 수가 20~35% 줄어 다른 프롬프트로의 전이 AUC가 떨어짐(M−C −0.0068). 정제 + 무작위(Q)는 +0.0033으로 작음. 교훈: 풀은 줄이지 말고 더하기만. CPU 빈자리에 H11 띄움. 새 대기 H13 = fable·GLM 3라벨 LoRA 전문가(12GB 안이라 WSL 다음 GPU 후보).
 - H9 기각 뒤(12-03): DeBERTa 쌍 전문가는 v11 안 DeBERTa와 오답이 겹침. 쌍 재분배 틀은 v11과 다른 계통(H10 n-gram) 또는 새 데이터(H13 fable-5)로만 의미. 서버 GPU에 H12(LoRA 정제 풀 + S5 3차) 띄움.
+- H3 기각 뒤(12-03): n-gram 풀 교체는 n-gram 단독 이득(BA +0.0057, 쌍 AUC +0.0206)이 가중치 0.2 블렌드에서 사라짐. kimi recall 오른 만큼 gpt-5.5를 kimi로 보냄. 교훈을 H11에 전달(짝 라벨 recall 부 지표, fold 0 블렌드 방향 먼저). CPU에 H10 띄움.
