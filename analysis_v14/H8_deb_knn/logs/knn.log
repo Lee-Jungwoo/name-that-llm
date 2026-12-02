@@ -1,0 +1,30 @@
+== 0. 입력 [0.0분]
+  /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H8/emb/pool_emb.npy | 472,985,728바이트 | 수정 시각 2026-12-02 23:44:26
+  /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H8/emb/pool_meta.npz | 120,556,898바이트 | 수정 시각 2026-12-02 23:45:13
+  /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H8/emb/train_emb.npy | 11,055,232바이트 | 수정 시각 2026-12-02 23:45:18
+  /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H8/emb/train_logits.npy | 194,456바이트 | 수정 시각 2026-12-02 23:45:24
+  /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H8/emb/train_ids.npy | 129,680바이트 | 수정 시각 2026-12-02 23:45:26
+  emb_times.json 점검: {"E1": {"md5": "7e8c71a25a23d3d0ec04957bab563d6c", "deb_pooling": "mean", "deb_pool_mode": "full", "deb_drop_train_prompt_ids": true, "deb_stage1_epochs_total": 2, "ok": true}, "E3": {"train_ba": 0.569828486204325, "ok": true}, "E2": {"pool_rows": 230950, "n_labels": 18, "dropped": 86, "ok": true}, "E5": {"z_max_abs": 0.0045261383056640625, "logit_max_abs": 0.003787994384765625, "ok": true}, "E4": {"bad_emb_rows": 0, "bad_logit_rows": 0, "ok": true}, "E6": {"train": 0.0, "pool": 1.7319766183156526e-05, "pool_rows": 4}}
+  색인 풀 230,950행 x 1024, 라벨 18개 | train 쿼리 2,699행 (oof_v10 ids 순서와 같음 True) [0.1분]
+  μ 노름 8.673, 풀 ‖z − μ‖ 정규화 끝 [0.1분]
+  정확 검색 끝 (쿼리 256행 묶음, 상위 200) [0.7분]
+
+== 1. kNN 주 분기 (k 50, τ 0.05, 라벨 균형, 풀만 색인)
+  kNN 단독 BA 0.5724 | fold별 0.5630 / 0.5833 / 0.5778 / 0.5731 / 0.5648
+  S1H(Stage 1b 머리) 단독 BA 0.5698 (E3 기대 0.5706) | 1위 이웃 라벨 정답률 0.5409
+
+== 2. R6 kNN 계산 점검: k = 1, τ = 1e-6에서 1순위 ≠ 1위 이웃 라벨인 행 0개 (기대 0) -> 맞음 | 참고 k = 50, τ = 1e-6: 0개 (1위 유사도 동점 행 0개)
+
+== 3. 참고 격자 (판정 안 함): kNN 단독 BA, 풀만 색인 [0.7분]
+  k \ τ      0.02     0.05      0.1        u
+     10    0.5701   0.5731   0.5724   0.5694
+     25    0.5701   0.5690   0.5683   0.5698
+     50    0.5705   0.5724   0.5687   0.5694
+    100    0.5798   0.5787   0.5776   0.5772
+    200    0.5820   0.5813   0.5805   0.5791
+  KNN+T (색인 = 풀 + 같은 fold 밖 train, k 50, τ 0.05) 단독 BA 0.5691
+
+== 4. E7: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H8/smoke/train32_cpu_logits.npy 없음 (smoke (나)를 먼저 돌려야 함)
+
+== 점검 요약: R6 맞음, E7 없음 | 출력 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H8/knn
+### H8 kNN 끝 [0.7분]

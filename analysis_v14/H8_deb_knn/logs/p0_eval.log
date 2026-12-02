@@ -1,0 +1,43 @@
+== 0. 기준 
+  V11 SK(게이트 뒤 + Sinkhorn) OOF BA 0.6446 (기대 0.6446 ± 0.0005) -> 맞음
+  fold 0 540행, V11 SK 오답 200개
+  kNN (k 50, τ 0.05): /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H8/knn/ntl_knn_v14h8_oof.npz | 모양 (2699, 18) | 수정 시각 2026-12-03 00:17:23 | ids·y·fold가 oof_v10·oof_v4와 같음 {'ids': True, 'y': True, 'fold': True}
+  S1H (Stage 1b 머리): /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H8/knn/ntl_s1h_v14h8_oof.npz | 모양 (2699, 18) | 수정 시각 2026-12-03 00:17:23 | ids·y·fold가 oof_v10·oof_v4와 같음 {'ids': True, 'y': True, 'fold': True}
+
+== 1. 재현 점검 R5 (설계 2장 표): v4 4B fold 0 단독 BA 0.5426 / 불일치 vs v9 4B 0.3167 / vs ng 0.5056 / SK 오답 중 정답 40 / vs DeBERTa H4 0.4278 | DeBERTa C0 vs H4 불일치 0.1574 (기대 0.5426 / 0.3167 / 0.5056 / 40 / 0.4278 / 0.1574) -> 맞음
+
+== 2. fold 0 값 (kNN, 함께 보고 S1H)
+  kNN  단독 BA 0.5630 | 1순위 불일치율 vs v9 4B 0.3907, vs n-gram 0.5352, vs DeBERTa H4 0.3000, vs S1H 0.2556 | V11 SK 오답 200개 중 단독 정답 42개
+  S1H  단독 BA 0.5648 | 1순위 불일치율 vs v9 4B 0.4019, vs n-gram 0.5130, vs DeBERTa H4 0.1981, vs S1H 0.0000 | V11 SK 오답 200개 중 단독 정답 44개
+  정답 클래스 log 확률 Spearman (kNN 온도 1.5, S1H 온도 1, fold 0에서 고름; 기준 분기는 V11 온도 {'ng': 0.2, 'lora': 1, 'deb': 1}): kNN vs v9 4B 0.7646, kNN vs DeBERTa H4 0.8563, kNN vs n-gram 0.5636, kNN vs S1H 0.9027 | S1H vs v9 4B 0.7598, S1H vs DeBERTa H4 0.9365, S1H vs n-gram 0.5853
+  목표 4쌍 fold 0 단독 쌍 AUC (log p(A) − log p(B)로 줄 세운 AUC, 두 라벨 행만):
+    gemini-3.7-flash · gemini-3.8-flash (60행): kNN 0.447, S1H 0.543, v9 4B 0.534, DeBERTa H4 0.578, n-gram 0.604
+    glm-5.3 · glm-5.3-flash (60행): kNN 0.541, S1H 0.547, v9 4B 0.608, DeBERTa H4 0.569, n-gram 0.586
+    claude-fable-5 · glm-5.3-flash (60행): kNN 0.700, S1H 0.691, v9 4B 0.696, DeBERTa H4 0.697, n-gram 0.572
+    claude-fable-5 · glm-5.3 (60행): kNN 0.612, S1H 0.636, v9 4B 0.691, DeBERTa H4 0.666, n-gram 0.659
+
+== 3. 이웃 통계 (색인 = 풀만, 코사인 = 풀 평균을 뺀 정규화 벡터의 내적)
+  전체 2,699행: 1위 유사도 분위(5/25/50/75/95%) 0.7922 / 0.8596 / 0.9044 / 0.9580 / 0.9822 | 1위 이웃 라벨 정답률 0.5409 | 1위 유사도 ≥ 0.99인 행 12개 | 상위 50 이웃 정답 라벨 몫 평균 0.5217 | 50위 유사도 중앙값 0.8587
+  fold 0 540행: 1위 유사도 분위(5/25/50/75/95%) 0.8002 / 0.8583 / 0.9045 / 0.9566 / 0.9806 | 1위 이웃 라벨 정답률 0.5204 | 1위 유사도 ≥ 0.99인 행 0개 | 상위 50 이웃 정답 라벨 몫 평균 0.5142 | 50위 유사도 중앙값 0.8607
+  KNN+T (색인 = 풀 + 같은 fold 밖 train, 참고): P0-1 단독 BA 0.5556, P0-3 SK 오답 중 정답 40개, P0-5 불일치 vs DeBERTa H4 0.2944 | 불일치 vs v9 4B 0.3889, vs ng 0.5278, vs S1H 0.2556
+
+== 4. 임베딩 점검 (out/v14/H8/emb/emb_times.json, E7은 knn.log와 같은 계산)
+  E1: {"md5": "7e8c71a25a23d3d0ec04957bab563d6c", "deb_pooling": "mean", "deb_pool_mode": "full", "deb_drop_train_prompt_ids": true, "deb_stage1_epochs_total": 2, "ok": true}
+  E3: {"train_ba": 0.569828486204325, "ok": true}
+  E2: {"pool_rows": 230950, "n_labels": 18, "dropped": 86, "ok": true}
+  E5: {"z_max_abs": 0.0045261383056640625, "logit_max_abs": 0.003787994384765625, "ok": true}
+  E4: {"bad_emb_rows": 0, "bad_logit_rows": 0, "ok": true}
+  E6: {"train": 0.0, "pool": 1.7319766183156526e-05, "pool_rows": 4}
+  GPU Tesla T4 | torch 2.14.1+cu130 | transformers 5.22.1 | 배치 64 | 처음 행 시간 점검 {"rows": 10000, "secs": 114.53652667999268, "rows_per_s": 87.30839226458582, "tokens_per_s": 12602.547343110093, "est_pool_h": 0.7347836343540085}
+  단계 시간(분) {"load": 0.452275280157725, "train": 0.5177370150883992, "pool": 43.47833233674367, "assemble": 0.09274468421936036} | 노트북 전체 44.84260796705882분 | 풀 이번 실행 230950행 2607.54905462265초 (88.56976231782599행/초) | GPU 메모리 최대 6.128481388092041GiB | 풀 머리 BA 0.7307044657433982
+
+== 판정 입력 (design 3.5절, 실행 전 고정. 판정은 S2)
+  P0-1 kNN 단독 fold 0 BA 0.5630 (기준 ≥ 0.4926) -> 참
+  P0-2 1순위 불일치율 vs v9 4B 0.3907 (211/540 = 0.390741) (기준 ≥ 0.3167; v4 4B 값 171/540 = 0.316667) -> 참
+  P0-3 V11 SK 오답 200개 중 kNN 단독 정답 42개 (기준 ≥ 40) -> 참
+  P0-4 1순위 불일치율 vs n-gram 0.5352 (289/540) (기준 ≥ 0.4) -> 참
+  P0-5 1순위 불일치율 vs DeBERTa H4 0.3000 (162/540) (기준 ≥ 0.25) -> 참
+  P0-6 1순위 불일치율 vs S1H 0.2556 (138/540 = 0.255556) (기준 ≥ 0.1574; C0 vs H4 85/540 = 0.157407) -> 참
+  P0 (모두 참) -> 참 | 재현 점검 R5 맞음
+
+### H8 P0 평가 끝 [0.0분]

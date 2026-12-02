@@ -1,0 +1,50 @@
+===== expq v14_h8_p0_selftest 시작 2026-12-03 00:16:09 =====
+== 0. 기준 (selftest: kNN 자리 = v4 4B, S1H 자리 = v9 4B)
+  V11 SK(게이트 뒤 + Sinkhorn) OOF BA 0.6446 (기대 0.6446 ± 0.0005) -> 맞음
+  fold 0 540행, V11 SK 오답 200개
+
+== 1. 재현 점검 R5 (설계 2장 표): v4 4B fold 0 단독 BA 0.5426 / 불일치 vs v9 4B 0.3167 / vs ng 0.5056 / SK 오답 중 정답 40 / vs DeBERTa H4 0.4278 | DeBERTa C0 vs H4 불일치 0.1574 (기대 0.5426 / 0.3167 / 0.5056 / 40 / 0.4278 / 0.1574) -> 맞음
+
+== 2. fold 0 값 (kNN, 함께 보고 S1H)
+  kNN  단독 BA 0.5426 | 1순위 불일치율 vs v9 4B 0.3167, vs n-gram 0.5056, vs DeBERTa H4 0.4278, vs S1H 0.3167 | V11 SK 오답 200개 중 단독 정답 40개
+  S1H  단독 BA 0.5870 | 1순위 불일치율 vs v9 4B 0.0000, vs n-gram 0.4796, vs DeBERTa H4 0.3667, vs S1H 0.0000 | V11 SK 오답 200개 중 단독 정답 22개
+  정답 클래스 log 확률 Spearman (kNN 온도 1, S1H 온도 1, fold 0에서 고름; 기준 분기는 V11 온도 {'ng': 0.2, 'lora': 1, 'deb': 1}): kNN vs v9 4B 0.8529, kNN vs DeBERTa H4 0.6942, kNN vs n-gram 0.6292, kNN vs S1H 0.8529 | S1H vs v9 4B 1.0000, S1H vs DeBERTa H4 0.7922, S1H vs n-gram 0.6370
+  목표 4쌍 fold 0 단독 쌍 AUC (log p(A) − log p(B)로 줄 세운 AUC, 두 라벨 행만):
+    gemini-3.7-flash · gemini-3.8-flash (60행): kNN 0.567, S1H 0.534, v9 4B 0.534, DeBERTa H4 0.578, n-gram 0.604
+    glm-5.3 · glm-5.3-flash (60행): kNN 0.750, S1H 0.608, v9 4B 0.608, DeBERTa H4 0.569, n-gram 0.586
+    claude-fable-5 · glm-5.3-flash (60행): kNN 0.751, S1H 0.696, v9 4B 0.696, DeBERTa H4 0.697, n-gram 0.572
+    claude-fable-5 · glm-5.3 (60행): kNN 0.624, S1H 0.691, v9 4B 0.691, DeBERTa H4 0.666, n-gram 0.659
+
+== 판정 입력 (design 3.5절, 실행 전 고정. 판정은 S2) — selftest(kNN = v4 4B, S1H = v9 4B)
+  P0-1 kNN 단독 fold 0 BA 0.5426 (기준 ≥ 0.4926) -> 참
+  P0-2 1순위 불일치율 vs v9 4B 0.3167 (171/540 = 0.316667) (기준 ≥ 0.3167; v4 4B 값 171/540 = 0.316667) -> 거짓 | 주의: 171/540 경계(기준 0.3167은 v4 값을 반올림한 것) -> S2 판단
+  P0-3 V11 SK 오답 200개 중 kNN 단독 정답 40개 (기준 ≥ 40) -> 참
+  P0-4 1순위 불일치율 vs n-gram 0.5056 (273/540) (기준 ≥ 0.4) -> 참
+  P0-5 1순위 불일치율 vs DeBERTa H4 0.4278 (231/540) (기준 ≥ 0.25) -> 참
+  P0-6 1순위 불일치율 vs S1H 0.3167 (171/540 = 0.316667) (기준 ≥ 0.1574; C0 vs H4 85/540 = 0.157407) -> 참
+  P0 (모두 참) -> 거짓 | 재현 점검 R5 맞음
+
+### H8 P0 평가 끝 [0.0분]
+	Command being timed: "bash -c OMP_NUM_THREADS=1 .venv/bin/python -I -W ignore analysis_v14/H8_deb_knn/p0_eval.py --selftest"
+	User time (seconds): 3.11
+	System time (seconds): 0.21
+	Percent of CPU this job got: 91%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 189092
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 32396
+	Voluntary context switches: 12
+	Involuntary context switches: 1078
+	Swaps: 0
+	File system inputs: 1072
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

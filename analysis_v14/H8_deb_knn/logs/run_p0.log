@@ -1,0 +1,38 @@
+===== expq v14_h8_p0 시작 2026-12-03 00:16:40 =====
+### 2026-12-03 00:16:40 H8 P0 run 시작 (d026787)
+### 2026-12-03 00:17:24 knn.py 끝
+### 2026-12-03 00:17:28 p0_eval.py 끝
+== 판정 입력 (design 3.5절, 실행 전 고정. 판정은 S2)
+  P0-1 kNN 단독 fold 0 BA 0.5630 (기준 ≥ 0.4926) -> 참
+  P0-2 1순위 불일치율 vs v9 4B 0.3907 (211/540 = 0.390741) (기준 ≥ 0.3167; v4 4B 값 171/540 = 0.316667) -> 참
+  P0-3 V11 SK 오답 200개 중 kNN 단독 정답 42개 (기준 ≥ 40) -> 참
+  P0-4 1순위 불일치율 vs n-gram 0.5352 (289/540) (기준 ≥ 0.4) -> 참
+  P0-5 1순위 불일치율 vs DeBERTa H4 0.3000 (162/540) (기준 ≥ 0.25) -> 참
+  P0-6 1순위 불일치율 vs S1H 0.2556 (138/540 = 0.255556) (기준 ≥ 0.1574; C0 vs H4 85/540 = 0.157407) -> 참
+  P0 (모두 참) -> 참 | 재현 점검 R5 맞음
+
+### H8 P0 평가 끝 [0.0분]
+### H8 P0 run 끝
+	Command being timed: "bash -c bash analysis_v14/H8_deb_knn/run_p0.sh"
+	User time (seconds): 49.98
+	System time (seconds): 12.57
+	Percent of CPU this job got: 130%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:47.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2569828
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 1483664
+	Voluntary context switches: 248
+	Involuntary context switches: 11638
+	Swaps: 0
+	File system inputs: 949888
+	File system outputs: 19536
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
