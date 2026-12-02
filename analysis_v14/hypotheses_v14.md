@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | v14-H1 | 동결 저자 문체 임베딩(내용과 분리) + LR 분기 | 새 아키텍처 (CPU) | 자체 | **기각** (P0-2 거짓: 목표 4쌍 AUC 0.5555 < 문체 27개 0.6067, SK −0.0022 P 0.103 0/5, G2 Δ̄ −0.0022) | ctx_57f10c0414db |
 | v14-H2 | 문자 수준 인코더(CANINE/ByT5) 분기 | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 | **기각** (P0 거짓: 단독 fold 0 BA 0.3593 < 0.4926, SK 오답 중 정답 36 < 40) | ctx_5015c583c527 |
-| (S5 요청) | 어려운 쌍 같은 프롬프트 짝 데이터 수집 | 새 데이터 | S5 v14 (agy, 오케스트레이터가 띄움) | 3차까지 받음(ystsuji: Claude Code 5종 14,005행 · maniceet GLM 4,374행 추천, Codex GPT·nlm_v5 gemini 제외), 결합 레시피 검증 중 | S5 ctx_798dd65b59d8 |
+| (S5 요청) | 어려운 쌍 같은 프롬프트 짝 데이터 수집 | 새 데이터 | S5 v14 (agy, 오케스트레이터가 띄움) | 끝 (12-03 최종: 5쌍 레시피, 3자 짝 4,838개, docs/12 943e20b; 무료 경로 소진) | S5 ctx_798dd65b59d8 |
 | v14-H3 | n-gram 분기 kimi-k3 풀을 reasoning=high 정제 출처로(풀 high + markbarney F2 + adisak high F3_typo) | 새 데이터 (CPU) | 자체 (S5 v14 1차) | **기각** (SK −0.0011 P 0.204 1/5; n-gram 단독 BA +0.0057은 블렌드에서 사라짐) | ctx_bf1c3524a6dd |
 | v14-H4 | 영어 웹 현대 인코더(ModernBERT-large) 분기, H2 P0 틀 + DeBERTa 불일치 기준 | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 + H2 S2 제안 | **기각** (P0-3 거짓: SK 오답 중 정답 38 < 40; BA 0.5185, 불일치 vs DeBERTa 0.4500은 통과) | ctx_afee30958222 |
 | v14-H5 | 문단 단위 n-gram 다중 사례(MIL) 분기 | 새 아키텍처 (CPU) | 자체 | 대기 (CPU 2순위, H1 교훈으로 내림) | 스펙 out/orchestration/spec_S2_v14_H5.md |
@@ -44,3 +44,4 @@
 - H9 기각 뒤(12-03): DeBERTa 쌍 전문가는 v11 안 DeBERTa와 오답이 겹침. 쌍 재분배 틀은 v11과 다른 계통(H10 n-gram) 또는 새 데이터(H13 fable-5)로만 의미. 서버 GPU에 H12(LoRA 정제 풀 + S5 3차) 띄움.
 - H3 기각 뒤(12-03): n-gram 풀 교체는 n-gram 단독 이득(BA +0.0057, 쌍 AUC +0.0206)이 가중치 0.2 블렌드에서 사라짐. kimi recall 오른 만큼 gpt-5.5를 kimi로 보냄. 교훈을 H11에 전달(짝 라벨 recall 부 지표, fold 0 블렌드 방향 먼저). CPU에 H10 띄움.
 - H6 기각 뒤(12-03): Qwen 밖 디코더(Gemma-4-E4B)도 v4 4B 대조(D15)보다 −0.0041. 다른 계열 18라벨 분기 추가는 이번 v14에서 4번째 실패(H2·H4·H8·H6) → 18라벨 분기 추가는 대기열에서 뺌. WSL에 H13(fable·GLM 3라벨 전문가, 3자 짝만 학습 시 쌍 AUC 0.642 > 풀 0.6092) 위임.
+- S5 최종(12-03): fable·glm-5.3 3자 짝 학습 쌍 AUC 0.6420(+0.0328), fable·flash 0.6492. 무료 공개 데이터·무료 API는 모두 소진. 더 모으려면 유료 짝 생성(OpenRouter Z.AI/Vertex, AIHubMix $1)이 필요 → 사용자 승인 사항. H11·H12·H13에 레시피 전달.
