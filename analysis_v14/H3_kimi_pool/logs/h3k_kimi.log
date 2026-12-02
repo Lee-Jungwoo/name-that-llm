@@ -1,0 +1,20 @@
+train 2,699행 | 11/18 판 풀 231,036행 → 라벨 18개 231,036행 → train 정규화 중복 제외 231,036행
+[pool18] kimi-k3 (노트북 필터 뒤) 10,516행, gen_reasoning: default 3,656, high 2,673, unknown 2,054, off 1,702, other 374, low 57
+[pool18] gen_reasoning == 'high' → 2,673행 (기대 2,673)
+[markbarney] data/aug_pairs/filtered_v12/markbarney_4labels_f2_filtered.parquet (md5 2fb8578b33d3df617a99e9857f698282) 3,497행 → model == kimi-k3 905행 (기대 905)
+[adisak] data/aug_pairs/filtered_v14/adisak_kimi_k3_f2_filtered.parquet (md5 0df19bb206789ff8dde5bcfbd1c52971) 4,177행 (model ['kimi-k3']) → reasoning_effort == 'high' 2,097행 → pass_f3_typo 1,587행 (기대 1,587) | (참고) low 2,080행
+
+정규화 중복 (common.norm): 5,165행 안 0 | train 0 | 11/18 풀(필터 뒤) kimi 밖 라벨 0 | (참고) 외부 2,492행 중 11/18 풀(필터 뒤, 모든 라벨)에 있는 행 0
+
+D1: 출처별 행 수, 단어 수 평균, em dash 있는 행 비율
+  pool18_high     2,673행, 단어 수 평균 116.5, em dash 있는 행 비율 0.489
+  markbarney_f2   905행, 단어 수 평균 113.3, em dash 있는 행 비율 0.508
+  adisak_high_f3  1,587행, 단어 수 평균 107.0, em dash 있는 행 비율 0.669
+  합계              5,165행, 단어 수 평균 113.0, em dash 있는 행 비율 0.548
+  (참고) high만      2,673행, 단어 수 평균 116.5, em dash 있는 행 비율 0.489
+  (참고) v11 기본 표본 시드 0의 kimi-k3 행: 5,000행, 단어 수 평균 108.6, em dash 있는 행 비율 0.551 | gpt-5.5 행: 5,000행, 단어 수 평균 112.0, em dash 있는 행 비율 0.132
+  (참고) v11 기본 표본 시드 1의 kimi-k3 행: 5,000행, 단어 수 평균 109.1, em dash 있는 행 비율 0.542 | gpt-5.5 행: 5,000행, 단어 수 평균 111.3, em dash 있는 행 비율 0.126
+  (참고) train kimi-k3: 150행, 단어 수 평균 107.4, em dash 있는 행 비율 0.520 | train gpt-5.5: 150행, 단어 수 평균 110.3, em dash 있는 행 비율 0.133
+
+행 수 5,165 (기대 5,165), 출처별 {'pool18_high': 2673, 'adisak_high_f3': 1587, 'markbarney_f2': 905} → 맞음 | 중복 0 → 맞음
+저장: out/v14/H3/kimi_pool.parquet (5,165행), out/v14/H3/kimi_pool_high.parquet (2,673행), kimi_pool.json | 0.7분

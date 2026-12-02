@@ -1,0 +1,66 @@
+입력 폴더 out/v14/H3/input_1118: 풀 파일 1개 -> data/open-pool/ntl_open_pool.parquet, md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 일치
+R0: v11 셀 9,617자, pool_oof.nb_cell 셀(analysis_corpus/common.py가 읽는 name_that_llm_v5.ipynb) 8,186자, 글자까지 같음 False
+  v11 셀: def fit_svc 앞 138줄 중 뺀 줄 17개 (주석 1, w_pool 블록 16), 남은 코드 6,328자
+  v5 셀: def fit_svc 앞 136줄 중 뺀 줄 1개 (주석 1, w_pool 블록 0), 남은 코드 6,328자
+  v11 셀에서만 뺀 줄:
+    [w_pool 블록] # v8: 풀 행 가중치. 라벨당 5,000개를 뽑으면 풀이 그보다 작은 라벨(gemini-3.7-flash, qwen3.8-max)은 표본이 적어서
+    [w_pool 블록] # 라벨마다 풀 가중치 합이 달라집니다. 라벨 L의 풀 행에 (풀 행 수 / 라벨 수) / (L의 풀 행 수)를 줘서 합을 같게 맞춥니다.
+    [w_pool 블록] # 평균이 1이라 train 행 가중치(12)와의 비율은 그대로입니다.
+    [w_pool 블록] w_pool = None
+    [w_pool 블록] if X_pool is not None:
+    [w_pool 블록]     pool_counts = np.bincount(y_pool, minlength=K)
+    [w_pool 블록]     if CFG["ngram_pool_balance"]:
+    [w_pool 블록]         w_pool = (len(y_pool) / (pool_counts > 0).sum() / np.maximum(pool_counts, 1))[y_pool]
+    [w_pool 블록]     else:
+    [w_pool 블록]         w_pool = np.ones(len(y_pool))
+    [w_pool 블록]     short = {LABELS[k]: int(c) for k, c in enumerate(pool_counts) if c < CFG["ngram_pool_per_label"]}
+    [w_pool 블록]     print(f"풀 표본 {len(y_pool):,}행 (라벨당 최대 {CFG['ngram_pool_per_label']:,}개) | 라벨별 {pool_counts.tolist()}")
+    [w_pool 블록]     print(f"  {CFG['ngram_pool_per_label']:,}개에 못 미치는 라벨: {short if short else '없음'}")
+    [w_pool 블록]     print(f"풀 행 가중치 (라벨 균형 {'켬' if CFG['ngram_pool_balance'] else '끔'}): 최소 {w_pool.min():.4f} / 최대 {w_pool.max():.4f} "
+    [w_pool 블록]           f"/ 평균 {w_pool.mean():.4f} | 라벨별 가중치 합 최소 {np.bincount(y_pool, weights=w_pool, minlength=K).min():,.1f} "
+    [w_pool 블록]           f"/ 최대 {np.bincount(y_pool, weights=w_pool, minlength=K).max():,.1f}")
+    [주석] # v5: 문체 피처 27개 (analysis_intra_org/features.py의 feats와 같은 정의). v8에서 v7 위에 그대로 넣음
+  v5 셀에서만 뺀 줄:
+    [주석] # v5: 문체 피처 27개 (analysis_intra_org/features.py의 feats와 같은 정의)
+  R0 (a) 주석·빈 줄·v8 w_pool 블록을 뺀 def fit_svc 앞 코드가 글자까지 같음: True (6,328자 / 6,328자) | (b) R4, (c) R5에서 봄
+kimi 풀: full 5,165행, high 2,673행
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+
+시드 0: v11 셀로 뽑은 표본 88,107행 (기대 88,107, C0 meta 88,107), 라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+  R2: 시드 0 v11 셀 표본 대 C0 캐시: 다시 뽑은 표본 88,107행이 out/pool/cache_n5000의 표본과 같은가: True
+  R4: kimi를 바꾸지 않을 때 3장 식 (R0/18/counts) = v11 식 (len/18/counts) 비트 단위: 표본 True, C0 캐시 y_pool True
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+  R3: K0 표본 88,272행 = kimi 밖 83,107 + kimi 5,165 | kimi 밖 17개 라벨 행이 C0 표본의 kimi 밖 행과 같은 행·같은 상대 순서 True | 끝이 kimi 풀 그대로 (match_weight 1.0) True | 라벨별 행 수 = v11 (kimi만 5,165) True → 맞음
+      라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5165]
+  R4: K0 가중치: kimi 밖 행 가중치 = v11 (비트 단위) True | 전체 합 88107.000000 (R0 88,107, 1e-6 상대) True | kimi 행 가중치 0.9477 (= 88,107/18/5,165), 다른 라벨 0.9790 | 라벨별 가중치 합 최소 4894.833 최대 4894.833
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+  R3: KH0 표본 85,780행 = kimi 밖 83,107 + kimi 2,673 | kimi 밖 17개 라벨 행이 C0 표본의 kimi 밖 행과 같은 행·같은 상대 순서 True | 끝이 kimi 풀 그대로 (match_weight 1.0) True | 라벨별 행 수 = v11 (kimi만 2,673) True → 맞음
+      라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 2673]
+  R4: KH0 가중치: kimi 밖 행 가중치 = v11 (비트 단위) True | 전체 합 88107.000000 (R0 88,107, 1e-6 상대) True | kimi 행 가중치 1.8312 (= 88,107/18/2,673), 다른 라벨 0.9790 | 라벨별 가중치 합 최소 4894.833 최대 4894.833
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+
+시드 1: v11 셀로 뽑은 표본 88,107행 (기대 88,107, C1 meta 88,107), 라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+  R2: 시드 1 v11 셀 표본 대 C1 캐시: 다시 뽑은 표본 88,107행이 out/v11_H3/A1/cache_n5000의 표본과 같은가: True
+  R4: kimi를 바꾸지 않을 때 3장 식 (R0/18/counts) = v11 식 (len/18/counts) 비트 단위: 표본 True, C1 캐시 y_pool True
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+  R3: K1 표본 88,272행 = kimi 밖 83,107 + kimi 5,165 | kimi 밖 17개 라벨 행이 C1 표본의 kimi 밖 행과 같은 행·같은 상대 순서 True | 끝이 kimi 풀 그대로 (match_weight 1.0) True | 라벨별 행 수 = v11 (kimi만 5,165) True → 맞음
+      라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5165]
+  R4: K1 가중치: kimi 밖 행 가중치 = v11 (비트 단위) True | 전체 합 88107.000000 (R0 88,107, 1e-6 상대) True | kimi 행 가중치 0.9477 (= 88,107/18/5,165), 다른 라벨 0.9790 | 라벨별 가중치 합 최소 4894.833 최대 4894.833
+
+저장: out/v14/H3/samples/<군>_pairrows.parquet (D2용 gpt-5.5·kimi-k3 표본 행)
+check 통과 (R0·R2·R3·R4)
