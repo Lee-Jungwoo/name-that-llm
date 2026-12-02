@@ -1,0 +1,63 @@
+tag train: 2,699행 (out/v14/H18/tags/in_train.jsonl.gz) | spaCy 3.8.18, en_core_web_sm 3.8.0, 파이프 ['tok2vec', 'tagger', 'parser', 'attribute_ruler'], n_process 2
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v14/H18_syntax_ngram/tag.py", line 224, in <module>
+    main()
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v14/H18_syntax_ngram/tag.py", line 219, in main
+    {"run": cmd_run, "selftest": cmd_selftest}[a.cmd](a)
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v14/H18_syntax_ngram/tag.py", line 154, in cmd_run
+    entry = dict(**info, n_process=a.n_process, rows=len(keys), out=str(out.relative_to(ROOT)), tag_sec=round(sec, 1),
+                                                                        ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.3/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'out/v14/H18/tags/train.jsonl.gz' is not in the subpath of '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm'
+### H18 실패
+Command exited with non-zero status 1
+	Command being timed: "env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 out/v14/H18/venv_spacy/bin/python -I -W ignore analysis_v14/H18_syntax_ngram/tag.py run --inp out/v14/H18/tags/in_train.jsonl.gz --out out/v14/H18/tags/train.jsonl.gz --stage train --n_process 2"
+	User time (seconds): 34.95
+	System time (seconds): 2.03
+	Percent of CPU this job got: 199%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:18.57
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 288884
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 927716
+	Voluntary context switches: 3192
+	Involuntary context switches: 9695
+	Swaps: 0
+	File system inputs: 104
+	File system outputs: 2944
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+tag train: 2,699행 (out/v14/H18/tags/in_train.jsonl.gz) | spaCy 3.8.18, en_core_web_sm 3.8.0, 파이프 ['tok2vec', 'tagger', 'parser', 'attribute_ruler'], n_process 2
+tag train: 태깅 15.6초 (172.9행/초), 토큰 363,362 (행당 134.6), 문장 13,138, 빈 지문 0, 기호 안 공백 0 | 최대 RSS 본 프로세스 0.148GB, 자식 0.276GB -> /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H18/tags/train.jsonl.gz
+### H18 tag train 끝 [0.3분]
+	Command being timed: "env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 out/v14/H18/venv_spacy/bin/python -I -W ignore analysis_v14/H18_syntax_ngram/tag.py run --inp out/v14/H18/tags/in_train.jsonl.gz --out out/v14/H18/tags/train.jsonl.gz --stage train --n_process 2"
+	User time (seconds): 34.40
+	System time (seconds): 2.02
+	Percent of CPU this job got: 203%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:17.92
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 288980
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 919846
+	Voluntary context switches: 3273
+	Involuntary context switches: 5547
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2952
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

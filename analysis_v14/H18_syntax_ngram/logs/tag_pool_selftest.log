@@ -1,0 +1,26 @@
+tag pool_selftest: 900행 (out/v14/H18/tags/in_pool_selftest.jsonl.gz) | spaCy 3.8.18, en_core_web_sm 3.8.0, 파이프 ['tok2vec', 'tagger', 'parser', 'attribute_ruler'], n_process 2
+tag pool_selftest: 태깅 5.3초 (171.0행/초), 토큰 116,307 (행당 129.2), 문장 4,659, 빈 지문 0, 기호 안 공백 0 | 최대 RSS 본 프로세스 0.134GB, 자식 0.269GB -> /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H18/tags/pool_selftest.jsonl.gz
+### H18 tag pool_selftest 끝 [0.1분]
+	Command being timed: "env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 out/v14/H18/venv_spacy/bin/python -I -W ignore analysis_v14/H18_syntax_ngram/tag.py run --inp out/v14/H18/tags/in_pool_selftest.jsonl.gz --out out/v14/H18/tags/pool_selftest.jsonl.gz --stage pool_selftest --n_process 2"
+	User time (seconds): 12.53
+	System time (seconds): 0.82
+	Percent of CPU this job got: 189%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 282440
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 351933
+	Voluntary context switches: 1029
+	Involuntary context switches: 639
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 968
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,98 @@
+== 0. 입력 [0.0분]
+  OOF 2699행, 라벨 18개, 프롬프트 150개 | γ = G2 (n_c 2 / 6 / 18: 0.500 / 0.625 / 1.000)
+
+== 1. 게이트 재현 점검 (H9·H10 sim과 같음; 설계 6.3절 R5(D4P·NGP)는 h18p_eval.py) [0.0분]
+  참고: h18p_eval.py 식 lsm(최댓값 빼고 exp 합의 log)의 G − load_oof() G 최대 절대 차이 0.0591, argmax가 다른 지문 1개, 게이트 뒤 BA 0.6383
+  -> 시뮬레이션의 G는 모두 load_oof()와 같은 _lsm(logsumexp)으로 만듭니다(H6 sim_runs.csv의 G와 같은 식). 아래 점검은 같은 _lsm에서 게이트 함수를 비교합니다.
+  h1lib 게이트(v10 DeBERTa, lora 0.6 / deb 0.2 / ng 0.2)의 G − H1 load_oof()의 G 최대 절대 차이 0 (기준 ≤ 1e-9) -> 맞음 | 게이트 뒤 argmax BA 0.6387 / 0.6387
+  구문 OOF: out/v14/H18/selftest/fake_oof.npz | 키 ['fold', 'ids', 'oof', 'oof_s', 'oof_tp_f0', 'y'] | ids·y·fold 기준과 같음 {'ids': True, 'y': True, 'fold': True} | 수정 시각 2026-12-03 08:17:30 | z = oof_a − oof_b: H18P = oof, H18Ps = oof_s
+  T_e: D4P gem 2, glm 1.5, fg53 1.5, fgfl 1.5 | NGP gem 1, glm 0.75, fg53 0.75, fgfl 0.75 | H18P gem 1.5, glm 1.5, fg53 2, fgfl 1.5 | H18Ps gem 1.5, glm 1.5, fg53 2, fgfl 1.5
+  R2 β = 0 재분배 − V11 G 최대 절대 차이 4.4e-16 (기준 < 1e-9) -> 맞음 | H18P·H18Ps·D4P·NGP = redistribute(V11 G, 4쌍 z, β 0.5), 참고 b(0.25, 0.75, 1.0) = H18P z로 β만 바꿈
+  OOF 게이트 뒤 argmax BA BASE 0.6420
+  OOF 게이트 뒤 argmax BA H18P 0.6427
+  OOF 게이트 뒤 argmax BA H18Ps 0.6427
+  OOF 게이트 뒤 argmax BA D4P 0.6457
+  OOF 게이트 뒤 argmax BA NGP 0.6420
+  OOF 게이트 뒤 argmax BA b0.25 0.6424
+  OOF 게이트 뒤 argmax BA b0.75 0.6394
+  OOF 게이트 뒤 argmax BA b1.0 0.6405
+
+== 2. 시나리오 × 군 (거리 0.9, R = 20, m18·merge_m18_f0.3은 R = 1) [0.1분]
+  m6              끝 [0.2분]
+
+== 3. 재현 점검 R3: V11(표의 BASE)의 (시나리오, seed)별 BA vs /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H3/sim_runs.csv ba_BASE (설계 4.3절, 기준 ≤ 1e-9) [0.2분]
+  (scen, seed) 20개 (일부 실행) | 최대 절대 차이 0 | H3에 없는 표본 0개 -> R3 맞음
+  반복별 값: out/v14/H18/selftest/sim_p_path.csv (20행)
+
+-- 4. 평균 BA (남긴 지문의 balanced accuracy, 반복 평균). BASE = V11 (lora 0.6 / deb 0.2 / ng 0.2 + G2), H18P·H18Ps·D4P·NGP·b* = V11 게이트 뒤 G에 쌍 재분배 → G2
+  시나리오                    BASE     H18P    H18Ps      D4P      NGP    b0.25    b0.75     b1.0
+  m6              [P]   0.6616   0.6583   0.6583   0.6595   0.6594   0.6603   0.6548   0.6543
+
+-- 5. 평균 Δ = BA(군) − BA(BASE), 같은 시나리오·seed에서 짝지음. 칸: 평균 Δ [반복 최소, 최대] Δ>0 반복 비율 | 달라진 지문 (고침/망침) 반복 평균
+        m18·merge_m18_f0.3은 R = 1이라 칸: Δ (프롬프트 단위 paired bootstrap 1,000회 95% 구간, 참고)
+  m6              [P] H18P -0.0033 [-0.0132, +0.0044] 0.30 |   18.6 (  5.3/  8.2) || H18Ps -0.0033 [-0.0132, +0.0044] 0.30 |   18.6 (  5.3/  8.2) || D4P -0.0022 [-0.0096, +0.0084] 0.35 |   29.6 (  8.8/ 10.9) || NGP -0.0023 [-0.0112, +0.0058] 0.35 |   25.1 (  8.0/ 10.2) || b0.25 -0.0013 [-0.0071, +0.0031] 0.35 |    7.5 (  2.3/  3.5) || b0.75 -0.0068 [-0.0198, +0.0019] 0.15 |   31.9 (  8.1/ 14.1) || b1.0 -0.0073 [-0.0240, +0.0029] 0.15 |   43.2 ( 11.4/ 17.9)
+
+== 6. 그룹 요약 — 일부 시나리오 또는 R ≠ 20이라 참고용 [0.2분]
+  P 6개 ['m6'], P 7개 ['m6']
+  [H18P] H(참고): 
+  [H18P] S(참고): 
+  [H18Ps] H(참고): 
+  [H18Ps] S(참고): 
+  [D4P] H(참고): 
+  [D4P] S(참고): 
+  [NGP] H(참고): 
+  [NGP] S(참고): 
+  [b0.25] H(참고): 
+  [b0.25] S(참고): 
+  [b0.75] H(참고): 
+  [b0.75] S(참고): 
+  [b1.0] H(참고): 
+  [b1.0] S(참고): 
+  가중 BA 확인: m6 seed 0 b0.25 반복 592: 가중 0.6667285824 = 이어 붙임 0.6667285824
+  가중 BA 확인: m6 seed 1 b1.0 반복 220: 가중 0.6452150254 = 이어 붙임 0.6452150254
+  가중 BA 확인: m6 seed 5 H18P 반복 333: 가중 0.6626432322 = 이어 붙임 0.6626432322
+  [H18P] P 6개 Δ̄ -0.0033 | P 7개 평균 Δ: m6 -0.0033 (최솟값 -0.0033) | Δ̄ bootstrap(참고) 2.5 / 97.5 백분위수 -0.0064 / +0.0001 (평균 -0.0032)
+  [H18Ps] P 6개 Δ̄ -0.0033 | P 7개 평균 Δ: m6 -0.0033 (최솟값 -0.0033) | Δ̄ bootstrap(참고) 2.5 / 97.5 백분위수 -0.0064 / +0.0001 (평균 -0.0032)
+  [D4P] P 6개 Δ̄ -0.0022 | P 7개 평균 Δ: m6 -0.0022 (최솟값 -0.0022) | Δ̄ bootstrap(참고) 2.5 / 97.5 백분위수 -0.0065 / +0.0020 (평균 -0.0022)
+  [NGP] P 6개 Δ̄ -0.0023 | P 7개 평균 Δ: m6 -0.0023 (최솟값 -0.0023) | Δ̄ bootstrap(참고) 2.5 / 97.5 백분위수 -0.0058 / +0.0011 (평균 -0.0023)
+  [b0.25] P 6개 Δ̄ -0.0013 | P 7개 평균 Δ: m6 -0.0013 (최솟값 -0.0013) | Δ̄ bootstrap(참고) 2.5 / 97.5 백분위수 -0.0029 / +0.0006 (평균 -0.0013)
+  [b0.75] P 6개 Δ̄ -0.0068 | P 7개 평균 Δ: m6 -0.0068 (최솟값 -0.0068) | Δ̄ bootstrap(참고) 2.5 / 97.5 백분위수 -0.0113 / -0.0022 (평균 -0.0068)
+  [b1.0] P 6개 Δ̄ -0.0073 | P 7개 평균 Δ: m6 -0.0073 (최솟값 -0.0073) | Δ̄ bootstrap(참고) 2.5 / 97.5 백분위수 -0.0129 / -0.0019 (평균 -0.0073)
+
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) — 참고용 실행(일부 시나리오 또는 R ≠ 20) [0.2분]
+  PC2 G2 test 경로 P 6개 Δ̄ (H18P − V11, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) -0.0033 (-0.003299) (기준 > 0) -> 거짓 | Δ̄ bootstrap 2.5 / 97.5 백분위수 -0.0064 / +0.0001
+  PC3 G2 test 경로 P 7개(+ imb) 시나리오 평균 Δ(H18P − V11)의 최솟값 -0.0033 (-0.003299) (기준 ≥ −0.003) -> 거짓 | m6 -0.0033
+  (기각 규칙) PC2의 Δ̄ < −0.0020 -> 참
+  (참고) H18Ps − V11: P 6개 Δ̄ -0.0033, P 7개 최솟값 -0.0033 | m6 -0.0033
+  (참고) D4P − V11: P 6개 Δ̄ -0.0022, P 7개 최솟값 -0.0022 | m6 -0.0022
+  (참고) NGP − V11: P 6개 Δ̄ -0.0023, P 7개 최솟값 -0.0023 | m6 -0.0023
+  (참고) b0.25 − V11: P 6개 Δ̄ -0.0013, P 7개 최솟값 -0.0013 | m6 -0.0013
+  (참고) b0.75 − V11: P 6개 Δ̄ -0.0068, P 7개 최솟값 -0.0068 | m6 -0.0068
+  (참고) b1.0 − V11: P 6개 Δ̄ -0.0073, P 7개 최솟값 -0.0073 | m6 -0.0073
+  재현 점검 R3 맞음 (위 3장), 게이트 재현 맞음 (위 1장), R2 맞음 (위 1장 군 만들기)
+  종합: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H18/h18p_eval.json 없음 (h18p_eval.py를 먼저 돌리세요)
+
+### H18P 시뮬레이션 끝 [0.2분]
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H18_syntax_ngram/sim_h18p.py --oof out/v14/H18/selftest/fake_oof.npz --csv out/v14/H18/selftest/sim_p_path.csv --scen m6"
+	User time (seconds): 17.82
+	System time (seconds): 0.40
+	Percent of CPU this job got: 148%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 248568
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 99806
+	Voluntary context switches: 7
+	Involuntary context switches: 1178
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

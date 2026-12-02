@@ -1,0 +1,87 @@
+R7 (i) spaCy 3.8.18 (기대 3.8.18), en_core_web_sm 3.8.0 (기대 3.8.0), 파이프 ['tok2vec', 'tagger', 'parser', 'attribute_ruler'] (기대 ['tok2vec', 'tagger', 'parser', 'attribute_ruler'] 4개) -> 맞음
+R7 (ii) 200행을 프로세스 1개(2.1초)·2개(1.6초)로 태깅: 뷰 문자열·수가 다른 행 0개 (기대 0) -> 맞음
+R7 (iii) 뷰별 기호 수 = spaCy 토큰 수 + 문장 표시 수 (arc는 공백 토큰 뺌): 어긋난 행 0개 (기대 0), 기호 안 공백 0 -> 맞음
+  참고: 토큰 25,900 (행당 129.5), 문장 959, 뷰별 서로 다른 기호 수 {'tag': 45, 'frame': 136, 'dep': 44, 'arc': 511}, 프로세스 1개 속도 95.1행/초
+== tag selftest 판정: {'R7i': True, 'R7ii': True, 'R7iii': True} -> 모두 맞음 | 최대 RSS (0.287, 0.261)GB
+### H18 tag selftest 끝 [0.1분]
+	Command being timed: "env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 out/v14/H18/venv_spacy/bin/python -I -W ignore analysis_v14/H18_syntax_ngram/tag.py selftest --inp out/v14/H18/tags/in_pool_p0a.jsonl.gz --n 200"
+	User time (seconds): 5.80
+	System time (seconds): 0.47
+	Percent of CPU this job got: 112%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 300748
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 32
+	Minor (reclaiming a frame) page faults: 144000
+	Voluntary context switches: 324
+	Involuntary context switches: 535
+	Swaps: 0
+	File system inputs: 28616
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+R7 (i) spaCy 3.8.18 (기대 3.8.18), en_core_web_sm 3.8.0 (기대 3.8.0), 파이프 ['tok2vec', 'tagger', 'parser', 'attribute_ruler'] (기대 ['tok2vec', 'tagger', 'parser', 'attribute_ruler'] 4개) -> 맞음
+R7 (ii) 200행을 프로세스 1개(2.2초)·2개(1.6초)로 태깅: 뷰 문자열·수가 다른 행 0개 (기대 0) -> 맞음
+R7 (iii) 뷰별 기호 수 = spaCy 토큰 수 + 문장 표시 수 (arc는 공백 토큰 뺌): 어긋난 행 0개 (기대 0), 기호 안 공백 0 -> 맞음
+  참고: 토큰 25,900 (행당 129.5), 문장 959, 뷰별 서로 다른 기호 수 {'tag': 45, 'frame': 136, 'dep': 44, 'arc': 511}, 프로세스 1개 속도 89.6행/초
+== tag selftest 판정: {'R7i': True, 'R7ii': True, 'R7iii': True} -> 모두 맞음 | 최대 RSS (0.293, 0.267)GB
+### H18 tag selftest 끝 [0.1분]
+	Command being timed: "env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 out/v14/H18/venv_spacy/bin/python -I -W ignore analysis_v14/H18_syntax_ngram/tag.py selftest --inp out/v14/H18/tags/in_pool_p0a.jsonl.gz --n 200"
+	User time (seconds): 5.87
+	System time (seconds): 0.46
+	Percent of CPU this job got: 113%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 307160
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 159743
+	Voluntary context switches: 253
+	Involuntary context switches: 754
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+R7 (i) spaCy 3.8.18 (기대 3.8.18), en_core_web_sm 3.8.0 (기대 3.8.0), 파이프 ['tok2vec', 'tagger', 'parser', 'attribute_ruler'] (기대 ['tok2vec', 'tagger', 'parser', 'attribute_ruler'] 4개) -> 맞음
+R7 (ii) 200행을 프로세스 1개(2.3초)·2개(1.7초)로 태깅: 뷰 문자열·수가 다른 행 0개 (기대 0) -> 맞음
+R7 (iii) 뷰별 기호 수 = spaCy 토큰 수 + 문장 표시 수 (arc는 공백 토큰 뺌): 어긋난 행 0개 (기대 0), 기호 안 공백 0 -> 맞음
+  참고: 토큰 25,900 (행당 129.5), 문장 959, 뷰별 서로 다른 기호 수 {'tag': 45, 'frame': 136, 'dep': 44, 'arc': 511}, 프로세스 1개 속도 88.3행/초
+== tag selftest 판정: {'R7i': True, 'R7ii': True, 'R7iii': True} -> 모두 맞음 | 최대 RSS (0.293, 0.267)GB
+### H18 tag selftest 끝 [0.1분]
+	Command being timed: "env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 out/v14/H18/venv_spacy/bin/python -I -W ignore analysis_v14/H18_syntax_ngram/tag.py selftest --inp out/v14/H18/tags/in_pool_p0a.jsonl.gz --n 200"
+	User time (seconds): 5.90
+	System time (seconds): 0.45
+	Percent of CPU this job got: 108%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 306960
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 159784
+	Voluntary context switches: 254
+	Involuntary context switches: 2050
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
