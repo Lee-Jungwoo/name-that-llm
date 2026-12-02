@@ -3184,3 +3184,44 @@ v12는 v11(게이트 뒤 OOF 0.6427, Public LB 0.610)을 기준으로 가설 12�
 - 문자 신호는 이미 char n-gram 분기가 보고 있고, 문자 수준 신경망 인코더는 그보다 약했습니다.
 
 파일: 설계 [analysis_v14/H2_canine/design.md](analysis_v14/H2_canine/design.md), 결과 [result.md](analysis_v14/H2_canine/result.md), S2 P0 점검 `analysis_v14/H2_canine/s2_p0_check.py`·`logs/s2_p0_check.log`, 학습 로그 `out/v14/H2/p0/`.
+
+## 실험 14-H4. 영어 웹 사전학습 현대 인코더 ModernBERT-large를 네 번째 분기로 더하기 (Colab T4 P0, 출처: 자체 + v14-H2 S2 제안, 새 아키텍처)
+
+> [!NOTE]
+> **요약** · 영어 웹·코드 2T 토큰으로 사전학습한 `answerdotai/ModernBERT-large`(2024, BPE, RoPE·국소/전역 주의)를 DeBERTa 분기와 같은 방식(Stage 1 Open Pool → Stage 2 fold)으로 학습해, DeBERTa와 데이터 시기·토크나이저·구조가 다른 네 번째 분기를 만들려 했습니다. 싼 점검 P0(라벨당 2,500 표본 Stage 1 + fold 0 Stage 2)에서 단독 fold 0 BA는 0.5185로 기준을 넘었고, DeBERTa와의 불일치율도 0.4500으로 기준을 넘었습니다. 하지만 **V11 SK 오답 200개 중 단독 정답이 38개**로 기준 40개(v4 4B)에 못 미쳐, 미리 정한 P0 기준 5개 중 1개가 거짓입니다. **기각**입니다. 본 학습은 하지 않았습니다.
+
+> [!IMPORTANT]
+> - P0 기준과 판정 기준은 실행 전에 설계에 고정했습니다(`analysis_v14/H4_modernbert/design.md` 3.4절·6장, 커밋 dd875e7). P0-1~4는 v14-H2와 같고, P0-5(불일치율 vs DeBERTa H4 ≥ 0.4278, v4 4B 값)를 더했습니다.
+> - P0-3은 "블렌드에 넣었을 때 v11이 틀린 지문을 고칠 여지"를 잽니다. 같은 자리에 이미 있는 v4 4B를 넣은 D4B는 LB 0.605였습니다(v13-H1). 그보다 고칠 여지가 작은 분기는 블렌드 뒤 이득을 기대하기 어렵습니다(추정).
+
+### P0 판정 (fold 0, 540행, V11 SK 오답 200개)
+
+| # | 조건 | 기준 | 값 | 결과 |
+|:-:|---|---|---|---|
+| P0-1 | 단독 fold 0 BA | ≥ 0.4926 (v4 4B 0.5426 − 0.05) | 0.5185 | 참 |
+| P0-2 | 1순위 불일치율 vs v9 4B | ≥ 0.3167 | 0.4019 | 참 |
+| P0-3 | V11 SK 오답 200개 중 단독 정답 | ≥ 40 | **38** | 거짓 |
+| P0-4 | 1순위 불일치율 vs n-gram | ≥ 0.40 | 0.5093 | 참 |
+| P0-5 | 1순위 불일치율 vs DeBERTa H4 | ≥ 0.4278 | 0.4500 | 참 |
+
+같은 fold 0 비교(단독 BA / SK 오답 중 정답): v4 4B 0.5426 / 40, v12-H6 8B 0.5630 / 40, DeBERTa H4(풀 전체) 0.6019 / 44, n-gram 0.4796 / 35, CANINE-C(v14-H2) 0.3593 / 36, **ModernBERT-large 0.5185 / 38**.
+
+### 학습 기록
+
+| 항목 | 값 |
+|---|---|
+| 백본 | `answerdotai/ModernBERT-large` (28층, hidden 1,024, sdpa, compile 끔), max_len 512(잘린 지문 train·풀 0개), 평균 풀링 + Linear. 대체 백본(base)은 쓰지 않음 |
+| Stage 1 | 표본 풀 44,984행(라벨별 2,496~2,500), 1 epoch 2,812스텝, lr 3e-5, 32.1분, fp16 overflow 건너뜀 8회 |
+| Stage 2 | fold 0, 2 epoch 270스텝, lr 2e-5, 4.0분 |
+| 탐침 | 16 × 1 OOM → 8 × 2 checkpointing 없이 통과(최대 11.54GiB), 0.6148초/스텝, fp16 비정상 0 |
+| GPU | Colab T4 약 39분(노트북 38.9분), 승인 한도 3시간 |
+| fold 0 검증 BA | Stage 1 곡선 0.069 → 0.400(30%) → 0.513(90%) → 0.500(끝). Stage 2 뒤 0.5185 |
+
+- 실측 속도면 본 학습은 Stage 1 약 2.5시간 + Stage 2 약 0.5시간으로, 설계 추정(5.2~8.1시간)보다 훨씬 쌌습니다. 비용이 아니라 미리 정한 P0-3 기준으로 멈췄습니다.
+- Stage 1 끝 fold 0 BA 0.500은 같은 표본의 v12-H6 8B Stage 1(0.5259)보다 낮고, CANINE(0.3556)보다는 훨씬 높습니다. 영어 웹 사전학습이 문자 수준보다 낫다는 가설 앞부분은 맞았습니다(추정).
+
+### 결론
+- **기각**(P0 거짓, P0-3 38 < 40). 본 학습·평가는 하지 않았습니다.
+- ModernBERT는 DeBERTa와 다르게 틀리지만(불일치 0.45), v11이 틀린 지문을 고치는 수는 v4 4B보다 적었습니다. 다른 인코더를 하나 더 넣는 것만으로는 블렌드 뒤 이득을 기대하기 어렵다고 봅니다(추정).
+
+파일: 설계 [analysis_v14/H4_modernbert/design.md](analysis_v14/H4_modernbert/design.md), 결과 [result.md](analysis_v14/H4_modernbert/result.md), S2 P0 점검 `analysis_v14/H4_modernbert/s2_p0_check.py`·`logs/s2_p0_check.log`, 기준 숫자 `s2_p0_ref.py`·`logs/s2_p0_ref.log`, 학습 로그 `out/v14/H4/p0/`.
