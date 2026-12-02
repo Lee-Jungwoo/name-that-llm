@@ -93,3 +93,20 @@ for k_, Z in (("v4 4B (D4T)", v4["lora_oof"]), ("DeBERTa H4", deb), ("v9 4B", D[
               f"밖 15 recall {rec_out(p2):.4f}")
     assert np.abs(redistribute3(G, Z3, T, 0.0, A1) - G).max() < 1e-9
 print("β = 0 재분배 = V11 G (최대 차이 < 1e-9) 확인")
+
+
+# ---- 추가 (S1 요청, P0-4·P0-5 기준): 세 라벨 안 오답 겹침 (정답 세 라벨 449행, 세 칸 argmax) ----
+# 겹침(X vs R) = X와 R이 둘 다 틀린 행 수 / R이 틀린 행 수. 작을수록 X가 R의 오답을 덜 따라 함.
+print("\n== 세 라벨 안 오답 겹침 (둘 다 틀림 / 기준 R 오답), 정답 세 라벨 449행, 세 칸 argmax")
+REF = {"V11 G (블렌드 게이트 뒤)": G, "V11 SK": SK, "v9 4B (v11 안 LoRA)": D["lora"]}
+CAND = {"v4 4B": v4["lora_oof"], "DeBERTa H4": deb, "n-gram v8": D["ng"], "v9 4B": D["lora"]}
+wrong = lambda Z: Z[inT][:, T3].argmax(1) != y3[inT]
+for rn, R in REF.items():
+    wr = wrong(R)
+    print(f"  기준 {rn}: 오답 {int(wr.sum())}행")
+    for cn, Z in CAND.items():
+        wz = wrong(Z)
+        if cn == "v9 4B" and rn.startswith("v9"):
+            continue
+        print(f"    {cn:11s} 둘 다 틀림 {int((wz & wr).sum())} / {int(wr.sum())} = {(wz & wr).sum() / wr.sum():.4f} | "
+              f"자기 오답 {int(wz.sum())}")
