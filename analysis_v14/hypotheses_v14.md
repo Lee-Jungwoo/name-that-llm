@@ -9,6 +9,9 @@
 | (S5 요청) | 어려운 쌍 같은 프롬프트 짝 데이터 수집 | 새 데이터 | S5 v14 (agy, 오케스트레이터가 띄움) | 수집 중 | S5 ctx_798dd65b59d8 |
 | v14-H3 | n-gram 분기 kimi-k3 풀을 reasoning=high 정제 출처로(풀 high + markbarney F2 + adisak high F3_typo) | 새 데이터 (CPU) | 자체 (S5 v14 1차) | 진행 | ctx_bf1c3524a6dd |
 | v14-H4 | 영어 웹 현대 인코더(ModernBERT-large) 분기, H2 P0 틀 + DeBERTa 불일치 기준 | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 + H2 S2 제안 | 진행 | ctx_afee30958222 |
+| v14-H5 | 문단 단위 n-gram 다중 사례(MIL) 분기 | 새 아키텍처 (CPU) | 자체 | 대기 (CPU 1순위) | 스펙 out/orchestration/spec_S2_v14_H5.md |
+| v14-H6 | 다른 계열 디코더(Gemma 계열 4B급) LoRA 분기 | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 | 대기 (GPU 1순위) | 스펙 spec_S2_v14_H6.md |
+| v14-H7 | glm·gemini·fable 같은 프롬프트 짝 균형 추출(colajia 제외) + S5 NIM glm-flash 짝으로 n-gram 풀 | 새 데이터 (CPU) | 자체 + S5 | 대기 (CPU 2순위, S5 2차 뒤 우선) | 스펙 spec_S2_v14_H7.md |
 
 ## 고른 이유 (2026-12-02 18:30)
 - 리포트 요소는 v12에서 다 썼다. v14는 사용자 새 규칙(새 아키텍처·새 데이터)을 따른다. 출처는 모두 자체로 센다.
@@ -18,3 +21,7 @@
 - 데이터: 무료 API는 NIM glm-5.3-flash만 대량 생성이 됐다(docs/10). 같은 프롬프트 짝 정제가 핵심이라 S5(agy)에 맡긴다.
 - H3 (S5 1차 뒤): adisak kimi-k3(12-02, CC BY 4.0, Moonshot 제공처) high F3 추가로 gpt-5.5·kimi 전이 쌍 AUC 0.8490 → 0.8730, 짝 정확도 0.8733 → 0.9067(음성 대조 low는 그대로). 한 라벨, drift 낮은 출처만, n-gram 자리. S5 제외 권장: colajia v1·v2(drift 0.94, v12-H9 gemini-3.7 recall 하락 원인 추정).
 - H2 기각 뒤 H4: CANINE은 Stage 1 BA 0.36에서 멈춤(n-gram 0.4796보다 낮음). 다국어 위키 사전학습 탓으로 추정. 영어 웹 2T 토큰 ModernBERT-large로 같은 P0를 재사용하고, DeBERTa와 겹침(P0-5)을 더 본다.
+
+## 운영 규칙 (2026-12-02 사용자 지시)
+- 동시 진행 3개를 항상 채운다(GPU 1, CPU 2). 대기 가설을 3개 이상 쌓아 두고, 하나가 끝나면 같은 자원(GPU/CPU)의 대기 1순위를 바로 띄운다. 판정 보고는 한 줄.
+- 대기 이유: H5 = 모든 분기가 글 전체를 봄, 국소(문단) 신호와 사례 수 증가. H6 = Qwen 계열 밖 디코더(8B는 같은 계열이라 D4B와 같은 이득). H7 = S5 짝 추출 효과(fable·glm-5.3 AUC 0.6092 → 0.6349)를 목표 라벨 풀에 적용.
