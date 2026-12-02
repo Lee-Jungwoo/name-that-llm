@@ -1,0 +1,16 @@
+  warnings.warn(
+kv_sharing_modes [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 'store', 'store']
+missing [] unexpected []
+LoRA 층 72
+hidden_states 개수 확인용 1회: 19
+GPU 가중치 뒤 메모리 3.24GiB
+echo 길이 평균 284.9484994442386 최대 724
+학습 파라미터 5027858
+{"name": "Q1", "bs": 4, "acc": 2, "ckpt": false, "peak_longest_gib": 12.305118083953857, "s_per_step": 2.350600302219391, "peak_all_gib": 12.305118083953857}
+{"name": "Q2", "bs": 2, "acc": 4, "ckpt": false, "peak_longest_gib": 7.809764862060547, "s_per_step": 1.4222735365231831, "peak_all_gib": 7.809764862060547}
+  warnings.warn(
+[transformers] Gemma4TextModel does not expose input embeddings. Gradients cannot flow back to the token embeddings when using adapters or gradient checkpointing. Override `get_input_embeddings` to fully support those features, or set `_input_embed_layer` to the attribute name that holds the embeddings.
+{"name": "Q3", "bs": 8, "acc": 1, "ckpt": true, "peak_longest_gib": 5.5646467208862305, "s_per_step": 1.7495526472727458, "peak_all_gib": 5.5646467208862305}
+{"name": "Q4", "bs": 4, "acc": 2, "ckpt": true, "peak_longest_gib": 4.411723613739014, "s_per_step": 1.4465225736300151, "peak_all_gib": 4.411723613739014}
+추론 10.2행/초 (bf16, 배치 16)
+S2 FEAS DONE
