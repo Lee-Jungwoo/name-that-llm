@@ -1,0 +1,76 @@
+===== expq s5_v14_matched_pairs 시작 2026-12-02 22:42:58 =====
+=== 2026-12-02 22:42:58 KST S5 v14 matched pairs build 시작 ===
+=== S5 v14 정제 풀 + 같은 프롬프트 짝 구축 및 전이 AUC 점검 ===
+[1/3] 라벨-무관 stylo_p_train 계산 중...
+
+[2/3] 5개 난제 쌍 정제·짝 전이 AUC 비교 중...
+
+[3/3] 요약 출력:
+=== gemini_37_38 ===
+  pool30_raw                                : {'n_a': 6959, 'n_b': 27019, 'train_auc': 0.6262, 'train_pair_acc': 0.6133}
+  pool30_clean_nobad_leak                   : {'n_a': 6545, 'n_b': 24966, 'train_auc': 0.6318, 'train_pair_acc': 0.66}
+  pool30_clean_plus_mb37                    : {'n_a': 7330, 'n_b': 24966, 'train_auc': 0.6488, 'train_pair_acc': 0.6867}
+  matched_clean_plus_mb37                   : {'n_a': 6166, 'n_b': 6166, 'train_auc': 0.6177, 'train_pair_acc': 0.62}
+  matched_same_source_clean                 : {'n_a': 6037, 'n_b': 6037, 'train_auc': 0.6219, 'train_pair_acc': 0.5867}
+  matched_F3_typo                           : {'n_a': 4872, 'n_b': 4872, 'train_auc': 0.5991, 'train_pair_acc': 0.6267}
+  matched_F6_prop70                         : {'n_a': 3899, 'n_b': 3899, 'train_auc': 0.5956, 'train_pair_acc': 0.5933}
+  pool30_clean_plus_mb37_F6_prop70          : {'n_a': 5131, 'n_b': 17476, 'train_auc': 0.6171, 'train_pair_acc': 0.6867}
+=== glm_53_flash ===
+  pool30_raw                                : {'n_a': 12450, 'n_b': 12745, 'train_auc': 0.6001, 'train_pair_acc': 0.5667}
+  pool30_clean                              : {'n_a': 11204, 'n_b': 11463, 'train_auc': 0.6058, 'train_pair_acc': 0.6067}
+  pool30_clean_nolow_g53                    : {'n_a': 9328, 'n_b': 11463, 'train_auc': 0.6066, 'train_pair_acc': 0.62}
+  matched_clean                             : {'n_a': 7053, 'n_b': 7053, 'train_auc': 0.5704, 'train_pair_acc': 0.5467}
+  matched_same_source_clean                 : {'n_a': 9449, 'n_b': 9449, 'train_auc': 0.5823, 'train_pair_acc': 0.5467}
+  matched_nolow_g53                         : {'n_a': 6161, 'n_b': 6161, 'train_auc': 0.5795, 'train_pair_acc': 0.5333}
+  matched_F3_typo                           : {'n_a': 6063, 'n_b': 6063, 'train_auc': 0.5809, 'train_pair_acc': 0.5733}
+  pool30_clean_plus_nim12_F6                : {'n_a': 11204, 'n_b': 11826, 'train_auc': 0.6061, 'train_pair_acc': 0.6133}
+  pool30_nolow_plus_nim12_F6                : {'n_a': 9328, 'n_b': 11826, 'train_auc': 0.6087, 'train_pair_acc': 0.6467}
+=== fable_glm53 ===
+  pool30_raw                                : {'n_a': 12773, 'n_b': 12450, 'train_auc': 0.6092, 'train_pair_acc': 0.6443}
+  pool30_clean                              : {'n_a': 11781, 'n_b': 11204, 'train_auc': 0.5918, 'train_pair_acc': 0.6309}
+  pool30_clean_no_kilupy_claude             : {'n_a': 8944, 'n_b': 11204, 'train_auc': 0.5857, 'train_pair_acc': 0.604}
+  pool30_clean_plus_mb_g53                  : {'n_a': 11781, 'n_b': 12102, 'train_auc': 0.6009, 'train_pair_acc': 0.651}
+  matched_clean                             : {'n_a': 4550, 'n_b': 4550, 'train_auc': 0.5809, 'train_pair_acc': 0.604}
+  matched_same_source_clean                 : {'n_a': 4962, 'n_b': 4962, 'train_auc': 0.5929, 'train_pair_acc': 0.6242}
+  matched_F3_typo                           : {'n_a': 2818, 'n_b': 2818, 'train_auc': 0.5594, 'train_pair_acc': 0.5772}
+=== fable_glm53flash ===
+  pool30_raw                                : {'n_a': 12773, 'n_b': 12745, 'train_auc': 0.6309, 'train_pair_acc': 0.6711}
+  pool30_clean                              : {'n_a': 11781, 'n_b': 11463, 'train_auc': 0.6197, 'train_pair_acc': 0.6644}
+  pool30_clean_no_kilupy_claude             : {'n_a': 8944, 'n_b': 11463, 'train_auc': 0.6123, 'train_pair_acc': 0.6309}
+  pool30_clean_plus_nim12_F3                : {'n_a': 11781, 'n_b': 11909, 'train_auc': 0.6172, 'train_pair_acc': 0.6779}
+  matched_clean                             : {'n_a': 4567, 'n_b': 4567, 'train_auc': 0.5949, 'train_pair_acc': 0.604}
+  matched_same_source_clean                 : {'n_a': 4999, 'n_b': 4999, 'train_auc': 0.619, 'train_pair_acc': 0.6376}
+  matched_F3_typo                           : {'n_a': 2816, 'n_b': 2816, 'train_auc': 0.5966, 'train_pair_acc': 0.5973}
+=== gpt55_kimi ===
+  pool30_raw                                : {'n_a': 14361, 'n_b': 10516, 'train_auc': 0.849, 'train_pair_acc': 0.8733}
+  pool30_clean_kimi_high                    : {'n_a': 13034, 'n_b': 2601, 'train_auc': 0.8377, 'train_pair_acc': 0.8867}
+  pool30_clean_plus_mb_plus_adisak_hi_F2    : {'n_a': 13034, 'n_b': 5603, 'train_auc': 0.8595, 'train_pair_acc': 0.8933}
+  pool30_clean_plus_mb_plus_adisak_hi_F3    : {'n_a': 10238, 'n_b': 4162, 'train_auc': 0.8551, 'train_pair_acc': 0.8867}
+  matched_clean_plus_mb                     : {'n_a': 2326, 'n_b': 2326, 'train_auc': 0.8372, 'train_pair_acc': 0.8733}
+
+완료 (1899.3s) -> /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/aug_pairs/v14_matched_pairs_eval.json
+== S5_V14_MATCHED_PAIRS_DONE ==
+=== 2026-12-02 23:14:40 KST S5 v14 matched pairs build 종료 ===
+	Command being timed: "bash -c bash analysis_v14/AUG_pairs/run_matched_pairs_v14.sh"
+	User time (seconds): 1964.19
+	System time (seconds): 136.86
+	Percent of CPU this job got: 110%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 31:41.75
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3420072
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 131
+	Minor (reclaiming a frame) page faults: 20686533
+	Voluntary context switches: 2863
+	Involuntary context switches: 56743
+	Swaps: 0
+	File system inputs: 343680
+	File system outputs: 92528
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

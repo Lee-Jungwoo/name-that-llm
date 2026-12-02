@@ -1,0 +1,22 @@
+=== S5 API 생성 시작 === provider=google_ai_studio, model=gemini-3.8-flash (gemini-3.8-flash), run=v14_ais_g38_tb512_n50, prompts=50 (already_ok=0), temp=None, top_p=None, reasoning=None, thinking_budget=512, rpm=3.0, workers=1, timeout=150s
+  [재시도 1/4] pid=pb45eec89cd55 HTTP 503, 5s 대기
+  [재시도 2/4] pid=pb45eec89cd55 HTTP 503, 10s 대기
+  [재시도 3/4] pid=pb45eec89cd55 HTTP 503, 20s 대기
+  [재시도 4/4] pid=pb45eec89cd55 HTTP 503, 40s 대기
+  [재시도 1/4] pid=pc8df9d11ed56 HTTP 503, 5s 대기
+  [재시도 2/4] pid=pc8df9d11ed56 HTTP 503, 10s 대기
+  [재시도 3/4] pid=pc8df9d11ed56 HTTP 503, 20s 대기
+  [재시도 4/4] pid=pc8df9d11ed56 HTTP 0, 40s 대기
+  [재시도 1/4] pid=pd64ef66e26ea HTTP 503, 5s 대기
+  [재시도 2/4] pid=pd64ef66e26ea HTTP 503, 10s 대기
+  [재시도 3/4] pid=pd64ef66e26ea HTTP 503, 20s 대기
+  [재시도 4/4] pid=pd64ef66e26ea HTTP 503, 40s 대기
+  [재시도 1/4] pid=pa229b2575c60 HTTP 503, 5s 대기
+[즉시 중단] 인증/할당량/과금 오류 HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  진행: ok=0, fmt_ok=0, em=0, err=4, reqs=17, tokens=0, last_served=
+[중단] 연속 오류 5회 이상 또는 할당량/과금 오류로 안전 중단
+
+=== 생성 종료 === total=4, ok=0, format_ok=0, em_rate=0.000, served_models={}, parquet=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/aug_pairs/gen_gemini-3_8-flash/v14_ais_g38_tb512_n50.parquet

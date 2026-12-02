@@ -1,0 +1,61 @@
+===== expq s5_v14_combined_recipes 시작 2026-12-03 03:46:30 =====
+=== 2026-12-03 03:46:30 KST S5 v14 combined recipes eval 시작 ===
+=== S5 v14 최종 결합 레시피 전이 AUC 검증 ===
+신규 통합 3자 짝 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/aug_pairs/matched_v14/triples_fable_glm53_flash_v14.parquet (triples=4838, rows=14514)
+
+=== glm_53_flash ===
+  pool30_raw                                          : {'n_a': 12450, 'n_b': 12745, 'train_auc': 0.6001, 'train_pair_acc': 0.5667}
+  pool30_nolow                                        : {'n_a': 9328, 'n_b': 11463, 'train_auc': 0.6066, 'train_pair_acc': 0.62}
+  pool30_nolow_plus_maniceet_F2                       : {'n_a': 11022, 'n_b': 14143, 'train_auc': 0.607, 'train_pair_acc': 0.6067}
+  pool30_nolow_plus_maniceet_plus_nim12F6             : {'n_a': 11022, 'n_b': 14506, 'train_auc': 0.6032, 'train_pair_acc': 0.6}
+  pool30_nolow_plus_maniceet_plus_nim14F6             : {'n_a': 11022, 'n_b': 14719, 'train_auc': 0.6036, 'train_pair_acc': 0.6133}
+  pool30_nolow_plus_maniceet_plus_mbg53_plus_nim12F6  : {'n_a': 11920, 'n_b': 14506, 'train_auc': 0.603, 'train_pair_acc': 0.5933}
+
+=== fable_glm53 ===
+  pool30_raw                                          : {'n_a': 12773, 'n_b': 12450, 'train_auc': 0.6092, 'train_pair_acc': 0.6443}
+  pool30_nolow                                        : {'n_a': 11781, 'n_b': 9328, 'train_auc': 0.5926, 'train_pair_acc': 0.6107}
+  pool30_nolow_plus_ccfab_plus_manG53                 : {'n_a': 14566, 'n_b': 11022, 'train_auc': 0.6086, 'train_pair_acc': 0.6376}
+  pool30_nolow_plus_ccfab_plus_manG53_plus_mbG53      : {'n_a': 14566, 'n_b': 11920, 'train_auc': 0.609, 'train_pair_acc': 0.651}
+  triples_only_fable_glm53                            : {'n_a': 4838, 'n_b': 4838, 'train_auc': 0.642, 'train_pair_acc': 0.6846}
+
+=== fable_glm53flash ===
+  pool30_raw                                          : {'n_a': 12773, 'n_b': 12745, 'train_auc': 0.6309, 'train_pair_acc': 0.6711}
+  pool30_clean                                        : {'n_a': 11781, 'n_b': 11463, 'train_auc': 0.6197, 'train_pair_acc': 0.6644}
+  pool30_clean_plus_ccfab_plus_manFl                  : {'n_a': 14566, 'n_b': 14143, 'train_auc': 0.6492, 'train_pair_acc': 0.6779}
+  pool30_clean_plus_ccfab_plus_manFl_plus_nim14F6     : {'n_a': 14566, 'n_b': 14719, 'train_auc': 0.648, 'train_pair_acc': 0.6577}
+  triples_only_fable_flash                            : {'n_a': 4838, 'n_b': 4838, 'train_auc': 0.5713, 'train_pair_acc': 0.5973}
+
+=== gpt55_kimi ===
+  pool30_raw                                          : {'n_a': 14361, 'n_b': 10516, 'train_auc': 0.849, 'train_pair_acc': 0.8733}
+  pool30_khigh_plus_mb_plus_adisak_F2                 : {'n_a': 13034, 'n_b': 5603, 'train_auc': 0.8595, 'train_pair_acc': 0.8933}
+
+=== gemini_37_38 ===
+  pool30_raw                                          : {'n_a': 6959, 'n_b': 27019, 'train_auc': 0.6262, 'train_pair_acc': 0.6133}
+  pool30_clean_plus_mb37_nocolajia                    : {'n_a': 7330, 'n_b': 24966, 'train_auc': 0.6488, 'train_pair_acc': 0.6867}
+
+완료 (1432.3s) -> /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/aug_pairs/v14_combined_recipes_eval.json
+== S5_V14_COMBINED_RECIPES_DONE ==
+=== 2026-12-03 04:10:24 KST S5 v14 combined recipes eval 종료 ===
+	Command being timed: "bash -c bash analysis_v14/AUG_pairs/run_combined_recipes_v14.sh"
+	User time (seconds): 1401.23
+	System time (seconds): 121.44
+	Percent of CPU this job got: 106%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:54.33
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4414868
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 17552842
+	Voluntary context switches: 2692
+	Involuntary context switches: 64022
+	Swaps: 0
+	File system inputs: 261440
+	File system outputs: 14024
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

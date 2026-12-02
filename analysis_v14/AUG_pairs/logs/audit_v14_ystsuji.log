@@ -1,0 +1,132 @@
+===== expq s5_v14_ystsuji_audit 시작 2026-12-03 00:48:45 =====
+=== 2026-12-03 00:48:45 KST S5 v14 ystsuji audit 시작 ===
+=== S5 v14 ystsuji/ntl-stage1-pool-union-meta 신규 행 종합 점검 ===
+[1/4] stylo_p_train 및 train-only 18-class SVC/LR 학습 중...
+
+[2/4] ystsuji 신규 3종 로드 및 중복·누수·충실도 점수화 중...
+  [origin=claude_code_gen] raw=15113, dup_pool30=0, dup_extra=0, novel=15113
+  [origin=nlm_pool_v5] raw=22584, dup_pool30=0, dup_extra=0, novel=22584
+  [origin=openai_codex_gen] raw=35132, dup_pool30=0, dup_extra=0, novel=35132
+  저장: ystsuji_claude_code_f2_filtered.parquet (rows=14005)
+  저장: ystsuji_nlm_v5_novel_f2_filtered.parquet (rows=19923)
+  저장: ystsuji_openai_codex_f2_filtered.parquet (rows=31911)
+
+[3/4] 출처·라벨별 충실도 및 drift AUC 평가 중...
+  [claude_code_gen  | claude-fable-5      ] F2 n=2785 drift=0.6925 fid_svc=0.669 fid_lr=0.726 | F6 drift=0.5881 fid_svc=0.738
+  [claude_code_gen  | claude-opus-4-6     ] F2 n=2778 drift=0.7139 fid_svc=0.983 fid_lr=0.69 | F6 drift=0.6116 fid_svc=1.037
+  [claude_code_gen  | claude-opus-4-8     ] F2 n=2812 drift=0.7005 fid_svc=0.568 fid_lr=0.456 | F6 drift=0.6142 fid_svc=0.654
+  [claude_code_gen  | claude-opus-5       ] F2 n=2850 drift=0.7084 fid_svc=0.99 fid_lr=1.125 | F6 drift=0.6207 fid_svc=0.946
+  [claude_code_gen  | claude-sonnet-5     ] F2 n=2780 drift=0.7217 fid_svc=0.89 fid_lr=0.826 | F6 drift=0.628 fid_svc=0.961
+  [nlm_pool_v5      | claude-fable-5      ] F2 n= 412 drift=0.8064 fid_svc=0.687 fid_lr=0.746 | F6 drift=0.8101 fid_svc=0.828
+  [nlm_pool_v5      | claude-opus-4-6     ] F2 n= 694 drift=0.7864 fid_svc=0.848 fid_lr=0.46 | F6 drift=0.7323 fid_svc=0.898
+  [nlm_pool_v5      | claude-opus-4-8     ] F2 n= 714 drift=0.8191 fid_svc=0.732 fid_lr=0.514 | F6 drift=0.7806 fid_svc=0.848
+  [nlm_pool_v5      | claude-opus-5       ] F2 n= 319 drift=0.7779 fid_svc=1.188 fid_lr=1.4 | F6 drift=0.7425 fid_svc=1.193
+  [nlm_pool_v5      | claude-sonnet-5     ] F2 n= 712 drift=0.8413 fid_svc=0.698 fid_lr=0.492 | F6 drift=0.8182 fid_svc=0.757
+  [nlm_pool_v5      | gemini-3.1-pro-preview] F2 n= 382 drift=0.8402 fid_svc=0.853 fid_lr=0.887 | F6 drift=0.8378 fid_svc=0.843
+  [nlm_pool_v5      | gemini-3.6-flash    ] F2 n= 546 drift=0.7848 fid_svc=0.482 fid_lr=0.559 | F6 drift=0.768 fid_svc=0.53
+  [nlm_pool_v5      | gemini-3.7-flash    ] F2 n=2504 drift=0.7902 fid_svc=0.738 fid_lr=0.669 | F6 drift=0.7132 fid_svc=0.782
+  [nlm_pool_v5      | gemini-3.8-flash    ] F2 n= 978 drift=0.8284 fid_svc=0.455 fid_lr=0.632 | F6 drift=0.788 fid_svc=0.484
+  [nlm_pool_v5      | glm-5.3             ] F2 n=2169 drift=0.7301 fid_svc=0.885 fid_lr=0.899 | F6 drift=0.7064 fid_svc=0.753
+  [nlm_pool_v5      | glm-5.3-flash       ] F2 n=3113 drift=0.7775 fid_svc=0.694 fid_lr=0.547 | F6 drift=0.7483 fid_svc=0.661
+  [nlm_pool_v5      | gpt-5.5             ] F2 n= 915 drift=0.8414 fid_svc=0.886 fid_lr=1.117 | F6 drift=0.7899 fid_svc=0.933
+  [nlm_pool_v5      | gpt-5.6-luna        ] F2 n=1882 drift=0.7784 fid_svc=0.729 fid_lr=0.698 | F6 drift=0.7085 fid_svc=0.73
+  [nlm_pool_v5      | gpt-5.6-sol         ] F2 n=1559 drift=0.7812 fid_svc=0.798 fid_lr=0.77 | F6 drift=0.7098 fid_svc=0.677
+  [nlm_pool_v5      | gpt-5.6-terra       ] F2 n=1499 drift=0.7727 fid_svc=0.538 fid_lr=0.698 | F6 drift=0.6852 fid_svc=0.611
+  [nlm_pool_v5      | gpt-6-astra         ] F2 n= 462 drift=0.8006 fid_svc=1.068 fid_lr=1.072 | F6 drift=0.7323 fid_svc=1.022
+  [nlm_pool_v5      | kimi-k3             ] F2 n= 737 drift=0.8797 fid_svc=0.303 fid_lr=0.403 | F6 drift=0.8456 fid_svc=0.35
+  [nlm_pool_v5      | qwen3.8-max         ] F2 n= 326 drift=0.8779 fid_svc=0.473 fid_lr=0.46 | F6 drift=0.8577 fid_svc=0.573
+  [openai_codex_gen | gpt-5.6-luna        ] F2 n=7454 drift=0.8071 fid_svc=0.899 fid_lr=1.174 | F6 drift=0.7708 fid_svc=0.926
+  [openai_codex_gen | gpt-5.6-sol         ] F2 n=8057 drift=0.8178 fid_svc=0.817 fid_lr=0.968 | F6 drift=0.7914 fid_svc=0.664
+  [openai_codex_gen | gpt-5.6-terra       ] F2 n=7723 drift=0.8058 fid_svc=0.633 fid_lr=0.872 | F6 drift=0.7677 fid_svc=0.726
+  [openai_codex_gen | gpt-6-astra         ] F2 n=8677 drift=0.8604 fid_svc=0.71 fid_lr=0.618 | F6 drift=0.8272 fid_svc=0.679
+    [nlm_v5 src | glm-5.3          | ayhampar/ntl-ft-olmo-pair:pool_clean         ] n=  95 drift=0.8709 fid_svc=0.327
+    [nlm_v5 src | glm-5.3          | maniceet/name-that-llm-openrouter-openai-generations] n=1694 drift=0.7283 fid_svc=0.91
+    [nlm_v5 src | glm-5.3          | prvsiyan/prvsiyans-extended-name-that-llm-dataset] n= 294 drift=0.8294 fid_svc=0.932
+    [nlm_v5 src | glm-5.3-flash    | ayhampar/ntl-ft-olmo-pair:pool_clean         ] n=  91 drift=0.95 fid_svc=0.33
+    [nlm_v5 src | glm-5.3-flash    | maniceet/name-that-llm-openrouter-openai-generations] n=2680 drift=0.7693 fid_svc=0.725
+    [nlm_v5 src | glm-5.3-flash    | prvsiyan/prvsiyans-extended-name-that-llm-dataset] n= 295 drift=0.8889 fid_svc=0.549
+    [nlm_v5 src | gemini-3.7-flash | ahmedberatozer/ntl-pool-v4                   ] n= 224 drift=0.7708 fid_svc=0.774
+    [nlm_v5 src | gemini-3.7-flash | chosunghwan/ntl-gemini-new-prompts           ] n= 443 drift=0.8743 fid_svc=0.899
+    [nlm_v5 src | gemini-3.7-flash | drjcfmd/ntl-generated-v2                     ] n= 461 drift=0.791 fid_svc=0.519
+    [nlm_v5 src | gemini-3.7-flash | michaelsemenoff/ntl-pool-v3                  ] n= 572 drift=0.7875 fid_svc=0.758
+    [nlm_v5 src | gemini-3.7-flash | willrice/name-that-llm-openrouter-harvest    ] n= 734 drift=0.8056 fid_svc=0.754
+    [nlm_v5 src | claude-fable-5   | prvsiyan/prvsiyans-extended-name-that-llm-dataset] n= 291 drift=0.8194 fid_svc=0.717
+    [nlm_v5 src | gpt-5.5          | local/kaggle_harvest                         ] n= 206 drift=0.8396 fid_svc=0.775
+    [nlm_v5 src | gpt-5.5          | maniceet/name-that-llm-openrouter-openai-generations] n= 343 drift=0.8654 fid_svc=0.754
+    [nlm_v5 src | gpt-5.5          | prvsiyan/prvsiyans-extended-name-that-llm-dataset] n= 295 drift=0.8652 fid_svc=1.103
+    [nlm_v5 src | kimi-k3          | prvsiyan/prvsiyans-extended-name-that-llm-dataset] n= 587 drift=0.8847 fid_svc=0.328
+
+[4/4] 이진 TF-IDF+LR train 전이 쌍 AUC 비교 중...
+  [transfer fable_glm53]
+    pool30_raw                              : {'n_a': 12773, 'n_b': 12450, 'train_auc': 0.6092, 'train_pair_acc': 0.6443}
+    pool30_clean                            : {'n_a': 11781, 'n_b': 11204, 'train_auc': 0.5918, 'train_pair_acc': 0.6309}
+    pool30_clean_plus_cc_fable_F2           : {'n_a': 14566, 'n_b': 11204, 'train_auc': 0.6095, 'train_pair_acc': 0.698}
+    pool30_clean_plus_cc_fable_F3           : {'n_a': 13397, 'n_b': 11204, 'train_auc': 0.6056, 'train_pair_acc': 0.6846}
+    pool30_clean_plus_cc_fable_F6           : {'n_a': 13730, 'n_b': 11204, 'train_auc': 0.6043, 'train_pair_acc': 0.6779}
+    pool30_clean_plus_nlm_g53_F2            : {'n_a': 11781, 'n_b': 13079, 'train_auc': 0.6018, 'train_pair_acc': 0.6443}
+    pool30_clean_plus_cc_fab_plus_nlm_g53   : {'n_a': 14566, 'n_b': 13079, 'train_auc': 0.6138, 'train_pair_acc': 0.6577}
+    pool30_raw_plus_cc_fable_F2             : {'n_a': 15558, 'n_b': 12450, 'train_auc': 0.6194, 'train_pair_acc': 0.6376}
+  [transfer fable_glm53flash]
+    pool30_raw                              : {'n_a': 12773, 'n_b': 12745, 'train_auc': 0.6309, 'train_pair_acc': 0.6711}
+    pool30_clean                            : {'n_a': 11781, 'n_b': 11463, 'train_auc': 0.6197, 'train_pair_acc': 0.6644}
+    pool30_clean_plus_cc_fable_F2           : {'n_a': 14566, 'n_b': 11463, 'train_auc': 0.6404, 'train_pair_acc': 0.6577}
+    pool30_clean_plus_cc_fable_F6           : {'n_a': 13730, 'n_b': 11463, 'train_auc': 0.6315, 'train_pair_acc': 0.6309}
+    pool30_clean_plus_nlm_fl_F2             : {'n_a': 11781, 'n_b': 14281, 'train_auc': 0.6382, 'train_pair_acc': 0.698}
+    pool30_clean_plus_cc_fab_plus_nlm_fl    : {'n_a': 14566, 'n_b': 14281, 'train_auc': 0.6472, 'train_pair_acc': 0.6779}
+    pool30_raw_plus_cc_fable_F2             : {'n_a': 15558, 'n_b': 12745, 'train_auc': 0.6458, 'train_pair_acc': 0.651}
+  [transfer glm_53_flash]
+    pool30_raw                              : {'n_a': 12450, 'n_b': 12745, 'train_auc': 0.6001, 'train_pair_acc': 0.5667}
+    pool30_clean_nolow                      : {'n_a': 9328, 'n_b': 11463, 'train_auc': 0.6066, 'train_pair_acc': 0.62}
+    pool30_nolow_plus_nlm_glm_F2            : {'n_a': 11203, 'n_b': 14281, 'train_auc': 0.6085, 'train_pair_acc': 0.5933}
+    pool30_nolow_plus_nlm_glm_F6            : {'n_a': 10635, 'n_b': 13450, 'train_auc': 0.5981, 'train_pair_acc': 0.56}
+  [transfer gemini_37_38]
+    pool30_clean                            : {'n_a': 6545, 'n_b': 24966, 'train_auc': 0.6318, 'train_pair_acc': 0.66}
+    pool30_clean_plus_nlm_37_F2             : {'n_a': 9027, 'n_b': 24966, 'train_auc': 0.6084, 'train_pair_acc': 0.6267}
+    pool30_clean_plus_nlm_both_F2           : {'n_a': 9027, 'n_b': 25720, 'train_auc': 0.6088, 'train_pair_acc': 0.6267}
+  [transfer opus_46_48]
+    pool30_clean                            : {'n_a': 11734, 'n_b': 12631, 'train_auc': 0.9391, 'train_pair_acc': 0.9667}
+    pool30_clean_plus_F2                    : {'n_a': 14512, 'n_b': 15443, 'train_auc': 0.9471, 'train_pair_acc': 0.9733}
+    pool30_clean_plus_F6                    : {'n_a': 13678, 'n_b': 14599, 'train_auc': 0.9455, 'train_pair_acc': 0.9733}
+  [transfer opus_48_5]
+    pool30_clean                            : {'n_a': 12631, 'n_b': 10677, 'train_auc': 0.98, 'train_pair_acc': 0.9933}
+    pool30_clean_plus_F2                    : {'n_a': 15443, 'n_b': 13527, 'train_auc': 0.9832, 'train_pair_acc': 1.0}
+    pool30_clean_plus_F6                    : {'n_a': 14599, 'n_b': 12672, 'train_auc': 0.9839, 'train_pair_acc': 1.0}
+  [transfer gpt56_luna_sol]
+    pool30_clean                            : {'n_a': 17709, 'n_b': 13825, 'train_auc': 0.7836, 'train_pair_acc': 0.8267}
+    pool30_clean_plus_F2                    : {'n_a': 25163, 'n_b': 21882, 'train_auc': 0.7853, 'train_pair_acc': 0.8133}
+    pool30_clean_plus_F6                    : {'n_a': 22927, 'n_b': 19465, 'train_auc': 0.7828, 'train_pair_acc': 0.8}
+  [transfer gpt56_luna_terra]
+    pool30_clean                            : {'n_a': 17709, 'n_b': 14776, 'train_auc': 0.8188, 'train_pair_acc': 0.8067}
+    pool30_clean_plus_F2                    : {'n_a': 25163, 'n_b': 22499, 'train_auc': 0.8265, 'train_pair_acc': 0.8267}
+    pool30_clean_plus_F6                    : {'n_a': 22927, 'n_b': 20182, 'train_auc': 0.8203, 'train_pair_acc': 0.8267}
+  [transfer gpt56_sol_terra]
+    pool30_clean                            : {'n_a': 13825, 'n_b': 14776, 'train_auc': 0.7609, 'train_pair_acc': 0.7933}
+    pool30_clean_plus_F2                    : {'n_a': 21882, 'n_b': 22499, 'train_auc': 0.7477, 'train_pair_acc': 0.76}
+    pool30_clean_plus_F6                    : {'n_a': 19465, 'n_b': 20182, 'train_auc': 0.7472, 'train_pair_acc': 0.74}
+
+완료 (4437.6s) -> /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/aug_pairs/v14_ystsuji_audit.json
+== S5_V14_YSTSUJI_AUDIT_DONE ==
+=== 2026-12-03 02:02:45 KST S5 v14 ystsuji audit 종료 ===
+	Command being timed: "bash -c bash analysis_v14/AUG_pairs/run_audit_v14_ystsuji.sh"
+	User time (seconds): 4523.05
+	System time (seconds): 277.58
+	Percent of CPU this job got: 108%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:13:59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5537884
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 45610669
+	Voluntary context switches: 5854
+	Involuntary context switches: 159186
+	Swaps: 0
+	File system inputs: 779144
+	File system outputs: 60640
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
