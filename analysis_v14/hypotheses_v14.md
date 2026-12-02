@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | v14-H1 | 동결 저자 문체 임베딩(내용과 분리) + LR 분기 | 새 아키텍처 (CPU) | 자체 | **기각** (P0-2 거짓: 목표 4쌍 AUC 0.5555 < 문체 27개 0.6067, SK −0.0022 P 0.103 0/5, G2 Δ̄ −0.0022) | ctx_57f10c0414db |
 | v14-H2 | 문자 수준 인코더(CANINE/ByT5) 분기 | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 | **기각** (P0 거짓: 단독 fold 0 BA 0.3593 < 0.4926, SK 오답 중 정답 36 < 40) | ctx_5015c583c527 |
-| (S5 요청) | 어려운 쌍 같은 프롬프트 짝 데이터 수집 | 새 데이터 | S5 v14 (agy, 오케스트레이터가 띄움) | 2차 받음(NIM 823행 마감, 정제 규칙·짝 파일), 3차 ystsuji 72,829행 점검 중 | S5 ctx_798dd65b59d8 |
+| (S5 요청) | 어려운 쌍 같은 프롬프트 짝 데이터 수집 | 새 데이터 | S5 v14 (agy, 오케스트레이터가 띄움) | 3차까지 받음(ystsuji: Claude Code 5종 14,005행 · maniceet GLM 4,374행 추천, Codex GPT·nlm_v5 gemini 제외), 결합 레시피 검증 중 | S5 ctx_798dd65b59d8 |
 | v14-H3 | n-gram 분기 kimi-k3 풀을 reasoning=high 정제 출처로(풀 high + markbarney F2 + adisak high F3_typo) | 새 데이터 (CPU) | 자체 (S5 v14 1차) | 진행 | ctx_bf1c3524a6dd |
 | v14-H4 | 영어 웹 현대 인코더(ModernBERT-large) 분기, H2 P0 틀 + DeBERTa 불일치 기준 | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 + H2 S2 제안 | **기각** (P0-3 거짓: SK 오답 중 정답 38 < 40; BA 0.5185, 불일치 vs DeBERTa 0.4500은 통과) | ctx_afee30958222 |
 | v14-H5 | 문단 단위 n-gram 다중 사례(MIL) 분기 | 새 아키텍처 (CPU) | 자체 | 대기 (CPU 2순위, H1 교훈으로 내림) | 스펙 out/orchestration/spec_S2_v14_H5.md |
@@ -14,8 +14,8 @@
 | v14-H7 | glm·gemini·fable 같은 프롬프트 짝 균형 추출(colajia 제외) + S5 NIM glm-flash 짝으로 n-gram 풀 | 새 데이터 (CPU) | 자체 + S5 | 진행 | ctx_81eeafba2737 |
 | v14-H8 | DeBERTa H4 임베딩 kNN 검색 분기(풀 색인, 비모수) | 새 아키텍처 (GPU 임베딩 + CPU 검색) | 자체 | **기각** (P0 모두 참, SK −0.0019 P 0.257 fold 2/5, D10 대비 −0.0015; G2 Δ̄ +0.0006) | ctx_50d46cd0953e |
 | v14-H9 | 어려운 쌍 이진 신경망 전문가(쌍 합 보존, 쌍 안 비율만 재분배) | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 | 진행 | ctx_72d5331174e1 |
-| v14-H10 | 어려운 쌍 n-gram 이진 전문가(쌍 합 보존 재분배, H9의 CPU판) | 새 아키텍처 (CPU) | 자체 | 대기 (CPU 1순위) | 스펙 spec_S2_v14_H10.md |
-| v14-H11 | ystsuji 새 공개 데이터(Claude 5종·GPT 4종) 정제 행으로 n-gram 풀 보강 | 새 데이터 (CPU) | 자체 + S5 3차 | 대기 (S5 3차 뒤 CPU 1순위로) | 스펙 spec_S2_v14_H11.md |
+| v14-H10 | 어려운 쌍 n-gram 이진 전문가(쌍 합 보존 재분배, H9의 CPU판) | 새 아키텍처 (CPU) | 자체 | 대기 (CPU 2순위) | 스펙 spec_S2_v14_H10.md |
+| v14-H11 | ystsuji 새 공개 데이터(Claude Code 5종·maniceet GLM, GPT 제외) 정제 행으로 n-gram 풀 보강 | 새 데이터 (CPU) | 자체 + S5 3차 | 대기 (CPU 1순위, S5 3차 받음) | 스펙 spec_S2_v14_H11.md |
 | v14-H12 | LoRA v9 Stage 1 풀에 S5 v14 정제 규칙·추가 행 반영(colajia 제외) | 새 데이터 (GPU) | 자체 + S5 | 대기 (서버 GPU 1순위) | 스펙 spec_S2_v14_H12.md |
 
 ## 고른 이유 (2026-12-02 18:30)
@@ -35,3 +35,4 @@
 - H1 기각 뒤(12-03): 문체 임베딩이 내용에 끌림(같은 프롬프트 짝 코사인 0.9261 > 같은 모델 짝 0.9121). 약한 18라벨 분기 w 0.1 섞기는 v12-H12·v14-H1 두 번 실패 → H5를 CPU 2순위로 내리고, 쌍 전용 신호(H7 데이터 먼저, H10 쌍 전문가 CPU 1순위)로 옮긴다.
 - S5 2차(12-03): 정제 규칙으로 쌍 AUC/짝 정확도 상승 — glm·flash 0.6001/0.5667 → 0.6087/0.6467(glm-5.3 low 제거 + NIM F6 363행), gemini-3.7·3.8 0.6262/0.6133 → 0.6488/0.6867(저충실도 소스 제거 + markbarney 3.7). H7 S2에 전달함. 짝 파일 `data/aug_pairs/matched_v14/`는 H10·H9 학습 표본에 쓴다. 3차 ystsuji(CC-BY-SA-4.0, Claude 5종 15,113행 포함) 점검 뒤 새 데이터 가설 후보(fable-5 보강).
 - H8 기각 뒤(12-03): kNN은 같은 모델 머리와 Spearman 0.90, 색인 풀이 학습 데이터라 어려운 쌍을 못 가름(gemini 쌍 AUC 0.447). 임베딩 out/v14/H8/emb/ 재사용 가능. 서버 GPU에 H9 띄움. 다음 GPU는 가장 큰 분기(LoRA 0.6)에 S5 정제 데이터(H12).
+- S5 3차(12-03): ystsuji 공식 Claude Code claude-fable-5 2,785행(같은 프롬프트 glm 3자 짝 1,646개)으로 fable·glm-5.3 쌍 AUC 0.5918 → 0.6138, fable·flash 0.6197 → 0.6472. Codex GPT는 sol·terra −0.0132라 제외. H11을 CPU 1순위(H10 앞)로 올림 — 지금까지 fable-5 고품질 행이 0건이던 공백을 메우는 첫 데이터라서. H12 스펙에도 반영.
