@@ -8,11 +8,12 @@
 | v14-H2 | 문자 수준 인코더(CANINE/ByT5) 분기 | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 | **기각** (P0 거짓: 단독 fold 0 BA 0.3593 < 0.4926, SK 오답 중 정답 36 < 40) | ctx_5015c583c527 |
 | (S5 요청) | 어려운 쌍 같은 프롬프트 짝 데이터 수집 | 새 데이터 | S5 v14 (agy, 오케스트레이터가 띄움) | 수집 중 | S5 ctx_798dd65b59d8 |
 | v14-H3 | n-gram 분기 kimi-k3 풀을 reasoning=high 정제 출처로(풀 high + markbarney F2 + adisak high F3_typo) | 새 데이터 (CPU) | 자체 (S5 v14 1차) | 진행 | ctx_bf1c3524a6dd |
-| v14-H4 | 영어 웹 현대 인코더(ModernBERT-large) 분기, H2 P0 틀 + DeBERTa 불일치 기준 | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 + H2 S2 제안 | 진행 | ctx_afee30958222 |
+| v14-H4 | 영어 웹 현대 인코더(ModernBERT-large) 분기, H2 P0 틀 + DeBERTa 불일치 기준 | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 + H2 S2 제안 | **기각** (P0-3 거짓: SK 오답 중 정답 38 < 40; BA 0.5185, 불일치 vs DeBERTa 0.4500은 통과) | ctx_afee30958222 |
 | v14-H5 | 문단 단위 n-gram 다중 사례(MIL) 분기 | 새 아키텍처 (CPU) | 자체 | 대기 (CPU 1순위) | 스펙 out/orchestration/spec_S2_v14_H5.md |
 | v14-H6 | 다른 계열 디코더(Gemma 계열 4B급) LoRA 분기 | 새 아키텍처 (WSL GPU, RTX 3060, P0 ≤ 4h·본 학습 ≤ 20h 승인) | 자체 | 대기 (**WSL 첫 위임**, W팀장 준비 뒤) | 스펙 spec_S2_v14_H6.md (WSL판) |
 | v14-H7 | glm·gemini·fable 같은 프롬프트 짝 균형 추출(colajia 제외) + S5 NIM glm-flash 짝으로 n-gram 풀 | 새 데이터 (CPU) | 자체 + S5 | 대기 (CPU 2순위, S5 2차 뒤 우선) | 스펙 spec_S2_v14_H7.md |
-| v14-H8 | DeBERTa H4 임베딩 kNN 검색 분기(풀 색인, 비모수) | 새 아키텍처 (GPU 임베딩 + CPU 검색) | 자체 | 대기 (서버 GPU 1순위) | 스펙 spec_S2_v14_H8.md |
+| v14-H8 | DeBERTa H4 임베딩 kNN 검색 분기(풀 색인, 비모수) | 새 아키텍처 (GPU 임베딩 + CPU 검색) | 자체 | 진행 | ctx_50d46cd0953e |
+| v14-H9 | 어려운 쌍 이진 신경망 전문가(쌍 합 보존, 쌍 안 비율만 재분배) | 새 아키텍처 (GPU, P0 Colab ≤ 3h 승인) | 자체 | 대기 (서버 GPU 1순위) | 스펙 spec_S2_v14_H9.md |
 
 ## 고른 이유 (2026-12-02 18:30)
 - 리포트 요소는 v12에서 다 썼다. v14는 사용자 새 규칙(새 아키텍처·새 데이터)을 따른다. 출처는 모두 자체로 센다.
@@ -27,3 +28,4 @@
 - 동시 진행 3개를 항상 채운다(GPU 1, CPU 2). 대기 가설을 3개 이상 쌓아 두고, 하나가 끝나면 같은 자원(GPU/CPU)의 대기 1순위를 바로 띄운다. 판정 보고는 한 줄.
 - 대기 이유: H5 = 모든 분기가 글 전체를 봄, 국소(문단) 신호와 사례 수 증가. H6 = Qwen 계열 밖 디코더(8B는 같은 계열이라 D4B와 같은 이득). H7 = S5 짝 추출 효과(fable·glm-5.3 AUC 0.6092 → 0.6349)를 목표 라벨 풀에 적용.
 - WSL 자리(사용자 PC RTX 3060, 2026-12-02): 서버 3개와 별개 GPU 1개. 첫 위임 H6(Qwen 밖 디코더 LoRA, 12GB QLoRA). 서버 GPU 대기 1순위는 H8(kNN 검색: 선형 머리와 다른 결정 방식).
+- H4 기각 뒤: 18라벨 분기 추가는 다르게 틀려도 v11 오답 수정이 v4·8B(40)를 못 넘음(CANINE 36, ModernBERT 38). 18라벨 분기 추가 방향은 일단 멈추고, 쌍 전용 용량(H9)과 비모수 판단(H8)으로 옮긴다.
