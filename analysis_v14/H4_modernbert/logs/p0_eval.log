@@ -1,0 +1,55 @@
+### 2026-12-02 22:24:44 expq 밖 직접 실행 (S2 응답 없음, 1코어 약 10초; 큐 작업 v14_h4_p0_eval 취소)
+== 0. 기준 
+  V11 SK(게이트 뒤 + Sinkhorn) OOF BA 0.6446 (기대 0.6446 ± 0.0005) -> 맞음
+  fold 0 540행, V11 SK 오답 200개
+  ModernBERT fold 0: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H4/p0/ntl_mbert_v14h4p0_oof_fold0.npz | 모양 (540, 18) | 수정 시각 2026-12-02 22:24:35 | idx·y·ids가 Kaggle fold 0과 같음 {'idx': True, 'y': True, 'ids': True}
+
+== 1. 재현 점검 R5 (설계 2장 표 v4 4B fold 0 행): 단독 BA 0.5426 / 불일치 vs v9 4B 0.3167 / vs ng 0.5056 / SK 오답 중 정답 40 / vs DeBERTa H4 0.4278 (기대 0.5426 / 0.3167 / 0.5056 / 40 / 0.4278) -> 맞음
+
+== 2. ModernBERT fold 0 (/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H4/p0/ntl_mbert_v14h4p0_oof_fold0.npz)
+  단독 BA 0.5185 | 1순위 불일치율 vs v9 4B 0.4019, vs n-gram 0.5093, vs DeBERTa H4 0.4500 | V11 SK 오답 200개 중 단독 정답 38개
+  정답 클래스 log 확률 Spearman (ModernBERT 온도 1, fold 0에서 고름; 기준 분기는 V11 온도 {'ng': 0.2, 'lora': 1, 'deb': 1}): vs v9 4B 0.7474, vs DeBERTa H4 0.6692, vs n-gram 0.6376
+  목표 4쌍 fold 0 단독 쌍 AUC (log p(A) − log p(B)로 줄 세운 AUC, 두 라벨 행만):
+    gemini-3.7-flash · gemini-3.8-flash (60행): ModernBERT 0.566, v9 4B 0.534, DeBERTa H4 0.578, n-gram 0.604
+    glm-5.3 · glm-5.3-flash (60행): ModernBERT 0.676, v9 4B 0.608, DeBERTa H4 0.569, n-gram 0.586
+    claude-fable-5 · glm-5.3-flash (60행): ModernBERT 0.719, v9 4B 0.696, DeBERTa H4 0.697, n-gram 0.572
+    claude-fable-5 · glm-5.3 (60행): ModernBERT 0.676, v9 4B 0.691, DeBERTa H4 0.666, n-gram 0.659
+
+== 3. 학습 기록 (Colab T4)
+  탐침: GPU Tesla T4 | 백본 answerdotai/ModernBERT-large (처음 answerdotai/ModernBERT-large) | 채운 입력 512토큰 | 고른 설정 8x2 | gradient checkpointing False | deb_amp auto | 0.6148초/스텝 | P0 Stage 1 2812스텝 예상 0.48시간
+  대체 백본: 없음
+  | 백본 | 정밀도 | 마이크로 배치 × 누적 | checkpointing | OOM | 최대 메모리(GiB, 512토큰 3번) | s/스텝(실제 배치) | 비정상 손실 | 최대 메모리(GiB, 속도 측정) |
+  |---|---|---|---|---|---|---|---|---|
+  | ModernBERT-large | auto | 16 × 1 | 끔 | True | None | — | — | — |
+  | ModernBERT-large | auto | 8 × 2 (고름) | 끔 | False | 11.535 | 0.6148 | 0 | 9.188 |
+  Stage 1 곡선 (fold 0 540행, 기록만): 12점
+    스텝 0/2812: 검증 손실 2.9475, BA 0.0685, train loss 0.0000, 0.1분, 건너뜀 0, overflow 0
+    스텝 281/2812: 검증 손실 2.0747, BA 0.2259, train loss 2.3446, 3.2분, 건너뜀 0, overflow 4
+    스텝 562/2812: 검증 손실 1.8969, BA 0.3185, train loss 2.0201, 6.5분, 건너뜀 0, overflow 5
+    스텝 843/2812: 검증 손실 1.6383, BA 0.4000, train loss 1.8972, 9.7분, 건너뜀 0, overflow 5
+    스텝 1124/2812: 검증 손실 1.5567, BA 0.4167, train loss 1.7717, 12.8분, 건너뜀 0, overflow 6
+    스텝 1405/2812: 검증 손실 1.5107, BA 0.4426, train loss 1.6959, 16.0분, 건너뜀 0, overflow 6
+    스텝 1686/2812: 검증 손실 1.4558, BA 0.4518, train loss 1.6138, 19.2분, 건너뜀 0, overflow 6
+    스텝 1967/2812: 검증 손실 1.4541, BA 0.4796, train loss 1.6139, 22.4분, 건너뜀 0, overflow 6
+    스텝 2248/2812: 검증 손실 1.3775, BA 0.4963, train loss 1.5973, 25.6분, 건너뜀 0, overflow 8
+    스텝 2529/2812: 검증 손실 1.3524, BA 0.5130, train loss 1.5438, 28.8분, 건너뜀 0, overflow 8
+    스텝 2810/2812: 검증 손실 1.3488, BA 0.5000, train loss 1.5107, 32.0분, 건너뜀 0, overflow 8
+    스텝 2812/2812: 검증 손실 1.3488, BA 0.5000, train loss 1.5342, 32.1분, 건너뜀 0, overflow 8
+  Stage 2 fold 0 곡선: 0 1.3488/0.4981, 27 1.3690/0.4870, 54 1.4396/0.4574, 81 1.3720/0.5056, 108 1.3465/0.4963, 135 1.3388/0.5130, 162 1.3083/0.5037, 189 1.3335/0.4981, 216 1.2940/0.5167, 243 1.2886/0.5093, 270 1.2894/0.5185
+  시간 (answerdotai/ModernBERT-large): Stage 1 + 준비 33.85분, Stage 2 fold 0 4.11분, ModernBERT 구간 37.96분, 노트북 전체 38.86분 | GPU 메모리 최대 10.613GiB | 배치 [8, 2] | deb_amp auto
+    deb-stage1: 2812/2812스텝, 행 44,984, 건너뜀 0, overflow 8, 끝 True, 32.12분
+    deb-stage2-fold0: 270/270스텝, 행 2,159, 건너뜀 0, overflow 6, 끝 True, 3.98분
+
+== 4. 본 학습 예상 GPU 시간 (실측 s/스텝으로 다시 계산, 추정)
+  실측: Stage 1 0.685초/스텝 (검증 포함, 2812스텝 32.12분), Stage 2 0.884초/스텝, Stage 1 앞 준비 1.7분 | 탐침 0.6148초/스텝
+  H4 Stage 1 (230,950행, 14,435스텝) 2.75시간 + Stage 2 fold 5개 + 전체 (1,688스텝) 0.41시간 + H4s fold 5개 (1,350스텝) 0.33시간 + 준비·예측 약 0.37시간 = 약 3.86시간 (추정)
+
+== 판정 입력 (design 3.4절, 실행 전 고정. 판정은 S2)
+  P0-1 단독 fold 0 BA 0.5185 (기준 ≥ 0.4926) -> 참
+  P0-2 fold 0 1순위 불일치율 vs v9 4B 0.4019 (217/540 = 0.401852) (기준 ≥ 0.3167; v4 4B 값은 171/540 = 0.316667) -> 참
+  P0-3 fold 0 V11 SK 오답 200개 중 단독 정답 38개 (기준 ≥ 40) -> 거짓
+  P0-4 fold 0 1순위 불일치율 vs n-gram 0.5093 (275/540) (기준 ≥ 0.4) -> 참
+  P0-5 fold 0 1순위 불일치율 vs DeBERTa H4 0.4500 (243/540 = 0.450000) (기준 ≥ 0.4278; v4 4B 값은 231/540 = 0.427778) -> 참
+  P0 (모두 참) -> 거짓 | 재현 점검 R5 맞음
+
+### H4 P0 평가 끝 [0.0분]
