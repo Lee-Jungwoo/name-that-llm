@@ -1,0 +1,53 @@
+V11 게이트 뒤 BA 0.642 SK BA 0.6446
+
+== 대조: 분기의 쌍 로짓 차를 β로 섞기 (게이트 뒤, Sinkhorn 앞, design 3.2와 같은 식)
+  NGP n-gram v8(블렌드 안) gemini-3.7-flash·gemini-3.8-flash: T 1 | 섞은 쌍 안 정확도(S 215행) 0.6233 | 섞은 쌍 AUC(정답 쌍 안 300행) 0.6860
+  NGP n-gram v8(블렌드 안) glm-5.3·glm-5.3-flash: T 0.75 | 섞은 쌍 안 정확도(S 118행) 0.5932 | 섞은 쌍 AUC(정답 쌍 안 300행) 0.6209
+  NGP n-gram v8(블렌드 안) claude-fable-5·glm-5.3: T 0.75 | 섞은 쌍 안 정확도(S 52행) 0.5385 | 섞은 쌍 AUC(정답 쌍 안 299행) 0.6488
+  NGP n-gram v8(블렌드 안) claude-fable-5·glm-5.3-flash: T 0.75 | 섞은 쌍 안 정확도(S 56행) 0.6429 | 섞은 쌍 AUC(정답 쌍 안 299행) 0.6918
+  NGP n-gram v8(블렌드 안) gemini 쌍만 β 0.25: 게이트 뒤 BA 0.6416 | SK BA 0.6442
+  NGP n-gram v8(블렌드 안) gemini 쌍만 β 0.5: 게이트 뒤 BA 0.6401 | SK BA 0.6435
+  NGP n-gram v8(블렌드 안) gemini 쌍만 β 0.75: 게이트 뒤 BA 0.6409 | SK BA 0.6431
+  NGP n-gram v8(블렌드 안) gemini 쌍만 β 1.0: 게이트 뒤 BA 0.6398 | SK BA 0.6416
+  NGP n-gram v8(블렌드 안) 4쌍 β 0.25: 게이트 뒤 BA 0.6420 | SK BA 0.6431
+  NGP n-gram v8(블렌드 안) 4쌍 β 0.5: 게이트 뒤 BA 0.6416 | SK BA 0.6446
+  NGP n-gram v8(블렌드 안) 4쌍 β 0.75: 게이트 뒤 BA 0.6409 | SK BA 0.6420
+  NGP n-gram v8(블렌드 안) 4쌍 β 1.0: 게이트 뒤 BA 0.6379 | SK BA 0.6383
+  V9P LoRA v9(블렌드 안) gemini-3.7-flash·gemini-3.8-flash: T 1.5 | 섞은 쌍 안 정확도(S 215행) 0.6605 | 섞은 쌍 AUC(정답 쌍 안 300행) 0.6872
+  V9P LoRA v9(블렌드 안) glm-5.3·glm-5.3-flash: T 1.5 | 섞은 쌍 안 정확도(S 118행) 0.5763 | 섞은 쌍 AUC(정답 쌍 안 300행) 0.6217
+  V9P LoRA v9(블렌드 안) claude-fable-5·glm-5.3: T 2 | 섞은 쌍 안 정확도(S 52행) 0.5000 | 섞은 쌍 AUC(정답 쌍 안 299행) 0.6259
+  V9P LoRA v9(블렌드 안) claude-fable-5·glm-5.3-flash: T 1.5 | 섞은 쌍 안 정확도(S 56행) 0.6250 | 섞은 쌍 AUC(정답 쌍 안 299행) 0.7006
+  V9P LoRA v9(블렌드 안) gemini 쌍만 β 0.25: 게이트 뒤 BA 0.6431 | SK BA 0.6453
+  V9P LoRA v9(블렌드 안) gemini 쌍만 β 0.5: 게이트 뒤 BA 0.6431 | SK BA 0.6461
+  V9P LoRA v9(블렌드 안) gemini 쌍만 β 0.75: 게이트 뒤 BA 0.6424 | SK BA 0.6450
+  V9P LoRA v9(블렌드 안) gemini 쌍만 β 1.0: 게이트 뒤 BA 0.6409 | SK BA 0.6435
+  V9P LoRA v9(블렌드 안) 4쌍 β 0.25: 게이트 뒤 BA 0.6424 | SK BA 0.6446
+  V9P LoRA v9(블렌드 안) 4쌍 β 0.5: 게이트 뒤 BA 0.6427 | SK BA 0.6450
+  V9P LoRA v9(블렌드 안) 4쌍 β 0.75: 게이트 뒤 BA 0.6394 | SK BA 0.6416
+  V9P LoRA v9(블렌드 안) 4쌍 β 1.0: 게이트 뒤 BA 0.6405 | SK BA 0.6427
+  D4P v4 4B(블렌드 밖) gemini-3.7-flash·gemini-3.8-flash: T 2 | 섞은 쌍 안 정확도(S 215행) 0.6698 | 섞은 쌍 AUC(정답 쌍 안 300행) 0.6936
+  D4P v4 4B(블렌드 밖) glm-5.3·glm-5.3-flash: T 1.5 | 섞은 쌍 안 정확도(S 118행) 0.6271 | 섞은 쌍 AUC(정답 쌍 안 300행) 0.6696
+  D4P v4 4B(블렌드 밖) claude-fable-5·glm-5.3: T 1.5 | 섞은 쌍 안 정확도(S 52행) 0.5769 | 섞은 쌍 AUC(정답 쌍 안 299행) 0.6454
+  D4P v4 4B(블렌드 밖) claude-fable-5·glm-5.3-flash: T 1.5 | 섞은 쌍 안 정확도(S 56행) 0.5536 | 섞은 쌍 AUC(정답 쌍 안 299행) 0.7117
+  D4P v4 4B(블렌드 밖) gemini 쌍만 β 0.25: 게이트 뒤 BA 0.6435 | SK BA 0.6461
+  D4P v4 4B(블렌드 밖) gemini 쌍만 β 0.5: 게이트 뒤 BA 0.6438 | SK BA 0.6461
+  D4P v4 4B(블렌드 밖) gemini 쌍만 β 0.75: 게이트 뒤 BA 0.6420 | SK BA 0.6446
+  D4P v4 4B(블렌드 밖) gemini 쌍만 β 1.0: 게이트 뒤 BA 0.6390 | SK BA 0.6416
+  D4P v4 4B(블렌드 밖) 4쌍 β 0.25: 게이트 뒤 BA 0.6453 | SK BA 0.6468
+  D4P v4 4B(블렌드 밖) 4쌍 β 0.5: 게이트 뒤 BA 0.6457 | SK BA 0.6472
+  D4P v4 4B(블렌드 밖) 4쌍 β 0.75: 게이트 뒤 BA 0.6449 | SK BA 0.6468
+  D4P v4 4B(블렌드 밖) 4쌍 β 1.0: 게이트 뒤 BA 0.6427 | SK BA 0.6442
+
+== 전문가 학습 데이터 후보 행 수 (11/30 판 풀, S5 정제 규칙 + glm-5.3 low 제외, train 정규화 중복 제외)
+  라벨                       풀  train중복 뒤    저충실도     누수 glm low    정제 뒤 colajia
+  gemini-3.7-flash     6,959      6,959     266    150       0   6,545       0
+  gemini-3.8-flash    27,019     27,019     772  1,349       0  24,966       0
+  glm-5.3             12,450     12,450     503    783   1,933   9,328       0
+  glm-5.3-flash       12,745     12,745     511    825       0  11,463       0
+  claude-fable-5      12,773     12,773      48    954       0  11,781       0
+
+  쌍별: 정제 풀 두 라벨 행 / 짝 파일 행(glm-5.3 low 제외 뒤) / 짝 파일 중 정제 풀에 없는 행(정규화 텍스트) / 합집합 / train 중복
+  gemini-3.7-flash·gemini-3.8-flash: 풀 31,511 (gemini-3.7-flash 6,545 / gemini-3.8-flash 24,966) | 짝 12,332 | 짝 중 풀 밖 603 (출처 {'markbarney/five_models_1k': 603}) | 합집합 32,114 (gemini-3.7-flash 7,148 / gemini-3.8-flash 24,966) | 짝 파일 train 중복 0 | colajia 0 | 정제 풀 프롬프트 수 gemini-3.7-flash 5,849 / gemini-3.8-flash 17,870
+  glm-5.3·glm-5.3-flash: 풀 20,791 (glm-5.3 9,328 / glm-5.3-flash 11,463) | 짝 12,883 | 짝 중 풀 밖 0 (출처 {}) | 합집합 20,791 (glm-5.3 9,328 / glm-5.3-flash 11,463) | 짝 파일 train 중복 0 | colajia 0 | 정제 풀 프롬프트 수 glm-5.3 6,914 / glm-5.3-flash 7,752
+  claude-fable-5·glm-5.3: 풀 21,109 (claude-fable-5 11,781 / glm-5.3 9,328) | 짝 7,907 | 짝 중 풀 밖 0 (출처 {}) | 합집합 21,109 (claude-fable-5 11,781 / glm-5.3 9,328) | 짝 파일 train 중복 0 | colajia 0 | 정제 풀 프롬프트 수 claude-fable-5 9,789 / glm-5.3 6,914
+  claude-fable-5·glm-5.3-flash: 풀 23,244 (claude-fable-5 11,781 / glm-5.3-flash 11,463) | 짝 9,134 | 짝 중 풀 밖 0 (출처 {}) | 합집합 23,244 (claude-fable-5 11,781 / glm-5.3-flash 11,463) | 짝 파일 train 중복 0 | colajia 0 | 정제 풀 프롬프트 수 claude-fable-5 9,789 / glm-5.3-flash 7,752
