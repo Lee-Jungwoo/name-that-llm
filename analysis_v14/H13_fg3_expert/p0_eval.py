@@ -7,6 +7,8 @@ V11 게이트 뒤 G = analysis_v12/H1_blend_w/h1lib.py Blend(ng, 4B v9, DeBERTa 
   P0-1 z 단독 3라벨 안 정확도(449행) ≥ 216행 (0.4811)
   P0-2 W 183행 중 z 단독 정답 ≥ 54행 (0.2951)
   P0-3 섞은 뒤(A1, β 0.5, T_e) Sinkhorn 3라벨 안 정확도(449행) ≥ 210행 (0.4677)
+  P0-4 세 라벨 안 오답 겹침, z 단독 vs V11 블렌드 게이트 뒤 G (둘 다 세 칸 argmax 오답 / G 오답 247) ≤ 0.6883 (170행 이하)
+  P0-5 같은 정의로 vs v9 4B (oof_v10 lora_logits, 오답 247) ≤ 0.7126 (176행 이하)   (P0-4·P0-5: S1 요청으로 P0 결과 전 추가, 설계 6f030a6)
 함께 보고: fold 0 값(스펙 문장 정의), fold별 값, 세 라벨 오답 겹침, 라벨별 recall, W 고침 / 세 라벨 망침, T_e, E1 z의 같은 값, 섞은 뒤 SK BA,
 세 라벨 밖 15개 recall, 탐침·s/스텝·시간·GPU 메모리(probe.json, times.json), E1 곡선(e1_curve.csv).
 재현 점검 R5(449 / W 183 / V11 G·SK 3라벨 안 정확도 0.4499·0.4521 / A1 426)와 대조 D4T(v4 4B: T 1.5, SK BA 0.6442, 섞은 SK 3라벨 안 정확도 0.4499, W 고침 22).
@@ -38,7 +40,8 @@ ap.add_argument("--run", default=str(ROOT / "out/v14/H13/run"))
 ap.add_argument("--selftest", action="store_true")
 args = ap.parse_args()
 T0 = time.time()
-CRIT = dict(P01=216, P02=54, P03=210)  # 설계 4.4절 (실행 전 고정, 행 수)
+CRIT = dict(P01=216, P02=54, P03=210, P04=170, P05=176)  # 설계 4.4절 (실행 전 고정, 행 수. P0-4·P0-5는 둘 다 틀린 행 수 상한)
+OVL5_REF = dict(v4_G=(170, 247), v4_v9=(176, 247))  # R5 추가: v4 4B 겹침 0.6883 / 0.7126 (s2_p0_ref.log 끝 절)
 R5_REF = dict(n3=449, W=183, accG=0.4499, accS=0.4521, A1=426, fold3=[90, 90, 90, 89, 90], Wfold=[34, 35, 31, 43, 40])
 D4T_REF = dict(T=1.5, SK=0.6442, accS=0.4499, fix=22)        # 설계 2.3절 (이 PC 값)
 V9_REF = dict(T=1.5, SK=0.6435, accG=0.4454, accS=0.4454, fix=7, brk=11, alone=0.4499, W=27)  # s2_p0_ref.log v9 4B (selftest)
@@ -52,6 +55,13 @@ def log(*a):
 
 def tf(v):
     return "참" if v else "거짓"
+
+
+def _z18(z3):
+    """세 칸 z를 18칸 자리(T3 열)에 넣은 배열 (wrong3가 S[:, T3]를 쓰므로)."""
+    out = np.full((len(z3), len(LABELS)), -1e9)
+    out[:, T3] = z3
+    return out
 
 
 def main():
@@ -100,6 +110,21 @@ def main():
     assert float(np.abs(redistribute3(G, zd, Td, 0.0, A1) - G).max()) < 1e-9
     log("  β = 0 재분배 = V11 G (최대 차이 < 1e-9) 확인")
 
+    # 세 라벨 안 오답 겹침 (설계 2.2절 추가 표, P0-4·P0-5)
+    wrong3 = lambda S: (S[:, T3].argmax(1) != y3) & inT
+    REFS = {"V11 G": wrong3(G), "V11 SK": wrong3(SK), "v9 4B": wrong3(D["lora"])}
+    deb3 = load_deb(DEB_PATHS["H4"], D)
+    CANDS = {"v4 4B": v4["lora_oof"], "DeBERTa H4": deb3, "n-gram v8": D["ng"], "v9 4B": D["lora"]}
+    def ovl(S, rn):
+        wr = REFS[rn]
+        return int((wrong3(S) & wr).sum()), int(wr.sum())
+    r5o = dict(v4_G=ovl(v4["lora_oof"], "V11 G"), v4_v9=ovl(v4["lora_oof"], "v9 4B"))
+    ok5o = r5o == OVL5_REF if SITE == "wsl" else all(abs(r5o[k][0] - OVL5_REF[k][0]) <= 3 for k in r5o)
+    log(f"  R5 추가: v4 4B 세 라벨 안 오답 겹침 vs V11 G / vs v9 4B (둘 다 틀림, 기준 오답) {r5o} (기대 {OVL5_REF} = 0.6883 / 0.7126, "
+        f"{'이 PC 같음' if SITE == 'wsl' else '서버 ±3행'}) -> {'맞음' if ok5o else '틀림'}")
+    ok5 = ok5 and ok5o
+    OVT = {}
+
     # 전문가
     log(f"\n== 2. 전문가 (β = {BETA}, 적용 집합 A1 {int(A1.sum())}행)")
     vals = {}
@@ -122,6 +147,7 @@ def main():
                             nW=int((W & (fold == k)).sum()), p02=z_alone_right(z, W & (fold == k), y3),
                             p03=n_right3(Sx, inT & (fold == k), y3), v11G=n_right3(G, inT & (fold == k), y3),
                             v11S=n_right3(SK, inT & (fold == k), y3)) for k in range(5)])
+        v["ovl"] = {rn: ovl(_z18(z), rn) for rn in REFS}
         vals[key] = v
         n3 = int(inT.sum())
         log(f"  [{lab}] T_e {T}")
@@ -138,6 +164,20 @@ def main():
         log("    fold별 (z 단독 3라벨 안 정답 / 세 라벨 행 | W 중 z 단독 정답 / W | 섞은 SK 3라벨 안 정답 | V11 G / SK 3라벨 안 정답): "
             + " || ".join(f"f{k} {f['p01']}/{f['n3']} ({f['p01'] / f['n3']:.4f}) | {f['p02']}/{f['nW']} | {f['p03']} | {f['v11G']} / {f['v11S']}"
                           for k, f in enumerate(v["fold"])))
+
+    log("\n== 2b. 세 라벨 안 오답 겹침 표 (정답 세 라벨 449행, 세 칸 argmax; 둘 다 틀림 / 기준 오답, 작을수록 기준의 오답을 덜 따라 함)")
+    log("  | 후보 \\ 기준 | " + " | ".join(f"{rn} (오답 {int(REFS[rn].sum())})" for rn in REFS) + " | 자기 오답 |")
+    log("  |---|" + "---|" * len(REFS) + "---|")
+    rows_ = [(cn, S) for cn, S in CANDS.items()] + [("전문가 z (E2 OOF)", _z18(Z["z"])), ("E1 z", _z18(Z["z_e1"]))]
+    for cn, S in rows_:
+        cells = []
+        for rn in REFS:
+            if cn == "v9 4B" and rn == "v9 4B":
+                cells.append("—")
+                continue
+            a_, b_ = ovl(S, rn)
+            cells.append(f"{a_ / b_:.4f} ({a_})")
+        log(f"  | {cn} | " + " | ".join(cells) + f" | {int(wrong3(S).sum())} |")
 
     # 학습 기록
     log("\n== 3. 학습 기록 (probe.json, times.json, e1_curve.csv)")
@@ -180,12 +220,16 @@ def main():
 
     v = vals["z"]
     p1, p2, p3 = v["p01"] >= CRIT["P01"], v["p02"] >= CRIT["P02"], v["p03"] >= CRIT["P03"]
+    (o4, n4), (o5, n5) = v["ovl"]["V11 G"], v["ovl"]["v9 4B"]
+    p4, p5 = o4 <= CRIT["P04"], o5 <= CRIT["P05"]
     f0 = v["fold"][0]
     log(f"\n== 판정 입력 (design 4.4절, 실행 전 고정. 판정은 S2){' — selftest(v9 4B 가짜 입력)' if args.selftest else ''}")
     log(f"  P0-1 z 단독 3라벨 안 정확도(정답 세 라벨 449행) {v['p01'] / 449:.4f} ({v['p01']}행) (기준 ≥ 216행 = 0.4811) -> {tf(p1)}")
     log(f"  P0-2 W(V11 SK 세 라벨 안 오답 {int(W.sum())}행) 중 z 단독 정답 {v['p02']}행 ({v['p02'] / W.sum():.4f}) (기준 ≥ 54행 = 0.2951) -> {tf(p2)}")
     log(f"  P0-3 섞은 뒤(A1, β {BETA}, T_e {v['T']}) SK 3라벨 안 정확도(449행) {v['p03'] / 449:.4f} ({v['p03']}행) (기준 ≥ 210행 = 0.4677) -> {tf(p3)}")
-    log(f"  P0 (모두 참) -> {tf(p1 and p2 and p3)} | 재현 점검 R5 {'맞음' if ok5 else '틀림'}, D4T {'맞음' if okd else '틀림'}")
+    log(f"  P0-4 세 라벨 안 오답 겹침 z 단독 vs V11 블렌드 게이트 뒤 G {o4 / n4:.4f} ({o4}/{n4}행) (기준 ≤ 0.6883 = 170행 이하) -> {tf(p4)}")
+    log(f"  P0-5 세 라벨 안 오답 겹침 z 단독 vs v9 4B {o5 / n5:.4f} ({o5}/{n5}행) (기준 ≤ 0.7126 = 176행 이하) -> {tf(p5)}")
+    log(f"  P0 (P0-1 ~ P0-5 모두 참) -> {tf(p1 and p2 and p3 and p4 and p5)} | 재현 점검 R5 {'맞음' if ok5 else '틀림'}, D4T {'맞음' if okd else '틀림'}")
     log(f"  (함께 보고, 판정 안 함) fold 0만: z 단독 3라벨 안 정확도 {f0['p01'] / f0['n3']:.4f} ({f0['p01']}/{f0['n3']}행, 스펙 문장 기준 V11 G 0.4778 + 0.03 = 0.5078) "
           f"-> {tf(f0['p01'] / f0['n3'] >= 0.5078 - 1e-12)} | W fold 0 중 z 단독 정답 {f0['p02']}/{f0['nW']} ({f0['p02'] / max(1, f0['nW']):.4f}, 스펙 25%) "
           f"-> {tf(f0['p02'] / max(1, f0['nW']) >= 0.25)}")
@@ -202,7 +246,8 @@ def main():
             f"(T {v['T']}, SK {v['sk']:.4f}, 섞은 G {v['accG_mix']:.4f} / SK {v['p03'] / 449:.4f}, W 고침 {v['fix']}, 망침 {v['brk']}, "
             f"단독 {v['p01'] / 449:.4f}, W 정답 {v['p02']})")
         ok = ok and same
-    js = dict(selftest=args.selftest, site=SITE, P01=v["p01"], P02=v["p02"], P03=v["p03"], P0=bool(p1 and p2 and p3), ok=dict(P01=p1, P02=p2, P03=p3),
+    js = dict(selftest=args.selftest, site=SITE, P01=v["p01"], P02=v["p02"], P03=v["p03"], P04=o4, P05=o5, P0=bool(p1 and p2 and p3 and p4 and p5),
+              ok=dict(P01=p1, P02=p2, P03=p3, P04=bool(p4), P05=bool(p5)), ovl={k: vv["ovl"] for k, vv in vals.items()},
               T_e=v["T"], sk=v["sk"], m2=v["m2"], fix=v["fix"], brk=v["brk"], overlap=v["both"] / v["errV"], rec_out=v["rec_out"],
               fold=v["fold"], e1=dict(P01=vals["z_e1"]["p01"], P02=vals["z_e1"]["p02"], P03=vals["z_e1"]["p03"], T=vals["z_e1"]["T"]),
               R5=bool(ok5), D4T=bool(okd))
