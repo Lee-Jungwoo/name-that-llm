@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 D=analysis_v14/H6_gemma_lora
 MODE=${1:-real}
-PY=${PY:-/home/linux/jw/venv-ntl/bin/python}  # 서버에서는 PY=.venv/bin/python bash analysis_v14/H6_gemma_lora/run_h6.sh
+PY=${PY:-.venv/bin/python}  # 서버 기본값. 이 PC는 PY=/home/linux/jw/venv-ntl/bin/python bash analysis_v14/H6_gemma_lora/run_h6.sh
 if [ "$MODE" = selftest ]; then SFX=_selftest; OPT=--selftest; else SFX=; OPT=; fi
 trap 'rc=$?; if [ $rc -ne 0 ]; then echo "### $(date "+%F %T") 실패 (종료 코드 $rc)"; for f in $D/logs/h6_eval$SFX.log $D/logs/sim_h6$SFX.log; do [ -f "$f" ] && { echo "--- $f 끝 30줄"; tail -n 30 "$f"; }; done; echo "### H6 run 실패"; fi' EXIT
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
