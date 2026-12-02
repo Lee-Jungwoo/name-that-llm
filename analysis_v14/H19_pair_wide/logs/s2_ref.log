@@ -1,0 +1,51 @@
+V11 게이트 뒤 BA 0.642 SK BA 0.6446
+
+== 전체 OOF(5 fold)에서 상호 오답 ≥ 8인 쌍 (커널용 목록 후보, 참고)
+쌍 | SK 상호 오답 | A | S | V11 쌍 안 정확도(S) | v4 쌍 안 정확도(S) | 규칙 통과
+gemini-3.7-flash · gemini-3.8-flash | 87 | 226 | 215 | 0.6465 | 0.6093 | 아니오
+glm-5.3 · glm-5.3-flash | 70 | 168 | 118 | 0.5847 | 0.6864 | 예
+claude-fable-5 · glm-5.3 | 59 | 88 | 52 | 0.5000 | 0.5962 | 예
+claude-fable-5 · glm-5.3-flash | 54 | 97 | 56 | 0.6250 | 0.5000 | 아니오
+gpt-5.6-luna · gpt-5.6-sol | 43 | 124 | 107 | 0.7664 | 0.7290 | 아니오
+gpt-5.5 · kimi-k3 | 37 | 109 | 101 | 0.7624 | 0.7129 | 아니오
+gpt-5.6-sol · gpt-5.6-terra | 35 | 115 | 88 | 0.7614 | 0.6023 | 아니오
+gpt-5.5 · gpt-5.6-terra | 30 | 88 | 70 | 0.8000 | 0.7571 | 아니오
+gemini-3.6-flash · gemini-3.7-flash | 30 | 120 | 103 | 0.8058 | 0.6990 | 아니오
+gpt-5.6-luna · gpt-5.6-terra | 29 | 82 | 66 | 0.7576 | 0.7273 | 아니오
+claude-opus-4-8 · claude-sonnet-5 | 25 | 92 | 79 | 0.7595 | 0.7089 | 아니오
+gemini-3.6-flash · gemini-3.8-flash | 23 | 44 | 33 | 0.8182 | 0.6364 | 아니오
+claude-fable-5 · claude-opus-4-8 | 21 | 67 | 52 | 0.8269 | 0.6923 | 아니오
+gemini-3.1-pro-preview · gemini-3.6-flash | 20 | 142 | 129 | 0.8682 | 0.7829 | 아니오
+gpt-5.5 · qwen3.8-max | 19 | 102 | 84 | 0.8333 | 0.8214 | 아니오
+gpt-5.5 · gpt-5.6-sol | 18 | 37 | 29 | 0.7931 | 0.5517 | 아니오
+gpt-5.6-luna · gpt-6-astra | 18 | 93 | 85 | 0.8706 | 0.8235 | 아니오
+claude-fable-5 · claude-sonnet-5 | 17 | 32 | 20 | 0.9000 | 0.6500 | 아니오
+claude-opus-5 · glm-5.3 | 16 | 82 | 72 | 0.9167 | 0.9444 | 예
+claude-sonnet-5 · glm-5.3-flash | 15 | 22 | 15 | 0.8000 | 0.6667 | 아니오
+gemini-3.1-pro-preview · gemini-3.7-flash | 13 | 27 | 27 | 0.9259 | 0.8519 | 아니오
+claude-fable-5 · claude-opus-5 | 13 | 39 | 31 | 0.8710 | 0.7742 | 아니오
+claude-sonnet-5 · glm-5.3 | 13 | 23 | 20 | 0.7500 | 0.6500 | 아니오
+gpt-5.6-sol · kimi-k3 | 12 | 15 | 14 | 0.7143 | 0.7143 | 아니오
+claude-fable-5 · kimi-k3 | 12 | 4 | 1 | 1.0000 | 0.0000 | 아니오
+claude-opus-4-6 · claude-opus-4-8 | 12 | 42 | 34 | 0.8235 | 0.8235 | 아니오
+claude-opus-4-6 · claude-sonnet-5 | 12 | 92 | 82 | 0.8902 | 0.7561 | 아니오
+glm-5.3-flash · kimi-k3 | 12 | 4 | 2 | 1.0000 | 0.5000 | 아니오
+gpt-5.6-sol · gpt-6-astra | 11 | 35 | 33 | 0.8485 | 0.7879 | 아니오
+claude-fable-5 · claude-opus-4-6 | 11 | 29 | 21 | 0.8571 | 0.7143 | 아니오
+claude-opus-4-6 · glm-5.3 | 11 | 35 | 32 | 0.9062 | 0.7812 | 아니오
+claude-opus-4-8 · glm-5.3-flash | 11 | 10 | 8 | 1.0000 | 0.7500 | 아니오
+qwen3.8-max · kimi-k3 | 11 | 30 | 25 | 0.8800 | 0.8800 | 아니오
+gpt-5.5 · gpt-5.6-luna | 8 | 6 | 6 | 0.5000 | 0.1667 | 아니오
+gpt-5.6-luna · qwen3.8-max | 8 | 49 | 41 | 0.9024 | 0.7317 | 아니오
+claude-opus-5 · kimi-k3 | 8 | 16 | 12 | 0.7500 | 0.5833 | 아니오
+전체 규칙 통과 3쌍
+
+== nested: 평가 fold k마다 fold 밖 4개 fold로 고른 쌍
+fold 0: 4쌍 (목표 4쌍 중 2) | gpt-5.6-sol·kimi-k3, claude-fable-5·glm-5.3, claude-opus-5·glm-5.3, glm-5.3·glm-5.3-flash
+fold 1: 5쌍 (목표 4쌍 중 2) | gpt-5.6-luna·gpt-5.6-terra, claude-fable-5·glm-5.3, claude-opus-4-6·claude-opus-4-8, qwen3.8-max·kimi-k3, glm-5.3·glm-5.3-flash
+fold 2: 4쌍 (목표 4쌍 중 2) | gpt-5.5·qwen3.8-max, claude-fable-5·glm-5.3, claude-opus-5·glm-5.3, glm-5.3·glm-5.3-flash
+fold 3: 4쌍 (목표 4쌍 중 2) | claude-fable-5·glm-5.3, claude-opus-4-6·claude-opus-4-8, claude-opus-5·glm-5.3, glm-5.3·glm-5.3-flash
+fold 4: 4쌍 (목표 4쌍 중 2) | gpt-5.6-luna·gpt-5.6-sol, claude-fable-5·glm-5.3, claude-opus-5·glm-5.3, glm-5.3·glm-5.3-flash
+nested 적용 행(fold k 행 중 G 1·2순위가 그 fold에서 고른 쌍) 408 / 2699
+fold 5개 중 몇 번 골렸나: claude-fable-5·glm-5.3 5, glm-5.3·glm-5.3-flash 5, claude-opus-5·glm-5.3 4, claude-opus-4-6·claude-opus-4-8 2, gpt-5.6-sol·kimi-k3 1, gpt-5.6-luna·gpt-5.6-terra 1, qwen3.8-max·kimi-k3 1, gpt-5.5·qwen3.8-max 1, gpt-5.6-luna·gpt-5.6-sol 1
+### H19 s2_ref 끝
