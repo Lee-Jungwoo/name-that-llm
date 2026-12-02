@@ -3144,3 +3144,43 @@ v12는 v11(게이트 뒤 OOF 0.6427, Public LB 0.610)을 기준으로 가설 12�
 - 결론: "두 번째 LoRA 섞기"는 v11 위에서 LB로 이득이 없습니다. v11(Public LB 0.610)을 유지합니다.
 
 파일: 설계 [analysis_v13/H1_lora4_blend/design.md](analysis_v13/H1_lora4_blend/design.md), 결과 [result.md](analysis_v13/H1_lora4_blend/result.md), 로그 `analysis_v13/H1_lora4_blend/logs/`.
+
+## 실험 14-H2. 문자 수준 인코더 CANINE-C를 네 번째 분기로 더하기 (Colab T4 P0, 출처: 자체, 새 아키텍처)
+
+> [!NOTE]
+> **요약** · 서브워드 토크나이저가 없는 문자 수준 인코더 `google/canine-c`를 DeBERTa 분기와 같은 방식(Stage 1 Open Pool → Stage 2 fold)으로 학습해, 기존 분기와 오차가 덜 겹치는 네 번째 분기를 만들려 했습니다. 싼 점검 P0(라벨당 2,500 표본 Stage 1 + fold 0 Stage 2)에서 **단독 fold 0 BA가 0.3593**으로, v4 4B(같은 표본)의 0.5426보다 0.18 낮았습니다. 미리 정한 P0 기준 4개 중 2개가 거짓이라 **기각**입니다. 본 학습은 하지 않았습니다.
+
+> [!IMPORTANT]
+> - P0 기준과 판정 기준은 실행 전에 설계에 고정했습니다(`analysis_v14/H2_canine/design.md` 3.4절·6장, 커밋 0ef2996).
+> - 불일치율(P0-2, P0-4)이 높은 것은 오차가 다르기 때문이 아니라 단독 정확도가 낮기 때문입니다(n-gram도 불일치율이 0.474).
+
+### P0 판정 (fold 0, 540행)
+
+| # | 조건 | 기준 | 값 | 결과 |
+|:-:|---|---|---|---|
+| P0-1 | 단독 fold 0 BA | ≥ 0.4926 (v4 4B 0.5426 − 0.05) | **0.3593** | 거짓 |
+| P0-2 | 1순위 불일치율 vs v9 4B | ≥ 0.3167 | 0.5796 | 참 |
+| P0-3 | V11 SK 오답 200개 중 단독 정답 | ≥ 40 | **36** | 거짓 |
+| P0-4 | 1순위 불일치율 vs n-gram | ≥ 0.40 | 0.6093 | 참 |
+
+같은 fold 0 기준 비교: v4 4B 0.5426, v12-H6 8B 0.5630, DeBERTa H4 0.6019, n-gram 0.4796(단독 BA). CANINE은 n-gram보다도 0.12 낮습니다.
+
+### 학습 기록
+
+| 항목 | 값 |
+|---|---|
+| 백본 | `google/canine-c` (hidden 768, 다운샘플 4), 지문 그대로 최대 2,048자(잘린 지문 train 0개, 표본 풀 1개), 평균 풀링 + Linear |
+| Stage 1 | 표본 풀 44,984행(라벨별 2,496~2,500), 1 epoch 2,812스텝, lr 3e-5, 21.6분 |
+| Stage 2 | fold 0, 2 epoch 270스텝, lr 2e-5, 2.8분 |
+| 탐침 | 16 × 1 OOM → 8 × 2(최대 12.06GiB), 0.3933초/스텝, fp16 비정상 0 |
+| GPU | Colab T4 약 26분(노트북 25.96분), 승인 한도 3시간 |
+| Stage 1 끝 fold 0 검증 | 손실 1.714, BA 0.3556. Stage 2 뒤 0.3593 |
+
+- Stage 1 검증 BA는 0.20 → 0.36으로 오르다가 70% 지점부터 0.34~0.36에서 멈췄습니다. 같은 표본으로 학습한 v12-H6 8B Stage 1은 0.5259였습니다.
+- 원인(추정): CANINE은 104개 언어 위키백과로 사전학습해 영어 생성 문체 표현이 약하고, 문자 입력에서 18-way 출처 구분을 배우기에 4.5만 행·1 epoch가 모자랍니다.
+
+### 결론
+- **기각**(P0 거짓). 문자 수준 백본은 이 규모에서 단독 정확도가 너무 낮아, 블렌드에 넣어도 v11 오답을 v4 4B보다 덜 고칩니다(36 vs 40).
+- 문자 신호는 이미 char n-gram 분기가 보고 있고, 문자 수준 신경망 인코더는 그보다 약했습니다.
+
+파일: 설계 [analysis_v14/H2_canine/design.md](analysis_v14/H2_canine/design.md), 결과 [result.md](analysis_v14/H2_canine/result.md), S2 P0 점검 `analysis_v14/H2_canine/s2_p0_check.py`·`logs/s2_p0_check.log`, 학습 로그 `out/v14/H2/p0/`.
