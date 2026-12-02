@@ -1,0 +1,62 @@
+== 0. 기준
+  R1 V11 SK(게이트 뒤 + Sinkhorn) OOF BA 0.6446 (기대 0.6446 ± 0.0005) -> 맞음 | V11 게이트 뒤 BA 0.6420
+  fold 0 540행, V11 SK 오답 200개, fold 0 SK BA 0.6296 (설계 0.6296)
+  MIL OOF: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H5/ntl_mil_v14h5_oof.npz | 키 ['T', 'done', 'fold', 'ids', 'm', 'oof', 'oof_max', 'oof_mean', 'rows', 'tau', 'win_ba', 'y'] | 수정 시각 2026-12-03 08:01:15 | ids·y·fold 기준과 같음 | 완료 fold [0]
+  train 창 수 (seg.py): 합 4,435, 창 1개 지문 1319 | fold 0: 창 1개 273, 2개 이상 267
+
+== 1. 재현 점검 R4 (설계 2.2절 표: H15 s2_ref.py와 같은 계산, T는 전체 OOF)
+  R4 D10: T 1 | fold 0 단독 BA 0.5426, V11 SK 오답 중 단독 정답 40, (a) fold 0만 섞은 SK BA Δ -0.0037 바뀐/고침/망침 (10, 2, 4), (b) 전체 섞은 SK Δ -0.0004 바뀐/고침/망침 (37, 10, 11) (fold 0 (10, 2, 4)) | 기대 0.5426 / 40 / 2·4 / -0.0004 -> 맞음
+  R4 NG10: T 0.2 | fold 0 단독 BA 0.4796, V11 SK 오답 중 단독 정답 35, (a) fold 0만 섞은 SK BA Δ -0.0074 바뀐/고침/망침 (11, 1, 5), (b) 전체 섞은 SK Δ -0.0044 바뀐/고침/망침 (60, 13, 25) (fold 0 (12, 2, 5)) | 기대 0.4796 / 35 / 1·5 / -0.0044 -> 맞음
+
+== 2. fold 0 (540행). T = best_t(fold 0 행) (설계 3.3 P0). (a) = fold 0 행만 0.9 · V11 블렌드 + 0.1 · lsm(z / T) -> 게이트 -> SK
+  [H5] T 0.75 | 단독 BA 0.4741 | V11 SK 오답 200개 중 단독 정답 35 | 1순위 불일치율 vs n-gram v8 0.1556, vs v9 4B 0.4944, vs DeBERTa H4 0.5148
+      정답 클래스 log 확률 Spearman: vs n-gram v8 0.9534, vs v9 4B 0.6028, vs DeBERTa H4 0.5449 | (a) fold 0 SK BA Δ -0.0056, 바뀐 / 고침 / 망침 14 / 3 / 6
+  [H5mean] T 0.75 | 단독 BA 0.4759 | V11 SK 오답 200개 중 단독 정답 38 | 1순위 불일치율 vs n-gram v8 0.1519, vs v9 4B 0.5000, vs DeBERTa H4 0.5185
+      정답 클래스 log 확률 Spearman: vs n-gram v8 0.9627, vs v9 4B 0.6005, vs DeBERTa H4 0.5471 | (a) fold 0 SK BA Δ -0.0037, 바뀐 / 고침 / 망침 11 / 2 / 4
+  [H5max] T 0.75 | 단독 BA 0.4537 | V11 SK 오답 200개 중 단독 정답 31 | 1순위 불일치율 vs n-gram v8 0.2093, vs v9 4B 0.5111, vs DeBERTa H4 0.5352
+      정답 클래스 log 확률 Spearman: vs n-gram v8 0.9209, vs v9 4B 0.5895, vs DeBERTa H4 0.5308 | (a) fold 0 SK BA Δ -0.0056, 바뀐 / 고침 / 망침 15 / 3 / 6
+  참고 fold 0 단독 BA: n-gram v8 0.4796, v9 4B 0.5870, DeBERTa H4 0.6019
+  목표 4쌍 fold 0 단독 쌍 AUC (두 라벨 행만): H5 = lsm(z / T)_a − _b vs n-gram v8 같은 값
+    gemini-3.7-flash · gemini-3.8-flash (60행): H5 0.646 | n-gram v8 0.604, v9 4B 0.534, DeBERTa H4 0.578
+    glm-5.3 · glm-5.3-flash (60행): H5 0.567 | n-gram v8 0.586, v9 4B 0.608, DeBERTa H4 0.569
+    claude-fable-5 · glm-5.3-flash (60행): H5 0.599 | n-gram v8 0.572, v9 4B 0.696, DeBERTa H4 0.697
+    claude-fable-5 · glm-5.3 (60행): H5 0.619 | n-gram v8 0.659, v9 4B 0.691, DeBERTa H4 0.666
+  창 수로 나눈 fold 0 (H5doc1, 판정 안 함): 단독 BA / V11 SK 오답 중 단독 정답 / 1순위 불일치율 vs n-gram v8 / (a) 고침·망침
+    창 1개 (273행): H5 단독 BA 0.3993 (n-gram v8 0.4054) | 고침 12 | 불일치 vs n-gram v8 0.1355
+    창 2개 이상 (267행): H5 단독 BA 0.5498 (n-gram v8 0.5463) | 고침 23 | 불일치 vs n-gram v8 0.1760
+  창 단위 OOF BA (fold 0 창, argmax decision) 0.4218 | τ (창 best_t, fold 0 창) 0.2 | T_H5 (npz, fold 0 행) 0.75 (위 T와 같아야 함: True)
+  prepare: 풀 창 156,726개 (글 88,107), train 창 4,435, 특성 493,699, nnz 풀 212,282,617 | 5.5분, 최대 메모리 RssAnon 6.2GB / VmRSS 6.3GB
+  fit fold 0: 5.3분, liblinear 반복 34, 학습 행 160,292, nnz 217,628,571, 최대 메모리 RssAnon 5.9GB / VmRSS 7.5GB, 검증 창 단독 BA 0.4218
+
+== 판정 입력 (design 5.3절, 실행 전 고정. 판정은 S2)
+  P0-1 H5 단독 fold 0 BA 0.4741 (기준 ≥ 0.45) -> 참
+  P0-2 V11 SK 오답 200개 중 H5 단독 정답 35개 (기준 ≥ 40) -> 거짓
+  P0-3 1순위 불일치율 vs n-gram v8 (fold 0) 0.1556 (기준 ≥ 0.3) -> 거짓
+  P0-4 fold 0 행만 w 0.1로 섞은 SK: 고침 3 / 망침 6 (바뀐 14, fold 0 SK BA Δ -0.0056) (기준 고침 > 망침) -> 거짓
+  P0 (모두 참) -> 거짓 | 재현 점검 R1 맞음, R4 맞음 | T_H5 0.75
+  판정 숫자 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H5/p0.json
+### H5 P0 평가 끝 [0.0분]
+P0 거짓
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H5_para_mil/p0_eval.py"
+	User time (seconds): 5.42
+	System time (seconds): 0.24
+	Percent of CPU this job got: 134%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 199384
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 34840
+	Voluntary context switches: 8
+	Involuntary context switches: 76
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

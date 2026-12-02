@@ -1,0 +1,41 @@
+### H5 prepare 0 시작 2026-12-03 07:50:20 (pid 2545093, out out/v14/H5)
+입력 폴더 out/v14/H5/input_1118: 풀 파일 1개 -> data/open-pool/ntl_open_pool.parquet, md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 일치
+prepare s0: 라벨당 5000행 표본, 예상 최대 메모리 7.0GB, 남은 메모리 12.7GB
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+  표본 88,107행, 라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000] | train 2,699행, test 3행 | 0.2분
+  R2: 시드 0 표본 대 out/pool/cache_n5000: 다시 뽑은 표본 88,107행이 out/pool/cache_n5000의 표본과 같은가: True
+  R2 시드 0 표본 = v8 표본 (88,107행, 라벨 전부 + 문체 40행): 맞음
+  분할 (seg.py: 창당 3문장, 최대 6창, 창 최소 12단어): train 창 4,435개, 창 수 분포 [0, 1319, 1060, 285, 34, 1] (기대 4,435, [0, 1319, 1060, 285, 34, 1]) -> R5 train 맞음 | 창 1개 지문 0.489
+    풀 창 156,726개 (글의 1.779배), 창 수 분포 [0, 39334, 33170, 12282, 2582, 556, 183], 창 1개 0.446 | test 창 5개 (분포 [0, 1, 2]) | 0.1분
+    풀 창 단어 수 분위 5/50/95 [32.0, 60.0, 106.0], 12단어 미만 창 0개 (창 1개 지문의 짧은 글)
+    R5 풀 시드 0 창 합 156,726 vs 캐시 근사 156,982 (상대 차이 0.0016, 기준 ≤ 0.01) -> 맞음
+  4뷰 맞춤 (풀 창 156,726개): 특성 493,699개, nnz 212,282,617 | 4.9분, 지금 최대 메모리 6.2GB
+  R6 가중치 합: 창 합 = 글 합 (풀 전체 88107.000 / 88107.000, train 전체 32388.000 / 32388.000, 라벨별 풀·train 36개, 글마다) 최대 상대 차이 7.40e-14 (기준 ≤ 1e-6) -> 맞음
+prepare s0: 풀 창 156,726개 (글 88,107), train 창 4,435, 특성 493,699 (뷰별 [250000, 150000, 54182, 39517]), nnz 풀 212,282,617 / train 6,645,908 | 시간 5.5분 ({'sample_min': 0.2, 'split_min': 0.1, 'fit_vec_min': 4.9, 'transform_min': 0.2}), 최대 메모리 RssAnon 6.2GB / VmRSS 6.3GB | 캐시 out/v14/H5/cache_s0 1.64GB
+### H5 prepare s0 끝
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H5_para_mil/h5_mil.py prepare 0"
+	User time (seconds): 310.52
+	System time (seconds): 22.78
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:34.38
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6620512
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 3664530
+	Voluntary context switches: 29550
+	Involuntary context switches: 5997
+	Swaps: 0
+	File system inputs: 256
+	File system outputs: 3434232
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,47 @@
+===== expq v14_h5_p0 시작 2026-12-03 07:50:19 =====
+### 2026-12-03 07:50:19 H5 run 시작 (p0, bba2044, pid 2545080)
+  Filesystem      Size  Used Avail Use% Mounted on
+  /dev/sda1       193G  165G   29G  86% /
+### 2026-12-03 07:50:19 시작: .venv/bin/python -I -W ignore analysis_v14/H5_para_mil/h5_mil.py prepare 0 -> analysis_v14/H5_para_mil/logs/h5_mil_prepare_s0.log
+### 2026-12-03 07:55:54 끝: analysis_v14/H5_para_mil/logs/h5_mil_prepare_s0.log (Maximum resident set size (kbytes): 6620512, Elapsed (wall clock) time (h:mm:ss or m:ss): 5:34.38)
+  캐시 1.7G	out/v14/H5/cache_s0
+### 2026-12-03 07:55:54 시작: .venv/bin/python -I -W ignore analysis_v14/H5_para_mil/h5_mil.py fit 0 0 -> analysis_v14/H5_para_mil/logs/h5_mil_fit_s0.log
+### 2026-12-03 08:01:13 끝: analysis_v14/H5_para_mil/logs/h5_mil_fit_s0.log (Maximum resident set size (kbytes): 7873392, Elapsed (wall clock) time (h:mm:ss or m:ss): 5:18.83)
+### 2026-12-03 08:01:13 시작: .venv/bin/python -I -W ignore analysis_v14/H5_para_mil/h5_mil.py agg -> analysis_v14/H5_para_mil/logs/h5_mil_agg_p0.log
+### 2026-12-03 08:01:15 끝: analysis_v14/H5_para_mil/logs/h5_mil_agg_p0.log (Maximum resident set size (kbytes): 196372, Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.03)
+### 2026-12-03 08:01:15 시작: .venv/bin/python -I -W ignore analysis_v14/H5_para_mil/p0_eval.py -> analysis_v14/H5_para_mil/logs/p0_eval.log
+### 2026-12-03 08:01:20 끝: analysis_v14/H5_para_mil/logs/p0_eval.log (Maximum resident set size (kbytes): 199384, Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.22)
+--- 판정 입력 (analysis_v14/H5_para_mil/logs/p0_eval.log)
+== 판정 입력 (design 5.3절, 실행 전 고정. 판정은 S2)
+  P0-1 H5 단독 fold 0 BA 0.4741 (기준 ≥ 0.45) -> 참
+  P0-2 V11 SK 오답 200개 중 H5 단독 정답 35개 (기준 ≥ 40) -> 거짓
+  P0-3 1순위 불일치율 vs n-gram v8 (fold 0) 0.1556 (기준 ≥ 0.3) -> 거짓
+  P0-4 fold 0 행만 w 0.1로 섞은 SK: 고침 3 / 망침 6 (바뀐 14, fold 0 SK BA Δ -0.0056) (기준 고침 > 망침) -> 거짓
+  P0 (모두 참) -> 거짓 | 재현 점검 R1 맞음, R4 맞음 | T_H5 0.75
+  판정 숫자 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H5/p0.json
+### H5 P0 평가 끝 [0.0분]
+P0 거짓
+### H5 run p0 끝 2026-12-03 08:01:20
+	Command being timed: "bash -c bash analysis_v14/H5_para_mil/run_h5.sh p0"
+	User time (seconds): 630.32
+	System time (seconds): 27.88
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:00.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7873392
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 16
+	Minor (reclaiming a frame) page faults: 5050047
+	Voluntary context switches: 30205
+	Involuntary context switches: 13254
+	Swaps: 0
+	File system inputs: 20264
+	File system outputs: 3441152
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
