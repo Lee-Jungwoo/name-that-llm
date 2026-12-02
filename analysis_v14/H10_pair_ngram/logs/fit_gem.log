@@ -1,0 +1,53 @@
+### 2026-12-03 05:55:59 H10 fit gem 시작 (pid 2446113, OMP 2)
+  피처: v11 노트북 n-gram 셀 9,617자 md5 daffabfd25bac975963bb9d95d5823ae | 꺼낸 부분: VIEWS 앞 1,146자 md5 9c79055559d79d542c96c52448f6c3f6, MultiViewVectorizer 681자 md5 118fa4c8861031e1d46aca029e8af746 (노트북 셀의 부분 문자열 그대로 exec, 같음 True) | VIEWS char (3, 5) 250,000 ×1.0, word (1, 2) 150,000 ×0.7, shape (2, 6) 60,000 ×0.5, func (1, 3) 50,000 ×0.5
+    [gem U] 어휘 fit 32,114행 (gemini-3.7-flash 7,148 / gemini-3.8-flash 24,966) -> 피처 443,247, nnz 68,173,846 | 118.2초 | RSS 1.32GB (최대 2.242GB) [2.0분]
+    [gem U] fold 0: 학습 32,354행 (풀 32,114 + train 240), fold 0 지문 0개, 라벨별 가중치 합 [17497.0, 17497.0], 반복 86 (수렴 True), 51.6초, RSS 1.321GB (최대 2.599GB) [2.8분]
+    [gem U] fold 1: 학습 32,354행 (풀 32,114 + train 240), fold 1 지문 0개, 라벨별 가중치 합 [17497.0, 17497.0], 반복 94 (수렴 True), 56.9초, RSS 1.321GB (최대 2.601GB) [3.8분]
+    [gem U] fold 2: 학습 32,354행 (풀 32,114 + train 240), fold 2 지문 0개, 라벨별 가중치 합 [17497.0, 17497.0], 반복 83 (수렴 True), 52.2초, RSS 1.321GB (최대 2.601GB) [4.7분]
+    [gem U] fold 3: 학습 32,354행 (풀 32,114 + train 240), fold 3 지문 0개, 라벨별 가중치 합 [17497.0, 17497.0], 반복 79 (수렴 True), 48.7초, RSS 1.321GB (최대 2.601GB) [5.5분]
+    [gem U] fold 4: 학습 32,354행 (풀 32,114 + train 240), fold 4 지문 0개, 라벨별 가중치 합 [17497.0, 17497.0], 반복 91 (수렴 True), 56.0초, RSS 1.321GB (최대 2.601GB) [6.4분]
+    [gem U] full: 학습 32,414행 (train 300), 반복 95, 56.8초 -> experts/gem_full.joblib [7.5분]
+    [gem U] OOF z 쌍 AUC(정답 쌍 안 300행) 0.6764 | fold별 [0.5833, 0.67, 0.7667, 0.6211, 0.7178]
+  [gem U] 끝: 448.9초, 최대 RSS 2.603GB -> out/v14/H10/parts/gem_U.npz [7.5분]
+    [gem S] 어휘 fit 25,755행 (gemini-3.7-flash 5,797 / gemini-3.8-flash 19,958) -> 피처 438,720, nnz 54,788,245 | 86.5초 | RSS 1.214GB (최대 2.603GB) [8.9분]
+    [gem S] fold 0: 학습 25,995행 (풀 25,755 + train 240), fold 0 지문 0개, 라벨별 가중치 합 [14317.5, 14317.5], 반복 54 (수렴 True), 26.0초, RSS 1.214GB (최대 2.603GB) [9.4분]
+    [gem S] fold 1: 학습 25,995행 (풀 25,755 + train 240), fold 1 지문 0개, 라벨별 가중치 합 [14317.5, 14317.5], 반복 68 (수렴 True), 33.9초, RSS 1.214GB (최대 2.603GB) [9.9분]
+    [gem S] fold 2: 학습 25,995행 (풀 25,755 + train 240), fold 2 지문 0개, 라벨별 가중치 합 [14317.5, 14317.5], 반복 59 (수렴 True), 29.3초, RSS 1.214GB (최대 2.603GB) [10.4분]
+    [gem S] fold 3: 학습 25,995행 (풀 25,755 + train 240), fold 3 지문 0개, 라벨별 가중치 합 [14317.5, 14317.5], 반복 65 (수렴 True), 32.8초, RSS 1.214GB (최대 2.603GB) [11.0분]
+    [gem S] fold 4: 학습 25,995행 (풀 25,755 + train 240), fold 4 지문 0개, 라벨별 가중치 합 [14317.5, 14317.5], 반복 38 (수렴 True), 20.0초, RSS 1.214GB (최대 2.603GB) [11.3분]
+    [gem S] OOF z 쌍 AUC(정답 쌍 안 300행) 0.673 | fold별 [0.5789, 0.6667, 0.7989, 0.5733, 0.7333]
+  [gem S] 끝: 228.5초, 최대 RSS 2.603GB -> out/v14/H10/parts/gem_S.npz [11.3분]
+    [gem EM] 어휘 fit 12,332행 (gemini-3.7-flash 6,166 / gemini-3.8-flash 6,166) -> 피처 427,500, nnz 26,579,092 | 46.8초 | RSS 0.965GB (최대 2.603GB) [12.1분]
+    [gem EM] fold 0: 학습 12,572행 (풀 12,332 + train 240), fold 0 지문 0개, 라벨별 가중치 합 [7606.0, 7606.0], 반복 22 (수렴 True), 6.3초, RSS 0.905GB (최대 2.603GB) [12.2분]
+    [gem EM] fold 1: 학습 12,572행 (풀 12,332 + train 240), fold 1 지문 0개, 라벨별 가중치 합 [7606.0, 7606.0], 반복 34 (수렴 True), 9.0초, RSS 0.905GB (최대 2.603GB) [12.3분]
+    [gem EM] fold 2: 학습 12,572행 (풀 12,332 + train 240), fold 2 지문 0개, 라벨별 가중치 합 [7606.0, 7606.0], 반복 21 (수렴 True), 6.5초, RSS 0.905GB (최대 2.603GB) [12.4분]
+    [gem EM] fold 3: 학습 12,572행 (풀 12,332 + train 240), fold 3 지문 0개, 라벨별 가중치 합 [7606.0, 7606.0], 반복 20 (수렴 True), 6.0초, RSS 0.905GB (최대 2.603GB) [12.5분]
+    [gem EM] fold 4: 학습 12,572행 (풀 12,332 + train 240), fold 4 지문 0개, 라벨별 가중치 합 [7606.0, 7606.0], 반복 29 (수렴 True), 8.0초, RSS 0.905GB (최대 2.603GB) [12.7분]
+    [gem EM] OOF z 쌍 AUC(정답 쌍 안 300행) 0.6636 | fold별 [0.6189, 0.6544, 0.7511, 0.6478, 0.6511]
+  [gem EM] 끝: 82.7초, 최대 RSS 2.603GB -> out/v14/H10/parts/gem_EM.npz [12.7분]
+  [gem] 최종 OOF -> out/v14/H10/ntl_pairng_v14h10_gem_oof.npz (키 ['z', 'z_em', 'zs'])
+  최대 RSS 2.603GB
+### H10 fit gem 끝 [12.7분]
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H10_pair_ngram/h10_expert.py fit gem --variants U,S,EM"
+	User time (seconds): 936.01
+	System time (seconds): 23.09
+	Percent of CPU this job got: 125%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 12:42.12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2729780
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3607268
+	Voluntary context switches: 2300
+	Involuntary context switches: 37062
+	Swaps: 0
+	File system inputs: 336
+	File system outputs: 37168
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,39 @@
+===== expq v14_h10_p0 시작 2026-12-03 05:55:41 =====
+### 2026-12-03 05:55:41 H10 run 시작 (p0, 3b936da, pid 2445577)
+### 2026-12-03 05:55:41 시작: .venv/bin/python -I -W ignore analysis_v14/H10_pair_ngram/h10_expert.py data gem -> analysis_v14/H10_pair_ngram/logs/data_gem.log
+### 2026-12-03 05:55:57 끝: analysis_v14/H10_pair_ngram/logs/data_gem.log (Maximum resident set size (kbytes): 842792)
+### 2026-12-03 05:55:57 시작: .venv/bin/python -I -W ignore analysis_v14/H10_pair_ngram/h10_expert.py fit gem --variants U,S,EM -> analysis_v14/H10_pair_ngram/logs/fit_gem.log
+### 2026-12-03 06:08:39 끝: analysis_v14/H10_pair_ngram/logs/fit_gem.log (Maximum resident set size (kbytes): 2729780)
+### 2026-12-03 06:08:39 시작: p0_eval -> analysis_v14/H10_pair_ngram/logs/p0_eval.log
+== 판정 입력 (design 4.3절, 실행 전 고정. 판정은 S2)
+  P0-1 gem S 215행 쌍 안 정확도(섞은 d′) 0.6419 (138행) (기준 ≥ 0.6765 = 146행 이상) -> 거짓
+  P0-2 gem 쌍 AUC(정답 쌍 안 300행, 섞은 d′) 0.7065 (기준 ≥ 0.7013) -> 참
+  P0-3 gem 쌍 AUC(300행, 전문가 z 단독) 0.6764 (기준 ≥ 0.6646) -> 참
+  P0 (모두 참) -> 거짓 | T_e 2 | 재현 점검 R5 맞음, D4P·NGP 맞음
+  판정 숫자 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H10/p0.json
+### H10 P0 평가 끝 [0.0분]
+P0 거짓
+### H10 run p0 끝 2026-12-03 06:08:43
+	Command being timed: "bash -c bash analysis_v14/H10_pair_ngram/run_h10.sh p0"
+	User time (seconds): 954.67
+	System time (seconds): 23.92
+	Percent of CPU this job got: 125%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:01.47
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2729780
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 131
+	Minor (reclaiming a frame) page faults: 3722149
+	Voluntary context switches: 3385
+	Involuntary context switches: 38927
+	Swaps: 0
+	File system inputs: 371344
+	File system outputs: 117904
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

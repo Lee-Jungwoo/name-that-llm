@@ -1,0 +1,31 @@
+### 2026-12-03 05:55:44 H10 data gem 시작 (pid 2445585, OMP 2)
+  LOW_FID_BY_MODEL = analysis_v14/AUG_pairs/build_matched_pairs_v14.py 값과 같음 True
+  [gem] gemini-3.7-flash · gemini-3.8-flash: 풀 {'gemini-3.7-flash': 6959, 'gemini-3.8-flash': 27019} -> train 중복 뒤 {'gemini-3.7-flash': 6959, 'gemini-3.8-flash': 27019} -> 제외(저충실도 1038, 누수 1499, glm-5.3 low 0) -> 정제 풀 {'gemini-3.7-flash': 6545, 'gemini-3.8-flash': 24966} (프롬프트 {'gemini-3.7-flash': 5849, 'gemini-3.8-flash': 17870})
+      짝 파일 pair_gemini37_38_matched_clean.parquet: 12,332행 -> glm-5.3 low 제외 뒤 12,332행 (뺀 0) | 정제 풀 밖 603행 {'markbarney/five_models_1k': 603} | 짝 파일 train 중복 0
+      U 32,114행 (gemini-3.7-flash 7,148 / gemini-3.8-flash 24,966), 그중 짝 파일 행 12,332 | 기대 (32114, 7148, 24966, 12332) | colajia 0 | train 정규화 중복 0 | 라벨 두 개뿐 True -> R7(데이터) 맞음
+      H10s 25,755행 {'gemini-3.7-flash': 5797, 'gemini-3.8-flash': 19958} (프롬프트 14563/18204, rng 1) | EM 12,332행 {'gemini-3.7-flash': 6166, 'gemini-3.8-flash': 6166}
+  -> out/v14/H10/data_gem.json, data/gem_U.parquet, data/gem_EM.parquet | 최대 RSS 0.804GB
+### H10 data gem 끝 [0.2분]
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H10_pair_ngram/h10_expert.py data gem"
+	User time (seconds): 14.21
+	System time (seconds): 0.60
+	Percent of CPU this job got: 92%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.10
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 842792
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 127
+	Minor (reclaiming a frame) page faults: 76974
+	Voluntary context switches: 991
+	Involuntary context switches: 1443
+	Swaps: 0
+	File system inputs: 370024
+	File system outputs: 80704
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

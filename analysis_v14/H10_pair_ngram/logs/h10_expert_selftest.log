@@ -1,0 +1,124 @@
+### 2026-12-03 05:17:09 H10 selftest  시작 (pid 2411436, OMP 2)
+== 1. LOW_FID_BY_MODEL = analysis_v14/AUG_pairs/build_matched_pairs_v14.py 값과 같음 True | train 2699행, ids 순서 = oof_v10 [0.0분]
+  피처: v11 노트북 n-gram 셀 9,617자 md5 daffabfd25bac975963bb9d95d5823ae | 꺼낸 부분: VIEWS 앞 1,146자 md5 9c79055559d79d542c96c52448f6c3f6, MultiViewVectorizer 681자 md5 118fa4c8861031e1d46aca029e8af746 (노트북 셀의 부분 문자열 그대로 exec, 같음 True) | VIEWS char (3, 5) 250,000 ×1.0, word (1, 2) 150,000 ×0.7, shape (2, 6) 60,000 ×0.5, func (1, 3) 50,000 ×0.5
+
+== 2. R7 데이터 (네 쌍, 진짜 풀·짝 파일, 설계 3.1절 표) [0.0분]
+  [gem] gemini-3.7-flash · gemini-3.8-flash: 풀 {'gemini-3.7-flash': 6959, 'gemini-3.8-flash': 27019} -> train 중복 뒤 {'gemini-3.7-flash': 6959, 'gemini-3.8-flash': 27019} -> 제외(저충실도 1038, 누수 1499, glm-5.3 low 0) -> 정제 풀 {'gemini-3.7-flash': 6545, 'gemini-3.8-flash': 24966} (프롬프트 {'gemini-3.7-flash': 5849, 'gemini-3.8-flash': 17870})
+      짝 파일 pair_gemini37_38_matched_clean.parquet: 12,332행 -> glm-5.3 low 제외 뒤 12,332행 (뺀 0) | 정제 풀 밖 603행 {'markbarney/five_models_1k': 603} | 짝 파일 train 중복 0
+      U 32,114행 (gemini-3.7-flash 7,148 / gemini-3.8-flash 24,966), 그중 짝 파일 행 12,332 | 기대 (32114, 7148, 24966, 12332) | colajia 0 | train 정규화 중복 0 | 라벨 두 개뿐 True -> R7(데이터) 맞음
+      H10s 25,755행 {'gemini-3.7-flash': 5797, 'gemini-3.8-flash': 19958} (프롬프트 14563/18204, rng 1) | EM 12,332행 {'gemini-3.7-flash': 6166, 'gemini-3.8-flash': 6166}
+  [glm] glm-5.3 · glm-5.3-flash: 풀 {'glm-5.3': 12450, 'glm-5.3-flash': 12745} -> train 중복 뒤 {'glm-5.3': 12450, 'glm-5.3-flash': 12745} -> 제외(저충실도 1014, 누수 1608, glm-5.3 low 1933) -> 정제 풀 {'glm-5.3': 9328, 'glm-5.3-flash': 11463} (프롬프트 {'glm-5.3': 6914, 'glm-5.3-flash': 7752})
+      짝 파일 pair_glm53_flash_matched_clean.parquet: 14,106행 -> glm-5.3 low 제외 뒤 12,883행 (뺀 1,223) | 정제 풀 밖 0행 {} | 짝 파일 train 중복 0
+      U 20,791행 (glm-5.3 9,328 / glm-5.3-flash 11,463), 그중 짝 파일 행 12,883 | 기대 (20791, 9328, 11463, 12883) | colajia 0 | train 정규화 중복 0 | 라벨 두 개뿐 True -> R7(데이터) 맞음
+      H10s 16,637행 {'glm-5.3': 7486, 'glm-5.3-flash': 9151} (프롬프트 7654/9568, rng 1) | EM 12,883행 {'glm-5.3': 5830, 'glm-5.3-flash': 7053}
+  [fg53] claude-fable-5 · glm-5.3: 풀 {'claude-fable-5': 12773, 'glm-5.3': 12450} -> train 중복 뒤 {'claude-fable-5': 12773, 'glm-5.3': 12450} -> 제외(저충실도 551, 누수 1737, glm-5.3 low 1933) -> 정제 풀 {'claude-fable-5': 11781, 'glm-5.3': 9328} (프롬프트 {'claude-fable-5': 9789, 'glm-5.3': 6914})
+      짝 파일 pair_fable_glm53_matched_clean.parquet: 9,100행 -> glm-5.3 low 제외 뒤 7,907행 (뺀 1,193) | 정제 풀 밖 0행 {} | 짝 파일 train 중복 0
+      U 21,109행 (claude-fable-5 11,781 / glm-5.3 9,328), 그중 짝 파일 행 7,907 | 기대 (21109, 11781, 9328, 7907) | colajia 0 | train 정규화 중복 0 | 라벨 두 개뿐 True -> R7(데이터) 맞음
+      H10s 16,833행 {'claude-fable-5': 9398, 'glm-5.3': 7435} (프롬프트 10860/13575, rng 1) | EM 7,907행 {'claude-fable-5': 4550, 'glm-5.3': 3357}
+  [fgfl] claude-fable-5 · glm-5.3-flash: 풀 {'claude-fable-5': 12773, 'glm-5.3-flash': 12745} -> train 중복 뒤 {'claude-fable-5': 12773, 'glm-5.3-flash': 12745} -> 제외(저충실도 559, 누수 1779, glm-5.3 low 0) -> 정제 풀 {'claude-fable-5': 11781, 'glm-5.3-flash': 11463} (프롬프트 {'claude-fable-5': 9789, 'glm-5.3-flash': 7752})
+      짝 파일 pair_fable_glm53flash_matched_clean.parquet: 9,134행 -> glm-5.3 low 제외 뒤 9,134행 (뺀 0) | 정제 풀 밖 0행 {} | 짝 파일 train 중복 0
+      U 23,244행 (claude-fable-5 11,781 / glm-5.3-flash 11,463), 그중 짝 파일 행 9,134 | 기대 (23244, 11781, 11463, 9134) | colajia 0 | train 정규화 중복 0 | 라벨 두 개뿐 True -> R7(데이터) 맞음
+      H10s 18,618행 {'claude-fable-5': 9420, 'glm-5.3-flash': 9198} (프롬프트 10795/13494, rng 1) | EM 9,134행 {'claude-fable-5': 4567, 'glm-5.3-flash': 4567}
+
+== 3. 줄인 경로 (U 쌍당 2,000행, rng 0; gem은 H10s·EM도 2,000행) -> out/v14/H10/selftest [0.5분]
+    [gem U] 어휘 fit 2,000행 (gemini-3.7-flash 467 / gemini-3.8-flash 1,533) -> 피처 171,045, nnz 4,095,070 | 15.7초 | RSS 0.93GB (최대 1.064GB) [0.8분]
+    [gem U] fold 0: 학습 2,240행 (풀 2,000 + train 240), fold 0 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 20 (수렴 True), 1.0초, RSS 0.931GB (최대 1.064GB) [0.8분]
+    [gem U] fold 1: 학습 2,240행 (풀 2,000 + train 240), fold 1 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 28 (수렴 True), 1.4초, RSS 0.931GB (최대 1.064GB) [0.8분]
+    [gem U] fold 2: 학습 2,240행 (풀 2,000 + train 240), fold 2 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 28 (수렴 True), 1.4초, RSS 0.931GB (최대 1.064GB) [0.9분]
+    [gem U] fold 3: 학습 2,240행 (풀 2,000 + train 240), fold 3 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 31 (수렴 True), 1.4초, RSS 0.931GB (최대 1.064GB) [0.9분]
+    [gem U] fold 4: 학습 2,240행 (풀 2,000 + train 240), fold 4 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 30 (수렴 True), 1.5초, RSS 0.931GB (최대 1.064GB) [0.9분]
+    [gem U] 결정성: fold 0을 어휘 fit부터 다시 해 z가 같음 True (최대 절대 차이 0), 어휘 같음 True
+    [gem U] full: 학습 2,300행 (train 300), 반복 25, 1.2초 -> experts/gem_full.joblib [1.3분]
+    [gem U] OOF z 쌍 AUC(정답 쌍 안 300행) 0.6456 | fold별 [0.5789, 0.6356, 0.7544, 0.5889, 0.6611]
+  [gem U] 끝: 43.9초, 최대 RSS 1.064GB -> out/v14/H10/selftest/parts/gem_U.npz [1.3분]
+    [gem S] 어휘 fit 2,000행 (gemini-3.7-flash 458 / gemini-3.8-flash 1,542) -> 피처 173,558, nnz 4,167,026 | 16.0초 | RSS 0.963GB (최대 1.064GB) [1.5분]
+    [gem S] fold 0: 학습 2,240행 (풀 2,000 + train 240), fold 0 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 31 (수렴 True), 1.5초, RSS 0.972GB (최대 1.064GB) [1.6분]
+    [gem S] fold 1: 학습 2,240행 (풀 2,000 + train 240), fold 1 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 20 (수렴 True), 1.1초, RSS 0.972GB (최대 1.064GB) [1.6분]
+    [gem S] fold 2: 학습 2,240행 (풀 2,000 + train 240), fold 2 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 25 (수렴 True), 1.2초, RSS 0.972GB (최대 1.064GB) [1.6분]
+    [gem S] fold 3: 학습 2,240행 (풀 2,000 + train 240), fold 3 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 30 (수렴 True), 1.6초, RSS 0.972GB (최대 1.064GB) [1.6분]
+    [gem S] fold 4: 학습 2,240행 (풀 2,000 + train 240), fold 4 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 21 (수렴 True), 1.1초, RSS 0.972GB (최대 1.064GB) [1.7분]
+    [gem S] 결정성: fold 0을 어휘 fit부터 다시 해 z가 같음 True (최대 절대 차이 0), 어휘 같음 True
+    [gem S] OOF z 쌍 AUC(정답 쌍 안 300행) 0.5772 | fold별 [0.5967, 0.6289, 0.6322, 0.4722, 0.55]
+  [gem S] 끝: 40.1초, 최대 RSS 1.083GB -> out/v14/H10/selftest/parts/gem_S.npz [1.9분]
+    [gem EM] 어휘 fit 2,000행 (gemini-3.7-flash 992 / gemini-3.8-flash 1,008) -> 피처 171,658, nnz 4,214,523 | 16.6초 | RSS 0.991GB (최대 1.083GB) [2.2분]
+    [gem EM] fold 0: 학습 2,240행 (풀 2,000 + train 240), fold 0 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 18 (수렴 True), 1.0초, RSS 0.991GB (최대 1.083GB) [2.2분]
+    [gem EM] fold 1: 학습 2,240행 (풀 2,000 + train 240), fold 1 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 33 (수렴 True), 1.8초, RSS 0.991GB (최대 1.083GB) [2.3분]
+    [gem EM] fold 2: 학습 2,240행 (풀 2,000 + train 240), fold 2 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 38 (수렴 True), 2.1초, RSS 1.001GB (최대 1.083GB) [2.3분]
+    [gem EM] fold 3: 학습 2,240행 (풀 2,000 + train 240), fold 3 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 24 (수렴 True), 1.3초, RSS 1.001GB (최대 1.083GB) [2.3분]
+    [gem EM] fold 4: 학습 2,240행 (풀 2,000 + train 240), fold 4 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 20 (수렴 True), 1.2초, RSS 1.001GB (최대 1.083GB) [2.3분]
+    [gem EM] 결정성: fold 0을 어휘 fit부터 다시 해 z가 같음 True (최대 절대 차이 0), 어휘 같음 True
+    [gem EM] OOF z 쌍 AUC(정답 쌍 안 300행) 0.6423 | fold별 [0.6589, 0.5978, 0.6633, 0.6267, 0.6411]
+  [gem EM] 끝: 41.6초, 최대 RSS 1.117GB -> out/v14/H10/selftest/parts/gem_EM.npz [2.6분]
+  [gem] 최종 OOF -> out/v14/H10/selftest/ntl_pairng_v14h10_gem_oof.npz (키 ['z', 'z_em', 'zs'])
+  gem full joblib 다시 읽어 train z 재계산 = 저장 값 True (커널 경로 점검)
+    [glm U] 어휘 fit 2,000행 (glm-5.3 877 / glm-5.3-flash 1,123) -> 피처 191,158, nnz 4,271,986 | 17.6초 | RSS 0.958GB (최대 1.117GB) [3.1분]
+    [glm U] fold 0: 학습 2,240행 (풀 2,000 + train 240), fold 0 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 17 (수렴 True), 1.1초, RSS 0.958GB (최대 1.117GB) [3.1분]
+    [glm U] fold 1: 학습 2,240행 (풀 2,000 + train 240), fold 1 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 15 (수렴 True), 1.0초, RSS 0.958GB (최대 1.117GB) [3.1분]
+    [glm U] fold 2: 학습 2,240행 (풀 2,000 + train 240), fold 2 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 16 (수렴 True), 1.1초, RSS 0.958GB (최대 1.117GB) [3.2분]
+    [glm U] fold 3: 학습 2,240행 (풀 2,000 + train 240), fold 3 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 15 (수렴 True), 1.0초, RSS 0.958GB (최대 1.117GB) [3.2분]
+    [glm U] fold 4: 학습 2,240행 (풀 2,000 + train 240), fold 4 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 10 (수렴 True), 0.7초, RSS 0.958GB (최대 1.117GB) [3.2분]
+    [glm U] full: 학습 2,300행 (train 300), 반복 16, 1.0초 -> experts/glm_full.joblib [3.3분]
+    [glm U] OOF z 쌍 AUC(정답 쌍 안 300행) 0.5151 | fold별 [0.6156, 0.4411, 0.6344, 0.4022, 0.4833]
+  [glm U] 끝: 27.2초, 최대 RSS 1.117GB -> out/v14/H10/selftest/parts/glm_U.npz [3.3분]
+  [glm] 최종 OOF 미작성: 없는 변형 ['S']
+    [fg53 U] 어휘 fit 2,000행 (claude-fable-5 1,082 / glm-5.3 918) -> 피처 188,041, nnz 4,259,367 | 17.2초 | RSS 0.954GB (최대 1.117GB) [3.6분]
+    [fg53 U] fold 0: 학습 2,239행 (풀 2,000 + train 239), fold 0 지문 0개, 라벨별 가중치 합 [2434.0, 2434.0], 반복 18 (수렴 True), 1.7초, RSS 0.964GB (최대 1.117GB) [3.6분]
+    [fg53 U] fold 1: 학습 2,239행 (풀 2,000 + train 239), fold 1 지문 0개, 라벨별 가중치 합 [2434.0, 2434.0], 반복 29 (수렴 True), 1.8초, RSS 0.964GB (최대 1.117GB) [3.6분]
+    [fg53 U] fold 2: 학습 2,239행 (풀 2,000 + train 239), fold 2 지문 0개, 라벨별 가중치 합 [2434.0, 2434.0], 반복 31 (수렴 True), 1.9초, RSS 0.964GB (최대 1.117GB) [3.6분]
+    [fg53 U] fold 3: 학습 2,240행 (풀 2,000 + train 240), fold 3 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 26 (수렴 True), 1.6초, RSS 0.964GB (최대 1.117GB) [3.7분]
+    [fg53 U] fold 4: 학습 2,239행 (풀 2,000 + train 239), fold 4 지문 0개, 라벨별 가중치 합 [2434.0, 2434.0], 반복 22 (수렴 True), 1.4초, RSS 0.964GB (최대 1.117GB) [3.7분]
+    [fg53 U] full: 학습 2,299행 (train 299), 반복 18, 1.2초 -> experts/fg53_full.joblib [3.8분]
+    [fg53 U] OOF z 쌍 AUC(정답 쌍 안 299행) 0.6093 | fold별 [0.6289, 0.6344, 0.6, 0.6207, 0.5633]
+  [fg53 U] 끝: 30.5초, 최대 RSS 1.117GB -> out/v14/H10/selftest/parts/fg53_U.npz [3.8분]
+  [fg53] 최종 OOF 미작성: 없는 변형 ['S']
+    [fgfl U] 어휘 fit 2,000행 (claude-fable-5 984 / glm-5.3-flash 1,016) -> 피처 192,750, nnz 4,321,007 | 17.5초 | RSS 1.0GB (최대 1.117GB) [4.1분]
+    [fgfl U] fold 0: 학습 2,239행 (풀 2,000 + train 239), fold 0 지문 0개, 라벨별 가중치 합 [2434.0, 2434.0], 반복 35 (수렴 True), 1.9초, RSS 1.011GB (최대 1.117GB) [4.1분]
+    [fgfl U] fold 1: 학습 2,239행 (풀 2,000 + train 239), fold 1 지문 0개, 라벨별 가중치 합 [2434.0, 2434.0], 반복 19 (수렴 True), 1.1초, RSS 1.011GB (최대 1.117GB) [4.1분]
+    [fgfl U] fold 2: 학습 2,239행 (풀 2,000 + train 239), fold 2 지문 0개, 라벨별 가중치 합 [2434.0, 2434.0], 반복 26 (수렴 True), 1.5초, RSS 1.011GB (최대 1.117GB) [4.1분]
+    [fgfl U] fold 3: 학습 2,240행 (풀 2,000 + train 240), fold 3 지문 0개, 라벨별 가중치 합 [2440.0, 2440.0], 반복 28 (수렴 True), 1.7초, RSS 1.011GB (최대 1.117GB) [4.2분]
+    [fgfl U] fold 4: 학습 2,239행 (풀 2,000 + train 239), fold 4 지문 0개, 라벨별 가중치 합 [2434.0, 2434.0], 반복 27 (수렴 True), 2.1초, RSS 1.011GB (최대 1.117GB) [4.2분]
+    [fgfl U] full: 학습 2,299행 (train 299), 반복 15, 1.0초 -> experts/fgfl_full.joblib [4.3분]
+    [fgfl U] OOF z 쌍 AUC(정답 쌍 안 299행) 0.5741 | fold별 [0.53, 0.5578, 0.5656, 0.5782, 0.6133]
+  [fgfl U] 끝: 30.5초, 최대 RSS 1.117GB -> out/v14/H10/selftest/parts/fgfl_U.npz [4.3분]
+  [fgfl] 최종 OOF 미작성: 없는 변형 ['S']
+
+== 4. 실측: gem 진짜 U 32,114행 어휘 fit + fold 0 LR 한 번 (P0 est_mem_gb·시간 추정용) [4.3분]
+  어휘 fit + train transform 124초 (피처 443,247, nnz 68,173,846) | RSS 1.571GB (최대 2.481GB) | LR fold 0 54초, 반복 86 | 최대 RSS 2.851GB
+  P0 추정 (추정): 시간 약 21분 이하 (어휘 3번 + LR 16번), 최대 메모리 약 2.9GB
+
+== 판정 (selftest) [7.2분]
+  low_fid_same: 맞음
+  R7_data_gem: 맞음
+  R7_data_glm: 맞음
+  R7_data_fg53: 맞음
+  R7_data_fgfl: 맞음
+  assemble_gem: 맞음
+  determinism: 맞음
+  fold_exclusion: 맞음
+  joblib_gem: 맞음
+  converged: 맞음
+  joblib_reload: 맞음
+### H10 selftest 끝 [7.2분]
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H10_pair_ngram/h10_expert.py selftest"
+	User time (seconds): 519.78
+	System time (seconds): 17.75
+	Percent of CPU this job got: 123%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:16.67
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2989220
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 2266947
+	Voluntary context switches: 616
+	Involuntary context switches: 44240
+	Swaps: 0
+	File system inputs: 75128
+	File system outputs: 60968
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

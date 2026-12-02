@@ -1,0 +1,61 @@
+== 0. 입력 | V11 게이트 뒤 BA 0.6420, SK BA 0.6446 (기대 0.6420 / 0.6446)
+  gem 전문가: out/v14/H10/selftest/ntl_pairng_v14h10_gem_oof.npz | 쌍 [np.str_('gemini-3.7-flash'), np.str_('gemini-3.8-flash')] | 키 ['fold', 'ids', 'pair', 'y', 'z', 'z_em', 'zs'] | ids·y·fold 기준과 같음 {'ids': True, 'y': True, 'fold': True} | 수정 시각 2026-12-03 05:19:47
+
+== 1. 재현 점검 R5 (gem A / S 행 수, V11 쌍 안 정확도(S), 쌍 AUC(정답 쌍 안 300행)) (226, 215, 0.6465, 0.6913) (기대 (226, 215, 0.6465, 0.6913)) -> 맞음
+  fold별 S 행 수 45 42 42 41 45
+  대조 D4P(v4 4B) gem: T 2 | 섞은 쌍 안 정확도(S) / 섞은 쌍 AUC / gem만 SK (0.6698, 0.6936, 0.6461) (기대 (0.6698, 0.6936, 0.6461)) -> 맞음
+  대조 NGP(v11 n-gram v8) gem: T 1 | 섞은 쌍 안 정확도(S) / 섞은 쌍 AUC / gem만 SK (0.6233, 0.686, 0.6435) (기대 (0.6233, 0.686, 0.6435)) -> 맞음
+
+== 2. gem 전문가 (β = 0.5, 섞은 d′ = (1 − β)·(G_a − G_b) + β·z/T_e)
+  [H10 (U, 판정)] T_e 3 | 섞은 쌍 안 정확도(S 215행) 0.6651 (143행) | 섞은 쌍 AUC(300행) 0.6998 | z 단독 쌍 AUC(300행) 0.6456 | z 단독 쌍 안 정확도(S) 0.6140 | z 단독 쌍 AUC(S) 0.6510
+      Spearman(z, v11 n-gram a − b)(300행) 0.4318 | Spearman(z, G_a − G_b)(300행) 0.3940
+      gem만 재분배: 게이트 뒤 BA 0.6435 (V11 0.6420), SK BA 0.6461 (V11 0.6446, D4P gem만 0.6461, NGP gem만 0.6435) | S에서 SK 고침 10 / 망침 6
+      fold별 (섞은 쌍 안 정확도 / 섞은 쌍 AUC / z 단독 쌍 AUC): f0 0.6000 / 0.6056 / 0.5789 | f1 0.7381 / 0.7456 / 0.6356 | f2 0.7619 / 0.7200 / 0.7544 | f3 0.5854 / 0.6711 / 0.5889 | f4 0.6444 / 0.7256 / 0.6611
+  [H10s (U 프롬프트 80%)] T_e 3 | 섞은 쌍 안 정확도(S 215행) 0.6372 (137행) | 섞은 쌍 AUC(300행) 0.6788 | z 단독 쌍 AUC(300행) 0.5772 | z 단독 쌍 안 정확도(S) 0.5488 | z 단독 쌍 AUC(S) 0.5562
+      Spearman(z, v11 n-gram a − b)(300행) 0.4436 | Spearman(z, G_a − G_b)(300행) 0.4979
+      gem만 재분배: 게이트 뒤 BA 0.6413 (V11 0.6420), SK BA 0.6438 (V11 0.6446, D4P gem만 0.6461, NGP gem만 0.6435) | S에서 SK 고침 9 / 망침 11
+      fold별 (섞은 쌍 안 정확도 / 섞은 쌍 AUC / z 단독 쌍 AUC): f0 0.5778 / 0.6044 / 0.5967 | f1 0.7381 / 0.7433 / 0.6289 | f2 0.6905 / 0.7044 / 0.6322 | f3 0.5854 / 0.6311 / 0.4722 | f4 0.6000 / 0.6922 / 0.5500
+  [EM (짝 파일만, 진단)] T_e 1.5 | 섞은 쌍 안 정확도(S 215행) 0.6465 (139행) | 섞은 쌍 AUC(300행) 0.7052 | z 단독 쌍 AUC(300행) 0.6423 | z 단독 쌍 안 정확도(S) 0.5628 | z 단독 쌍 AUC(S) 0.6221
+      Spearman(z, v11 n-gram a − b)(300행) 0.4637 | Spearman(z, G_a − G_b)(300행) 0.4025
+      gem만 재분배: 게이트 뒤 BA 0.6420 (V11 0.6420), SK BA 0.6446 (V11 0.6446, D4P gem만 0.6461, NGP gem만 0.6435) | S에서 SK 고침 14 / 망침 14
+      fold별 (섞은 쌍 안 정확도 / 섞은 쌍 AUC / z 단독 쌍 AUC): f0 0.6222 / 0.6556 / 0.6589 | f1 0.6429 / 0.7356 / 0.5978 | f2 0.7619 / 0.7278 / 0.6633 | f3 0.5854 / 0.6822 / 0.6267 | f4 0.6222 / 0.7144 / 0.6411
+  참고: V11 fold별 쌍 안 정확도(S) / 쌍 AUC: f0 0.5556 / 0.5933 | f1 0.7619 / 0.7756 | f2 0.6905 / 0.7000 | f3 0.5854 / 0.6878 | f4 0.6444 / 0.7178
+  참고: v11 n-gram v8 단독 쌍 안 정확도(S) 0.6186, 쌍 AUC(300행) 0.6446 (설계 2.2절 0.6186 / 0.6446)
+
+== 3. 학습 기록 (times.json)
+  환경 {'sklearn': '1.9.1', 'numpy': '2.5.5', 'python': '3.12.3', 'omp': '2'}
+  gem U: 행 2,000, 피처 171,045, 어휘 fit + train transform 15.7초 | LR fold별 초 [1.0, 1.4, 1.4, 1.4, 1.5], 반복 [20, 28, 28, 31, 30], 수렴 True, fold k 지문 [0, 0, 0, 0, 0] | full 1.2초, 반복 25 | 변형 전체 43.9초, 최대 RSS 1.064GB
+  gem S: 행 2,000, 피처 173,558, 어휘 fit + train transform 16.0초 | LR fold별 초 [1.5, 1.1, 1.2, 1.6, 1.1], 반복 [31, 20, 25, 30, 21], 수렴 True, fold k 지문 [0, 0, 0, 0, 0] | 변형 전체 40.1초, 최대 RSS 1.083GB
+  gem EM: 행 2,000, 피처 171,658, 어휘 fit + train transform 16.6초 | LR fold별 초 [1.0, 1.8, 2.1, 1.3, 1.2], 반복 [18, 33, 38, 24, 20], 수렴 True, fold k 지문 [0, 0, 0, 0, 0] | 변형 전체 41.6초, 최대 RSS 1.117GB
+
+== 판정 입력 (design 4.3절, 실행 전 고정. 판정은 S2)
+  P0-1 gem S 215행 쌍 안 정확도(섞은 d′) 0.6651 (143행) (기준 ≥ 0.6765 = 146행 이상) -> 거짓
+  P0-2 gem 쌍 AUC(정답 쌍 안 300행, 섞은 d′) 0.6998 (기준 ≥ 0.7013) -> 거짓
+  P0-3 gem 쌍 AUC(300행, 전문가 z 단독) 0.6456 (기준 ≥ 0.6646) -> 거짓
+  P0 (모두 참) -> 거짓 | T_e 3 | 재현 점검 R5 맞음, D4P·NGP 맞음
+  판정 숫자 저장: out/v14/H10/selftest/p0_path.json
+### H10 P0 평가 끝 [0.0분]
+P0 거짓
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H10_pair_ngram/p0_eval.py --z out/v14/H10/selftest/ntl_pairng_v14h10_gem_oof.npz --times out/v14/H10/selftest/times.json --json out/v14/H10/selftest/p0_path.json"
+	User time (seconds): 4.59
+	System time (seconds): 0.18
+	Percent of CPU this job got: 144%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 184872
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 32507
+	Voluntary context switches: 6
+	Involuntary context switches: 117
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
