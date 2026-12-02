@@ -1,0 +1,488 @@
+===== expq v14_h2_smoke 시작 2026-12-02 19:22:37 =====
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 166.78it/s]
+작은 CANINE /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/tiny_canine: ['config.json', 'model.safetensors', 'tokenizer_config.json'] | 작은 풀 720행
+[점검] 맞음: U 탐침 규칙 {'oom': False, 'peak_gib': 13.9} -> (16, 1) (기대 (16, 1))
+[점검] 맞음: U 탐침 규칙 {'oom': False, 'peak_gib': 14.0} -> (16, 1) (기대 (16, 1))
+[점검] 맞음: U 탐침 규칙 {'oom': False, 'peak_gib': 14.01} -> (8, 2) (기대 (8, 2))
+[점검] 맞음: U 탐침 규칙 {'oom': True, 'peak_gib': None} -> (8, 2) (기대 (8, 2))
+[점검] 맞음: U 탐침 규칙 {'oom': False, 'peak_gib': None} -> (16, 1) (기대 (16, 1))
+
+######## A (P0, 진짜 Open Pool, 표본 확인): p0.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_pool_mode": "sample", "deb_pool_per_label": 2500, "deb_file_tag": "v14h2p0", "deb_fold_subset": [0], "deb_save_folds": false, "deb_skip_full": true, "deb_stage1_budget_h": 0.01, "deb_stage2_budget_h": 0.5, "deb_stage1_ckpt_min": 0, "h2_run": "P0", "h2_stage1_max_h": 1000.0, "force_lora": true, "deb_val_points": [4, 2], "deb_stage2_epochs": 1, "h2_probe_steps": 8, "h2_probe_skip": 2, "h2_expect_config": {"model_type": "canine", "hidden_size": 32, "downsampling_rate": 4}, "h2_require_stage1_done": false, "h2_probe_fake": {"peak": {"16x1": 15.0, "8x2": 9.0}, "nonfinite": ["auto"]}}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다.
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.001 / 평균 1.000
+DeBERTa Stage 1 데이터 (sample): 44,984행 | 라벨별 최소 2,496 / 최대 2,500
+SAMPLE_CHECK rows 44984 | 라벨별 최소 2496 / 최대 2500 | v12-H6 표본 44984행 | md5 순서까지 같음 True | 집합 같음 True | 라벨 같음 True | 가중치 최소 0.9996 / 최대 1.0012
+CANINE 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/tiny_canine, 실행=True
+T2 백본 config: model_type canine / hidden_size 32 / downsampling_rate 4 / 층 2 / 기대 {'model_type': 'canine', 'hidden_size': 32, 'downsampling_rate': 4}
+CANINE: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/tiny_canine | 파라미터 1,097,458개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T5 train: 2,699개 중 2048자(특수 문자 포함)를 넘어 잘리는 지문 0개 (0.0000%) | 문자 수 중앙값 670, 99% 1669, 최대 1900
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다.
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.001 / 평균 1.000
+DeBERTa Stage 1 데이터 (sample): 44,984행 | 라벨별 최소 2,496 / 최대 2,500
+T3 Stage 1 행 44,984개 (sample) | 라벨별 최소 2,496 / 최대 2,500 | gpt-5.5 2500, gpt-5.6-luna 2496, gpt-5.6-sol 2500, gpt-5.6-terra 2496, gpt-6-astra 2500, gemini-3.1-pro-preview 2500, gemini-3.6-flash 2500, gemini-3.7-flash 2500, gemini-3.8-flash 2499, claude-fable-5 2497, claude-opus-4-6 2500, claude-opus-4-8 2500, claude-opus-5 2500, claude-sonnet-5 2496, qwen3.8-max 2500, glm-5.3 2500, glm-5.3-flash 2500, kimi-k3 2500
+T5 Stage 1 풀(sample): 44,984개 중 2048자(특수 문자 포함)를 넘어 잘리는 지문 1개 (0.0022%) | 문자 수 중앙값 666, 99% 1645, 최대 2073
+CANINE 입력 확인: numpy 변환 = CanineTokenizer 출력 (72개 중 다른 것 0개, 가장 긴 입력 2048개)
+[probe] auto 16x1 2048자 입력 3번 학습: OOM False, 최대 메모리 15.0GiB (가짜 값)
+[probe] auto 8x2 2048자 입력 3번 학습: OOM False, 최대 메모리 9.0GiB (가짜 값)
+[probe] auto 고른 설정 8 x 2 | 실제 배치 8스텝(앞 2스텝 제외) 0.405초/스텝 | 비정상 손실 16개 | 최대 메모리 NoneGiB | Stage 1 2812스텝 예상 0.32시간
+[probe] fp16 점검: 비정상 손실이 있어 fp32로 바꿔 탐침을 다시 합니다.
+[probe] fp32 16x1 2048자 입력 3번 학습: OOM False, 최대 메모리 15.0GiB (가짜 값)
+[probe] fp32 8x2 2048자 입력 3번 학습: OOM False, 최대 메모리 9.0GiB (가짜 값)
+[probe] fp32 고른 설정 8 x 2 | 실제 배치 8스텝(앞 2스텝 제외) 0.745초/스텝 | 비정상 손실 0개 | 최대 메모리 NoneGiB | Stage 1 2812스텝 예상 0.58시간
+[probe] 결과 -> /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/work_A/probe.json: 8x2, deb_amp fp32, 0.745초/스텝
+[deb-stage1] 행 44,984개 | 스텝 2812 (epoch 1, 실효 배치 16) | warmup 281 | 최대 lr 본체 3e-05 / 헤드 0.0006 | 배치 seed 42(+epoch)
+[deb-stage1] val 0/2812: loss 2.9429, BA 0.0537 (train loss 0.000) | 0.1분
+[deb-stage1] 시간 예산 도달, 29/2812 스텝에서 중단
+T4 Stage 1 스텝 29/2812 (행 44,984 ÷ 16 올림 = 2812) | 비정상 손실로 건너뜀 0회 (0.0000%) | fp16 overflow 0회 | 예산·NTL_STOP_AT 미완료 True
+CANINE Stage 1 fold 0 BA: 0.0574 | 2.7분
+[deb-stage2-fold0] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 42(+epoch)
+[deb-stage2-fold0] val 0/135: loss 2.9400, BA 0.0574 (train loss 0.000) | 0.1분
+[deb-stage2-fold0] 13/135 loss 3.013 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 26/135 loss 2.975 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 39/135 loss 2.951 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 52/135 loss 2.931 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 65/135 loss 2.920 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 67/135: loss 2.9021, BA 0.0556 (train loss 2.919) | 1.5분
+[deb-stage2-fold0] 78/135 loss 2.915 | 1.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 91/135 loss 2.910 | 1.9분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 104/135 loss 2.907 | 2.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 117/135 loss 2.907 | 2.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 130/135 loss 2.906 | 2.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 134/135: loss 2.8988, BA 0.0537 (train loss 2.908) | 2.9분
+[deb-stage2-fold0] val 135/135: loss 2.8988, BA 0.0537 (train loss 2.908) | 3.0분
+[deb-stage2-fold0] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 3.0분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/work_A/ntl_canine_v14h2p0_oof_fold0.npz
+fold 0: CANINE BA 0.0537 | 5.9분
+deb_fold_subset=[0]: fold OOF 조각만 저장하고 전체 학습 모델을 건너뜁니다.
+테스트 로짓: 없음 (deb_skip_full)
+CANINE fold 0 BA (540행): 0.0537 | 5.9분
+시간 기록: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/work_A/ntl_canine_v14h2p0_times.json {"tag": "v14h2p0", "run": "P0", "stage1_and_prep_min": 1.94, "stage2_min": 3.17, "total_min": 5.11, "notebook_min": 5.91, "gpu_peak_gib": null, "batch": [8, 2], "deb_amp": "fp32"}
+== H2 P0 DONE == 5.9분
+######## A (P0, 진짜 Open Pool, 표본 확인) 끝: 종료 코드 0, 359초
+[점검] 맞음: A 끝까지 실행, 끝 표시 줄 (종료 코드 0)
+[점검] 맞음: A 표본 풀 44,984행 = v12-H6 Stage 1 표본 (md5 순서·라벨까지) (SAMPLE_CHECK rows 44984 | 라벨별 최소 2496 / 최대 2500 | v12-H6 표본 44984행 | md5 순서까지 같음 True | 집합 같음 True | 라벨 같음 True)
+[점검] 맞음: A 라벨별 약 2,500 (('2496', '2500'))
+[점검] 맞음: A T3 줄 (T3 Stage 1 행 44,984개 (sample) | 라벨별 최소 2,496 / 최대 2,500)
+[점검] 틀림: A T1 줄 True
+[점검] 맞음: A T2 줄 (작은 config)
+[점검] 맞음: A T5 줄 2개 (train, Stage 1 풀)
+[점검] 맞음: A numpy 입력 = CanineTokenizer 출력
+A probe.json: {"device": "cpu", "gpu": null, "n_rows": 44984, "longest_chars": 2048, "longest_pool_chars": 2048, "max_gib": 14.0, "chosen": "8x2", "batch_size": 8, "grad_accum": 2, "deb_amp": "fp32", "s_per_step": 0.745, "stage1_steps": 2812, "est_stage1_h": 0.582}
+  try: {"amp": "auto", "memory": [{"batch": "16x1", "amp": "auto", "oom": false, "peak_gib": 15.0, "fake": true}, {"batch": "8x2", "amp": "auto", "oom": false, "peak_gib": 9.0, "fake": true}], "chosen": "8x2", "batch_size": 8, "grad_accum": 2, "speed_steps": 8, "speed_skip": 2, "s_per_step": 0.4052, "nonfinite": 16, "peak_gib_speed": null, "stage1_steps": 2812, "est_stage1_h": 0.317}
+  try: {"amp": "fp32", "memory": [{"batch": "16x1", "amp": "fp32", "oom": false, "peak_gib": 15.0, "fake": true}, {"batch": "8x2", "amp": "fp32", "oom": false, "peak_gib": 9.0, "fake": true}], "chosen": "8x2", "batch_size": 8, "grad_accum": 2, "speed_steps": 8, "speed_skip": 2, "s_per_step": 0.745, "nonfinite": 0, "peak_gib_speed": null, "stage1_steps": 2812, "est_stage1_h": 0.582}
+[점검] 맞음: A fp16 점검: auto에서 비정상 손실 → fp32로 다시
+[점검] 맞음: A 탐침: 가짜 16 x 1 = 15.0GiB → 8 x 2
+[점검] 맞음: A 탐침 스텝 2812, 가장 긴 입력 2048
+[점검] 맞음: A Stage 1 줄 (44,984행, 2,812스텝, warmup 281, lr 3e-5 / 6e-4, seed 42)
+[점검] 맞음: A T4 줄 (점검이라 예산으로 멈춤)
+[점검] 맞음: A Stage 2 fold 0 줄 (2,159행, lr 2e-5, seed 42)
+[점검] 맞음: A fold 0만, 전체 학습 없음
+[점검] 틀림: A fold 0 OOF 조각 키 ['ids', 'idx', 'oof', 'y'], 모양 (540, 18), idx = Kaggle fold 0
+[점검] 맞음: A Stage 1 곡선 줄 1개 (fold 0)
+[점검] 맞음: A times.json [8, 2] fp32
+[점검] 맞음: A 전체 OOF·전체 모델 없음
+
+######## B (본 학습, 시간 멈춤): main.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_pool_mode": "full", "deb_file_tag": "v14h2", "deb_save_folds": true, "h2_run": "MAIN", "force_lora": true, "deb_val_points": [4, 2], "deb_stage2_epochs": 1, "h2_probe_steps": 8, "h2_probe_skip": 2, "h2_expect_config": {"model_type": "canine", "hidden_size": 32, "downsampling_rate": 4}, "h2_stage1_max_h": 1e-09}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+CANINE 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/tiny_canine, 실행=True
+T2 백본 config: model_type canine / hidden_size 32 / downsampling_rate 4 / 층 2 / 기대 {'model_type': 'canine', 'hidden_size': 32, 'downsampling_rate': 4}
+CANINE: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/tiny_canine | 파라미터 1,097,458개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T5 train: 2,699개 중 2048자(특수 문자 포함)를 넘어 잘리는 지문 0개 (0.0000%) | 문자 수 중앙값 670, 99% 1669, 최대 1900
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.000 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 720행 | 라벨별 최소 40 / 최대 40
+T3 Stage 1 행 720개 (full) | 라벨별 최소 40 / 최대 40 | gpt-5.5 40, gpt-5.6-luna 40, gpt-5.6-sol 40, gpt-5.6-terra 40, gpt-6-astra 40, gemini-3.1-pro-preview 40, gemini-3.6-flash 40, gemini-3.7-flash 40, gemini-3.8-flash 40, claude-fable-5 40, claude-opus-4-6 40, claude-opus-4-8 40, claude-opus-5 40, claude-sonnet-5 40, qwen3.8-max 40, glm-5.3 40, glm-5.3-flash 40, kimi-k3 40
+T5 Stage 1 풀(full): 720개 중 2048자(특수 문자 포함)를 넘어 잘리는 지문 0개 (0.0000%) | 문자 수 중앙값 691, 99% 1613, 최대 1883
+CANINE 입력 확인: numpy 변환 = CanineTokenizer 출력 (72개 중 다른 것 0개, 가장 긴 입력 1885개)
+[probe] auto 16x1 2048자 입력 3번 학습: OOM False, 최대 메모리 NoneGiB
+[probe] auto 고른 설정 16 x 1 | 실제 배치 8스텝(앞 2스텝 제외) 1.030초/스텝 | 비정상 손실 0개 | 최대 메모리 NoneGiB | Stage 1 45스텝 예상 0.01시간
+[probe] 결과 -> /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/work_B/probe.json: 16x1, deb_amp auto, 1.0304초/스텝
+== H2 FAIL == 시간 멈춤: 예상 Stage 1 시간 0.01시간 > 1e-09시간 (1.0304초/스텝 x 45스텝)
+SystemExit (cell 8): 시간 멈춤: 예상 Stage 1 시간 0.01시간 > 1e-09시간 (1.0304초/스텝 x 45스텝)
+######## B (본 학습, 시간 멈춤) 끝: 종료 코드 3, 68초
+[점검] 맞음: B 시간 멈춤 → 실패 표시, 학습 안 함 (종료 코드 3)
+
+######## C1 (본 학습, 즉시 멈춤): main.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_pool_mode": "full", "deb_file_tag": "v14h2", "deb_save_folds": true, "h2_run": "MAIN", "force_lora": true, "deb_val_points": [4, 2], "deb_stage2_epochs": 1, "h2_probe_steps": 8, "h2_probe_skip": 2, "h2_expect_config": {"model_type": "canine", "hidden_size": 32, "downsampling_rate": 4}} | NTL_STOP_AT 1
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+CANINE 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/tiny_canine, 실행=True
+T2 백본 config: model_type canine / hidden_size 32 / downsampling_rate 4 / 층 2 / 기대 {'model_type': 'canine', 'hidden_size': 32, 'downsampling_rate': 4}
+CANINE: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/tiny_canine | 파라미터 1,097,458개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T5 train: 2,699개 중 2048자(특수 문자 포함)를 넘어 잘리는 지문 0개 (0.0000%) | 문자 수 중앙값 670, 99% 1669, 최대 1900
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.000 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 720행 | 라벨별 최소 40 / 최대 40
+T3 Stage 1 행 720개 (full) | 라벨별 최소 40 / 최대 40 | gpt-5.5 40, gpt-5.6-luna 40, gpt-5.6-sol 40, gpt-5.6-terra 40, gpt-6-astra 40, gemini-3.1-pro-preview 40, gemini-3.6-flash 40, gemini-3.7-flash 40, gemini-3.8-flash 40, claude-fable-5 40, claude-opus-4-6 40, claude-opus-4-8 40, claude-opus-5 40, claude-sonnet-5 40, qwen3.8-max 40, glm-5.3 40, glm-5.3-flash 40, kimi-k3 40
+T5 Stage 1 풀(full): 720개 중 2048자(특수 문자 포함)를 넘어 잘리는 지문 0개 (0.0000%) | 문자 수 중앙값 691, 99% 1613, 최대 1883
+CANINE 입력 확인: numpy 변환 = CanineTokenizer 출력 (72개 중 다른 것 0개, 가장 긴 입력 1885개)
+[probe] auto 16x1 2048자 입력 3번 학습: OOM False, 최대 메모리 NoneGiB
+[probe] auto 고른 설정 16 x 1 | 실제 배치 8스텝(앞 2스텝 제외) 1.068초/스텝 | 비정상 손실 0개 | 최대 메모리 NoneGiB | Stage 1 45스텝 예상 0.01시간
+[probe] 결과 -> /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/work_C/probe.json: 16x1, deb_amp auto, 1.0682초/스텝
+[deb-stage1] 행 720개 | 스텝 45 (epoch 1, 실효 배치 16) | warmup 4 | 최대 lr 본체 3e-05 / 헤드 0.0006 | 배치 seed 42(+epoch)
+[deb-stage1] val 0/45: loss 2.9880, BA 0.0574 (train loss 0.000) | 0.2분
+[deb-stage1] NTL_STOP_AT 도달: 0/45 스텝에서 체크포인트를 저장하고 멈춤 | 0.2분
+T4 Stage 1 스텝 0/45 (행 720 ÷ 16 올림 = 45) | 비정상 손실로 건너뜀 0회 (0.0000%) | fp16 overflow 0회 | 예산·NTL_STOP_AT 미완료 True
+== H2 FAIL == CANINE Stage 1이 끝나지 않았습니다. 체크포인트(ntl_canine_v14h2_stage1_ckpt.pt)에서 이어 하세요.
+SystemExit (cell 8): CANINE Stage 1이 끝나지 않았습니다. 체크포인트(ntl_canine_v14h2_stage1_ckpt.pt)에서 이어 하세요.
+######## C1 (본 학습, 즉시 멈춤) 끝: 종료 코드 3, 76초
+[점검] 맞음: C1 체크포인트 저장 후 멈춤, 실패 표시
+[점검] 맞음: C1 탐침 (CPU, 가짜 값 없음) 16x1 auto
+[점검] 맞음: C1 T3 작은 풀 720행 (full)
+
+######## C2 (본 학습, 이어 하기): main.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_pool_mode": "full", "deb_file_tag": "v14h2", "deb_save_folds": true, "h2_run": "MAIN", "force_lora": true, "deb_val_points": [4, 2], "deb_stage2_epochs": 1, "h2_probe_steps": 8, "h2_probe_skip": 2, "h2_expect_config": {"model_type": "canine", "hidden_size": 32, "downsampling_rate": 4}}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+CANINE 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/tiny_canine, 실행=True
+T2 백본 config: model_type canine / hidden_size 32 / downsampling_rate 4 / 층 2 / 기대 {'model_type': 'canine', 'hidden_size': 32, 'downsampling_rate': 4}
+CANINE: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/tiny_canine | 파라미터 1,097,458개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T5 train: 2,699개 중 2048자(특수 문자 포함)를 넘어 잘리는 지문 0개 (0.0000%) | 문자 수 중앙값 670, 99% 1669, 최대 1900
+[probe] 앞 실행의 탐침 결과를 씁니다: 16x1, deb_amp auto, 1.0682초/스텝
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.000 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 720행 | 라벨별 최소 40 / 최대 40
+T3 Stage 1 행 720개 (full) | 라벨별 최소 40 / 최대 40 | gpt-5.5 40, gpt-5.6-luna 40, gpt-5.6-sol 40, gpt-5.6-terra 40, gpt-6-astra 40, gemini-3.1-pro-preview 40, gemini-3.6-flash 40, gemini-3.7-flash 40, gemini-3.8-flash 40, claude-fable-5 40, claude-opus-4-6 40, claude-opus-4-8 40, claude-opus-5 40, claude-sonnet-5 40, qwen3.8-max 40, glm-5.3 40, glm-5.3-flash 40, kimi-k3 40
+T5 Stage 1 풀(full): 720개 중 2048자(특수 문자 포함)를 넘어 잘리는 지문 0개 (0.0000%) | 문자 수 중앙값 691, 99% 1613, 최대 1883
+CANINE 입력 확인: numpy 변환 = CanineTokenizer 출력 (72개 중 다른 것 0개, 가장 긴 입력 1885개)
+[deb-stage1] 행 720개 | 스텝 45 (epoch 1, 실효 배치 16) | warmup 4 | 최대 lr 본체 3e-05 / 헤드 0.0006 | 배치 seed 42(+epoch)
+[deb-stage1] 체크포인트에서 이어 하기: 0/45 스텝 (epoch 0, 마이크로 배치 0부터), loss 0.000
+[deb-stage1] val 0/45: loss 2.9880, BA 0.0574 (train loss 0.000) | 0.2분
+[deb-stage1] 1/45 loss 2.973 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 2/45 loss 2.968 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 3/45 loss 2.967 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 4/45 loss 2.967 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 5/45 loss 2.967 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 6/45 loss 2.968 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 7/45 loss 2.969 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 8/45 loss 2.970 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 9/45 loss 2.971 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 10/45 loss 2.967 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 11/45 loss 2.966 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 11/45: loss 2.9621, BA 0.0574 (train loss 2.966) | 0.6분
+[deb-stage1] 12/45 loss 2.967 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 13/45 loss 2.967 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 14/45 loss 2.967 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 15/45 loss 2.962 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 16/45 loss 2.961 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 17/45 loss 2.958 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 18/45 loss 2.958 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 19/45 loss 2.959 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 20/45 loss 2.957 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 21/45 loss 2.958 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 22/45 loss 2.958 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 22/45: loss 2.9470, BA 0.0574 (train loss 2.958) | 0.9분
+[deb-stage1] 23/45 loss 2.957 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 24/45 loss 2.956 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 25/45 loss 2.959 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 26/45 loss 2.958 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 27/45 loss 2.959 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 28/45 loss 2.958 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 29/45 loss 2.958 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 30/45 loss 2.961 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 31/45 loss 2.964 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 32/45 loss 2.966 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 33/45 loss 2.966 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 33/45: loss 2.9385, BA 0.0593 (train loss 2.966) | 1.2분
+[deb-stage1] 34/45 loss 2.967 | 1.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 35/45 loss 2.964 | 1.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 36/45 loss 2.964 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 37/45 loss 2.964 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 38/45 loss 2.965 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 39/45 loss 2.964 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 40/45 loss 2.962 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 41/45 loss 2.961 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 42/45 loss 2.964 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 43/45 loss 2.962 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 44/45 loss 2.960 | 1.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 44/45: loss 2.9366, BA 0.0556 (train loss 2.960) | 1.5분
+[deb-stage1] 45/45 loss 2.959 | 1.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 45/45: loss 2.9366, BA 0.0556 (train loss 2.959) | 1.7분
+[deb-stage1] 완료: 45스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.7분
+T4 Stage 1 스텝 45/45 (행 720 ÷ 16 올림 = 45) | 비정상 손실로 건너뜀 0회 (0.0000%) | fp16 overflow 0회 | 예산·NTL_STOP_AT 미완료 False
+CANINE Stage 1 fold 0 BA: 0.0556 | 2.4분
+[deb-stage2-fold0] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 42(+epoch)
+[deb-stage2-fold0] val 0/135: loss 2.9367, BA 0.0556 (train loss 0.000) | 0.1분
+[deb-stage2-fold0] 13/135 loss 2.941 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 26/135 loss 2.931 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 39/135 loss 2.928 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 52/135 loss 2.921 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 65/135 loss 2.920 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 67/135: loss 2.9065, BA 0.0630 (train loss 2.921) | 1.4분
+[deb-stage2-fold0] 78/135 loss 2.919 | 1.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 91/135 loss 2.916 | 1.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 104/135 loss 2.915 | 2.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 117/135 loss 2.913 | 2.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 130/135 loss 2.914 | 2.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 134/135: loss 2.9015, BA 0.0611 (train loss 2.915) | 2.7분
+[deb-stage2-fold0] val 135/135: loss 2.9015, BA 0.0611 (train loss 2.915) | 2.9분
+[deb-stage2-fold0] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 2.9분
+fold 0: CANINE BA 0.0611 | 5.5분
+[deb-stage2-fold1] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 42(+epoch)
+[deb-stage2-fold1] val 0/135: loss 2.9371, BA 0.0593 (train loss 0.000) | 0.1분
+[deb-stage2-fold1] 13/135 loss 2.931 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 26/135 loss 2.928 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 39/135 loss 2.919 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 52/135 loss 2.913 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 65/135 loss 2.914 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] val 67/135: loss 2.9121, BA 0.0556 (train loss 2.914) | 1.4분
+[deb-stage2-fold1] 78/135 loss 2.919 | 1.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 91/135 loss 2.920 | 1.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 104/135 loss 2.922 | 2.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 117/135 loss 2.921 | 2.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 130/135 loss 2.922 | 2.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] val 134/135: loss 2.9044, BA 0.0648 (train loss 2.925) | 2.7분
+[deb-stage2-fold1] val 135/135: loss 2.9044, BA 0.0648 (train loss 2.923) | 2.9분
+[deb-stage2-fold1] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 2.9분
+fold 1: CANINE BA 0.0648 | 8.5분
+[deb-stage2-fold2] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 42(+epoch)
+[deb-stage2-fold2] val 0/135: loss 2.9370, BA 0.0630 (train loss 0.000) | 0.2분
+[deb-stage2-fold2] 13/135 loss 2.889 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 26/135 loss 2.898 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 39/135 loss 2.902 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 52/135 loss 2.901 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 65/135 loss 2.900 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] val 67/135: loss 2.9071, BA 0.0537 (train loss 2.899) | 1.6분
+[deb-stage2-fold2] 78/135 loss 2.905 | 1.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 91/135 loss 2.905 | 2.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 104/135 loss 2.911 | 2.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 117/135 loss 2.908 | 2.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 130/135 loss 2.908 | 2.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] val 134/135: loss 2.9018, BA 0.0537 (train loss 2.910) | 3.0분
+[deb-stage2-fold2] val 135/135: loss 2.9018, BA 0.0537 (train loss 2.910) | 3.2분
+[deb-stage2-fold2] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 3.2분
+fold 2: CANINE BA 0.0537 | 11.9분
+[deb-stage2-fold3] 행 2,160개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 42(+epoch)
+[deb-stage2-fold3] val 0/135: loss 2.9367, BA 0.0527 (train loss 0.000) | 0.2분
+[deb-stage2-fold3] 13/135 loss 2.896 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 26/135 loss 2.910 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 39/135 loss 2.913 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 52/135 loss 2.910 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 65/135 loss 2.911 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] val 67/135: loss 2.9029, BA 0.0593 (train loss 2.909) | 1.5분
+[deb-stage2-fold3] 78/135 loss 2.906 | 1.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 91/135 loss 2.906 | 1.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 104/135 loss 2.908 | 2.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 117/135 loss 2.908 | 2.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 130/135 loss 2.910 | 2.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] val 134/135: loss 2.8994, BA 0.0593 (train loss 2.907) | 2.7분
+[deb-stage2-fold3] val 135/135: loss 2.8994, BA 0.0593 (train loss 2.908) | 2.9분
+[deb-stage2-fold3] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 2.9분
+fold 3: CANINE BA 0.0593 | 15.0분
+[deb-stage2-fold4] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 42(+epoch)
+[deb-stage2-fold4] val 0/135: loss 2.9366, BA 0.0722 (train loss 0.000) | 0.2분
+[deb-stage2-fold4] 13/135 loss 2.958 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 26/135 loss 2.945 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 39/135 loss 2.935 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 52/135 loss 2.934 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 65/135 loss 2.925 | 1.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] val 67/135: loss 2.9080, BA 0.0593 (train loss 2.924) | 1.6분
+[deb-stage2-fold4] 78/135 loss 2.924 | 1.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 91/135 loss 2.922 | 2.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 104/135 loss 2.922 | 2.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 117/135 loss 2.921 | 2.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 130/135 loss 2.919 | 2.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] val 134/135: loss 2.9031, BA 0.0667 (train loss 2.916) | 3.0분
+[deb-stage2-fold4] val 135/135: loss 2.9031, BA 0.0667 (train loss 2.917) | 3.2분
+[deb-stage2-fold4] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 3.2분
+fold 4: CANINE BA 0.0667 | 18.4분
+[deb-stage2-full] 행 2,699개 | 스텝 169 (epoch 1, 실효 배치 16) | warmup 16 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 42(+epoch)
+[deb-stage2-full] 16/169 loss 2.888 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 32/169 loss 2.903 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 48/169 loss 2.903 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 64/169 loss 2.903 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 80/169 loss 2.906 | 1.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 96/169 loss 2.906 | 1.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 112/169 loss 2.904 | 2.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 128/169 loss 2.904 | 2.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 144/169 loss 2.906 | 2.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 160/169 loss 2.908 | 2.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-full] 완료: 169스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 2.9분
+테스트 로짓: train 전체로 학습한 모델 1개
+CANINE OOF BA: 0.0613 (fold 0: 0.0611) | 21.3분
+시간 기록: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/work_C/ntl_canine_v14h2_times.json {"tag": "v14h2", "run": "MAIN", "stage1_and_prep_min": 1.85, "stage2_min": 18.91, "total_min": 20.76, "notebook_min": 21.32, "gpu_peak_gib": null, "batch": [16, 1], "deb_amp": "auto"}
+== H2 MAIN DONE == 21.3분
+######## C2 (본 학습, 이어 하기) 끝: 종료 코드 0, 1283초
+[점검] 맞음: C2 이어 해서 끝까지 (종료 코드 0)
+[점검] 맞음: C2 탐침을 다시 하지 않고 probe.json을 씀
+[점검] 맞음: C2 fold 5개 + 전체
+[점검] 맞음: C2 OOF 키 ['fold', 'ids', 'oof', 'test', 'test_ids', 'y'], 모양, fold = 커널 분할
+[점검] 맞음: C2 OOF ids = oof_v10 ids (T6)
+[점검] 맞음: C2 fold 가중치 5개 + 전체, 체크포인트 지워짐
+[점검] 맞음: C2 저장 cfg
+
+######## D (H2s): main_s.ipynb | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_pool_mode": "full", "deb_file_tag": "v14h2s", "deb_stage1_init": "ntl_canine_v14h2_stage1.pt", "deb_stage1b": false, "deb_skip_full": true, "deb_save_folds": false, "deb_stage2_seed_offset": 100, "h2_run": "H2S", "h2_probe": false, "force_lora": true, "deb_val_points": [4, 2], "deb_stage2_epochs": 1, "h2_probe_steps": 8, "h2_probe_skip": 2, "h2_expect_config": {"model_type": "canine", "hidden_size": 32, "downsampling_rate": 4}}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+CANINE 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/tiny_canine, 실행=True
+T2 백본 config: model_type canine / hidden_size 32 / downsampling_rate 4 / 층 2 / 기대 {'model_type': 'canine', 'hidden_size': 32, 'downsampling_rate': 4}
+CANINE: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/tiny_canine | 파라미터 1,097,458개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T5 train: 2,699개 중 2048자(특수 문자 포함)를 넘어 잘리는 지문 0개 (0.0000%) | 문자 수 중앙값 670, 99% 1669, 최대 1900
+[probe] 앞 실행의 탐침 결과를 씁니다: 16x1, deb_amp auto, 1.0682초/스텝
+DeBERTa Stage 1 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/work_C/ntl_canine_v14h2_stage1.pt (md5 9929d8718ca3dce534aebaa9e3a1e304) | Stage 1b 안 함(C0)
+v11-H4 C0: 시작 가중치를 그대로 Stage 1 결과로 씁니다(Stage 1b 없음).
+CANINE 입력 확인: numpy 변환 = CanineTokenizer 출력 (69개 중 다른 것 0개, 가장 긴 입력 1718개)
+CANINE Stage 1 fold 0 BA: 0.0556 | 0.8분
+[deb-stage2-fold0] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 142(+epoch)
+[deb-stage2-fold0] val 0/135: loss 2.9367, BA 0.0556 (train loss 0.000) | 0.2분
+[deb-stage2-fold0] 13/135 loss 3.046 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 26/135 loss 3.011 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 39/135 loss 2.990 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 52/135 loss 2.969 | 1.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 65/135 loss 2.957 | 1.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 67/135: loss 2.9054, BA 0.0463 (train loss 2.955) | 1.6분
+[deb-stage2-fold0] 78/135 loss 2.945 | 1.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 91/135 loss 2.936 | 2.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 104/135 loss 2.926 | 2.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 117/135 loss 2.919 | 2.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 130/135 loss 2.918 | 2.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 134/135: loss 2.9010, BA 0.0722 (train loss 2.916) | 2.7분
+[deb-stage2-fold0] val 135/135: loss 2.9010, BA 0.0722 (train loss 2.916) | 2.9분
+[deb-stage2-fold0] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 2.9분
+fold 0: CANINE BA 0.0722 | 3.8분
+[deb-stage2-fold1] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 142(+epoch)
+[deb-stage2-fold1] val 0/135: loss 2.9371, BA 0.0593 (train loss 0.000) | 0.1분
+[deb-stage2-fold1] 13/135 loss 3.002 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 26/135 loss 2.985 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 39/135 loss 2.971 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 52/135 loss 2.955 | 1.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 65/135 loss 2.943 | 1.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] val 67/135: loss 2.9021, BA 0.0537 (train loss 2.940) | 1.6분
+[deb-stage2-fold1] 78/135 loss 2.939 | 1.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 91/135 loss 2.932 | 2.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 104/135 loss 2.924 | 2.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 117/135 loss 2.917 | 2.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] 130/135 loss 2.910 | 2.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold1] val 134/135: loss 2.8983, BA 0.0611 (train loss 2.909) | 2.8분
+[deb-stage2-fold1] val 135/135: loss 2.8983, BA 0.0611 (train loss 2.908) | 2.9분
+[deb-stage2-fold1] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 2.9분
+fold 1: CANINE BA 0.0611 | 6.9분
+[deb-stage2-fold2] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 142(+epoch)
+[deb-stage2-fold2] val 0/135: loss 2.9370, BA 0.0630 (train loss 0.000) | 0.2분
+[deb-stage2-fold2] 13/135 loss 2.929 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 26/135 loss 2.934 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 39/135 loss 2.927 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 52/135 loss 2.923 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 65/135 loss 2.920 | 1.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] val 67/135: loss 2.9029, BA 0.0519 (train loss 2.920) | 1.8분
+[deb-stage2-fold2] 78/135 loss 2.917 | 1.9분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 91/135 loss 2.911 | 2.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 104/135 loss 2.910 | 2.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 117/135 loss 2.911 | 2.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] 130/135 loss 2.910 | 2.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold2] val 134/135: loss 2.9000, BA 0.0574 (train loss 2.910) | 3.0분
+[deb-stage2-fold2] val 135/135: loss 2.9000, BA 0.0574 (train loss 2.910) | 3.2분
+[deb-stage2-fold2] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 3.2분
+fold 2: CANINE BA 0.0574 | 10.3분
+[deb-stage2-fold3] 행 2,160개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 142(+epoch)
+[deb-stage2-fold3] val 0/135: loss 2.9367, BA 0.0527 (train loss 0.000) | 0.2분
+[deb-stage2-fold3] 13/135 loss 2.957 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 26/135 loss 2.951 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 39/135 loss 2.943 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 52/135 loss 2.938 | 1.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 65/135 loss 2.930 | 1.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] val 67/135: loss 2.9052, BA 0.0463 (train loss 2.928) | 1.6분
+[deb-stage2-fold3] 78/135 loss 2.927 | 1.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 91/135 loss 2.926 | 2.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 104/135 loss 2.918 | 2.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 117/135 loss 2.912 | 2.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] 130/135 loss 2.914 | 2.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold3] val 134/135: loss 2.8999, BA 0.0556 (train loss 2.914) | 2.8분
+[deb-stage2-fold3] val 135/135: loss 2.8999, BA 0.0556 (train loss 2.915) | 2.9분
+[deb-stage2-fold3] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 2.9분
+fold 3: CANINE BA 0.0556 | 13.4분
+[deb-stage2-fold4] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 142(+epoch)
+[deb-stage2-fold4] val 0/135: loss 2.9366, BA 0.0722 (train loss 0.000) | 0.2분
+[deb-stage2-fold4] 13/135 loss 2.993 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 26/135 loss 2.975 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 39/135 loss 2.959 | 1.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 52/135 loss 2.945 | 1.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 65/135 loss 2.929 | 1.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] val 67/135: loss 2.9053, BA 0.0574 (train loss 2.930) | 1.8분
+[deb-stage2-fold4] 78/135 loss 2.924 | 1.9분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 91/135 loss 2.922 | 2.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 104/135 loss 2.915 | 2.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 117/135 loss 2.916 | 2.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] 130/135 loss 2.919 | 2.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold4] val 134/135: loss 2.9022, BA 0.0611 (train loss 2.917) | 3.0분
+[deb-stage2-fold4] val 135/135: loss 2.9022, BA 0.0611 (train loss 2.918) | 3.2분
+[deb-stage2-fold4] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 3.2분
+fold 4: CANINE BA 0.0611 | 16.8분
+deb_skip_full: 전체 학습 모델을 건너뜁니다(테스트 로짓 없음).
+테스트 로짓: 없음 (deb_skip_full)
+CANINE OOF BA: 0.0615 (fold 0: 0.0722) | 16.8분
+시간 기록: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/smoke/work_C/ntl_canine_v14h2s_times.json {"tag": "v14h2s", "run": "H2S", "stage1_and_prep_min": 0.22, "stage2_min": 16.06, "total_min": 16.27, "notebook_min": 16.84, "gpu_peak_gib": null, "batch": [16, 1], "deb_amp": "auto"}
+== H2 H2S DONE == 16.8분
+######## D (H2s) 끝: 종료 코드 0, 1014초
+[점검] 맞음: D 끝까지, Stage 1 없음 (종료 코드 0)
+[점검] 맞음: D Stage 2 배치 seed 142, 전체 학습 없음
+[점검] 맞음: D OOF 키, fold, H2와 다름
+[점검] 맞음: D fold 가중치 저장 안 함
+[점검] 맞음: D의 Stage 1 = C의 Stage 1 (fold 0 BA ['0.0556'] / ['0.0556'])
+
+점검 38/40 맞음, 2812초
+== SMOKE 실패 ==
+	Command being timed: "bash -c out/v11/H4/smoke/venv/bin/python -I analysis_v14/H2_canine/smoke_cpu.py"
+	User time (seconds): 3336.93
+	System time (seconds): 1081.79
+	Percent of CPU this job got: 157%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 46:53.56
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4457608
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 169
+	Minor (reclaiming a frame) page faults: 628587588
+	Voluntary context switches: 316596
+	Involuntary context switches: 118257
+	Swaps: 0
+	File system inputs: 239248
+	File system outputs: 61344
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

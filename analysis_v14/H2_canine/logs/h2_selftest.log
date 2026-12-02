@@ -1,0 +1,55 @@
+===== expq v14_h2_selftest 시작 2026-12-02 19:23:08 =====
+### 2026-12-02 19:23:08 H2 run 시작 (selftest, 38c3020)
+### 2026-12-02 19:23:08 h2_eval.py 시작 -> analysis_v14/H2_canine/logs/h2_eval_selftest.log
+### 2026-12-02 19:24:40 h2_eval.py 끝
+### 2026-12-02 19:24:40 sim_h2.py 시작 -> analysis_v14/H2_canine/logs/sim_h2_selftest.log
+### 2026-12-02 19:26:05 sim_h2.py 끝
+--- 판정 입력 (h2_eval_selftest.log)
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) — selftest(CANINE = v9 4B 가짜 입력) [1.5분]
+  C1 Δ_SK(H2 − V11) -0.0019 (-0.001857) (기준 ≥ +0.004) -> 거짓 | P(Δ>0) 0.075 (기준 ≥ 0.90) -> 거짓 | Δ>0 fold 1/5 (기준 ≥ 4) -> 거짓 | 95% 구간 [-0.0048, +0.0007] | fold별 -0.0056 / +0.0019 / -0.0019 / -0.0037 / +0.0000 | C1 -> 거짓
+  C2·C3: sim_h2.log '판정 입력' 줄
+  C4 Δ_SK(H2 − D15) -0.0030 (-0.002965) (기준 > 0) -> 거짓 | P(Δ>0) 0.119, Δ>0 fold 2/5 | 95% 구간 [-0.0081, +0.0022]
+  C5 Δ_SK(H2s − V11) -0.0019 (-0.001857) (기준 > 0) -> 거짓 | P(Δ>0) 0.075, Δ>0 fold 1/5 | 95% 구간 [-0.0048, +0.0007]
+  (기각 규칙) Δ_SK(H2 − V11) ≤ 0 -> 참 | P(Δ>0) < 0.70 -> 참 | Δ_SK(H2 − D15) ≤ 0 -> 참 | (C2의 Δ̄ < −0.0020은 sim_h2.log)
+  (S1 보고용) D15: 추가 분기 단독 0.5631, M1 0.6361, M2 0.6442, SK 0.6457 | Δ_SK(D15 − V11) +0.0011 [-0.0041, +0.0063] P(Δ>0) 0.634 | fold별 -0.0019 / +0.0074 / +0.0074 / -0.0056 / -0.0019 | Δ>0 fold 2/5
+  재현 점검: R1 맞음, R2 맞음, R4 맞음, R5 맞음, R3은 sim_h2.log
+  selftest: CANINE 자리에 v9 4B를 넣었으므로 H2 = H2s (SK argmax 다른 지문 0개, 기대 0), 온도 1 (v9 4B 1)
+  판정 숫자 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H2/h2_eval_selftest.json
+
+### H2 평가 끝 [1.5분]
+--- 판정 입력 (sim_h2_selftest.log)
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) — selftest(CANINE = v9 4B 가짜 입력) [1.4분]
+  C2 G2 test 경로 P 6개 Δ̄ (H2 − V11, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) -0.0006 (-0.000602) (기준 > 0) -> 거짓 | Δ̄ bootstrap 2.5 / 97.5 백분위수 -0.0023 / +0.0010
+  C3 G2 test 경로 P 7개(+ imb) 시나리오 평균 Δ(H2 − V11)의 최솟값 -0.0015 (-0.001519) (기준 ≥ −0.003) -> 참 | m18 +0.0015, m12 -0.0005, m9 -0.0011, m6 -0.0015, m3 -0.0011, mvar -0.0009, imb -0.0013
+  (기각 규칙) C2의 Δ̄ < −0.0020 -> 거짓
+  (참고) H2s − V11: P 6개 Δ̄ -0.0006, P 7개 최솟값 -0.0015 | m18 +0.0015, m12 -0.0005, m9 -0.0011, m6 -0.0015, m3 -0.0011, mvar -0.0009, imb -0.0013
+  (참고) D15 − V11: P 6개 Δ̄ +0.0001, P 7개 최솟값 -0.0009 | m18 +0.0004, m12 +0.0004, m9 -0.0009, m6 -0.0001, m3 -0.0003, mvar +0.0010, imb +0.0005
+  재현 점검 R3 맞음 (위 3장), R6 맞음 (위 1장)
+  종합 (h2_eval_selftest.json에서 C1·C4·C5): C1 거짓 (Δ -0.0019, P 0.075, fold 1/5), C2 거짓, C3 참, C4 거짓 (Δ -0.0030), C5 거짓 (Δ -0.0019) | C1~C5 모두 참 거짓
+  종합 기각 규칙: Δ_SK(H2 − V11) ≤ 0 참 | P(Δ>0) < 0.70 참 | Δ_SK(H2 − D15) ≤ 0 참 | C2 Δ̄ < −0.0020 거짓 | 하나라도 참 참 (P0 거짓 여부는 p0_eval.log)
+
+### H2 시뮬레이션 끝 [1.4분]
+### H2 run 끝
+	Command being timed: "bash -c bash analysis_v14/H2_canine/run_h2.sh selftest"
+	User time (seconds): 180.54
+	System time (seconds): 3.16
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:56.94
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 460888
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 9
+	Minor (reclaiming a frame) page faults: 740927
+	Voluntary context switches: 167
+	Involuntary context switches: 11890
+	Swaps: 0
+	File system inputs: 1696
+	File system outputs: 224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

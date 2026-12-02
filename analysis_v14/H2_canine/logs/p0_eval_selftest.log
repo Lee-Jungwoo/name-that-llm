@@ -1,0 +1,47 @@
+===== expq v14_h2_p0_selftest 시작 2026-12-02 19:22:37 =====
+== 0. 기준 (selftest: CANINE 자리 = v4 4B)
+  V11 SK(게이트 뒤 + Sinkhorn) OOF BA 0.6446 (기대 0.6446 ± 0.0005) -> 맞음
+  fold 0 540행, V11 SK 오답 200개
+
+== 1. 재현 점검 R5 (설계 2장 표 v4 4B fold 0 행): 단독 BA 0.5426 / 불일치 vs v9 4B 0.3167 / vs ng 0.5056 / SK 오답 중 정답 40 (기대 0.5426 / 0.3167 / 0.5056 / 40) -> 맞음
+
+== 2. CANINE fold 0 (analysis_v4/oof_v4.npz lora_oof (selftest))
+  단독 BA 0.5426 | 1순위 불일치율 vs v9 4B 0.3167, vs n-gram 0.5056, vs DeBERTa H4 0.4278 | V11 SK 오답 200개 중 단독 정답 40개
+  정답 클래스 log 확률 Spearman (CANINE 온도 1, fold 0에서 고름; 기준 분기는 V11 온도 {'ng': 0.2, 'lora': 1, 'deb': 1}): vs v9 4B 0.8529, vs DeBERTa H4 0.6942, vs n-gram 0.6292
+  목표 4쌍 fold 0 단독 쌍 AUC (log p(A) − log p(B)로 줄 세운 AUC, 두 라벨 행만):
+    gemini-3.7-flash · gemini-3.8-flash (60행): CANINE 0.567, v9 4B 0.534, DeBERTa H4 0.578, n-gram 0.604
+    glm-5.3 · glm-5.3-flash (60행): CANINE 0.750, v9 4B 0.608, DeBERTa H4 0.569, n-gram 0.586
+    claude-fable-5 · glm-5.3-flash (60행): CANINE 0.751, v9 4B 0.696, DeBERTa H4 0.697, n-gram 0.572
+    claude-fable-5 · glm-5.3 (60행): CANINE 0.624, v9 4B 0.691, DeBERTa H4 0.666, n-gram 0.659
+
+== 판정 입력 (design 3.4절, 실행 전 고정. 판정은 S2) — selftest(CANINE 자리 = v4 4B)
+  P0-1 단독 fold 0 BA 0.5426 (기준 ≥ 0.4926) -> 참
+  P0-2 fold 0 1순위 불일치율 vs v9 4B 0.3167 (기준 ≥ 0.3167) -> 거짓
+  P0-3 fold 0 V11 SK 오답 200개 중 단독 정답 40개 (기준 ≥ 40) -> 참
+  P0-4 fold 0 1순위 불일치율 vs n-gram 0.5056 (기준 ≥ 0.4) -> 참
+  P0 (모두 참) -> 거짓 | 재현 점검 R5 맞음
+
+### H2 P0 평가 끝 [0.1분]
+	Command being timed: "bash -c set -e; .venv/bin/python -I -W ignore analysis_v14/H2_canine/p0_eval.py --selftest"
+	User time (seconds): 20.25
+	System time (seconds): 0.26
+	Percent of CPU this job got: 218%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 191548
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 32347
+	Voluntary context switches: 36
+	Involuntary context switches: 9191
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
