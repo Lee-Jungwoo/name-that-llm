@@ -1,0 +1,461 @@
+원본: name_that_llm_v11_H4.ipynb md5 aeb225d1d56138d4ad50e2893922c05a
+저장: name_that_llm_v14_H8.ipynb md5 e261d8b9101499870dfe2630d6cadea1 | 셀 24
+
+==== 원본(name_that_llm_v11_H4.ipynb)과의 코드 셀 줄 단위 diff ====
+--- v11_H4 cell 6
++++ v14_H8 cell 6
+@@ -1,2 +1,2 @@
+-# Colab 전용 준비: DeBERTa 받기, 고정판 Open Pool 확인, 경로 지정 (Kaggle에서는 건너뜀)
++# Colab 전용 준비: DeBERTa 구조·토크나이저 확인, 고정판 Open Pool 확인, 경로 지정 (Kaggle에서는 건너뜀)
+ import os
+@@ -4,5 +4,6 @@
+     import hashlib
+-    from huggingface_hub import snapshot_download
+-    snapshot_download("microsoft/deberta-v3-large", local_dir="/content/models/deberta-v3-large",
+-                      allow_patterns=["config.json", "spm.model", "tokenizer_config.json", "pytorch_model.bin"])
++    # v14-H8: 사전학습 가중치는 받지 않습니다. v11 데이터셋의 ntl_deb_base(config·토크나이저)와 Stage 1b 가중치를 올려 둡니다.
++    for _f in ("/content/data/ntl_deb_base/config.json", "/content/data/ntl_deb_base/tokenizer.json",
++               "/content/data/deb-init/ntl_deb_v11h4_stage1.pt"):
++        assert os.path.exists(_f), f"{_f}를 올려 두세요 (analysis_v14/H8_deb_knn/colab/bootstrap.sh)."
+ 
+@@ -20,3 +21,3 @@
+         NTL_INPUT="/content/data",
+-        NTL_DEB_MODEL="/content/models/deberta-v3-large",
++        NTL_DEB_MODEL="/content/data/ntl_deb_base",  # v14-H8: 구조·토크나이저만 (가중치는 Stage 1b 파일)
+         NTL_WORK="/content/out",
+@@ -26,6 +27,5 @@
+     )
+-    # v11-H4: 이어 할 파일(ntl_deb_v11*)이 있으면 알려 줍니다. 시작 가중치(ntl_deb_v10_stage1.pt)는 /content/data 아래에 올려 둡니다.
++    # v14-H8: 이어 할 풀 조각(part_XX.npz, part_XX.partial.npz)이 있으면 알려 줍니다.
+     import glob as _glob
+-    _have = sorted(os.path.basename(p) for p in _glob.glob("/content/out/ntl_deb_v11*") + _glob.glob("/content/out/deb_curve_v11*"))
+-    print("v11-H4: /content/out에 있는 DeBERTa 파일(있으면 그 자리에서 이어 함):", _have or "없음")
+-    print("v11-H4: 시작 가중치:", _glob.glob("/content/data/**/ntl_deb_v10_stage1.pt", recursive=True) or "없음")
++    _have = sorted(os.path.basename(p) for p in _glob.glob("/content/out/part_*.npz"))
++    print("v14-H8: /content/out에 있는 풀 조각(있으면 건너뛰거나 이어 함):", _have or "없음")
+--- v11_H4 cell 8
++++ v14_H8 cell 8
+@@ -27,3 +27,3 @@
+     # LoRA 분류기
+-    use_lora=True,
++    use_lora=False,              # v14-H8: 학습 없음 (LoRA 셀은 make_batches·device 정의만 씀)
+     force_lora=False,            # GPU가 없어도 실행(동작 점검용)
+@@ -78,2 +78,14 @@
+     deb_save_folds=False,        # fold 가중치 저장 여부 (fold당 약 0.9GB). Kaggle에서 "folds"로 추론하려면 True
++    # v14-H8 (설계 3.2~3.4절): Stage 1b 가중치로 임베딩·머리 로짓만 계산 (학습 없음)
++    h8_weights="ntl_deb_v11h4_stage1.pt",  # 입력 폴더(INPUT_ROOT) 아래나 WORK_DIR에서 찾음
++    h8_weights_md5="7e8c71a25a23d3d0ec04957bab563d6c",  # E1. None이면 확인하지 않음(CPU 점검용)
++    h8_batch=64,                 # 순전파 배치(길이 정렬). OOM이면 절반으로 줄여 다시 함 (최소 8)
++    h8_part_rows=20000,          # 풀 조각 크기 (part_XX.npz)
++    h8_unit_rows=10000,          # 길이 정렬 단위 (조각 안에서 이 행 수마다 따로 정렬)
++    h8_rate_rows=10000,          # 처음 이만큼(이번 실행)으로 행/초를 재서 예상 풀 시간을 계산
++    h8_pool_max_h=2.3,           # 예상 풀 시간이 이보다 길면 조각을 저장하고 멈춤 ("== H8 FAIL ==")
++    h8_expect=dict(pool_rows=230950, n_labels=18, dropped=86, train_ba=0.5706, train_ba_tol=0.003),  # E2·E3. None이면 확인 안 함
++    h8_e5_rows=64, h8_e5_batch=8, h8_e5_tol=0.02,  # E5: 풀 앞 64행을 배치 8로 다시 계산한 z와의 최대 절대 차이
++    h8_limit_pool=None, h8_limit_train=None,  # CPU 점검용: 풀·train 앞 N행만
++    h8_stop_after_units=None,    # CPU 점검용: 이번 실행에서 이 단위 수를 마치면 NTL_STOP_AT에 걸린 것처럼 멈춤
+     # 3분기 블렌딩 (v7)
+--- v11_H4 cell 10
++++ v14_H8 cell 10
+@@ -16,2 +16,3 @@
+     pool = pd.read_parquet(pool_path, columns=pool_cols)  # v9: prompt_group은 LoRA Stage 1에서만 씀
++    pool["parquet_row"] = np.arange(len(pool))  # v14-H8: ntl_open_pool.parquet 행 번호 (pool_meta.npz의 row)
+     pool = pool[pool.model.isin(LABELS)].reset_index(drop=True)
+--- v11_H4 cell 16
++++ v14_H8 cell 16
+@@ -95,107 +95,2 @@
+ 
+-
+-class MultiViewVectorizer:
+-    def __init__(self):
+-        self.parts = []
+-
+-    @staticmethod
+-    def _prep(fn, texts):
+-        return [fn(t) for t in texts] if fn else list(texts)
+-
+-    def fit_transform(self, texts):
+-        out = []
+-        for _, fn, opts, weight in VIEWS:
+-            v = TfidfVectorizer(lowercase=False, sublinear_tf=True, min_df=2, dtype=np.float32, **opts)
+-            out.append(v.fit_transform(self._prep(fn, texts)) * weight)
+-            self.parts.append((v, fn, weight))
+-        return sparse.hstack(out).tocsr()
+-
+-    def transform(self, texts):
+-        return sparse.hstack([v.transform(self._prep(fn, texts)) * w for v, fn, w in self.parts]).tocsr()
+-
+-
+-ng_pool = sample_pool(CFG["ngram_pool_per_label"])
+-vectorizer = MultiViewVectorizer()
+-if ng_pool is not None:
+-    X_pool = vectorizer.fit_transform(ng_pool.text)
+-    y_pool = ng_pool.model.map(L2I).values
+-    X_train = vectorizer.transform(train.text)
+-else:
+-    X_train = vectorizer.fit_transform(train.text)
+-    X_pool, y_pool = None, None
+-X_test = vectorizer.transform(test.text)
+-print("특성 수:", X_train.shape[1], "|", elapsed())
+-
+-use_stylo = CFG["stylo_alpha"] > 0
+-S_train = stylo_raw(train.text) if use_stylo else None
+-S_test = stylo_raw(test.text) if use_stylo else None
+-S_pool = stylo_raw(ng_pool.text) if use_stylo and ng_pool is not None else None
+-if use_stylo:
+-    print(f"문체 피처 {S_train.shape[1]}개, alpha={CFG['stylo_alpha']} | {elapsed()}")
+-
+-# v8: 풀 행 가중치. 라벨당 5,000개를 뽑으면 풀이 그보다 작은 라벨(gemini-3.7-flash, qwen3.8-max)은 표본이 적어서
+-# 라벨마다 풀 가중치 합이 달라집니다. 라벨 L의 풀 행에 (풀 행 수 / 라벨 수) / (L의 풀 행 수)를 줘서 합을 같게 맞춥니다.
+-# 평균이 1이라 train 행 가중치(12)와의 비율은 그대로입니다.
+-w_pool = None
+-if X_pool is not None:
+-    pool_counts = np.bincount(y_pool, minlength=K)
+-    if CFG["ngram_pool_balance"]:
+-        w_pool = (len(y_pool) / (pool_counts > 0).sum() / np.maximum(pool_counts, 1))[y_pool]
+-    else:
+-        w_pool = np.ones(len(y_pool))
+-    short = {LABELS[k]: int(c) for k, c in enumerate(pool_counts) if c < CFG["ngram_pool_per_label"]}
+-    print(f"풀 표본 {len(y_pool):,}행 (라벨당 최대 {CFG['ngram_pool_per_label']:,}개) | 라벨별 {pool_counts.tolist()}")
+-    print(f"  {CFG['ngram_pool_per_label']:,}개에 못 미치는 라벨: {short if short else '없음'}")
+-    print(f"풀 행 가중치 (라벨 균형 {'켬' if CFG['ngram_pool_balance'] else '끔'}): 최소 {w_pool.min():.4f} / 최대 {w_pool.max():.4f} "
+-          f"/ 평균 {w_pool.mean():.4f} | 라벨별 가중치 합 최소 {np.bincount(y_pool, weights=w_pool, minlength=K).min():,.1f} "
+-          f"/ 최대 {np.bincount(y_pool, weights=w_pool, minlength=K).max():,.1f}")
+-
+-
+-def fit_svc(train_idx, train_weight):
+-    # 문체 블록의 표준화 통계는 이 fold의 train 지문으로만 구합니다(풀은 모델마다 주제가 쏠려 있음).
+-    stats = None
+-    if use_stylo:
+-        St = S_train[train_idx]
+-        stats = (St.mean(0), St.std(0) + 1e-6)
+-    Xs = [with_stylo(X_train[train_idx], S_train[train_idx] if use_stylo else None, stats)]
+-    ys, ws = [y[train_idx]], [np.full(len(train_idx), train_weight)]
+-    if X_pool is not None:
+-        Xs.append(with_stylo(X_pool, S_pool, stats)); ys.append(y_pool); ws.append(w_pool)
+-    X_fit = sparse.vstack(Xs).tocsr()
+-    del Xs  # v8: 조립에 쓴 사본(풀 5,000개에서 약 1.6GB)을 fit 전에 놓아 줍니다.
+-    X_fit = X_fit.astype(np.float64)  # LinearSVC가 안에서 하는 변환을 미리 해서 float32 행렬도 놓아 줍니다(값은 같음).
+-    model = LinearSVC(C=CFG["svc_c"])
+-    model.fit(X_fit, np.concatenate(ys), sample_weight=np.concatenate(ws))
+-    del X_fit
+-    model.stylo_stats = stats
+-    return model
+-
+-
+-def svc_scores(model, X, S):
+-    return model.decision_function(with_stylo(X, S, model.stylo_stats))
+-
+-
+-def ngram_oof(train_weight):
+-    oof = np.zeros((len(train), K))
+-    for a, b in cv_folds:
+-        oof[b] = svc_scores(fit_svc(a, train_weight), X_train[b], S_train[b] if use_stylo else None)
+-    return oof
+-
+-
+-weight_grid = CFG["ngram_train_weights"] if X_pool is not None else [1.0]
+-oof_by_weight, ba_by_weight = {}, {}
+-for w in weight_grid:
+-    oof_by_weight[w] = ngram_oof(w)
+-    ba_by_weight[w] = balanced_accuracy_score(y, oof_by_weight[w].argmax(1))
+-    folds_ba = [balanced_accuracy_score(y[b], oof_by_weight[w][b].argmax(1)) for _, b in cv_folds]
+-    print(f"train 가중치 {w:>4}: OOF BA {ba_by_weight[w]:.4f} (fold별 {np.round(folds_ba, 3).tolist()}) | {elapsed()}")
+-ngram_w = max(ba_by_weight, key=ba_by_weight.get)
+-oof_ng = oof_by_weight[ngram_w]
+-print(f"선택한 train 가중치: {ngram_w} -> n-gram OOF BA: {ba_by_weight[ngram_w]:.4f}")
+-
+-ng_test = svc_scores(fit_svc(np.arange(len(train)), ngram_w), X_test, S_test)
+-del oof_by_weight
+-del X_pool, ng_pool, S_pool, w_pool  # Qwen과 DeBERTa를 올리기 전에 풀 행렬을 지웁니다.
+-gc.collect()
+-if peak_rss_gb() is not None:
+-    print(f"n-gram 구간까지 프로세스 최대 메모리(RSS): {peak_rss_gb():.1f}GB | {elapsed()}")
++# v14-H8: n-gram 학습은 하지 않습니다(위 정의만 남김).
+--- (없음)
++++ v14_H8 새 셀
+@@ -0,0 +1,146 @@
++# v14-H8: Stage 1b 가중치로 임베딩 z(평균 풀링)와 머리 로짓을 계산합니다(학습 없음). 설계 analysis_v14/H8_deb_knn/design.md 3.2~3.4절
++import hashlib
++H8_TIMES_FILE = "emb_times.json"
++H8_TIMES = {"stages_min": {}, "checks": {}}
++
++
++def h8_fail(msg):
++    """실패 표시 줄을 찍고 멈춥니다(papermill이 실행을 멈추고, 체인은 끝 표시 줄이 없으므로 실패로 봅니다)."""
++    print(f"== H8 FAIL == {msg}", flush=True)
++    raise SystemExit(msg)
++
++
++try:  # 셀에서 예외가 나면 실패 표시 줄을 먼저 찍습니다(Jupyter 커널에서만).
++    get_ipython().set_custom_exc((Exception,), lambda shell, etype, value, tb, tb_offset=None: (
++        print(f"== H8 FAIL == {etype.__name__}: {value}", flush=True), shell.showtraceback((etype, value, tb), tb_offset=tb_offset)))
++except NameError:
++    pass
++
++
++def h8_md5(path):
++    m = hashlib.md5()
++    with open(path, "rb") as f:
++        for blk in iter(lambda: f.read(1 << 24), b""):
++            m.update(blk)
++    return m.hexdigest()
++
++
++def h8_save_times():
++    with open(WORK_DIR / H8_TIMES_FILE, "w") as f:
++        json.dump(H8_TIMES, f, ensure_ascii=False, indent=1, default=float)
++
++
++class H8Stop(Exception):
++    """NTL_STOP_AT(또는 점검용 h8_stop_after_units)에 닿음."""
++
++
++@torch.no_grad()
++def h8_forward(model, tok, device, ids_list, batch_size, stop_at=float("inf")):
++    """길이 정렬 배치(make_batches(lengths, B, False))로 z(머리 입력 = 평균 풀링 벡터, fp32)와 머리 로짓(fp32)을 돌려줍니다.
++    로짓은 model(ids, mask) 그대로이므로 deb_predict와 같은 계산입니다(eval이라 dropout은 항등). OOM이면 배치를 절반으로 줄여 다시 합니다."""
++    model.eval()
++    assert not model.training
++    lengths = np.array([len(s) for s in ids_list])
++    Z = np.zeros((len(ids_list), model.head.in_features), dtype=np.float32)
++    L = np.zeros((len(ids_list), K), dtype=np.float32)
++    cap = {}
++    hook = model.head.register_forward_hook(lambda m, inp, out: cap.__setitem__("z", inp[0]))
++    try:
++        while True:
++            try:
++                for batch in make_batches(lengths, batch_size, False):
++                    if time.time() > stop_at:
++                        raise H8Stop("NTL_STOP_AT")
++                    ids, mask = deb_collate(ids_list, batch, tok.pad_token_id, device)
++                    L[batch] = model(ids, mask).float().cpu().numpy()
++                    Z[batch] = cap["z"].float().cpu().numpy()
++                return Z, L, batch_size
++            except torch.cuda.OutOfMemoryError:
++                if batch_size <= 8:
++                    raise
++                cap.clear()
++                torch.cuda.empty_cache()
++                batch_size //= 2
++                print(f"OOM: 배치를 {batch_size}로 줄여 다시 계산합니다.", flush=True)
++                CFG["h8_batch"] = batch_size
++    finally:
++        hook.remove()
++
++
++def h8_pool_parts(model, tok, device, texts):
++    """풀을 h8_part_rows행 조각으로 나눠 계산·저장합니다. 끝난 조각(part_XX.npz)은 건너뛰고, 멈춘 조각(part_XX.partial.npz)은 이어 합니다.
++    조각 안에서는 h8_unit_rows행마다 따로 길이 정렬합니다. 돌려주는 값: 이번 실행의 계산 행 수, 초, 처음 h8_rate_rows행으로 잰 행/초."""
++    n, P, U = len(texts), CFG["h8_part_rows"], CFG["h8_unit_rows"]
++    assert P % U == 0, (P, U)
++    stop_at = float(os.environ.get("NTL_STOP_AT", "inf"))
++    n_parts = math.ceil(n / P)
++    todo = 0
++    for p in range(n_parts):
++        lo, hi = p * P, min(n, (p + 1) * P)
++        if (WORK_DIR / f"part_{p:02d}.npz").exists():
++            continue
++        pp = WORK_DIR / f"part_{p:02d}.partial.npz"
++        todo += hi - (int(np.load(pp)["done"]) if pp.exists() else lo)
++    print(f"풀 {n:,}행, 조각 {n_parts}개 ({P:,}행), 이번 실행에서 계산할 행 {todo:,}개 | 배치 {CFG['h8_batch']} | NTL_STOP_AT "
++          f"{time.strftime('%H:%M:%S', time.localtime(stop_at)) if stop_at < float('inf') else '없음'}", flush=True)
++    rows_run, secs_run, toks_run, rate, units_run = 0, 0.0, 0, None, 0
++    for p in range(n_parts):
++        lo, hi = p * P, min(n, (p + 1) * P)
++        f, fp = WORK_DIR / f"part_{p:02d}.npz", WORK_DIR / f"part_{p:02d}.partial.npz"
++        if f.exists():
++            z = np.load(f)
++            assert int(z["lo"]) == lo and int(z["hi"]) == hi and len(z["emb"]) == hi - lo, f"{f.name}의 범위가 지금 설정과 다릅니다."
++            print(f"조각 {p:02d}: 저장된 것 사용 ({lo:,}~{hi:,})", flush=True)
++            continue
++        embs, logs, ntr, done = [], [], 0, lo
++        if fp.exists():
++            z = np.load(fp)
++            assert int(z["lo"]) == lo and int(z["hi"]) == hi, f"{fp.name}의 범위가 지금 설정과 다릅니다."
++            done = int(z["done"])
++            embs, logs, ntr = [z["emb"]], [z["logits"]], int(z["n_trunc"])
++            print(f"조각 {p:02d}: {fp.name}에서 이어 함 ({lo:,}~{done:,} 끝남)", flush=True)
++
++        def save_partial():
++            np.savez(str(fp) + ".tmp.npz", lo=lo, hi=hi, done=done, emb=np.concatenate(embs) if embs else np.zeros((0, model.head.in_features), np.float16),
++                     logits=np.concatenate(logs) if logs else np.zeros((0, K), np.float32), n_trunc=ntr)
++            os.replace(str(fp) + ".tmp.npz", fp)
++
++        for u in range(done, hi, U):
++            ue = min(hi, u + U)
++            t = time.time()
++            ids_u = deb_tokenize(tok, texts[u:ue])
++            try:
++                if CFG["h8_stop_after_units"] is not None and units_run >= CFG["h8_stop_after_units"]:
++                    raise H8Stop("h8_stop_after_units (점검용)")
++                Z, Lg, _ = h8_forward(model, tok, device, ids_u, CFG["h8_batch"], stop_at)
++            except H8Stop as e:
++                save_partial()
++                H8_TIMES["pool_rows_this_run"], H8_TIMES["pool_secs_this_run"] = rows_run, secs_run
++                h8_save_times()
++                h8_fail(f"{e}에 닿아 멈춤: 조각 {p:02d}를 {done:,}행까지 저장했습니다({fp.name}). 다시 실행하면 이어 합니다.")
++            embs.append(Z.astype(np.float16))
++            logs.append(Lg)
++            ntr += int(sum(len(s) >= CFG["deb_max_len"] for s in ids_u))
++            done = ue
++            dt = time.time() - t
++            rows_run += ue - u
++            secs_run += dt
++            toks_run += int(sum(len(s) for s in ids_u))
++            units_run += 1
++            print(f"  풀 {u:,}~{ue:,}: {dt:.1f}초 ({(ue - u) / dt:.1f}행/초) | 이번 실행 {rows_run:,}/{todo:,}행 | {elapsed()}", flush=True)
++            if rate is None and rows_run >= min(CFG["h8_rate_rows"], todo):
++                rate = rows_run / secs_run
++                est_h = todo / rate / 3600
++                H8_TIMES["rate_first_rows"] = {"rows": rows_run, "secs": secs_run, "rows_per_s": rate, "tokens_per_s": toks_run / secs_run,
++                                               "est_pool_h": est_h}
++                print(f"시간 점검: 처음 {rows_run:,}행 {secs_run:.1f}초 -> {rate:.1f}행/초, 예상 풀 시간 {est_h:.2f}시간 "
++                      f"(기준 {CFG['h8_pool_max_h']}시간)", flush=True)
++                if est_h > CFG["h8_pool_max_h"]:
++                    save_partial()
++                    h8_save_times()
++                    h8_fail(f"시간 멈춤: 예상 풀 시간 {est_h:.2f}시간 > {CFG['h8_pool_max_h']}시간. 조각 {p:02d}를 {done:,}행까지 저장했습니다.")
++        np.savez(str(f) + ".tmp.npz", lo=lo, hi=hi, emb=np.concatenate(embs), logits=np.concatenate(logs), n_trunc=ntr)
++        os.replace(str(f) + ".tmp.npz", f)
++        fp.unlink(missing_ok=True)
++        print(f"조각 {p:02d} 저장 ({lo:,}~{hi:,}) | {elapsed()}", flush=True)
++    return rows_run, secs_run, rate
+--- (없음)
++++ v14_H8 새 셀
+@@ -0,0 +1,126 @@
++# v14-H8 실행: E1(가중치) -> train(E3) -> 풀 조각(시간 멈춤) -> E5 -> 모으기(E4, E6) -> 끝 표시
++_t = time.time()
++run_h8 = device.type == "cuda" or CFG["force_lora"]
++if not run_h8:
++    h8_fail("GPU가 없습니다(CPU 점검은 force_lora=True).")
++if device.type == "cuda":
++    torch.cuda.reset_peak_memory_stats()
++    print("GPU:", torch.cuda.get_device_name(0), "| capability", torch.cuda.get_device_capability(0), "| torch", torch.__version__,
++          "| transformers", __import__("transformers").__version__, "| deb_amp", CFG["deb_amp"])
++H8_TIMES.update(device=str(device), gpu=torch.cuda.get_device_name(0) if device.type == "cuda" else None, torch=torch.__version__,
++                transformers=__import__("transformers").__version__)
++deb_dir = find_deberta()
++print(f"DeBERTa 구조 폴더: {deb_dir}")
++model, dtok = build_deberta(deb_dir, device)
++
++# E1: 가중치 md5와 cfg
++w_path = find_optional(CFG["h8_weights"])
++if w_path is None and (WORK_DIR / CFG["h8_weights"]).exists():
++    w_path = WORK_DIR / CFG["h8_weights"]
++if w_path is None:
++    h8_fail(f"가중치 {CFG['h8_weights']}를 {INPUT_ROOT} 아래나 {WORK_DIR}에서 찾지 못했습니다.")
++w_md5 = h8_md5(w_path)
++w_cfg = torch.load(w_path, map_location="cpu", weights_only=True)["cfg"]
++e1 = dict(md5=w_md5, deb_pooling=w_cfg.get("deb_pooling"), deb_pool_mode=w_cfg.get("deb_pool_mode"),
++          deb_drop_train_prompt_ids=w_cfg.get("deb_drop_train_prompt_ids"), deb_stage1_epochs_total=w_cfg.get("deb_stage1_epochs_total"))
++e1_ok = (CFG["h8_weights_md5"] is None or w_md5 == CFG["h8_weights_md5"]) and e1["deb_pooling"] == "mean" and e1["deb_pool_mode"] == "full"
++print(f"E1 가중치 {w_path} | md5 {w_md5} (기대 {CFG['h8_weights_md5']}) | cfg {e1} -> {'맞음' if e1_ok else '어긋남'}", flush=True)
++H8_TIMES["checks"]["E1"] = dict(e1, ok=bool(e1_ok))
++if not e1_ok:
++    h8_fail("E1 어긋남: 가중치 md5 또는 cfg가 다릅니다.")
++load_deb(model, w_path)  # strict (구조·라벨·풀링·풀 모드 확인)
++model.eval()
++del w_cfg
++gc.collect()
++H8_TIMES["stages_min"]["load"] = (time.time() - _t) / 60
++print(f"가중치 읽기 끝 | {elapsed()}", flush=True)
++
++# train: 2,699행 (E3)
++_t = time.time()
++n_tr = len(train) if CFG["h8_limit_train"] is None else CFG["h8_limit_train"]
++tr_ids = deb_tokenize(dtok, train.text.values[:n_tr])
++tr_emb, tr_log, _b = h8_forward(model, dtok, device, tr_ids, CFG["h8_batch"])
++tr_ba = balanced_accuracy_score(y[:n_tr], tr_log.argmax(1))
++ex = CFG["h8_expect"]
++e3_ok = ex is None or abs(tr_ba - ex["train_ba"]) <= ex["train_ba_tol"]
++e6_tr = float(np.mean([len(s) >= CFG["deb_max_len"] for s in tr_ids]))
++print(f"E3 train {n_tr:,}행 머리 로짓 BA {tr_ba:.4f} (기대 {ex and ex['train_ba']} ± {ex and ex['train_ba_tol']}) -> "
++      f"{'맞음' if e3_ok else '어긋남'} | 배치 {_b} | {time.time() - _t:.1f}초", flush=True)
++H8_TIMES["checks"]["E3"] = dict(train_ba=tr_ba, ok=bool(e3_ok))
++if not np.isfinite(tr_emb).all() or not np.isfinite(tr_log).all():
++    h8_fail("E4 어긋남: train 임베딩·로짓에 NaN/inf가 있습니다.")
++np.save(WORK_DIR / "train_emb.npy", tr_emb)
++np.save(WORK_DIR / "train_logits.npy", tr_log)
++np.save(WORK_DIR / "train_ids.npy", train.id.astype(str).values[:n_tr].astype("U"))
++H8_TIMES["stages_min"]["train"] = (time.time() - _t) / 60
++H8_TIMES["train_rows"] = n_tr
++h8_save_times()
++if not e3_ok:
++    h8_fail(f"E3 어긋남: train 머리 BA {tr_ba:.4f}. 토크나이저·가중치를 확인해야 합니다(풀은 계산하지 않음).")
++
++# 색인 풀 (E2)
++_t = time.time()
++dp, _ = deb_stage1_pool()
++n_drop = len(pool) - len(dp)
++n_lab = int(dp.model.nunique())
++e2_ok = ex is None or (len(dp) == ex["pool_rows"] and n_lab == ex["n_labels"] and n_drop == ex["dropped"])
++_e2x = "확인 안 함" if ex is None else f"{ex['pool_rows']:,}, {ex['n_labels']}, {ex['dropped']}"
++print(f"E2 색인 풀 {len(dp):,}행, 라벨 {n_lab}개, 뺀 train 프롬프트 행 {n_drop} (기대 {_e2x}) -> {'맞음' if e2_ok else '어긋남'}", flush=True)
++H8_TIMES["checks"]["E2"] = dict(pool_rows=len(dp), n_labels=n_lab, dropped=n_drop, ok=bool(e2_ok))
++if not e2_ok:
++    h8_fail("E2 어긋남: 색인 풀 행 수·라벨 수가 설계와 다릅니다.")
++if CFG["h8_limit_pool"] is not None:
++    dp = dp.iloc[:CFG["h8_limit_pool"]].reset_index(drop=True)
++    print(f"점검용: 풀 앞 {len(dp):,}행만 씁니다.")
++pool_texts = dp.text.tolist()
++rows_run, secs_run, rate = h8_pool_parts(model, dtok, device, pool_texts)
++H8_TIMES["stages_min"]["pool"] = (time.time() - _t) / 60
++H8_TIMES.update(pool_rows_this_run=rows_run, pool_secs_this_run=secs_run, pool_rows_per_s=rows_run / secs_run if secs_run else None,
++                batch=CFG["h8_batch"])
++print(f"풀 계산 끝: 이번 실행 {rows_run:,}행 {secs_run / 60:.1f}분" + (f" ({rows_run / secs_run:.1f}행/초)" if secs_run else "") + f" | {elapsed()}", flush=True)
++
++# 모으기 (E4, E6)
++_t = time.time()
++n_parts = math.ceil(len(dp) / CFG["h8_part_rows"])
++parts = [np.load(WORK_DIR / f"part_{p:02d}.npz") for p in range(n_parts)]
++pool_emb = np.concatenate([z["emb"] for z in parts]).astype(np.float16)
++pool_log = np.concatenate([z["logits"] for z in parts]).astype(np.float32)
++n_trunc_pool = int(sum(int(z["n_trunc"]) for z in parts))
++assert len(pool_emb) == len(dp) == len(pool_log)
++
++# E5: 풀 앞 64행을 배치 8로 다시 계산
++m = min(CFG["h8_e5_rows"], len(dp))
++z8, l8, _ = h8_forward(model, dtok, device, deb_tokenize(dtok, pool_texts[:m]), CFG["h8_e5_batch"])
++e5 = float(np.abs(z8 - pool_emb[:m].astype(np.float32)).max())
++e5_l = float(np.abs(l8 - pool_log[:m]).max())
++print(f"E5 풀 앞 {m}행 배치 {CFG['h8_e5_batch']}로 다시 계산: z 최대 절대 차이 {e5:.5f} (허용 < {CFG['h8_e5_tol']}, 저장 z는 fp16), "
++      f"로짓 최대 절대 차이 {e5_l:.5f}, |z| 최대 {np.abs(z8).max():.2f} -> {'맞음' if e5 < CFG['h8_e5_tol'] else '어긋남'}", flush=True)
++H8_TIMES["checks"]["E5"] = dict(z_max_abs=e5, logit_max_abs=e5_l, ok=bool(e5 < CFG["h8_e5_tol"]))
++
++bad_e = int((~np.isfinite(pool_emb)).any(1).sum()) + int((~np.isfinite(tr_emb)).any(1).sum())
++bad_l = int((~np.isfinite(pool_log)).any(1).sum()) + int((~np.isfinite(tr_log)).any(1).sum())
++print(f"E4 NaN/inf 행: 임베딩 {bad_e}개, 로짓 {bad_l}개 -> {'맞음' if bad_e + bad_l == 0 else '어긋남'}", flush=True)
++H8_TIMES["checks"]["E4"] = dict(bad_emb_rows=bad_e, bad_logit_rows=bad_l, ok=bad_e + bad_l == 0)
++e6_pool = n_trunc_pool / len(dp)
++print(f"E6 {CFG['deb_max_len']}토큰에 닿아 잘린 비율: train {e6_tr:.4%}, 풀 {e6_pool:.4%} ({n_trunc_pool:,}행) (기록만)", flush=True)
++H8_TIMES["checks"]["E6"] = dict(train=e6_tr, pool=e6_pool, pool_rows=n_trunc_pool)
++pool_ba = balanced_accuracy_score(dp.model.map(L2I).values, pool_log.argmax(1))
++print(f"참고: 풀 머리 로짓 BA {pool_ba:.4f} (풀은 Stage 1b 학습 데이터)", flush=True)
++H8_TIMES["pool_head_ba"] = pool_ba
++
++np.save(WORK_DIR / "pool_emb.npy", pool_emb)
++np.save(WORK_DIR / "pool_logits.npy", pool_log.astype(np.float16))
++np.savez(WORK_DIR / "pool_meta.npz", y=dp.model.map(L2I).values.astype(np.int16), row=dp.parquet_row.values.astype(np.int64),
++         prompt_group=dp.prompt_group.fillna("").astype(str).values.astype("U") if "prompt_group" in dp.columns else np.array([""] * len(dp)),
++         text_md5=np.array([hashlib.md5(t.encode("utf-8")).hexdigest() for t in pool_texts]).astype("U32"))
++H8_TIMES["stages_min"]["assemble"] = (time.time() - _t) / 60
++H8_TIMES["md5"] = {f: h8_md5(WORK_DIR / f) for f in ("pool_emb.npy", "pool_logits.npy", "pool_meta.npz", "train_emb.npy", "train_logits.npy")}
++if device.type == "cuda":
++    H8_TIMES["gpu_peak_gib"] = torch.cuda.max_memory_allocated() / 2**30
++    print(f"GPU 메모리 최대 {H8_TIMES['gpu_peak_gib']:.2f}GiB")
++H8_TIMES["total_min"] = (time.time() - T0) / 60
++h8_save_times()
++print("산출:", {k: v for k, v in H8_TIMES["md5"].items()}, flush=True)
++if bad_e + bad_l:
++    h8_fail("E4 어긋남: NaN/inf가 있습니다(파일은 저장함).")
++print("== H8 EMB DONE ==", elapsed(), flush=True)
+--- v11_H4 cell 22 뺌 (76줄): deb_oof, deb_test = None, None
+--- v11_H4 cell 24 뺌 (87줄): import itertools
+--- v11_H4 cell 26 뺌 (63줄): from scipy.special import log_softmax, logsumexp
+--- v11_H4 cell 28 뺌 (33줄): pred_eval = eval_lp.argmax(1)
+--- v11_H4 cell 30 뺌 (23줄): def topic_clusters(texts, distance):
+--- v11_H4 cell 32 뺌 (33줄): def sinkhorn_balance(lp, rho, n_iter, damping):
+--- v11_H4 cell 34 뺌 (7줄): submission = pd.DataFrame({"id": test["id"].values, "model": [LABELS[i] for i in final_lp.
+--- v11_H4 cell 35 뺌 (12줄): # Colab 전용: 결과 파일을 Google Drive로 복사 (Kaggle에서는 건너뜀)
+==== diff 끝: 코드 줄 +296 / -450 ====
