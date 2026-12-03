@@ -1,0 +1,556 @@
+{
+ "A1": {
+  "data/nlm-matched-clean/nlm_pool_v5.parquet": {
+   "bytes": 54745036,
+   "md5": "caa4624d3a12868225cb2ac41af84881"
+  },
+  "data/nlm-matched-clean/nlm_pool_v2.parquet": {
+   "bytes": 17484290,
+   "md5": "f56801049fac14e590a29aa752fd7642"
+  },
+  "data/nlm-matched-clean/nlm_matched_clean.parquet": {
+   "bytes": 11146946,
+   "md5": "92821d1343cb8aed64617462ea0dc678"
+  },
+  "data/nlm-matched-clean/dataset-metadata.json": {
+   "bytes": 2724,
+   "md5": "7cc3bd01c44b1dab0a5e059bbaf9d2d1"
+  },
+  "data/open-pool/ntl_open_pool.parquet": {
+   "bytes": 115325974,
+   "md5": "10d1c13b5a9f9a8c3c2cf64a1d4508b8"
+  },
+  "data/open-pool-v13/ntl_open_pool.parquet": {
+   "bytes": 122298391,
+   "md5": "615a92a87496c02d99aa6f468f06b547"
+  },
+  "data/open-pool-v13/dataset-metadata.json": {
+   "bytes": 46959,
+   "md5": "706ac84910e053939ba384113398809e"
+  },
+  "nlm-matched-clean_license": [
+   {
+    "name": "MIT"
+   }
+  ],
+  "nlm-matched-clean_title": "nlm-matched-clean",
+  "nlm-matched-clean_license_lines": [
+   "Upstream licences apply to their rows (`src` column)."
+  ],
+  "open-pool-v13_license": [
+   {
+    "name": "CC-BY-SA-4.0"
+   }
+  ],
+  "open-pool-v13_title": "Name That LLM Open Pool: 245k Route-Checked Texts",
+  "open-pool-v13_license_lines": [
+   "| License | **CC BY-SA 4.0** |",
+   "| the same plus licence/provenance filters and 8.6k new passages | 0.492 | +0.000 | 2 |",
+   "v9 and v10 use the licence and provenance filters (no loss) and keep the Kaggle Benchmarks proxy rows, flagged in",
+   "| Licence or provenance risk (licence-excluded source re-uploaded as CC0, unverifiable origin) | 4,289 |",
+   "| `sources.csv` | passages credited to each source dataset, with its licence |",
+   "| `source_license` | licence of `source_dataset` |"
+  ]
+ },
+ "A2": {
+  "label_names_equal_train": {
+   "ours_stage1": true,
+   "v5": true,
+   "v2": true,
+   "matched_clean": true,
+   "H49": true,
+   "C": true
+  },
+  "train_labels_equal": true,
+  "counts": {
+   "ours_stage1": {
+    "gpt-5.5": 14315,
+    "gpt-5.6-luna": 18874,
+    "gpt-5.6-sol": 14720,
+    "gpt-5.6-terra": 15697,
+    "gpt-6-astra": 11841,
+    "gemini-3.1-pro-preview": 10513,
+    "gemini-3.6-flash": 18447,
+    "gemini-3.7-flash": 3541,
+    "gemini-3.8-flash": 23537,
+    "claude-fable-5": 12764,
+    "claude-opus-4-6": 11168,
+    "claude-opus-4-8": 12158,
+    "claude-opus-5": 9880,
+    "claude-sonnet-5": 13218,
+    "qwen3.8-max": 4566,
+    "glm-5.3": 12450,
+    "glm-5.3-flash": 12745,
+    "kimi-k3": 10516
+   },
+   "v5": {
+    "gpt-5.5": 7958,
+    "gpt-5.6-luna": 11022,
+    "gpt-5.6-sol": 9032,
+    "gpt-5.6-terra": 9318,
+    "gpt-6-astra": 6644,
+    "gemini-3.1-pro-preview": 3677,
+    "gemini-3.6-flash": 6521,
+    "gemini-3.7-flash": 4797,
+    "gemini-3.8-flash": 9088,
+    "claude-fable-5": 6716,
+    "claude-opus-4-6": 4107,
+    "claude-opus-4-8": 4677,
+    "claude-opus-5": 3123,
+    "claude-sonnet-5": 5026,
+    "qwen3.8-max": 4093,
+    "glm-5.3": 8046,
+    "glm-5.3-flash": 9466,
+    "kimi-k3": 6588
+   },
+   "v2": {
+    "gpt-5.5": 2456,
+    "gpt-5.6-luna": 2595,
+    "gpt-5.6-sol": 2591,
+    "gpt-5.6-terra": 2690,
+    "gpt-6-astra": 2173,
+    "gemini-3.1-pro-preview": 1091,
+    "gemini-3.6-flash": 2372,
+    "gemini-3.7-flash": 2143,
+    "gemini-3.8-flash": 2847,
+    "claude-fable-5": 1608,
+    "claude-opus-4-6": 1894,
+    "claude-opus-4-8": 1916,
+    "claude-opus-5": 1763,
+    "claude-sonnet-5": 1902,
+    "qwen3.8-max": 1371,
+    "glm-5.3": 1950,
+    "glm-5.3-flash": 1984,
+    "kimi-k3": 1906
+   },
+   "matched_clean": {
+    "gpt-5.5": 1261,
+    "gpt-5.6-luna": 1475,
+    "gpt-5.6-sol": 1382,
+    "gpt-5.6-terra": 1478,
+    "gpt-6-astra": 1003,
+    "gemini-3.1-pro-preview": 1211,
+    "gemini-3.6-flash": 1727,
+    "gemini-3.7-flash": 1127,
+    "gemini-3.8-flash": 1855,
+    "claude-fable-5": 1627,
+    "claude-opus-4-6": 1918,
+    "claude-opus-4-8": 1924,
+    "claude-opus-5": 1770,
+    "claude-sonnet-5": 1927,
+    "qwen3.8-max": 663,
+    "glm-5.3": 709,
+    "glm-5.3-flash": 713,
+    "kimi-k3": 673
+   },
+   "H49": {
+    "gpt-5.5": 7928,
+    "gpt-5.6-luna": 10923,
+    "gpt-5.6-sol": 8977,
+    "gpt-5.6-terra": 9250,
+    "gpt-6-astra": 6628,
+    "gemini-3.1-pro-preview": 3647,
+    "gemini-3.6-flash": 6492,
+    "gemini-3.7-flash": 4689,
+    "gemini-3.8-flash": 9053,
+    "claude-fable-5": 6706,
+    "claude-opus-4-6": 4083,
+    "claude-opus-4-8": 4655,
+    "claude-opus-5": 3111,
+    "claude-sonnet-5": 4995,
+    "qwen3.8-max": 4080,
+    "glm-5.3": 7961,
+    "glm-5.3-flash": 9376,
+    "kimi-k3": 6576
+   },
+   "C": {
+    "gpt-5.5": 7411,
+    "gpt-5.6-luna": 9739,
+    "gpt-5.6-sol": 7631,
+    "gpt-5.6-terra": 8083,
+    "gpt-6-astra": 6151,
+    "gemini-3.1-pro-preview": 5414,
+    "gemini-3.6-flash": 9501,
+    "gemini-3.7-flash": 1856,
+    "gemini-3.8-flash": 12108,
+    "claude-fable-5": 6527,
+    "claude-opus-4-6": 5820,
+    "claude-opus-4-8": 6255,
+    "claude-opus-5": 5120,
+    "claude-sonnet-5": 6793,
+    "qwen3.8-max": 2336,
+    "glm-5.3": 6418,
+    "glm-5.3-flash": 6588,
+    "kimi-k3": 5379
+   }
+  }
+ },
+ "A3": {
+  "train_text_equal": {
+   "v5": 0,
+   "v2": 0,
+   "matched_clean": 0
+  },
+  "prompt_key_eq_train": 0,
+  "prompt_key_tail_eq_train": 4,
+  "v5_in_drop86": 5,
+  "drop86": 86,
+  "leak_dist": {
+   "v5_out_ours(5번 대상)": {
+    "n": 22584,
+    "sim_train_prompt": {
+     "50": 0.08431174233555794,
+     "90": 0.1399099349975586,
+     "99": 0.228534007668495,
+     "99.9": 0.29114086014032575,
+     "100": 0.36080417037010193,
+     "mean": 0.09200965619197012
+    },
+    "max_cos_train": {
+     "50": 0.08994751051068306,
+     "90": 0.13184457570314406,
+     "99": 0.1951960487663743,
+     "99.9": 0.2510920736789708,
+     "100": 0.3011421859264374,
+     "mean": 0.09540081649422884
+    },
+    "over_sim": 763,
+    "over_maxcos": 1,
+    "over_any": 764
+   },
+   "v5_in_ours": {
+    "n": 97310,
+    "sim_train_prompt": {
+     "50": 0.08371791616082191,
+     "90": 0.1427547320723534,
+     "99": 0.22862515434622774,
+     "99.9": 0.26842735350132085,
+     "100": 0.35755395889282227,
+     "mean": 0.09198582641112918
+    },
+    "max_cos_train": {
+     "50": 0.08950601890683174,
+     "90": 0.1342183291912079,
+     "99": 0.20114519491791732,
+     "99.9": 0.25165172308683526,
+     "100": 0.31074070930480957,
+     "mean": 0.09549854510612024
+    },
+    "over_sim": 3488,
+    "over_maxcos": 1,
+    "over_any": 3489
+   },
+   "ours_sample_20k": {
+    "n": 20000,
+    "sim_train_prompt": {
+     "50": 0.08382001146674156,
+     "90": 0.15664897412061704,
+     "99": 0.3212056881189326,
+     "99.9": 0.3795820123553348,
+     "100": 0.4088525176048279,
+     "mean": 0.09747352782767266
+    },
+    "max_cos_train": {
+     "50": 0.0896647684276104,
+     "90": 0.1447617769241333,
+     "99": 0.26219649642705917,
+     "99.9": 0.2997943934500232,
+     "100": 0.3132522702217102,
+     "mean": 0.09932896593566984
+    },
+    "over_sim": 1327,
+    "over_maxcos": 20,
+    "over_any": 1327
+   }
+  },
+  "steps": {
+   "0 원본": 119899,
+   "1 18라벨 밖 제거": 119899,
+   "2 train norm 같음 제거": 119899,
+   "3 프롬프트 id 86행과 norm 같음 제거": 119894,
+   "4 norm 중복 제거": 119894,
+   "5 누수 점검(우리 풀 밖만) 제거": 119130
+  }
+ },
+ "A4": {
+  "v5_src_top30": {
+   "drjcfmd/ntl-generated-v2": 13499,
+   "arxitekton/ntl-claude-gen-v1": 12377,
+   "willrice/name-that-llm-openrouter-harvest": 10625,
+   "trnhip/ntl-api-gen": 8224,
+   "maniceet/name-that-llm-openrouter-openai-generations": 7548,
+   "prvsiyan/prvsiyans-extended-name-that-llm-dataset": 6185,
+   "seyitkaangunes/ntl-extra-api-passages": 4924,
+   "lxdlxdlxd/ntl-synth-generations-v1": 4330,
+   "alperen5252525/ntl-vertex-gemini-proxy-gpt-generations": 3675,
+   "michaelsemenoff/ntl-pool-v3": 3506,
+   "arxitekton/ntl-claude-gen-v2": 3311,
+   "abhinavsaipodugu/ntl-proxy-gpt-gemini-passages": 2942,
+   "pardheev/ntl-proxy-extra-passages": 2731,
+   "lucasboesen/ntl-free-proxy-generations": 2691,
+   "ayhampar/ntl-ft-olmo-pair:pool_clean": 2653,
+   "aswathvanan/ntl-proxy-passages": 2583,
+   "kenandemirci/ntl-glm-gemini-generations": 2128,
+   "chosunghwan/ntl-gemini-new-prompts": 2007,
+   "zbigniewkirchner/ntl-extra-gpt-passages": 1926,
+   "ahmedberatozer/ntl-pool-v4": 1920,
+   "tadeuhayashida/ntl-claude-fable-5-generations": 1454,
+   "dedruck/ntl-proxy-gen": 1443,
+   "trnhip/ntl-proxy-gen": 1412,
+   "bingli283/ntl-gen-pilot-v1": 1375,
+   "dhruvtibarewal/nlm-matched-clean:pool_v2": 1249,
+   "own_gen": 1223,
+   "darragh1walsh/ntl-kaggle-ai-gen-run-1": 1135,
+   "illiadolenko/ntl-generated-corpus-v1": 1126,
+   "abdullah1afify/ntl-generations": 990,
+   "nishantdahal/ntl-two-stage-lora:pool_v1": 982
+  },
+  "v5_out_ours_src_top30": {
+   "maniceet/name-that-llm-openrouter-openai-generations": 7548,
+   "prvsiyan/prvsiyans-extended-name-that-llm-dataset": 5287,
+   "ayhampar/ntl-ft-olmo-pair:pool_clean": 1300,
+   "dhruvtibarewal/nlm-matched-clean:pool_v2": 1249,
+   "drjcfmd/ntl-generated-v2": 1246,
+   "own_gen": 1223,
+   "local/kaggle_harvest": 798,
+   "willrice/name-that-llm-openrouter-harvest": 765,
+   "michaelsemenoff/ntl-pool-v3": 710,
+   "chosunghwan/ntl-gemini-new-prompts": 569,
+   "abdelghanyrageh/ntl-extra-merged": 451,
+   "illiadolenko/ntl-generated-corpus-v1": 292,
+   "ahmedberatozer/ntl-pool-v4": 267,
+   "darragh1walsh/ntl-kaggle-ai-gen-run-1": 141,
+   "alperen5252525/ntl-vertex-gemini-proxy-gpt-generations": 119,
+   "pukkei37/ntl-pool-v2": 115,
+   "lxdlxdlxd/ntl-synth-generations-v1": 93,
+   "lucasboesen/ntl-free-proxy-generations": 89,
+   "seyitkaangunes/ntl-extra-api-passages": 50,
+   "sunny114514/ntl-mega-corpus": 50,
+   "local/evren_batch_pilot": 43,
+   "ziyuzhou1207/ntl-zz-proxy-generations": 31,
+   "zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations": 29,
+   "prvsiyan/ntl-public-in-style-pool-v1": 29,
+   "trnhip/ntl-api-gen": 18,
+   "bingli283/ntl-gen-pilot-v1": 18,
+   "arxitekton/ntl-claude-gen-v1": 11,
+   "pardheev/ntl-proxy-extra-passages": 10,
+   "kenandemirci/ntl-glm-gemini-generations": 9,
+   "arxitekton/ntl-claude-gen-v2": 5
+  },
+  "v5_in_ours_source_dataset_top20": {
+   "arxitekton/ntl-claude-gen-v1": 12366,
+   "drjcfmd/ntl-generated-v2": 12253,
+   "willrice/name-that-llm-openrouter-harvest": 12040,
+   "trnhip/ntl-api-gen": 8206,
+   "vbandaru/ntl-extra-passages-w05": 4350,
+   "lxdlxdlxd/ntl-synth-generations-v1": 4237,
+   "alperen5252525/ntl-vertex-gemini-proxy-gpt-generations": 3556,
+   "arxitekton/ntl-claude-gen-v2": 3306,
+   "abhinavsaipodugu/ntl-proxy-gpt-gemini-passages": 2940,
+   "michaelsemenoff/ntl-pool-v3": 2796,
+   "pardheev/ntl-proxy-extra-passages": 2721,
+   "aswathvanan/ntl-proxy-passages": 2579,
+   "michaelsemenoff/ntl-own-extra-v1": 2517,
+   "seyitkaangunes/ntl-extra-api-passages": 2307,
+   "kenandemirci/ntl-glm-gemini-generations": 2119,
+   "zbigniewkirchner/ntl-extra-gpt-passages": 1924,
+   "tadeuhayashida/ntl-claude-fable-5-generations": 1586,
+   "chosunghwan/ntl-gemini-new-prompts": 1438,
+   "dedruck/ntl-proxy-gen": 1414,
+   "trnhip/ntl-proxy-gen": 1411
+  },
+  "H49_src_top30": {
+   "drjcfmd/ntl-generated-v2": 13414,
+   "arxitekton/ntl-claude-gen-v1": 12377,
+   "willrice/name-that-llm-openrouter-harvest": 10610,
+   "trnhip/ntl-api-gen": 8223,
+   "maniceet/name-that-llm-openrouter-openai-generations": 7267,
+   "prvsiyan/prvsiyans-extended-name-that-llm-dataset": 6063,
+   "seyitkaangunes/ntl-extra-api-passages": 4924,
+   "lxdlxdlxd/ntl-synth-generations-v1": 4322,
+   "alperen5252525/ntl-vertex-gemini-proxy-gpt-generations": 3675,
+   "michaelsemenoff/ntl-pool-v3": 3488,
+   "arxitekton/ntl-claude-gen-v2": 3311,
+   "abhinavsaipodugu/ntl-proxy-gpt-gemini-passages": 2942,
+   "pardheev/ntl-proxy-extra-passages": 2728,
+   "lucasboesen/ntl-free-proxy-generations": 2690,
+   "ayhampar/ntl-ft-olmo-pair:pool_clean": 2598,
+   "aswathvanan/ntl-proxy-passages": 2583,
+   "kenandemirci/ntl-glm-gemini-generations": 2128,
+   "chosunghwan/ntl-gemini-new-prompts": 2004,
+   "zbigniewkirchner/ntl-extra-gpt-passages": 1926,
+   "ahmedberatozer/ntl-pool-v4": 1916,
+   "tadeuhayashida/ntl-claude-fable-5-generations": 1454,
+   "dedruck/ntl-proxy-gen": 1443,
+   "trnhip/ntl-proxy-gen": 1412,
+   "bingli283/ntl-gen-pilot-v1": 1370,
+   "dhruvtibarewal/nlm-matched-clean:pool_v2": 1215,
+   "own_gen": 1172,
+   "darragh1walsh/ntl-kaggle-ai-gen-run-1": 1129,
+   "illiadolenko/ntl-generated-corpus-v1": 1117,
+   "abdullah1afify/ntl-generations": 990,
+   "nishantdahal/ntl-two-stage-lora:pool_v1": 982
+  }
+ },
+ "A5": {
+  "v5_and_ours": 97310,
+  "v5_minus_ours": 22589,
+  "ours_minus_v5": 133640,
+  "ours_minus_v5_by_label": {
+   "gemini-3.8-flash": 15694,
+   "gemini-3.6-flash": 12710,
+   "gpt-5.6-luna": 9840,
+   "claude-sonnet-5": 8956,
+   "claude-opus-4-8": 8228,
+   "gpt-5.6-terra": 7955,
+   "claude-opus-4-6": 7796,
+   "gemini-3.1-pro-preview": 7513,
+   "gpt-5.6-sol": 7309,
+   "gpt-5.5": 7308,
+   "claude-opus-5": 7104,
+   "glm-5.3": 6712,
+   "glm-5.3-flash": 6507,
+   "claude-fable-5": 6477,
+   "gpt-6-astra": 5679,
+   "kimi-k3": 4700,
+   "gemini-3.7-flash": 2333,
+   "qwen3.8-max": 819
+  },
+  "ours_minus_v5_source_top20": {
+   "harshitkmr/ntl-google-gen-v1": 17798,
+   "kilupy/ntl-claude-family-passages": 14148,
+   "elliotthankinson/ntl-exact-gens-v3": 13359,
+   "abdullah1afify/ntl-generations": 13326,
+   "trnhip/ntl-api-gen": 8612,
+   "drjcfmd/ntl-generated-v2": 8147,
+   "darragh1walsh/ntl-kaggle-ai-gen-run-1": 6595,
+   "adurey/ntl-proxy-gen-20261031": 4742,
+   "elliotthankinson/ntl-tells-v4": 4393,
+   "davidpiln/ntl-vertex-gemini-gen": 4187,
+   "alessandrolair/ntl-kaggle-benchmarks-generated-passages": 3701,
+   "lucasboesen/ntl-free-proxy-generations": 3674,
+   "kilupy/ntl-18-model-corpus": 3359,
+   "parkjinsu1/ntl-kb-proxy-panels": 2908,
+   "yutoab/ntl-free-proxy-thin-labels": 2119,
+   "mathleteutd/ntl-12-model-proxy-passages": 2063,
+   "vidhikishorwaghela/ntl-own-proxy-generations": 2018,
+   "zeminglii/ntl-own-exact-route-generations": 2000,
+   "dhananjayk2609/ntl-panel-gap-passages-kaggle-benchmarks": 1942,
+   "aswathvanan/ntl-proxy-passages": 1675
+  },
+  "ours_source_top20": {
+   "drjcfmd/ntl-generated-v2": 20400,
+   "harshitkmr/ntl-google-gen-v1": 17798,
+   "trnhip/ntl-api-gen": 16818,
+   "abdullah1afify/ntl-generations": 14314,
+   "kilupy/ntl-claude-family-passages": 14148,
+   "elliotthankinson/ntl-exact-gens-v3": 13359,
+   "arxitekton/ntl-claude-gen-v1": 12463,
+   "willrice/name-that-llm-openrouter-harvest": 12083,
+   "darragh1walsh/ntl-kaggle-ai-gen-run-1": 7589,
+   "adurey/ntl-proxy-gen-20261031": 4742,
+   "elliotthankinson/ntl-tells-v4": 4393,
+   "vbandaru/ntl-extra-passages-w05": 4359,
+   "lxdlxdlxd/ntl-synth-generations-v1": 4348,
+   "aswathvanan/ntl-proxy-passages": 4254,
+   "davidpiln/ntl-vertex-gemini-gen": 4187,
+   "abhinavsaipodugu/ntl-proxy-gpt-gemini-passages": 3914,
+   "alessandrolair/ntl-kaggle-benchmarks-generated-passages": 3701,
+   "lucasboesen/ntl-free-proxy-generations": 3674,
+   "alperen5252525/ntl-vertex-gemini-proxy-gpt-generations": 3573,
+   "kilupy/ntl-18-model-corpus": 3359
+  },
+  "v5_in_v18": 97315,
+  "v5_minus_v18": 22584,
+  "v18_minus_v5": 148271,
+  "H49_in_ours": 97310,
+  "H49_out_ours": 21820
+ },
+ "A6": {
+  "ours_raw": {
+   "flag_train_prompt_regen": 0,
+   "flag_near_train_prompt": 0,
+   "flag_kb_proxy": 87963,
+   "flag_kb_proxy_after_ruling": 21154
+  },
+  "ours_stage1": {
+   "flag_train_prompt_regen": 0,
+   "flag_near_train_prompt": 0,
+   "flag_kb_proxy": 87963,
+   "flag_kb_proxy_after_ruling": 21154
+  },
+  "H49_flag_kb_proxy": {
+   "rows_in_ours": 97310,
+   "flagged": 24068,
+   "frac_of_in_ours": 0.2473332648237591
+  },
+  "C_flag_kb_proxy": {
+   "rows": 119130,
+   "flagged": 45291,
+   "frac": 0.380181314530345
+  },
+  "H49_flag_kb_proxy_after_ruling": {
+   "rows_in_ours": 97310,
+   "flagged": 0,
+   "frac_of_in_ours": 0.0
+  },
+  "C_flag_kb_proxy_after_ruling": {
+   "rows": 119130,
+   "flagged": 10848,
+   "frac": 0.09106018635104508
+  }
+ },
+ "A7": {
+  "H49": {
+   "words": {
+    "50": 102.0,
+    "90": 205.0,
+    "99": 251.0,
+    "100": 300.0,
+    "mean": 114.558616637287
+   },
+   "tokens": {
+    "50": 127.0,
+    "90": 251.0,
+    "99": 309.0,
+    "100": 512.0,
+    "mean": 142.72749937043565
+   },
+   "trunc512": 6
+  },
+  "C": {
+   "words": {
+    "50": 102.0,
+    "90": 202.0,
+    "99": 251.0,
+    "100": 275.0,
+    "mean": 112.97413749685218
+   },
+   "tokens": {
+    "50": 127.0,
+    "90": 247.0,
+    "99": 309.0,
+    "100": 512.0,
+    "mean": 140.9103668261563
+   },
+   "trunc512": 3
+  },
+  "train": {
+   "words": {
+    "50": 101.0,
+    "90": 206.0,
+    "99": 248.0,
+    "100": 274.0,
+    "mean": 114.65950351982215
+   },
+   "tokens": {
+    "50": 125.0,
+    "90": 248.0,
+    "99": 299.02,
+    "100": 351.0,
+    "mean": 140.9344201556132
+   },
+   "trunc512": 0
+  }
+ }
+}

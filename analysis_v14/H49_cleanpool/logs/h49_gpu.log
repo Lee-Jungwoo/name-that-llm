@@ -1,0 +1,426 @@
+[2026-12-04 00:15:03] run_h49_gpu.sh p0 | PY /home/linux/jw/venv-ntl/bin/python | git d44ed6e | DESKTOP-VVOBDL0
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 3060, 183 MiB, 12288 MiB
+h49_gpu.py CFG 덮어쓰기: {'deb_grad_ckpt': True, 'deb_stage1_ckpt_min': 30, 'deb_stage1_budget_h': 14.0, 'deb_stage2_budget_h': 2.0, 'deb_val_points': [10, 10], 'deb_file_tag': 'v14h49_H49'}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/linux/jw/name-that-llm/analysis_v4/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+[   0.0분] GPU: NVIDIA GeForce RTX 3060 | torch 2.15.0+cu132 | transformers 5.24.1 | deb_amp auto (치환: float16 고정) | grad ckpt True | stage1 ckpt 30 분 | stage1 budget 14.0 | stage2 budget 2.0 | val points [10, 10] | 배치 8 × 누적 2 | CPU 스레드 8 | PYTORCH_CUDA_ALLOC_CONF None
+[   0.0분] 사전학습 가중치 /home/linux/jw/name-that-llm/out/v14/H49/base/deberta-v3-large/pytorch_model.bin md5 917265658911f15661869fc4c06bb23c (기대 917265658911f15661869fc4c06bb23c) -> 같음
+[   0.0분] BUILD_DIR /home/linux/jw/name-that-llm/out/v14/H49/base/h49_build: config.json -> /home/linux/jw/name-that-llm/out/v14/H49/base/deberta-v3-large/config.json, pytorch_model.bin -> /home/linux/jw/name-that-llm/out/v14/H49/base/deberta-v3-large/pytorch_model.bin, tokenizer.json -> /home/linux/jw/name-that-llm/out/v11/H4/kaggle_ds/ntl_deb_base/tokenizer.json, tokenizer_config.json -> /home/linux/jw/name-that-llm/out/v11/H4/kaggle_ds/ntl_deb_base/tokenizer_config.json
+[   0.0분] fold 0 = oof_v4 fold 0 = V11 OOF fold 0: 540행 (학습 2159행) | V11 fold 0 단독 BA 0.6019
+[   0.1분] 우리 풀: 원본 231,036행 -> 18라벨·train norm 제외 231,036행 -> 프롬프트 id 제외 86행 -> Stage 1 230,950행
+[   0.1분] 군 데이터 /home/linux/jw/name-that-llm/out/v14/H49/arms.npz: N 119,130 | H49 digest 85e196715d9e… | C digest a99e1195f05a… (원본 파일에서 다시 읽어 같음 확인)
+[   0.1분] 군 라벨별 행 수: H49 [7928, 10923, 8977, 9250, 6628, 3647, 6492, 4689, 9053, 6706, 4083, 4655, 3111, 4995, 4080, 7961, 9376, 6576] | C [7411, 9739, 7631, 8083, 6151, 5414, 9501, 1856, 12108, 6527, 5820, 6255, 5120, 6793, 2336, 6418, 6588, 5379]
+[   0.2분] R2 토크나이저: train 2,699행 중 사전학습 spm.model(sentencepiece) id와 v11 토크나이저 id가 같은 행 2,687, 다른 행 12 (허용 12) | v11 [UNK] 토큰 19 | spm 조각 128,000, v11 어휘 128,001 | [CLS] 1 [SEP] 2 [PAD] 0 | 다른 행에서 v11이 [UNK]로 낸 문자 {'U+00B2 SUPERSCRIPT TWO': 7, 'U+207B SUPERSCRIPT MINUS': 7, 'U+00B3 SUPERSCRIPT THREE': 7, 'U+2076 SUPERSCRIPT SIX': 4, 'U+2082 SUBSCRIPT TWO': 3, 'U+207A SUPERSCRIPT PLUS SIGN': 2, 'U+2080 SUBSCRIPT ZERO': 2, 'U+2075 SUPERSCRIPT FIVE': 1, 'U+2077 SUPERSCRIPT SEVEN': 1}
+Loading weights:   0%|          | 0/390 [00:00<?, ?it/s]Loading weights: 100%|██████████| 390/390 [00:00<00:00, 18601.50it/s]
+DeBERTa: /home/linux/jw/name-that-llm/out/v14/H49/base/h49_build | 파라미터 434,030,610개 (전부 학습) | 연산 정밀도 torch.float16 | 풀링 mean
+[   0.2분] [R5-H49] 시작 모델: build_deberta(/home/linux/jw/name-that-llm/out/v14/H49/base/h49_build) 직전 torch·cuda·numpy·random 시드 42 | 헤드 가중치 합 -1.2128032818 | 토크나이저 DebertaV2Tokenizer pad 0
+[   0.2분] LOAD REPORT: backbone 텐서 390개 중 pytorch_model.bin(deberta.*)과 이름이 맞는 텐서 390개, missing [], 최대 절대 차이 0.0 | 파일에만 있음(안 씀) 1개 ['embeddings.position_embeddings.weight'] + 다른 접두 ['lm_predictions', 'mask_predictions'] | 새로 초기화 = 헤드 ['head.weight', 'head.bias'] -> 사전학습 가중치 읽음
+Loading weights:   0%|          | 0/390 [00:00<?, ?it/s]Loading weights: 100%|██████████| 390/390 [00:00<00:00, 14836.59it/s]
+DeBERTa: /home/linux/jw/name-that-llm/out/v14/H49/base/h49_build | 파라미터 434,030,610개 (전부 학습) | 연산 정밀도 torch.float16 | 풀링 mean
+[   0.6분] [R5-C] 시작 모델: build_deberta(/home/linux/jw/name-that-llm/out/v14/H49/base/h49_build) 직전 torch·cuda·numpy·random 시드 42 | 헤드 가중치 합 -1.2128032818 | 토크나이저 DebertaV2Tokenizer pad 0
+[   1.0분] R5 사전 점검: 시작 모델 두 번 (군 순서 ['H49', 'C']) train 검증 2,699행 손실 2.962495 / 2.962495, BA 0.05074 / 0.05074 | 가중치 최대 절대 차이 0.0 -> 맞음
+[   1.0분] ===== 군 H49: N 119,130 | 파일 태그 v14h49_H49 =====
+Loading weights:   0%|          | 0/390 [00:00<?, ?it/s]Loading weights: 100%|██████████| 390/390 [00:00<00:00, 17150.66it/s]
+DeBERTa: /home/linux/jw/name-that-llm/out/v14/H49/base/h49_build | 파라미터 434,030,610개 (전부 학습) | 연산 정밀도 torch.float16 | 풀링 mean
+[   1.0분] [H49] 시작 모델: build_deberta(/home/linux/jw/name-that-llm/out/v14/H49/base/h49_build) 직전 torch·cuda·numpy·random 시드 42 | 헤드 가중치 합 -1.2128032818 | 토크나이저 DebertaV2Tokenizer pad 0
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 0.606 / 최대 2.127 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 119,130행 | 라벨별 최소 3,111 / 최대 10,923
+[H49-stage1] 행 119,130개 | 스텝 7446 (epoch 1, 실효 배치 16) | warmup 744 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 42(+epoch)
+[H49-stage1] val 0/7446: loss 2.9625, BA 0.0507 (train loss 0.000) | 0.4분
+[   1.5분] [H49-stage1] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 25/25 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[H49-stage1] 148/7446 loss 2.883 | 2.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage1] 296/7446 loss 2.327 | 4.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1] 444/7446 loss 2.097 | 6.5분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1] 592/7446 loss 2.075 | 8.5분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1] 740/7446 loss 2.051 | 10.5분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1] val 744/7446: loss 1.8781, BA 0.2927 (train loss 2.034) | 10.9분
+[H49-stage1] 888/7446 loss 1.937 | 12.8분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1] 1036/7446 loss 1.936 | 14.7분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1] 1184/7446 loss 1.914 | 16.7분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1] 1332/7446 loss 1.848 | 18.7분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1] 1480/7446 loss 1.810 | 20.7분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1] val 1488/7446: loss 1.6325, BA 0.3745 (train loss 1.794) | 21.2분
+[H49-stage1] 1628/7446 loss 1.816 | 23.2분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1] 1776/7446 loss 1.795 | 25.1분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1] 1924/7446 loss 1.729 | 27.2분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1] 2072/7446 loss 1.738 | 29.2분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1] 체크포인트 저장: 2162/7446 스텝 | 30.4분
+[H49-stage1] 2220/7446 loss 1.846 | 31.2분 | 건너뜀 0, fp16 overflow 1, scale 65536
+[H49-stage1] val 2232/7446: loss 1.5337, BA 0.4279 (train loss 1.826) | 31.7분
+[H49-stage1] 2368/7446 loss 1.688 | 33.6분 | 건너뜀 0, fp16 overflow 1, scale 65536
+[H49-stage1] 2516/7446 loss 1.651 | 35.6분 | 건너뜀 0, fp16 overflow 1, scale 65536
+[H49-stage1] 2664/7446 loss 1.686 | 37.6분 | 건너뜀 0, fp16 overflow 1, scale 65536
+[H49-stage1] 2812/7446 loss 1.591 | 39.6분 | 건너뜀 0, fp16 overflow 1, scale 65536
+[H49-stage1] 2960/7446 loss 1.616 | 41.6분 | 건너뜀 0, fp16 overflow 1, scale 65536
+[H49-stage1] val 2976/7446: loss 1.5207, BA 0.4197 (train loss 1.605) | 42.2분
+[H49-stage1] 3108/7446 loss 1.625 | 44.0분 | 건너뜀 0, fp16 overflow 1, scale 65536
+[H49-stage1] 3256/7446 loss 1.558 | 46.0분 | 건너뜀 0, fp16 overflow 1, scale 65536
+[H49-stage1] 3404/7446 loss 1.650 | 47.9분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] 3552/7446 loss 1.655 | 50.0분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] 3700/7446 loss 1.497 | 52.0분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] val 3720/7446: loss 1.3189, BA 0.4994 (train loss 1.572) | 52.6분
+[H49-stage1] 3848/7446 loss 1.544 | 54.4분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] 3996/7446 loss 1.602 | 56.4분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] 4144/7446 loss 1.528 | 58.4분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] 4292/7446 loss 1.515 | 60.4분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] 체크포인트 저장: 4292/7446 스텝 | 60.5분
+[H49-stage1] 4440/7446 loss 1.479 | 62.5분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] val 4464/7446: loss 1.3399, BA 0.5080 (train loss 1.473) | 63.2분
+[H49-stage1] 4588/7446 loss 1.562 | 64.9분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] 4736/7446 loss 1.499 | 66.9분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] 4884/7446 loss 1.499 | 68.9분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] 5032/7446 loss 1.461 | 70.9분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] 5180/7446 loss 1.506 | 72.9분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] val 5208/7446: loss 1.3075, BA 0.5135 (train loss 1.490) | 73.7분
+[H49-stage1] 5328/7446 loss 1.417 | 75.3분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1] 5476/7446 loss 1.404 | 77.4분 | 건너뜀 0, fp16 overflow 2, scale 65536
+[H49-stage1] 5624/7446 loss 1.381 | 79.4분 | 건너뜀 0, fp16 overflow 3, scale 32768
+[H49-stage1] 5772/7446 loss 1.410 | 81.5분 | 건너뜀 0, fp16 overflow 3, scale 32768
+[H49-stage1] 5920/7446 loss 1.433 | 83.5분 | 건너뜀 0, fp16 overflow 3, scale 32768
+[H49-stage1] val 5952/7446: loss 1.3173, BA 0.5076 (train loss 1.394) | 84.3분
+[H49-stage1] 6068/7446 loss 1.387 | 85.9분 | 건너뜀 0, fp16 overflow 3, scale 32768
+[H49-stage1] 6216/7446 loss 1.391 | 87.9분 | 건너뜀 0, fp16 overflow 3, scale 32768
+[H49-stage1] 6364/7446 loss 1.457 | 89.9분 | 건너뜀 0, fp16 overflow 4, scale 16384
+[H49-stage1] 체크포인트 저장: 6405/7446 스텝 | 90.5분
+[H49-stage1] 6512/7446 loss 1.414 | 92.0분 | 건너뜀 0, fp16 overflow 4, scale 16384
+[H49-stage1] 6660/7446 loss 1.417 | 94.0분 | 건너뜀 0, fp16 overflow 4, scale 16384
+[H49-stage1] val 6696/7446: loss 1.2435, BA 0.5361 (train loss 1.436) | 94.8분
+[H49-stage1] 6808/7446 loss 1.410 | 96.4분 | 건너뜀 0, fp16 overflow 4, scale 16384
+[H49-stage1] 6956/7446 loss 1.414 | 98.4분 | 건너뜀 0, fp16 overflow 4, scale 16384
+[H49-stage1] 7104/7446 loss 1.407 | 100.3분 | 건너뜀 0, fp16 overflow 4, scale 16384
+[H49-stage1] 7252/7446 loss 1.413 | 102.3분 | 건너뜀 0, fp16 overflow 4, scale 16384
+[H49-stage1] 7400/7446 loss 1.450 | 104.4분 | 건너뜀 0, fp16 overflow 4, scale 16384
+[H49-stage1] val 7440/7446: loss 1.2592, BA 0.5354 (train loss 1.427) | 105.3분
+[H49-stage1] val 7446/7446: loss 1.2592, BA 0.5358 (train loss 1.451) | 105.7분
+[H49-stage1] 완료: 7446스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 4회, 105.7분
+[ 106.9분] [H49-stage1] 끝: 이번 실행 105.8분 | GPU 최대 8.16GiB | 곡선 마지막 {'step': 7446, 'n_steps': 7446, 'train_loss': 1.45082, 'val_loss': 1.25919, 'val_ba': 0.53577, 'minutes': 105.7, 'skipped': 0, 'overflow': 4} | 저장 ntl_deb_v14h49_H49_stage1.pt (md5 2a33f560bd6e4c0c656d0561077cd5bd) -> load_deb (fp16 반올림) | 체크포인트 지움
+[ 106.9분] [S1_H49] fold 0 단독 BA 0.5111 | NaN/inf 행 0 | 예측 4.5초
+[H49-stage1b] 행 119,130개 | 스텝 7446 (epoch 1, 실효 배치 16) | warmup 372 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[H49-stage1b] val 0/7446: loss 1.2592, BA 0.5354 (train loss 0.000) | 0.4분
+[ 107.4분] [H49-stage1b] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 25/25 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[H49-stage1b] 148/7446 loss 1.238 | 2.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage1b] 296/7446 loss 1.250 | 4.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage1b] 444/7446 loss 1.339 | 6.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1b] 592/7446 loss 1.316 | 8.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1b] 740/7446 loss 1.256 | 10.5분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1b] val 744/7446: loss 1.4306, BA 0.4754 (train loss 1.283) | 10.9분
+[H49-stage1b] 888/7446 loss 1.328 | 12.8분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1b] 1036/7446 loss 1.259 | 14.8분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1b] 1184/7446 loss 1.319 | 16.8분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[H49-stage1b] 1332/7446 loss 1.313 | 18.8분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] 1480/7446 loss 1.266 | 20.9분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] val 1488/7446: loss 1.3770, BA 0.4902 (train loss 1.271) | 21.3분
+[H49-stage1b] 1628/7446 loss 1.364 | 23.3분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] 1776/7446 loss 1.323 | 25.3분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] 1924/7446 loss 1.272 | 27.3분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] 2072/7446 loss 1.287 | 29.3분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] 체크포인트 저장: 2154/7446 스텝 | 30.4분
+[H49-stage1b] 2220/7446 loss 1.311 | 31.3분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] val 2232/7446: loss 1.4738, BA 0.4698 (train loss 1.327) | 31.8분
+[H49-stage1b] 2368/7446 loss 1.294 | 33.6분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] 2516/7446 loss 1.316 | 35.7분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] 2664/7446 loss 1.243 | 37.7분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] 2812/7446 loss 1.312 | 39.7분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] 2960/7446 loss 1.269 | 41.7분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] val 2976/7446: loss 1.3431, BA 0.5158 (train loss 1.281) | 42.2분
+[H49-stage1b] 3108/7446 loss 1.256 | 44.0분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] 3256/7446 loss 1.267 | 46.1분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[H49-stage1b] 3404/7446 loss 1.277 | 48.2분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1b] 3552/7446 loss 1.283 | 50.2분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1b] 3700/7446 loss 1.312 | 52.2분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1b] val 3720/7446: loss 1.3442, BA 0.5072 (train loss 1.256) | 52.8분
+[H49-stage1b] 3848/7446 loss 1.319 | 54.6분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1b] 3996/7446 loss 1.212 | 56.6분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1b] 4144/7446 loss 1.243 | 58.6분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1b] 체크포인트 저장: 4279/7446 스텝 | 60.5분
+[H49-stage1b] 4292/7446 loss 1.230 | 60.7분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[H49-stage1b] 4440/7446 loss 1.228 | 62.6분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] val 4464/7446: loss 1.2616, BA 0.5265 (train loss 1.230) | 63.3분
+[H49-stage1b] 4588/7446 loss 1.237 | 65.0분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] 4736/7446 loss 1.230 | 66.9분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] 4884/7446 loss 1.309 | 68.8분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] 5032/7446 loss 1.257 | 70.9분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] 5180/7446 loss 1.239 | 72.9분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] val 5208/7446: loss 1.2780, BA 0.5224 (train loss 1.184) | 73.6분
+[H49-stage1b] 5328/7446 loss 1.203 | 75.3분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] 5476/7446 loss 1.276 | 77.3분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] 5624/7446 loss 1.237 | 79.3분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] 5772/7446 loss 1.237 | 81.3분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] 5920/7446 loss 1.152 | 83.3분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] val 5952/7446: loss 1.2785, BA 0.5306 (train loss 1.105) | 84.2분
+[H49-stage1b] 6068/7446 loss 1.180 | 85.8분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] 6216/7446 loss 1.258 | 87.7분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] 6364/7446 loss 1.167 | 89.8분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[H49-stage1b] 체크포인트 저장: 6411/7446 스텝 | 90.5분
+[H49-stage1b] 6512/7446 loss 1.155 | 91.9분 | 건너뜀 0, fp16 overflow 3, scale 32768
+[H49-stage1b] 6660/7446 loss 1.162 | 93.9분 | 건너뜀 0, fp16 overflow 3, scale 32768
+[H49-stage1b] val 6696/7446: loss 1.2677, BA 0.5350 (train loss 1.154) | 94.8분
+[H49-stage1b] 6808/7446 loss 1.181 | 96.4분 | 건너뜀 0, fp16 overflow 3, scale 32768
+[H49-stage1b] 6956/7446 loss 1.188 | 98.4분 | 건너뜀 0, fp16 overflow 3, scale 32768
+[H49-stage1b] 7104/7446 loss 1.164 | 100.4분 | 건너뜀 0, fp16 overflow 3, scale 32768
+[H49-stage1b] 7252/7446 loss 1.140 | 102.4분 | 건너뜀 0, fp16 overflow 3, scale 32768
+[H49-stage1b] 7400/7446 loss 1.182 | 104.4분 | 건너뜀 0, fp16 overflow 3, scale 32768
+[H49-stage1b] val 7440/7446: loss 1.2487, BA 0.5380 (train loss 1.156) | 105.4분
+[H49-stage1b] val 7446/7446: loss 1.2486, BA 0.5380 (train loss 1.174) | 105.8분
+[H49-stage1b] 완료: 7446스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 3회, 105.8분
+[ 212.9분] [H49-stage1b] 끝: 이번 실행 105.9분 | GPU 최대 8.15GiB | 곡선 마지막 {'step': 7446, 'n_steps': 7446, 'train_loss': 1.17379, 'val_loss': 1.24865, 'val_ba': 0.53798, 'minutes': 105.79, 'skipped': 0, 'overflow': 3} | 저장 ntl_deb_v14h49_H49_stage1b.pt (md5 953abb2910a15910cb1496b27c3c0152) -> load_deb (fp16 반올림) | 체크포인트 지움
+[ 212.9분] [S1b_H49] fold 0 단독 BA 0.5056 | NaN/inf 행 0 | 예측 4.6초
+[H49-stage2-fold0-s42] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[H49-stage2-fold0-s42] val 0/270: loss 1.2778, BA 0.5056 (train loss 0.000) | 0.1분
+[ 213.0분] [H49-stage2-fold0-s42] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 25/25 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[H49-stage2-fold0-s42] 27/270 loss 1.484 | 0.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s42] val 27/270: loss 1.3129, BA 0.5148 (train loss 1.484) | 0.5분
+[H49-stage2-fold0-s42] 54/270 loss 1.474 | 0.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s42] val 54/270: loss 1.2276, BA 0.5167 (train loss 1.474) | 0.9분
+[H49-stage2-fold0-s42] 81/270 loss 1.410 | 1.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s42] val 81/270: loss 1.1884, BA 0.5389 (train loss 1.410) | 1.4분
+[H49-stage2-fold0-s42] 108/270 loss 1.342 | 1.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s42] val 108/270: loss 1.2067, BA 0.5333 (train loss 1.342) | 1.8분
+[H49-stage2-fold0-s42] 135/270 loss 1.390 | 2.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s42] val 135/270: loss 1.2748, BA 0.5074 (train loss 1.390) | 2.3분
+[H49-stage2-fold0-s42] 162/270 loss 1.147 | 2.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s42] val 162/270: loss 1.2067, BA 0.5426 (train loss 1.147) | 2.7분
+[H49-stage2-fold0-s42] 189/270 loss 1.012 | 3.1분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s42] val 189/270: loss 1.2773, BA 0.5241 (train loss 1.012) | 3.2분
+[H49-stage2-fold0-s42] 216/270 loss 0.979 | 3.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s42] val 216/270: loss 1.1884, BA 0.5259 (train loss 0.979) | 3.6분
+[H49-stage2-fold0-s42] 243/270 loss 0.977 | 4.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s42] val 243/270: loss 1.1709, BA 0.5370 (train loss 0.977) | 4.0분
+[H49-stage2-fold0-s42] 270/270 loss 0.988 | 4.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s42] val 270/270: loss 1.1672, BA 0.5444 (train loss 0.988) | 4.5분
+[H49-stage2-fold0-s42] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 4.5분
+[ 217.5분] [H49_42] fold 0 단독 BA 0.5444 | NaN/inf 행 0 | 예측 4.5초
+[ 217.5분] [H49-stage2-fold0-s42] Stage 2 4.5분 | GPU 최대 8.14GiB | 곡선 마지막 {'step': 270, 'n_steps': 270, 'train_loss': 0.98783, 'val_loss': 1.16715, 'val_ba': 0.54444, 'minutes': 4.46, 'skipped': 0, 'overflow': 0}
+[H49-stage2-fold0-s1042] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 1042(+epoch)
+[H49-stage2-fold0-s1042] val 0/270: loss 1.2778, BA 0.5056 (train loss 0.000) | 0.1분
+[ 217.6분] [H49-stage2-fold0-s1042] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 25/25 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[H49-stage2-fold0-s1042] 27/270 loss 1.262 | 0.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s1042] val 27/270: loss 1.2802, BA 0.5241 (train loss 1.262) | 0.5분
+[H49-stage2-fold0-s1042] 54/270 loss 1.375 | 0.9분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s1042] val 54/270: loss 1.2562, BA 0.5167 (train loss 1.375) | 1.0분
+[H49-stage2-fold0-s1042] 81/270 loss 1.294 | 1.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s1042] val 81/270: loss 1.2757, BA 0.5222 (train loss 1.294) | 1.4분
+[H49-stage2-fold0-s1042] 108/270 loss 1.333 | 1.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s1042] val 108/270: loss 1.2230, BA 0.5278 (train loss 1.333) | 1.8분
+[H49-stage2-fold0-s1042] 135/270 loss 1.348 | 2.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s1042] val 135/270: loss 1.2170, BA 0.5333 (train loss 1.348) | 2.3분
+[H49-stage2-fold0-s1042] 162/270 loss 1.139 | 2.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s1042] val 162/270: loss 1.2367, BA 0.5278 (train loss 1.139) | 2.7분
+[H49-stage2-fold0-s1042] 189/270 loss 1.034 | 3.1분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s1042] val 189/270: loss 1.1574, BA 0.5630 (train loss 1.034) | 3.2분
+[H49-stage2-fold0-s1042] 216/270 loss 1.021 | 3.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s1042] val 216/270: loss 1.2132, BA 0.5278 (train loss 1.021) | 3.6분
+[H49-stage2-fold0-s1042] 243/270 loss 0.948 | 4.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s1042] val 243/270: loss 1.2063, BA 0.5315 (train loss 0.948) | 4.0분
+[H49-stage2-fold0-s1042] 270/270 loss 0.957 | 4.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[H49-stage2-fold0-s1042] val 270/270: loss 1.2039, BA 0.5296 (train loss 0.957) | 4.5분
+[H49-stage2-fold0-s1042] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 4.5분
+[ 222.1분] [H49_1042] fold 0 단독 BA 0.5296 | NaN/inf 행 0 | 예측 4.5초
+[ 222.1분] [H49-stage2-fold0-s1042] Stage 2 4.5분 | GPU 최대 8.14GiB | 곡선 마지막 {'step': 270, 'n_steps': 270, 'train_loss': 0.95674, 'val_loss': 1.20395, 'val_ba': 0.52963, 'minutes': 4.49, 'skipped': 0, 'overflow': 0}
+[ 222.1분] ===== 군 C: N 119,130 | 파일 태그 v14h49_C =====
+Loading weights:   0%|          | 0/390 [00:00<?, ?it/s]Loading weights: 100%|██████████| 390/390 [00:00<00:00, 21800.79it/s]
+DeBERTa: /home/linux/jw/name-that-llm/out/v14/H49/base/h49_build | 파라미터 434,030,610개 (전부 학습) | 연산 정밀도 torch.float16 | 풀링 mean
+[ 222.1분] [C] 시작 모델: build_deberta(/home/linux/jw/name-that-llm/out/v14/H49/base/h49_build) 직전 torch·cuda·numpy·random 시드 42 | 헤드 가중치 합 -1.2128032818 | 토크나이저 DebertaV2Tokenizer pad 0
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 0.547 / 최대 3.566 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 119,130행 | 라벨별 최소 1,856 / 최대 12,108
+[C-stage1] 행 119,130개 | 스텝 7446 (epoch 1, 실효 배치 16) | warmup 744 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 42(+epoch)
+[C-stage1] val 0/7446: loss 2.9625, BA 0.0507 (train loss 0.000) | 0.4분
+[ 222.6분] [C-stage1] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 25/25 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[C-stage1] 148/7446 loss 2.829 | 2.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[C-stage1] 296/7446 loss 2.291 | 4.4분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1] 444/7446 loss 2.072 | 6.4분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1] 592/7446 loss 2.099 | 8.4분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1] 740/7446 loss 2.044 | 10.4분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1] val 744/7446: loss 1.8839, BA 0.2926 (train loss 2.008) | 10.8분
+[C-stage1] 888/7446 loss 1.998 | 12.7분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1] 1036/7446 loss 1.964 | 14.6분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1] 1184/7446 loss 1.931 | 16.6분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1] 1332/7446 loss 1.794 | 18.6분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1] 1480/7446 loss 1.760 | 20.5분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1] val 1488/7446: loss 1.7810, BA 0.3282 (train loss 1.772) | 21.0분
+[C-stage1] 1628/7446 loss 1.737 | 23.0분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1] 1776/7446 loss 1.794 | 24.9분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1] 1924/7446 loss 1.760 | 27.0분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1] 2072/7446 loss 1.754 | 29.0분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1] 체크포인트 저장: 2183/7446 스텝 | 30.4분
+[C-stage1] 2220/7446 loss 1.705 | 30.9분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[C-stage1] val 2232/7446: loss 1.5781, BA 0.4094 (train loss 1.698) | 31.5분
+[C-stage1] 2368/7446 loss 1.693 | 33.3분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[C-stage1] 2516/7446 loss 1.669 | 35.2분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[C-stage1] 2664/7446 loss 1.621 | 37.3분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[C-stage1] 2812/7446 loss 1.614 | 39.3분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[C-stage1] 2960/7446 loss 1.631 | 41.3분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[C-stage1] val 2976/7446: loss 1.5333, BA 0.4369 (train loss 1.626) | 41.8분
+[C-stage1] 3108/7446 loss 1.713 | 43.6분 | 건너뜀 0, fp16 overflow 2, scale 32768
+[C-stage1] 3256/7446 loss 1.578 | 45.6분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[C-stage1] 3404/7446 loss 1.553 | 47.5분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[C-stage1] 3552/7446 loss 1.632 | 49.5분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[C-stage1] 3700/7446 loss 1.522 | 51.5분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[C-stage1] val 3720/7446: loss 1.3482, BA 0.5035 (train loss 1.586) | 52.1분
+[C-stage1] 3848/7446 loss 1.589 | 53.9분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[C-stage1] 3996/7446 loss 1.512 | 55.9분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[C-stage1] 4144/7446 loss 1.605 | 57.9분 | 건너뜀 0, fp16 overflow 3, scale 16384
+[C-stage1] 4292/7446 loss 1.478 | 59.8분 | 건너뜀 0, fp16 overflow 4, scale 8192
+[C-stage1] 체크포인트 저장: 4335/7446 스텝 | 60.5분
+[C-stage1] 4440/7446 loss 1.523 | 61.9분 | 건너뜀 0, fp16 overflow 4, scale 8192
+[C-stage1] val 4464/7446: loss 1.3566, BA 0.4813 (train loss 1.487) | 62.6분
+[C-stage1] 4588/7446 loss 1.419 | 64.3분 | 건너뜀 0, fp16 overflow 4, scale 8192
+[C-stage1] 4736/7446 loss 1.506 | 66.3분 | 건너뜀 0, fp16 overflow 4, scale 8192
+[C-stage1] 4884/7446 loss 1.467 | 68.3분 | 건너뜀 0, fp16 overflow 4, scale 8192
+[C-stage1] 5032/7446 loss 1.458 | 70.3분 | 건너뜀 0, fp16 overflow 4, scale 8192
+[C-stage1] 5180/7446 loss 1.377 | 72.3분 | 건너뜀 0, fp16 overflow 5, scale 4096
+[C-stage1] val 5208/7446: loss 1.2927, BA 0.5183 (train loss 1.409) | 73.1분
+[C-stage1] 5328/7446 loss 1.433 | 74.7분 | 건너뜀 0, fp16 overflow 5, scale 4096
+[C-stage1] 5476/7446 loss 1.369 | 76.7분 | 건너뜀 0, fp16 overflow 5, scale 4096
+[C-stage1] 5624/7446 loss 1.388 | 78.7분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1] 5772/7446 loss 1.435 | 80.7분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1] 5920/7446 loss 1.468 | 82.7분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1] val 5952/7446: loss 1.2870, BA 0.5179 (train loss 1.404) | 83.5분
+[C-stage1] 6068/7446 loss 1.407 | 85.1분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1] 6216/7446 loss 1.442 | 87.1분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1] 6364/7446 loss 1.433 | 89.1분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1] 체크포인트 저장: 6466/7446 스텝 | 90.5분
+[C-stage1] 6512/7446 loss 1.414 | 91.2분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1] 6660/7446 loss 1.448 | 93.1분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1] val 6696/7446: loss 1.2841, BA 0.5168 (train loss 1.378) | 93.9분
+[C-stage1] 6808/7446 loss 1.383 | 95.4분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1] 6956/7446 loss 1.405 | 97.5분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1] 7104/7446 loss 1.413 | 99.4분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1] 7252/7446 loss 1.477 | 101.4분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1] 7400/7446 loss 1.431 | 103.4분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1] val 7440/7446: loss 1.2618, BA 0.5279 (train loss 1.507) | 104.3분
+[C-stage1] val 7446/7446: loss 1.2618, BA 0.5279 (train loss 1.472) | 104.7분
+[C-stage1] 완료: 7446스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 6회, 104.7분
+[ 327.0분] [C-stage1] 끝: 이번 실행 104.8분 | GPU 최대 8.15GiB | 곡선 마지막 {'step': 7446, 'n_steps': 7446, 'train_loss': 1.47203, 'val_loss': 1.26176, 'val_ba': 0.52795, 'minutes': 104.74, 'skipped': 0, 'overflow': 6} | 저장 ntl_deb_v14h49_C_stage1.pt (md5 d4836b9239bd5c77a061a874b2050961) -> load_deb (fp16 반올림) | 체크포인트 지움
+[ 327.0분] [S1_C] fold 0 단독 BA 0.5167 | NaN/inf 행 0 | 예측 4.6초
+[C-stage1b] 행 119,130개 | 스텝 7446 (epoch 1, 실효 배치 16) | warmup 372 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[C-stage1b] val 0/7446: loss 1.2616, BA 0.5283 (train loss 0.000) | 0.4분
+[ 327.5분] [C-stage1b] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 25/25 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[C-stage1b] 148/7446 loss 1.247 | 2.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[C-stage1b] 296/7446 loss 1.235 | 4.3분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage1b] 444/7446 loss 1.386 | 6.3분 | 건너뜀 0, fp16 overflow 3, scale 8192
+[C-stage1b] 592/7446 loss 1.371 | 8.3분 | 건너뜀 0, fp16 overflow 3, scale 8192
+[C-stage1b] 740/7446 loss 1.341 | 10.3분 | 건너뜀 0, fp16 overflow 5, scale 2048
+[C-stage1b] val 744/7446: loss 1.3541, BA 0.5038 (train loss 1.362) | 10.7분
+[C-stage1b] 888/7446 loss 1.330 | 12.7분 | 건너뜀 0, fp16 overflow 5, scale 2048
+[C-stage1b] 1036/7446 loss 1.341 | 14.6분 | 건너뜀 0, fp16 overflow 5, scale 2048
+[C-stage1b] 1184/7446 loss 1.268 | 16.6분 | 건너뜀 0, fp16 overflow 5, scale 2048
+[C-stage1b] 1332/7446 loss 1.302 | 18.6분 | 건너뜀 0, fp16 overflow 5, scale 2048
+[C-stage1b] 1480/7446 loss 1.311 | 20.6분 | 건너뜀 0, fp16 overflow 5, scale 2048
+[C-stage1b] val 1488/7446: loss 1.3453, BA 0.4994 (train loss 1.284) | 21.1분
+[C-stage1b] 1628/7446 loss 1.327 | 23.0분 | 건너뜀 0, fp16 overflow 5, scale 2048
+[C-stage1b] 1776/7446 loss 1.337 | 25.0분 | 건너뜀 0, fp16 overflow 5, scale 2048
+[C-stage1b] 1924/7446 loss 1.318 | 27.0분 | 건너뜀 0, fp16 overflow 5, scale 2048
+[C-stage1b] 2072/7446 loss 1.386 | 28.9분 | 건너뜀 0, fp16 overflow 5, scale 2048
+[C-stage1b] 체크포인트 저장: 2183/7446 스텝 | 30.4분
+[C-stage1b] 2220/7446 loss 1.296 | 30.9분 | 건너뜀 0, fp16 overflow 6, scale 1024
+[C-stage1b] val 2232/7446: loss 1.2988, BA 0.5190 (train loss 1.303) | 31.5분
+[C-stage1b] 2368/7446 loss 1.305 | 33.2분 | 건너뜀 0, fp16 overflow 6, scale 1024
+[C-stage1b] 2516/7446 loss 1.296 | 35.3분 | 건너뜀 0, fp16 overflow 6, scale 1024
+[C-stage1b] 2664/7446 loss 1.202 | 37.3분 | 건너뜀 0, fp16 overflow 6, scale 1024
+[C-stage1b] 2812/7446 loss 1.322 | 39.2분 | 건너뜀 0, fp16 overflow 6, scale 1024
+[C-stage1b] 2960/7446 loss 1.295 | 41.2분 | 건너뜀 0, fp16 overflow 6, scale 1024
+[C-stage1b] val 2976/7446: loss 1.3491, BA 0.4997 (train loss 1.356) | 41.7분
+[C-stage1b] 3108/7446 loss 1.291 | 43.5분 | 건너뜀 0, fp16 overflow 6, scale 1024
+[C-stage1b] 3256/7446 loss 1.315 | 45.5분 | 건너뜀 0, fp16 overflow 6, scale 1024
+[C-stage1b] 3404/7446 loss 1.243 | 47.6분 | 건너뜀 0, fp16 overflow 6, scale 1024
+[C-stage1b] 3552/7446 loss 1.243 | 49.6분 | 건너뜀 0, fp16 overflow 6, scale 1024
+[C-stage1b] 3700/7446 loss 1.178 | 51.5분 | 건너뜀 0, fp16 overflow 6, scale 1024
+[C-stage1b] val 3720/7446: loss 1.3432, BA 0.5072 (train loss 1.246) | 52.2분
+[C-stage1b] 3848/7446 loss 1.263 | 53.9분 | 건너뜀 0, fp16 overflow 6, scale 1024
+[C-stage1b] 3996/7446 loss 1.251 | 55.9분 | 건너뜀 0, fp16 overflow 6, scale 1024
+[C-stage1b] 4144/7446 loss 1.256 | 57.9분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1b] 4292/7446 loss 1.230 | 59.9분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1b] 체크포인트 저장: 4334/7446 스텝 | 60.5분
+[C-stage1b] 4440/7446 loss 1.170 | 61.9분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1b] val 4464/7446: loss 1.2342, BA 0.5443 (train loss 1.219) | 62.6분
+[C-stage1b] 4588/7446 loss 1.223 | 64.2분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1b] 4736/7446 loss 1.239 | 66.2분 | 건너뜀 0, fp16 overflow 6, scale 2048
+[C-stage1b] 4884/7446 loss 1.236 | 68.1분 | 건너뜀 0, fp16 overflow 7, scale 1024
+[C-stage1b] 5032/7446 loss 1.231 | 70.1분 | 건너뜀 0, fp16 overflow 7, scale 1024
+[C-stage1b] 5180/7446 loss 1.209 | 72.1분 | 건너뜀 0, fp16 overflow 7, scale 1024
+[C-stage1b] val 5208/7446: loss 1.2641, BA 0.5387 (train loss 1.216) | 72.8분
+[C-stage1b] 5328/7446 loss 1.198 | 74.5분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] 5476/7446 loss 1.173 | 76.4분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] 5624/7446 loss 1.230 | 78.4분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] 5772/7446 loss 1.231 | 80.4분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] 5920/7446 loss 1.202 | 82.4분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] val 5952/7446: loss 1.2601, BA 0.5346 (train loss 1.171) | 83.2분
+[C-stage1b] 6068/7446 loss 1.144 | 84.8분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] 6216/7446 loss 1.201 | 86.7분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] 6364/7446 loss 1.199 | 88.8분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] 체크포인트 저장: 6488/7446 스텝 | 90.5분
+[C-stage1b] 6512/7446 loss 1.222 | 90.9분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] 6660/7446 loss 1.133 | 92.8분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] val 6696/7446: loss 1.2759, BA 0.5265 (train loss 1.142) | 93.7분
+[C-stage1b] 6808/7446 loss 1.133 | 95.3분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] 6956/7446 loss 1.190 | 97.3분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] 7104/7446 loss 1.179 | 99.3분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] 7252/7446 loss 1.188 | 101.3분 | 건너뜀 0, fp16 overflow 8, scale 512
+[C-stage1b] 7400/7446 loss 1.166 | 103.2분 | 건너뜀 0, fp16 overflow 8, scale 1024
+[C-stage1b] val 7440/7446: loss 1.2508, BA 0.5376 (train loss 1.146) | 104.2분
+[C-stage1b] val 7446/7446: loss 1.2508, BA 0.5372 (train loss 1.174) | 104.6분
+[C-stage1b] 완료: 7446스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 8회, 104.6분
+[ 431.8분] [C-stage1b] 끝: 이번 실행 104.7분 | GPU 최대 8.15GiB | 곡선 마지막 {'step': 7446, 'n_steps': 7446, 'train_loss': 1.17392, 'val_loss': 1.25081, 'val_ba': 0.53722, 'minutes': 104.59, 'skipped': 0, 'overflow': 8} | 저장 ntl_deb_v14h49_C_stage1b.pt (md5 f0adaf956cd120a9eb892055cd93528f) -> load_deb (fp16 반올림) | 체크포인트 지움
+[ 431.8분] [S1b_C] fold 0 단독 BA 0.5148 | NaN/inf 행 0 | 예측 4.6초
+[C-stage2-fold0-s42] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[C-stage2-fold0-s42] val 0/270: loss 1.2900, BA 0.5148 (train loss 0.000) | 0.1분
+[ 431.9분] [C-stage2-fold0-s42] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 25/25 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[C-stage2-fold0-s42] 27/270 loss 1.438 | 0.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[C-stage2-fold0-s42] val 27/270: loss 1.3517, BA 0.5259 (train loss 1.438) | 0.5분
+[C-stage2-fold0-s42] 54/270 loss 1.461 | 0.9분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[C-stage2-fold0-s42] val 54/270: loss 1.2341, BA 0.5315 (train loss 1.461) | 0.9분
+[C-stage2-fold0-s42] 81/270 loss 1.392 | 1.3분 | 건너뜀 0, fp16 overflow 3, scale 8192
+[C-stage2-fold0-s42] val 81/270: loss 1.2419, BA 0.5389 (train loss 1.392) | 1.4분
+[C-stage2-fold0-s42] 108/270 loss 1.353 | 1.8분 | 건너뜀 0, fp16 overflow 3, scale 8192
+[C-stage2-fold0-s42] val 108/270: loss 1.2004, BA 0.5574 (train loss 1.353) | 1.8분
+[C-stage2-fold0-s42] 135/270 loss 1.393 | 2.2분 | 건너뜀 0, fp16 overflow 3, scale 8192
+[C-stage2-fold0-s42] val 135/270: loss 1.2971, BA 0.5241 (train loss 1.393) | 2.3분
+[C-stage2-fold0-s42] 162/270 loss 1.164 | 2.6분 | 건너뜀 0, fp16 overflow 3, scale 8192
+[C-stage2-fold0-s42] val 162/270: loss 1.2390, BA 0.5204 (train loss 1.164) | 2.7분
+[C-stage2-fold0-s42] 189/270 loss 1.016 | 3.1분 | 건너뜀 0, fp16 overflow 3, scale 8192
+[C-stage2-fold0-s42] val 189/270: loss 1.3105, BA 0.5241 (train loss 1.016) | 3.2분
+[C-stage2-fold0-s42] 216/270 loss 0.995 | 3.6분 | 건너뜀 0, fp16 overflow 3, scale 8192
+[C-stage2-fold0-s42] val 216/270: loss 1.2284, BA 0.5500 (train loss 0.995) | 3.6분
+[C-stage2-fold0-s42] 243/270 loss 0.998 | 4.0분 | 건너뜀 0, fp16 overflow 3, scale 8192
+[C-stage2-fold0-s42] val 243/270: loss 1.2173, BA 0.5556 (train loss 0.998) | 4.0분
+[C-stage2-fold0-s42] 270/270 loss 0.986 | 4.4분 | 건너뜀 0, fp16 overflow 3, scale 8192
+[C-stage2-fold0-s42] val 270/270: loss 1.2167, BA 0.5519 (train loss 0.986) | 4.5분
+[C-stage2-fold0-s42] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 3회, 4.5분
+[ 436.4분] [C_42] fold 0 단독 BA 0.5519 | NaN/inf 행 0 | 예측 4.5초
+[ 436.4분] [C-stage2-fold0-s42] Stage 2 4.5분 | GPU 최대 8.14GiB | 곡선 마지막 {'step': 270, 'n_steps': 270, 'train_loss': 0.98646, 'val_loss': 1.21671, 'val_ba': 0.55185, 'minutes': 4.49, 'skipped': 0, 'overflow': 3}
+[C-stage2-fold0-s1042] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 1042(+epoch)
+[C-stage2-fold0-s1042] val 0/270: loss 1.2900, BA 0.5148 (train loss 0.000) | 0.1분
+[ 436.5분] [C-stage2-fold0-s1042] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 25/25 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[C-stage2-fold0-s1042] 27/270 loss 1.312 | 0.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[C-stage2-fold0-s1042] val 27/270: loss 1.3284, BA 0.4926 (train loss 1.312) | 0.5분
+[C-stage2-fold0-s1042] 54/270 loss 1.412 | 0.9분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[C-stage2-fold0-s1042] val 54/270: loss 1.2803, BA 0.5296 (train loss 1.412) | 0.9분
+[C-stage2-fold0-s1042] 81/270 loss 1.311 | 1.3분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[C-stage2-fold0-s1042] val 81/270: loss 1.3344, BA 0.5056 (train loss 1.311) | 1.4분
+[C-stage2-fold0-s1042] 108/270 loss 1.364 | 1.8분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[C-stage2-fold0-s1042] val 108/270: loss 1.2263, BA 0.5481 (train loss 1.364) | 1.8분
+[C-stage2-fold0-s1042] 135/270 loss 1.369 | 2.2분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[C-stage2-fold0-s1042] val 135/270: loss 1.2358, BA 0.5204 (train loss 1.369) | 2.3분
+[C-stage2-fold0-s1042] 162/270 loss 1.178 | 2.6분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[C-stage2-fold0-s1042] val 162/270: loss 1.2589, BA 0.5259 (train loss 1.178) | 2.7분
+[C-stage2-fold0-s1042] 189/270 loss 1.061 | 3.0분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[C-stage2-fold0-s1042] val 189/270: loss 1.1752, BA 0.5519 (train loss 1.061) | 3.1분
+[C-stage2-fold0-s1042] 216/270 loss 1.036 | 3.5분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage2-fold0-s1042] val 216/270: loss 1.2440, BA 0.5296 (train loss 1.036) | 3.6분
+[C-stage2-fold0-s1042] 243/270 loss 0.981 | 4.0분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage2-fold0-s1042] val 243/270: loss 1.2500, BA 0.5333 (train loss 0.981) | 4.0분
+[C-stage2-fold0-s1042] 270/270 loss 0.959 | 4.4분 | 건너뜀 0, fp16 overflow 2, scale 16384
+[C-stage2-fold0-s1042] val 270/270: loss 1.2431, BA 0.5352 (train loss 0.959) | 4.5분
+[C-stage2-fold0-s1042] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 2회, 4.5분
+[ 441.0분] [C_1042] fold 0 단독 BA 0.5352 | NaN/inf 행 0 | 예측 4.5초
+[ 441.0분] [C-stage2-fold0-s1042] Stage 2 4.5분 | GPU 최대 8.14GiB | 곡선 마지막 {'step': 270, 'n_steps': 270, 'train_loss': 0.95889, 'val_loss': 1.24308, 'val_ba': 0.53519, 'minutes': 4.46, 'skipped': 0, 'overflow': 2}
+[ 441.0분] R5 두 군 Stage 1 0스텝 검증: H49 손실 2.9625 BA 0.05074 | C 손실 2.9625 BA 0.05074 | 차이 0.00e+00 / 0.00e+00 (≤ 1e-4) -> 맞음
+[ 441.0분] 저장: /home/linux/jw/name-that-llm/out/v14/H49/h49_fold0_logits.npz (md5 e0142eba5e8935fe67e8d5f10e95731d), /home/linux/jw/name-that-llm/out/v14/H49/h49_gpu.json | 키 ['C_1042', 'C_42', 'H49_1042', 'H49_42', 'S1_C', 'S1_H49', 'S1b_C', 'S1b_H49', 'ids', 'rows', 'y']
+[ 441.0분] == H49 P0 GPU DONE == 441.0분
+[2026-12-04 07:36:03] 종료 코드 0
