@@ -6,7 +6,7 @@
   GPU 0: C0:42 -> H32:42 -> C0r:42      GPU 1: C0:1042 -> H32:1042 -> H32sh:42   (설계 3.3)
   smoke : 위 군을 H32_SMOKE_STEPS=20으로 (학습 행을 20스텝 분량으로 줄이고 검증 중간 점은 64행, 마지막 예측은 540행 + 섞은 판).
           끝에 시간 추정 (P0 합계가 2.75시간을 넘으면 본 커널을 내지 않음).         끝 표시 "== H32 SMOKE DONE =="
-  p0    : 전체. 멈춤 NTL_STOP_AT = 커널 시작 + 2.75시간 (끝난 군까지 저장). 끝에 merge -> p0/h32_fold0_logits.npz.
+  p0    : 전체. 멈춤 NTL_STOP_AT = 커널 시작 + 2.75시간 (끝난 군까지 저장). 끝에 merge -> /kaggle/working/h32_fold0_logits.npz.
                                                                                      끝 표시 "== H32 P0 DONE =="
 실패면 "== H32 FAIL ==" 뒤 예외(Traceback).
 입력: blkbeansoymilk/ntl-v14h32-in (Stage 1b 가중치, h32_aug.parquet, manifest.json, h32_folds.npz), blkbeansoymilk/ntl-deberta-v11h4
@@ -184,13 +184,13 @@ for t in th:
     t.join()
 if any(RC[f"gpu{{d}}"] != 0 for d in (0, 1)):
     fail(f"종료 코드 {{RC}}")
-collect(W / "p0")
+collect(W)  # 받는 폴더(out/v14/H32/p0/)에 로짓·정보·로그가 한 층에 오게 작업 폴더 맨 위로 모음
 import numpy as np
-z = np.load(W / "p0" / "h32_fold0_logits.npz")
+z = np.load(W / "h32_fold0_logits.npz")
 need = ["C0_42", "H32_42", "C0_1042", "H32_1042"]
 have = [k for k in z.files if not k.endswith("_shufval") and k not in ("ids", "y", "rows", "shufval_changed")]
 print("끝난 군:", have, "| 판정 군 4개", "모두 있음" if all(k in have for k in need) else f"없음 {{[k for k in need if k not in have]}}", flush=True)
-json.dump(dict(wall_min=WALL, rc=RC, total_min=(time.time() - T0) / 60, arms=have), open(W / "p0" / "h32_kernel_time.json", "w"), indent=1)
+json.dump(dict(wall_min=WALL, rc=RC, total_min=(time.time() - T0) / 60, arms=have), open(W / "h32_kernel_time.json", "w"), indent=1)
 outputs()
 print("== H32 P0 DONE ==", el(), flush=True)
 '''
