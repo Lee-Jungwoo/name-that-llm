@@ -178,8 +178,36 @@ def tok_check(dtok, texts, max_len):
     a = [[cls_] + sp.encode(s)[:max_len - 2] + [sep_] for s in texts]
     diff_rows = [i for i, (x, z) in enumerate(zip(a, b)) if x != z]
     n_unk = sum(int((sum(1 for t in z if t == dtok.unk_token_id))) for z in b)
+    # 다른 행에서 v11이 [UNK]로 낸 문자 (유니코드 이름만, 원문은 내보내지 않음)
+    import collections
+    import unicodedata
+    chars = collections.Counter()
+    for i in diff_rows:
+        e = dtok(texts[i], truncation=True, max_length=max_len, return_offsets_mapping=True)
+        for t, (s0, s1) in zip(e["input_ids"], e["offset_mapping"]):
+            if t == dtok.unk_token_id:
+                chars.update(f"U+{ord(c):04X} {unicodedata.name(c, '?')}" for c in texts[i][s0:s1])
     return dict(rows=len(texts), same=len(texts) - len(diff_rows), diff_rows=len(diff_rows), v11_unk_tokens=n_unk,
-                spm_size=sp.get_piece_size(), v11_vocab=len(dtok), cls=cls_, sep=sep_, pad=dtok.pad_token_id)
+                diff_unk_chars=dict(chars.most_common()), spm_size=sp.get_piece_size(), v11_vocab=len(dtok), cls=cls_, sep=sep_,
+                pad=dtok.pad_token_id)
+
+
+def load_report(model, torch):
+    """from_pretrained로 실제 사전학습 가중치를 읽었는지: pytorch_model.bin의 deberta.* 텐서와 backbone state_dict를 전부 비교."""
+    sd = torch.load(BASE_DIR / "pytorch_model.bin", map_location="cpu", weights_only=True)
+    bb = {k: v for k, v in model.backbone.state_dict().items()}
+    pre = {k[len("deberta."):]: v for k, v in sd.items() if k.startswith("deberta.")}
+    missing = sorted(k for k in bb if k not in pre)            # backbone에 있는데 파일에 없음 (새로 초기화됐을 것)
+    unused = sorted(k for k in pre if k not in bb)             # 파일에 있는데 backbone이 안 씀
+    maxdiff = max(float((bb[k].float().cpu() - pre[k].float()).abs().max()) for k in bb if k in pre)
+    other = sorted({k.split(".")[0] for k in sd if not k.startswith("deberta.")})
+    head = [k for k in model.state_dict() if not k.startswith("backbone.")]
+    del sd, pre
+    gc.collect()
+    r = dict(backbone_tensors=len(bb), matched=len(bb) - len(missing), missing=missing, unused_in_file=unused, max_abs_diff=maxdiff,
+             file_other_prefixes=other, new_head=head)
+    r["ok"] = bool(not missing and maxdiff == 0.0)
+    return r
 
 
 class CkptProbe:
@@ -262,6 +290,16 @@ class Run:
         g["_dtok"] = dtok
         say(f"[{arm}] 시작 모델: build_deberta({self.ctx['build_dir']}) 직전 torch·cuda·numpy·random 시드 42 | "
             f"헤드 가중치 합 {float(model.head.weight.detach().double().sum()):.10f} | 토크나이저 {type(dtok).__name__} pad {dtok.pad_token_id}")
+        if self.ctx.get("check_base", True) and "load_report" not in self.info:
+            lr = load_report(model, torch)
+            self.info["load_report"] = lr
+            say(f"LOAD REPORT: backbone 텐서 {lr['backbone_tensors']}개 중 pytorch_model.bin(deberta.*)과 이름이 맞는 텐서 {lr['matched']}개, "
+                f"missing {lr['missing']}, 최대 절대 차이 {lr['max_abs_diff']} | 파일에만 있음(안 씀) {len(lr['unused_in_file'])}개 "
+                f"{lr['unused_in_file'][:5]} + 다른 접두 {lr['file_other_prefixes']} | 새로 초기화 = 헤드 {lr['new_head']} -> "
+                f"{'사전학습 가중치 읽음' if lr['ok'] else '틀림'}")
+            self.save()
+            if not lr["ok"]:
+                raise SystemExit("LOAD REPORT 어긋남 (사전학습 가중치를 다 읽지 못함)")
         return model, dtok
 
     def predict_f0(self, model, dtok, key):
@@ -459,7 +497,7 @@ def run_p0(ctx):
         allow = int(os.environ.get("H49_TOK_DIFF_OK", "0"))
         say(f"R2 토크나이저: train {tc['rows']:,}행 중 사전학습 spm.model(sentencepiece) id와 v11 토크나이저 id가 같은 행 {tc['same']:,}, 다른 행 "
             f"{tc['diff_rows']} (허용 {allow}) | v11 [UNK] 토큰 {tc['v11_unk_tokens']} | spm 조각 {tc['spm_size']:,}, v11 어휘 {tc['v11_vocab']:,} | "
-            f"[CLS] {tc['cls']} [SEP] {tc['sep']} [PAD] {tc['pad']}")
+            f"[CLS] {tc['cls']} [SEP] {tc['sep']} [PAD] {tc['pad']} | 다른 행에서 v11이 [UNK]로 낸 문자 {tc['diff_unk_chars']}")
         if tc["diff_rows"] > allow:
             raise SystemExit("R2 토크나이저 어긋남 (S2에 ask)")
     R.ids_val = g["deb_tokenize"](dtok0, R.train.text.values[R.b0])
