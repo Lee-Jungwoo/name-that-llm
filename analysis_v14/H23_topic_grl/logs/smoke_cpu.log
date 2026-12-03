@@ -1,0 +1,422 @@
+===== expq v14_h23_smoke_cpu 시작 2026-12-03 12:28:27 =====
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 178.16it/s]
+작은 풀 720행 / 8행, 작은 DeBERTa /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base | torch 2.15.0+cpu
+
+######## A (v10 흉내): stage1b world 1 | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [2, 2], "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "smk0", "deb_stage1_init": null, "deb_topic_grl": false, "deb_stage1_lr": 2e-05, "deb_stage1_warmup": 0.1, "deb_stage1_seed_offset": 0}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input/h23in/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.000 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 720행 | 라벨별 최소 40 / 최대 40
+[deb-stage1] 행 720개 | 스텝 45 (epoch 1, 실효 배치 16) | warmup 4 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 42(+epoch)
+[deb-stage1] val 0/45: loss 2.9006, BA 0.0374 (train loss 0.000) | 0.2분
+[deb-stage1] 1/45 loss 2.888 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 2/45 loss 2.886 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 3/45 loss 2.889 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 4/45 loss 2.888 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 5/45 loss 2.887 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 6/45 loss 2.886 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 7/45 loss 2.885 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 8/45 loss 2.886 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 9/45 loss 2.886 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 10/45 loss 2.888 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 11/45 loss 2.887 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 12/45 loss 2.887 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 13/45 loss 2.886 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 14/45 loss 2.883 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 15/45 loss 2.885 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 16/45 loss 2.885 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 17/45 loss 2.885 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 18/45 loss 2.885 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 19/45 loss 2.888 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 20/45 loss 2.886 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 21/45 loss 2.888 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 22/45 loss 2.887 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 22/45: loss 2.9002, BA 0.0385 (train loss 2.887) | 0.5분
+[deb-stage1] 23/45 loss 2.888 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 24/45 loss 2.891 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 25/45 loss 2.891 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 26/45 loss 2.891 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 27/45 loss 2.891 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 28/45 loss 2.892 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 29/45 loss 2.892 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 30/45 loss 2.892 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 31/45 loss 2.894 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 32/45 loss 2.894 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 33/45 loss 2.895 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 34/45 loss 2.897 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 35/45 loss 2.898 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 36/45 loss 2.900 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 37/45 loss 2.901 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 38/45 loss 2.902 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 39/45 loss 2.901 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 40/45 loss 2.902 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 41/45 loss 2.902 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 42/45 loss 2.902 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 43/45 loss 2.903 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 44/45 loss 2.902 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 44/45: loss 2.9000, BA 0.0381 (train loss 2.902) | 0.8분
+[deb-stage1] 45/45 loss 2.904 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 45/45: loss 2.9000, BA 0.0381 (train loss 2.904) | 1.1분
+[deb-stage1] 완료: 45스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.1분
+== H23 stage1b DONE == 1.2분
+######## A (v10 흉내) 끝: 종료 코드 0, 75초
+[점검] 맞음: A 끝까지, smk0 Stage 1 저장
+[점검] 틀림: A fold 분할 = oof_v4 fold (이 서버 scikit-learn)
+
+######## B (H23 한 프로세스): stage1b world 1 | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [2, 2], "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "smk1", "deb_stage1_init": "ntl_deb_smk0_stage1.pt"}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input/h23in/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base | 파라미터 4,158,290개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean | 주제 헤드 64개 (은닉 256, λ 0.1)
+DeBERTa Stage 1 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work/ntl_deb_smk0_stage1.pt (md5 5c53872e5e6f9d0b0658f7e9a184a6d3) | Stage 1b 함
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+v14-H23 주제 군집: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input/h23in/pool_topic.parquet 720행 | 풀 행에서 빠진 행 0 | 풀과 같은 순서 True | 군집 64개 (행 최소 4 / 최대 17)
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.000 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 720행 | 라벨별 최소 40 / 최대 40
+[deb-stage1] 행 720개 | 스텝 45 (epoch 1, 실효 배치 16) | warmup 2 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-stage1] v14-H23: 주제 헤드 있음 (군집 64개, λ 최대 0.1, λ 0 -> 최대 스텝 2 -> 23) | DDP world 1 (rank 0, 마이크로 배치 8행 x rank당 2개)
+[deb-stage1] val 0/45: loss 2.9000, BA 0.0381 (train loss 0.000) | 0.2분
+[deb-stage1] λ 점검: 스텝 0 λ 0.000000
+[deb-stage1] 1/45 loss 2.917 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] λ 점검: 스텝 1 λ 0.000000
+[deb-stage1] 2/45 loss 2.917 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] λ 점검: 스텝 2 λ 0.000000
+[deb-stage1] 3/45 loss 2.916 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 4/45 loss 2.915 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 5/45 loss 2.915 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 6/45 loss 2.914 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 7/45 loss 2.913 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 8/45 loss 2.913 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 9/45 loss 2.912 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 10/45 loss 2.912 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 11/45 loss 2.911 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 12/45 loss 2.910 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 13/45 loss 2.909 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 14/45 loss 2.907 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 15/45 loss 2.906 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 16/45 loss 2.905 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 17/45 loss 2.905 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 18/45 loss 2.906 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 19/45 loss 2.907 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 20/45 loss 2.906 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 21/45 loss 2.907 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 22/45 loss 2.907 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 22/45: loss 2.8995, BA 0.0374 (train loss 2.907) | 0.5분
+[deb-stage1] 23/45 loss 2.907 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] λ 점검: 스텝 23 λ 0.100000
+[deb-stage1] 24/45 loss 2.906 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 25/45 loss 2.905 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 26/45 loss 2.905 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 27/45 loss 2.904 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 28/45 loss 2.905 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 29/45 loss 2.904 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 30/45 loss 2.905 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 31/45 loss 2.907 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 32/45 loss 2.906 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 33/45 loss 2.907 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 34/45 loss 2.907 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 35/45 loss 2.905 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 36/45 loss 2.906 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 37/45 loss 2.906 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 38/45 loss 2.906 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 39/45 loss 2.904 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 40/45 loss 2.905 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 41/45 loss 2.903 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 42/45 loss 2.903 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 43/45 loss 2.900 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 44/45 loss 2.900 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 44/45: loss 2.8993, BA 0.0374 (train loss 2.900) | 1.0분
+[deb-stage1] λ 점검: 스텝 44 λ 0.100000
+[deb-stage1] 45/45 loss 2.899 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 주제 45/45: 라벨 손실 2.8980 | 주제 손실 4.1587 | 주제 헤드 학습 정확도 0.0153 | λ 0.1000 | fp16 overflow 0, 건너뜀 0 | 1.0분
+[deb-stage1] val 45/45: loss 2.8993, BA 0.0374 (train loss 2.899) | 1.2분
+[deb-stage1] 완료: 45스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.2분
+== H23 stage1b DONE == 1.4분
+######## B (H23 한 프로세스) 끝: 종료 코드 0, 87초
+[점검] 맞음: B 끝까지
+[점검] 맞음: B 학습 줄 (행·스텝·warmup·lr·seed 43) ('720', '45', '2', '1e-05', '0.0002', '43')
+[점검] 맞음: B 주제 헤드·군집 붙임
+[점검] 맞음: B 0스텝 검증 = A 끝 검증 (('2.9000', '0.0381') vs 2.9000/0.0382)
+[점검] 맞음: B λ 점검 줄 {0: 0.0, 1: 0.0, 2: 0.0, 23: 0.1, 44: 0.1} (warmup 2, 중간 23)
+[점검] 맞음: B 주제 기록 [{'stage': 'deb-stage1', 'step': 45, 'n_steps': 45, 'label_loss': 2.89796, 'topic_loss': 4.15874, 'topic_acc': 0.01528, 'lam': 0.1, 'overflow': 0, 'skipped': 0, 'minutes': 1.0}]
+[점검] 맞음: B Stage 1 파일에 주제 헤드 없음, 주제 헤드 파일 (256, 64)
+[점검] 맞음: B Stage 1b가 가중치를 바꿈 (최대 차이 0.00348), 키 집합 = H4 형식
+
+######## C (H23 DDP 2 rank, gloo): stage1b world 2 | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [2, 2], "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "smk2", "deb_stage1_init": "ntl_deb_smk0_stage1.pt"}
+DDP: rank 0/2, local 0, backend gloo
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input/h23in/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base | 파라미터 4,158,290개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean | 주제 헤드 64개 (은닉 256, λ 0.1)
+DeBERTa Stage 1 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work/ntl_deb_smk0_stage1.pt (md5 5c53872e5e6f9d0b0658f7e9a184a6d3) | Stage 1b 함
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+v14-H23 주제 군집: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input/h23in/pool_topic.parquet 720행 | 풀 행에서 빠진 행 0 | 풀과 같은 순서 True | 군집 64개 (행 최소 4 / 최대 17)
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.000 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 720행 | 라벨별 최소 40 / 최대 40
+[deb-stage1] 행 720개 | 스텝 45 (epoch 1, 실효 배치 16) | warmup 2 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-stage1] v14-H23: 주제 헤드 있음 (군집 64개, λ 최대 0.1, λ 0 -> 최대 스텝 2 -> 23) | DDP world 2 (rank 0, 마이크로 배치 8행 x rank당 1개)
+[deb-stage1] val 0/45: loss 2.9000, BA 0.0381 (train loss 0.000) | 0.2분
+[deb-stage1] λ 점검: 스텝 0 λ 0.000000
+[deb-stage1] λ 점검: 스텝 1 λ 0.000000
+[deb-stage1] λ 점검: 스텝 2 λ 0.000000
+[deb-stage1] 4/45 loss 2.906 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 8/45 loss 2.907 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 12/45 loss 2.907 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 16/45 loss 2.907 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 20/45 loss 2.907 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 22/45: loss 2.8995, BA 0.0370 (train loss 2.910) | 0.5분
+[deb-stage1] λ 점검: 스텝 23 λ 0.100000
+[deb-stage1] 24/45 loss 2.908 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 28/45 loss 2.907 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 32/45 loss 2.908 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 36/45 loss 2.910 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 40/45 loss 2.910 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 44/45 loss 2.907 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] val 44/45: loss 2.8994, BA 0.0378 (train loss 2.907) | 0.9분
+[deb-stage1] λ 점검: 스텝 44 λ 0.100000
+[deb-stage1] 주제 45/45: 라벨 손실 2.8998 | 주제 손실 4.1598 | 주제 헤드 학습 정확도 0.0153 | λ 0.1000 | fp16 overflow 0, 건너뜀 0 | 0.9분
+[deb-stage1] val 45/45: loss 2.8994, BA 0.0378 (train loss 2.906) | 1.1분
+[deb-stage1] 완료: 45스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.1분
+== H23 stage1b DONE == 1.3분
+######## C (H23 DDP 2 rank, gloo) 끝: 종료 코드 0, 84초
+[점검] 맞음: C DDP 끝까지, rank 0이 저장
+[점검] 맞음: C 스텝·warmup = B (rank당 마이크로 배치 1개)
+[점검] 맞음: C 0스텝 검증 = B (('2.9000', '0.0381'))
+
+######## D 기울기 한 프로세스: stage1b world 1 | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [2, 2], "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "gD1", "deb_stage1_init": "ntl_deb_smk0_stage1.pt", "deb_stop_steps": 1, "deb_dump_grad": "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work/grad_D_1.pt"} | {'H23_SMOKE_NODROP': '1', 'H23_SMOKE_LAMBDA': '0.1'}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input/h23in/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+smoke: λ를 상수 0.1로 둠
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base | 파라미터 4,158,290개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean | 주제 헤드 64개 (은닉 256, λ 0.1)
+smoke: Dropout 11개를 p=0으로
+DeBERTa Stage 1 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work/ntl_deb_smk0_stage1.pt (md5 5c53872e5e6f9d0b0658f7e9a184a6d3) | Stage 1b 함
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+v14-H23 주제 군집: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input/h23in/pool_topic.parquet 720행 | 풀 행에서 빠진 행 0 | 풀과 같은 순서 True | 군집 64개 (행 최소 4 / 최대 17)
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.000 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 720행 | 라벨별 최소 40 / 최대 40
+[deb-stage1] 행 720개 | 스텝 45 (epoch 1, 실효 배치 16) | warmup 2 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-stage1] v14-H23: 주제 헤드 있음 (군집 64개, λ 최대 0.1, λ 0 -> 최대 스텝 2 -> 23) | DDP world 1 (rank 0, 마이크로 배치 8행 x rank당 2개)
+[deb-stage1] val 0/45: loss 2.9000, BA 0.0381 (train loss 0.000) | 0.2분
+[deb-stage1] λ 점검: 스텝 0 λ 0.100000
+[deb-stage1] 1/45 loss 2.908 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] deb_stop_steps 도달: 1/45 스텝에서 체크포인트를 저장하고 멈춤 | 0.2분
+smoke: deb_stop_steps 1에서 멈춘 가중치를 저장합니다(학습 결과로 쓰지 않음).
+== H23 stage1b DONE == 0.4분
+######## D 기울기 한 프로세스 끝: 종료 코드 0, 28초
+
+######## D 기울기 DDP 2: stage1b world 2 | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [2, 2], "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "gD2", "deb_stage1_init": "ntl_deb_smk0_stage1.pt", "deb_stop_steps": 1, "deb_dump_grad": "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work/grad_D_2.pt"} | {'H23_SMOKE_NODROP': '1', 'H23_SMOKE_LAMBDA': '0.1'}
+DDP: rank 0/2, local 0, backend gloo
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input/h23in/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+smoke: λ를 상수 0.1로 둠
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base | 파라미터 4,158,290개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean | 주제 헤드 64개 (은닉 256, λ 0.1)
+smoke: Dropout 11개를 p=0으로
+DeBERTa Stage 1 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work/ntl_deb_smk0_stage1.pt (md5 5c53872e5e6f9d0b0658f7e9a184a6d3) | Stage 1b 함
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+v14-H23 주제 군집: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input/h23in/pool_topic.parquet 720행 | 풀 행에서 빠진 행 0 | 풀과 같은 순서 True | 군집 64개 (행 최소 4 / 최대 17)
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.000 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 720행 | 라벨별 최소 40 / 최대 40
+[deb-stage1] 행 720개 | 스텝 45 (epoch 1, 실효 배치 16) | warmup 2 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-stage1] v14-H23: 주제 헤드 있음 (군집 64개, λ 최대 0.1, λ 0 -> 최대 스텝 2 -> 23) | DDP world 2 (rank 0, 마이크로 배치 8행 x rank당 1개)
+[deb-stage1] val 0/45: loss 2.9000, BA 0.0381 (train loss 0.000) | 0.2분
+[deb-stage1] λ 점검: 스텝 0 λ 0.100000
+[deb-stage1] deb_stop_steps 도달, 1/45 스텝에서 중단 | 0.2분
+smoke: deb_stop_steps 1에서 멈춘 가중치를 저장합니다(학습 결과로 쓰지 않음).
+== H23 stage1b DONE == 0.5분
+######## D 기울기 DDP 2 끝: 종료 코드 0, 33초
+D: 파라미터 44개 (주제 헤드 4) | 상대 차이 ‖Δ‖/‖g‖ 0.000e+00 | 텐서별 최대 상대 0.000e+00 | 본체 기울기 노름 1.02
+[점검] 맞음: D DDP 한 스텝 기울기 = 한 프로세스 누적 2 기울기 (상대 차이 0.000e+00 < 1e-4)
+
+######## D2 기울기 한 프로세스: stage1b world 1 | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [2, 2], "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "gD21", "deb_stage1_init": "ntl_deb_smk0_stage1.pt", "deb_stop_steps": 1, "deb_dump_grad": "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work8/grad_D2_1.pt"} | {'H23_SMOKE_NODROP': '1', 'H23_SMOKE_LAMBDA': '0.1'}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 8개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input8/h23in/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+smoke: λ를 상수 0.1로 둠
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base | 파라미터 4,158,290개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean | 주제 헤드 64개 (은닉 256, λ 0.1)
+smoke: Dropout 11개를 p=0으로
+DeBERTa Stage 1 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work8/ntl_deb_smk0_stage1.pt (md5 5c53872e5e6f9d0b0658f7e9a184a6d3) | Stage 1b 함
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+v14-H23 주제 군집: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input8/h23in/pool_topic.parquet 8행 | 풀 행에서 빠진 행 0 | 풀과 같은 순서 True | 군집 8개 (행 최소 1 / 최대 1)
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 0.571 / 최대 1.143 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 8행 | 라벨별 최소 0 / 최대 2
+[deb-stage1] 행 8개 | 스텝 1 (epoch 1, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-stage1] v14-H23: 주제 헤드 있음 (군집 58개, λ 최대 0.1, λ 0 -> 최대 스텝 1 -> 1) | DDP world 1 (rank 0, 마이크로 배치 8행 x rank당 2개)
+[deb-stage1] val 0/1: loss 2.9000, BA 0.0381 (train loss 0.000) | 0.2분
+[deb-stage1] λ 점검: 스텝 0 λ 0.100000
+[deb-stage1] 1/1 loss 2.904 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 주제 1/1: 라벨 손실 2.9035 | 주제 손실 4.1550 | 주제 헤드 학습 정확도 0.0000 | λ 0.1000 | fp16 overflow 0, 건너뜀 0 | 0.2분
+[deb-stage1] val 1/1: loss 2.9000, BA 0.0374 (train loss 2.904) | 0.4분
+[deb-stage1] 완료: 1스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.4분
+== H23 stage1b DONE == 0.6분
+######## D2 기울기 한 프로세스 끝: 종료 코드 0, 38초
+
+######## D2 기울기 DDP 2: stage1b world 2 | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [2, 2], "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "gD22", "deb_stage1_init": "ntl_deb_smk0_stage1.pt", "deb_stop_steps": 1, "deb_dump_grad": "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work8/grad_D2_2.pt"} | {'H23_SMOKE_NODROP': '1', 'H23_SMOKE_LAMBDA': '0.1'}
+DDP: rank 0/2, local 0, backend gloo
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 8개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input8/h23in/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+smoke: λ를 상수 0.1로 둠
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base | 파라미터 4,158,290개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean | 주제 헤드 64개 (은닉 256, λ 0.1)
+smoke: Dropout 11개를 p=0으로
+DeBERTa Stage 1 시작 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work8/ntl_deb_smk0_stage1.pt (md5 5c53872e5e6f9d0b0658f7e9a184a6d3) | Stage 1b 함
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+v14-H23 주제 군집: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input8/h23in/pool_topic.parquet 8행 | 풀 행에서 빠진 행 0 | 풀과 같은 순서 True | 군집 8개 (행 최소 1 / 최대 1)
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 0.571 / 최대 1.143 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 8행 | 라벨별 최소 0 / 최대 2
+[deb-stage1] 행 8개 | 스텝 1 (epoch 1, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[deb-stage1] v14-H23: 주제 헤드 있음 (군집 58개, λ 최대 0.1, λ 0 -> 최대 스텝 1 -> 1) | DDP world 2 (rank 0, 마이크로 배치 8행 x rank당 1개)
+[deb-stage1] val 0/1: loss 2.9000, BA 0.0381 (train loss 0.000) | 0.2분
+[deb-stage1] λ 점검: 스텝 0 λ 0.100000
+[deb-stage1] 1/1 loss 2.904 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage1] 주제 1/1: 라벨 손실 2.9035 | 주제 손실 4.1550 | 주제 헤드 학습 정확도 0.0000 | λ 0.1000 | fp16 overflow 0, 건너뜀 0 | 0.2분
+[deb-stage1] val 1/1: loss 2.9000, BA 0.0374 (train loss 2.904) | 0.4분
+[deb-stage1] 완료: 1스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.4분
+== H23 stage1b DONE == 0.7분
+######## D2 기울기 DDP 2 끝: 종료 코드 0, 44초
+D2: 파라미터 44개 (주제 헤드 4) | 상대 차이 ‖Δ‖/‖g‖ 0.000e+00 | 텐서별 최대 상대 0.000e+00 | 본체 기울기 노름 0.7162
+[점검] 맞음: D2 DDP 한 스텝 기울기 = 한 프로세스 누적 2 기울기 (상대 차이 0.000e+00 < 1e-4)
+[점검] 맞음: D2 DDP rank당 마이크로 배치 1개
+[점검] 맞음: D2 풀 8행 = 마이크로 배치 1개, 갱신 1번 (rank 1은 0 손실로 참여)
+
+######## E (stage2 fold 0만): stage2 world 1 | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [2, 2], "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "smk1", "deb_stage1_init": "ntl_deb_smk0_stage1.pt", "deb_topic_grl": false, "deb_run_folds": [0], "deb_skip_full": true}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input/h23in/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base, 실행=True
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+저장된 DeBERTa Stage 1 가중치를 사용합니다: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work/ntl_deb_smk1_stage1.pt
+DeBERTa Stage 1 fold 0 BA: 0.0389 | 0.1분
+[deb-stage2-fold0] 행 2,159개 | 스텝 135 (epoch 1, 실효 배치 16) | warmup 13 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold0] val 0/135: loss 2.8986, BA 0.0389 (train loss 0.000) | 0.0분
+[deb-stage2-fold0] 13/135 loss 2.877 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 26/135 loss 2.885 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 39/135 loss 2.891 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 52/135 loss 2.893 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 65/135 loss 2.901 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 67/135: loss 2.8971, BA 0.0389 (train loss 2.899) | 0.5분
+[deb-stage2-fold0] 78/135 loss 2.899 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 91/135 loss 2.898 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 104/135 loss 2.902 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 117/135 loss 2.900 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] 130/135 loss 2.894 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[deb-stage2-fold0] val 134/135: loss 2.8966, BA 0.0389 (train loss 2.898) | 1.0분
+[deb-stage2-fold0] val 135/135: loss 2.8966, BA 0.0389 (train loss 2.901) | 1.0분
+[deb-stage2-fold0] 완료: 135스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 1.0분
+fold 0: DeBERTa BA 0.0389 | 1.2분
+deb_run_folds [0]: 끝난 fold [0]. OOF 파일·전체 모델은 만들지 않습니다(부분 파일 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work/ntl_deb_smk1_oof_partial.npz).
+테스트 로짓: 없음 (deb_skip_full)
+DeBERTa fold 0 BA: 0.0389 | 1.2분
+== H23 stage2 DONE == 1.3분
+######## E (stage2 fold 0만) 끝: 종료 코드 0, 80초
+[점검] 맞음: E 저장된 smk1 Stage 1에서 fold 0만
+[점검] 맞음: E 부분 파일 done [0], OOF·전체 파일 없음
+
+######## F (extract): extract world 1 | NTL_CFG {"use_lora": false, "ngram_train_weights": [12.0], "deb_grad_ckpt": true, "force_lora": true, "deb_val_points": [2, 2], "deb_stage2_epochs": 1, "deb_batch_size": 8, "deb_file_tag": "smk1", "deb_stage1_init": "ntl_deb_smk0_stage1.pt"} | {'H23_EXTRACT_LIMIT': '50'}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 720개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input/h23in/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base | 파라미터 4,158,290개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean | 주제 헤드 64개 (은닉 256, λ 0.1)
+추출: Stage 1b /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work/ntl_deb_smk1_stage1.pt (md5 97fcc609f3048fc579d7b406755fa568) | 주제 헤드 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work/ntl_deb_smk1_topichead.pt
+train 2,699행: Stage 1b 머리 로짓 BA 0.0374 | 15초
+DeBERTa Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 0개를 뺍니다.
+v14-H23 주제 군집: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/input/h23in/pool_topic.parquet 720행 | 풀 행에서 빠진 행 0 | 풀과 같은 순서 True | 군집 64개 (행 최소 4 / 최대 17)
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.000 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 720행 | 라벨별 최소 40 / 최대 40
+풀 탐침 표본 50행: 주제 헤드 정확도 0.0000 (우연 약 0.0600) | 라벨 BA 0.0000 | 1초
+추출 정보: {"stage1": "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work/ntl_deb_smk1_stage1.pt", "stage1_md5": "97fcc609f3048fc579d7b406755fa568", "topichead": "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/work/ntl_deb_smk1_topichead.pt", "topichead_md5": "5ea70d5d6fe8a6f003e37a0a439a3942", "train_ba": 0.03740740740740741, "train_secs": 15.134369850158691, "probe_rows": 50, "probe_topic_acc": 0.0, "probe_label_ba": 0.0, "probe_secs": 0.5400829315185547, "nonfinite_rows": 0}
+== H23 extract DONE == 0.4분
+######## F (extract) 끝: 종료 코드 0, 28초
+[점검] 맞음: F 추출 파일
+[점검] 맞음: F 모양 (2699, 32)
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 6533.18it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[점검] 맞음: G H4 노트북 load_deb(strict)가 smk1 Stage 1 파일을 읽음
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 4640.66it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H23/smoke/tiny_base | 파라미터 4,158,290개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean | 주제 헤드 64개 (은닉 256, λ 0.1)
+[점검] 맞음: G 같은 파일·같은 지문 로짓 H4 코드 = H23 코드 (최대 차이 0.00e+00)
+H: 스텝 14435, warmup 721, 중간 7218, λ {0: 0.0, 720: 0.0, 721: 0.0, 722: 1.539171925504079e-05, 3969: 0.04999230414037248, 7217: 0.09998460828074496, 7218: 0.1, 7219: 0.1, 14434: 0.1}
+[점검] 맞음: H λ 일정 (721에서 0, 7,218에서 0.1, 사이 선형)
+
+점검 23/24 맞음, 513초
+== H23 SMOKE 실패 ==
+	Command being timed: "bash -c out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v14/H23_topic_grl/smoke_cpu.py"
+	User time (seconds): 472.64
+	System time (seconds): 68.64
+	Percent of CPU this job got: 105%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:34.38
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1671128
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 53
+	Minor (reclaiming a frame) page faults: 31747262
+	Voluntary context switches: 49656
+	Involuntary context switches: 122175
+	Swaps: 0
+	File system inputs: 204752
+	File system outputs: 378808
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

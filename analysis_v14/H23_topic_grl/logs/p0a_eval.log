@@ -1,0 +1,56 @@
+===== expq v14_h23_p0a 시작 2026-12-03 12:28:59 =====
+[   0.0분] == H23 P0a 시작 ==
+[   0.0분] train 2,699행, 프롬프트 150 | GroupKFold(5) 평가 fold 프롬프트 수 [30, 30, 30, 30, 30]
+[   0.0분] train 프롬프트 K8 분포 [5, 29, 16, 21, 21, 17, 41, 0] | 들어간 c64 수 47
+[   0.0분] == A1 주제 탐침: H4 OOF 로짓 → K8 ==
+[   0.6분]   A1 H4 OOF 로짓 → K8: 순열 200회 0.6분 (2프로세스)
+[   0.6분] A1 H4 OOF 로짓 → K8: 탐침 정확도 0.2557 | 우연 ① 최빈 0.2734 ② 순열 200회 평균 0.2394 (표준편차 0.0115, 최대 0.2682) → 우연 수준 0.2734 | 비율 0.935
+[   0.7분]   R7 라벨 원핫 → K8: 순열 200회 0.1분 (2프로세스)
+[   0.7분] R7 라벨 원핫 → K8: 탐침 정확도 0.2734 | 우연 ① 최빈 0.2734 ② 순열 200회 평균 0.2711 (표준편차 0.0131, 최대 0.2734) → 우연 수준 0.2734 | 비율 1.000
+[   0.7분] R7 라벨 원핫 탐침 ≤ 1.2 × 우연: True (0.2734 vs 0.3281)
+[   0.7분] == 참고 탐침 (판정 안 함) ==
+[   0.7분]   (a) 프롬프트 평균 H4 OOF 로짓(150행) → K8: 순열 200회 0.1분 (2프로세스)
+[   0.7분] (a) 프롬프트 평균 H4 OOF 로짓(150행) → K8: 탐침 정확도 0.2000 | 우연 ① 최빈 0.2733 ② 순열 200회 평균 0.1813 (표준편차 0.0335, 최대 0.2800) → 우연 수준 0.2733 | 비율 0.732
+[   1.3분]   (b) H4 Stage 1b train 로짓 → K8: 순열 200회 0.6분 (2프로세스)
+[   1.3분] (b) H4 Stage 1b train 로짓 → K8: 탐침 정확도 0.2757 | 우연 ① 최빈 0.2734 ② 순열 200회 평균 0.2393 (표준편차 0.0111, 최대 0.2697) → 우연 수준 0.2734 | 비율 1.008
+[  30.1분]   (c) H4 Stage 1b train 임베딩 1024차원 → K8: 순열 200회 28.6분 (2프로세스)
+[  30.1분] (c) H4 Stage 1b train 임베딩 1024차원 → K8: 탐침 정확도 0.4805 | 우연 ① 최빈 0.2734 ② 순열 200회 평균 0.1799 (표준편차 0.0156, 최대 0.2427) → 우연 수준 0.2734 | 비율 1.757
+[  31.7분]   (d) H4 OOF 로짓 → K64: 순열 200회 1.6분 (2프로세스)
+[  31.7분] (d) H4 OOF 로짓 → K64: 탐침 정확도 0.0422 | 우연 ① 최빈 0.0800 ② 순열 200회 평균 0.0409 (표준편차 0.0069, 최대 0.0571) → 우연 수준 0.0800 | 비율 0.528
+[  31.7분] == A2 풀 주제 → 라벨 ==
+[  31.9분] H4 Stage 1b 풀: data/open-pool/ntl_open_pool.parquet (md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8) 231,036행 → 라벨 18개 231,036 → train 정규화 중복 0행 제외 → prompt_group 끝 id가 train prompt_id인 행 86개 제외 → 230,950행 (기대 230,950, 86개)
+[  31.9분] 라벨 균형 가중치: 최소 0.545 / 최대 3.623 (H4 0.545 / 3.623)
+[  31.9분] 묶음: prompt_canon 빈 행 5,926 (설계 5,926) | 묶음 41,973 (설계 41,973)
+[  31.9분] A2 풀 주제(c64) → 라벨 BA 0.0793 (fold별 [0.08, 0.08, 0.0779, 0.0806, 0.078]) | 우연 0.0556 | 문턱 1.5/18 = 0.0833
+[  31.9분] 참고: 풀 주제(c8) → 라벨 BA 0.0664
+[  31.9분] == A3 지름길 통계 T (참고) ==
+[  31.9분] A3 H4 OOF 로짓: T 0.02837 | 귀무 평균 0.01099 표준편차 0.00396 | z 4.39 | 한쪽 p 0.0010
+[  32.0분] A3 H4 Stage 1b train 로짓: T 0.03151 | 귀무 평균 0.01280 표준편차 0.00393 | z 4.76 | 한쪽 p 0.0010
+[  32.0분] 저장 out/v14/H23/p0a.json
+[  32.0분] P0a-1: A1 탐침 정확도 0.2557 ≥ 1.5 × 우연 수준 0.2734 = 0.4102 (비율 0.935) → 거짓
+[  32.0분] P0a-2: A2 풀 주제 → 라벨 BA 0.0793 ≥ 0.0833 → 거짓
+P0a 거짓 (P0a-1 0.2557 / 우연 0.2734 = 0.935, P0a-2 BA 0.0793)
+[  32.0분] == H23 P0a 끝 ==
+	Command being timed: "bash -c OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -I -W ignore analysis_v14/H23_topic_grl/p0a_eval.py"
+	User time (seconds): 3558.49
+	System time (seconds): 25.72
+	Percent of CPU this job got: 186%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 31:59.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1562968
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 3775145
+	Voluntary context switches: 194465
+	Involuntary context switches: 612716
+	Swaps: 0
+	File system inputs: 25608
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

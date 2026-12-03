@@ -1,0 +1,83 @@
+===== expq v14_h23_topic 시작 2026-12-03 11:29:17 =====
+[   0.0분] == H23 topic_build (all) 시작 ==
+[   0.0분] train 2,699행, 프롬프트 150개
+[   0.2분] H4 Stage 1b 풀: data/open-pool/ntl_open_pool.parquet (md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8) 231,036행 → 라벨 18개 231,036 → train 정규화 중복 0행 제외 → prompt_group 끝 id가 train prompt_id인 행 86개 제외 → 230,950행 (기대 230,950, 86개)
+[   0.2분] 라벨 균형 가중치: 최소 0.545 / 최대 3.623 (H4 0.545 / 3.623)
+[   0.2분] H8 pool_meta와 행 순서 대조: text_md5 같음 True, 라벨 같음 True, prompt_group 같음 True
+[   0.2분] 묶음: prompt_canon 빈 행 5,926 (설계 5,926) | 묶음 41,973 (설계 41,973)
+[   0.2분] 묶음 41,973개 | 8행 넘는 묶음 8,401 | 묶음 크기 최소 1 / 중앙 2 / 최대 98 | 임베딩할 풀 행 139,230 (설계 139,230)
+[   0.2분] 풀 탐침 표본 20,000행 (default_rng(0), 풀 순서) | 라벨별 최소 289 | 묶음 11753개
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3719.03it/s]
+[   0.3분] 인코더 sentence-transformers/all-MiniLM-L6-v2 | HF commit 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 | torch 2.15.0+cpu 스레드 4 | sentence-transformers/all-MiniLM-L6-v2
+[   1.5분]   train: 2,699행 1.2분 (38.7행/초)
+[   6.9분]   pool: 9,920/139,230 (32.9행/초)
+[  12.0분]   pool: 20,672/139,230 (34.3행/초)
+[  17.0분]   pool: 31,296/139,230 (34.6행/초)
+[  22.0분]   pool: 41,600/139,230 (34.5행/초)
+[  27.0분]   pool: 52,608/139,230 (34.9행/초)
+[  32.0분]   pool: 63,488/139,230 (35.1행/초)
+[  37.1분]   pool: 74,432/139,230 (35.3행/초)
+[  42.1분]   pool: 85,568/139,230 (35.5행/초)
+[  47.1분]   pool: 98,496/139,230 (36.3행/초)
+[  52.1분]   pool: 114,176/139,230 (37.9행/초)
+[  57.1분]   pool: 135,296/139,230 (40.9행/초)
+[  57.8분]   pool: 139,230행 55.9분 (41.5행/초)
+[  58.2분]   pool-재현: 1,000행 0.4분 (41.0행/초)
+[  58.2분] R4 임베딩 결정성: 앞 1000행 다시 계산 최대 차이 1.378e-07 (배치 구성이 달라 반올림 차이만 허용)
+[  58.9분] R4 군집 재현: c64 md5 d8eb1fc4c9a89de631ab5aa5519beb83 / 다시 d8eb1fc4c9a89de631ab5aa5519beb83 | c8 map md5 de17478881b3a5efcef4de037440193a / 다시 de17478881b3a5efcef4de037440193a → 같음 True
+[  58.9분] R4 풀 230,950행 모두 c64 있음: True | 묶음 41,973
+[  58.9분] == A0 군집 점검 (기록만) ==
+[  58.9분] A0-a 풀 행/c64: 최소 317 / 중앙 3,865 / 최대 8,309 | 묶음/c64: 최소 118 / 중앙 613 / 최대 1,303
+[  58.9분] A0-a 풀 행/c8: [5369, 50848, 31191, 42757, 19033, 35935, 45450, 367] | c8별 c64 수: [3, 11, 11, 13, 6, 11, 8, 1]
+[  58.9분] A0-a train 프롬프트 150개가 들어간 c64 수: 47 | train 프롬프트 c8 분포: [5, 29, 16, 21, 21, 17, 41, 0]
+[  58.9분] A0-b train 행 단위 c64_row: 자기 프롬프트 c64와 같은 비율 0.7314 | NMI(c64_row, model) 0.0271 vs NMI(c64_row, prompt_id) 0.7046
+[  58.9분] A0-c 풀 NMI(c64, 라벨) 0.0093
+[  58.9분]   A0-c gpt-5.5                  행 14,315 | 가장 큰 c64 23 몫 0.0452
+[  58.9분]   A0-c gpt-5.6-luna             행 18,874 | 가장 큰 c64 23 몫 0.0447
+[  58.9분]   A0-c gpt-5.6-sol              행 14,720 | 가장 큰 c64 23 몫 0.0451
+[  58.9분]   A0-c gpt-5.6-terra            행 15,697 | 가장 큰 c64 23 몫 0.0468
+[  58.9분]   A0-c gpt-6-astra              행 11,841 | 가장 큰 c64 23 몫 0.0458
+[  58.9분]   A0-c gemini-3.1-pro-preview   행 10,513 | 가장 큰 c64 40 몫 0.0382
+[  58.9분]   A0-c gemini-3.6-flash         행 18,447 | 가장 큰 c64 40 몫 0.0379
+[  58.9분]   A0-c gemini-3.7-flash         행  3,541 | 가장 큰 c64 48 몫 0.0497
+[  58.9분]   A0-c gemini-3.8-flash         행 23,537 | 가장 큰 c64 40 몫 0.0410
+[  58.9분]   A0-c claude-fable-5           행 12,764 | 가장 큰 c64 48 몫 0.0325
+[  58.9분]   A0-c claude-opus-4-6          행 11,168 | 가장 큰 c64 60 몫 0.0318
+[  58.9분]   A0-c claude-opus-4-8          행 12,158 | 가장 큰 c64 60 몫 0.0327
+[  58.9분]   A0-c claude-opus-5            행  9,880 | 가장 큰 c64 23 몫 0.0340
+[  58.9분]   A0-c claude-sonnet-5          행 13,218 | 가장 큰 c64 23 몫 0.0331
+[  58.9분]   A0-c qwen3.8-max              행  4,566 | 가장 큰 c64 30 몫 0.0464
+[  58.9분]   A0-c glm-5.3                  행 12,450 | 가장 큰 c64 48 몫 0.0422
+[  58.9분]   A0-c glm-5.3-flash            행 12,745 | 가장 큰 c64 48 몫 0.0428
+[  58.9분]   A0-c kimi-k3                  행 10,516 | 가장 큰 c64 48 몫 0.0417
+[  58.9분]   저장 out/v14/H23/topic/pool_topic.parquet md5 724069d40a4c378d0fc015bf6e713b34
+[  58.9분]   저장 out/v14/H23/topic/train_topic.csv md5 87eac20fb73c10842d08f9f0870b2a39
+[  58.9분]   저장 out/v14/H23/topic/centroids64.npy md5 f53a39066ba2bd73b898370add968d1b
+[  58.9분]   저장 out/v14/H23/topic/centroids8.npy md5 7ae1626b11a3c419aa5267d794f49659
+[  58.9분]   저장 out/v14/H23/topic/train_emb_minilm.npy md5 737471f9f603e60f2646027d0dd89199
+[  58.9분]   저장 out/v14/H23/topic/bundle_vec.npy md5 11fbd795e671f58974e9853897e8a62a
+[  58.9분]   저장 out/v14/H23/topic/probe_ids.npy md5 e6c53771c9680a20eb8f8dea312e7994
+[  58.9분] == H23 topic_build 끝 ==
+	Command being timed: "bash -c out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v14/H23_topic_grl/topic_build.py all"
+	User time (seconds): 11333.02
+	System time (seconds): 604.69
+	Percent of CPU this job got: 337%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 58:54.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6211564
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 129
+	Minor (reclaiming a frame) page faults: 298202028
+	Voluntary context switches: 880378
+	Involuntary context switches: 1822877
+	Swaps: 0
+	File system inputs: 126280
+	File system outputs: 561216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
