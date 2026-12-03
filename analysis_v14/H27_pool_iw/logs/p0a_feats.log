@@ -1,0 +1,36 @@
+===== expq v14_h27_p0a_feats 시작 2026-12-03 13:35:10 =====
+[   0.0분] == H27 P0a 시작 (본 실행) | 프로세스 4 | D 가중치 정규화 None ==
+[   0.0분] train 2,699행, 프롬프트 150개, fold 행 수 [540, 540, 540, 539, 540] (oof_v4)
+[   0.2분] H4 Stage 1b 풀: data/open-pool/ntl_open_pool.parquet (md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8) 231,036행 → 라벨 18개 231,036 → train 정규화 중복 0행 제외 → prompt_group 끝 id가 train prompt_id인 행 86개 제외 → 230,950행 (기대 230,950, 86개)
+[   0.2분] 라벨 균형 가중치: 최소 0.545 / 최대 3.623 (H4 0.545 / 3.623)
+[   0.3분] H8 pool_meta와 행 순서 대조: text_md5 같음 True, 라벨 같음 True, prompt_group 같음 True
+[   0.3분] 묶음: prompt_canon 빈 행 5,926 (설계 5,926) | 묶음 41,973 (설계 41,973)
+[   0.3분] R4 풀 230,950행 (기대 230,950) | id 순서 = pool_topic.parquet: True | bundle 같음: True | 라벨별 행 수 최소 3,541 / 최대 23,537 (H8 pool_meta = H4 순서·라벨 대조 위에서 통과)
+[   0.3분] 풀 묶음 41,973개 → fold 행 수 [46830, 46535, 46002, 44694, 46889] | 묶음 수 [8395, 8395, 8395, 8394, 8394]
+[   0.5분] 문체 27개 train: 2,699행 0.2분 (15.8ms/행·프로세스) | NaN 0 | md5 5bc810e7895049da072f13ce1a2b88c8
+[  15.2분] 문체 27개 풀: 230,950행 14.7분 (15.3ms/행·프로세스) | NaN 0 | md5 fc2e02ccea7f84411058e05a8e9fdc8b
+[  15.2분] 문체 캐시 저장: out/v14/H27/stylo27_train.npy, out/v14/H27/stylo27_pool.npy
+[  15.2분] == H27 P0a 문체 캐시 끝 ==
+	Command being timed: "bash -c set -e; OMP_NUM_THREADS=1 .venv/bin/python -I -W ignore analysis_v14/H27_pool_iw/p0a_iw.py --feats-only --jobs 4"
+	User time (seconds): 2971.02
+	System time (seconds): 10.15
+	Percent of CPU this job got: 326%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:12.51
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1610132
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 805263
+	Voluntary context switches: 7416
+	Involuntary context switches: 769769
+	Swaps: 0
+	File system inputs: 24
+	File system outputs: 98592
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
