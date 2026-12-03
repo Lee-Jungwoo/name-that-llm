@@ -1,0 +1,14 @@
+{
+  "title": "v15-H2 P0-c (train 분포 모사, SVC 20번 fit, 참고용, 약 95분)",
+  "requester_name": "v15 실험 H2",
+  "requester_dispatch": "ctx_06dd16b6dc57",
+  "kind": "cpu",
+  "job_id": "v15h2_p0c",
+  "cmd": "set -e; .venv/bin/python -I -W ignore analysis_v15/H2_ng_folds/p0c_nested.py fit; .venv/bin/python -I -W ignore analysis_v15/H2_ng_folds/p0c_nested.py eval",
+  "log": "analysis_v15/H2_ng_folds/logs/p0c.log",
+  "outputs": ["out/v15/H2/p0c/h2_nested.npz", "out/v15/H2/p0c/p0c_table.csv"],
+  "done_marker": "p0c eval 끝",
+  "est_mem_gb": 9.5,
+  "est_cores": 1,
+  "timeout_h": 5
+}

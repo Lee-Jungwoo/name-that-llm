@@ -1,0 +1,15 @@
+{
+  "title": "v15-H2 R6 (커널 대리 점수로 P0-b) + R1~R6 점검",
+  "requester_name": "v15 실험 H2",
+  "requester_dispatch": "ctx_06dd16b6dc57",
+  "kind": "cpu",
+  "job_id": "v15h2_r_checks",
+  "cmd": "bash analysis_v15/H2_ng_folds/run_r.sh",
+  "log": "analysis_v15/H2_ng_folds/logs/run_r.log",
+  "outputs": ["out/v15/H2/p0_kernel/summary.json"],
+  "done_marker": "run_r 끝",
+  "fail_marker": "run_r 실패",
+  "est_mem_gb": 1.5,
+  "est_cores": 1,
+  "timeout_h": 1
+}

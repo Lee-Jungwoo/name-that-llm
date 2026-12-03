@@ -1,0 +1,119 @@
+저장: name_that_llm_v15_H2.ipynb cfaac634c1a5d2a4aea9dba32397b4fa | analysis_v15/H2_ng_folds/kernel/name-that-llm-v15-h2.ipynb cfaac634c1a5d2a4aea9dba32397b4fa | 같음: True
+기준 노트북 name_that_llm_v14_H41.ipynb md5 (바꾸지 않음): 919346cc6064e2c2268305978a2468b1
+메타데이터: analysis_v15/H2_ng_folds/kernel/kernel-metadata.json
+{
+  "id": "blkbeansoymilk/name-that-llm-v15-h2",
+  "title": "name-that-llm-v15-h2",
+  "code_file": "name-that-llm-v15-h2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "blkbeansoymilk/ntl-open-pool-20261118",
+    "blkbeansoymilk/ntl-lora-weights-v9-fullpool",
+    "blkbeansoymilk/ntl-deberta-v11h4",
+    "blkbeansoymilk/ntl-h41-proxy"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/4b-base/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}
+v14-H41 메타데이터 대비 바뀐 키: ['code_file', 'id', 'title']
+
+== 기준 노트북(name_that_llm_v14_H41.ipynb) 대비 코드 셀 diff
+-- 셀 8
+@@ -25,0 +26 @@
++    ngram_test="folds",          # v15-H2: n-gram 테스트 점수. "folds" = fold SVC 5개 평균(OOF를 만든 모델들), "full" = train 전체 + 풀 표본으로 맞춘 SVC 1개(v15까지). full 점수도 계산해 h2_test_logits.npz에 저장(비교용)
+-- 셀 16
+@@ -177,0 +178,31 @@
++# v15-H2: fold SVC의 test 점수(커밋 실행에서는 대리 행 점수도)를 OOF와 함께 모읍니다. fit 횟수·순서는 v15와 같습니다
++# (fold 5번 → train 전체 1번. LinearSVC에 random_state가 없어 fit 순서가 시드를 정함). 대리 쪽은 실패해도 제출 경로는 그대로 갑니다.
++assert CFG["ngram_test"] in ("folds", "full"), CFG["ngram_test"]
++H2_FOLD_TEST, H2_FOLD_PROXY = {}, {}
++H2_XP, H2_SP = None, None
++if H41_PROXY is not None:
++    try:
++        _t = time.time()
++        H2_XP = vectorizer.transform(H41_PROXY.text)
++        H2_SP = stylo_raw(H41_PROXY.text) if use_stylo else None
++        print(f"H2 대리: {H2_XP.shape[0]:,}행 벡터화 {H2_XP.shape} ({time.time() - _t:.0f}초)")
++    except Exception as e:  # noqa: BLE001
++        H2_XP, H2_SP = None, None
++        print(f"H2 PROXY FAILED (벡터화): {type(e).__name__}: {e}")
++
++
++def h2_proxy_scores(model):
++    """대리 행 n-gram 점수 [N, K]. 대리 계산이 꺼져 있거나 실패하면 None (제출 경로에는 쓰지 않음)."""
++    global H2_XP
++    if H2_XP is None:
++        return None
++    try:
++        out = np.asarray(svc_scores(model, H2_XP, H2_SP), dtype=np.float64)
++        assert out.shape == (H2_XP.shape[0], K), out.shape
++        return out
++    except Exception as e:  # noqa: BLE001
++        H2_XP = None
++        print(f"H2 PROXY FAILED (점수): {type(e).__name__}: {e}")
++        return None
++
++
+@@ -179,0 +211 @@
++    tests, proxies = [], []
+@@ -181 +213,6 @@
+-        oof[b] = svc_scores(fit_svc(a, train_weight), X_train[b], S_train[b] if use_stylo else None)
++        model = fit_svc(a, train_weight)
++        oof[b] = svc_scores(model, X_train[b], S_train[b] if use_stylo else None)
++        tests.append(svc_scores(model, X_test, S_test))  # v15-H2: 이 fold SVC의 test 점수
++        proxies.append(h2_proxy_scores(model))            # v15-H2: 이 fold SVC의 대리 행 점수 (없으면 None)
++        del model
++    H2_FOLD_TEST[train_weight], H2_FOLD_PROXY[train_weight] = np.stack(tests), proxies
+@@ -197,3 +234,29 @@
+-ng_test = svc_scores(ng_full_svc, X_test, S_test)
+-h41_proxy("ng", lambda: svc_scores(ng_full_svc, vectorizer.transform(H41_PROXY.text),
+-                                    stylo_raw(H41_PROXY.text) if use_stylo else None))  # v14-H41
++ng_full_test = svc_scores(ng_full_svc, X_test, S_test)  # v15-H2: full SVC 점수 (v15까지의 ng_test). 늘 계산해 저장
++ng_folds_test = H2_FOLD_TEST[ngram_w]                    # v15-H2: fold SVC별 test 점수 [n_folds, N, K]
++if CFG["ngram_test"] == "full":
++    ng_test = ng_full_test
++    print("n-gram 테스트 점수: train 전체로 맞춘 SVC 1개")
++else:
++    ng_test = ng_folds_test.mean(0)
++    print(f"n-gram 테스트 점수: fold SVC {len(ng_folds_test)}개 평균")
++try:  # v15-H2: test 행의 n-gram full·fold별 점수 저장
++    np.savez(WORK_DIR / "h2_test_logits.npz", ng_full=ng_full_test, ng_folds=ng_folds_test, ng_test=ng_test,
++             ids=test.id.astype(str).values.astype("U"))
++    print(f"H2 저장: {WORK_DIR / 'h2_test_logits.npz'} ng_folds {ng_folds_test.shape} | 제출 n-gram test − fold 평균 최대 차이 "
++          f"{np.abs(ng_test - ng_folds_test.mean(0)).max():.3g}, − full 최대 차이 {np.abs(ng_test - ng_full_test).max():.3g} | "
++          f"fold 평균과 full의 1순위가 다른 행 {int((ng_folds_test.mean(0).argmax(1) != ng_full_test.argmax(1)).sum())} / {len(test)}")
++except Exception as e:  # noqa: BLE001
++    print(f"H2 SAVE FAILED (test 점수): {type(e).__name__}: {e}")
++if H41_PROXY is not None:  # v15-H2: 대리 행은 n-gram 점수(full, fold별)만 저장 (커밋 실행에서만)
++    try:
++        _px_full, _px_folds = h2_proxy_scores(ng_full_svc), H2_FOLD_PROXY[ngram_w]
++        assert _px_full is not None and all(p is not None for p in _px_folds), "대리 점수 일부가 없습니다."
++        np.savez(WORK_DIR / "h2_proxy_logits.npz", ng_full=_px_full, ng_folds=np.stack(_px_folds),
++                 ids=H41_PROXY.id.astype(str).values.astype("U"))
++        print(f"H2 대리 저장: {WORK_DIR / 'h2_proxy_logits.npz'} | {len(H41_PROXY):,}행, ng_folds {np.stack(_px_folds).shape} | {elapsed()}")
++    except Exception as e:  # noqa: BLE001
++        print(f"H2 PROXY FAILED (저장): {type(e).__name__}: {e}")
++    # LoRA·DeBERTa 대리 로짓은 v14-H41 커널 출력(h41_proxy_logits.npz)과 모델이 같아 다시 계산하지 않습니다.
++    # H41_PROXY를 비우면 뒤 셀의 h41_proxy(...) 호출과 h41_proxy_logits.npz 저장이 건너뛰어집니다.
++    H41_PROXY = None
++    print("H2 대리: LoRA·DeBERTa 대리 로짓은 다시 계산하지 않습니다 (뒤 셀의 H41 대리 호출 건너뜀).")
+@@ -202,0 +266 @@
++H2_XP, H2_SP = None, None  # v15-H2
+== 바뀐 코드 셀 [8, 16], 코드에서 바뀐 줄 73개(+/- 합), 바뀐 마크다운 셀 [0], 셀 수 36 -> 36
+== 글자 그대로인 셀 [14, 24, 26, 30, 32, 34]: 확인함
+make_v15_H2 끝

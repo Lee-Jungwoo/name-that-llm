@@ -1,0 +1,14 @@
+{
+  "title": "v15-H2 P0-a 코드 경로 점검 (풀 표본 라벨당 150개, 약 5분)",
+  "requester_name": "v15 실험 H2",
+  "requester_dispatch": "ctx_06dd16b6dc57",
+  "kind": "cpu",
+  "job_id": "v15h2_p0a_smoke",
+  "cmd": "set -e; H2_SMOKE=1 .venv/bin/python -I -W ignore analysis_v15/H2_ng_folds/p0a_ng.py",
+  "log": "analysis_v15/H2_ng_folds/logs/p0a_smoke.log",
+  "outputs": ["out/v15/H2/p0_smoke/h2_ng_local.npz"],
+  "done_marker": "p0a 끝",
+  "est_mem_gb": 2.5,
+  "est_cores": 1,
+  "timeout_h": 1
+}

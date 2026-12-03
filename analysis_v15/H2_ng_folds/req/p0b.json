@@ -1,0 +1,14 @@
+{
+  "title": "v15-H2 P0-b (대리 집합 경로 비교, 로컬 n-gram 점수)",
+  "requester_name": "v15 실험 H2",
+  "requester_dispatch": "ctx_06dd16b6dc57",
+  "kind": "cpu",
+  "job_id": "v15h2_p0b",
+  "cmd": "set -e; .venv/bin/python -I -W ignore analysis_v15/H2_ng_folds/p0b.py --src local",
+  "log": "analysis_v15/H2_ng_folds/logs/p0b.log",
+  "outputs": ["out/v15/H2/p0/summary.json"],
+  "done_marker": "p0b 끝",
+  "est_mem_gb": 1.5,
+  "est_cores": 1,
+  "timeout_h": 1
+}
