@@ -50,7 +50,7 @@
 | v14-H43 | ★ 공개 L24 판독기 앙상블(nlm-l24-adapters-v5 Qwen3-14B/8B·Llama-3.1-8B fold 어댑터) 추론 분기 추가 | 새 분기 (Kaggle GPU) | H39 P1 5.3 1번, 공개 AC 36 +0.012 | 거절 (사용자 불허: 공개 가중치) | — |
 | v14-H44 | ★ GLM-5.3·Flash 토큰 우도(층 조각 GGUF 스트리밍) + PB-115 헤드 — H28 재검토 | 타깃 모델 우도 (Kaggle GPU) | H39 P1 G항, 공개 AC 95 +0.010 | 거절 (사용자 불허: 공개 가중치) | — |
 | v14-H45 | ★ Qwen3-Embedding-8B 5-fold native 전문가(몫 0.40) | 새 분기 (Kaggle GPU) | H39 P1 5.3 3번, 공개 AC 80 +0.007 | 거절 (사용자 불허: 공개 가중치) | — |
-| v14-H46 | 우리가 직접 학습하는 L24 판독기: Llama-3.1-8B base 앞 24층 LoRA를 넷째 분기로(다른 계열) | 새 아키텍처 (GPU: WSL/Kaggle) | H39 P1 B항 구조, 공개 AC 36 +0.012 | 대기 (GPU) | 스펙 spec_S2_v14_H46.md |
+| v14-H46 | 우리가 직접 학습하는 L24 판독기: Llama-3.1-8B base 앞 24층 LoRA를 넷째 분기로(다른 계열) | 새 아키텍처 (GPU: WSL/Kaggle) | H39 P1 B항 구조, 공개 AC 36 +0.012 | 대기 → WSL 위임 준비 (H20 끝나면) | 스펙 spec_S2_v14_H46.md |
 | v14-H47 | 우리가 직접 학습하는 Qwen3-Embedding-8B 전문가 분기(동결+선형 / LoRA) | 새 아키텍처 (GPU: WSL/Kaggle) | H39 P1 B항 구조, 공개 AC 80 +0.007 | 대기 (GPU) | 스펙 spec_S2_v14_H47.md |
 
 ## 고른 이유 (2026-12-02 18:30)
