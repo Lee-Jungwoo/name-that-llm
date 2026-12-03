@@ -1,0 +1,54 @@
+저장: name_that_llm_v14_H29.ipynb 59801e89d6bbf614603c9217a0e5e70b | analysis_v14/H29_small_push/kernel/name-that-llm-v14-h29.ipynb 59801e89d6bbf614603c9217a0e5e70b | 같음: True
+v11 노트북 md5 (바꾸지 않음): 364593b3664b88d9b0c8a5db81422a2b
+메타데이터: analysis_v14/H29_small_push/kernel/kernel-metadata.json
+{
+  "id": "blkbeansoymilk/name-that-llm-v14-h29",
+  "title": "name-that-llm-v14-h29",
+  "code_file": "name-that-llm-v14-h29.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "blkbeansoymilk/ntl-open-pool-20261118",
+    "blkbeansoymilk/ntl-lora-weights-v9-fullpool",
+    "blkbeansoymilk/ntl-deberta-v11h4"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/4b-base/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}
+
+== v11 노트북 대비 코드 셀 diff
+-- 셀 8
+@@ -78,0 +79,3 @@
++    # v14-H29: 작은 묶음 밀어내기 (G2 중심화 앞). 추정 묶음 크기 n_i ≤ push_k인 지문만 test_lp − push_a·S_i,
++    # S_i = 같은 묶음 다른 지문의 softmax(test_lp) 합. 값은 nested 선택의 (k, a)_full (analysis_v14/H29_small_push/result.md 6장)
++    push_k=9, push_a=3.0,
+-- 셀 30
+@@ -33 +33,12 @@
+-    final_lp = center_by_cluster_gamma(test_lp, clusters, GAMMA_FNS[CFG["center_gamma"]])
++    # v14-H29: 작은 묶음(n_i ≤ push_k) 스칼라 밀어내기. 보정 전 test_lp로 한 번만 계산합니다.
++    _p = np.exp(test_lp - test_lp.max(1, keepdims=True))
++    _p = _p / _p.sum(1, keepdims=True)
++    _, _inv, _cnt = np.unique(np.asarray(clusters), return_inverse=True, return_counts=True)
++    _tot = np.zeros((len(_cnt), test_lp.shape[1]))
++    np.add.at(_tot, _inv, _p)
++    _S = _tot[_inv] - _p
++    _small = _cnt[_inv] <= CFG["push_k"]
++    push_lp = np.where(_small[:, None], test_lp - CFG["push_a"] * _S, test_lp)
++    print(f"작은 묶음 밀어내기 (k {CFG['push_k']}, a {CFG['push_a']}): 대상 지문(n_i ≤ k) {int(_small.sum())}개, "
++          f"점수가 바뀐 지문 {int((np.abs(push_lp - test_lp).max(1) > 0).sum()) if len(test_lp) else 0}개 / {len(test)}개")
++    final_lp = center_by_cluster_gamma(push_lp, clusters, GAMMA_FNS[CFG["center_gamma"]])
+== 바뀐 코드 셀 [8, 30], 코드에서 바뀐 줄 16개(+/- 합), 바뀐 마크다운 셀 [0], 셀 수 36 -> 36
