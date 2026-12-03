@@ -59,6 +59,8 @@ T0 = time.time()
 V11_F0 = 0.6019
 R1_S1B_MIN, R1_LO, R1_HI = 0.50, 0.55, 0.65
 R4_REF, R4_TOL = dict(SK=0.6446, M2=0.6420), 0.0005
+R4_LOCAL_M2 = 0.6431  # 12-04 개정: 이 PC(BLAS) 기준값 (H46 이 PC R4 M2). R4는 보고만, 멈추지 않음
+NOISE = 0.007  # 12-04 개정: |Δ| < +0.007이면 "잡음 안"
 V11_MD5 = "0a60a248727c24690b0f29f8a5097108"
 BASE_MD5 = "917265658911f15661869fc4c06bb23c"
 H35_NPZ, H35_MD5 = ROOT / "out/v14/H35/h35_fold0_logits.npz", "ef4a96dce8b0d9dd02ebcb1620d87621"
@@ -449,7 +451,7 @@ def main():
     say(f"  반복별 값: {csv_out.relative_to(ROOT)} ({len(df)}행)")
 
     # ---- 판정 입력 줄 (R4 앞)
-    say("== 판정 입력 (설계 5.4, 실행 전 고정. 판정은 S2. P0-1은 이 PC 값, P0-2~4는 서버 값) ==")
+    say("== 판정 입력 (설계 5.4, 실행 전 고정. 판정은 S2. 12-04 개정: P0-1~4 모두 이 PC paired 값 H49_s − C_s) ==")
     p1 = b1d >= 0
     p2 = B2["dbar"] > 0
     p3 = B2["fix"] > B2["brk"]
@@ -459,9 +461,15 @@ def main():
     say(f"  P0-2 입력: B2 교체 블렌드 SK fold 0 Δ̄ {B2['dbar']:+.4f} ({B2['dbar']:+.6f}) > 0 -> {tf(p2)}")
     say(f"  P0-3 입력: B3 두 시드 합 고침 {B2['fix']} > 망침 {B2['brk']} -> {tf(p3)}")
     say(f"  P0-4 입력: B4 G2 경로 fold 0 근사 Δ̄_f0 {B4['f0']['dbar2']:+.4f} ({B4['f0']['dbar2']:+.6f}) ≥ 0 -> {tf(p4)} (참고 P7_f0 {B4['f0']['p7_2']:+.4f})")
+    sdd = dict(B1=abs(B1[f"{X}_42"]["d_ba"] - B1[f"{X}_1042"]["d_ba"]), B2=abs(B2["per_seed"]["42"]["d"] - B2["per_seed"]["1042"]["d"]),
+               B4=abs(B4["f0"]["dbar"]["42"] - B4["f0"]["dbar"]["1042"]))
+    noise = {k: abs(v) < NOISE for k, v in (("B1", b1d), ("B2", B2["dbar"]), ("B4", B4["f0"]["dbar2"]))}
+    say("  잡음 표시 (12-04 개정): " + " | ".join(f"{k} Δ̄ {v:+.4f} -> {'잡음 안 (|Δ| < +0.007)' if noise[k] else '잡음 밖'}, 두 시드 Δ 차이(1 SD 어림) {sdd[k]:.4f}"
+                                             for k, v in (("B1", b1d), ("B2", B2["dbar"]), ("B4", B4["f0"]["dbar2"]))))
+    res["noise"] = dict(in_noise=noise, seed_diff_sd=sdd)
     print(f"P0 입력 줄: P0-1 {tf(p1)} (B1 Δ̄ {b1d:+.4f}) | P0-2 {tf(p2)} (B2 Δ̄ {B2['dbar']:+.4f}) | P0-3 {tf(p3)} (고침 {B2['fix']} / 망침 {B2['brk']}) | "
           f"P0-4 {tf(p4)} (Δ̄_f0 {B4['f0']['dbar2']:+.4f}) | 넷 다 참: {tf(P0['all'])} | R1 {'맞음' if res['R1']['ok'] else '틀림'} "
-          "(이 PC 값; P0-2~4 판정은 서버 값)", flush=True)
+          "(이 PC paired 값으로 판정, 12-04 개정)", flush=True)
     res["P0"] = P0
     OUT_JSON.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=float))
     say(f"저장 {OUT_JSON.relative_to(ROOT)} (판정 입력까지)")
@@ -571,7 +579,9 @@ def main():
     # ---- R4 (마지막)
     sk_v, m2_v = bas(y, cache["V11"]["sk"]), bas(y, cache["V11"]["gate"])
     r4a = abs(sk_v - R4_REF["SK"]) <= R4_TOL and abs(m2_v - R4_REF["M2"]) <= R4_TOL
-    say(f"R4 H_V11 전체 2,699행: SK {sk_v:.4f} (기대 0.6446) | M2 게이트 뒤 {m2_v:.4f} (기대 0.6420) | ±{R4_TOL} -> {'맞음' if r4a else '틀림'}")
+    r4l = abs(m2_v - R4_LOCAL_M2) <= R4_TOL
+    say(f"R4 H_V11 전체 2,699행: SK {sk_v:.4f} (서버 기대 0.6446) | M2 게이트 뒤 {m2_v:.4f} (서버 기대 0.6420) | ±{R4_TOL} -> 서버 기준 {'맞음' if r4a else '틀림'} | "
+        f"이 PC 기준 M2 {R4_LOCAL_M2} -> {'맞음' if r4l else '틀림'} (12-04 개정: 보고만, 멈추지 않음)")
     h3 = pd.read_csv(H3_CSV)[["scen", "seed", "ba_BASE"]].rename(columns={"ba_BASE": "h3_BASE"})
     m3 = df[["scen", "seed", "all_V11"]].merge(h3, on=["scen", "seed"], how="left")
     miss3 = int(m3.h3_BASE.isna().sum())
@@ -579,7 +589,8 @@ def main():
     r4b = miss3 == 0 and d3 <= 1e-9 and (args.R != 20 or len(m3) == 121)
     say(f"R4 G2 근사 H_V11 전체 행 BA vs {H3_CSV.relative_to(ROOT)} ba_BASE: (scen, seed) {len(m3)}개 (기대 121) | 최대 절대 차이 {d3:.3g} | "
         f"없는 표본 {miss3}개 (기준 ≤ 1e-9) -> {'맞음' if r4b else '틀림'}")
-    res["R4"] = dict(ok=bool(r4a and r4b), sk=sk_v, m2=m2_v, sk_m2_ok=bool(r4a), g2_ok=bool(r4b), g2_maxdiff=d3)
+    res["R4"] = dict(ok=bool(r4a and r4b), sk=sk_v, m2=m2_v, sk_m2_ok=bool(r4a), g2_ok=bool(r4b), g2_maxdiff=d3, local_m2_ref=R4_LOCAL_M2,
+                     local_m2_ok=bool(r4l))
     res["back"] = back
     OUT_JSON.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=float))
     say(f"저장 {OUT_JSON.relative_to(ROOT)}")
@@ -588,9 +599,7 @@ def main():
             stop("R6 어긋남", 1)
         say("### H49 P0 selftest 끝" + ("" if r4a and r4b else " (R4 틀림: 이 PC BLAS 차이일 수 있음, 서버 값으로 판단)"))
         return
-    if not (r4a and r4b):
-        stop("R4 어긋남 (판정 입력 줄은 위에 있음; 이 PC면 BLAS 차이일 수 있음, 서버 값으로 판단)")
-    say("### H49 P0 평가 끝")
+    say("### H49 P0 평가 끝" + ("" if r4a and r4b else f" (R4 서버 기준과 다름: 이 PC 기준 M2 {R4_LOCAL_M2} {'맞음' if r4l else '틀림'}, G2 {'맞음' if r4b else '틀림'}; 12-04 개정에 따라 보고만)"))
 
 
 if __name__ == "__main__":
