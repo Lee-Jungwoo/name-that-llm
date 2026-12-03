@@ -1,0 +1,12 @@
+== 0. 입력 [0.0분] — SELFTEST (R1·R2·R4만)
+  OOF 2699행, 라벨 18개, 프롬프트 150개 | 군 ['BASE', 'D4P', 'H29', 'H31', 'H29_full', 'H31_full']
+  H29 (k_f, a_f) = out/v14/H29/sel_d0.json picks.SEL (수정 시각 2026-12-03 13:59:46): k9 a3 / k9 a3 / k9 a1.5 / k9 a2.5 / k9 a3 | full_SEL k9 a3 | _full 군 (k, a) = k9 a3
+  D4P nested 목록·T (fold별, h24lib.load_all c4_lists): f0: gem T 1.5, glm T 1.5, fg53 T 1.5, fgfl T 1.5 || f1: gem T 2, glm T 1.5, fg53 T 2, fgfl T 1.5 || f2: gem T 1.5, glm T 1, fg53 T 1.5, fgfl T 1.5 || f3: gem T 2, glm T 1, fg53 T 1.5, fgfl T 1.5 || f4: gem T 2, glm T 1.5, fg53 T 2, fgfl T 1.5
+  D4P 전체 OOF T (_full 군, h19lib.redistribute_full, β 0.5): gem (gemini-3.7-flash·gemini-3.8-flash) T 2, glm (glm-5.3·glm-5.3-flash) T 1.5, fg53 (claude-fable-5·glm-5.3) T 1.5, fgfl (claude-fable-5·glm-5.3-flash) T 1.5 | 기대 {'gem': 2.0, 'glm': 1.5, 'fg53': 1.5, 'fgfl': 1.5} -> 같음
+
+== 1. 재현 점검 R1·R2·R4 (design 8장) [0.1분]
+  R1 V11 M1 / 게이트 뒤 / SK: 0.6342 / 0.6420 / 0.6446 (기대 0.6342 / 0.642 / 0.6446 ± 0.0005) -> 맞음
+  R2 D4P 게이트 뒤 / SK: 0.6457 / 0.6468, Δ_SK(D4P − V11) +0.0022 (+0.002220) P 0.807 fold 4/5 (기대 0.6457 / 0.6468, +0.0022 P 0.807 4/5, 허용 ± 0.0005, P ± 0.01) -> 맞음
+  R4 SK 경로(묶음 없음, 모든 n_i = 1): 예측이 다른 지문 H31 − D4P 0개, H29 − BASE 0개 (기준 정확히 0) | max|Ĝ − 입력| 0 | (참고) _full 군도 같은 방식 다른 지문 0개 -> 맞음
+  재현 점검: R1 참, R2 참, R4 참 (selftest라 여기서 끝)
+### H31 평가 끝 [0.1분]
