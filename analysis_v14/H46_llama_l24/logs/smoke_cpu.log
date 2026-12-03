@@ -1,0 +1,467 @@
+== 0. 작은 모델 만들기
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 39.18it/s]
+  작은 모델 저장: /home/linux/jw/name-that-llm/out/v14/H46/smoke/tiny | 층 4 | 은닉 64 | 어휘 128256 | 파일 ['config.json', 'generation_config.json', 'model.safetensors', 'special_tokens_map.json', 'tokenizer.json', 'tokenizer_config.json']
+
+== U1 층 자르기 (keep = 3)
+Loading weights:   0%|          | 0/29 [00:00<?, ?it/s]Loading weights: 100%|██████████| 29/29 [00:00<00:00, 4633.18it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /home/linux/jw/name-that-llm/out/v14/H46/smoke/tiny
+Key                                            | Status     |  | 
+-----------------------------------------------+------------+--+-
+model.layers.3.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.3.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.3.self_attn.v_proj.weight         | UNEXPECTED |  | 
+lm_head.weight                                 | UNEXPECTED |  | 
+model.layers.3.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.3.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.3.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.3.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.3.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.3.mlp.down_proj.weight            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  [통과] 누락 키 0, 남는 키 10 (층 3의 9개 + lm_head) ['lm_head.weight', 'model.layers.3.input_layernorm.weight', 'model.layers.3.mlp.down_proj.weight', 'model.layers.3.mlp.gate_proj.weight', 'model.layers.3.mlp.up_proj.weight', 'model.layers.3.post_attention_layernorm.weight', 'model.layers.3.self_attn.k_proj.weight', 'model.layers.3.self_attn.o_proj.weight', 'model.layers.3.self_attn.q_proj.weight', 'model.layers.3.self_attn.v_proj.weight']
+  [통과] 남긴 층 3 
+  [통과] 잘린 몸통 은닉 상태 깊이 0~3 = 4층 전체 모델 (최대 차이 ≤ 1e-5) 은닉 상태 4개, 최대 차이 [0.0, 0.0, 0.0, 0.0]
+  [통과] 깊이 기본값 [2, 4, 6, 8, 12, 16, 20, 24], keep 3이면 [2] [2, 4, 6, 8, 12, 16, 20, 24]
+
+== U2 탐침 규칙·스텝 수 (train_h46.py의 choose_probe_config, 가짜 값)
+  [통과] 후보 순서·설정 (모두 checkpointing 켬) [('P1', 2, 4, True), ('P2', 4, 2, True), ('P3', 8, 1, True), ('P4', 1, 8, True)]
+  [통과] 동률 순서 P2 → P3 → P1 → P4 
+  [통과] 상수 10.0GiB / 5% / 7.0시간 
+  [통과] S2 실측 (P1 2.718 / P2 2.116 / P3 1.838 / P4 3.441) -> P3 -> P3 (P3 (가장 빠른 1.838 s/스텝의 5% 안 후보 ['P3'] 중 P2 → P3 → P1 → P4 순서상 처음))
+  [통과] P2 1.92가 P3 1.838의 5% 안 -> P2 -> P2 (P2 (가장 빠른 1.838 s/스텝의 5% 안 후보 ['P2', 'P3'] 중 P2 → P3 → P1 → P4 순서상 처음))
+  [통과] P2 1.93은 5% 밖 -> P3 -> P3 (P3 (가장 빠른 1.838 s/스텝의 5% 안 후보 ['P3'] 중 P2 → P3 → P1 → P4 순서상 처음))
+  [통과] P1·P3 동률(P2·P4 느림) -> P3 -> P3 (P3 (가장 빠른 1.800 s/스텝의 5% 안 후보 ['P1', 'P3'] 중 P2 → P3 → P1 → P4 순서상 처음))
+  [통과] P1·P4만 동률 -> P1 -> P1 (P1 (가장 빠른 1.800 s/스텝의 5% 안 후보 ['P1', 'P4'] 중 P2 → P3 → P1 → P4 순서상 처음))
+  [통과] P3 10.5GiB 제외 -> P2 -> P2 (P2 (가장 빠른 2.116 s/스텝의 5% 안 후보 ['P2'] 중 P2 → P3 → P1 → P4 순서상 처음))
+  [통과] P3 정확히 10.0GiB는 통과 -> P3 -> P3 (P3 (가장 빠른 1.838 s/스텝의 5% 안 후보 ['P3'] 중 P2 → P3 → P1 → P4 순서상 처음))
+  [통과] P2·P3 OOM -> P1 -> P1 (P1 (가장 빠른 2.718 s/스텝의 5% 안 후보 ['P1'] 중 P2 → P3 → P1 → P4 순서상 처음))
+  [통과] 모두 OOM -> 멈춤 -> None (후보 모두 OOM이거나 최대 메모리 10.0GiB 초과)
+  [통과] 모두 10.0GiB 초과 -> 멈춤 -> None (후보 모두 OOM이거나 최대 메모리 10.0GiB 초과)
+  [통과] 예상 Stage 1 = 4.49 x 5,623스텝 = 7.01시간 > 7.0 -> 멈춤 -> None (P3의 예상 Stage 1 7.01시간이 7.0시간을 넘음)
+  [통과] 예상 Stage 1 = 4.48 x 5,623스텝 = 6.998시간 -> P3 -> P3 (P3 (가장 빠른 4.480 s/스텝의 5% 안 후보 ['P3'] 중 P2 → P3 → P1 → P4 순서상 처음))
+  [통과] Stage 1 스텝 수: P1 2x4 / P2 4x2 / P3 8x1 / P4 1x8 모두 5,623 = ⌈44,984 / 8⌉ 
+  [통과] Stage 2 fold 0 2,159행 2 epoch 스텝 540, warmup 27 (모든 후보) {540}
+
+== U3 풀링 마스크 (train_h46.py의 collate)
+  [통과] 풀링 마스크 = attention_mask에서 BOS 자리 0 (패딩 0) pool [[0, 1, 1, 1, 0, 0], [0, 1, 0, 0, 0, 0], [0, 1, 1, 1, 1, 1]] | mask 합 [4, 2, 6]
+
+== A_p0_cut: stage p0, 작업 폴더 out/v14/H46/smoke/run, 종료 코드 1 (기대 1), 15초, 로그 out/v14/H46/smoke/A_p0_cut.log
+   | == H46 시작: stage p0 | 작업 폴더 /home/linux/jw/name-that-llm/out/v14/H46/smoke/run | 산출 폴더 /home/linux/jw/name-that-llm/out/v14/H46/smoke/out | 백본 /home/linux/jw/name-that-llm/out/v14/H46/smoke/tiny | tag v14h46 | Stage 2 시드 [42, 1042] | fold [0] | lora_test none
+   | Open Pool 파일 /home/linux/jw/name-that-llm/data/open-pool/ntl_open_pool.parquet md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8
+   | T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540, 540, 540, 539, 540] -> True
+   | LoRA 층 12개, 학습 파라미터 22,802개, 깊이 [2]
+   | T2 백본 config: model_type llama / hidden 64 / 원래 층 4 / 남긴 층 3 / Linear4bit 0 / LoRA 층 12 / 학습 파라미터 22,802 / 누락 키 0 / 남는 키 10 (예 ['lm_head.weight', 'model.layers.3.input_layernorm.weight']) | 어텐션 sdpa | 임베딩 torch.float32 cpu | 기대 {'model_type': 'llama', 'hidden_size': 64, 'num_hidden_layers': 4, 'keep': 3, 'n_linear4bit': 0, 'n_lora': 12, 'n_trainable': 22802, 'missing': 0, 'unexpected': 10} -> True
+   | [tok] train: 2,699행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 382토큰
+   | T5 train 2,699행: BOS 포함 384토큰 넘어 잘린 지문 0개 | 첫 토큰 BOS True | 풀링 마스크에 BOS·패딩 없음, 지문 토큰 전체 True -> True
+   | Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다.
+   | T3 Stage 1 데이터 (sample): 44,984행 (기대 44,984) | 라벨별 최소 2,496 / 최대 2,500 (기대 2,496 ~ 2,500) | 지문 md5·라벨·순서가 out/v14/H6/run/ntl_lora_v14h6_stage1_rows.npz와 같음 True -> True | gpt-5.5 2,500, gpt-5.6-luna 2,496, gpt-5.6-sol 2,500, gpt-5.6-terra 2,496, gpt-6-astra 2,500, gemini-3.1-pro-preview 2,500, gemini-3.6-flash 2,500, gemini-3.7-flash 2,500, gemini-3.8-flash 2,499, claude-fable-5 2,497, claude-opus
+   | Stage 1 행 가중치(라벨 균형): 최소 0.741 / 최대 1.778 / 평균 1.000 | 라벨별 가중치 합 35.6 ~ 35.6
+   | [tok] stage1_sample: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 339토큰
+   | T5 Stage 1 표본 640행: BOS 포함 384토큰 넘어 잘린 지문 0개 (설계 2.4 '0.00%, 몇 행만 잘림'; 기록만) | 첫 토큰 BOS True
+   | [tok] probe: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 339토큰
+   | [probe] Stage 1 데이터 640행, 최대 339토큰(BOS 포함). 후보 ['P1', 'P2', 'P3', 'P4']
+   | [probe] P1 마이크로 배치 2 x 누적 4, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 329토큰) 3.00GiB / 갱신 20번 뒤 3.00GiB | 1.500 s/스텝 | 10.0GiB 이하 True
+   | [probe] P2 마이크로 배치 4 x 누적 2, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 323토큰) 11.00GiB / 갱신 20번 뒤 11.00GiB | 1.000 s/스텝 | 10.0GiB 이하 False
+   | [probe] P3 마이크로 배치 8 x 누적 1, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 313토큰) 3.00GiB / 갱신 20번 뒤 3.00GiB | 1.520 s/스텝 | 10.0GiB 이하 True
+   | [probe] P4 마이크로 배치 1 x 누적 8, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 339토큰) 5.00GiB / 갱신 20번 뒤 5.00GiB | 1.450 s/스텝 | 10.0GiB 이하 True
+   | [probe] 고른 설정: P3 (가장 빠른 1.450 s/스텝의 5% 안 후보 ['P1', 'P3', 'P4'] 중 P2 → P3 → P1 → P4 순서상 처음) | 마이크로 배치 8 x 누적 1, checkpointing True | 1.520 s/스텝 x 80스텝 = 예상 Stage 1 0.03시간 (멈춤 기준 > 7.0시간) | T7 메모리 상한 설정 True, 고른 후보 최대 메모리 3.00GiB (≤ 10.0) -> True | 탐침 0.1분
+   | [probe] 저장: /home/linux/jw/name-that-llm/out/v14/H46/smoke/run/probe.json
+   | [tok] stage1: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 339토큰
+   | [stage1] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 1.203e+01 (> 0) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 128001 -> True
+   | [stage1] 1/80 loss 3.373 | 건너뜀 0 | 0.0분
+   | [stage1] 2/80 loss 3.374 | 건너뜀 0 | 0.0분
+   | [stage1] 3/80 loss 3.375 | 건너뜀 0 | 0.0분
+   | [stage1] 4/80 loss 3.371 | 건너뜀 0 | 0.0분
+   | [stage1] 5/80 loss 3.362 | 건너뜀 0 | 0.0분
+   | [stage1] 6/80 loss 3.361 | 건너뜀 0 | 0.0분
+   | [stage1] 7/80 loss 3.349 | 건너뜀 0 | 0.0분
+   | [stage1] 8/80 loss 3.344 | 건너뜀 0 | 0.0분
+   | [stage1] 9/80 loss 3.337 | 건너뜀 0 | 0.0분
+   | [stage1] 10/80 loss 3.326 | 건너뜀 0 | 0.0분
+   | [stage1] 11/80 loss 3.319 | 건너뜀 0 | 0.0분
+   | [stage1] 12/80 loss 3.313 | 건너뜀 0 | 0.0분
+   | [stage1] 13/80 loss 3.307 | 건너뜀 0 | 0.0분
+   | [stage1] 14/80 loss 3.298 | 건너뜀 0 | 0.0분
+   | [stage1] 15/80 loss 3.295 | 건너뜀 0 | 0.0분
+   | [stage1] 16/80 loss 3.290 | 건너뜀 0 | 0.0분
+   | [stage1] 17/80 loss 3.283 | 건너뜀 0 | 0.0분
+   | [stage1] 18/80 loss 3.282 | 건너뜀 0 | 0.0분
+   | [stage1] 19/80 loss 3.283 | 건너뜀 0 | 0.0분
+   | [stage1] 20/80 loss 3.283 | 건너뜀 0 | 0.0분
+   | [stage1] 21/80 loss 3.277 | 건너뜀 0 | 0.0분
+   | [stage1] 22/80 loss 3.269 | 건너뜀 0 | 0.0분
+   | [stage1] 23/80 loss 3.259 | 건너뜀 0 | 0.0분
+   | [stage1] 24/80 loss 3.264 | 건너뜀 0 | 0.0분
+   | [stage1] 25/80 loss 3.272 | 건너뜀 0 | 0.0분
+   | [stage1] 26/80 loss 3.267 | 건너뜀 0 | 0.0분
+   | [stage1-val] 26/80 (32%) | fold 0 검증 손실 2.9976 | BA 0.0537 | 0.0분 걸림 | 0.2분
+   | [stage1] 27/80 loss 3.262 | 건너뜀 0 | 0.0분
+   | [stage1] 28/80 loss 3.253 | 건너뜀 0 | 0.0분
+   | [stage1] 29/80 loss 3.250 | 건너뜀 0 | 0.0분
+   | [stage1] 30/80 loss 3.241 | 건너뜀 0 | 0.0분
+   | [stage1] 시간 예산 도달, 30/80 스텝에서 중단
+   | [stage1] 체크포인트 저장: 30/80 스텝 | 0.0분
+   | STAGE1 미완료: 시간 예산 7.5시간에 닿았습니다. 체크포인트 /home/linux/jw/name-that-llm/out/v14/H46/smoke/run/ntl_lora_v14h46_stage1_ckpt.pt만 남기고 Stage 1 가중치 파일은 쓰지 않습니다(같은 명령으로 이어 함). 판정하지 않음(설계 4.1-4(b)).
+   | == H46 FAIL == LoRA 학습을 마치지 못했습니다(STAGE1 미완료 또는 탐침 멈춤). | 0.2분
+  [통과] A_p0_cut 종료 코드 1 
+  [통과] A: T1 줄 True 
+  [통과] A: T2 줄 (LoRA 층 12, 깊이 [2]) True 
+  [통과] A: T3 44,984행, 라벨별 2,496~2,500, H6 표본 md5 같음 ('44,984', '2,496', '2,500', 'True', 'True')
+  [통과] A: T5 train 잘림 0·BOS·풀링 마스크 True 
+  [통과] A: T5 Stage 1 표본 줄 
+  [통과] A: 탐침이 P3을 고름 (P2 가짜 11.0GiB 제외, P4 1.45의 5% 안 P1·P3 중 순서상 P3) P3 P3 (가장 빠른 1.450 s/스텝의 5% 안 후보 ['P1', 'P3', 'P4'] 중 P2 → P3 → P1 → P4 순서상 처음)
+  [통과] A: 체크포인트 있음·Stage 1 가중치 없음·FAIL 표시 
+  체크포인트: step 30/80, epoch 0, bi 30, 배치 8 x 1
+  [통과] A: 스텝 30에서 끊김 (n_steps = ⌈640/8⌉ = 80) 30/80
+  [통과] A: T6 줄 (gradient checkpointing True, grad norm > 0) 
+
+== B_p0_resume: stage p0, 작업 폴더 out/v14/H46/smoke/run, 종료 코드 0 (기대 0), 16초, 로그 out/v14/H46/smoke/B_p0_resume.log
+   | == H46 시작: stage p0 | 작업 폴더 /home/linux/jw/name-that-llm/out/v14/H46/smoke/run | 산출 폴더 /home/linux/jw/name-that-llm/out/v14/H46/smoke/out | 백본 /home/linux/jw/name-that-llm/out/v14/H46/smoke/tiny | tag v14h46 | Stage 2 시드 [42, 1042] | fold [0] | lora_test none
+   | Open Pool 파일 /home/linux/jw/name-that-llm/data/open-pool/ntl_open_pool.parquet md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8
+   | T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540, 540, 540, 539, 540] -> True
+   | LoRA 층 12개, 학습 파라미터 22,802개, 깊이 [2]
+   | T2 백본 config: model_type llama / hidden 64 / 원래 층 4 / 남긴 층 3 / Linear4bit 0 / LoRA 층 12 / 학습 파라미터 22,802 / 누락 키 0 / 남는 키 10 (예 ['lm_head.weight', 'model.layers.3.input_layernorm.weight']) | 어텐션 sdpa | 임베딩 torch.float32 cpu | 기대 {'model_type': 'llama', 'hidden_size': 64, 'num_hidden_layers': 4, 'keep': 3, 'n_linear4bit': 0, 'n_lora': 12, 'n_trainable': 22802, 'missing': 0, 'unexpected': 10} -> True
+   | [tok] train: 2,699행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 382토큰
+   | T5 train 2,699행: BOS 포함 384토큰 넘어 잘린 지문 0개 | 첫 토큰 BOS True | 풀링 마스크에 BOS·패딩 없음, 지문 토큰 전체 True -> True
+   | Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다.
+   | T3 Stage 1 데이터 (sample): 44,984행 (기대 44,984) | 라벨별 최소 2,496 / 최대 2,500 (기대 2,496 ~ 2,500) | 지문 md5·라벨·순서가 out/v14/H6/run/ntl_lora_v14h6_stage1_rows.npz와 같음 True -> True | gpt-5.5 2,500, gpt-5.6-luna 2,496, gpt-5.6-sol 2,500, gpt-5.6-terra 2,496, gpt-6-astra 2,500, gemini-3.1-pro-preview 2,500, gemini-3.6-flash 2,500, gemini-3.7-flash 2,500, gemini-3.8-flash 2,499, claude-fable-5 2,497, claude-opus
+   | Stage 1 행 가중치(라벨 균형): 최소 0.741 / 최대 1.778 / 평균 1.000 | 라벨별 가중치 합 35.6 ~ 35.6
+   | [tok] stage1_sample: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 339토큰
+   | T5 Stage 1 표본 640행: BOS 포함 384토큰 넘어 잘린 지문 0개 (설계 2.4 '0.00%, 몇 행만 잘림'; 기록만) | 첫 토큰 BOS True
+   | 탐침 결과를 씁니다(/home/linux/jw/name-that-llm/out/v14/H46/smoke/run/probe.json): P3 마이크로 배치 8 x 누적 1, checkpointing True
+   | [tok] stage1: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 339토큰
+   | [stage1] 체크포인트에서 이어 하기: 30/80 스텝 (epoch 0, 마이크로 배치 30부터), loss 3.241
+   | [stage1] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 1.239e+01 (> 0) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 128001 -> True
+   | [stage1] 31/80 loss 3.237 | 건너뜀 0 | 0.0분
+   | [stage1] 32/80 loss 3.232 | 건너뜀 0 | 0.0분
+   | [stage1] 33/80 loss 3.229 | 건너뜀 0 | 0.0분
+   | [stage1] 34/80 loss 3.214 | 건너뜀 0 | 0.0분
+   | [stage1] 35/80 loss 3.207 | 건너뜀 0 | 0.0분
+   | [stage1] 36/80 loss 3.213 | 건너뜀 0 | 0.0분
+   | [stage1] 37/80 loss 3.202 | 건너뜀 0 | 0.0분
+   | [stage1] 38/80 loss 3.192 | 건너뜀 0 | 0.0분
+   | [stage1] 39/80 loss 3.185 | 건너뜀 0 | 0.0분
+   | [stage1] 40/80 loss 3.191 | 건너뜀 0 | 0.0분
+   | [stage1] 41/80 loss 3.192 | 건너뜀 0 | 0.0분
+   | [stage1] 42/80 loss 3.189 | 건너뜀 0 | 0.0분
+   | [stage1] 43/80 loss 3.187 | 건너뜀 0 | 0.0분
+   | [stage1] 44/80 loss 3.178 | 건너뜀 0 | 0.0분
+   | [stage1] 45/80 loss 3.182 | 건너뜀 0 | 0.0분
+   | [stage1] 46/80 loss 3.184 | 건너뜀 0 | 0.0분
+   | [stage1] 47/80 loss 3.191 | 건너뜀 0 | 0.0분
+   | [stage1] 48/80 loss 3.179 | 건너뜀 0 | 0.0분
+   | [stage1] 49/80 loss 3.177 | 건너뜀 0 | 0.0분
+   | [stage1] 50/80 loss 3.169 | 건너뜀 0 | 0.0분
+   | [stage1] 51/80 loss 3.163 | 건너뜀 0 | 0.0분
+   | [stage1] 52/80 loss 3.175 | 건너뜀 0 | 0.0분
+   | [stage1-val] 52/80 (65%) | fold 0 검증 손실 2.9604 | BA 0.0556 | 0.0분 걸림 | 0.2분
+   | [stage1] 53/80 loss 3.177 | 건너뜀 0 | 0.0분
+   | [stage1] 54/80 loss 3.171 | 건너뜀 0 | 0.0분
+   | [stage1] 55/80 loss 3.161 | 건너뜀 0 | 0.0분
+   | [stage1] 56/80 loss 3.163 | 건너뜀 0 | 0.0분
+   | [stage1] 57/80 loss 3.157 | 건너뜀 0 | 0.0분
+   | [stage1] 58/80 loss 3.161 | 건너뜀 0 | 0.0분
+   | [stage1] 59/80 loss 3.161 | 건너뜀 0 | 0.0분
+   | [stage1] 60/80 loss 3.158 | 건너뜀 0 | 0.0분
+   | [stage1] 61/80 loss 3.157 | 건너뜀 0 | 0.0분
+   | [stage1] 62/80 loss 3.154 | 건너뜀 0 | 0.0분
+   | [stage1] 63/80 loss 3.152 | 건너뜀 0 | 0.0분
+   | [stage1] 64/80 loss 3.146 | 건너뜀 0 | 0.0분
+   | [stage1] 65/80 loss 3.153 | 건너뜀 0 | 0.0분
+   | [stage1] 66/80 loss 3.150 | 건너뜀 0 | 0.0분
+   | [stage1] 67/80 loss 3.145 | 건너뜀 0 | 0.0분
+   | [stage1] 68/80 loss 3.142 | 건너뜀 0 | 0.0분
+   | [stage1] 69/80 loss 3.133 | 건너뜀 0 | 0.0분
+   | [stage1] 70/80 loss 3.132 | 건너뜀 0 | 0.0분
+   | [stage1] 71/80 loss 3.136 | 건너뜀 0 | 0.0분
+   | [stage1] 72/80 loss 3.138 | 건너뜀 0 | 0.0분
+   | [stage1] 73/80 loss 3.127 | 건너뜀 0 | 0.0분
+   | [stage1] 74/80 loss 3.120 | 건너뜀 0 | 0.0분
+   | [stage1] 75/80 loss 3.108 | 건너뜀 0 | 0.0분
+   | [stage1] 76/80 loss 3.096 | 건너뜀 0 | 0.0분
+   | [stage1] 77/80 loss 3.096 | 건너뜀 0 | 0.0분
+   | [stage1] 78/80 loss 3.100 | 건너뜀 0 | 0.0분
+   | [stage1-val] 78/80 (98%) | fold 0 검증 손실 2.9545 | BA 0.0481 | 0.0분 걸림 | 0.2분
+   | [stage1] 79/80 loss 3.092 | 건너뜀 0 | 0.0분
+   | [stage1] 80/80 loss 3.086 | 건너뜀 0 | 0.0분
+   | [stage1] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 0.0분
+   | T4 Stage 1 스텝 80/80 (식 ⌈⌈640/8⌉/1⌉ = 80, ⌈640/8⌉ = 80) | warmup 4 | 비정상 손실로 건너뜀 0/80 (0.0000%, 기준 < 1%) | 예산 미완료 없음 | GPU 최대 NoneGiB -> True
+   | Stage-1만 fold 0 단독 BA 0.0481 | 0.2분
+   | [stage2-fold0-s42] 학습 행 640개 | fold 0 행과 겹치는 행 번호 0개 | fold 0 지문(md5)과 같은 학습 지문 0개 -> True
+   | [tok] stage2-fold0-s42: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 348토큰
+   | [stage2-fold0-s42] 첫 epoch 배치 순서 해시: seed 42 b7f98b0ebc79 / 실행 seed 42 b7f98b0ebc79
+   | [stage2-fold0-s42] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 8.755e+00 (> 0) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 128001 -> True
+   | [stage2-fold0-s42] 8/80 loss 2.930 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s42] 16/80 loss 2.932 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s42] 24/80 loss 2.942 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s42] 32/80 loss 2.934 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s42] 40/80 loss 2.936 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s42] 48/80 loss 2.948 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s42] 56/80 loss 2.963 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s42] 64/80 loss 2.968 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s42] 72/80 loss 2.952 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s42] 80/80 loss 2.941 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s42] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 0.0분
+   | T4 stage2-fold0-s42: 행 640 | 스텝 80/80 (식 80) | warmup 4 | 건너뜀 0 | 0.03분, 0.0196초/스텝 | GPU 최대 NoneGiB -> True
+   | stage2-fold0-s42: fold 0 단독 BA 0.0481 | 예측 0.00분 | 조각 ntl_lora_v14h46_oof_fold0_s42.npz | 0.2분
+   | [stage2-fold0-s1042] 학습 행 640개 | fold 0 행과 겹치는 행 번호 0개 | fold 0 지문(md5)과 같은 학습 지문 0개 -> True
+   | [tok] stage2-fold0-s1042: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 348토큰
+   | [stage2-fold0-s1042] 첫 epoch 배치 순서 해시: seed 42 b7f98b0ebc79 / 실행 seed 1042 f91d21ef9a5c
+   | [stage2-fold0-s1042] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 8.809e+00 (> 0) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 128001 -> True
+   | [stage2-fold0-s1042] 8/80 loss 2.974 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s1042] 16/80 loss 2.977 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s1042] 24/80 loss 2.973 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s1042] 32/80 loss 2.966 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s1042] 40/80 loss 2.965 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s1042] 48/80 loss 2.966 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s1042] 56/80 loss 2.969 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s1042] 64/80 loss 2.972 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s1042] 72/80 loss 2.961 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s1042] 80/80 loss 2.957 | 건너뜀 0 | 0.0분
+   | [stage2-fold0-s1042] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 0.0분
+   | T4 stage2-fold0-s1042: 행 640 | 스텝 80/80 (식 80) | warmup 4 | 건너뜀 0 | 0.03분, 0.0196초/스텝 | GPU 최대 NoneGiB -> True
+   | stage2-fold0-s1042: fold 0 단독 BA 0.0519 | 예측 0.00분 | 조각 ntl_lora_v14h46_oof_fold0_s1042.npz | 0.2분
+   | T8 로짓 NaN/inf 개수 {'S1': 0, 'L_42': 0, 'L_1042': 0} | 예측 중 0으로 바꾼 행 {'S1': 0, 'L42_fold0': 0, 'L1042_fold0': 0} (Stage 1 곡선 0, 기록만) -> True
+   | 저장: /home/linux/jw/name-that-llm/out/v14/H46/smoke/out/h46_fold0_logits.npz | 키 ['L_1042', 'L_42', 'S1', 'ids', 'labels', 'rows', 'y'] | md5 9a2933bee04c47235e6b572af861032b | S1 BA 0.0481 | L_42 BA 0.0481 | L_1042 BA 0.0519
+   | 시드 42 vs 1042 fold 0 1순위 불일치율 0.2444
+   | 저장: /home/linux/jw/name-that-llm/out/v14/H46/smoke/out/h46_gpu.json md5 e24e349270c69aecffa0dfbcba8bffb7
+   | == H46 P0 GPU DONE == | 0.2분
+  [통과] B_p0_resume 종료 코드 0 
+  [통과] B_p0_resume Traceback 없음 
+  [통과] B: 체크포인트에서 이어 하기·탐침 결과 재사용 
+  [통과] B: Stage 1 가중치 저장·체크포인트 지움·P0 DONE 
+  [통과] B: T4 Stage 1 줄 True 
+  [통과] B: fold 0 학습 행에 fold 0 지문 0개 (시드 두 번) 
+  [통과] B: 시드 42는 해시 같음, 1042는 다름 [('42', 'b7f98b0ebc79', '42', 'b7f98b0ebc79'), ('1042', 'b7f98b0ebc79', '1042', 'f91d21ef9a5c')]
+  [통과] B: h46_fold0_logits.npz 키·모양 ['L_1042', 'L_42', 'S1', 'ids', 'labels', 'rows', 'y']
+  [통과] B: rows = oof_v4 fold 0, ids·y = oof_v10, labels = oof_v4 
+  [통과] B: L_42 != L_1042 != S1, 모두 유한 
+  [통과] B: h46_gpu.json 점검 T1~T8 모두 있음·ok {'T1': True, 'T2': True, 'T3': True, 'T4': None, 'T5': True, 'T6': None, 'T7': True, 'T8': True}
+  [통과] B: h46_gpu.json 시드별 기록 (스텝·warmup·시간·건너뜀·첫 grad norm·해시) {'stage1': {'step': 80, 'n_steps': 80, 'warmup': 4, 'rows': 640, 'skipped': 0, 'n_micro': 80, 'done': True, 'minutes': 0.03, 'eval_minutes': 0.01, 'resumed_from': 30, 'batch_size': 8, 'grad_accum': 1, 'grad_ckpt': True, 'grad_ckpt_active': True, 's_per_step': 0.02, 'lr': 0.0002, 'epochs': 1, 'batch_seed': 42, 'batch_hash': {}, 'first_grad_norm': 12.39269733428955, 'scaler': False, 'amp': 'None', 'weights_sum': 640.0, 'gpu_peak_gib': None, 'final_loss': 3.0857392675875515}}
+  [통과] B: Stage 1 곡선 3점·탐침 기록 [(26, 0.0537), (52, 0.0556), (78, 0.0481)]
+  [통과] B: T8 줄 True 
+  [통과] B: 산출물은 점검 폴더에 씀 (실제 out/v14/H46/h46_fold0_logits.npz 아님) 
+
+== C_main: stage main, 작업 폴더 out/v14/H46/smoke/run, 종료 코드 0 (기대 0), 14초, 로그 out/v14/H46/smoke/C_main.log
+   | == H46 시작: stage main | 작업 폴더 /home/linux/jw/name-that-llm/out/v14/H46/smoke/run | 산출 폴더 /home/linux/jw/name-that-llm/out/v14/H46/smoke/out | 백본 /home/linux/jw/name-that-llm/out/v14/H46/smoke/tiny | tag v14h46 | Stage 2 시드 [42] | fold [1, 2, 3, 4, 'full'] | lora_test full
+   | T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540, 540, 540, 539, 540] -> True
+   | LoRA 층 12개, 학습 파라미터 22,802개, 깊이 [2]
+   | T2 백본 config: model_type llama / hidden 64 / 원래 층 4 / 남긴 층 3 / Linear4bit 0 / LoRA 층 12 / 학습 파라미터 22,802 / 누락 키 0 / 남는 키 10 (예 ['lm_head.weight', 'model.layers.3.input_layernorm.weight']) | 어텐션 sdpa | 임베딩 torch.float32 cpu | 기대 {'model_type': 'llama', 'hidden_size': 64, 'num_hidden_layers': 4, 'keep': 3, 'n_linear4bit': 0, 'n_lora': 12, 'n_trainable': 22802, 'missing': 0, 'unexpected': 10} -> True
+   | [tok] train: 2,699행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 382토큰
+   | T5 train 2,699행: BOS 포함 384토큰 넘어 잘린 지문 0개 | 첫 토큰 BOS True | 풀링 마스크에 BOS·패딩 없음, 지문 토큰 전체 True -> True
+   | 저장된 Stage 1 가중치를 사용합니다: /home/linux/jw/name-that-llm/out/v14/H46/smoke/run/ntl_lora_v14h46_stage1.pt
+   | 탐침 결과를 씁니다(/home/linux/jw/name-that-llm/out/v14/H46/smoke/run/probe.json): P3 마이크로 배치 8 x 누적 1, checkpointing True
+   | [stage2-fold1-s42] 학습 행 640개 | fold 1 행과 겹치는 행 번호 0개 | fold 1 지문(md5)과 같은 학습 지문 0개 -> True
+   | [tok] stage2-fold1-s42: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 348토큰
+   | [stage2-fold1-s42] 첫 epoch 배치 순서 해시: seed 42 bd7fe62671cc / 실행 seed 42 bd7fe62671cc
+   | [stage2-fold1-s42] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 9.426e+00 (> 0) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 128001 -> True
+   | [stage2-fold1-s42] 8/80 loss 2.761 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s42] 16/80 loss 2.798 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s42] 24/80 loss 2.807 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s42] 32/80 loss 2.829 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s42] 40/80 loss 2.848 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s42] 48/80 loss 2.865 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s42] 56/80 loss 2.884 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s42] 64/80 loss 2.887 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s42] 72/80 loss 2.898 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s42] 80/80 loss 2.910 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s42] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 0.0분
+   | T4 stage2-fold1-s42: 행 640 | 스텝 80/80 (식 80) | warmup 4 | 건너뜀 0 | 0.03분, 0.0209초/스텝 | GPU 최대 NoneGiB -> True
+   | stage2-fold1-s42: fold 1 단독 BA 0.0574 | 예측 0.00분 | 조각 ntl_lora_v14h46_oof_fold1_s42.npz | 0.1분
+   | [stage2-fold2-s42] 학습 행 640개 | fold 2 행과 겹치는 행 번호 0개 | fold 2 지문(md5)과 같은 학습 지문 0개 -> True
+   | [tok] stage2-fold2-s42: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 348토큰
+   | [stage2-fold2-s42] 첫 epoch 배치 순서 해시: seed 42 c5c6f2742746 / 실행 seed 42 c5c6f2742746
+   | [stage2-fold2-s42] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 7.454e+00 (> 0) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 128001 -> True
+   | [stage2-fold2-s42] 8/80 loss 3.074 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s42] 16/80 loss 3.064 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s42] 24/80 loss 3.040 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s42] 32/80 loss 3.025 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s42] 40/80 loss 3.016 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s42] 48/80 loss 3.001 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s42] 56/80 loss 2.990 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s42] 64/80 loss 2.982 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s42] 72/80 loss 2.988 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s42] 80/80 loss 2.986 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s42] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 0.0분
+   | T4 stage2-fold2-s42: 행 640 | 스텝 80/80 (식 80) | warmup 4 | 건너뜀 0 | 0.03분, 0.0192초/스텝 | GPU 최대 NoneGiB -> True
+   | stage2-fold2-s42: fold 2 단독 BA 0.0593 | 예측 0.00분 | 조각 ntl_lora_v14h46_oof_fold2_s42.npz | 0.1분
+   | [stage2-fold3-s42] 학습 행 640개 | fold 3 행과 겹치는 행 번호 0개 | fold 3 지문(md5)과 같은 학습 지문 0개 -> True
+   | [tok] stage2-fold3-s42: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 348토큰
+   | [stage2-fold3-s42] 첫 epoch 배치 순서 해시: seed 42 f0a8af4926ea / 실행 seed 42 f0a8af4926ea
+   | [stage2-fold3-s42] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 8.723e+00 (> 0) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 128001 -> True
+   | [stage2-fold3-s42] 8/80 loss 2.978 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s42] 16/80 loss 2.966 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s42] 24/80 loss 2.970 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s42] 32/80 loss 2.966 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s42] 40/80 loss 2.957 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s42] 48/80 loss 2.952 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s42] 56/80 loss 2.961 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s42] 64/80 loss 2.966 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s42] 72/80 loss 2.967 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s42] 80/80 loss 2.968 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s42] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 0.0분
+   | T4 stage2-fold3-s42: 행 640 | 스텝 80/80 (식 80) | warmup 4 | 건너뜀 0 | 0.03분, 0.0205초/스텝 | GPU 최대 NoneGiB -> True
+   | stage2-fold3-s42: fold 3 단독 BA 0.0574 | 예측 0.00분 | 조각 ntl_lora_v14h46_oof_fold3_s42.npz | 0.2분
+   | [stage2-fold4-s42] 학습 행 640개 | fold 4 행과 겹치는 행 번호 0개 | fold 4 지문(md5)과 같은 학습 지문 0개 -> True
+   | [tok] stage2-fold4-s42: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 341토큰
+   | [stage2-fold4-s42] 첫 epoch 배치 순서 해시: seed 42 703598a078db / 실행 seed 42 703598a078db
+   | [stage2-fold4-s42] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 8.034e+00 (> 0) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 128001 -> True
+   | [stage2-fold4-s42] 8/80 loss 2.788 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s42] 16/80 loss 2.810 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s42] 24/80 loss 2.836 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s42] 32/80 loss 2.849 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s42] 40/80 loss 2.870 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s42] 48/80 loss 2.894 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s42] 56/80 loss 2.902 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s42] 64/80 loss 2.908 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s42] 72/80 loss 2.919 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s42] 80/80 loss 2.933 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s42] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 0.0분
+   | T4 stage2-fold4-s42: 행 640 | 스텝 80/80 (식 80) | warmup 4 | 건너뜀 0 | 0.03분, 0.0195초/스텝 | GPU 최대 NoneGiB -> True
+   | stage2-fold4-s42: fold 4 단독 BA 0.0759 | 예측 0.00분 | 조각 ntl_lora_v14h46_oof_fold4_s42.npz | 0.2분
+   | [tok] stage2-foldfull-s42: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 348토큰
+   | [stage2-foldfull-s42] 첫 epoch 배치 순서 해시: seed 42 37a613bf93e4 / 실행 seed 42 37a613bf93e4
+   | [stage2-foldfull-s42] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 8.402e+00 (> 0) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 128001 -> True
+   | [stage2-foldfull-s42] 8/80 loss 2.735 | 건너뜀 0 | 0.0분
+   | [stage2-foldfull-s42] 16/80 loss 2.765 | 건너뜀 0 | 0.0분
+   | [stage2-foldfull-s42] 24/80 loss 2.796 | 건너뜀 0 | 0.0분
+   | [stage2-foldfull-s42] 32/80 loss 2.822 | 건너뜀 0 | 0.0분
+   | [stage2-foldfull-s42] 40/80 loss 2.837 | 건너뜀 0 | 0.0분
+   | [stage2-foldfull-s42] 48/80 loss 2.855 | 건너뜀 0 | 0.0분
+   | [stage2-foldfull-s42] 56/80 loss 2.878 | 건너뜀 0 | 0.0분
+   | [stage2-foldfull-s42] 64/80 loss 2.890 | 건너뜀 0 | 0.0분
+   | [stage2-foldfull-s42] 72/80 loss 2.911 | 건너뜀 0 | 0.0분
+   | [stage2-foldfull-s42] 80/80 loss 2.910 | 건너뜀 0 | 0.0분
+   | [stage2-foldfull-s42] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 0.0분
+   | T4 stage2-foldfull-s42: 행 640 | 스텝 80/80 (식 80) | warmup 4 | 건너뜀 0 | 0.03분, 0.0199초/스텝 | GPU 최대 NoneGiB -> True
+   | 테스트 로짓: train 전체로 학습한 모델 1개 (시드 42)
+   | T8 로짓 NaN/inf 개수 {'oof': 0, 'test': 0} | 예측 중 0으로 바꾼 행 {'L42_fold1': 0, 'L42_fold2': 0, 'L42_fold3': 0, 'L42_fold4': 0, 'test42_foldfull': 0} (Stage 1 곡선 0, 기록만) -> True
+   | 합친 OOF BA 0.0596 | fold별 0.0481 0.0574 0.0593 0.0574 0.0759 | fold 0 = P0 L_42 최대 차이 0.0 | 저장: /home/linux/jw/name-that-llm/out/v14/H46/smoke/out/ntl_lora_v14h46_oof.npz md5 7537918d51be8a7adf3b90381fa9d6c4
+   | OOF fold = oof_v4 fold True, ids = oof_v10 ids True, y = oof_v10 y True
+   | 저장: /home/linux/jw/name-that-llm/out/v14/H46/smoke/out/h46_gpu_main.json md5 172b36d6a0cf746a46fe7691422f4bdb
+   | == H46 MAIN GPU DONE == | 0.2분
+  [통과] C_main 종료 코드 0 
+  [통과] C_main Traceback 없음 
+  [통과] C: 합친 OOF 키·모양 ['fold', 'ids', 'oof', 'test', 'test_ids', 'y']
+  [통과] C: fold = oof_v4, ids·y = oof_v10 
+  [통과] C: fold 0 = P0 L_42 (정확히) 
+  [통과] C: fold 1~4 + 전체 가중치 (시드 42), fold 0 다시 학습 안 함 
+
+== D_h46s: stage h46s, 작업 폴더 out/v14/H46/smoke/run, 종료 코드 0 (기대 0), 13초, 로그 out/v14/H46/smoke/D_h46s.log
+   | == H46 시작: stage h46s | 작업 폴더 /home/linux/jw/name-that-llm/out/v14/H46/smoke/run | 산출 폴더 /home/linux/jw/name-that-llm/out/v14/H46/smoke/out | 백본 /home/linux/jw/name-that-llm/out/v14/H46/smoke/tiny | tag v14h46 | Stage 2 시드 [1042] | fold [1, 2, 3, 4] | lora_test folds
+   | T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540, 540, 540, 539, 540] -> True
+   | LoRA 층 12개, 학습 파라미터 22,802개, 깊이 [2]
+   | T2 백본 config: model_type llama / hidden 64 / 원래 층 4 / 남긴 층 3 / Linear4bit 0 / LoRA 층 12 / 학습 파라미터 22,802 / 누락 키 0 / 남는 키 10 (예 ['lm_head.weight', 'model.layers.3.input_layernorm.weight']) | 어텐션 sdpa | 임베딩 torch.float32 cpu | 기대 {'model_type': 'llama', 'hidden_size': 64, 'num_hidden_layers': 4, 'keep': 3, 'n_linear4bit': 0, 'n_lora': 12, 'n_trainable': 22802, 'missing': 0, 'unexpected': 10} -> True
+   | [tok] train: 2,699행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 382토큰
+   | T5 train 2,699행: BOS 포함 384토큰 넘어 잘린 지문 0개 | 첫 토큰 BOS True | 풀링 마스크에 BOS·패딩 없음, 지문 토큰 전체 True -> True
+   | 저장된 Stage 1 가중치를 사용합니다: /home/linux/jw/name-that-llm/out/v14/H46/smoke/run/ntl_lora_v14h46_stage1.pt
+   | 탐침 결과를 씁니다(/home/linux/jw/name-that-llm/out/v14/H46/smoke/run/probe.json): P3 마이크로 배치 8 x 누적 1, checkpointing True
+   | [stage2-fold1-s1042] 학습 행 640개 | fold 1 행과 겹치는 행 번호 0개 | fold 1 지문(md5)과 같은 학습 지문 0개 -> True
+   | [tok] stage2-fold1-s1042: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 348토큰
+   | [stage2-fold1-s1042] 첫 epoch 배치 순서 해시: seed 42 bd7fe62671cc / 실행 seed 1042 9ef8bdf5ce58
+   | [stage2-fold1-s1042] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 1.017e+01 (> 0) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 128001 -> True
+   | [stage2-fold1-s1042] 8/80 loss 2.981 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s1042] 16/80 loss 2.972 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s1042] 24/80 loss 2.966 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s1042] 32/80 loss 2.968 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s1042] 40/80 loss 2.976 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s1042] 48/80 loss 2.973 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s1042] 56/80 loss 2.971 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s1042] 64/80 loss 2.966 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s1042] 72/80 loss 2.961 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s1042] 80/80 loss 2.966 | 건너뜀 0 | 0.0분
+   | [stage2-fold1-s1042] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 0.0분
+   | T4 stage2-fold1-s1042: 행 640 | 스텝 80/80 (식 80) | warmup 4 | 건너뜀 0 | 0.03분, 0.02초/스텝 | GPU 최대 NoneGiB -> True
+   | stage2-fold1-s1042: fold 1 단독 BA 0.0500 | 예측 0.00분 | 조각 ntl_lora_v14h46_oof_fold1_s1042.npz | 0.1분
+   | [stage2-fold2-s1042] 학습 행 640개 | fold 2 행과 겹치는 행 번호 0개 | fold 2 지문(md5)과 같은 학습 지문 0개 -> True
+   | [tok] stage2-fold2-s1042: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 348토큰
+   | [stage2-fold2-s1042] 첫 epoch 배치 순서 해시: seed 42 c5c6f2742746 / 실행 seed 1042 0325afbc822d
+   | [stage2-fold2-s1042] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 7.400e+00 (> 0) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 128001 -> True
+   | [stage2-fold2-s1042] 8/80 loss 2.966 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s1042] 16/80 loss 2.965 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s1042] 24/80 loss 2.962 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s1042] 32/80 loss 2.959 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s1042] 40/80 loss 2.956 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s1042] 48/80 loss 2.954 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s1042] 56/80 loss 2.941 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s1042] 64/80 loss 2.953 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s1042] 72/80 loss 2.954 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s1042] 80/80 loss 2.963 | 건너뜀 0 | 0.0분
+   | [stage2-fold2-s1042] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 0.0분
+   | T4 stage2-fold2-s1042: 행 640 | 스텝 80/80 (식 80) | warmup 4 | 건너뜀 0 | 0.03분, 0.0194초/스텝 | GPU 최대 NoneGiB -> True
+   | stage2-fold2-s1042: fold 2 단독 BA 0.0500 | 예측 0.00분 | 조각 ntl_lora_v14h46_oof_fold2_s1042.npz | 0.1분
+   | [stage2-fold3-s1042] 학습 행 640개 | fold 3 행과 겹치는 행 번호 0개 | fold 3 지문(md5)과 같은 학습 지문 0개 -> True
+   | [tok] stage2-fold3-s1042: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 348토큰
+   | [stage2-fold3-s1042] 첫 epoch 배치 순서 해시: seed 42 f0a8af4926ea / 실행 seed 1042 6d5526fece5f
+   | [stage2-fold3-s1042] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 1.040e+01 (> 0) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 128001 -> True
+   | [stage2-fold3-s1042] 8/80 loss 2.841 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s1042] 16/80 loss 2.866 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s1042] 24/80 loss 2.893 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s1042] 32/80 loss 2.896 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s1042] 40/80 loss 2.909 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s1042] 48/80 loss 2.903 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s1042] 56/80 loss 2.919 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s1042] 64/80 loss 2.932 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s1042] 72/80 loss 2.926 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s1042] 80/80 loss 2.926 | 건너뜀 0 | 0.0분
+   | [stage2-fold3-s1042] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 0.0분
+   | T4 stage2-fold3-s1042: 행 640 | 스텝 80/80 (식 80) | warmup 4 | 건너뜀 0 | 0.03분, 0.0201초/스텝 | GPU 최대 NoneGiB -> True
+   | stage2-fold3-s1042: fold 3 단독 BA 0.0685 | 예측 0.00분 | 조각 ntl_lora_v14h46_oof_fold3_s1042.npz | 0.2분
+   | [stage2-fold4-s1042] 학습 행 640개 | fold 4 행과 겹치는 행 번호 0개 | fold 4 지문(md5)과 같은 학습 지문 0개 -> True
+   | [tok] stage2-fold4-s1042: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 341토큰
+   | [stage2-fold4-s1042] 첫 epoch 배치 순서 해시: seed 42 703598a078db / 실행 seed 1042 59f9310595d5
+   | [stage2-fold4-s1042] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 7.874e+00 (> 0) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 128001 -> True
+   | [stage2-fold4-s1042] 8/80 loss 2.917 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s1042] 16/80 loss 2.928 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s1042] 24/80 loss 2.930 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s1042] 32/80 loss 2.936 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s1042] 40/80 loss 2.939 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s1042] 48/80 loss 2.937 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s1042] 56/80 loss 2.941 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s1042] 64/80 loss 2.946 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s1042] 72/80 loss 2.946 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s1042] 80/80 loss 2.945 | 건너뜀 0 | 0.0분
+   | [stage2-fold4-s1042] 완료: 80스텝, 비정상 손실로 건너뜀 0회, 0.0분
+   | T4 stage2-fold4-s1042: 행 640 | 스텝 80/80 (식 80) | warmup 4 | 건너뜀 0 | 0.03분, 0.0192초/스텝 | GPU 최대 NoneGiB -> True
+   | stage2-fold4-s1042: fold 4 단독 BA 0.0796 | 예측 0.00분 | 조각 ntl_lora_v14h46_oof_fold4_s1042.npz | 0.2분
+   | 테스트 로짓: fold 모델 5개 평균 (시드 1042)
+   | T8 로짓 NaN/inf 개수 {'oof': 0, 'test': 0} | 예측 중 0으로 바꾼 행 {'L1042_fold1': 0, 'test1042_fold1': 0, 'L1042_fold2': 0, 'test1042_fold2': 0, 'L1042_fold3': 0, 'test1042_fold3': 0, 'L1042_fold4': 0, 'test1042_fold4': 0, 'test1042_fold0': 0} (Stage 1 곡선 0, 기록만) -> True
+   | 합친 OOF BA 0.0600 | fold별 0.0519 0.0500 0.0500 0.0685 0.0796 | fold 0 = P0 L_1042 최대 차이 0.0 | 저장: /home/linux/jw/name-that-llm/out/v14/H46/smoke/out/ntl_lora_v14h46s_oof.npz md5 ad34c1bae2e050d20153a66fb56e9ca9
+   | OOF fold = oof_v4 fold True, ids = oof_v10 ids True, y = oof_v10 y True
+   | 저장: /home/linux/jw/name-that-llm/out/v14/H46/smoke/out/h46_gpu_h46s.json md5 abbacc68326adb6dfd16c2d0f0d504e7
+   | == H46S GPU DONE == | 0.2분
+  [통과] D_h46s 종료 코드 0 
+  [통과] D_h46s Traceback 없음 
+  [통과] D: 키·fold·fold 0 = P0 L_1042·main과 다름 
+  [통과] D: 시드 1042 fold 1~4 가중치, 전체 학습 없음, test = fold 5개 평균 
+
+== E_p0_oom: stage p0, 작업 폴더 out/v14/H46/smoke/oom, 종료 코드 1 (기대 1), 10초, 로그 out/v14/H46/smoke/E_p0_oom.log
+   | == H46 시작: stage p0 | 작업 폴더 /home/linux/jw/name-that-llm/out/v14/H46/smoke/oom | 산출 폴더 /home/linux/jw/name-that-llm/out/v14/H46/smoke/oom_out | 백본 /home/linux/jw/name-that-llm/out/v14/H46/smoke/tiny | tag v14h46 | Stage 2 시드 [42, 1042] | fold [0] | lora_test none
+   | Open Pool 파일 /home/linux/jw/name-that-llm/data/open-pool/ntl_open_pool.parquet md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8
+   | T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540, 540, 540, 539, 540] -> True
+   | LoRA 층 12개, 학습 파라미터 22,802개, 깊이 [2]
+   | T2 백본 config: model_type llama / hidden 64 / 원래 층 4 / 남긴 층 3 / Linear4bit 0 / LoRA 층 12 / 학습 파라미터 22,802 / 누락 키 0 / 남는 키 10 (예 ['lm_head.weight', 'model.layers.3.input_layernorm.weight']) | 어텐션 sdpa | 임베딩 torch.float32 cpu | 기대 {'model_type': 'llama', 'hidden_size': 64, 'num_hidden_layers': 4, 'keep': 3, 'n_linear4bit': 0, 'n_lora': 12, 'n_trainable': 22802, 'missing': 0, 'unexpected': 10} -> True
+   | [tok] train: 2,699행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 382토큰
+   | T5 train 2,699행: BOS 포함 384토큰 넘어 잘린 지문 0개 | 첫 토큰 BOS True | 풀링 마스크에 BOS·패딩 없음, 지문 토큰 전체 True -> True
+   | Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다.
+   | T3 Stage 1 데이터 (sample): 44,984행 (기대 44,984) | 라벨별 최소 2,496 / 최대 2,500 (기대 2,496 ~ 2,500) | 지문 md5·라벨·순서가 out/v14/H6/run/ntl_lora_v14h6_stage1_rows.npz와 같음 True -> True | gpt-5.5 2,500, gpt-5.6-luna 2,496, gpt-5.6-sol 2,500, gpt-5.6-terra 2,496, gpt-6-astra 2,500, gemini-3.1-pro-preview 2,500, gemini-3.6-flash 2,500, gemini-3.7-flash 2,500, gemini-3.8-flash 2,499, claude-fable-5 2,497, claude-opus
+   | Stage 1 행 가중치(라벨 균형): 최소 0.741 / 최대 1.778 / 평균 1.000 | 라벨별 가중치 합 35.6 ~ 35.6
+   | [tok] stage1_sample: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 339토큰
+   | T5 Stage 1 표본 640행: BOS 포함 384토큰 넘어 잘린 지문 0개 (설계 2.4 '0.00%, 몇 행만 잘림'; 기록만) | 첫 토큰 BOS True
+   | [tok] probe: 640행 | BOS 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | BOS가 모든 입력의 첫 토큰 True | 지문 안 BOS 없음 True | 최대 339토큰
+   | [probe] Stage 1 데이터 640행, 최대 339토큰(BOS 포함). 후보 ['P1', 'P2', 'P3', 'P4']
+   | [probe] P1 마이크로 배치 2 x 누적 4, checkpointing True | OOM True | 최대 메모리(가장 긴 배치 None토큰) - | 10.0GiB 이하 False
+   | [probe] P2 마이크로 배치 4 x 누적 2, checkpointing True | OOM True | 최대 메모리(가장 긴 배치 None토큰) - | 10.0GiB 이하 False
+   | [probe] P3 마이크로 배치 8 x 누적 1, checkpointing True | OOM True | 최대 메모리(가장 긴 배치 None토큰) - | 10.0GiB 이하 False
+   | [probe] P4 마이크로 배치 1 x 누적 8, checkpointing True | OOM True | 최대 메모리(가장 긴 배치 None토큰) - | 10.0GiB 이하 False
+   | [probe] 멈춤: 후보 모두 OOM이거나 최대 메모리 10.0GiB 초과. Stage 1을 시작하지 않습니다.
+   | [probe] 저장: /home/linux/jw/name-that-llm/out/v14/H46/smoke/oom/probe.json
+   | STAGE1 시작 안 함: 탐침 멈춤 규칙(설계 3장, 4.1-4(a))
+   | == H46 FAIL == LoRA 학습을 마치지 못했습니다(STAGE1 미완료 또는 탐침 멈춤). | 0.2분
+  [통과] E_p0_oom 종료 코드 1 
+  [통과] E: 탐침 멈춤·Stage 1 없음·FAIL 후보 모두 OOM이거나 최대 메모리 10.0GiB 초과
+
+== 요약: 점검 59개, 실패 0개 [] | 1.2분
+### H46 SMOKE 통과
