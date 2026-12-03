@@ -1,0 +1,49 @@
+셀 안 공개 본문 문자열 = pngy_residual.py 본문 (바이트): True (3547자)
+c_full (sel.json, 수정 시각 2026-12-03 19:35:23): B s0 k0.3 [glm] → CFG['sibres42'] = {'s': 0.0, 'rc': ['glm'], 'k': 0.3, 'sc': ['glm']}
+v11 노트북 셀 위치: 게이트 26, 중심화 30, Sinkhorn 32, 제출 34 | CFG use_centering=True, center_gamma=G2, sinkhorn_min_rows=200
+
+[2,699행] test = train 행, test_lp = eval_lp = v11 G, M_full = train 전체
+  c_full B s0 k0.3 [glm]: 셀 대 h42lib test_lp: 다른 지문 0, lp 최대 차이 0; eval_lp: 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | 게이트 뒤 argmax 바뀜 26, 고침 11 / 망침 4 (학습 행 그대로, 참고) | H42 형제 잔차 단계 {'s': 0.0, 'rc': ['glm'], 'k': 0.3, 'sc': ['glm']} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 0, argmax가 바뀐 행 26 / H42 형제 잔차 단계 {'s': 0.0, 'rc': ['glm'], 'k': 0.3, 'sc': ['glm']} [test]: 행 2699, g > 0 행 0, argmax가 바뀐 행 26 (3초)
+  참고 A s0.1 [gpt+gem+cla+glm]: 셀 대 h42lib test_lp: 다른 지문 0, lp 최대 차이 0; eval_lp: 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | 게이트 뒤 argmax 바뀜 25, 고침 10 / 망침 7 (학습 행 그대로, 참고) | H42 형제 잔차 단계 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.0, 'sc': []} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 2699, argmax가 바뀐 행 25 / H42 형제 잔차 단계 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.0, 'sc': []} [test]: 행 2699, g > 0 행 2699, argmax가 바뀐 행 25 (3초)
+  참고 B s0.1 k0.55 [gpt+gem+cla+glm]: 셀 대 h42lib test_lp: 다른 지문 0, lp 최대 차이 0; eval_lp: 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | 게이트 뒤 argmax 바뀜 158, 고침 51 / 망침 58 (학습 행 그대로, 참고) | H42 형제 잔차 단계 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['gpt', 'gemini', 'claude', 'glm']} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 2699, argmax가 바뀐 행 158 / H42 형제 잔차 단계 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['gpt', 'gemini', 'claude', 'glm']}  (3초)
+  참고 B s0 k1 [gpt]: 셀 대 h42lib test_lp: 다른 지문 0, lp 최대 차이 0; eval_lp: 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | 게이트 뒤 argmax 바뀜 72, 고침 23 / 망침 25 (학습 행 그대로, 참고) | H42 형제 잔차 단계 {'s': 0.0, 'rc': ['gpt'], 'k': 1.0, 'sc': ['gpt']} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 0, argmax가 바뀐 행 72 / H42 형제 잔차 단계 {'s': 0.0, 'rc': ['gpt'], 'k': 1.0, 'sc': ['gpt']} [test]: 행 2699, g > 0 행 0, argmax가 바뀐 행 72 (3초)
+  참고 A s0.5 [glm]: 셀 대 h42lib test_lp: 다른 지문 0, lp 최대 차이 0; eval_lp: 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | 게이트 뒤 argmax 바뀜 55, 고침 16 / 망침 12 (학습 행 그대로, 참고) | H42 형제 잔차 단계 {'s': 0.5, 'rc': ['glm'], 'k': 0.0, 'sc': []} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 2697, argmax가 바뀐 행 55 / H42 형제 잔차 단계 {'s': 0.5, 'rc': ['glm'], 'k': 0.0, 'sc': []} [test]: 행 2699, g > 0 행 2697, argmax가 바뀐 행 55 (3초)
+  참고 PUB_b 설정 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']}: 셀 대 h42lib test_lp: 다른 지문 0, lp 최대 차이 0; eval_lp: 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | 게이트 뒤 argmax 바뀜 134, 고침 45 / 망침 50 (학습 행 그대로, 참고) | H42 형제 잔차 단계 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 2699, argmax가 바뀐 행 134 / H42 형제 잔차 단계 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']} [test]: 행 2699 (3초)
+
+test 0행 B s0 k0.3 [glm]: 통과, final_lp (0, 18)
+test 0행 A s0.1 [gpt+gem+cla+glm]: 통과, final_lp (0, 18)
+test 0행 B s0.1 k0.55 [gpt+gem+cla+glm]: 통과, final_lp (0, 18)
+test 0행 B s0 k1 [gpt]: 통과, final_lp (0, 18)
+test 0행 A s0.5 [glm]: 통과, final_lp (0, 18)
+test 0행 PUB_b 설정 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']}: 통과, final_lp (0, 18)
+test 1행 B s0 k0.3 [glm]: 통과, final_lp (1, 18)
+test 1행 A s0.1 [gpt+gem+cla+glm]: 통과, final_lp (1, 18)
+test 1행 B s0.1 k0.55 [gpt+gem+cla+glm]: 통과, final_lp (1, 18)
+test 1행 B s0 k1 [gpt]: 통과, final_lp (1, 18)
+test 1행 A s0.5 [glm]: 통과, final_lp (1, 18)
+test 1행 PUB_b 설정 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']}: 통과, final_lp (1, 18)
+test 2행 B s0 k0.3 [glm]: 통과, final_lp (2, 18)
+test 2행 A s0.1 [gpt+gem+cla+glm]: 통과, final_lp (2, 18)
+test 2행 B s0.1 k0.55 [gpt+gem+cla+glm]: 통과, final_lp (2, 18)
+test 2행 B s0 k1 [gpt]: 통과, final_lp (2, 18)
+test 2행 A s0.5 [glm]: 통과, final_lp (2, 18)
+test 2행 PUB_b 설정 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']}: 통과, final_lp (2, 18)
+test 3행 B s0 k0.3 [glm]: 통과, final_lp (3, 18)
+test 3행 A s0.1 [gpt+gem+cla+glm]: 통과, final_lp (3, 18)
+test 3행 B s0.1 k0.55 [gpt+gem+cla+glm]: 통과, final_lp (3, 18)
+test 3행 B s0 k1 [gpt]: 통과, final_lp (3, 18)
+test 3행 A s0.5 [glm]: 통과, final_lp (3, 18)
+test 3행 PUB_b 설정 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']}: 통과, final_lp (3, 18)
+test 5행 B s0 k0.3 [glm]: 통과, final_lp (5, 18)
+test 5행 A s0.1 [gpt+gem+cla+glm]: 통과, final_lp (5, 18)
+test 5행 B s0.1 k0.55 [gpt+gem+cla+glm]: 통과, final_lp (5, 18)
+test 5행 B s0 k1 [gpt]: 통과, final_lp (5, 18)
+test 5행 A s0.5 [glm]: 통과, final_lp (5, 18)
+test 5행 PUB_b 설정 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']}: 통과, final_lp (5, 18)
+
+[로컬 3행 smoke] data/name-that-llm/test.csv, test_lp = OOF G 3행(대신 씀), H42 셀 → 셀 30·32·34
+  셀 출력: H42 형제 잔차 단계 {'s': 0.0, 'rc': ['glm'], 'k': 0.3, 'sc': ['glm']} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 0, argmax가 바뀐 행 26 / H42 형제 잔차 단계 {'s': 0.0, 'rc': ['glm'], 'k': 0.3, 'sc': ['glm']} [test]: 행 3, g > 0 행 0, argmax가 바뀐 행 0 / 테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2 / 테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+  submission.parquet (3, 2) ['id', 'model'] → /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/smoke/submission.parquet | [{'id': '00353fb1c541', 'model': 'qwen3.8-max'}, {'id': '005f5a9a6139', 'model': 'claude-opus-4-8'}, {'id': '0062a53d5487', 'model': 'gemini-3.6-flash'}] -> 통과
+
+check_cell 결과: 모두 같음 [1.5분]
+### H42 셀 점검 끝

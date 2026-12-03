@@ -1,0 +1,85 @@
+== 0. 입력 [0.0분] — SELFTEST (R1·R1d·R2·R4·R4b·R5a·R5b·R5c·R6만)
+  OOF 2699행, 라벨 18개, 프롬프트 150개 | 특징 52개 | 후보 211개 | 군 ['BASE', 'SEL', 'RA', 'RB', 'SELP', 'END', 'PUB_a', 'PUB_b', 'SOV4', 'BASE_D', 'SEL_D'] | 모델 M_f 5, M_(f,g) 20, M_full 1 [0.1분]
+
+== 1. 재현 점검 (design 6장) [0.1분]
+  R1 v11 M1 / 게이트 뒤 / SK: 0.6342 / 0.6420 / 0.6446 (기대 0.6342 / 0.642 / 0.6446 ± 0.0005) -> 맞음
+  R1d D4P(GC4) 게이트 뒤 / SK: 0.6457 / 0.6468, Δ_SK(D4P − V11) +0.0022 P 0.807 4/5 (기대 0.6457 / 0.6468, +0.0022 P 0.807 4/5; ± 0.0005, P ± 0.01) -> 맞음
+  R5a 1.2 표 옮김 (노트북 코드에서 다시 뽑음): 셀 9 md5 앞 8자리 942063f7 같음; pngy_residual.py 본문 = 셀 9 본문(바이트) 같음; 표지 22개 (1.2 표) 같음; 기능어 20개 (1.2 표) 같음; 단어 정규식 같음; 특징 수 52 (= 모양 10 + 표지 22 + 기능어 20) 같음; LR 상수 {'C': 0.03, 'max_iter': 500, 'class_weight': 'balanced', 'random_state': 166} 같음; refine 근소 문턱 [('0.65', '0.65')] 같음; refine 기본 세기 0.10 같음; 회사 접두어 ("claude", "gpt", "gemini", "glm") 같음; 셀 33 SO k·clip (0.55, -3.0, 3.0) 같음; 셀 33 문턱 .8 같음; 셀 33 SO 회사 ('claude', 'gpt', 'gemini') 같음 -> 같음
+  P0-0 공개 노트북 26개 중 %%writefile pngy_residual 셀이 있는 노트북 21개:
+  | 노트북 | 셀 | md5 앞 8자리 |
+  | alexchilton__name-that-llm-0-730-what-moved-the-board | 16 | 942063f7 (기준) |
+  | areebbb__0-730-the-model-lineup | 7 | 942063f7 (기준) |
+  | dennis6886__glm-user-prefix-guarded-fable-return | 7 | 3bf631db |
+  | dhananjayk2609__name-that-llm-style-fingerprints-llm-ensemble | 25 | 942063f7 (기준) |
+  | flexonafft__ntl-kiro-reproduction-residual-after-glm | 7 | 942063f7 (기준) |
+  | flexonafft__ntl-when-the-ensemble-disagrees | 8 | 942063f7 (기준) |
+  | goodpjw2008__name-that-llm-paired-lb-ablations-lb-0-730 | 14 | 942063f7 (기준) |
+  | hcluo8888__ntl-0730-ramp-agreement | 9 | 942063f7 (기준) |
+  | jnliang__ntl-v90-locked-v1-warm-soup | 49 | 942063f7 (기준) |
+  | jnliang__ntl-v94a-v90-quat4d | 49 | 942063f7 (기준) |
+  | kchuang__ntl-h254-ramp20 | 9 | 942063f7 (기준) |
+  | kozykappa__0-730-glm-queue-ramp-curly-free-glm-queue | 7 | 942063f7 (기준) |
+  | lightningv08__0-730-qwen3-8-27b-pb115-54-feature-glm-vote | 9 | 942063f7 (기준) |
+  | mathleteutd__name-that-llm-glm-queue-ramp-from-alpha-0-50 | 9 | 942063f7 (기준) |
+  | mizeroluckygall__name-that-llm-glm-queue-ramp-sibling-residuals | 6 | 942063f7 (기준) |
+  | mugundhany__ntl-fork-mt0730-ramp50 | 9 | 942063f7 (기준) |
+  | mzishran__name-that-llm-when-token-scores-change-the-call | 9 | 942063f7 (기준) |
+  | ozertuu__0-689-dual-svc-residual-refinement-apex | 5 | 78df8d32 |
+  | ozertuu__0-730-residual-sibling-gating-pb115-hybrid | 5 | 9ffae40c |
+  | pengyipeng1__0-687-it-actually-works | 1 | 95aef97e |
+  | star231__ntl-730-mirror | 9 | 942063f7 (기준) |
+  판별 수: 942063f7 17개, 3bf631db 1개, 78df8d32 1개, 9ffae40c 1개, 95aef97e 1개
+  diff 3bf631db (dennis6886__glm-user-prefix-guarded-fable-return 셀 7) vs 942063f7: 더한 줄 258, 뺀 줄 1, 기준 줄 78/79개가 그대로 있음 | 새 최상위 이름 ['posterior_guard', 'invariant_masks', 'log_scores', 'calibrated_prediction', 'external_adjustment', 'WORD', 'CUES', 'PUNCT', 'STARTS', 'style_features', 'masked_text', 'phrase_features', 'CHANNELS', 'expert_scores', 'panel_vote', 'only_flash_pair', 'flash_37_to_38', '_PANEL_B64', '_load_panel', 'apply_release'] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      + """Mass-Preserving Intra-Family Sibling Log-Ratio Refinement (Stylometry).
+      + 
+      + Extracts a dense structural, punctuation, and function-word stylistic vector
+      + and fits regularized family-level logistic heads (`claude`, `gpt`, `gemini`,
+      + `glm`). Applies confidence-gated probability residual adjustments strictly
+      + within sibling families without altering cross-family mass."""
+      + 
+      + 
+  diff 78df8d32 (ozertuu__0-689-dual-svc-residual-refinement-apex 셀 5) vs 942063f7: 더한 줄 6, 뺀 줄 1, 기준 줄 78/79개가 그대로 있음 | 새 최상위 이름 [] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      + """Mass-Preserving Intra-Family Sibling Log-Ratio Refinement (Stylometry).
+      + 
+      + Extracts a dense structural, punctuation, and function-word stylistic vector
+      + and fits regularized family-level logistic heads (`claude`, `gpt`, `gemini`,
+      + `glm`). Applies confidence-gated probability residual adjustments strictly
+      + within sibling families without altering cross-family mass."""
+  diff 9ffae40c (ozertuu__0-730-residual-sibling-gating-pb115-hybrid 셀 5) vs 942063f7: 더한 줄 6, 뺀 줄 2, 기준 줄 78/79개가 그대로 있음 | 새 최상위 이름 [] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      - 
+      + """Mass-Preserving Intra-Family Sibling Log-Ratio Refinement (Stylometry).
+      + 
+      + Extracts a dense structural, punctuation, and function-word stylistic vector
+      + and fits regularized family-level logistic heads (`claude`, `gpt`, `gemini`,
+      + `glm`). Applies confidence-gated probability residual adjustments strictly
+      + within sibling families without altering cross-family mass."""
+  diff 95aef97e (pengyipeng1__0-687-it-actually-works 셀 1) vs 942063f7: 더한 줄 55, 뺀 줄 20, 기준 줄 60/79개가 그대로 있음 | 새 최상위 이름 ['KINDS'] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      - MARKERS = (",", ".", ";", ":", "!", "?", "—", "–", "’", "“", "”",
+      -            "'", '"', "(", ")", "[", "]", "*", "", "**", " - ", "  ")
+      - WORDS = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)?")
+      - def features(texts):
+      -             value = str(value)
+      -     return np.asarray(rows, dtype=np.float64)
+      - def refine(log_probability, evidence, families, strength=0.10):
+      + """Small row-local, mass-preserving authorship refinements; no model downloads."""
+      + 
+      + from sklearn.naive_bayes import BernoulliNB
+      + MARKERS = (",", ".", ";", ":", "!", "?", "\u2014", "\u2013", "\u2019", "\u201c", "\u201d",
+      +            "'", '"', "(", ")", "[", "]", "*", "`", "\n", "\n\n", "##", "```", "**", " - ", "  ")
+      + WORDS = re.compile(r"[A-Za-z]+(?:['\u2019][A-Za-z]+)?")
+      + KINDS = ("official_style", "external_style", "typography_bayes")
+      + 
+  R5b 공개 Residual(sorted labels).fit(train 전체).predict_log_probability(G) vs h42lib RES(s 0.10, 네 회사, M_full): max|z′ 차이| 0 (기준 ≤ 1e-9), argmax 다른 지문 0 | RES로 argmax가 바뀐 지문 25 -> 맞음
+  R5c 셀 33 SO 블록 참조(refined_preds) vs h42lib SO(k 0.55, claude·gpt·gemini, δ = log q) 뒤 argmax: 다른 지문 0 (기준 0) | 참조 keep 1033행(win = other 포함), 답이 바뀐 지문 109, h42lib keep(other ≠ win) 109 -> 맞음
+  R2 (SK 경로) 모든 c = ZERO, PUB·SOV4 ZERO: 군별 기준(BASE 또는 BASE_D)과 다른 지문 {'BASE': 0, 'SEL': 0, 'RA': 0, 'RB': 0, 'SELP': 0, 'END': 0, 'PUB_a': 0, 'PUB_b': 0, 'SOV4': 0, 'BASE_D': 0, 'SEL_D': 0} | max|lp′ − lp| BASE 0, SEL 0, RA 0, RB 0, SELP 0, END 0, PUB_a 0, PUB_b 0, SOV4 0, BASE_D 0, SEL_D 0 | RES s 0 (네 회사) 0, RES 켠 회사 없음 (s 0.3) 0, SO k 0 (네 회사) 0, SO 켠 회사 없음 (k 0.55) 0, 단계 s 0·SO 없음 0, 단계 켠 회사 없음 0 (기준 0개, ≤ 1e-12) -> 맞음
+  R6 질량 보존 (후보 211개 × G·Sinkhorn(G), PUB_a·PUB_b·SOV4 × Sinkhorn(G), q_oof): 회사별 logsumexp 차이 최대 1.78e-15, qwen·kimi 열 차이 최대 0 (기준 ≤ 1e-9) -> 맞음
+  R4b 학습 행과 적용 행 prompt_id 교집합 (M_f 5개, M_(f,g) 20개 = 25개): 최대 0 (기준 0) -> 맞음
+  nested 선택 (게이트 위치, G) [0.2분]
+  선택 끝 [0.5분]: SEL c_f B s0.3 k0.3 [glm] / A s0.1 [gem] / B s0.1 k0.55 [glm] / B s0 k0.3 [cla] / A s0.1 [gem+cla]
+  R4 누수 (fold f의 y를 섞음, seed 100 + f): f0: 섞인 행 502, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f1: 섞인 행 514, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f2: 섞인 행 506, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f3: 섞인 행 514, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f4: 섞인 행 511, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0 -> 맞음
+  재현 점검 요약: R1 참, R1d 참, R2(SK) 참, R4 참, R4b 참, R5a 참, R5b 참, R5c 참, R6 참
+### H42 P0 끝 [0.7분]

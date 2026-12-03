@@ -1,0 +1,993 @@
+===== expq v14_H42_both 시작 2026-12-03 19:30:17 =====
+### run_h42 both 시작 2026-12-03 19:30:17
+== 0. 입력 [0.0분] — SELFTEST (R1·R1d·R2·R4·R4b·R5a·R5b·R5c·R6만)
+  OOF 2699행, 라벨 18개, 프롬프트 150개 | 특징 52개 | 후보 211개 | 군 ['BASE', 'SEL', 'RA', 'RB', 'SELP', 'END', 'PUB_a', 'PUB_b', 'SOV4', 'BASE_D', 'SEL_D'] | 모델 M_f 5, M_(f,g) 20, M_full 1 [0.1분]
+
+== 1. 재현 점검 (design 6장) [0.1분]
+  R1 v11 M1 / 게이트 뒤 / SK: 0.6342 / 0.6420 / 0.6446 (기대 0.6342 / 0.642 / 0.6446 ± 0.0005) -> 맞음
+  R1d D4P(GC4) 게이트 뒤 / SK: 0.6457 / 0.6468, Δ_SK(D4P − V11) +0.0022 P 0.807 4/5 (기대 0.6457 / 0.6468, +0.0022 P 0.807 4/5; ± 0.0005, P ± 0.01) -> 맞음
+  R5a 1.2 표 옮김 (노트북 코드에서 다시 뽑음): 셀 9 md5 앞 8자리 942063f7 같음; pngy_residual.py 본문 = 셀 9 본문(바이트) 같음; 표지 22개 (1.2 표) 같음; 기능어 20개 (1.2 표) 같음; 단어 정규식 같음; 특징 수 52 (= 모양 10 + 표지 22 + 기능어 20) 같음; LR 상수 {'C': 0.03, 'max_iter': 500, 'class_weight': 'balanced', 'random_state': 166} 같음; refine 근소 문턱 [('0.65', '0.65')] 같음; refine 기본 세기 0.10 같음; 회사 접두어 ("claude", "gpt", "gemini", "glm") 같음; 셀 33 SO k·clip (0.55, -3.0, 3.0) 같음; 셀 33 문턱 .8 같음; 셀 33 SO 회사 ('claude', 'gpt', 'gemini') 같음 -> 같음
+  P0-0 공개 노트북 26개 중 %%writefile pngy_residual 셀이 있는 노트북 21개:
+  | 노트북 | 셀 | md5 앞 8자리 |
+  | alexchilton__name-that-llm-0-730-what-moved-the-board | 16 | 942063f7 (기준) |
+  | areebbb__0-730-the-model-lineup | 7 | 942063f7 (기준) |
+  | dennis6886__glm-user-prefix-guarded-fable-return | 7 | 3bf631db |
+  | dhananjayk2609__name-that-llm-style-fingerprints-llm-ensemble | 25 | 942063f7 (기준) |
+  | flexonafft__ntl-kiro-reproduction-residual-after-glm | 7 | 942063f7 (기준) |
+  | flexonafft__ntl-when-the-ensemble-disagrees | 8 | 942063f7 (기준) |
+  | goodpjw2008__name-that-llm-paired-lb-ablations-lb-0-730 | 14 | 942063f7 (기준) |
+  | hcluo8888__ntl-0730-ramp-agreement | 9 | 942063f7 (기준) |
+  | jnliang__ntl-v90-locked-v1-warm-soup | 49 | 942063f7 (기준) |
+  | jnliang__ntl-v94a-v90-quat4d | 49 | 942063f7 (기준) |
+  | kchuang__ntl-h254-ramp20 | 9 | 942063f7 (기준) |
+  | kozykappa__0-730-glm-queue-ramp-curly-free-glm-queue | 7 | 942063f7 (기준) |
+  | lightningv08__0-730-qwen3-8-27b-pb115-54-feature-glm-vote | 9 | 942063f7 (기준) |
+  | mathleteutd__name-that-llm-glm-queue-ramp-from-alpha-0-50 | 9 | 942063f7 (기준) |
+  | mizeroluckygall__name-that-llm-glm-queue-ramp-sibling-residuals | 6 | 942063f7 (기준) |
+  | mugundhany__ntl-fork-mt0730-ramp50 | 9 | 942063f7 (기준) |
+  | mzishran__name-that-llm-when-token-scores-change-the-call | 9 | 942063f7 (기준) |
+  | ozertuu__0-689-dual-svc-residual-refinement-apex | 5 | 78df8d32 |
+  | ozertuu__0-730-residual-sibling-gating-pb115-hybrid | 5 | 9ffae40c |
+  | pengyipeng1__0-687-it-actually-works | 1 | 95aef97e |
+  | star231__ntl-730-mirror | 9 | 942063f7 (기준) |
+  판별 수: 942063f7 17개, 3bf631db 1개, 78df8d32 1개, 9ffae40c 1개, 95aef97e 1개
+  diff 3bf631db (dennis6886__glm-user-prefix-guarded-fable-return 셀 7) vs 942063f7: 더한 줄 258, 뺀 줄 1, 기준 줄 78/79개가 그대로 있음 | 새 최상위 이름 ['posterior_guard', 'invariant_masks', 'log_scores', 'calibrated_prediction', 'external_adjustment', 'WORD', 'CUES', 'PUNCT', 'STARTS', 'style_features', 'masked_text', 'phrase_features', 'CHANNELS', 'expert_scores', 'panel_vote', 'only_flash_pair', 'flash_37_to_38', '_PANEL_B64', '_load_panel', 'apply_release'] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      + """Mass-Preserving Intra-Family Sibling Log-Ratio Refinement (Stylometry).
+      + 
+      + Extracts a dense structural, punctuation, and function-word stylistic vector
+      + and fits regularized family-level logistic heads (`claude`, `gpt`, `gemini`,
+      + `glm`). Applies confidence-gated probability residual adjustments strictly
+      + within sibling families without altering cross-family mass."""
+      + 
+      + 
+  diff 78df8d32 (ozertuu__0-689-dual-svc-residual-refinement-apex 셀 5) vs 942063f7: 더한 줄 6, 뺀 줄 1, 기준 줄 78/79개가 그대로 있음 | 새 최상위 이름 [] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      + """Mass-Preserving Intra-Family Sibling Log-Ratio Refinement (Stylometry).
+      + 
+      + Extracts a dense structural, punctuation, and function-word stylistic vector
+      + and fits regularized family-level logistic heads (`claude`, `gpt`, `gemini`,
+      + `glm`). Applies confidence-gated probability residual adjustments strictly
+      + within sibling families without altering cross-family mass."""
+  diff 9ffae40c (ozertuu__0-730-residual-sibling-gating-pb115-hybrid 셀 5) vs 942063f7: 더한 줄 6, 뺀 줄 2, 기준 줄 78/79개가 그대로 있음 | 새 최상위 이름 [] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      - 
+      + """Mass-Preserving Intra-Family Sibling Log-Ratio Refinement (Stylometry).
+      + 
+      + Extracts a dense structural, punctuation, and function-word stylistic vector
+      + and fits regularized family-level logistic heads (`claude`, `gpt`, `gemini`,
+      + `glm`). Applies confidence-gated probability residual adjustments strictly
+      + within sibling families without altering cross-family mass."""
+  diff 95aef97e (pengyipeng1__0-687-it-actually-works 셀 1) vs 942063f7: 더한 줄 55, 뺀 줄 20, 기준 줄 60/79개가 그대로 있음 | 새 최상위 이름 ['KINDS'] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      - MARKERS = (",", ".", ";", ":", "!", "?", "—", "–", "’", "“", "”",
+      -            "'", '"', "(", ")", "[", "]", "*", "", "**", " - ", "  ")
+      - WORDS = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)?")
+      - def features(texts):
+      -             value = str(value)
+      -     return np.asarray(rows, dtype=np.float64)
+      - def refine(log_probability, evidence, families, strength=0.10):
+      + """Small row-local, mass-preserving authorship refinements; no model downloads."""
+      + 
+      + from sklearn.naive_bayes import BernoulliNB
+      + MARKERS = (",", ".", ";", ":", "!", "?", "\u2014", "\u2013", "\u2019", "\u201c", "\u201d",
+      +            "'", '"', "(", ")", "[", "]", "*", "`", "\n", "\n\n", "##", "```", "**", " - ", "  ")
+      + WORDS = re.compile(r"[A-Za-z]+(?:['\u2019][A-Za-z]+)?")
+      + KINDS = ("official_style", "external_style", "typography_bayes")
+      + 
+  R5b 공개 Residual(sorted labels).fit(train 전체).predict_log_probability(G) vs h42lib RES(s 0.10, 네 회사, M_full): max|z′ 차이| 0 (기준 ≤ 1e-9), argmax 다른 지문 0 | RES로 argmax가 바뀐 지문 25 -> 맞음
+  R5c 셀 33 SO 블록 참조(refined_preds) vs h42lib SO(k 0.55, claude·gpt·gemini, δ = log q) 뒤 argmax: 다른 지문 0 (기준 0) | 참조 keep 1033행(win = other 포함), 답이 바뀐 지문 109, h42lib keep(other ≠ win) 109 -> 맞음
+  R2 (SK 경로) 모든 c = ZERO, PUB·SOV4 ZERO: 군별 기준(BASE 또는 BASE_D)과 다른 지문 {'BASE': 0, 'SEL': 0, 'RA': 0, 'RB': 0, 'SELP': 0, 'END': 0, 'PUB_a': 0, 'PUB_b': 0, 'SOV4': 0, 'BASE_D': 0, 'SEL_D': 0} | max|lp′ − lp| BASE 0, SEL 0, RA 0, RB 0, SELP 0, END 0, PUB_a 0, PUB_b 0, SOV4 0, BASE_D 0, SEL_D 0 | RES s 0 (네 회사) 0, RES 켠 회사 없음 (s 0.3) 0, SO k 0 (네 회사) 0, SO 켠 회사 없음 (k 0.55) 0, 단계 s 0·SO 없음 0, 단계 켠 회사 없음 0 (기준 0개, ≤ 1e-12) -> 맞음
+  R6 질량 보존 (후보 211개 × G·Sinkhorn(G), PUB_a·PUB_b·SOV4 × Sinkhorn(G), q_oof): 회사별 logsumexp 차이 최대 1.78e-15, qwen·kimi 열 차이 최대 0 (기준 ≤ 1e-9) -> 맞음
+  R4b 학습 행과 적용 행 prompt_id 교집합 (M_f 5개, M_(f,g) 20개 = 25개): 최대 0 (기준 0) -> 맞음
+  nested 선택 (게이트 위치, G) [0.2분]
+  선택 끝 [0.5분]: SEL c_f B s0.3 k0.3 [glm] / A s0.1 [gem] / B s0.1 k0.55 [glm] / B s0 k0.3 [cla] / A s0.1 [gem+cla]
+  R4 누수 (fold f의 y를 섞음, seed 100 + f): f0: 섞인 행 502, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f1: 섞인 행 514, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f2: 섞인 행 506, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f3: 섞인 행 514, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f4: 섞인 행 511, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0 -> 맞음
+  재현 점검 요약: R1 참, R1d 참, R2(SK) 참, R4 참, R4b 참, R5a 참, R5b 참, R5c 참, R6 참
+### H42 P0 끝 [0.7분]
+== 0. 입력 [0.0분] | 난수 새(crc32("h29_" + 이름), seed 0~39) — SELFTEST (모든 c = ZERO, SELP 끈 쌍 없음, PUB_a·PUB_b·SOV4 ZERO)
+  OOF 2699행, 라벨 18개, 프롬프트 150개 | 군 ['BASE', 'SEL', 'RA', 'RB', 'SELP', 'END', 'PUB_a', 'PUB_b', 'SOV4', 'BASE_D', 'SEL_D']
+
+== 1. 게이트 재현 점검 (sim_h1se.py 1장과 같음) [0.1분]
+  h1lib 게이트(v10 DeBERTa, lora 0.6 / deb 0.2 / ng 0.2)의 G − H1 load_oof()의 G 최대 절대 차이 0 (기준 ≤ 1e-9) -> 맞음
+    SEL : fold별 ZERO / ZERO / ZERO / ZERO / ZERO
+    RA  : fold별 ZERO / ZERO / ZERO / ZERO / ZERO
+    RB  : fold별 ZERO / ZERO / ZERO / ZERO / ZERO
+    END : fold별 ZERO / ZERO / ZERO / ZERO / ZERO
+    SEL_D: fold별 ZERO / ZERO / ZERO / ZERO / ZERO
+    c_full (커널용, 시뮬레이션에 안 씀): ZERO
+    SELP 끈 쌍: f0 없음 / f1 없음 / f2 없음 / f3 없음 / f4 없음
+  OOF 게이트 뒤 argmax BA BASE 0.6420, D4P 0.6457
+
+== 2. 시나리오 × 군 (거리 0.9, R = 40, m18·merge_m18_f0.3은 R = 1) [0.1분]
+  m18             끝 [0.1분]
+  m12             끝 [0.4분]
+  m9              끝 [0.6분]
+  m6              끝 [0.8분]
+  m3              끝 [0.8분]
+  mvar            끝 [1.1분]
+  imb             끝 [1.4분]
+  m2              끝 [1.5분]
+  merge_m18_f0.3  끝 [1.5분]
+  merge_m9_f0.1   끝 [1.7분]
+  dup_f0.25       끝 [1.8분]
+  merge_m6_f0.3   끝 [1.9분]
+  merge_m3_f0.3   끝 [2.0분]
+  m1              끝 [2.0분]
+  merge_m9_f0.3   끝 [2.2분]
+  merge_m9_f0.5   끝 [2.4분]
+  dup_f1.0        끝 [2.6분]
+  dup_m6_f0.5     끝 [2.7분]
+  iid             끝 [3.0분]
+
+== 3. 재현 점검 R3: BASE의 (scen, seed)별 BA vs out/v14/H29/sim_runs.csv ba_BASE [3.0분]
+  R3 (scen, seed) 682개 (기대 682) | BASE vs H29 ba_BASE 최대 절대 차이 0, 지문 수 다른 표본 0개, 기준 csv에 없는 표본 0개 | BASE_D vs out/v14/H31/sim_runs.csv ba_D4P 최대 절대 차이 0, 지문 수 다른 표본 0개, 없는 표본 0개 (기준 ≤ 1e-9) -> 맞음
+  R2 SELFTEST (모든 c = ZERO, SELP 끈 쌍 없음, PUB·SOV4 ZERO): 군 ['SEL', 'RA', 'RB', 'SELP', 'END', 'PUB_a', 'PUB_b', 'SOV4', 'SEL_D']의 max|lp′ − 기준 lp| (SEL_D는 BASE_D, 나머지 BASE) 0 (기준 정확히 0) | Δ·바뀐 지문 0 아닌 값 0개 (기준 0), 표본 682개 -> 통과
+  반복별 값: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/selftest/sim_runs.csv (682행)
+
+-- 4. 평균 BA (남긴 지문의 balanced accuracy, 반복 평균). BASE = v11 (게이트 → G2 → Sinkhorn), BASE_D = D4P, 군은 설계 4장
+  시나리오                     BASE       SEL        RA        RB      SELP       END     PUB_a     PUB_b      SOV4    BASE_D     SEL_D
+  m18             [P]    0.6783    0.6783    0.6783    0.6783    0.6783    0.6783    0.6783    0.6783    0.6783    0.6757    0.6757
+  m12             [P]    0.6724    0.6724    0.6724    0.6724    0.6724    0.6724    0.6724    0.6724    0.6724    0.6725    0.6725
+  m9              [P]    0.6647    0.6647    0.6647    0.6647    0.6647    0.6647    0.6647    0.6647    0.6647    0.6649    0.6649
+  m6              [P]    0.6616    0.6616    0.6616    0.6616    0.6616    0.6616    0.6616    0.6616    0.6616    0.6628    0.6628
+  m3              [P]    0.6495    0.6495    0.6495    0.6495    0.6495    0.6495    0.6495    0.6495    0.6495    0.6504    0.6504
+  mvar            [P]    0.6731    0.6731    0.6731    0.6731    0.6731    0.6731    0.6731    0.6731    0.6731    0.6725    0.6725
+  imb             [P]    0.6731    0.6731    0.6731    0.6731    0.6731    0.6731    0.6731    0.6731    0.6731    0.6720    0.6720
+  m2              [H]    0.6472    0.6472    0.6472    0.6472    0.6472    0.6472    0.6472    0.6472    0.6472    0.6511    0.6511
+  merge_m18_f0.3  [H]    0.6657    0.6657    0.6657    0.6657    0.6657    0.6657    0.6657    0.6657    0.6657    0.6672    0.6672
+  merge_m9_f0.1   [H]    0.6647    0.6647    0.6647    0.6647    0.6647    0.6647    0.6647    0.6647    0.6647    0.6655    0.6655
+  dup_f0.25       [H]    0.6763    0.6763    0.6763    0.6763    0.6763    0.6763    0.6763    0.6763    0.6763    0.6744    0.6744
+  merge_m6_f0.3   [H]    0.6585    0.6585    0.6585    0.6585    0.6585    0.6585    0.6585    0.6585    0.6585    0.6596    0.6596
+  merge_m3_f0.3   [H]    0.6474    0.6474    0.6474    0.6474    0.6474    0.6474    0.6474    0.6474    0.6474    0.6485    0.6485
+  m1              [S]    0.6277    0.6277    0.6277    0.6277    0.6277    0.6277    0.6277    0.6277    0.6277    0.6328    0.6328
+  merge_m9_f0.3   [S]    0.6630    0.6630    0.6630    0.6630    0.6630    0.6630    0.6630    0.6630    0.6630    0.6623    0.6623
+  merge_m9_f0.5   [S]    0.6566    0.6566    0.6566    0.6566    0.6566    0.6566    0.6566    0.6566    0.6566    0.6577    0.6577
+  dup_f1.0        [S]    0.6713    0.6713    0.6713    0.6713    0.6713    0.6713    0.6713    0.6713    0.6713    0.6700    0.6700
+  dup_m6_f0.5     [S]    0.6506    0.6506    0.6506    0.6506    0.6506    0.6506    0.6506    0.6506    0.6506    0.6509    0.6509
+  iid             [S]    0.6356    0.6356    0.6356    0.6356    0.6356    0.6356    0.6356    0.6356    0.6356    0.6360    0.6360
+
+-- 5. 평균 Δ = BA(군) − BA(기준), 같은 시나리오·seed에서 짝지음 (기준: SEL_D는 BASE_D, 나머지 BASE). 칸: 평균 Δ [반복 최소, 최대] Δ>0 반복 비율 | 달라진 지문 (고침/망침) 반복 평균
+        m18·merge_m18_f0.3은 R = 1이라 칸: Δ (프롬프트 단위 paired bootstrap 1,000회 95% 구간, 참고)
+  [SEL − BASE]
+    m18             [P] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    m12             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m9              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m6              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m3              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    mvar            [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    imb             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m2              [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m18_f0.3  [H] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    merge_m9_f0.1   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f0.25       [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m6_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m3_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m1              [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.3   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.5   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f1.0        [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_m6_f0.5     [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    iid             [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+  [RA − BASE]
+    m18             [P] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    m12             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m9              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m6              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m3              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    mvar            [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    imb             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m2              [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m18_f0.3  [H] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    merge_m9_f0.1   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f0.25       [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m6_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m3_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m1              [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.3   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.5   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f1.0        [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_m6_f0.5     [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    iid             [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+  [RB − BASE]
+    m18             [P] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    m12             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m9              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m6              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m3              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    mvar            [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    imb             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m2              [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m18_f0.3  [H] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    merge_m9_f0.1   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f0.25       [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m6_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m3_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m1              [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.3   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.5   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f1.0        [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_m6_f0.5     [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    iid             [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+  [SELP − BASE]
+    m18             [P] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    m12             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m9              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m6              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m3              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    mvar            [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    imb             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m2              [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m18_f0.3  [H] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    merge_m9_f0.1   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f0.25       [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m6_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m3_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m1              [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.3   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.5   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f1.0        [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_m6_f0.5     [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    iid             [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+  [END − BASE]
+    m18             [P] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    m12             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m9              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m6              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m3              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    mvar            [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    imb             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m2              [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m18_f0.3  [H] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    merge_m9_f0.1   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f0.25       [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m6_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m3_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m1              [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.3   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.5   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f1.0        [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_m6_f0.5     [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    iid             [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+  [PUB_a − BASE]
+    m18             [P] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    m12             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m9              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m6              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m3              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    mvar            [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    imb             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m2              [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m18_f0.3  [H] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    merge_m9_f0.1   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f0.25       [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m6_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m3_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m1              [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.3   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.5   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f1.0        [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_m6_f0.5     [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    iid             [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+  [PUB_b − BASE]
+    m18             [P] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    m12             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m9              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m6              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m3              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    mvar            [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    imb             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m2              [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m18_f0.3  [H] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    merge_m9_f0.1   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f0.25       [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m6_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m3_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m1              [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.3   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.5   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f1.0        [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_m6_f0.5     [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    iid             [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+  [SOV4 − BASE]
+    m18             [P] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    m12             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m9              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m6              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m3              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    mvar            [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    imb             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m2              [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m18_f0.3  [H] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    merge_m9_f0.1   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f0.25       [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m6_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m3_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m1              [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.3   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.5   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f1.0        [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_m6_f0.5     [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    iid             [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+  [BASE_D − BASE]
+    m18             [P] -0.0026 (-0.0085, +0.0026) |   85.0 ( 26.0/ 33.0)
+    m12             [P] +0.0001 [-0.0060, +0.0049] 0.55 |   56.8 ( 20.7/ 20.6)
+    m9              [P] +0.0003 [-0.0087, +0.0082] 0.57 |   43.8 ( 15.8/ 15.3)
+    m6              [P] +0.0011 [-0.0097, +0.0154] 0.55 |   28.1 ( 10.9/  9.8)
+    m3              [P] +0.0010 [-0.0111, +0.0230] 0.53 |   13.6 (  5.0/  4.6)
+    mvar            [P] -0.0006 [-0.0054, +0.0044] 0.40 |   47.5 ( 17.1/ 17.9)
+    imb             [P] -0.0011 [-0.0089, +0.0054] 0.28 |   61.6 ( 21.4/ 23.8)
+    m2              [H] +0.0038 [-0.0157, +0.0280] 0.62 |    9.0 (  3.7/  2.6)
+    merge_m18_f0.3  [H] +0.0015 (-0.0041, +0.0067) |   91.0 ( 33.0/ 29.0)
+    merge_m9_f0.1   [H] +0.0008 [-0.0076, +0.0079] 0.53 |   41.8 ( 15.5/ 14.4)
+    dup_f0.25       [H] -0.0019 [-0.0037, +0.0003] 0.05 |   83.8 ( 27.1/ 32.2)
+    merge_m6_f0.3   [H] +0.0011 [-0.0087, +0.0114] 0.55 |   28.0 ( 10.6/  9.8)
+    merge_m3_f0.3   [H] +0.0011 [-0.0158, +0.0197] 0.62 |   14.3 (  5.2/  4.8)
+    m1              [S] +0.0050 [-0.0141, +0.0425] 0.65 |    4.5 (  1.7/  0.9)
+    merge_m9_f0.3   [S] -0.0007 [-0.0063, +0.0059] 0.40 |   43.4 ( 14.8/ 15.8)
+    merge_m9_f0.5   [S] +0.0012 [-0.0062, +0.0074] 0.75 |   41.3 ( 15.6/ 14.1)
+    dup_f1.0        [S] -0.0013 [-0.0047, +0.0018] 0.20 |   82.6 ( 28.7/ 32.1)
+    dup_m6_f0.5     [S] +0.0003 [-0.0099, +0.0113] 0.53 |   27.7 (  9.9/  9.8)
+    iid             [S] +0.0004 [-0.0065, +0.0054] 0.60 |   77.0 ( 28.0/ 27.2)
+  [SEL_D − BASE_D]
+    m18             [P] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    m12             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m9              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m6              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m3              [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    mvar            [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    imb             [P] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m2              [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m18_f0.3  [H] +0.0000 (+0.0000, +0.0000) |    0.0 (  0.0/  0.0)
+    merge_m9_f0.1   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f0.25       [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m6_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m3_f0.3   [H] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    m1              [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.3   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    merge_m9_f0.5   [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_f1.0        [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    dup_m6_f0.5     [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+    iid             [S] +0.0000 [+0.0000, +0.0000] 0.00 |    0.0 (  0.0/  0.0)
+
+-- 5-1. SEL 형제 쌍별 바뀜/고침/망침 (m18·m6·m3 반복 합, (BASE 예측, SEL 예측)이 같은 회사면 형제 쌍): 바뀐 지문 없음
+   합계 바뀜 0, 고침 0, 망침 0
+
+-- 5-2. [m6] SEL이 바꾼 지문 쌍별 (정답, BASE 예측 → SEL 예측) 상위 10개 (반복 40개 합): 없음
+   [m6] 라벨별 recall Δ(SEL − BASE), 반복 평균: gpt-5.5 +0.0000, gpt-5.6-luna +0.0000, gpt-5.6-sol +0.0000, gpt-5.6-terra +0.0000, gpt-6-astra +0.0000, gemini-3.1-pro-preview +0.0000, gemini-3.6-flash +0.0000, gemini-3.7-flash +0.0000, gemini-3.8-flash +0.0000, claude-fable-5 +0.0000, claude-opus-4-6 +0.0000, claude-opus-4-8 +0.0000, claude-opus-5 +0.0000, claude-sonnet-5 +0.0000, qwen3.8-max +0.0000, glm-5.3 +0.0000, glm-5.3-flash +0.0000, kimi-k3 +0.0000
+
+-- 5-2. [m3] SEL이 바꾼 지문 쌍별 (정답, BASE 예측 → SEL 예측) 상위 10개 (반복 40개 합): 없음
+   [m3] 라벨별 recall Δ(SEL − BASE), 반복 평균: gpt-5.5 +0.0000, gpt-5.6-luna +0.0000, gpt-5.6-sol +0.0000, gpt-5.6-terra +0.0000, gpt-6-astra +0.0000, gemini-3.1-pro-preview +0.0000, gemini-3.6-flash +0.0000, gemini-3.7-flash +0.0000, gemini-3.8-flash +0.0000, claude-fable-5 +0.0000, claude-opus-4-6 +0.0000, claude-opus-4-8 +0.0000, claude-opus-5 +0.0000, claude-sonnet-5 +0.0000, qwen3.8-max +0.0000, glm-5.3 +0.0000, glm-5.3-flash +0.0000, kimi-k3 +0.0000
+
+== 6. 그룹 요약 [3.0분]
+  P 6개 ['m18', 'm12', 'm9', 'm6', 'm3', 'mvar'], P 7개 ['m18', 'm12', 'm9', 'm6', 'm3', 'mvar', 'imb'], H ['m2', 'merge_m18_f0.3', 'merge_m9_f0.1', 'dup_f0.25', 'merge_m6_f0.3', 'merge_m3_f0.3']
+  [SEL] H: m2 +0.0000, merge_m18_f0.3 +0.0000, merge_m9_f0.1 +0.0000, dup_f0.25 +0.0000, merge_m6_f0.3 +0.0000, merge_m3_f0.3 +0.0000 | 최솟값 +0.0000
+  [SEL] S(참고): m1 +0.0000, merge_m9_f0.3 +0.0000, merge_m9_f0.5 +0.0000, dup_f1.0 +0.0000, dup_m6_f0.5 +0.0000, iid +0.0000
+  [RA] H: m2 +0.0000, merge_m18_f0.3 +0.0000, merge_m9_f0.1 +0.0000, dup_f0.25 +0.0000, merge_m6_f0.3 +0.0000, merge_m3_f0.3 +0.0000 | 최솟값 +0.0000
+  [RA] S(참고): m1 +0.0000, merge_m9_f0.3 +0.0000, merge_m9_f0.5 +0.0000, dup_f1.0 +0.0000, dup_m6_f0.5 +0.0000, iid +0.0000
+  [RB] H: m2 +0.0000, merge_m18_f0.3 +0.0000, merge_m9_f0.1 +0.0000, dup_f0.25 +0.0000, merge_m6_f0.3 +0.0000, merge_m3_f0.3 +0.0000 | 최솟값 +0.0000
+  [RB] S(참고): m1 +0.0000, merge_m9_f0.3 +0.0000, merge_m9_f0.5 +0.0000, dup_f1.0 +0.0000, dup_m6_f0.5 +0.0000, iid +0.0000
+  [SELP] H: m2 +0.0000, merge_m18_f0.3 +0.0000, merge_m9_f0.1 +0.0000, dup_f0.25 +0.0000, merge_m6_f0.3 +0.0000, merge_m3_f0.3 +0.0000 | 최솟값 +0.0000
+  [SELP] S(참고): m1 +0.0000, merge_m9_f0.3 +0.0000, merge_m9_f0.5 +0.0000, dup_f1.0 +0.0000, dup_m6_f0.5 +0.0000, iid +0.0000
+  [END] H: m2 +0.0000, merge_m18_f0.3 +0.0000, merge_m9_f0.1 +0.0000, dup_f0.25 +0.0000, merge_m6_f0.3 +0.0000, merge_m3_f0.3 +0.0000 | 최솟값 +0.0000
+  [END] S(참고): m1 +0.0000, merge_m9_f0.3 +0.0000, merge_m9_f0.5 +0.0000, dup_f1.0 +0.0000, dup_m6_f0.5 +0.0000, iid +0.0000
+  [PUB_a] H: m2 +0.0000, merge_m18_f0.3 +0.0000, merge_m9_f0.1 +0.0000, dup_f0.25 +0.0000, merge_m6_f0.3 +0.0000, merge_m3_f0.3 +0.0000 | 최솟값 +0.0000
+  [PUB_a] S(참고): m1 +0.0000, merge_m9_f0.3 +0.0000, merge_m9_f0.5 +0.0000, dup_f1.0 +0.0000, dup_m6_f0.5 +0.0000, iid +0.0000
+  [PUB_b] H: m2 +0.0000, merge_m18_f0.3 +0.0000, merge_m9_f0.1 +0.0000, dup_f0.25 +0.0000, merge_m6_f0.3 +0.0000, merge_m3_f0.3 +0.0000 | 최솟값 +0.0000
+  [PUB_b] S(참고): m1 +0.0000, merge_m9_f0.3 +0.0000, merge_m9_f0.5 +0.0000, dup_f1.0 +0.0000, dup_m6_f0.5 +0.0000, iid +0.0000
+  [SOV4] H: m2 +0.0000, merge_m18_f0.3 +0.0000, merge_m9_f0.1 +0.0000, dup_f0.25 +0.0000, merge_m6_f0.3 +0.0000, merge_m3_f0.3 +0.0000 | 최솟값 +0.0000
+  [SOV4] S(참고): m1 +0.0000, merge_m9_f0.3 +0.0000, merge_m9_f0.5 +0.0000, dup_f1.0 +0.0000, dup_m6_f0.5 +0.0000, iid +0.0000
+  [BASE_D] H: m2 +0.0038, merge_m18_f0.3 +0.0015, merge_m9_f0.1 +0.0008, dup_f0.25 -0.0019, merge_m6_f0.3 +0.0011, merge_m3_f0.3 +0.0011 | 최솟값 -0.0019
+  [BASE_D] S(참고): m1 +0.0050, merge_m9_f0.3 -0.0007, merge_m9_f0.5 +0.0012, dup_f1.0 -0.0013, dup_m6_f0.5 +0.0003, iid +0.0004
+  [SEL_D] H: m2 +0.0000, merge_m18_f0.3 +0.0000, merge_m9_f0.1 +0.0000, dup_f0.25 +0.0000, merge_m6_f0.3 +0.0000, merge_m3_f0.3 +0.0000 | 최솟값 +0.0000
+  [SEL_D] S(참고): m1 +0.0000, merge_m9_f0.3 +0.0000, merge_m9_f0.5 +0.0000, dup_f1.0 +0.0000, dup_m6_f0.5 +0.0000, iid +0.0000
+  가중 BA 확인: m12 seed 2 PUB_b 반복 592: 가중 0.6634963166 = 이어 붙임 0.6634963166
+  가중 BA 확인: m12 seed 11 BASE_D 반복 220: 가중 0.6424800143 = 이어 붙임 0.6424800143
+  가중 BA 확인: m9 seed 20 RA 반복 333: 가중 0.6908289650 = 이어 붙임 0.6908289650
+  [SEL − BASE] P 6개 Δ̄ +0.0000 (+0.000000), bootstrap P(Δ̄ > 0) 0.000, 2.5 / 97.5 백분위수 +0.0000 / +0.0000 | P 7개 평균 Δ: m18 +0.0000, m12 +0.0000, m9 +0.0000, m6 +0.0000, m3 +0.0000, mvar +0.0000, imb +0.0000 (최솟값 +0.0000, m18) | H 6개 최솟값 +0.0000 (m2)
+  [RA − BASE] P 6개 Δ̄ +0.0000 (+0.000000), bootstrap P(Δ̄ > 0) 0.000, 2.5 / 97.5 백분위수 +0.0000 / +0.0000 | P 7개 평균 Δ: m18 +0.0000, m12 +0.0000, m9 +0.0000, m6 +0.0000, m3 +0.0000, mvar +0.0000, imb +0.0000 (최솟값 +0.0000, m18) | H 6개 최솟값 +0.0000 (m2)
+  [RB − BASE] P 6개 Δ̄ +0.0000 (+0.000000), bootstrap P(Δ̄ > 0) 0.000, 2.5 / 97.5 백분위수 +0.0000 / +0.0000 | P 7개 평균 Δ: m18 +0.0000, m12 +0.0000, m9 +0.0000, m6 +0.0000, m3 +0.0000, mvar +0.0000, imb +0.0000 (최솟값 +0.0000, m18) | H 6개 최솟값 +0.0000 (m2)
+  [SELP − BASE] P 6개 Δ̄ +0.0000 (+0.000000), bootstrap P(Δ̄ > 0) 0.000, 2.5 / 97.5 백분위수 +0.0000 / +0.0000 | P 7개 평균 Δ: m18 +0.0000, m12 +0.0000, m9 +0.0000, m6 +0.0000, m3 +0.0000, mvar +0.0000, imb +0.0000 (최솟값 +0.0000, m18) | H 6개 최솟값 +0.0000 (m2)
+  [END − BASE] P 6개 Δ̄ +0.0000 (+0.000000), bootstrap P(Δ̄ > 0) 0.000, 2.5 / 97.5 백분위수 +0.0000 / +0.0000 | P 7개 평균 Δ: m18 +0.0000, m12 +0.0000, m9 +0.0000, m6 +0.0000, m3 +0.0000, mvar +0.0000, imb +0.0000 (최솟값 +0.0000, m18) | H 6개 최솟값 +0.0000 (m2)
+  [PUB_a − BASE] P 6개 Δ̄ +0.0000 (+0.000000), bootstrap P(Δ̄ > 0) 0.000, 2.5 / 97.5 백분위수 +0.0000 / +0.0000 | P 7개 평균 Δ: m18 +0.0000, m12 +0.0000, m9 +0.0000, m6 +0.0000, m3 +0.0000, mvar +0.0000, imb +0.0000 (최솟값 +0.0000, m18) | H 6개 최솟값 +0.0000 (m2)
+  [PUB_b − BASE] P 6개 Δ̄ +0.0000 (+0.000000), bootstrap P(Δ̄ > 0) 0.000, 2.5 / 97.5 백분위수 +0.0000 / +0.0000 | P 7개 평균 Δ: m18 +0.0000, m12 +0.0000, m9 +0.0000, m6 +0.0000, m3 +0.0000, mvar +0.0000, imb +0.0000 (최솟값 +0.0000, m18) | H 6개 최솟값 +0.0000 (m2)
+  [SOV4 − BASE] P 6개 Δ̄ +0.0000 (+0.000000), bootstrap P(Δ̄ > 0) 0.000, 2.5 / 97.5 백분위수 +0.0000 / +0.0000 | P 7개 평균 Δ: m18 +0.0000, m12 +0.0000, m9 +0.0000, m6 +0.0000, m3 +0.0000, mvar +0.0000, imb +0.0000 (최솟값 +0.0000, m18) | H 6개 최솟값 +0.0000 (m2)
+  [BASE_D − BASE] P 6개 Δ̄ -0.0001 (-0.000118), bootstrap P(Δ̄ > 0) 0.460, 2.5 / 97.5 백분위수 -0.0048 / +0.0042 | P 7개 평균 Δ: m18 -0.0026, m12 +0.0001, m9 +0.0003, m6 +0.0011, m3 +0.0010, mvar -0.0006, imb -0.0011 (최솟값 -0.0026, m18) | H 6개 최솟값 -0.0019 (dup_f0.25)
+  [SEL_D − BASE_D] P 6개 Δ̄ +0.0000 (+0.000000), bootstrap P(Δ̄ > 0) 0.000, 2.5 / 97.5 백분위수 +0.0000 / +0.0000 | P 7개 평균 Δ: m18 +0.0000, m12 +0.0000, m9 +0.0000, m6 +0.0000, m3 +0.0000, mvar +0.0000, imb +0.0000 (최솟값 +0.0000, m18) | H 6개 최솟값 +0.0000 (m2)
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/selftest/sim_res.json
+
+### H42 시뮬레이션 끝 [3.2분]
+== 0. 입력 [0.0분]
+  OOF 2699행, 라벨 18개, 프롬프트 150개 | 특징 52개 | 후보 211개 | 군 ['BASE', 'SEL', 'RA', 'RB', 'SELP', 'END', 'PUB_a', 'PUB_b', 'SOV4', 'BASE_D', 'SEL_D'] | 모델 M_f 5, M_(f,g) 20, M_full 1 [0.1분]
+
+== 1. 재현 점검 (design 6장) [0.1분]
+  R1 v11 M1 / 게이트 뒤 / SK: 0.6342 / 0.6420 / 0.6446 (기대 0.6342 / 0.642 / 0.6446 ± 0.0005) -> 맞음
+  R1d D4P(GC4) 게이트 뒤 / SK: 0.6457 / 0.6468, Δ_SK(D4P − V11) +0.0022 P 0.807 4/5 (기대 0.6457 / 0.6468, +0.0022 P 0.807 4/5; ± 0.0005, P ± 0.01) -> 맞음
+  R5a 1.2 표 옮김 (노트북 코드에서 다시 뽑음): 셀 9 md5 앞 8자리 942063f7 같음; pngy_residual.py 본문 = 셀 9 본문(바이트) 같음; 표지 22개 (1.2 표) 같음; 기능어 20개 (1.2 표) 같음; 단어 정규식 같음; 특징 수 52 (= 모양 10 + 표지 22 + 기능어 20) 같음; LR 상수 {'C': 0.03, 'max_iter': 500, 'class_weight': 'balanced', 'random_state': 166} 같음; refine 근소 문턱 [('0.65', '0.65')] 같음; refine 기본 세기 0.10 같음; 회사 접두어 ("claude", "gpt", "gemini", "glm") 같음; 셀 33 SO k·clip (0.55, -3.0, 3.0) 같음; 셀 33 문턱 .8 같음; 셀 33 SO 회사 ('claude', 'gpt', 'gemini') 같음 -> 같음
+  P0-0 공개 노트북 26개 중 %%writefile pngy_residual 셀이 있는 노트북 21개:
+  | 노트북 | 셀 | md5 앞 8자리 |
+  | alexchilton__name-that-llm-0-730-what-moved-the-board | 16 | 942063f7 (기준) |
+  | areebbb__0-730-the-model-lineup | 7 | 942063f7 (기준) |
+  | dennis6886__glm-user-prefix-guarded-fable-return | 7 | 3bf631db |
+  | dhananjayk2609__name-that-llm-style-fingerprints-llm-ensemble | 25 | 942063f7 (기준) |
+  | flexonafft__ntl-kiro-reproduction-residual-after-glm | 7 | 942063f7 (기준) |
+  | flexonafft__ntl-when-the-ensemble-disagrees | 8 | 942063f7 (기준) |
+  | goodpjw2008__name-that-llm-paired-lb-ablations-lb-0-730 | 14 | 942063f7 (기준) |
+  | hcluo8888__ntl-0730-ramp-agreement | 9 | 942063f7 (기준) |
+  | jnliang__ntl-v90-locked-v1-warm-soup | 49 | 942063f7 (기준) |
+  | jnliang__ntl-v94a-v90-quat4d | 49 | 942063f7 (기준) |
+  | kchuang__ntl-h254-ramp20 | 9 | 942063f7 (기준) |
+  | kozykappa__0-730-glm-queue-ramp-curly-free-glm-queue | 7 | 942063f7 (기준) |
+  | lightningv08__0-730-qwen3-8-27b-pb115-54-feature-glm-vote | 9 | 942063f7 (기준) |
+  | mathleteutd__name-that-llm-glm-queue-ramp-from-alpha-0-50 | 9 | 942063f7 (기준) |
+  | mizeroluckygall__name-that-llm-glm-queue-ramp-sibling-residuals | 6 | 942063f7 (기준) |
+  | mugundhany__ntl-fork-mt0730-ramp50 | 9 | 942063f7 (기준) |
+  | mzishran__name-that-llm-when-token-scores-change-the-call | 9 | 942063f7 (기준) |
+  | ozertuu__0-689-dual-svc-residual-refinement-apex | 5 | 78df8d32 |
+  | ozertuu__0-730-residual-sibling-gating-pb115-hybrid | 5 | 9ffae40c |
+  | pengyipeng1__0-687-it-actually-works | 1 | 95aef97e |
+  | star231__ntl-730-mirror | 9 | 942063f7 (기준) |
+  판별 수: 942063f7 17개, 3bf631db 1개, 78df8d32 1개, 9ffae40c 1개, 95aef97e 1개
+  diff 3bf631db (dennis6886__glm-user-prefix-guarded-fable-return 셀 7) vs 942063f7: 더한 줄 258, 뺀 줄 1, 기준 줄 78/79개가 그대로 있음 | 새 최상위 이름 ['posterior_guard', 'invariant_masks', 'log_scores', 'calibrated_prediction', 'external_adjustment', 'WORD', 'CUES', 'PUNCT', 'STARTS', 'style_features', 'masked_text', 'phrase_features', 'CHANNELS', 'expert_scores', 'panel_vote', 'only_flash_pair', 'flash_37_to_38', '_PANEL_B64', '_load_panel', 'apply_release'] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      + """Mass-Preserving Intra-Family Sibling Log-Ratio Refinement (Stylometry).
+      + 
+      + Extracts a dense structural, punctuation, and function-word stylistic vector
+      + and fits regularized family-level logistic heads (`claude`, `gpt`, `gemini`,
+      + `glm`). Applies confidence-gated probability residual adjustments strictly
+      + within sibling families without altering cross-family mass."""
+      + 
+      + 
+  diff 78df8d32 (ozertuu__0-689-dual-svc-residual-refinement-apex 셀 5) vs 942063f7: 더한 줄 6, 뺀 줄 1, 기준 줄 78/79개가 그대로 있음 | 새 최상위 이름 [] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      + """Mass-Preserving Intra-Family Sibling Log-Ratio Refinement (Stylometry).
+      + 
+      + Extracts a dense structural, punctuation, and function-word stylistic vector
+      + and fits regularized family-level logistic heads (`claude`, `gpt`, `gemini`,
+      + `glm`). Applies confidence-gated probability residual adjustments strictly
+      + within sibling families without altering cross-family mass."""
+  diff 9ffae40c (ozertuu__0-730-residual-sibling-gating-pb115-hybrid 셀 5) vs 942063f7: 더한 줄 6, 뺀 줄 2, 기준 줄 78/79개가 그대로 있음 | 새 최상위 이름 [] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      - 
+      + """Mass-Preserving Intra-Family Sibling Log-Ratio Refinement (Stylometry).
+      + 
+      + Extracts a dense structural, punctuation, and function-word stylistic vector
+      + and fits regularized family-level logistic heads (`claude`, `gpt`, `gemini`,
+      + `glm`). Applies confidence-gated probability residual adjustments strictly
+      + within sibling families without altering cross-family mass."""
+  diff 95aef97e (pengyipeng1__0-687-it-actually-works 셀 1) vs 942063f7: 더한 줄 55, 뺀 줄 20, 기준 줄 60/79개가 그대로 있음 | 새 최상위 이름 ['KINDS'] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      - MARKERS = (",", ".", ";", ":", "!", "?", "—", "–", "’", "“", "”",
+      -            "'", '"', "(", ")", "[", "]", "*", "", "**", " - ", "  ")
+      - WORDS = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)?")
+      - def features(texts):
+      -             value = str(value)
+      -     return np.asarray(rows, dtype=np.float64)
+      - def refine(log_probability, evidence, families, strength=0.10):
+      + """Small row-local, mass-preserving authorship refinements; no model downloads."""
+      + 
+      + from sklearn.naive_bayes import BernoulliNB
+      + MARKERS = (",", ".", ";", ":", "!", "?", "\u2014", "\u2013", "\u2019", "\u201c", "\u201d",
+      +            "'", '"', "(", ")", "[", "]", "*", "`", "\n", "\n\n", "##", "```", "**", " - ", "  ")
+      + WORDS = re.compile(r"[A-Za-z]+(?:['\u2019][A-Za-z]+)?")
+      + KINDS = ("official_style", "external_style", "typography_bayes")
+      + 
+  R5b 공개 Residual(sorted labels).fit(train 전체).predict_log_probability(G) vs h42lib RES(s 0.10, 네 회사, M_full): max|z′ 차이| 0 (기준 ≤ 1e-9), argmax 다른 지문 0 | RES로 argmax가 바뀐 지문 25 -> 맞음
+  R5c 셀 33 SO 블록 참조(refined_preds) vs h42lib SO(k 0.55, claude·gpt·gemini, δ = log q) 뒤 argmax: 다른 지문 0 (기준 0) | 참조 keep 1033행(win = other 포함), 답이 바뀐 지문 109, h42lib keep(other ≠ win) 109 -> 맞음
+  R2 (SK 경로) 모든 c = ZERO, PUB·SOV4 ZERO: 군별 기준(BASE 또는 BASE_D)과 다른 지문 {'BASE': 0, 'SEL': 0, 'RA': 0, 'RB': 0, 'SELP': 0, 'END': 0, 'PUB_a': 0, 'PUB_b': 0, 'SOV4': 0, 'BASE_D': 0, 'SEL_D': 0} | max|lp′ − lp| BASE 0, SEL 0, RA 0, RB 0, SELP 0, END 0, PUB_a 0, PUB_b 0, SOV4 0, BASE_D 0, SEL_D 0 | RES s 0 (네 회사) 0, RES 켠 회사 없음 (s 0.3) 0, SO k 0 (네 회사) 0, SO 켠 회사 없음 (k 0.55) 0, 단계 s 0·SO 없음 0, 단계 켠 회사 없음 0 (기준 0개, ≤ 1e-12) -> 맞음
+  R6 질량 보존 (후보 211개 × G·Sinkhorn(G), PUB_a·PUB_b·SOV4 × Sinkhorn(G), q_oof): 회사별 logsumexp 차이 최대 1.78e-15, qwen·kimi 열 차이 최대 0 (기준 ≤ 1e-9) -> 맞음
+  R4b 학습 행과 적용 행 prompt_id 교집합 (M_f 5개, M_(f,g) 20개 = 25개): 최대 0 (기준 0) -> 맞음
+  nested 선택 (게이트 위치, G) [0.2분]
+  선택 끝 [0.5분]: SEL c_f B s0.3 k0.3 [glm] / A s0.1 [gem] / B s0.1 k0.55 [glm] / B s0 k0.3 [cla] / A s0.1 [gem+cla]
+  R4 누수 (fold f의 y를 섞음, seed 100 + f): f0: 섞인 행 502, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f1: 섞인 행 514, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f2: 섞인 행 506, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f3: 섞인 행 514, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f4: 섞인 행 511, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0 -> 맞음
+  재현 점검 요약: R1 참, R1d 참, R2(SK) 참, R4 참, R4b 참, R5a 참, R5b 참, R5c 참, R6 참
+
+== 2. 잔차 모델 단독 (design 5.2, 판정 안 함) [0.7분]
+  회사 안 정확도 (정답이 회사 F인 행에서 F 열 argmax가 맞는 비율):
+  | 회사 | 행 수 | q_oof (H42 문체 52개 LR, fold 밖) | G (게이트 뒤) | BL (블렌드) | SK | v12-H11 문체 27개 LR | v12-H11 게이트 | (참고) q M_full 학습 행 그대로 |
+  | gpt | 750 | 0.380 | 0.707 | 0.683 | 0.707 | 0.385 | 0.705 | 0.467 |
+  | gemini | 600 | 0.432 | 0.700 | 0.700 | 0.702 | 0.447 | 0.700 | 0.487 |
+  | claude | 749 | 0.398 | 0.782 | 0.770 | 0.790 | 0.453 | 0.784 | 0.485 |
+  | glm | 300 | 0.540 | 0.587 | 0.603 | 0.590 | 0.580 | 0.587 | 0.643 |
+  형제 쌍 AUC (정답이 A 또는 B인 행, 점수 log q_A − log q_B, 양성 = A; G는 G_A − G_B):
+    gemini-3.7-flash · gemini-3.8-flash: 행 300 | q 0.569 | G 0.691 | SK 0.691
+    glm-5.3 · glm-5.3-flash: 행 300 | q 0.541 | G 0.628 | SK 0.628
+    gpt-5.6-luna · gpt-5.6-sol: 행 300 | q 0.619 | G 0.870 | SK 0.870
+    gemini-3.6-flash · gemini-3.7-flash: 행 300 | q 0.615 | G 0.904 | SK 0.904
+    gpt-5.6-sol · gpt-5.6-terra: 행 300 | q 0.596 | G 0.875 | SK 0.875
+  오답 겹침: SK 오답 959행 중 회사 안 오답(예측·정답 같은 회사) 566행, 그중 q 회사 안 argmax = 정답 127행 (0.224) | 회사별 gpt 199행 중 36, gemini 178행 중 41, claude 119행 중 22, glm 70행 중 28
+  건드리는 행 (s 0.10, 네 회사, q_oof, G 위, Sinkhorn 전): 어느 회사든 g > 0인 행 1.0000, 1순위 회사에서 g > 0인 행 1442 (0.5343) | 회사 안 argmax가 바뀐 행 (어느 회사든) 392, 1순위 회사 안 argmax가 바뀐 행 22, 18라벨 argmax가 바뀐 행 26 | g 평균(회사 평균) 0.0615
+
+== 3. nested 선택 (design 3.4): BA_in(c) = 안쪽 4 fold(fold g 행 M_(f,g), fold f 행 M_f) 단계 → Sinkhorn(2,699행) 이어 붙인 BA, Δ_in = BA_in(c) − BA_in(ZERO) [0.7분]
+  END 위치 선택 끝 [0.8분]
+  GC4 위 선택 끝 [1.1분]
+  [게이트 위치 (G)] fold별 상위 10 (Δ_in 큰 순, 동률이면 순서 앞) + ZERO, 공개 값(A s0.1 네 회사), 공개 값 + SO 0.55(B s0.1 k0.55 네 회사):
+    f0 ZERO BA_in 0.6483 | 공개 -0.0009 | 공개+SO -0.0120 | 상위: B s0.3 k0.3 [glm] +0.0009; A s0.05 [gem] +0.0005; A s0.05 [gem+cla] +0.0005; A s0.05 [gem+glm] +0.0005; A s0.05 [gem+cla+glm] +0.0005; A s0.1 [gem] +0.0005; B s0 k0.3 [glm] +0.0005; B s0.3 k0.55 [glm] +0.0005; ZERO +0.0000; A s0.05 [cla] +0.0000
+    f1 ZERO BA_in 0.6414 | 공개 -0.0042 | 공개+SO -0.0148 | 상위: A s0.1 [gem] +0.0005; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] -0.0005; A s0.05 [gem+cla] -0.0005; A s0.1 [gpt+gem] -0.0005; A s0.2 [gem] -0.0005; A s0.1 [gpt] -0.0009; A s0.1 [gem+cla] -0.0009; B s0.1 k0.3 [glm] -0.0009
+    f2 ZERO BA_in 0.6391 | 공개 -0.0009 | 공개+SO -0.0097 | 상위: B s0.1 k0.55 [glm] +0.0019; B s0 k0.55 [glm] +0.0014; A s0.3 [gpt] +0.0009; B s0 k0.3 [cla+glm] +0.0009; A s0.5 [glm] +0.0005; B s0 k0.3 [cla] +0.0005; B s0 k0.3 [glm] +0.0005; B s0.1 k0.3 [glm] +0.0005; B s0.1 k0.55 [gpt+glm] +0.0005; B s0.1 k1 [glm] +0.0005
+    f3 ZERO BA_in 0.6495 | 공개 -0.0019 | 공개+SO -0.0144 | 상위: B s0 k0.3 [cla] +0.0009; ZERO +0.0000; A s0.1 [gem] +0.0000; A s0.1 [glm] -0.0000; A s0.1 [gem+glm] -0.0000; B s0 k0.3 [gem+cla] +0.0000; B s0 k0.3 [cla+glm] -0.0000; A s0.05 [gem] -0.0005; A s0.05 [cla] -0.0005; A s0.05 [glm] -0.0005
+    f4 ZERO BA_in 0.6446 | 공개 -0.0005 | 공개+SO -0.0158 | 상위: A s0.1 [gem+cla] +0.0009; A s0.1 [gpt+gem+cla] +0.0009; A s0.1 [gem] +0.0005; A s0.1 [cla] +0.0005; A s0.1 [gpt+gem] +0.0005; A s0.1 [gpt+cla] +0.0005; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [glm] +0.0000
+    전체 OOF (행마다 M_fold) ZERO 0.6446 | 공개 -0.0019 | 공개+SO -0.0126 | 상위: B s0 k0.3 [glm] +0.0004; B s0.1 k0.55 [glm] +0.0004; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [gem+cla] +0.0000; A s0.1 [gpt] +0.0000; A s0.1 [cla] +0.0000; A s0.1 [gpt+cla] +0.0000; B s0 k0.55 [glm] +0.0000
+    Δ_in > 0 후보 수 fold별: [8, 1, 10, 1, 6]
+  [END 위치 (Sinkhorn(G) 뒤)] fold별 상위 10 (Δ_in 큰 순, 동률이면 순서 앞) + ZERO, 공개 값(A s0.1 네 회사), 공개 값 + SO 0.55(B s0.1 k0.55 네 회사):
+    f0 ZERO BA_in 0.6483 | 공개 -0.0014 | 공개+SO -0.0139 | 상위: B s0.1 k0.55 [glm] +0.0009; A s0.1 [gem] +0.0005; A s0.2 [glm] +0.0005; B s0.3 k0.3 [glm] +0.0005; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [glm] -0.0000; A s0.05 [gem+cla] +0.0000; A s0.05 [gem+glm] -0.0000
+    f1 ZERO BA_in 0.6414 | 공개 -0.0046 | 공개+SO -0.0181 | 상위: ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [gem+cla] +0.0000; A s0.1 [gem] +0.0000; A s0.1 [gpt] -0.0009; A s0.1 [gpt+gem] -0.0009; A s0.2 [gem] -0.0009; A s0.05 [gpt] -0.0014; A s0.05 [glm] -0.0014
+    f2 ZERO BA_in 0.6391 | 공개 -0.0014 | 공개+SO -0.0144 | 상위: B s0 k0.55 [glm] +0.0014; A s0.5 [glm] +0.0009; B s0.1 k0.55 [glm] +0.0009; B s0.3 k0.3 [glm] +0.0009; B s0 k1 [glm] +0.0005; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [gem+cla] +0.0000; A s0.1 [gpt] +0.0000
+    f3 ZERO BA_in 0.6495 | 공개 -0.0019 | 공개+SO -0.0157 | 상위: ZERO +0.0000; A s0.05 [cla] +0.0000; A s0.1 [gem] +0.0000; A s0.1 [glm] -0.0000; A s0.1 [gem+glm] -0.0000; A s0.05 [gem] -0.0005; A s0.05 [glm] -0.0005; A s0.05 [gem+cla] -0.0005; A s0.05 [cla+glm] -0.0005; A s0.3 [cla] -0.0005
+    f4 ZERO BA_in 0.6446 | 공개 -0.0014 | 공개+SO -0.0171 | 상위: A s0.1 [gem+cla] +0.0009; A s0.1 [gem] +0.0005; A s0.1 [cla] +0.0005; A s0.1 [gpt+gem+cla] +0.0005; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [glm] +0.0000; A s0.05 [gem+cla] +0.0000; A s0.05 [gem+glm] +0.0000
+    전체 OOF (행마다 M_fold) ZERO 0.6446 | 공개 -0.0030 | 공개+SO -0.0156 | 상위: B s0 k0.55 [glm] +0.0004; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [gem+cla] +0.0000; A s0.1 [cla] +0.0000; B s0.1 k0.55 [glm] +0.0000; A s0.05 [gpt] -0.0004; A s0.05 [gpt+gem] -0.0004; A s0.05 [gpt+cla] -0.0004
+    Δ_in > 0 후보 수 fold별: [4, 0, 5, 0, 4]
+  [D4P 위 (GC4)] fold별 상위 10 (Δ_in 큰 순, 동률이면 순서 앞) + ZERO, 공개 값(A s0.1 네 회사), 공개 값 + SO 0.55(B s0.1 k0.55 네 회사):
+    f0 ZERO BA_in 0.6506 | 공개 -0.0028 | 공개+SO -0.0167 | 상위: A s0.05 [gem] +0.0005; A s0.05 [gem+cla] +0.0005; A s0.05 [gem+glm] +0.0005; ZERO +0.0000; A s0.05 [cla] +0.0000; A s0.05 [glm] +0.0000; A s0.05 [gem+cla+glm] -0.0000; A s0.1 [glm] +0.0000; A s0.05 [gpt+gem] -0.0005; A s0.05 [cla+glm] -0.0005
+    f1 ZERO BA_in 0.6437 | 공개 -0.0023 | 공개+SO -0.0153 | 상위: A s0.05 [gem+cla] +0.0009; A s0.05 [gem+glm] +0.0009; A s0.05 [gem+cla+glm] +0.0009; A s0.05 [gem] +0.0005; A s0.05 [cla] +0.0005; A s0.05 [glm] +0.0005; A s0.05 [cla+glm] +0.0005; ZERO +0.0000; A s0.1 [glm] +0.0000; A s0.05 [gpt+gem+cla] -0.0005
+    f2 ZERO BA_in 0.6418 | 공개 -0.0014 | 공개+SO -0.0144 | 상위: A s0.05 [cla+glm] +0.0014; A s0.05 [cla] +0.0009; A s0.05 [gpt+cla+glm] +0.0009; A s0.05 [gem+cla+glm] +0.0009; A s0.1 [cla] +0.0009; A s0.1 [gpt+cla] +0.0009; A s0.3 [gpt] +0.0009; A s0.05 [glm] +0.0005; A s0.05 [gpt+cla] +0.0005; A s0.05 [gem+cla] +0.0005
+    f3 ZERO BA_in 0.6519 | 공개 -0.0005 | 공개+SO -0.0153 | 상위: A s0.1 [gem+glm] +0.0014; A s0.05 [gem+cla] +0.0009; A s0.05 [gem+glm] +0.0009; A s0.05 [gem+cla+glm] +0.0009; A s0.1 [glm] +0.0009; A s0.05 [gem] +0.0005; A s0.05 [cla] +0.0005; A s0.05 [glm] +0.0005; A s0.05 [cla+glm] +0.0005; A s0.1 [gem] +0.0005
+    f4 ZERO BA_in 0.6460 | 공개 -0.0009 | 공개+SO -0.0139 | 상위: A s0.1 [cla] +0.0005; A s0.1 [gpt+cla] +0.0005; A s0.1 [gem+cla] +0.0005; A s0.1 [gpt+gem+cla] +0.0005; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [gem+cla] +0.0000; A s0.1 [gpt] +0.0000; A s0.1 [gem] +0.0000
+    전체 OOF (행마다 M_fold) ZERO 0.6468 | 공개 -0.0015 | 공개+SO -0.0163 | 상위: A s0.05 [cla] +0.0004; A s0.05 [gem+cla] +0.0004; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [glm] +0.0000; A s0.05 [gem+glm] +0.0000; A s0.05 [cla+glm] +0.0000; A s0.05 [gem+cla+glm] +0.0000; A s0.1 [gpt] +0.0000; A s0.1 [gem] +0.0000
+    Δ_in > 0 후보 수 fold별: [3, 7, 12, 14, 4]
+  SEL   c_f: f0 B s0.3 k0.3 [glm] / f1 A s0.1 [gem] / f2 B s0.1 k0.55 [glm] / f3 B s0 k0.3 [cla] / f4 A s0.1 [gem+cla]
+  RA    c_f: f0 A s0.05 [gem] / f1 A s0.1 [gem] / f2 A s0.3 [gpt] / f3 ZERO / f4 A s0.1 [gem+cla]
+  RB    c_f: f0 B s0.3 k0.3 [glm] / f1 ZERO / f2 B s0.1 k0.55 [glm] / f3 B s0 k0.3 [cla] / f4 ZERO
+  END   c_f: f0 B s0.1 k0.55 [glm] / f1 ZERO / f2 B s0 k0.55 [glm] / f3 ZERO / f4 A s0.1 [gem+cla]
+  SEL_D c_f: f0 A s0.05 [gem] / f1 A s0.05 [gem+cla] / f2 A s0.05 [cla+glm] / f3 A s0.1 [gem+glm] / f4 A s0.1 [cla]
+  c_full (5 fold OOF 전체, 행마다 M_fold, 게이트 위치, SEL 규칙): B s0 k0.3 [glm] (Δ +0.0004) | 참고 END B s0 k0.55 [glm], D4P 위 A s0.05 [cla]
+  SELP (3.5, SEL c_f에서 시작, 안쪽 탐욕 제거) [1.1분]
+    f0 (B s0.3 k0.3 [glm]): 끈 쌍 0개 없음 | BA_in(E 27) 0.6497 → 0.6497
+    f1 (A s0.1 [gem]): 끈 쌍 0개 없음 | BA_in(E 27) 0.6418 → 0.6418
+    f2 (B s0.1 k0.55 [glm]): 끈 쌍 0개 없음 | BA_in(E 27) 0.6409 → 0.6409
+    f3 (B s0 k0.3 [cla]): 끈 쌍 0개 없음 | BA_in(E 27) 0.6505 → 0.6505
+    f4 (A s0.1 [gem+cla]): 끈 쌍 0개 없음 | BA_in(E 27) 0.6455 → 0.6455
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/sel.json
+
+== 4. SK 표 (design 5.3): 묶음 없음, 2,699행. Δ = 군 − 기준(SEL_D는 BASE_D, 나머지 BASE), 프롬프트 150개 paired bootstrap 1,000회 seed 0 [1.1분]
+  | 군 | 기준 | SK BA | Δ [95%] | P(Δ>0) | fold별 Δ | Δ>0 fold | 바뀜 / 고침 / 망침 |
+  | BASE | — | 0.6446 | — | — | — | — | — |
+  | SEL | BASE | 0.6420 | -0.0026 (-0.002593) [-0.0056, -0.0004] | 0.012 | -0.0019 / +0.0000 / -0.0037 / -0.0056 / -0.0019 | 0/5 | 20 / 3 / 10 |
+  | RA | BASE | 0.6435 | -0.0011 (-0.001111) [-0.0022, +0.0000] | 0.000 | -0.0019 / +0.0000 / -0.0019 / +0.0000 / -0.0019 | 0/5 | 8 / 0 / 3 |
+  | RB | BASE | 0.6427 | -0.0019 (-0.001852) [-0.0048, +0.0007] | 0.064 | -0.0019 / +0.0019 / -0.0037 / -0.0056 / +0.0000 | 1/5 | 18 / 4 / 9 |
+  | SELP | BASE | 0.6420 | -0.0026 (-0.002593) [-0.0056, -0.0004] | 0.012 | -0.0019 / +0.0000 / -0.0037 / -0.0056 / -0.0019 | 0/5 | 18 / 3 / 10 |
+  | END | BASE | 0.6435 | -0.0011 (-0.001111) [-0.0033, +0.0011] | 0.119 | -0.0019 / +0.0000 / -0.0019 / +0.0000 / -0.0019 | 0/5 | 16 / 4 / 7 |
+  | PUB_a | BASE | 0.6416 | -0.0030 (-0.002963) [-0.0059, -0.0004] | 0.006 | -0.0019 / +0.0019 / -0.0037 / -0.0074 / -0.0037 | 1/5 | 27 / 3 / 11 |
+  | PUB_b | BASE | 0.6279 | -0.0167 (-0.016682) [-0.0245, -0.0093] | 0.000 | -0.0204 / -0.0241 / -0.0111 / -0.0149 / -0.0130 | 0/5 | 159 / 32 / 77 |
+  | SOV4 | BASE | 0.6375 | -0.0070 (-0.007042) [-0.0144, +0.0000] | 0.024 | -0.0074 / +0.0000 / -0.0037 / -0.0056 / -0.0185 | 0/5 | 135 / 39 / 58 |
+  | BASE_D | BASE | 0.6468 | +0.0022 (+0.002220) [-0.0030, +0.0071] | 0.807 | +0.0019 / +0.0019 / +0.0000 / +0.0019 / +0.0056 | 4/5 | 86 / 29 / 23 |
+  | SEL_D | BASE_D | 0.6472 | +0.0004 (+0.000370) [-0.0011, +0.0019] | 0.589 | +0.0019 / +0.0000 / +0.0000 / -0.0019 / +0.0019 | 2/5 | 8 / 3 / 2 |
+  (참고) BASE_D − BASE: +0.0022 (+0.002220) [-0.0030, +0.0071] P(Δ>0) 0.807 | fold별 +0.0019 / +0.0019 / +0.0000 / +0.0019 / +0.0056 | Δ>0 fold 4/5 | 바뀜 86, 고침 29 / 망침 23
+  [SEL − BASE] -0.0026 (-0.002593) [-0.0056, -0.0004] P(Δ>0) 0.012 | fold별 -0.0019 / +0.0000 / -0.0037 / -0.0056 / -0.0019 | Δ>0 fold 0/5 | 바뀜 20, 고침 3 / 망침 10
+  [SEL_D − BASE_D] +0.0004 (+0.000370) [-0.0011, +0.0019] P(Δ>0) 0.589 | fold별 +0.0019 / +0.0000 / +0.0000 / -0.0019 / +0.0019 | Δ>0 fold 2/5 | 바뀜 8, 고침 3 / 망침 2
+  R6 (군별, 단계 전 vs 뒤 모든 행): SEL 8.88e-16/0, RA 8.88e-16/0, RB 8.88e-16/0, SELP 8.88e-16/0, END 8.88e-16/0, PUB_a 1.78e-15/0, PUB_b 1.78e-15/0, SOV4 2.22e-16/0, SEL_D 1.78e-15/0 (회사 logsumexp/qwen·kimi, 기준 ≤ 1e-9) -> 맞음
+  형제 쌍별 바뀜/고침/망침 (바뀐 행을 (기준 예측, 군 예측) 쌍으로; 같은 회사면 형제 쌍, 아니면 회사 밖). 0이 아닌 쌍만:
+    [SEL] gemini-3.7-flash·gemini-3.8-flash 1/0/1; claude-fable-5·claude-opus-4-8 1/0/1; claude-opus-4-8·claude-opus-5 1/0/0; claude-opus-4-8·claude-sonnet-5 2/0/1; claude-opus-5·claude-sonnet-5 1/0/1; glm-5.3·glm-5.3-flash 11/3/6; 회사 밖 3/0/0
+    [RA] gpt-5.6-luna·gpt-5.6-sol 2/0/1; gpt-5.6-luna·gpt-6-astra 1/0/0; gemini-3.7-flash·gemini-3.8-flash 2/0/1; claude-fable-5·claude-opus-5 1/0/1; claude-opus-4-8·claude-sonnet-5 1/0/0; 회사 밖 1/0/0
+    [RB] claude-fable-5·claude-opus-4-8 1/0/1; claude-opus-4-8·claude-opus-5 1/0/0; claude-opus-4-8·claude-sonnet-5 1/0/1; claude-opus-5·claude-sonnet-5 1/0/1; glm-5.3·glm-5.3-flash 11/3/6; 회사 밖 3/1/0
+    [SELP] gemini-3.7-flash·gemini-3.8-flash 1/0/1; claude-fable-5·claude-opus-4-8 1/0/1; claude-opus-4-8·claude-opus-5 1/0/0; claude-opus-4-8·claude-sonnet-5 2/0/1; claude-opus-5·claude-sonnet-5 1/0/1; glm-5.3·glm-5.3-flash 11/3/6; 회사 밖 1/0/0
+    [PUB_a] gpt-5.6-luna·gpt-5.6-sol 3/2/1; gpt-5.6-luna·gpt-5.6-terra 1/0/1; gpt-5.6-luna·gpt-6-astra 1/0/0; gpt-5.6-sol·gpt-5.6-terra 2/0/1; gemini-3.1-pro-preview·gemini-3.6-flash 2/0/1; gemini-3.7-flash·gemini-3.8-flash 2/0/1; claude-fable-5·claude-opus-4-8 1/0/0; claude-fable-5·claude-opus-5 1/0/0; claude-opus-4-6·claude-sonnet-5 1/0/0; claude-opus-4-8·claude-sonnet-5 2/0/0; glm-5.3·glm-5.3-flash 8/1/5; 회사 밖 3/0/1
+    [PUB_b] gpt-5.5·gpt-5.6-luna 1/0/0; gpt-5.5·gpt-5.6-sol 3/0/2; gpt-5.5·gpt-5.6-terra 9/2/5; gpt-5.5·gpt-6-astra 1/0/0; gpt-5.6-luna·gpt-5.6-sol 13/5/5; gpt-5.6-luna·gpt-5.6-terra 8/4/2; gpt-5.6-luna·gpt-6-astra 6/1/3; gpt-5.6-sol·gpt-5.6-terra 12/1/7; gpt-5.6-sol·gpt-6-astra 6/2/3; gemini-3.1-pro-preview·gemini-3.6-flash 10/1/7; gemini-3.1-pro-preview·gemini-3.7-flash 1/0/0; gemini-3.1-pro-preview·gemini-3.8-flash 1/1/0; gemini-3.6-flash·gemini-3.7-flash 8/0/3; gemini-3.6-flash·gemini-3.8-flash 7/2/4; gemini-3.7-flash·gemini-3.8-flash 20/7/12; claude-fable-5·claude-opus-4-6 2/0/1; claude-fable-5·claude-opus-4-8 8/0/4; claude-fable-5·claude-opus-5 5/0/3; claude-fable-5·claude-sonnet-5 6/0/2; claude-opus-4-6·claude-opus-4-8 1/1/0; claude-opus-4-6·claude-sonnet-5 8/2/3; claude-opus-4-8·claude-opus-5 2/1/0; claude-opus-4-8·claude-sonnet-5 9/1/4; claude-opus-5·claude-sonnet-5 1/0/1; glm-5.3·glm-5.3-flash 8/1/5; 회사 밖 3/0/1
+  표: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/pairs.csv (280행 = 군 10 × (27쌍 + 회사 밖))
+  SEL 형제 쌍 중 망침이 가장 많은 쌍: {'pair': 'glm-5.3·glm-5.3-flash', 'chg': 11, 'fix': 3, 'brk': 6}
+  형제 쌍 안 정확도 Δ (정답이 A 또는 B인 행, sign(lp_A − lp_B) 맞음 비율, SK 경로 최종 점수; 군 − 기준):
+    gemini-3.7-flash · gemini-3.8-flash: BASE 0.6400 | SEL -0.0033, RA -0.0033, RB +0.0000, SELP -0.0033, END -0.0033, PUB_a -0.0067, PUB_b -0.0200, SOV4 +0.0233, BASE_D +0.0100, SEL_D +0.0000
+    glm-5.3 · glm-5.3-flash: BASE 0.5900 | SEL -0.0133, RA +0.0000, RB -0.0133, SELP -0.0133, END -0.0067, PUB_a -0.0133, PUB_b -0.0133, SOV4 +0.0000, BASE_D +0.0200, SEL_D -0.0033
+    gpt-5.6-luna · gpt-5.6-sol: BASE 0.7867 | SEL +0.0000, RA -0.0033, RB +0.0000, SELP +0.0000, END +0.0000, PUB_a +0.0067, PUB_b +0.0033, SOV4 +0.0233, BASE_D +0.0000, SEL_D +0.0000
+    gemini-3.6-flash · gemini-3.7-flash: BASE 0.8567 | SEL -0.0033, RA -0.0033, RB +0.0000, SELP -0.0033, END +0.0000, PUB_a +0.0000, PUB_b -0.0133, SOV4 -0.0133, BASE_D +0.0000, SEL_D +0.0000
+    gpt-5.6-sol · gpt-5.6-terra: BASE 0.8067 | SEL +0.0000, RA -0.0033, RB +0.0000, SELP +0.0000, END +0.0000, PUB_a -0.0067, PUB_b -0.0333, SOV4 -0.0033, BASE_D +0.0000, SEL_D +0.0000
+  라벨별 recall Δ(SEL − BASE): gpt-5.5 +0.0000, gpt-5.6-luna +0.0000, gpt-5.6-sol +0.0000, gpt-5.6-terra +0.0000, gpt-6-astra +0.0000, gemini-3.1-pro-preview +0.0000, gemini-3.6-flash +0.0000, gemini-3.7-flash -0.0067, gemini-3.8-flash +0.0000, claude-fable-5 +0.0000, claude-opus-4-6 +0.0000, claude-opus-4-8 -0.0067, claude-opus-5 -0.0067, claude-sonnet-5 -0.0067, qwen3.8-max +0.0000, glm-5.3 +0.0067, glm-5.3-flash -0.0267, kimi-k3 +0.0000
+  회사 안 정확도 (SK 최종 점수) BASE → SEL (Δ): gpt 0.7067 → 0.7067 (+0.0000), gemini 0.7017 → 0.7000 (-0.0017), claude 0.7904 → 0.7864 (-0.0040), glm 0.5900 → 0.5767 (-0.0133)
+  SEL 바뀐 행 (정답, BASE → SEL) 상위 10: (glm-5.3-flash, glm-5.3-flash → glm-5.3) 4 망침; (glm-5.3, glm-5.3-flash → glm-5.3) 3 고침; (glm-5.3, glm-5.3 → glm-5.3-flash) 2 망침; (claude-opus-5, glm-5.3-flash → glm-5.3) 1; (glm-5.3-flash, claude-fable-5 → glm-5.3) 1; (claude-opus-4-8, claude-opus-4-8 → claude-fable-5) 1 망침; (glm-5.3-flash, claude-opus-5 → claude-opus-4-8) 1; (gemini-3.7-flash, gemini-3.7-flash → gemini-3.8-flash) 1 망침; (claude-sonnet-5, claude-opus-4-8 → glm-5.3) 1; (kimi-k3, glm-5.3 → glm-5.3-flash) 1
+
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/p0.json
+### H42 P0 끝 [1.1분]
+== 0. 입력 [0.0분] | 난수 새(crc32("h29_" + 이름), seed 0~39)
+  OOF 2699행, 라벨 18개, 프롬프트 150개 | 군 ['BASE', 'SEL', 'RA', 'RB', 'SELP', 'END', 'PUB_a', 'PUB_b', 'SOV4', 'BASE_D', 'SEL_D']
+
+== 1. 게이트 재현 점검 (sim_h1se.py 1장과 같음) [0.1분]
+  h1lib 게이트(v10 DeBERTa, lora 0.6 / deb 0.2 / ng 0.2)의 G − H1 load_oof()의 G 최대 절대 차이 0 (기준 ≤ 1e-9) -> 맞음
+  c_f: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/sel.json (수정 시각 2026-12-03 19:35:23)
+    SEL : fold별 B s0.3 k0.3 [glm] / A s0.1 [gem] / B s0.1 k0.55 [glm] / B s0 k0.3 [cla] / A s0.1 [gem+cla]
+    RA  : fold별 A s0.05 [gem] / A s0.1 [gem] / A s0.3 [gpt] / ZERO / A s0.1 [gem+cla]
+    RB  : fold별 B s0.3 k0.3 [glm] / ZERO / B s0.1 k0.55 [glm] / B s0 k0.3 [cla] / ZERO
+    END : fold별 B s0.1 k0.55 [glm] / ZERO / B s0 k0.55 [glm] / ZERO / A s0.1 [gem+cla]
+    SEL_D: fold별 A s0.05 [gem] / A s0.05 [gem+cla] / A s0.05 [cla+glm] / A s0.1 [gem+glm] / A s0.1 [cla]
+    c_full (커널용, 시뮬레이션에 안 씀): B s0 k0.3 [glm]
+    SELP 끈 쌍: f0 없음 / f1 없음 / f2 없음 / f3 없음 / f4 없음
+  OOF 게이트 뒤 argmax BA BASE 0.6420, D4P 0.6457
+
+== 2. 시나리오 × 군 (거리 0.9, R = 40, m18·merge_m18_f0.3은 R = 1) [0.1분]
+  m18             끝 [0.1분]
+  m12             끝 [0.5분]
+  m9              끝 [0.7분]
+  m6              끝 [0.8분]
+  m3              끝 [0.9분]
+  mvar            끝 [1.2분]
+  imb             끝 [1.5분]
+  m2              끝 [1.6분]
+  merge_m18_f0.3  끝 [1.6분]
+  merge_m9_f0.1   끝 [1.9분]
+  dup_f0.25       끝 [2.0분]
+  merge_m6_f0.3   끝 [2.1분]
+  merge_m3_f0.3   끝 [2.2분]
+  m1              끝 [2.2분]
+  merge_m9_f0.3   끝 [2.5분]
+  merge_m9_f0.5   끝 [2.7분]
+  dup_f1.0        끝 [2.9분]
+  dup_m6_f0.5     끝 [3.0분]
+  iid             끝 [3.3분]
+
+== 3. 재현 점검 R3: BASE의 (scen, seed)별 BA vs out/v14/H29/sim_runs.csv ba_BASE [3.3분]
+  R3 (scen, seed) 682개 (기대 682) | BASE vs H29 ba_BASE 최대 절대 차이 0, 지문 수 다른 표본 0개, 기준 csv에 없는 표본 0개 | BASE_D vs out/v14/H31/sim_runs.csv ba_D4P 최대 절대 차이 0, 지문 수 다른 표본 0개, 없는 표본 0개 (기준 ≤ 1e-9) -> 맞음
+  반복별 값: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/sim_runs.csv (682행)
+
+-- 4. 평균 BA (남긴 지문의 balanced accuracy, 반복 평균). BASE = v11 (게이트 → G2 → Sinkhorn), BASE_D = D4P, 군은 설계 4장
+  시나리오                     BASE       SEL        RA        RB      SELP       END     PUB_a     PUB_b      SOV4    BASE_D     SEL_D
+  m18             [P]    0.6783    0.6775    0.6798    0.6779    0.6779    0.6775    0.6761    0.6609    0.6727    0.6757    0.6768
+  m12             [P]    0.6724    0.6723    0.6734    0.6721    0.6723    0.6723    0.6712    0.6568    0.6666    0.6725    0.6724
+  m9              [P]    0.6647    0.6641    0.6648    0.6641    0.6642    0.6646    0.6632    0.6511    0.6608    0.6649    0.6649
+  m6              [P]    0.6616    0.6619    0.6616    0.6618    0.6619    0.6618    0.6603    0.6470    0.6564    0.6628    0.6625
+  m3              [P]    0.6495    0.6495    0.6491    0.6494    0.6495    0.6494    0.6483    0.6342    0.6453    0.6504    0.6509
+  mvar            [P]    0.6731    0.6728    0.6745    0.6725    0.6729    0.6729    0.6711    0.6573    0.6679    0.6725    0.6731
+  imb             [P]    0.6731    0.6728    0.6741    0.6726    0.6729    0.6730    0.6711    0.6575    0.6682    0.6720    0.6717
+  m2              [H]    0.6472    0.6472    0.6469    0.6472    0.6470    0.6477    0.6468    0.6341    0.6410    0.6511    0.6509
+  merge_m18_f0.3  [H]    0.6657    0.6631    0.6668    0.6627    0.6635    0.6642    0.6646    0.6494    0.6609    0.6672    0.6675
+  merge_m9_f0.1   [H]    0.6647    0.6644    0.6651    0.6645    0.6644    0.6646    0.6638    0.6510    0.6607    0.6655    0.6653
+  dup_f0.25       [H]    0.6763    0.6760    0.6777    0.6760    0.6764    0.6759    0.6737    0.6595    0.6713    0.6744    0.6751
+  merge_m6_f0.3   [H]    0.6585    0.6581    0.6585    0.6580    0.6581    0.6586    0.6570    0.6453    0.6539    0.6596    0.6592
+  merge_m3_f0.3   [H]    0.6474    0.6461    0.6475    0.6460    0.6463    0.6467    0.6464    0.6361    0.6431    0.6485    0.6480
+  m1              [S]    0.6277    0.6265    0.6274    0.6268    0.6266    0.6277    0.6256    0.6183    0.6240    0.6328    0.6319
+  merge_m9_f0.3   [S]    0.6630    0.6621    0.6633    0.6623    0.6622    0.6630    0.6620    0.6503    0.6592    0.6623    0.6619
+  merge_m9_f0.5   [S]    0.6566    0.6560    0.6569    0.6557    0.6561    0.6567    0.6560    0.6458    0.6543    0.6577    0.6581
+  dup_f1.0        [S]    0.6713    0.6711    0.6727    0.6707    0.6714    0.6709    0.6700    0.6565    0.6675    0.6700    0.6700
+  dup_m6_f0.5     [S]    0.6506    0.6504    0.6508    0.6501    0.6507    0.6508    0.6501    0.6386    0.6465    0.6509    0.6505
+  iid             [S]    0.6356    0.6350    0.6359    0.6349    0.6351    0.6355    0.6355    0.6268    0.6359    0.6360    0.6359
+
+-- 5. 평균 Δ = BA(군) − BA(기준), 같은 시나리오·seed에서 짝지음 (기준: SEL_D는 BASE_D, 나머지 BASE). 칸: 평균 Δ [반복 최소, 최대] Δ>0 반복 비율 | 달라진 지문 (고침/망침) 반복 평균
+        m18·merge_m18_f0.3은 R = 1이라 칸: Δ (프롬프트 단위 paired bootstrap 1,000회 95% 구간, 참고)
+  [SEL − BASE]
+    m18             [P] -0.0007 (-0.0030, +0.0015) |   17.0 (  4.0/  6.0)
+    m12             [P] -0.0002 [-0.0038, +0.0039] 0.42 |   11.8 (  3.9/  4.2)
+    m9              [P] -0.0006 [-0.0034, +0.0034] 0.35 |    9.1 (  2.6/  3.5)
+    m6              [P] +0.0003 [-0.0023, +0.0036] 0.53 |    6.0 (  2.1/  1.9)
+    m3              [P] +0.0000 [-0.0064, +0.0066] 0.47 |    2.9 (  0.9/  0.9)
+    mvar            [P] -0.0004 [-0.0032, +0.0015] 0.45 |    9.1 (  3.0/  3.5)
+    imb             [P] -0.0003 [-0.0032, +0.0030] 0.45 |   12.9 (  4.3/  4.8)
+    m2              [H] +0.0000 [-0.0138, +0.0111] 0.38 |    2.6 (  1.1/  1.0)
+    merge_m18_f0.3  [H] -0.0026 (-0.0056, +0.0000) |   15.0 (  2.0/  9.0)
+    merge_m9_f0.1   [H] -0.0003 [-0.0031, +0.0023] 0.45 |    9.0 (  3.0/  3.3)
+    dup_f0.25       [H] -0.0003 [-0.0019, +0.0007] 0.40 |   17.6 (  5.5/  6.3)
+    merge_m6_f0.3   [H] -0.0004 [-0.0044, +0.0043] 0.38 |    6.0 (  1.9/  2.2)
+    merge_m3_f0.3   [H] -0.0013 [-0.0082, +0.0065] 0.33 |    3.5 (  0.9/  1.5)
+    m1              [S] -0.0013 [-0.0131, +0.0093] 0.20 |    1.3 (  0.3/  0.5)
+    merge_m9_f0.3   [S] -0.0010 [-0.0059, +0.0024] 0.30 |    8.9 (  2.4/  3.7)
+    merge_m9_f0.5   [S] -0.0006 [-0.0039, +0.0030] 0.47 |    9.7 (  2.7/  3.5)
+    dup_f1.0        [S] -0.0002 [-0.0023, +0.0015] 0.38 |   19.0 (  6.8/  7.2)
+    dup_m6_f0.5     [S] -0.0002 [-0.0057, +0.0040] 0.47 |    5.7 (  1.9/  2.0)
+    iid             [S] -0.0005 [-0.0025, +0.0021] 0.33 |   21.9 (  6.3/  7.8)
+  [RA − BASE]
+    m18             [P] +0.0015 (-0.0007, +0.0041) |   21.0 (  9.0/  5.0)
+    m12             [P] +0.0009 [-0.0023, +0.0067] 0.62 |   10.9 (  4.6/  2.9)
+    m9              [P] +0.0002 [-0.0024, +0.0041] 0.50 |    7.6 (  2.9/  2.6)
+    m6              [P] -0.0000 [-0.0047, +0.0033] 0.55 |    4.8 (  1.5/  1.6)
+    m3              [P] -0.0003 [-0.0070, +0.0066] 0.33 |    2.5 (  0.8/  0.9)
+    mvar            [P] +0.0013 [-0.0022, +0.0053] 0.82 |    9.3 (  4.4/  2.4)
+    imb             [P] +0.0009 [-0.0024, +0.0050] 0.75 |   13.3 (  5.7/  4.0)
+    m2              [H] -0.0004 [-0.0085, +0.0086] 0.33 |    2.1 (  0.7/  0.7)
+    merge_m18_f0.3  [H] +0.0011 (-0.0011, +0.0033) |   17.0 (  7.0/  4.0)
+    merge_m9_f0.1   [H] +0.0003 [-0.0044, +0.0044] 0.55 |    7.7 (  3.0/  2.5)
+    dup_f0.25       [H] +0.0014 [-0.0008, +0.0033] 0.95 |   20.9 (  9.2/  5.4)
+    merge_m6_f0.3   [H] -0.0000 [-0.0045, +0.0050] 0.45 |    5.5 (  1.8/  1.8)
+    merge_m3_f0.3   [H] +0.0000 [-0.0051, +0.0055] 0.35 |    2.9 (  0.9/  0.8)
+    m1              [S] -0.0003 [-0.0062, +0.0056] 0.03 |    0.5 (  0.0/  0.1)
+    merge_m9_f0.3   [S] +0.0003 [-0.0032, +0.0040] 0.55 |    8.8 (  3.4/  3.0)
+    merge_m9_f0.5   [S] +0.0003 [-0.0038, +0.0030] 0.65 |    9.2 (  3.1/  2.6)
+    dup_f1.0        [S] +0.0014 [-0.0018, +0.0037] 0.90 |   23.4 ( 10.5/  6.6)
+    dup_m6_f0.5     [S] +0.0002 [-0.0041, +0.0058] 0.50 |    5.3 (  2.0/  1.9)
+    iid             [S] +0.0004 [-0.0027, +0.0038] 0.57 |   24.8 (  8.3/  7.3)
+  [RB − BASE]
+    m18             [P] -0.0004 (-0.0022, +0.0015) |   10.0 (  3.0/  4.0)
+    m12             [P] -0.0003 [-0.0022, +0.0012] 0.35 |    7.1 (  2.0/  2.6)
+    m9              [P] -0.0006 [-0.0032, +0.0015] 0.28 |    5.6 (  1.3/  2.2)
+    m6              [P] +0.0002 [-0.0033, +0.0035] 0.50 |    4.0 (  1.4/  1.2)
+    m3              [P] -0.0000 [-0.0056, +0.0056] 0.38 |    1.8 (  0.6/  0.6)
+    mvar            [P] -0.0006 [-0.0034, +0.0015] 0.30 |    5.2 (  1.2/  2.2)
+    imb             [P] -0.0006 [-0.0029, +0.0013] 0.30 |    7.2 (  1.8/  2.9)
+    m2              [H] -0.0001 [-0.0138, +0.0111] 0.30 |    1.7 (  0.7/  0.7)
+    merge_m18_f0.3  [H] -0.0030 (-0.0056, -0.0011) |   10.0 (  0.0/  8.0)
+    merge_m9_f0.1   [H] -0.0002 [-0.0030, +0.0022] 0.35 |    5.2 (  1.5/  1.8)
+    dup_f0.25       [H] -0.0004 [-0.0011, +0.0007] 0.25 |    9.8 (  2.8/  3.8)
+    merge_m6_f0.3   [H] -0.0005 [-0.0037, +0.0031] 0.38 |    3.9 (  1.1/  1.6)
+    merge_m3_f0.3   [H] -0.0014 [-0.0077, +0.0045] 0.20 |    2.0 (  0.4/  1.0)
+    m1              [S] -0.0010 [-0.0125, +0.0093] 0.20 |    1.1 (  0.2/  0.4)
+    merge_m9_f0.3   [S] -0.0007 [-0.0043, +0.0016] 0.33 |    5.4 (  1.2/  2.2)
+    merge_m9_f0.5   [S] -0.0008 [-0.0038, +0.0014] 0.30 |    5.5 (  1.3/  2.4)
+    dup_f1.0        [S] -0.0005 [-0.0015, +0.0011] 0.20 |    9.2 (  2.5/  4.0)
+    dup_m6_f0.5     [S] -0.0005 [-0.0043, +0.0026] 0.30 |    3.3 (  0.8/  1.3)
+    iid             [S] -0.0006 [-0.0026, +0.0010] 0.15 |   10.6 (  2.5/  4.2)
+  [SELP − BASE]
+    m18             [P] -0.0004 (-0.0026, +0.0019) |   16.0 (  4.0/  5.0)
+    m12             [P] -0.0001 [-0.0033, +0.0045] 0.45 |   11.3 (  3.9/  4.0)
+    m9              [P] -0.0004 [-0.0034, +0.0034] 0.38 |    8.5 (  2.7/  3.2)
+    m6              [P] +0.0003 [-0.0030, +0.0035] 0.55 |    5.7 (  2.1/  1.9)
+    m3              [P] +0.0000 [-0.0064, +0.0066] 0.47 |    2.7 (  0.9/  0.9)
+    mvar            [P] -0.0003 [-0.0032, +0.0015] 0.47 |    9.0 (  3.0/  3.4)
+    imb             [P] -0.0003 [-0.0032, +0.0030] 0.42 |   12.4 (  4.2/  4.6)
+    m2              [H] -0.0003 [-0.0138, +0.0111] 0.38 |    2.5 (  1.0/  1.0)
+    merge_m18_f0.3  [H] -0.0022 (-0.0052, +0.0004) |   14.0 (  2.0/  8.0)
+    merge_m9_f0.1   [H] -0.0003 [-0.0031, +0.0023] 0.50 |    8.7 (  2.9/  3.2)
+    dup_f0.25       [H] +0.0001 [-0.0011, +0.0011] 0.57 |   17.2 (  5.8/  5.6)
+    merge_m6_f0.3   [H] -0.0004 [-0.0056, +0.0032] 0.35 |    5.7 (  1.8/  2.2)
+    merge_m3_f0.3   [H] -0.0011 [-0.0077, +0.0065] 0.35 |    3.2 (  0.9/  1.4)
+    m1              [S] -0.0012 [-0.0131, +0.0093] 0.20 |    1.2 (  0.3/  0.5)
+    merge_m9_f0.3   [S] -0.0008 [-0.0051, +0.0024] 0.33 |    8.5 (  2.4/  3.6)
+    merge_m9_f0.5   [S] -0.0004 [-0.0039, +0.0032] 0.47 |    9.3 (  2.7/  3.3)
+    dup_f1.0        [S] +0.0001 [-0.0023, +0.0018] 0.53 |   18.9 (  7.0/  6.8)
+    dup_m6_f0.5     [S] +0.0000 [-0.0045, +0.0040] 0.50 |    5.4 (  1.9/  1.9)
+    iid             [S] -0.0005 [-0.0025, +0.0021] 0.33 |   21.6 (  6.3/  7.6)
+  [END − BASE]
+    m18             [P] -0.0007 (-0.0033, +0.0018) |   14.0 (  5.0/  7.0)
+    m12             [P] -0.0001 [-0.0023, +0.0022] 0.40 |    9.2 (  3.3/  3.5)
+    m9              [P] -0.0001 [-0.0038, +0.0029] 0.40 |    7.3 (  2.6/  2.8)
+    m6              [P] +0.0002 [-0.0036, +0.0044] 0.53 |    4.3 (  1.8/  1.6)
+    m3              [P] -0.0001 [-0.0056, +0.0062] 0.33 |    2.5 (  0.8/  0.8)
+    mvar            [P] -0.0003 [-0.0028, +0.0029] 0.38 |    7.6 (  2.7/  3.1)
+    imb             [P] -0.0001 [-0.0029, +0.0029] 0.47 |   11.3 (  4.2/  4.4)
+    m2              [H] +0.0005 [-0.0058, +0.0085] 0.40 |    2.0 (  0.8/  0.7)
+    merge_m18_f0.3  [H] -0.0015 (-0.0041, +0.0007) |   16.0 (  4.0/  8.0)
+    merge_m9_f0.1   [H] -0.0001 [-0.0035, +0.0034] 0.45 |    7.2 (  2.5/  2.7)
+    dup_f0.25       [H] -0.0004 [-0.0015, +0.0008] 0.17 |   13.9 (  5.2/  6.3)
+    merge_m6_f0.3   [H] +0.0001 [-0.0034, +0.0047] 0.45 |    4.9 (  1.8/  1.7)
+    merge_m3_f0.3   [H] -0.0008 [-0.0102, +0.0049] 0.42 |    2.8 (  0.9/  1.2)
+    m1              [S] -0.0000 [-0.0069, +0.0111] 0.17 |    0.8 (  0.2/  0.3)
+    merge_m9_f0.3   [S] -0.0001 [-0.0035, +0.0035] 0.45 |    7.3 (  2.6/  2.7)
+    merge_m9_f0.5   [S] +0.0002 [-0.0029, +0.0032] 0.50 |    6.8 (  2.6/  2.4)
+    dup_f1.0        [S] -0.0004 [-0.0030, +0.0011] 0.28 |   14.3 (  5.1/  6.2)
+    dup_m6_f0.5     [S] +0.0002 [-0.0031, +0.0056] 0.42 |    4.6 (  1.8/  1.5)
+    iid             [S] -0.0001 [-0.0020, +0.0016] 0.53 |   13.1 (  4.5/  4.7)
+  [PUB_a − BASE]
+    m18             [P] -0.0022 (-0.0063, +0.0015) |   35.0 ( 11.0/ 17.0)
+    m12             [P] -0.0012 [-0.0039, +0.0028] 0.25 |   22.4 (  5.9/  8.1)
+    m9              [P] -0.0014 [-0.0076, +0.0051] 0.17 |   18.3 (  4.7/  6.6)
+    m6              [P] -0.0013 [-0.0061, +0.0041] 0.33 |   13.1 (  3.8/  5.0)
+    m3              [P] -0.0011 [-0.0146, +0.0080] 0.40 |    6.5 (  1.7/  2.2)
+    mvar            [P] -0.0021 [-0.0056, +0.0028] 0.10 |   19.4 (  4.6/  7.7)
+    imb             [P] -0.0020 [-0.0077, +0.0022] 0.10 |   24.8 (  5.5/  9.3)
+    m2              [H] -0.0004 [-0.0165, +0.0105] 0.50 |    4.8 (  1.4/  1.6)
+    merge_m18_f0.3  [H] -0.0011 (-0.0037, +0.0015) |   31.0 (  6.0/  9.0)
+    merge_m9_f0.1   [H] -0.0009 [-0.0061, +0.0047] 0.35 |   17.5 (  4.8/  6.1)
+    dup_f0.25       [H] -0.0026 [-0.0052, -0.0004] 0.00 |   35.2 (  9.5/ 16.6)
+    merge_m6_f0.3   [H] -0.0015 [-0.0062, +0.0047] 0.35 |   12.1 (  3.2/  4.5)
+    merge_m3_f0.3   [H] -0.0011 [-0.0106, +0.0102] 0.42 |    6.8 (  1.9/  2.4)
+    m1              [S] -0.0021 [-0.0182, +0.0139] 0.07 |    1.7 (  0.2/  0.6)
+    merge_m9_f0.3   [S] -0.0010 [-0.0055, +0.0035] 0.35 |   17.1 (  4.5/  5.8)
+    merge_m9_f0.5   [S] -0.0005 [-0.0050, +0.0046] 0.47 |   17.6 (  4.8/  5.5)
+    dup_f1.0        [S] -0.0013 [-0.0040, +0.0033] 0.17 |   33.4 (  8.9/ 12.3)
+    dup_m6_f0.5     [S] -0.0005 [-0.0079, +0.0070] 0.42 |   11.6 (  3.5/  3.8)
+    iid             [S] -0.0001 [-0.0037, +0.0028] 0.47 |   31.9 (  9.7/ 10.0)
+  [PUB_b − BASE]
+    m18             [P] -0.0174 (-0.0249, -0.0093) |  187.0 ( 43.0/ 90.0)
+    m12             [P] -0.0157 [-0.0228, -0.0073] 0.00 |  124.4 ( 28.0/ 56.0)
+    m9              [P] -0.0136 [-0.0229, -0.0027] 0.00 |   92.5 ( 21.4/ 39.7)
+    m6              [P] -0.0147 [-0.0269, +0.0012] 0.03 |   65.0 ( 15.2/ 28.6)
+    m3              [P] -0.0153 [-0.0373, +0.0117] 0.05 |   31.6 (  6.9/ 13.6)
+    mvar            [P] -0.0159 [-0.0244, -0.0089] 0.00 |  104.5 ( 22.7/ 46.6)
+    imb             [P] -0.0156 [-0.0260, -0.0085] 0.00 |  134.6 ( 29.4/ 59.4)
+    m2              [H] -0.0131 [-0.0429, +0.0182] 0.23 |   23.8 (  6.1/ 10.2)
+    merge_m18_f0.3  [H] -0.0163 (-0.0237, -0.0089) |  186.0 ( 40.0/ 84.0)
+    merge_m9_f0.1   [H] -0.0137 [-0.0234, -0.0027] 0.00 |   92.4 ( 21.6/ 40.1)
+    dup_f0.25       [H] -0.0168 [-0.0197, -0.0144] 0.00 |  186.1 ( 41.9/ 87.3)
+    merge_m6_f0.3   [H] -0.0132 [-0.0292, +0.0022] 0.05 |   60.8 ( 14.4/ 26.3)
+    merge_m3_f0.3   [H] -0.0113 [-0.0310, +0.0174] 0.17 |   30.8 (  7.4/ 12.6)
+    m1              [S] -0.0095 [-0.0397, +0.0167] 0.30 |    9.6 (  2.5/  3.9)
+    merge_m9_f0.3   [S] -0.0127 [-0.0259, -0.0034] 0.00 |   89.0 ( 20.6/ 37.5)
+    merge_m9_f0.5   [S] -0.0107 [-0.0217, +0.0038] 0.05 |   91.3 ( 22.2/ 36.5)
+    dup_f1.0        [S] -0.0148 [-0.0226, -0.0078] 0.00 |  183.3 ( 41.2/ 81.2)
+    dup_m6_f0.5     [S] -0.0120 [-0.0277, +0.0003] 0.03 |   59.1 ( 14.0/ 24.7)
+    iid             [S] -0.0088 [-0.0148, +0.0008] 0.03 |  172.9 ( 43.4/ 67.2)
+  [SOV4 − BASE]
+    m18             [P] -0.0056 (-0.0137, +0.0030) |  161.0 ( 51.0/ 66.0)
+    m12             [P] -0.0058 [-0.0115, +0.0044] 0.05 |  104.0 ( 31.8/ 42.2)
+    m9              [P] -0.0039 [-0.0122, +0.0040] 0.28 |   76.4 ( 24.6/ 29.7)
+    m6              [P] -0.0053 [-0.0231, +0.0094] 0.23 |   52.1 ( 16.6/ 21.5)
+    m3              [P] -0.0041 [-0.0265, +0.0160] 0.38 |   27.7 (  9.3/ 11.0)
+    mvar            [P] -0.0053 [-0.0133, +0.0035] 0.15 |   87.7 ( 27.3/ 35.3)
+    imb             [P] -0.0050 [-0.0128, +0.0037] 0.10 |  112.5 ( 34.9/ 43.8)
+    m2              [H] -0.0062 [-0.0321, +0.0172] 0.28 |   20.6 (  6.5/  8.2)
+    merge_m18_f0.3  [H] -0.0048 (-0.0119, +0.0022) |  165.0 ( 50.0/ 63.0)
+    merge_m9_f0.1   [H] -0.0040 [-0.0204, +0.0103] 0.23 |   77.0 ( 24.2/ 29.5)
+    dup_f0.25       [H] -0.0050 [-0.0089, -0.0014] 0.00 |  161.4 ( 51.5/ 65.0)
+    merge_m6_f0.3   [H] -0.0046 [-0.0237, +0.0089] 0.28 |   50.8 ( 16.5/ 20.5)
+    merge_m3_f0.3   [H] -0.0043 [-0.0196, +0.0217] 0.25 |   27.2 (  9.1/ 10.8)
+    m1              [S] -0.0037 [-0.0280, +0.0456] 0.38 |    7.4 (  2.2/  2.9)
+    merge_m9_f0.3   [S] -0.0038 [-0.0145, +0.0099] 0.20 |   76.1 ( 24.6/ 29.8)
+    merge_m9_f0.5   [S] -0.0022 [-0.0093, +0.0065] 0.28 |   78.2 ( 26.1/ 28.9)
+    dup_f1.0        [S] -0.0038 [-0.0081, +0.0014] 0.10 |  161.5 ( 52.0/ 62.0)
+    dup_m6_f0.5     [S] -0.0041 [-0.0150, +0.0071] 0.23 |   50.5 ( 16.3/ 19.8)
+    iid             [S] +0.0003 [-0.0077, +0.0070] 0.50 |  157.6 ( 54.8/ 53.9)
+  [BASE_D − BASE]
+    m18             [P] -0.0026 (-0.0085, +0.0026) |   85.0 ( 26.0/ 33.0)
+    m12             [P] +0.0001 [-0.0060, +0.0049] 0.55 |   56.8 ( 20.7/ 20.6)
+    m9              [P] +0.0003 [-0.0087, +0.0082] 0.57 |   43.8 ( 15.8/ 15.3)
+    m6              [P] +0.0011 [-0.0097, +0.0154] 0.55 |   28.1 ( 10.9/  9.8)
+    m3              [P] +0.0010 [-0.0111, +0.0230] 0.53 |   13.6 (  5.0/  4.6)
+    mvar            [P] -0.0006 [-0.0054, +0.0044] 0.40 |   47.5 ( 17.1/ 17.9)
+    imb             [P] -0.0011 [-0.0089, +0.0054] 0.28 |   61.6 ( 21.4/ 23.8)
+    m2              [H] +0.0038 [-0.0157, +0.0280] 0.62 |    9.0 (  3.7/  2.6)
+    merge_m18_f0.3  [H] +0.0015 (-0.0041, +0.0067) |   91.0 ( 33.0/ 29.0)
+    merge_m9_f0.1   [H] +0.0008 [-0.0076, +0.0079] 0.53 |   41.8 ( 15.5/ 14.4)
+    dup_f0.25       [H] -0.0019 [-0.0037, +0.0003] 0.05 |   83.8 ( 27.1/ 32.2)
+    merge_m6_f0.3   [H] +0.0011 [-0.0087, +0.0114] 0.55 |   28.0 ( 10.6/  9.8)
+    merge_m3_f0.3   [H] +0.0011 [-0.0158, +0.0197] 0.62 |   14.3 (  5.2/  4.8)
+    m1              [S] +0.0050 [-0.0141, +0.0425] 0.65 |    4.5 (  1.7/  0.9)
+    merge_m9_f0.3   [S] -0.0007 [-0.0063, +0.0059] 0.40 |   43.4 ( 14.8/ 15.8)
+    merge_m9_f0.5   [S] +0.0012 [-0.0062, +0.0074] 0.75 |   41.3 ( 15.6/ 14.1)
+    dup_f1.0        [S] -0.0013 [-0.0047, +0.0018] 0.20 |   82.6 ( 28.7/ 32.1)
+    dup_m6_f0.5     [S] +0.0003 [-0.0099, +0.0113] 0.53 |   27.7 (  9.9/  9.8)
+    iid             [S] +0.0004 [-0.0065, +0.0054] 0.60 |   77.0 ( 28.0/ 27.2)
+  [SEL_D − BASE_D]
+    m18             [P] +0.0011 (-0.0007, +0.0030) |   16.0 (  5.0/  2.0)
+    m12             [P] -0.0001 [-0.0034, +0.0033] 0.42 |   11.1 (  3.5/  3.6)
+    m9              [P] -0.0000 [-0.0050, +0.0049] 0.50 |    8.8 (  3.0/  3.0)
+    m6              [P] -0.0003 [-0.0060, +0.0045] 0.45 |    5.9 (  1.9/  2.1)
+    m3              [P] +0.0005 [-0.0044, +0.0067] 0.45 |    2.4 (  1.0/  0.8)
+    mvar            [P] +0.0005 [-0.0024, +0.0038] 0.62 |    8.8 (  3.3/  2.5)
+    imb             [P] -0.0003 [-0.0033, +0.0023] 0.40 |   12.9 (  4.0/  4.5)
+    m2              [H] -0.0002 [-0.0070, +0.0067] 0.30 |    1.8 (  0.6/  0.6)
+    merge_m18_f0.3  [H] +0.0004 (-0.0022, +0.0033) |   18.0 (  7.0/  6.0)
+    merge_m9_f0.1   [H] -0.0002 [-0.0039, +0.0036] 0.42 |    8.8 (  2.9/  3.2)
+    dup_f0.25       [H] +0.0007 [-0.0015, +0.0022] 0.80 |   15.5 (  5.2/  3.3)
+    merge_m6_f0.3   [H] -0.0005 [-0.0055, +0.0040] 0.38 |    5.4 (  1.4/  1.8)
+    merge_m3_f0.3   [H] -0.0006 [-0.0067, +0.0043] 0.40 |    3.2 (  0.9/  1.1)
+    m1              [S] -0.0008 [-0.0139, +0.0093] 0.05 |    0.6 (  0.1/  0.2)
+    merge_m9_f0.3   [S] -0.0004 [-0.0040, +0.0037] 0.42 |    9.3 (  2.8/  3.4)
+    merge_m9_f0.5   [S] +0.0003 [-0.0031, +0.0045] 0.60 |    9.5 (  3.4/  3.0)
+    dup_f1.0        [S] +0.0000 [-0.0019, +0.0019] 0.50 |   17.9 (  5.5/  5.5)
+    dup_m6_f0.5     [S] -0.0003 [-0.0046, +0.0045] 0.40 |    5.8 (  1.8/  2.0)
+    iid             [S] -0.0001 [-0.0036, +0.0036] 0.45 |   21.8 (  6.9/  7.0)
+
+-- 5-1. SEL 형제 쌍별 바뀜/고침/망침 (m18·m6·m3 반복 합, (BASE 예측, SEL 예측)이 같은 회사면 형제 쌍): gemini-3.1-pro-preview·gemini-3.6-flash 10/6/4; gemini-3.1-pro-preview·gemini-3.7-flash 4/4/0; gemini-3.1-pro-preview·gemini-3.8-flash 3/0/3; gemini-3.6-flash·gemini-3.7-flash 15/4/4; gemini-3.6-flash·gemini-3.8-flash 6/3/3; gemini-3.7-flash·gemini-3.8-flash 27/10/15; claude-fable-5·claude-opus-4-6 2/0/0; claude-fable-5·claude-opus-4-8 14/1/9; claude-fable-5·claude-opus-5 3/3/0; claude-fable-5·claude-sonnet-5 6/0/0; claude-opus-4-6·claude-opus-4-8 2/0/0; claude-opus-4-6·claude-opus-5 4/1/0; claude-opus-4-6·claude-sonnet-5 7/3/1; claude-opus-4-8·claude-opus-5 7/1/0; claude-opus-4-8·claude-sonnet-5 12/2/8; claude-opus-5·claude-sonnet-5 5/0/5; glm-5.3·glm-5.3-flash 129/56/38; 회사 밖 118/31/29
+   합계 바뀜 374, 고침 125, 망침 119
+
+-- 5-2. [m6] SEL이 바꾼 지문 쌍별 (정답, BASE 예측 → SEL 예측) 상위 10개 (반복 40개 합): (glm-5.3, glm-5.3-flash → glm-5.3) 23 고침; (glm-5.3-flash, glm-5.3-flash → glm-5.3) 20 망침; (glm-5.3-flash, glm-5.3 → glm-5.3-flash) 18 고침; (kimi-k3, glm-5.3 → glm-5.3-flash) 13; (glm-5.3-flash, claude-fable-5 → glm-5.3) 9; (claude-opus-4-8, claude-opus-4-8 → claude-fable-5) 8 망침; (gemini-3.7-flash, gemini-3.7-flash → gemini-3.8-flash) 7 망침; (claude-fable-5, glm-5.3 → claude-fable-5) 5 고침; (glm-5.3-flash, glm-5.3-flash → claude-fable-5) 5 망침; (glm-5.3, claude-fable-5 → glm-5.3) 4 고침
+   [m6] 라벨별 recall Δ(SEL − BASE), 반복 평균: gpt-5.5 +0.0005, gpt-5.6-luna +0.0000, gpt-5.6-sol +0.0000, gpt-5.6-terra +0.0000, gpt-6-astra +0.0000, gemini-3.1-pro-preview -0.0018, gemini-3.6-flash +0.0015, gemini-3.7-flash -0.0007, gemini-3.8-flash +0.0017, claude-fable-5 +0.0048, claude-opus-4-6 -0.0004, claude-opus-4-8 -0.0019, claude-opus-5 -0.0019, claude-sonnet-5 -0.0029, qwen3.8-max +0.0000, glm-5.3 +0.0093, glm-5.3-flash -0.0036, kimi-k3 +0.0005
+
+-- 5-2. [m3] SEL이 바꾼 지문 쌍별 (정답, BASE 예측 → SEL 예측) 상위 10개 (반복 40개 합): (glm-5.3-flash, glm-5.3-flash → glm-5.3) 12 망침; (glm-5.3, glm-5.3-flash → glm-5.3) 11 고침; (glm-5.3-flash, claude-fable-5 → glm-5.3) 6; (kimi-k3, glm-5.3 → glm-5.3-flash) 4; (gemini-3.7-flash, gemini-3.7-flash → gemini-3.8-flash) 3 망침; (claude-sonnet-5, claude-sonnet-5 → claude-opus-4-8) 3 망침; (gemini-3.6-flash, gemini-3.1-pro-preview → gemini-3.6-flash) 3 고침; (claude-fable-5, glm-5.3 → claude-fable-5) 3 고침; (claude-sonnet-5, claude-fable-5 → claude-opus-4-8) 3; (gemini-3.8-flash, gemini-3.8-flash → gemini-3.7-flash) 3 망침
+   [m3] 라벨별 recall Δ(SEL − BASE), 반복 평균: gpt-5.5 +0.0000, gpt-5.6-luna +0.0000, gpt-5.6-sol +0.0000, gpt-5.6-terra +0.0000, gpt-6-astra +0.0000, gemini-3.1-pro-preview -0.0018, gemini-3.6-flash +0.0012, gemini-3.7-flash -0.0018, gemini-3.8-flash -0.0009, claude-fable-5 +0.0015, claude-opus-4-6 +0.0020, claude-opus-4-8 -0.0027, claude-opus-5 +0.0000, claude-sonnet-5 -0.0022, qwen3.8-max +0.0019, glm-5.3 +0.0109, glm-5.3-flash -0.0099, kimi-k3 +0.0018
+
+== 6. 그룹 요약 [3.3분]
+  P 6개 ['m18', 'm12', 'm9', 'm6', 'm3', 'mvar'], P 7개 ['m18', 'm12', 'm9', 'm6', 'm3', 'mvar', 'imb'], H ['m2', 'merge_m18_f0.3', 'merge_m9_f0.1', 'dup_f0.25', 'merge_m6_f0.3', 'merge_m3_f0.3']
+  [SEL] H: m2 +0.0000, merge_m18_f0.3 -0.0026, merge_m9_f0.1 -0.0003, dup_f0.25 -0.0003, merge_m6_f0.3 -0.0004, merge_m3_f0.3 -0.0013 | 최솟값 -0.0026
+  [SEL] S(참고): m1 -0.0013, merge_m9_f0.3 -0.0010, merge_m9_f0.5 -0.0006, dup_f1.0 -0.0002, dup_m6_f0.5 -0.0002, iid -0.0005
+  [RA] H: m2 -0.0004, merge_m18_f0.3 +0.0011, merge_m9_f0.1 +0.0003, dup_f0.25 +0.0014, merge_m6_f0.3 -0.0000, merge_m3_f0.3 +0.0000 | 최솟값 -0.0004
+  [RA] S(참고): m1 -0.0003, merge_m9_f0.3 +0.0003, merge_m9_f0.5 +0.0003, dup_f1.0 +0.0014, dup_m6_f0.5 +0.0002, iid +0.0004
+  [RB] H: m2 -0.0001, merge_m18_f0.3 -0.0030, merge_m9_f0.1 -0.0002, dup_f0.25 -0.0004, merge_m6_f0.3 -0.0005, merge_m3_f0.3 -0.0014 | 최솟값 -0.0030
+  [RB] S(참고): m1 -0.0010, merge_m9_f0.3 -0.0007, merge_m9_f0.5 -0.0008, dup_f1.0 -0.0005, dup_m6_f0.5 -0.0005, iid -0.0006
+  [SELP] H: m2 -0.0003, merge_m18_f0.3 -0.0022, merge_m9_f0.1 -0.0003, dup_f0.25 +0.0001, merge_m6_f0.3 -0.0004, merge_m3_f0.3 -0.0011 | 최솟값 -0.0022
+  [SELP] S(참고): m1 -0.0012, merge_m9_f0.3 -0.0008, merge_m9_f0.5 -0.0004, dup_f1.0 +0.0001, dup_m6_f0.5 +0.0000, iid -0.0005
+  [END] H: m2 +0.0005, merge_m18_f0.3 -0.0015, merge_m9_f0.1 -0.0001, dup_f0.25 -0.0004, merge_m6_f0.3 +0.0001, merge_m3_f0.3 -0.0008 | 최솟값 -0.0015
+  [END] S(참고): m1 -0.0000, merge_m9_f0.3 -0.0001, merge_m9_f0.5 +0.0002, dup_f1.0 -0.0004, dup_m6_f0.5 +0.0002, iid -0.0001
+  [PUB_a] H: m2 -0.0004, merge_m18_f0.3 -0.0011, merge_m9_f0.1 -0.0009, dup_f0.25 -0.0026, merge_m6_f0.3 -0.0015, merge_m3_f0.3 -0.0011 | 최솟값 -0.0026
+  [PUB_a] S(참고): m1 -0.0021, merge_m9_f0.3 -0.0010, merge_m9_f0.5 -0.0005, dup_f1.0 -0.0013, dup_m6_f0.5 -0.0005, iid -0.0001
+  [PUB_b] H: m2 -0.0131, merge_m18_f0.3 -0.0163, merge_m9_f0.1 -0.0137, dup_f0.25 -0.0168, merge_m6_f0.3 -0.0132, merge_m3_f0.3 -0.0113 | 최솟값 -0.0168
+  [PUB_b] S(참고): m1 -0.0095, merge_m9_f0.3 -0.0127, merge_m9_f0.5 -0.0107, dup_f1.0 -0.0148, dup_m6_f0.5 -0.0120, iid -0.0088
+  [SOV4] H: m2 -0.0062, merge_m18_f0.3 -0.0048, merge_m9_f0.1 -0.0040, dup_f0.25 -0.0050, merge_m6_f0.3 -0.0046, merge_m3_f0.3 -0.0043 | 최솟값 -0.0062
+  [SOV4] S(참고): m1 -0.0037, merge_m9_f0.3 -0.0038, merge_m9_f0.5 -0.0022, dup_f1.0 -0.0038, dup_m6_f0.5 -0.0041, iid +0.0003
+  [BASE_D] H: m2 +0.0038, merge_m18_f0.3 +0.0015, merge_m9_f0.1 +0.0008, dup_f0.25 -0.0019, merge_m6_f0.3 +0.0011, merge_m3_f0.3 +0.0011 | 최솟값 -0.0019
+  [BASE_D] S(참고): m1 +0.0050, merge_m9_f0.3 -0.0007, merge_m9_f0.5 +0.0012, dup_f1.0 -0.0013, dup_m6_f0.5 +0.0003, iid +0.0004
+  [SEL_D] H: m2 -0.0002, merge_m18_f0.3 +0.0004, merge_m9_f0.1 -0.0002, dup_f0.25 +0.0007, merge_m6_f0.3 -0.0005, merge_m3_f0.3 -0.0006 | 최솟값 -0.0006
+  [SEL_D] S(참고): m1 -0.0008, merge_m9_f0.3 -0.0004, merge_m9_f0.5 +0.0003, dup_f1.0 +0.0000, dup_m6_f0.5 -0.0003, iid -0.0001
+  가중 BA 확인: m12 seed 2 PUB_b 반복 592: 가중 0.6465558262 = 이어 붙임 0.6465558262
+  가중 BA 확인: m12 seed 11 BASE_D 반복 220: 가중 0.6424800143 = 이어 붙임 0.6424800143
+  가중 BA 확인: m9 seed 20 RA 반복 333: 가중 0.6895977061 = 이어 붙임 0.6895977061
+  [SEL − BASE] P 6개 Δ̄ -0.0003 (-0.000261), bootstrap P(Δ̄ > 0) 0.395, 2.5 / 97.5 백분위수 -0.0016 / +0.0010 | P 7개 평균 Δ: m18 -0.0007, m12 -0.0002, m9 -0.0006, m6 +0.0003, m3 +0.0000, mvar -0.0004, imb -0.0003 (최솟값 -0.0007, m18) | H 6개 최솟값 -0.0026 (merge_m18_f0.3)
+  [RA − BASE] P 6개 Δ̄ +0.0006 (+0.000590), bootstrap P(Δ̄ > 0) 0.891, 2.5 / 97.5 백분위수 -0.0003 / +0.0014 | P 7개 평균 Δ: m18 +0.0015, m12 +0.0009, m9 +0.0002, m6 -0.0000, m3 -0.0003, mvar +0.0013, imb +0.0009 (최솟값 -0.0003, m3) | H 6개 최솟값 -0.0004 (m2)
+  [RB − BASE] P 6개 Δ̄ -0.0003 (-0.000282), bootstrap P(Δ̄ > 0) 0.348, 2.5 / 97.5 백분위수 -0.0017 / +0.0009 | P 7개 평균 Δ: m18 -0.0004, m12 -0.0003, m9 -0.0006, m6 +0.0002, m3 -0.0000, mvar -0.0006, imb -0.0006 (최솟값 -0.0006, mvar) | H 6개 최솟값 -0.0030 (merge_m18_f0.3)
+  [SELP − BASE] P 6개 Δ̄ -0.0001 (-0.000133), bootstrap P(Δ̄ > 0) 0.457, 2.5 / 97.5 백분위수 -0.0015 / +0.0011 | P 7개 평균 Δ: m18 -0.0004, m12 -0.0001, m9 -0.0004, m6 +0.0003, m3 +0.0000, mvar -0.0003, imb -0.0003 (최솟값 -0.0004, m9) | H 6개 최솟값 -0.0022 (merge_m18_f0.3)
+  [END − BASE] P 6개 Δ̄ -0.0002 (-0.000176), bootstrap P(Δ̄ > 0) 0.408, 2.5 / 97.5 백분위수 -0.0017 / +0.0012 | P 7개 평균 Δ: m18 -0.0007, m12 -0.0001, m9 -0.0001, m6 +0.0002, m3 -0.0001, mvar -0.0003, imb -0.0001 (최솟값 -0.0007, m18) | H 6개 최솟값 -0.0015 (merge_m18_f0.3)
+  [PUB_a − BASE] P 6개 Δ̄ -0.0016 (-0.001572), bootstrap P(Δ̄ > 0) 0.010, 2.5 / 97.5 백분위수 -0.0029 / -0.0003 | P 7개 평균 Δ: m18 -0.0022, m12 -0.0012, m9 -0.0014, m6 -0.0013, m3 -0.0011, mvar -0.0021, imb -0.0020 (최솟값 -0.0022, m18) | H 6개 최솟값 -0.0026 (dup_f0.25)
+  [PUB_b − BASE] P 6개 Δ̄ -0.0154 (-0.015417), bootstrap P(Δ̄ > 0) 0.000, 2.5 / 97.5 백분위수 -0.0205 / -0.0099 | P 7개 평균 Δ: m18 -0.0174, m12 -0.0157, m9 -0.0136, m6 -0.0147, m3 -0.0153, mvar -0.0159, imb -0.0156 (최솟값 -0.0174, m18) | H 6개 최솟값 -0.0168 (dup_f0.25)
+  [SOV4 − BASE] P 6개 Δ̄ -0.0050 (-0.004983), bootstrap P(Δ̄ > 0) 0.036, 2.5 / 97.5 백분위수 -0.0101 / +0.0006 | P 7개 평균 Δ: m18 -0.0056, m12 -0.0058, m9 -0.0039, m6 -0.0053, m3 -0.0041, mvar -0.0053, imb -0.0050 (최솟값 -0.0058, m12) | H 6개 최솟값 -0.0062 (m2)
+  [BASE_D − BASE] P 6개 Δ̄ -0.0001 (-0.000118), bootstrap P(Δ̄ > 0) 0.460, 2.5 / 97.5 백분위수 -0.0048 / +0.0042 | P 7개 평균 Δ: m18 -0.0026, m12 +0.0001, m9 +0.0003, m6 +0.0011, m3 +0.0010, mvar -0.0006, imb -0.0011 (최솟값 -0.0026, m18) | H 6개 최솟값 -0.0019 (dup_f0.25)
+  [SEL_D − BASE_D] P 6개 Δ̄ +0.0003 (+0.000283), bootstrap P(Δ̄ > 0) 0.783, 2.5 / 97.5 백분위수 -0.0004 / +0.0010 | P 7개 평균 Δ: m18 +0.0011, m12 -0.0001, m9 -0.0000, m6 -0.0003, m3 +0.0005, mvar +0.0005, imb -0.0003 (최솟값 -0.0003, m6) | H 6개 최솟값 -0.0006 (merge_m3_f0.3)
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/sim_res.json
+
+### H42 시뮬레이션 끝 [3.5분]
+입력: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/p0.json (수정 시각 2026-12-03 19:35:24)
+입력: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/sim_res.json (수정 시각 2026-12-03 19:38:57)
+
+== 판정 입력 (design 8장, 실행 전 고정; SEL − BASE; 판정은 S2)
+  c_f (SEL): f0 B s0.3 k0.3 [glm] / f1 A s0.1 [gem] / f2 B s0.1 k0.55 [glm] / f3 B s0 k0.3 [cla] / f4 A s0.1 [gem+cla] | c_full B s0 k0.3 [glm]
+  C1 SK Δ -0.0026 (-0.002593) (기준 ≥ +0.004) -> 거짓 | P(Δ > 0) 0.012 (기준 ≥ 0.90) -> 거짓 | Δ > 0 fold 0/5 (기준 ≥ 4) -> 거짓 | 바뀜 20, 고침 3 / 망침 10 | C1 -> 거짓
+  C2 (주) G2 경로 P6 Δ̄ -0.0003 (-0.000261) (기준 > 0) -> 거짓 | P(Δ̄ > 0) 0.395 (함께 보고), 2.5 / 97.5 -0.0016 / +0.0010
+  C3 G2 경로 P7 시나리오 평균 Δ 최솟값 -0.0007 (-0.000741, m18) (기준 ≥ −0.003) -> 참
+  '보류 + S1 LB 확인 ask' 조건 (C1 거짓일 때):
+    1. C2·C3 참 -> 거짓
+    2. SK Δ -0.0026 ≥ +0.002 -> 거짓, SK 고침 3 > 망침 10 -> 거짓 | 조건 2 -> 거짓
+    3. Δ > 0 fold 0/5 ≥ 3 -> 거짓
+  기각 규칙: C2 거짓(Δ̄ ≤ 0) -> 참, SK Δ < 0 -> 참, SK 망침 > 고침 -> 참 | 다섯 fold 모두 ZERO 거짓
+  종합 (design 8장 결론 규칙): C1 거짓, C2 거짓, C3 참, ask 조건 1 거짓 2 거짓 3 거짓 -> 규칙상 기각 (판정은 S2)
+  SEL_D − BASE_D (D4P 위에서 이득이 남는가): SK Δ +0.0004 (+0.000370) P 0.589 2/5 바뀜/고침/망침 8/3/2 | G2 P6 Δ̄ +0.0003 (+0.000283) P(Δ̄ > 0) 0.783 | P7 최솟값 -0.0003 (m6) | H 최솟값 -0.0006 (merge_m3_f0.3)
+
+  함께 보고 (판정 안 함): 군 − 기준 | SK Δ P fold 바뀜/고침/망침 | G2 P6 Δ̄ P(Δ̄ > 0) | P7 최솟값 (시나리오) | H 최솟값 (시나리오)
+    SEL    − BASE   | -0.0026 P 0.012 0/5 20/3/10 | -0.0003 P 0.395 | -0.0007 (m18) | -0.0026 (merge_m18_f0.3)
+    RA     − BASE   | -0.0011 P 0.000 0/5 8/0/3 | +0.0006 P 0.891 | -0.0003 (m3) | -0.0004 (m2)
+    RB     − BASE   | -0.0019 P 0.064 1/5 18/4/9 | -0.0003 P 0.348 | -0.0006 (mvar) | -0.0030 (merge_m18_f0.3)
+    SELP   − BASE   | -0.0026 P 0.012 0/5 18/3/10 | -0.0001 P 0.457 | -0.0004 (m9) | -0.0022 (merge_m18_f0.3)
+    END    − BASE   | -0.0011 P 0.119 0/5 16/4/7 | -0.0002 P 0.408 | -0.0007 (m18) | -0.0015 (merge_m18_f0.3)
+    PUB_a  − BASE   | -0.0030 P 0.006 1/5 27/3/11 | -0.0016 P 0.010 | -0.0022 (m18) | -0.0026 (dup_f0.25)
+    PUB_b  − BASE   | -0.0167 P 0.000 0/5 159/32/77 | -0.0154 P 0.000 | -0.0174 (m18) | -0.0168 (dup_f0.25)
+    SOV4   − BASE   | -0.0070 P 0.024 0/5 135/39/58 | -0.0050 P 0.036 | -0.0058 (m12) | -0.0062 (m2)
+    BASE_D − BASE   | +0.0022 P 0.807 4/5 86/29/23 | -0.0001 P 0.460 | -0.0026 (m18) | -0.0019 (dup_f0.25)
+    SEL_D  − BASE_D | +0.0004 P 0.589 2/5 8/3/2 | +0.0003 P 0.783 | -0.0003 (m6) | -0.0006 (merge_m3_f0.3)
+
+### H42 판정 입력 끝
+셀 안 공개 본문 문자열 = pngy_residual.py 본문 (바이트): True (3547자)
+c_full (sel.json, 수정 시각 2026-12-03 19:35:23): B s0 k0.3 [glm] → CFG['sibres42'] = {'s': 0.0, 'rc': ['glm'], 'k': 0.3, 'sc': ['glm']}
+v11 노트북 셀 위치: 게이트 26, 중심화 30, Sinkhorn 32, 제출 34 | CFG use_centering=True, center_gamma=G2, sinkhorn_min_rows=200
+
+[2,699행] test = train 행, test_lp = eval_lp = v11 G, M_full = train 전체
+  c_full B s0 k0.3 [glm]: 셀 대 h42lib test_lp: 다른 지문 0, lp 최대 차이 0; eval_lp: 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | 게이트 뒤 argmax 바뀜 26, 고침 11 / 망침 4 (학습 행 그대로, 참고) | H42 형제 잔차 단계 {'s': 0.0, 'rc': ['glm'], 'k': 0.3, 'sc': ['glm']} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 0, argmax가 바뀐 행 26 / H42 형제 잔차 단계 {'s': 0.0, 'rc': ['glm'], 'k': 0.3, 'sc': ['glm']} [test]: 행 2699, g > 0 행 0, argmax가 바뀐 행 26 (3초)
+  참고 A s0.1 [gpt+gem+cla+glm]: 셀 대 h42lib test_lp: 다른 지문 0, lp 최대 차이 0; eval_lp: 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | 게이트 뒤 argmax 바뀜 25, 고침 10 / 망침 7 (학습 행 그대로, 참고) | H42 형제 잔차 단계 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.0, 'sc': []} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 2699, argmax가 바뀐 행 25 / H42 형제 잔차 단계 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.0, 'sc': []} [test]: 행 2699, g > 0 행 2699, argmax가 바뀐 행 25 (3초)
+  참고 B s0.1 k0.55 [gpt+gem+cla+glm]: 셀 대 h42lib test_lp: 다른 지문 0, lp 최대 차이 0; eval_lp: 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | 게이트 뒤 argmax 바뀜 158, 고침 51 / 망침 58 (학습 행 그대로, 참고) | H42 형제 잔차 단계 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['gpt', 'gemini', 'claude', 'glm']} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 2699, argmax가 바뀐 행 158 / H42 형제 잔차 단계 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['gpt', 'gemini', 'claude', 'glm']}  (3초)
+  참고 B s0 k1 [gpt]: 셀 대 h42lib test_lp: 다른 지문 0, lp 최대 차이 0; eval_lp: 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | 게이트 뒤 argmax 바뀜 72, 고침 23 / 망침 25 (학습 행 그대로, 참고) | H42 형제 잔차 단계 {'s': 0.0, 'rc': ['gpt'], 'k': 1.0, 'sc': ['gpt']} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 0, argmax가 바뀐 행 72 / H42 형제 잔차 단계 {'s': 0.0, 'rc': ['gpt'], 'k': 1.0, 'sc': ['gpt']} [test]: 행 2699, g > 0 행 0, argmax가 바뀐 행 72 (3초)
+  참고 A s0.5 [glm]: 셀 대 h42lib test_lp: 다른 지문 0, lp 최대 차이 0; eval_lp: 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | 게이트 뒤 argmax 바뀜 55, 고침 16 / 망침 12 (학습 행 그대로, 참고) | H42 형제 잔차 단계 {'s': 0.5, 'rc': ['glm'], 'k': 0.0, 'sc': []} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 2697, argmax가 바뀐 행 55 / H42 형제 잔차 단계 {'s': 0.5, 'rc': ['glm'], 'k': 0.0, 'sc': []} [test]: 행 2699, g > 0 행 2697, argmax가 바뀐 행 55 (3초)
+  참고 PUB_b 설정 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']}: 셀 대 h42lib test_lp: 다른 지문 0, lp 최대 차이 0; eval_lp: 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | 게이트 뒤 argmax 바뀜 134, 고침 45 / 망침 50 (학습 행 그대로, 참고) | H42 형제 잔차 단계 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 2699, argmax가 바뀐 행 134 / H42 형제 잔차 단계 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']} [test]: 행 2699 (3초)
+
+test 0행 B s0 k0.3 [glm]: 통과, final_lp (0, 18)
+test 0행 A s0.1 [gpt+gem+cla+glm]: 통과, final_lp (0, 18)
+test 0행 B s0.1 k0.55 [gpt+gem+cla+glm]: 통과, final_lp (0, 18)
+test 0행 B s0 k1 [gpt]: 통과, final_lp (0, 18)
+test 0행 A s0.5 [glm]: 통과, final_lp (0, 18)
+test 0행 PUB_b 설정 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']}: 통과, final_lp (0, 18)
+test 1행 B s0 k0.3 [glm]: 통과, final_lp (1, 18)
+test 1행 A s0.1 [gpt+gem+cla+glm]: 통과, final_lp (1, 18)
+test 1행 B s0.1 k0.55 [gpt+gem+cla+glm]: 통과, final_lp (1, 18)
+test 1행 B s0 k1 [gpt]: 통과, final_lp (1, 18)
+test 1행 A s0.5 [glm]: 통과, final_lp (1, 18)
+test 1행 PUB_b 설정 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']}: 통과, final_lp (1, 18)
+test 2행 B s0 k0.3 [glm]: 통과, final_lp (2, 18)
+test 2행 A s0.1 [gpt+gem+cla+glm]: 통과, final_lp (2, 18)
+test 2행 B s0.1 k0.55 [gpt+gem+cla+glm]: 통과, final_lp (2, 18)
+test 2행 B s0 k1 [gpt]: 통과, final_lp (2, 18)
+test 2행 A s0.5 [glm]: 통과, final_lp (2, 18)
+test 2행 PUB_b 설정 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']}: 통과, final_lp (2, 18)
+test 3행 B s0 k0.3 [glm]: 통과, final_lp (3, 18)
+test 3행 A s0.1 [gpt+gem+cla+glm]: 통과, final_lp (3, 18)
+test 3행 B s0.1 k0.55 [gpt+gem+cla+glm]: 통과, final_lp (3, 18)
+test 3행 B s0 k1 [gpt]: 통과, final_lp (3, 18)
+test 3행 A s0.5 [glm]: 통과, final_lp (3, 18)
+test 3행 PUB_b 설정 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']}: 통과, final_lp (3, 18)
+test 5행 B s0 k0.3 [glm]: 통과, final_lp (5, 18)
+test 5행 A s0.1 [gpt+gem+cla+glm]: 통과, final_lp (5, 18)
+test 5행 B s0.1 k0.55 [gpt+gem+cla+glm]: 통과, final_lp (5, 18)
+test 5행 B s0 k1 [gpt]: 통과, final_lp (5, 18)
+test 5행 A s0.5 [glm]: 통과, final_lp (5, 18)
+test 5행 PUB_b 설정 {'s': 0.1, 'rc': ['gpt', 'gemini', 'claude', 'glm'], 'k': 0.55, 'sc': ['claude', 'gpt', 'gemini']}: 통과, final_lp (5, 18)
+
+[로컬 3행 smoke] data/name-that-llm/test.csv, test_lp = OOF G 3행(대신 씀), H42 셀 → 셀 30·32·34
+  셀 출력: H42 형제 잔차 단계 {'s': 0.0, 'rc': ['glm'], 'k': 0.3, 'sc': ['glm']} [OOF(학습 행 그대로, 참고)]: 행 2699, g > 0 행 0, argmax가 바뀐 행 26 / H42 형제 잔차 단계 {'s': 0.0, 'rc': ['glm'], 'k': 0.3, 'sc': ['glm']} [test]: 행 3, g > 0 행 0, argmax가 바뀐 행 0 / 테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2 / 테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+  submission.parquet (3, 2) ['id', 'model'] → /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/smoke/submission.parquet | [{'id': '00353fb1c541', 'model': 'qwen3.8-max'}, {'id': '005f5a9a6139', 'model': 'claude-opus-4-8'}, {'id': '0062a53d5487', 'model': 'gemini-3.6-flash'}] -> 통과
+
+check_cell 결과: 모두 같음 [1.5분]
+### H42 셀 점검 끝
+### run_h42 both 끝 2026-12-03 19:40:28
+	Command being timed: "bash -c bash analysis_v14/H42_sibres/run_h42.sh both"
+	User time (seconds): 604.22
+	System time (seconds): 6.19
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:10.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 462152
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2574139
+	Voluntary context switches: 1053
+	Involuntary context switches: 10248
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2136
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

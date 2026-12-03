@@ -1,0 +1,180 @@
+== 0. 입력 [0.0분]
+  OOF 2699행, 라벨 18개, 프롬프트 150개 | 특징 52개 | 후보 211개 | 군 ['BASE', 'SEL', 'RA', 'RB', 'SELP', 'END', 'PUB_a', 'PUB_b', 'SOV4', 'BASE_D', 'SEL_D'] | 모델 M_f 5, M_(f,g) 20, M_full 1 [0.1분]
+
+== 1. 재현 점검 (design 6장) [0.1분]
+  R1 v11 M1 / 게이트 뒤 / SK: 0.6342 / 0.6420 / 0.6446 (기대 0.6342 / 0.642 / 0.6446 ± 0.0005) -> 맞음
+  R1d D4P(GC4) 게이트 뒤 / SK: 0.6457 / 0.6468, Δ_SK(D4P − V11) +0.0022 P 0.807 4/5 (기대 0.6457 / 0.6468, +0.0022 P 0.807 4/5; ± 0.0005, P ± 0.01) -> 맞음
+  R5a 1.2 표 옮김 (노트북 코드에서 다시 뽑음): 셀 9 md5 앞 8자리 942063f7 같음; pngy_residual.py 본문 = 셀 9 본문(바이트) 같음; 표지 22개 (1.2 표) 같음; 기능어 20개 (1.2 표) 같음; 단어 정규식 같음; 특징 수 52 (= 모양 10 + 표지 22 + 기능어 20) 같음; LR 상수 {'C': 0.03, 'max_iter': 500, 'class_weight': 'balanced', 'random_state': 166} 같음; refine 근소 문턱 [('0.65', '0.65')] 같음; refine 기본 세기 0.10 같음; 회사 접두어 ("claude", "gpt", "gemini", "glm") 같음; 셀 33 SO k·clip (0.55, -3.0, 3.0) 같음; 셀 33 문턱 .8 같음; 셀 33 SO 회사 ('claude', 'gpt', 'gemini') 같음 -> 같음
+  P0-0 공개 노트북 26개 중 %%writefile pngy_residual 셀이 있는 노트북 21개:
+  | 노트북 | 셀 | md5 앞 8자리 |
+  | alexchilton__name-that-llm-0-730-what-moved-the-board | 16 | 942063f7 (기준) |
+  | areebbb__0-730-the-model-lineup | 7 | 942063f7 (기준) |
+  | dennis6886__glm-user-prefix-guarded-fable-return | 7 | 3bf631db |
+  | dhananjayk2609__name-that-llm-style-fingerprints-llm-ensemble | 25 | 942063f7 (기준) |
+  | flexonafft__ntl-kiro-reproduction-residual-after-glm | 7 | 942063f7 (기준) |
+  | flexonafft__ntl-when-the-ensemble-disagrees | 8 | 942063f7 (기준) |
+  | goodpjw2008__name-that-llm-paired-lb-ablations-lb-0-730 | 14 | 942063f7 (기준) |
+  | hcluo8888__ntl-0730-ramp-agreement | 9 | 942063f7 (기준) |
+  | jnliang__ntl-v90-locked-v1-warm-soup | 49 | 942063f7 (기준) |
+  | jnliang__ntl-v94a-v90-quat4d | 49 | 942063f7 (기준) |
+  | kchuang__ntl-h254-ramp20 | 9 | 942063f7 (기준) |
+  | kozykappa__0-730-glm-queue-ramp-curly-free-glm-queue | 7 | 942063f7 (기준) |
+  | lightningv08__0-730-qwen3-8-27b-pb115-54-feature-glm-vote | 9 | 942063f7 (기준) |
+  | mathleteutd__name-that-llm-glm-queue-ramp-from-alpha-0-50 | 9 | 942063f7 (기준) |
+  | mizeroluckygall__name-that-llm-glm-queue-ramp-sibling-residuals | 6 | 942063f7 (기준) |
+  | mugundhany__ntl-fork-mt0730-ramp50 | 9 | 942063f7 (기준) |
+  | mzishran__name-that-llm-when-token-scores-change-the-call | 9 | 942063f7 (기준) |
+  | ozertuu__0-689-dual-svc-residual-refinement-apex | 5 | 78df8d32 |
+  | ozertuu__0-730-residual-sibling-gating-pb115-hybrid | 5 | 9ffae40c |
+  | pengyipeng1__0-687-it-actually-works | 1 | 95aef97e |
+  | star231__ntl-730-mirror | 9 | 942063f7 (기준) |
+  판별 수: 942063f7 17개, 3bf631db 1개, 78df8d32 1개, 9ffae40c 1개, 95aef97e 1개
+  diff 3bf631db (dennis6886__glm-user-prefix-guarded-fable-return 셀 7) vs 942063f7: 더한 줄 258, 뺀 줄 1, 기준 줄 78/79개가 그대로 있음 | 새 최상위 이름 ['posterior_guard', 'invariant_masks', 'log_scores', 'calibrated_prediction', 'external_adjustment', 'WORD', 'CUES', 'PUNCT', 'STARTS', 'style_features', 'masked_text', 'phrase_features', 'CHANNELS', 'expert_scores', 'panel_vote', 'only_flash_pair', 'flash_37_to_38', '_PANEL_B64', '_load_panel', 'apply_release'] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      + """Mass-Preserving Intra-Family Sibling Log-Ratio Refinement (Stylometry).
+      + 
+      + Extracts a dense structural, punctuation, and function-word stylistic vector
+      + and fits regularized family-level logistic heads (`claude`, `gpt`, `gemini`,
+      + `glm`). Applies confidence-gated probability residual adjustments strictly
+      + within sibling families without altering cross-family mass."""
+      + 
+      + 
+  diff 78df8d32 (ozertuu__0-689-dual-svc-residual-refinement-apex 셀 5) vs 942063f7: 더한 줄 6, 뺀 줄 1, 기준 줄 78/79개가 그대로 있음 | 새 최상위 이름 [] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      + """Mass-Preserving Intra-Family Sibling Log-Ratio Refinement (Stylometry).
+      + 
+      + Extracts a dense structural, punctuation, and function-word stylistic vector
+      + and fits regularized family-level logistic heads (`claude`, `gpt`, `gemini`,
+      + `glm`). Applies confidence-gated probability residual adjustments strictly
+      + within sibling families without altering cross-family mass."""
+  diff 9ffae40c (ozertuu__0-730-residual-sibling-gating-pb115-hybrid 셀 5) vs 942063f7: 더한 줄 6, 뺀 줄 2, 기준 줄 78/79개가 그대로 있음 | 새 최상위 이름 [] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      - 
+      + """Mass-Preserving Intra-Family Sibling Log-Ratio Refinement (Stylometry).
+      + 
+      + Extracts a dense structural, punctuation, and function-word stylistic vector
+      + and fits regularized family-level logistic heads (`claude`, `gpt`, `gemini`,
+      + `glm`). Applies confidence-gated probability residual adjustments strictly
+      + within sibling families without altering cross-family mass."""
+  diff 95aef97e (pengyipeng1__0-687-it-actually-works 셀 1) vs 942063f7: 더한 줄 55, 뺀 줄 20, 기준 줄 60/79개가 그대로 있음 | 새 최상위 이름 ['KINDS'] | 없어진 이름 []
+      - """Mass-preserving sibling log-ratio refinement; operates on post-blend logits."""
+      - MARKERS = (",", ".", ";", ":", "!", "?", "—", "–", "’", "“", "”",
+      -            "'", '"', "(", ")", "[", "]", "*", "", "**", " - ", "  ")
+      - WORDS = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)?")
+      - def features(texts):
+      -             value = str(value)
+      -     return np.asarray(rows, dtype=np.float64)
+      - def refine(log_probability, evidence, families, strength=0.10):
+      + """Small row-local, mass-preserving authorship refinements; no model downloads."""
+      + 
+      + from sklearn.naive_bayes import BernoulliNB
+      + MARKERS = (",", ".", ";", ":", "!", "?", "\u2014", "\u2013", "\u2019", "\u201c", "\u201d",
+      +            "'", '"', "(", ")", "[", "]", "*", "`", "\n", "\n\n", "##", "```", "**", " - ", "  ")
+      + WORDS = re.compile(r"[A-Za-z]+(?:['\u2019][A-Za-z]+)?")
+      + KINDS = ("official_style", "external_style", "typography_bayes")
+      + 
+  R5b 공개 Residual(sorted labels).fit(train 전체).predict_log_probability(G) vs h42lib RES(s 0.10, 네 회사, M_full): max|z′ 차이| 0 (기준 ≤ 1e-9), argmax 다른 지문 0 | RES로 argmax가 바뀐 지문 25 -> 맞음
+  R5c 셀 33 SO 블록 참조(refined_preds) vs h42lib SO(k 0.55, claude·gpt·gemini, δ = log q) 뒤 argmax: 다른 지문 0 (기준 0) | 참조 keep 1033행(win = other 포함), 답이 바뀐 지문 109, h42lib keep(other ≠ win) 109 -> 맞음
+  R2 (SK 경로) 모든 c = ZERO, PUB·SOV4 ZERO: 군별 기준(BASE 또는 BASE_D)과 다른 지문 {'BASE': 0, 'SEL': 0, 'RA': 0, 'RB': 0, 'SELP': 0, 'END': 0, 'PUB_a': 0, 'PUB_b': 0, 'SOV4': 0, 'BASE_D': 0, 'SEL_D': 0} | max|lp′ − lp| BASE 0, SEL 0, RA 0, RB 0, SELP 0, END 0, PUB_a 0, PUB_b 0, SOV4 0, BASE_D 0, SEL_D 0 | RES s 0 (네 회사) 0, RES 켠 회사 없음 (s 0.3) 0, SO k 0 (네 회사) 0, SO 켠 회사 없음 (k 0.55) 0, 단계 s 0·SO 없음 0, 단계 켠 회사 없음 0 (기준 0개, ≤ 1e-12) -> 맞음
+  R6 질량 보존 (후보 211개 × G·Sinkhorn(G), PUB_a·PUB_b·SOV4 × Sinkhorn(G), q_oof): 회사별 logsumexp 차이 최대 1.78e-15, qwen·kimi 열 차이 최대 0 (기준 ≤ 1e-9) -> 맞음
+  R4b 학습 행과 적용 행 prompt_id 교집합 (M_f 5개, M_(f,g) 20개 = 25개): 최대 0 (기준 0) -> 맞음
+  nested 선택 (게이트 위치, G) [0.2분]
+  선택 끝 [0.5분]: SEL c_f B s0.3 k0.3 [glm] / A s0.1 [gem] / B s0.1 k0.55 [glm] / B s0 k0.3 [cla] / A s0.1 [gem+cla]
+  R4 누수 (fold f의 y를 섞음, seed 100 + f): f0: 섞인 행 502, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f1: 섞인 행 514, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f2: 섞인 행 506, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f3: 섞인 행 514, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0; f4: 섞인 행 511, M_f·M_(f,g) q 같음 True, c_f(SEL·RA·RB) 같음 True, BA_in 최대 차이 0 -> 맞음
+  재현 점검 요약: R1 참, R1d 참, R2(SK) 참, R4 참, R4b 참, R5a 참, R5b 참, R5c 참, R6 참
+
+== 2. 잔차 모델 단독 (design 5.2, 판정 안 함) [0.7분]
+  회사 안 정확도 (정답이 회사 F인 행에서 F 열 argmax가 맞는 비율):
+  | 회사 | 행 수 | q_oof (H42 문체 52개 LR, fold 밖) | G (게이트 뒤) | BL (블렌드) | SK | v12-H11 문체 27개 LR | v12-H11 게이트 | (참고) q M_full 학습 행 그대로 |
+  | gpt | 750 | 0.380 | 0.707 | 0.683 | 0.707 | 0.385 | 0.705 | 0.467 |
+  | gemini | 600 | 0.432 | 0.700 | 0.700 | 0.702 | 0.447 | 0.700 | 0.487 |
+  | claude | 749 | 0.398 | 0.782 | 0.770 | 0.790 | 0.453 | 0.784 | 0.485 |
+  | glm | 300 | 0.540 | 0.587 | 0.603 | 0.590 | 0.580 | 0.587 | 0.643 |
+  형제 쌍 AUC (정답이 A 또는 B인 행, 점수 log q_A − log q_B, 양성 = A; G는 G_A − G_B):
+    gemini-3.7-flash · gemini-3.8-flash: 행 300 | q 0.569 | G 0.691 | SK 0.691
+    glm-5.3 · glm-5.3-flash: 행 300 | q 0.541 | G 0.628 | SK 0.628
+    gpt-5.6-luna · gpt-5.6-sol: 행 300 | q 0.619 | G 0.870 | SK 0.870
+    gemini-3.6-flash · gemini-3.7-flash: 행 300 | q 0.615 | G 0.904 | SK 0.904
+    gpt-5.6-sol · gpt-5.6-terra: 행 300 | q 0.596 | G 0.875 | SK 0.875
+  오답 겹침: SK 오답 959행 중 회사 안 오답(예측·정답 같은 회사) 566행, 그중 q 회사 안 argmax = 정답 127행 (0.224) | 회사별 gpt 199행 중 36, gemini 178행 중 41, claude 119행 중 22, glm 70행 중 28
+  건드리는 행 (s 0.10, 네 회사, q_oof, G 위, Sinkhorn 전): 어느 회사든 g > 0인 행 1.0000, 1순위 회사에서 g > 0인 행 1442 (0.5343) | 회사 안 argmax가 바뀐 행 (어느 회사든) 392, 1순위 회사 안 argmax가 바뀐 행 22, 18라벨 argmax가 바뀐 행 26 | g 평균(회사 평균) 0.0615
+
+== 3. nested 선택 (design 3.4): BA_in(c) = 안쪽 4 fold(fold g 행 M_(f,g), fold f 행 M_f) 단계 → Sinkhorn(2,699행) 이어 붙인 BA, Δ_in = BA_in(c) − BA_in(ZERO) [0.7분]
+  END 위치 선택 끝 [0.8분]
+  GC4 위 선택 끝 [1.1분]
+  [게이트 위치 (G)] fold별 상위 10 (Δ_in 큰 순, 동률이면 순서 앞) + ZERO, 공개 값(A s0.1 네 회사), 공개 값 + SO 0.55(B s0.1 k0.55 네 회사):
+    f0 ZERO BA_in 0.6483 | 공개 -0.0009 | 공개+SO -0.0120 | 상위: B s0.3 k0.3 [glm] +0.0009; A s0.05 [gem] +0.0005; A s0.05 [gem+cla] +0.0005; A s0.05 [gem+glm] +0.0005; A s0.05 [gem+cla+glm] +0.0005; A s0.1 [gem] +0.0005; B s0 k0.3 [glm] +0.0005; B s0.3 k0.55 [glm] +0.0005; ZERO +0.0000; A s0.05 [cla] +0.0000
+    f1 ZERO BA_in 0.6414 | 공개 -0.0042 | 공개+SO -0.0148 | 상위: A s0.1 [gem] +0.0005; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] -0.0005; A s0.05 [gem+cla] -0.0005; A s0.1 [gpt+gem] -0.0005; A s0.2 [gem] -0.0005; A s0.1 [gpt] -0.0009; A s0.1 [gem+cla] -0.0009; B s0.1 k0.3 [glm] -0.0009
+    f2 ZERO BA_in 0.6391 | 공개 -0.0009 | 공개+SO -0.0097 | 상위: B s0.1 k0.55 [glm] +0.0019; B s0 k0.55 [glm] +0.0014; A s0.3 [gpt] +0.0009; B s0 k0.3 [cla+glm] +0.0009; A s0.5 [glm] +0.0005; B s0 k0.3 [cla] +0.0005; B s0 k0.3 [glm] +0.0005; B s0.1 k0.3 [glm] +0.0005; B s0.1 k0.55 [gpt+glm] +0.0005; B s0.1 k1 [glm] +0.0005
+    f3 ZERO BA_in 0.6495 | 공개 -0.0019 | 공개+SO -0.0144 | 상위: B s0 k0.3 [cla] +0.0009; ZERO +0.0000; A s0.1 [gem] +0.0000; A s0.1 [glm] -0.0000; A s0.1 [gem+glm] -0.0000; B s0 k0.3 [gem+cla] +0.0000; B s0 k0.3 [cla+glm] -0.0000; A s0.05 [gem] -0.0005; A s0.05 [cla] -0.0005; A s0.05 [glm] -0.0005
+    f4 ZERO BA_in 0.6446 | 공개 -0.0005 | 공개+SO -0.0158 | 상위: A s0.1 [gem+cla] +0.0009; A s0.1 [gpt+gem+cla] +0.0009; A s0.1 [gem] +0.0005; A s0.1 [cla] +0.0005; A s0.1 [gpt+gem] +0.0005; A s0.1 [gpt+cla] +0.0005; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [glm] +0.0000
+    전체 OOF (행마다 M_fold) ZERO 0.6446 | 공개 -0.0019 | 공개+SO -0.0126 | 상위: B s0 k0.3 [glm] +0.0004; B s0.1 k0.55 [glm] +0.0004; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [gem+cla] +0.0000; A s0.1 [gpt] +0.0000; A s0.1 [cla] +0.0000; A s0.1 [gpt+cla] +0.0000; B s0 k0.55 [glm] +0.0000
+    Δ_in > 0 후보 수 fold별: [8, 1, 10, 1, 6]
+  [END 위치 (Sinkhorn(G) 뒤)] fold별 상위 10 (Δ_in 큰 순, 동률이면 순서 앞) + ZERO, 공개 값(A s0.1 네 회사), 공개 값 + SO 0.55(B s0.1 k0.55 네 회사):
+    f0 ZERO BA_in 0.6483 | 공개 -0.0014 | 공개+SO -0.0139 | 상위: B s0.1 k0.55 [glm] +0.0009; A s0.1 [gem] +0.0005; A s0.2 [glm] +0.0005; B s0.3 k0.3 [glm] +0.0005; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [glm] -0.0000; A s0.05 [gem+cla] +0.0000; A s0.05 [gem+glm] -0.0000
+    f1 ZERO BA_in 0.6414 | 공개 -0.0046 | 공개+SO -0.0181 | 상위: ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [gem+cla] +0.0000; A s0.1 [gem] +0.0000; A s0.1 [gpt] -0.0009; A s0.1 [gpt+gem] -0.0009; A s0.2 [gem] -0.0009; A s0.05 [gpt] -0.0014; A s0.05 [glm] -0.0014
+    f2 ZERO BA_in 0.6391 | 공개 -0.0014 | 공개+SO -0.0144 | 상위: B s0 k0.55 [glm] +0.0014; A s0.5 [glm] +0.0009; B s0.1 k0.55 [glm] +0.0009; B s0.3 k0.3 [glm] +0.0009; B s0 k1 [glm] +0.0005; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [gem+cla] +0.0000; A s0.1 [gpt] +0.0000
+    f3 ZERO BA_in 0.6495 | 공개 -0.0019 | 공개+SO -0.0157 | 상위: ZERO +0.0000; A s0.05 [cla] +0.0000; A s0.1 [gem] +0.0000; A s0.1 [glm] -0.0000; A s0.1 [gem+glm] -0.0000; A s0.05 [gem] -0.0005; A s0.05 [glm] -0.0005; A s0.05 [gem+cla] -0.0005; A s0.05 [cla+glm] -0.0005; A s0.3 [cla] -0.0005
+    f4 ZERO BA_in 0.6446 | 공개 -0.0014 | 공개+SO -0.0171 | 상위: A s0.1 [gem+cla] +0.0009; A s0.1 [gem] +0.0005; A s0.1 [cla] +0.0005; A s0.1 [gpt+gem+cla] +0.0005; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [glm] +0.0000; A s0.05 [gem+cla] +0.0000; A s0.05 [gem+glm] +0.0000
+    전체 OOF (행마다 M_fold) ZERO 0.6446 | 공개 -0.0030 | 공개+SO -0.0156 | 상위: B s0 k0.55 [glm] +0.0004; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [gem+cla] +0.0000; A s0.1 [cla] +0.0000; B s0.1 k0.55 [glm] +0.0000; A s0.05 [gpt] -0.0004; A s0.05 [gpt+gem] -0.0004; A s0.05 [gpt+cla] -0.0004
+    Δ_in > 0 후보 수 fold별: [4, 0, 5, 0, 4]
+  [D4P 위 (GC4)] fold별 상위 10 (Δ_in 큰 순, 동률이면 순서 앞) + ZERO, 공개 값(A s0.1 네 회사), 공개 값 + SO 0.55(B s0.1 k0.55 네 회사):
+    f0 ZERO BA_in 0.6506 | 공개 -0.0028 | 공개+SO -0.0167 | 상위: A s0.05 [gem] +0.0005; A s0.05 [gem+cla] +0.0005; A s0.05 [gem+glm] +0.0005; ZERO +0.0000; A s0.05 [cla] +0.0000; A s0.05 [glm] +0.0000; A s0.05 [gem+cla+glm] -0.0000; A s0.1 [glm] +0.0000; A s0.05 [gpt+gem] -0.0005; A s0.05 [cla+glm] -0.0005
+    f1 ZERO BA_in 0.6437 | 공개 -0.0023 | 공개+SO -0.0153 | 상위: A s0.05 [gem+cla] +0.0009; A s0.05 [gem+glm] +0.0009; A s0.05 [gem+cla+glm] +0.0009; A s0.05 [gem] +0.0005; A s0.05 [cla] +0.0005; A s0.05 [glm] +0.0005; A s0.05 [cla+glm] +0.0005; ZERO +0.0000; A s0.1 [glm] +0.0000; A s0.05 [gpt+gem+cla] -0.0005
+    f2 ZERO BA_in 0.6418 | 공개 -0.0014 | 공개+SO -0.0144 | 상위: A s0.05 [cla+glm] +0.0014; A s0.05 [cla] +0.0009; A s0.05 [gpt+cla+glm] +0.0009; A s0.05 [gem+cla+glm] +0.0009; A s0.1 [cla] +0.0009; A s0.1 [gpt+cla] +0.0009; A s0.3 [gpt] +0.0009; A s0.05 [glm] +0.0005; A s0.05 [gpt+cla] +0.0005; A s0.05 [gem+cla] +0.0005
+    f3 ZERO BA_in 0.6519 | 공개 -0.0005 | 공개+SO -0.0153 | 상위: A s0.1 [gem+glm] +0.0014; A s0.05 [gem+cla] +0.0009; A s0.05 [gem+glm] +0.0009; A s0.05 [gem+cla+glm] +0.0009; A s0.1 [glm] +0.0009; A s0.05 [gem] +0.0005; A s0.05 [cla] +0.0005; A s0.05 [glm] +0.0005; A s0.05 [cla+glm] +0.0005; A s0.1 [gem] +0.0005
+    f4 ZERO BA_in 0.6460 | 공개 -0.0009 | 공개+SO -0.0139 | 상위: A s0.1 [cla] +0.0005; A s0.1 [gpt+cla] +0.0005; A s0.1 [gem+cla] +0.0005; A s0.1 [gpt+gem+cla] +0.0005; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [cla] +0.0000; A s0.05 [gem+cla] +0.0000; A s0.1 [gpt] +0.0000; A s0.1 [gem] +0.0000
+    전체 OOF (행마다 M_fold) ZERO 0.6468 | 공개 -0.0015 | 공개+SO -0.0163 | 상위: A s0.05 [cla] +0.0004; A s0.05 [gem+cla] +0.0004; ZERO +0.0000; A s0.05 [gem] +0.0000; A s0.05 [glm] +0.0000; A s0.05 [gem+glm] +0.0000; A s0.05 [cla+glm] +0.0000; A s0.05 [gem+cla+glm] +0.0000; A s0.1 [gpt] +0.0000; A s0.1 [gem] +0.0000
+    Δ_in > 0 후보 수 fold별: [3, 7, 12, 14, 4]
+  SEL   c_f: f0 B s0.3 k0.3 [glm] / f1 A s0.1 [gem] / f2 B s0.1 k0.55 [glm] / f3 B s0 k0.3 [cla] / f4 A s0.1 [gem+cla]
+  RA    c_f: f0 A s0.05 [gem] / f1 A s0.1 [gem] / f2 A s0.3 [gpt] / f3 ZERO / f4 A s0.1 [gem+cla]
+  RB    c_f: f0 B s0.3 k0.3 [glm] / f1 ZERO / f2 B s0.1 k0.55 [glm] / f3 B s0 k0.3 [cla] / f4 ZERO
+  END   c_f: f0 B s0.1 k0.55 [glm] / f1 ZERO / f2 B s0 k0.55 [glm] / f3 ZERO / f4 A s0.1 [gem+cla]
+  SEL_D c_f: f0 A s0.05 [gem] / f1 A s0.05 [gem+cla] / f2 A s0.05 [cla+glm] / f3 A s0.1 [gem+glm] / f4 A s0.1 [cla]
+  c_full (5 fold OOF 전체, 행마다 M_fold, 게이트 위치, SEL 규칙): B s0 k0.3 [glm] (Δ +0.0004) | 참고 END B s0 k0.55 [glm], D4P 위 A s0.05 [cla]
+  SELP (3.5, SEL c_f에서 시작, 안쪽 탐욕 제거) [1.1분]
+    f0 (B s0.3 k0.3 [glm]): 끈 쌍 0개 없음 | BA_in(E 27) 0.6497 → 0.6497
+    f1 (A s0.1 [gem]): 끈 쌍 0개 없음 | BA_in(E 27) 0.6418 → 0.6418
+    f2 (B s0.1 k0.55 [glm]): 끈 쌍 0개 없음 | BA_in(E 27) 0.6409 → 0.6409
+    f3 (B s0 k0.3 [cla]): 끈 쌍 0개 없음 | BA_in(E 27) 0.6505 → 0.6505
+    f4 (A s0.1 [gem+cla]): 끈 쌍 0개 없음 | BA_in(E 27) 0.6455 → 0.6455
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/sel.json
+
+== 4. SK 표 (design 5.3): 묶음 없음, 2,699행. Δ = 군 − 기준(SEL_D는 BASE_D, 나머지 BASE), 프롬프트 150개 paired bootstrap 1,000회 seed 0 [1.1분]
+  | 군 | 기준 | SK BA | Δ [95%] | P(Δ>0) | fold별 Δ | Δ>0 fold | 바뀜 / 고침 / 망침 |
+  | BASE | — | 0.6446 | — | — | — | — | — |
+  | SEL | BASE | 0.6420 | -0.0026 (-0.002593) [-0.0056, -0.0004] | 0.012 | -0.0019 / +0.0000 / -0.0037 / -0.0056 / -0.0019 | 0/5 | 20 / 3 / 10 |
+  | RA | BASE | 0.6435 | -0.0011 (-0.001111) [-0.0022, +0.0000] | 0.000 | -0.0019 / +0.0000 / -0.0019 / +0.0000 / -0.0019 | 0/5 | 8 / 0 / 3 |
+  | RB | BASE | 0.6427 | -0.0019 (-0.001852) [-0.0048, +0.0007] | 0.064 | -0.0019 / +0.0019 / -0.0037 / -0.0056 / +0.0000 | 1/5 | 18 / 4 / 9 |
+  | SELP | BASE | 0.6420 | -0.0026 (-0.002593) [-0.0056, -0.0004] | 0.012 | -0.0019 / +0.0000 / -0.0037 / -0.0056 / -0.0019 | 0/5 | 18 / 3 / 10 |
+  | END | BASE | 0.6435 | -0.0011 (-0.001111) [-0.0033, +0.0011] | 0.119 | -0.0019 / +0.0000 / -0.0019 / +0.0000 / -0.0019 | 0/5 | 16 / 4 / 7 |
+  | PUB_a | BASE | 0.6416 | -0.0030 (-0.002963) [-0.0059, -0.0004] | 0.006 | -0.0019 / +0.0019 / -0.0037 / -0.0074 / -0.0037 | 1/5 | 27 / 3 / 11 |
+  | PUB_b | BASE | 0.6279 | -0.0167 (-0.016682) [-0.0245, -0.0093] | 0.000 | -0.0204 / -0.0241 / -0.0111 / -0.0149 / -0.0130 | 0/5 | 159 / 32 / 77 |
+  | SOV4 | BASE | 0.6375 | -0.0070 (-0.007042) [-0.0144, +0.0000] | 0.024 | -0.0074 / +0.0000 / -0.0037 / -0.0056 / -0.0185 | 0/5 | 135 / 39 / 58 |
+  | BASE_D | BASE | 0.6468 | +0.0022 (+0.002220) [-0.0030, +0.0071] | 0.807 | +0.0019 / +0.0019 / +0.0000 / +0.0019 / +0.0056 | 4/5 | 86 / 29 / 23 |
+  | SEL_D | BASE_D | 0.6472 | +0.0004 (+0.000370) [-0.0011, +0.0019] | 0.589 | +0.0019 / +0.0000 / +0.0000 / -0.0019 / +0.0019 | 2/5 | 8 / 3 / 2 |
+  (참고) BASE_D − BASE: +0.0022 (+0.002220) [-0.0030, +0.0071] P(Δ>0) 0.807 | fold별 +0.0019 / +0.0019 / +0.0000 / +0.0019 / +0.0056 | Δ>0 fold 4/5 | 바뀜 86, 고침 29 / 망침 23
+  [SEL − BASE] -0.0026 (-0.002593) [-0.0056, -0.0004] P(Δ>0) 0.012 | fold별 -0.0019 / +0.0000 / -0.0037 / -0.0056 / -0.0019 | Δ>0 fold 0/5 | 바뀜 20, 고침 3 / 망침 10
+  [SEL_D − BASE_D] +0.0004 (+0.000370) [-0.0011, +0.0019] P(Δ>0) 0.589 | fold별 +0.0019 / +0.0000 / +0.0000 / -0.0019 / +0.0019 | Δ>0 fold 2/5 | 바뀜 8, 고침 3 / 망침 2
+  R6 (군별, 단계 전 vs 뒤 모든 행): SEL 8.88e-16/0, RA 8.88e-16/0, RB 8.88e-16/0, SELP 8.88e-16/0, END 8.88e-16/0, PUB_a 1.78e-15/0, PUB_b 1.78e-15/0, SOV4 2.22e-16/0, SEL_D 1.78e-15/0 (회사 logsumexp/qwen·kimi, 기준 ≤ 1e-9) -> 맞음
+  형제 쌍별 바뀜/고침/망침 (바뀐 행을 (기준 예측, 군 예측) 쌍으로; 같은 회사면 형제 쌍, 아니면 회사 밖). 0이 아닌 쌍만:
+    [SEL] gemini-3.7-flash·gemini-3.8-flash 1/0/1; claude-fable-5·claude-opus-4-8 1/0/1; claude-opus-4-8·claude-opus-5 1/0/0; claude-opus-4-8·claude-sonnet-5 2/0/1; claude-opus-5·claude-sonnet-5 1/0/1; glm-5.3·glm-5.3-flash 11/3/6; 회사 밖 3/0/0
+    [RA] gpt-5.6-luna·gpt-5.6-sol 2/0/1; gpt-5.6-luna·gpt-6-astra 1/0/0; gemini-3.7-flash·gemini-3.8-flash 2/0/1; claude-fable-5·claude-opus-5 1/0/1; claude-opus-4-8·claude-sonnet-5 1/0/0; 회사 밖 1/0/0
+    [RB] claude-fable-5·claude-opus-4-8 1/0/1; claude-opus-4-8·claude-opus-5 1/0/0; claude-opus-4-8·claude-sonnet-5 1/0/1; claude-opus-5·claude-sonnet-5 1/0/1; glm-5.3·glm-5.3-flash 11/3/6; 회사 밖 3/1/0
+    [SELP] gemini-3.7-flash·gemini-3.8-flash 1/0/1; claude-fable-5·claude-opus-4-8 1/0/1; claude-opus-4-8·claude-opus-5 1/0/0; claude-opus-4-8·claude-sonnet-5 2/0/1; claude-opus-5·claude-sonnet-5 1/0/1; glm-5.3·glm-5.3-flash 11/3/6; 회사 밖 1/0/0
+    [PUB_a] gpt-5.6-luna·gpt-5.6-sol 3/2/1; gpt-5.6-luna·gpt-5.6-terra 1/0/1; gpt-5.6-luna·gpt-6-astra 1/0/0; gpt-5.6-sol·gpt-5.6-terra 2/0/1; gemini-3.1-pro-preview·gemini-3.6-flash 2/0/1; gemini-3.7-flash·gemini-3.8-flash 2/0/1; claude-fable-5·claude-opus-4-8 1/0/0; claude-fable-5·claude-opus-5 1/0/0; claude-opus-4-6·claude-sonnet-5 1/0/0; claude-opus-4-8·claude-sonnet-5 2/0/0; glm-5.3·glm-5.3-flash 8/1/5; 회사 밖 3/0/1
+    [PUB_b] gpt-5.5·gpt-5.6-luna 1/0/0; gpt-5.5·gpt-5.6-sol 3/0/2; gpt-5.5·gpt-5.6-terra 9/2/5; gpt-5.5·gpt-6-astra 1/0/0; gpt-5.6-luna·gpt-5.6-sol 13/5/5; gpt-5.6-luna·gpt-5.6-terra 8/4/2; gpt-5.6-luna·gpt-6-astra 6/1/3; gpt-5.6-sol·gpt-5.6-terra 12/1/7; gpt-5.6-sol·gpt-6-astra 6/2/3; gemini-3.1-pro-preview·gemini-3.6-flash 10/1/7; gemini-3.1-pro-preview·gemini-3.7-flash 1/0/0; gemini-3.1-pro-preview·gemini-3.8-flash 1/1/0; gemini-3.6-flash·gemini-3.7-flash 8/0/3; gemini-3.6-flash·gemini-3.8-flash 7/2/4; gemini-3.7-flash·gemini-3.8-flash 20/7/12; claude-fable-5·claude-opus-4-6 2/0/1; claude-fable-5·claude-opus-4-8 8/0/4; claude-fable-5·claude-opus-5 5/0/3; claude-fable-5·claude-sonnet-5 6/0/2; claude-opus-4-6·claude-opus-4-8 1/1/0; claude-opus-4-6·claude-sonnet-5 8/2/3; claude-opus-4-8·claude-opus-5 2/1/0; claude-opus-4-8·claude-sonnet-5 9/1/4; claude-opus-5·claude-sonnet-5 1/0/1; glm-5.3·glm-5.3-flash 8/1/5; 회사 밖 3/0/1
+  표: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/pairs.csv (280행 = 군 10 × (27쌍 + 회사 밖))
+  SEL 형제 쌍 중 망침이 가장 많은 쌍: {'pair': 'glm-5.3·glm-5.3-flash', 'chg': 11, 'fix': 3, 'brk': 6}
+  형제 쌍 안 정확도 Δ (정답이 A 또는 B인 행, sign(lp_A − lp_B) 맞음 비율, SK 경로 최종 점수; 군 − 기준):
+    gemini-3.7-flash · gemini-3.8-flash: BASE 0.6400 | SEL -0.0033, RA -0.0033, RB +0.0000, SELP -0.0033, END -0.0033, PUB_a -0.0067, PUB_b -0.0200, SOV4 +0.0233, BASE_D +0.0100, SEL_D +0.0000
+    glm-5.3 · glm-5.3-flash: BASE 0.5900 | SEL -0.0133, RA +0.0000, RB -0.0133, SELP -0.0133, END -0.0067, PUB_a -0.0133, PUB_b -0.0133, SOV4 +0.0000, BASE_D +0.0200, SEL_D -0.0033
+    gpt-5.6-luna · gpt-5.6-sol: BASE 0.7867 | SEL +0.0000, RA -0.0033, RB +0.0000, SELP +0.0000, END +0.0000, PUB_a +0.0067, PUB_b +0.0033, SOV4 +0.0233, BASE_D +0.0000, SEL_D +0.0000
+    gemini-3.6-flash · gemini-3.7-flash: BASE 0.8567 | SEL -0.0033, RA -0.0033, RB +0.0000, SELP -0.0033, END +0.0000, PUB_a +0.0000, PUB_b -0.0133, SOV4 -0.0133, BASE_D +0.0000, SEL_D +0.0000
+    gpt-5.6-sol · gpt-5.6-terra: BASE 0.8067 | SEL +0.0000, RA -0.0033, RB +0.0000, SELP +0.0000, END +0.0000, PUB_a -0.0067, PUB_b -0.0333, SOV4 -0.0033, BASE_D +0.0000, SEL_D +0.0000
+  라벨별 recall Δ(SEL − BASE): gpt-5.5 +0.0000, gpt-5.6-luna +0.0000, gpt-5.6-sol +0.0000, gpt-5.6-terra +0.0000, gpt-6-astra +0.0000, gemini-3.1-pro-preview +0.0000, gemini-3.6-flash +0.0000, gemini-3.7-flash -0.0067, gemini-3.8-flash +0.0000, claude-fable-5 +0.0000, claude-opus-4-6 +0.0000, claude-opus-4-8 -0.0067, claude-opus-5 -0.0067, claude-sonnet-5 -0.0067, qwen3.8-max +0.0000, glm-5.3 +0.0067, glm-5.3-flash -0.0267, kimi-k3 +0.0000
+  회사 안 정확도 (SK 최종 점수) BASE → SEL (Δ): gpt 0.7067 → 0.7067 (+0.0000), gemini 0.7017 → 0.7000 (-0.0017), claude 0.7904 → 0.7864 (-0.0040), glm 0.5900 → 0.5767 (-0.0133)
+  SEL 바뀐 행 (정답, BASE → SEL) 상위 10: (glm-5.3-flash, glm-5.3-flash → glm-5.3) 4 망침; (glm-5.3, glm-5.3-flash → glm-5.3) 3 고침; (glm-5.3, glm-5.3 → glm-5.3-flash) 2 망침; (claude-opus-5, glm-5.3-flash → glm-5.3) 1; (glm-5.3-flash, claude-fable-5 → glm-5.3) 1; (claude-opus-4-8, claude-opus-4-8 → claude-fable-5) 1 망침; (glm-5.3-flash, claude-opus-5 → claude-opus-4-8) 1; (gemini-3.7-flash, gemini-3.7-flash → gemini-3.8-flash) 1 망침; (claude-sonnet-5, claude-opus-4-8 → glm-5.3) 1; (kimi-k3, glm-5.3 → glm-5.3-flash) 1
+
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H42/p0.json
+### H42 P0 끝 [1.1분]
