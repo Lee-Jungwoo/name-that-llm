@@ -1,0 +1,65 @@
+== 0. 입력 [0.0분]
+  V11 게이트 뒤 BA 0.6420, SK BA 0.6446 (기대 0.6420 / 0.6446)
+  점수: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/s42/xenc_scores_s42.parquet (14,344행, 수정 시각 2026-12-03 15:07:12)
+  H22: c(i, j) + c(j, i) 최대 0, 반대 순서 없는 순서쌍 0개 (R6, 기대 0 / 0)
+  S1H: c(i, j) + c(j, i) 최대 0, 반대 순서 없는 순서쌍 0개 (R6, 기대 0 / 0)
+  T_(p,k) nested (fold 0~4): H22 gem [1, 1.5, 1.5, 1.5, 2], glm [8, 2, 8, 1.5, 3], fg53 [8, 5, 8, 5, 3], fgfl [1.5, 2, 2, 1.5, 2] | S1H gem [0.5, 0.75, 0.75, 0.5, 1], glm [0.75, 0.2, 0.3, 0.2, 0.2], fg53 [0.75, 0.5, 0.5, 0.75, 0.75], fgfl [0.5, 0.75, 0.5, 0.75, 1]
+
+== 1. 쌍별 X ∩ S 쌍 안 정확도 (A = G 1·2순위가 쌍, S = A 중 정답 쌍 안, X = A 중 같은 묶음에 짝 상대) [0.1분]
+  gem: X ∩ S 160행 | z 단독 0.7125 (114) | 섞은 d′ 0.7375 | V11 0.6500 | D4P(nested T) 0.6625 | 학습 전 S1H-X z 단독 0.5750, 섞은 0.7000 | fold 0 32행 z 18 / V11 18 맞음 | A 226, X 171, T [1, 1.5, 1.5, 1.5, 2]
+  glm: X ∩ S 76행 | z 단독 0.5000 (38) | 섞은 d′ 0.4868 | V11 0.5132 | D4P(nested T) 0.5526 | 학습 전 S1H-X z 단독 0.5789, 섞은 0.5526 | fold 0 18행 z 8 / V11 11 맞음 | A 168, X 114, T [8, 2, 8, 1.5, 3]
+  fg53: X ∩ S 26행 | z 단독 0.5769 (15) | 섞은 d′ 0.5769 | V11 0.4615 | D4P(nested T) 0.5000 | 학습 전 S1H-X z 단독 0.6923, 섞은 0.6538 | fold 0 2행 z 2 / V11 2 맞음 | A 88, X 52, T [8, 5, 8, 5, 3]
+  fgfl: X ∩ S 29행 | z 단독 0.7586 (22) | 섞은 d′ 0.7586 | V11 0.6552 | D4P(nested T) 0.6207 | 학습 전 S1H-X z 단독 0.6207, 섞은 0.6897 | fold 0 4행 z 2 / V11 3 맞음 | A 97, X 56, T [1.5, 2, 2, 1.5, 2]
+  4쌍 합 X ∩ S 291행 (기대 291) | z 단독 0.6495 (189행) | 섞은 d′ 0.6598 (192) | V11 0.5979 (174) | D4P 0.6151 (179) | S1H-X z 단독 0.5911 (172), 섞은 0.6564
+  fold 0: X ∩ S 56행, z 단독 0.5357 (30), V11 0.6071 (34)
+
+== 2. H22 군(β 0.5, nested T) OOF SK, 2699행: BA 0.6498 (V11 0.6446, Δ +0.0052) | V11 대비 고침 31 / 망침 17 | fold 0 고침 4 / 망침 7 | 게이트 뒤 BA 0.6487 | S1H-X 군 SK 0.6509, D4P SK 0.6468 [0.1분]
+
+== 3. 짝 단위 정확도 (진짜 짝: 같은 프롬프트의 a 지문 i, b 지문 j; 맞음 = sign(c(i, j)) > 0, V11 = sign(d_i − d_j)) [0.1분]
+  gem: 프롬프트 150개 | 교차 인코더 0.7600 | 학습 전 S1H-X 0.5533 | V11 0.7533 | v4 0.7067 || 둘 다 X·같은 묶음 짝 79개: 교차 인코더 0.7215, V11 0.7468
+  glm: 프롬프트 150개 | 교차 인코더 0.5800 | 학습 전 S1H-X 0.5133 | V11 0.6133 | v4 0.7133 || 둘 다 X·같은 묶음 짝 31개: 교차 인코더 0.4839, V11 0.3871
+  fg53: 프롬프트 149개 | 교차 인코더 0.6644 | 학습 전 S1H-X 0.5503 | V11 0.7181 | v4 0.6779 || 둘 다 X·같은 묶음 짝 6개: 교차 인코더 0.5000, V11 0.5000
+  fgfl: 프롬프트 149개 | 교차 인코더 0.7517 | 학습 전 S1H-X 0.5973 | V11 0.7047 | v4 0.6913 || 둘 다 X·같은 묶음 짝 7개: 교차 인코더 0.5714, V11 0.7143
+  진짜 짝 합 598개 (기대 598) | 교차 인코더 0.6890, V11 0.6973
+
+== 4. gem 대조: H9 E1(지문 하나씩, 같은 시작·같은 짝 파일)과 S1 추가 문턱 [0.1분]
+  gem X ∩ S 160행 sign(z) 정확도: H9 E1 0.6500 vs 교차 인코더 0.7125 | 진짜 짝 150개 sign(z_i − z_j): H9 E1 0.7400 vs 교차 인코더 0.7600
+  S1 추가 문턱: gem S 215행 섞은 쌍 안 정확도(X 밖은 V11) 0.7116 (기준 0.6765) -> 참 | C4 0.6698 | 판정에 쓰지 않음
+
+== 5. 그 밖의 진단 [0.1분]
+  검증 짝(풀, crc32 % 20 == 0) 1223개 대칭화 정확도 학습 후 / 학습 전: 전체 0.7711 / 0.6337 | gem 0.7901 / 0.7099 (324개), glm 0.5960 / 0.5286 (297개), fg53 0.8340 / 0.6718 (259개), fgfl 0.8571 / 0.6239 (343개)
+  m18 짝 상대 순서쌍 552개 중 같은 프롬프트 비율 0.9819 | X 행 짝 상대 수 평균 gem 1.24, glm 1.65, fg53 1.38, fgfl 1.43
+  |s| H22: 중앙값 1.357, 90% 4.715, 99% 8.065, 최대 11.364 | 순서 일관성 sign(s(i, j)) = −sign(s(j, i)) 0.9587
+  |s| S1H: 중앙값 0.205, 90% 0.654, 99% 1.202, 최대 2.672 | 순서 일관성 sign(s(i, j)) = −sign(s(j, i)) 0.8809
+  학습 기록 (/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/s42/times_s42.json): GPU Tesla T4 | 짝 21447개, 1341/1341스텝, 시간 점검 3.084 s/스텝, 평균 3.711 s/스텝, 학습 82.9분 | 단계(분) {"load": 0.9, "infer_s1h": 7.6, "train": 83.2, "infer_after": 7.7} | 노트북 100.0분 | GPU 메모리 최대 학습 9.03 / 전체 9.03GiB | 잘린 짝(640 넘음) 0.00039700044111160124 | 건너뜀 0/5362, fp16 overflow 6 | 점검 T1 None, T2 True, T3 True, T4 True, T5 True, T7 True, T6 True
+
+== 판정 입력 (design 5.2절, 실행 전 고정. 판정은 S2) [0.1분]
+  P0-1 X ∩ S 291행 교차 인코더 z 단독 쌍 안 정확도 0.6495 (189행) (기준 ≥ 0.6279, 183행 이상) -> 참
+  P0-2 H22 군 OOF SK 2699행 V11 대비 고침 31 / 망침 17 (기준 고침 > 망침) -> 참
+  P0 (모두 참) -> 참
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/p0_eval.json
+P0 통과
+### H22 P0 평가 끝 [0.1분]
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H22_pair_xenc/p0_eval.py"
+	User time (seconds): 8.17
+	System time (seconds): 0.31
+	Percent of CPU this job got: 145%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.82
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 496996
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 19
+	Minor (reclaiming a frame) page faults: 67688
+	Voluntary context switches: 101
+	Involuntary context switches: 376
+	Swaps: 0
+	File system inputs: 2112
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

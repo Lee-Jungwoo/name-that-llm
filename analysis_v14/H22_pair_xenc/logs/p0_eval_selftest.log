@@ -1,0 +1,130 @@
+== 0. 입력 [0.0분]
+  V11 게이트 뒤 BA 0.6420, SK BA 0.6446 (기대 0.6420 / 0.6446)
+  selftest: s 자리 = 가짜 s(i, j) = d_i − d_j (d = v9 4B 로짓 a − b), 순서쌍 14,344개
+  H22: c(i, j) + c(j, i) 최대 0, 반대 순서 없는 순서쌍 0개 (R6, 기대 0 / 0)
+  S1H: c(i, j) + c(j, i) 최대 0, 반대 순서 없는 순서쌍 0개 (R6, 기대 0 / 0)
+  T_(p,k) nested (fold 0~4): H22 gem [0.5, 0.75, 0.75, 0.75, 0.75], glm [3, 8, 5, 8, 2], fg53 [2, 1.5, 1, 3, 5], fgfl [1, 0.75, 1.5, 1, 1.5] | S1H gem [0.5, 0.75, 0.75, 0.75, 0.75], glm [3, 8, 5, 8, 2], fg53 [2, 1.5, 1, 3, 5], fgfl [1, 0.75, 1.5, 1, 1.5]
+
+== 1. 쌍별 X ∩ S 쌍 안 정확도 (A = G 1·2순위가 쌍, S = A 중 정답 쌍 안, X = A 중 같은 묶음에 짝 상대) [0.1분]
+  gem: X ∩ S 160행 | z 단독 0.7875 (126) | 섞은 d′ 0.7375 | V11 0.6500 | D4P(nested T) 0.6625 | 학습 전 S1H-X z 단독 0.7875, 섞은 0.7375 | fold 0 32행 z 22 / V11 18 맞음 | A 226, X 171, T [0.5, 0.75, 0.75, 0.75, 0.75]
+  glm: X ∩ S 76행 | z 단독 0.5263 (40) | 섞은 d′ 0.5132 | V11 0.5132 | D4P(nested T) 0.5526 | 학습 전 S1H-X z 단독 0.5263, 섞은 0.5132 | fold 0 18행 z 10 / V11 11 맞음 | A 168, X 114, T [3, 8, 5, 8, 2]
+  fg53: X ∩ S 26행 | z 단독 0.6154 (16) | 섞은 d′ 0.5000 | V11 0.4615 | D4P(nested T) 0.5000 | 학습 전 S1H-X z 단독 0.6154, 섞은 0.5000 | fold 0 2행 z 2 / V11 2 맞음 | A 88, X 52, T [2, 1.5, 1, 3, 5]
+  fgfl: X ∩ S 29행 | z 단독 0.6207 (18) | 섞은 d′ 0.6552 | V11 0.6552 | D4P(nested T) 0.6207 | 학습 전 S1H-X z 단독 0.6207, 섞은 0.6552 | fold 0 4행 z 3 / V11 3 맞음 | A 97, X 56, T [1, 0.75, 1.5, 1, 1.5]
+  4쌍 합 X ∩ S 291행 (기대 291) | z 단독 0.6873 (200행) | 섞은 d′ 0.6495 (189) | V11 0.5979 (174) | D4P 0.6151 (179) | S1H-X z 단독 0.6873 (200), 섞은 0.6495
+  fold 0: X ∩ S 56행, z 단독 0.6607 (37), V11 0.6071 (34)
+
+== 2. H22 군(β 0.5, nested T) OOF SK, 2699행: BA 0.6494 (V11 0.6446, Δ +0.0048) | V11 대비 고침 27 / 망침 14 | fold 0 고침 6 / 망침 6 | 게이트 뒤 BA 0.6475 | S1H-X 군 SK 0.6494, D4P SK 0.6468 [0.1분]
+
+== 3. 짝 단위 정확도 (진짜 짝: 같은 프롬프트의 a 지문 i, b 지문 j; 맞음 = sign(c(i, j)) > 0, V11 = sign(d_i − d_j)) [0.1분]
+  gem: 프롬프트 150개 | 교차 인코더 0.7333 | 학습 전 S1H-X 0.7333 | V11 0.7533 | v4 0.7067 || 둘 다 X·같은 묶음 짝 79개: 교차 인코더 0.7722, V11 0.7468
+  glm: 프롬프트 150개 | 교차 인코더 0.6267 | 학습 전 S1H-X 0.6267 | V11 0.6133 | v4 0.7133 || 둘 다 X·같은 묶음 짝 31개: 교차 인코더 0.5806, V11 0.3871
+  fg53: 프롬프트 149개 | 교차 인코더 0.6644 | 학습 전 S1H-X 0.6644 | V11 0.7181 | v4 0.6779 || 둘 다 X·같은 묶음 짝 6개: 교차 인코더 0.5000, V11 0.5000
+  fgfl: 프롬프트 149개 | 교차 인코더 0.7047 | 학습 전 S1H-X 0.7047 | V11 0.7047 | v4 0.6913 || 둘 다 X·같은 묶음 짝 7개: 교차 인코더 0.5714, V11 0.7143
+  진짜 짝 합 598개 (기대 598) | 교차 인코더 0.6823, V11 0.6973
+
+== 4. gem 대조: H9 E1(지문 하나씩, 같은 시작·같은 짝 파일)과 S1 추가 문턱 [0.1분]
+  gem X ∩ S 160행 sign(z) 정확도: H9 E1 0.6500 vs 교차 인코더 0.7875 | 진짜 짝 150개 sign(z_i − z_j): H9 E1 0.7400 vs 교차 인코더 0.7333
+  S1 추가 문턱: gem S 215행 섞은 쌍 안 정확도(X 밖은 V11) 0.7116 (기준 0.6765) -> 참 | C4 0.6698 | 판정에 쓰지 않음
+
+== 5. 그 밖의 진단 [0.1분]
+  검증 짝: selftest라 없음
+  m18 짝 상대 순서쌍 552개 중 같은 프롬프트 비율 0.9819 | X 행 짝 상대 수 평균 gem 1.24, glm 1.65, fg53 1.38, fgfl 1.43
+  |s| H22: 중앙값 0.648, 90% 1.846, 99% 3.012, 최대 4.721 | 순서 일관성 sign(s(i, j)) = −sign(s(j, i)) 1.0000
+  |s| S1H: 중앙값 0.648, 90% 1.846, 99% 3.012, 최대 4.721 | 순서 일관성 sign(s(i, j)) = −sign(s(j, i)) 1.0000
+  학습 기록: selftest라 없음
+
+== 판정 입력 (design 5.2절, 실행 전 고정. 판정은 S2) — selftest(가짜 s) [0.1분]
+  P0-1 X ∩ S 291행 교차 인코더 z 단독 쌍 안 정확도 0.6873 (200행) (기준 ≥ 0.6279, 183행 이상) -> 참
+  P0-2 H22 군 OOF SK 2699행 V11 대비 고침 27 / 망침 14 (기준 고침 > 망침) -> 참
+  P0 (모두 참) -> 참
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/p0_eval_selftest.json
+P0 통과
+### H22 P0 평가 끝 [0.1분]
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H22_pair_xenc/p0_eval.py --selftest"
+	User time (seconds): 8.60
+	System time (seconds): 0.33
+	Percent of CPU this job got: 140%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.35
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 494628
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 67522
+	Voluntary context switches: 22
+	Involuntary context switches: 1651
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== 0. 입력 [0.0분]
+  V11 게이트 뒤 BA 0.6420, SK BA 0.6446 (기대 0.6420 / 0.6446)
+  selftest: s 자리 = 가짜 s(i, j) = d_i − d_j (d = v9 4B 로짓 a − b), 순서쌍 14,344개
+  H22: c(i, j) + c(j, i) 최대 0, 반대 순서 없는 순서쌍 0개 (R6, 기대 0 / 0)
+  S1H: c(i, j) + c(j, i) 최대 0, 반대 순서 없는 순서쌍 0개 (R6, 기대 0 / 0)
+  T_(p,k) nested (fold 0~4): H22 gem [0.5, 0.75, 0.75, 0.75, 0.75], glm [3, 8, 5, 8, 2], fg53 [2, 1.5, 1, 3, 5], fgfl [1, 0.75, 1.5, 1, 1.5] | S1H gem [0.5, 0.75, 0.75, 0.75, 0.75], glm [3, 8, 5, 8, 2], fg53 [2, 1.5, 1, 3, 5], fgfl [1, 0.75, 1.5, 1, 1.5]
+
+== 1. 쌍별 X ∩ S 쌍 안 정확도 (A = G 1·2순위가 쌍, S = A 중 정답 쌍 안, X = A 중 같은 묶음에 짝 상대) [0.1분]
+  gem: X ∩ S 160행 | z 단독 0.7875 (126) | 섞은 d′ 0.7375 | V11 0.6500 | D4P(nested T) 0.6625 | 학습 전 S1H-X z 단독 0.7875, 섞은 0.7375 | fold 0 32행 z 22 / V11 18 맞음 | A 226, X 171, T [0.5, 0.75, 0.75, 0.75, 0.75]
+  glm: X ∩ S 76행 | z 단독 0.5263 (40) | 섞은 d′ 0.5132 | V11 0.5132 | D4P(nested T) 0.5526 | 학습 전 S1H-X z 단독 0.5263, 섞은 0.5132 | fold 0 18행 z 10 / V11 11 맞음 | A 168, X 114, T [3, 8, 5, 8, 2]
+  fg53: X ∩ S 26행 | z 단독 0.6154 (16) | 섞은 d′ 0.5000 | V11 0.4615 | D4P(nested T) 0.5000 | 학습 전 S1H-X z 단독 0.6154, 섞은 0.5000 | fold 0 2행 z 2 / V11 2 맞음 | A 88, X 52, T [2, 1.5, 1, 3, 5]
+  fgfl: X ∩ S 29행 | z 단독 0.6207 (18) | 섞은 d′ 0.6552 | V11 0.6552 | D4P(nested T) 0.6207 | 학습 전 S1H-X z 단독 0.6207, 섞은 0.6552 | fold 0 4행 z 3 / V11 3 맞음 | A 97, X 56, T [1, 0.75, 1.5, 1, 1.5]
+  4쌍 합 X ∩ S 291행 (기대 291) | z 단독 0.6873 (200행) | 섞은 d′ 0.6495 (189) | V11 0.5979 (174) | D4P 0.6151 (179) | S1H-X z 단독 0.6873 (200), 섞은 0.6495
+  fold 0: X ∩ S 56행, z 단독 0.6607 (37), V11 0.6071 (34)
+
+== 2. H22 군(β 0.5, nested T) OOF SK, 2699행: BA 0.6494 (V11 0.6446, Δ +0.0048) | V11 대비 고침 27 / 망침 14 | fold 0 고침 6 / 망침 6 | 게이트 뒤 BA 0.6475 | S1H-X 군 SK 0.6494, D4P SK 0.6468 [0.1분]
+
+== 3. 짝 단위 정확도 (진짜 짝: 같은 프롬프트의 a 지문 i, b 지문 j; 맞음 = sign(c(i, j)) > 0, V11 = sign(d_i − d_j)) [0.1분]
+  gem: 프롬프트 150개 | 교차 인코더 0.7333 | 학습 전 S1H-X 0.7333 | V11 0.7533 | v4 0.7067 || 둘 다 X·같은 묶음 짝 79개: 교차 인코더 0.7722, V11 0.7468
+  glm: 프롬프트 150개 | 교차 인코더 0.6267 | 학습 전 S1H-X 0.6267 | V11 0.6133 | v4 0.7133 || 둘 다 X·같은 묶음 짝 31개: 교차 인코더 0.5806, V11 0.3871
+  fg53: 프롬프트 149개 | 교차 인코더 0.6644 | 학습 전 S1H-X 0.6644 | V11 0.7181 | v4 0.6779 || 둘 다 X·같은 묶음 짝 6개: 교차 인코더 0.5000, V11 0.5000
+  fgfl: 프롬프트 149개 | 교차 인코더 0.7047 | 학습 전 S1H-X 0.7047 | V11 0.7047 | v4 0.6913 || 둘 다 X·같은 묶음 짝 7개: 교차 인코더 0.5714, V11 0.7143
+  진짜 짝 합 598개 (기대 598) | 교차 인코더 0.6823, V11 0.6973
+
+== 4. gem 대조: H9 E1(지문 하나씩, 같은 시작·같은 짝 파일)과 S1 추가 문턱 [0.1분]
+  gem X ∩ S 160행 sign(z) 정확도: H9 E1 0.6500 vs 교차 인코더 0.7875 | 진짜 짝 150개 sign(z_i − z_j): H9 E1 0.7400 vs 교차 인코더 0.7333
+  S1 추가 문턱: gem S 215행 섞은 쌍 안 정확도(X 밖은 V11) 0.7116 (기준 0.6765) -> 참 | C4 0.6698 | 판정에 쓰지 않음
+
+== 5. 그 밖의 진단 [0.1분]
+  검증 짝: selftest라 없음
+  m18 짝 상대 순서쌍 552개 중 같은 프롬프트 비율 0.9819 | X 행 짝 상대 수 평균 gem 1.24, glm 1.65, fg53 1.38, fgfl 1.43
+  |s| H22: 중앙값 0.648, 90% 1.846, 99% 3.012, 최대 4.721 | 순서 일관성 sign(s(i, j)) = −sign(s(j, i)) 1.0000
+  |s| S1H: 중앙값 0.648, 90% 1.846, 99% 3.012, 최대 4.721 | 순서 일관성 sign(s(i, j)) = −sign(s(j, i)) 1.0000
+  학습 기록: selftest라 없음
+
+== 판정 입력 (design 5.2절, 실행 전 고정. 판정은 S2) — selftest(가짜 s) [0.1분]
+  P0-1 X ∩ S 291행 교차 인코더 z 단독 쌍 안 정확도 0.6873 (200행) (기준 ≥ 0.6279, 183행 이상) -> 참
+  P0-2 H22 군 OOF SK 2699행 V11 대비 고침 27 / 망침 14 (기준 고침 > 망침) -> 참
+  P0 (모두 참) -> 참
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/p0_eval_selftest.json
+P0 통과
+### H22 P0 평가 끝 [0.1분]
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H22_pair_xenc/p0_eval.py --selftest"
+	User time (seconds): 8.59
+	System time (seconds): 0.31
+	Percent of CPU this job got: 142%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 495648
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 66240
+	Voluntary context switches: 20
+	Involuntary context switches: 1059
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

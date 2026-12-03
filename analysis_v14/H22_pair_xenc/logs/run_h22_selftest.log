@@ -1,0 +1,175 @@
+===== expq v14_h22_selftest 시작 2026-12-03 13:02:06 =====
+### 2026-12-03 13:02:06 H22 run 시작 (selftest, 59b8f31, pid 2818449)
+### 2026-12-03 13:02:06 시작: .venv/bin/python -I -W ignore analysis_v14/H22_pair_xenc/p0_eval.py --selftest -> analysis_v14/H22_pair_xenc/logs/p0_eval_selftest.log
+### 2026-12-03 13:02:12 끝: analysis_v14/H22_pair_xenc/logs/p0_eval_selftest.log (Maximum resident set size (kbytes): 494628)
+### 2026-12-03 13:02:12 시작: .venv/bin/python -I -W ignore analysis_v14/H22_pair_xenc/h22_eval.py --selftest -> analysis_v14/H22_pair_xenc/logs/h22_eval_selftest.log
+### 2026-12-03 13:03:34 끝: analysis_v14/H22_pair_xenc/logs/h22_eval_selftest.log (Maximum resident set size (kbytes): 450524)
+### 2026-12-03 13:03:34 시작: .venv/bin/python -I -W ignore analysis_v14/H22_pair_xenc/sim_h22.py --selftest -> analysis_v14/H22_pair_xenc/logs/sim_h22_selftest.log
+### 2026-12-03 13:05:20 실패 (종료 코드 2, 단계 analysis_v14/H22_pair_xenc/logs/sim_h22_selftest.log)
+--- analysis_v14/H22_pair_xenc/logs/sim_h22_selftest.log 끝 30줄
+  R5 m18 적용 가능 행(X 합) 평균 393.0 (기대 393.0) | 쌍별 gem 171.0, glm 114.0, fg53 52.0, fgfl 56.0
+  R5 m6 적용 가능 행(X 합) 평균 52.2 (기대 52.2) | 쌍별 gem 20.6, glm 17.4, fg53 6.5, fgfl 7.8
+  R5 m3 적용 가능 행(X 합) 평균 11.6 (기대 11.6) | 쌍별 gem 5.5, glm 3.0, fg53 1.6, fgfl 1.3
+  R5 표본에서 나온 필요한 순서쌍 13,398개 = needed_pairs.parquet 13,398개 -> 맞음 (표본에만 0, 파일에만 0)
+  R6 모든 표본에서 필요한 c가 점수 표에 있음 (zvals 성공) -> 맞음
+### H22 시뮬레이션 실패: 재현 점검 R5 어긋남
+Command exited with non-zero status 2
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H22_pair_xenc/sim_h22.py --selftest"
+	User time (seconds): 109.38
+	System time (seconds): 1.22
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:45.48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 507640
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 432338
+	Voluntary context switches: 51
+	Involuntary context switches: 3086
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 2
+### H22 실패
+Command exited with non-zero status 2
+	Command being timed: "bash -c bash analysis_v14/H22_pair_xenc/run_h22.sh selftest"
+	User time (seconds): 199.73
+	System time (seconds): 2.11
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:13.66
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 507640
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 574548
+	Voluntary context switches: 187
+	Involuntary context switches: 14000
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 152
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 2
+===== expq v14_h22_selftest2 시작 2026-12-03 13:09:07 =====
+### 2026-12-03 13:09:07 H22 run 시작 (selftest, 3263c91, pid 2827666)
+### 2026-12-03 13:09:07 시작: .venv/bin/python -I -W ignore analysis_v14/H22_pair_xenc/p0_eval.py --selftest -> analysis_v14/H22_pair_xenc/logs/p0_eval_selftest.log
+### 2026-12-03 13:09:13 끝: analysis_v14/H22_pair_xenc/logs/p0_eval_selftest.log (Maximum resident set size (kbytes): 495648)
+### 2026-12-03 13:09:13 시작: .venv/bin/python -I -W ignore analysis_v14/H22_pair_xenc/h22_eval.py --selftest -> analysis_v14/H22_pair_xenc/logs/h22_eval_selftest.log
+### 2026-12-03 13:10:31 끝: analysis_v14/H22_pair_xenc/logs/h22_eval_selftest.log (Maximum resident set size (kbytes): 450308)
+### 2026-12-03 13:10:31 시작: .venv/bin/python -I -W ignore analysis_v14/H22_pair_xenc/sim_h22.py --selftest -> analysis_v14/H22_pair_xenc/logs/sim_h22_selftest.log
+### 2026-12-03 13:12:23 끝: analysis_v14/H22_pair_xenc/logs/sim_h22_selftest.log (Maximum resident set size (kbytes): 507968)
+--- 판정 입력 (p0_eval_selftest.log)
+== 판정 입력 (design 5.2절, 실행 전 고정. 판정은 S2) — selftest(가짜 s) [0.1분]
+  P0-1 X ∩ S 291행 교차 인코더 z 단독 쌍 안 정확도 0.6873 (200행) (기준 ≥ 0.6279, 183행 이상) -> 참
+  P0-2 H22 군 OOF SK 2699행 V11 대비 고침 27 / 망침 14 (기준 고침 > 망침) -> 참
+  P0 (모두 참) -> 참
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/p0_eval_selftest.json
+P0 통과
+### H22 P0 평가 끝 [0.1분]
+== 판정 입력 (design 5.2절, 실행 전 고정. 판정은 S2) — selftest(가짜 s) [0.1분]
+  P0-1 X ∩ S 291행 교차 인코더 z 단독 쌍 안 정확도 0.6873 (200행) (기준 ≥ 0.6279, 183행 이상) -> 참
+  P0-2 H22 군 OOF SK 2699행 V11 대비 고침 27 / 망침 14 (기준 고침 > 망침) -> 참
+  P0 (모두 참) -> 참
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/p0_eval_selftest.json
+P0 통과
+### H22 P0 평가 끝 [0.1분]
+--- 판정 입력 (h22_eval_selftest.log)
+== 판정 입력 (design 7장, 실행 전 고정. 판정은 S2) — selftest(교차 인코더 = v9 4B 가짜 s) [1.3분]
+  C1 Δ_SK(H22 − V11) +0.0048 (+0.004812) (기준 ≥ +0.004) -> 참 | P(Δ>0) 0.968 (기준 ≥ 0.90) -> 참 | Δ>0 fold 4/5 (기준 ≥ 4) -> 참 | 95% 구간 [-0.0000, +0.0096] | fold별 +0.0000 / +0.0000 / +0.0019 / +0.0093 / +0.0130 | C1 -> 참
+  C2·C3: sim_h22.log '판정 입력' 줄
+  C4 Δ_SK(H22 − D4P) +0.0026 (+0.002593) (기준 > 0) -> 참 | P(Δ>0) 0.817, Δ>0 fold 3/5 | 95% 구간 [-0.0030, +0.0081]
+  C5 Δ_SK(H22s − V11) +0.0048 (+0.004812) (기준 > 0) -> 참 | P(Δ>0) 0.968, Δ>0 fold 4/5 | 95% 구간 [-0.0000, +0.0096]
+  C6 목표 밖 13개 라벨 SK recall 평균 Δ(H22 − V11) -0.0005 (-0.000513) (기준 ≥ −0.005) -> 참
+  (기각 규칙) Δ_SK(H22 − V11) ≤ 0 -> 거짓 | P(Δ>0) < 0.70 -> 거짓 | Δ_SK(H22 − D4P) ≤ 0 -> 거짓 | (C2의 Δ̄ < −0.0020은 sim_h22.log, P0는 p0_eval.log)
+  (참고) D4P: 게이트 뒤 0.6457, SK 0.6468 | Δ_SK(D4P − V11) +0.0022 [-0.0030, +0.0071] P(Δ>0) 0.807 | fold별 +0.0019 / +0.0019 / +0.0000 / +0.0019 / +0.0056 | Δ>0 fold 4/5
+  재현 점검: R1 맞음, R2 맞음, R4 맞음, R5(OOF) 맞음, R6 맞음, R3·R5(시나리오)는 sim_h22.log
+  selftest: H22s 자리에 같은 가짜 s를 넣었으므로 H22 = H22s (SK argmax 다른 지문 0개, 기대 0)
+  판정 숫자 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/h22_eval_selftest.json
+
+### H22 평가 끝 [1.3분]
+== 판정 입력 (design 7장, 실행 전 고정. 판정은 S2) — selftest(교차 인코더 = v9 4B 가짜 s) [1.3분]
+  C1 Δ_SK(H22 − V11) +0.0048 (+0.004812) (기준 ≥ +0.004) -> 참 | P(Δ>0) 0.968 (기준 ≥ 0.90) -> 참 | Δ>0 fold 4/5 (기준 ≥ 4) -> 참 | 95% 구간 [-0.0000, +0.0096] | fold별 +0.0000 / +0.0000 / +0.0019 / +0.0093 / +0.0130 | C1 -> 참
+  C2·C3: sim_h22.log '판정 입력' 줄
+  C4 Δ_SK(H22 − D4P) +0.0026 (+0.002593) (기준 > 0) -> 참 | P(Δ>0) 0.817, Δ>0 fold 3/5 | 95% 구간 [-0.0030, +0.0081]
+  C5 Δ_SK(H22s − V11) +0.0048 (+0.004812) (기준 > 0) -> 참 | P(Δ>0) 0.968, Δ>0 fold 4/5 | 95% 구간 [-0.0000, +0.0096]
+  C6 목표 밖 13개 라벨 SK recall 평균 Δ(H22 − V11) -0.0005 (-0.000513) (기준 ≥ −0.005) -> 참
+  (기각 규칙) Δ_SK(H22 − V11) ≤ 0 -> 거짓 | P(Δ>0) < 0.70 -> 거짓 | Δ_SK(H22 − D4P) ≤ 0 -> 거짓 | (C2의 Δ̄ < −0.0020은 sim_h22.log, P0는 p0_eval.log)
+  (참고) D4P: 게이트 뒤 0.6457, SK 0.6468 | Δ_SK(D4P − V11) +0.0022 [-0.0030, +0.0071] P(Δ>0) 0.807 | fold별 +0.0019 / +0.0019 / +0.0000 / +0.0019 / +0.0056 | Δ>0 fold 4/5
+  재현 점검: R1 맞음, R2 맞음, R4 맞음, R5(OOF) 맞음, R6 맞음, R3·R5(시나리오)는 sim_h22.log
+  selftest: H22s 자리에 같은 가짜 s를 넣었으므로 H22 = H22s (SK argmax 다른 지문 0개, 기대 0)
+  판정 숫자 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/h22_eval_selftest.json
+
+### H22 평가 끝 [1.3분]
+--- 재현 점검 (sim_h22_selftest.log)
+  (scen, seed) 302개 (기대 302) | 최대 절대 차이 0 | H3에 없는 표본 0개 -> R3 맞음
+  R2 표본마다 β = 0 슬롯 점수 − G[src] 최대 절대 차이 4.4e-16 (기준 < 1e-9) -> 맞음
+  R5 표본 (scen, seed) 302개의 쌍별 X 수 vs s2_scen_counts.csv(S2): 다른 칸 3개, S2에 없는 표본 0개 (기대 0 / 0) -> 틀림
+  R5 m18 적용 가능 행(X 합) 평균 393.0 (기대 393.0) | 쌍별 gem 171.0, glm 114.0, fg53 52.0, fgfl 56.0
+  R5 m6 적용 가능 행(X 합) 평균 52.2 (기대 52.2) | 쌍별 gem 20.6, glm 17.4, fg53 6.5, fgfl 7.8
+  R5 m3 적용 가능 행(X 합) 평균 11.6 (기대 11.6) | 쌍별 gem 5.5, glm 3.0, fg53 1.6, fgfl 1.3
+  R5 표본에서 나온 필요한 순서쌍 13,398개 = needed_pairs.parquet 13,398개 -> 맞음 (표본에만 0, 파일에만 0)
+  R6 모든 표본에서 필요한 c가 점수 표에 있음 (zvals 성공) -> 맞음
+  (scen, seed) 302개 (기대 302) | 최대 절대 차이 0 | H3에 없는 표본 0개 -> R3 맞음
+  R2 표본마다 β = 0 슬롯 점수 − G[src] 최대 절대 차이 4.4e-16 (기준 < 1e-9) -> 맞음
+  R5 표본 (scen, seed) 302개의 쌍별 X 수(S2 partners() 정의: 같은 src 짝 상대도 셈) vs s2_scen_counts.csv(S2): 다른 칸 0개, S2에 없는 표본 0개 (기대 0 / 0) -> 맞음
+  R5 m18 적용 가능 행(X 합) 평균 393.0 (기대 393.0) | 쌍별 gem 171.0, glm 114.0, fg53 52.0, fgfl 56.0
+  R5 m6 적용 가능 행(X 합) 평균 52.2 (기대 52.2) | 쌍별 gem 20.6, glm 17.4, fg53 6.5, fgfl 7.8
+  R5 m3 적용 가능 행(X 합) 평균 11.6 (기대 11.6) | 쌍별 gem 5.5, glm 3.0, fg53 1.6, fgfl 1.3
+  R5 표본에서 나온 필요한 순서쌍 13,398개 = needed_pairs.parquet 13,398개 -> 맞음 (표본에만 0, 파일에만 0)
+  R6 모든 표본에서 필요한 c가 점수 표에 있음 (zvals 성공) -> 맞음
+  재현 점검 R3 맞음 (위 3장), 게이트 재현 맞음 (위 1장), R2·R5·R6 맞음 (위 3장)
+--- 판정 입력 (sim_h22_selftest.log)
+== 판정 입력 (design 7장, 실행 전 고정. 판정은 S2) — selftest(H22 = v9 4B 가짜 s) [1.8분]
+  C2 G2 test 경로 P 6개 Δ̄ (H22 − V11, m18·m12·m9·m6·m3·mvar 평균 Δ의 같은 가중 평균) +0.0009 (+0.000856) (기준 > 0) -> 참 | Δ̄ bootstrap 2.5 / 97.5 백분위수 -0.0017 / +0.0032
+  C3 G2 test 경로 P 7개(+ imb) 시나리오 평균 Δ(H22 − V11)의 최솟값 -0.0006 (-0.000597) (기준 ≥ −0.003) -> 참 | m18 +0.0004, m12 +0.0018, m9 +0.0013, m6 -0.0006, m3 +0.0007, mvar +0.0015, imb +0.0011
+  (기각 규칙) C2의 Δ̄ < −0.0020 -> 거짓
+  (참고) D4P − V11: P 6개 Δ̄ -0.0006, P 7개 최솟값 -0.0026 | m18 -0.0026, m12 -0.0005, m9 +0.0003, m6 -0.0019, m3 +0.0020, mvar -0.0009, imb -0.0014
+  (참고) H22s − V11: P 6개 Δ̄ +0.0009, P 7개 최솟값 -0.0006 | m18 +0.0004, m12 +0.0018, m9 +0.0013, m6 -0.0006, m3 +0.0007, mvar +0.0015, imb +0.0011
+  (참고) H22_fullT − V11: P 6개 Δ̄ +0.0010, P 7개 최솟값 -0.0005 | m18 +0.0007, m12 +0.0021, m9 +0.0013, m6 -0.0005, m3 +0.0009, mvar +0.0014, imb +0.0011
+  (참고) H22_S1H − V11: P 6개 Δ̄ +0.0009, P 7개 최솟값 -0.0006 | m18 +0.0004, m12 +0.0018, m9 +0.0013, m6 -0.0006, m3 +0.0007, mvar +0.0015, imb +0.0011
+  (참고) H22_b0.25 − V11: P 6개 Δ̄ +0.0006, P 7개 최솟값 -0.0005 | m18 +0.0011, m12 +0.0007, m9 +0.0009, m6 -0.0005, m3 +0.0012, mvar +0.0004, imb +0.0008
+  (참고) H22_b0.75 − V11: P 6개 Δ̄ +0.0006, P 7개 최솟값 -0.0008 | m18 -0.0004, m12 +0.0012, m9 +0.0010, m6 -0.0008, m3 +0.0009, mvar +0.0015, imb +0.0005
+  (참고) H22_b1.0 − V11: P 6개 Δ̄ -0.0002, P 7개 최솟값 -0.0033 | m18 -0.0033, m12 +0.0006, m9 +0.0003, m6 -0.0013, m3 +0.0011, mvar +0.0012, imb +0.0005
+  (참고) D4P_X − V11: P 6개 Δ̄ -0.0007, P 7개 최솟값 -0.0026 | m18 -0.0026, m12 -0.0005, m9 +0.0000, m6 -0.0010, m3 +0.0005, mvar -0.0009, imb -0.0009
+  (참고) H22_sign − V11: P 6개 Δ̄ +0.0020, P 7개 최솟값 -0.0007 | m18 +0.0030, m12 +0.0037, m9 +0.0020, m6 -0.0007, m3 +0.0006, mvar +0.0034, imb +0.0028
+  재현 점검 R3 맞음 (위 3장), 게이트 재현 맞음 (위 1장), R2·R5·R6 맞음 (위 3장)
+  종합 (h22_eval_selftest.json에서 C1·C4·C5·C6): C1 참 (Δ +0.0048, P 0.968, fold 4/5), C2 참, C3 참, C4 참 (Δ +0.0026), C5 참 (Δ +0.0048), C6 참 (Δ -0.0005) | C1~C6 모두 참 참
+  종합 기각 규칙: Δ_SK(H22 − V11) ≤ 0 거짓 | P(Δ>0) < 0.70 거짓 | Δ_SK(H22 − D4P) ≤ 0 거짓 | C2 Δ̄ < −0.0020 거짓 | 하나라도 참 거짓 (P0 거짓 여부는 p0_eval.log)
+
+### H22 시뮬레이션 끝 [1.8분]
+### H22 run selftest 끝 2026-12-03 13:12:23
+	Command being timed: "bash -c bash analysis_v14/H22_pair_xenc/run_h22.sh selftest"
+	User time (seconds): 210.71
+	System time (seconds): 2.06
+	Percent of CPU this job got: 108%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:16.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 507968
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 643058
+	Voluntary context switches: 224
+	Involuntary context switches: 6143
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 536
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
