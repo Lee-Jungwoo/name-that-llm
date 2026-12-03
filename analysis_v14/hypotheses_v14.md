@@ -56,6 +56,7 @@
 | v14-H49 | 공개 정제 데이터(nlm-matched-clean·Open Pool v13 판)로 Stage 1 다시 학습, DeBERTa 먼저 | 새 데이터 (CPU 감사 → GPU) | H39 P1 A항 | 진행 (WSL) | 스펙 spec_S2_v14_H49.md |
 | v14-H50 | H12 보류 다시: 안 돌린 VM 2(C0 → H12r)로 H12 − C0 판정 | 새 데이터 재확인 (GPU, Colab) | 사용자 지시 | 진행 (Colab 2순위) | ctx_6a951bcadd03, spec_S2_v14_H50.md |
 | v14-H51 | H22 보류 다시: 안 돌린 H22s(seed 142)로 G2 경로 부호가 잡음인지 | 새 아키텍처 재확인 (GPU, Colab) | 사용자 지시 | 진행 (Colab 1순위) | ctx_6a951bcadd03, spec_S2_v14_H50.md |
+| v14-H52 | 주 LoRA에 MLP LoRA + 층 18 → 24(공개 판독기 구조를 우리 데이터로 직접), 축소판 Stage 1 대조 | 새 아키텍처 (GPU) | H48 P0-0 다음 후보, H39 P1 B항 | 대기 (GPU) | 스펙 spec_S2_v14_H52.md |
 
 ## 고른 이유 (2026-12-02 18:30)
 - 리포트 요소는 v12에서 다 썼다. v14는 사용자 새 규칙(새 아키텍처·새 데이터)을 따른다. 출처는 모두 자체로 센다.
