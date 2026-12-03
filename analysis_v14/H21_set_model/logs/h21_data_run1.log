@@ -1,0 +1,54 @@
+== 1. 풀 읽기 (load_pool, id·prompt_canon 열 추가) [0.0분]
+  load_pool 231036행 (기대 231036), 라벨 18개 원본 231036행 → train 정규화 텍스트 같은 행 제외 0행 | 풀 id 중복 0 | prompt_canon 결측 0
+  R2-a 플래그 flag_near_train_prompt True 0행, flag_train_prompt_regen True 0행 (기준 0) | R2-b train과 정규화 텍스트가 같은 행 0행 (기준 0)
+
+== 2. 풀 묶음 (서로 다른 라벨 3개 이상, 칸마다 하나) [0.4분]
+  묶음 17401 (기대 17401), 칸 149548 (기대 149548), VAL_P 묶음 3406 (기대 3406) / 칸 29709 | TRAIN_P 묶음 13995 / 칸 119839
+  반 A 묶음 8632 / 칸 73809 | 반 B 묶음 8769 / 칸 75739
+  라벨별 칸 수: gpt-5.5 9139, gpt-5.6-luna 10523, gpt-5.6-sol 9790, gpt-5.6-terra 10087, gpt-6-astra 8531, gemini-3.1-pro-preview 6070, gemini-3.6-flash 8226, gemini-3.7-flash 1269, gemini-3.8-flash 9403, claude-fable-5 9319, claude-opus-4-6 10034, claude-opus-4-8 10994, claude-opus-5 8381, claude-sonnet-5 11491, qwen3.8-max 3774, glm-5.3 8143, glm-5.3-flash 8264, kimi-k3 6110 | 최소 gemini-3.7-flash 1269, 최대 claude-sonnet-5 11491
+  묶음 크기(라벨 수) 분포: 3:3308, 4:2422, 5:1963, 6:473, 7:368, 8:729, 9:1482, 10:512, 11:782, 12:892, 13:595, 14:458, 15:483, 16:877, 17:1339, 18:718
+  R2-c 다시 만들어 같음 참
+  R2 (플래그 0, train 겹침 0, 묶음·칸·VAL_P 수, 다시 만들어 같음) -> 맞음
+  저장 out/v14/H21/data/pool_set.parquet: 149548행, 열 ['id', 'model', 'y', 'prompt_canon', 'split', 'half', 'text_sha1']
+
+== 3. 지문 피처 s 35개 (문체 27 log1p + 구조 8) [3.1분]
+  풀 칸 (149548, 35) [4.5분]
+  train (2699, 35) (oof_v10 ids 순서), test (3, 35) | 표준편차 0인 피처 5개 | 모두 유한 참
+  피처별 TRAIN_P 평균 / 표준편차 / train z 평균: 
+    sty_n_words                     4.6397    0.4868 -0.020
+    sty_n_sents                     1.7629    0.3851 -0.172
+    sty_sent_len_mean               3.1214    0.2602 +0.266
+    sty_sent_len_std                1.8936    0.5063 -0.153
+    sty_word_len_mean               1.8472    0.0878 +0.130
+    sty_long_word_ratio             0.1241    0.0590 +0.105
+    sty_mattr                       0.6378    0.0233 +0.331
+    sty_func_ratio                  0.2740    0.0446 -0.037
+    sty_em_dash                     0.3582    0.4837 -0.008
+    sty_spaced_em_dash              0.0304    0.1672 -0.030
+    sty_en_dash                     0.0090    0.0856 -0.067
+    sty_semicolon                   0.2094    0.3481 +0.162
+    sty_colon                       0.3487    0.4017 +0.078
+    sty_comma                       2.2415    0.3140 +0.119
+    sty_paren                       0.0470    0.2251 -0.172
+    sty_question                    0.0333    0.1643 -0.075
+    sty_curly_apos                  0.2225    0.4227 -0.110
+    sty_straight_apos               0.2899    0.4825 -0.021
+    sty_curly_quote                 0.0856    0.3324 -0.140
+    sty_straight_quote              0.1095    0.3726 -0.182
+    sty_contraction                 0.4884    0.5293 -0.094
+    sty_first_person                0.2141    0.4968 +0.384
+    sty_second_person               0.2023    0.5154 +0.013
+    sty_not_but                     0.0841    0.2264 +0.463
+    sty_ly_adverb                   0.9816    0.5930 -0.213
+    sty_conj_start                  0.0249    0.0652 +0.078
+    sty_mid_caps                    0.0205    0.0297 -0.249
+    st_log1p_lines                  0.6931    0.0000 +1.000
+    st_log1p_paras                  0.6931    0.0000 +1.000
+    st_bullet_ratio                 0.0000    1.0000 +0.000
+    st_numbered_ratio               0.0000    1.0000 +0.000
+    st_log1p_headings               0.0000    1.0000 +0.000
+    st_log1p_bold                   0.0000    1.0000 +0.000
+    st_log1p_words_per_line         4.6397    0.4868 -0.020
+    st_colon_end_ratio              0.0000    1.0000 +0.000
+  저장 out/v14/H21/data/feat_s.npz
+### H21 데이터 끝 [4.6분]
