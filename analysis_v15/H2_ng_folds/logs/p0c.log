@@ -1,0 +1,95 @@
+===== expq v15h2_p0c 시작 2026-12-04 01:10:13 =====
+예상 최대 메모리 8.5GB, MemAvailable 12.1GB
+노트북 name_that_llm_v15_H2.ipynb md5 cfaac634c1a5d2a4aea9dba32397b4fa | 셀 10·14·24·26·30·32·34는 기준(v14-H41)과 글자 그대로
+입력 ntl_open_pool.parquet: data/open-pool/ntl_open_pool.parquet, md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 일치
+입력 h41_proxy.parquet: out/v14/H41/proxy/h41_proxy.parquet, md5 5a71a9e42639fd1796724cf6651f3c60 일치
+-- 셀 8 실행 [0.0분]
+-- 셀 10 실행 [0.0분]
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+H41 대리: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H2/p0/input/ntl-h41-proxy/h41_proxy.parquet, 2,700행, 라벨 18개
+-- 셀 14 실행 [0.2분]
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+CFG: {'ngram_pool_per_label': 5000, 'ngram_pool_balance': True, 'ngram_train_weights': [12.0], 'stylo_alpha': 0.2, 'svc_c': 0.1, 'ngram_test': 'folds', 'n_folds': 5, 'seed': 42}
+fold: 커널 분할(out/v11/final_kernel_out/ntl_lora_v9_oof.npz 키 fold)로 바꿈. 로컬 StratifiedGroupKFold 분할과 같은가: False | fold별 행 수 [540, 540, 540, 539, 540]
+
+-- 셀 16 A (정의, 표본 추출, 벡터화) 실행 [0.7분]
+특성 수: 493279 | 5.8분
+문체 피처 27개, alpha=0.2 | 6.5분
+풀 표본 88,107행 (라벨당 최대 5,000개) | 라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+  5,000개에 못 미치는 라벨: {'gemini-3.7-flash': 3541, 'qwen3.8-max': 4566}
+풀 행 가중치 (라벨 균형 켬): 최소 0.9790 / 최대 1.3823 / 평균 1.0000 | 라벨별 가중치 합 최소 4,894.8 / 최대 4,894.8
+H2 대리: 2,700행 벡터화 (2700, 493279) (10초)
+-- 벡터화까지 6.7분, 최대 메모리(RssAnon) 5.6GB | 풀 표본 88,107행
+-- fit 1/20 [test fold 0, 뺀 fold 1]: train 행 1,619 | 4.6분 | liblinear 반복 31 | fold 0 BA 0.4704 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.7GB | 11.3분
+-- fit 2/20 [test fold 0, 뺀 fold 2]: train 행 1,619 | 4.5분 | liblinear 반복 31 | fold 0 BA 0.4796 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.7GB | 15.9분
+-- fit 3/20 [test fold 0, 뺀 fold 3]: train 행 1,620 | 4.6분 | liblinear 반복 31 | fold 0 BA 0.4815 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 20.5분
+-- fit 4/20 [test fold 0, 뺀 fold 4]: train 행 1,619 | 4.5분 | liblinear 반복 31 | fold 0 BA 0.4778 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 25.0분
+-- fit 5/20 [test fold 1, 뺀 fold 0]: train 행 1,619 | 4.6분 | liblinear 반복 31 | fold 1 BA 0.5259 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 29.6분
+-- fit 6/20 [test fold 1, 뺀 fold 2]: train 행 1,619 | 4.5분 | liblinear 반복 31 | fold 1 BA 0.5352 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 34.1분
+-- fit 7/20 [test fold 1, 뺀 fold 3]: train 행 1,620 | 4.5분 | liblinear 반복 31 | fold 1 BA 0.5222 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 38.6분
+-- fit 8/20 [test fold 1, 뺀 fold 4]: train 행 1,619 | 4.6분 | liblinear 반복 31 | fold 1 BA 0.5259 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 43.2분
+-- fit 9/20 [test fold 2, 뺀 fold 0]: train 행 1,619 | 4.4분 | liblinear 반복 31 | fold 2 BA 0.5037 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 47.6분
+-- fit 10/20 [test fold 2, 뺀 fold 1]: train 행 1,619 | 4.5분 | liblinear 반복 30 | fold 2 BA 0.5056 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 52.2분
+-- fit 11/20 [test fold 2, 뺀 fold 3]: train 행 1,620 | 4.4분 | liblinear 반복 29 | fold 2 BA 0.5222 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 56.6분
+-- fit 12/20 [test fold 2, 뺀 fold 4]: train 행 1,619 | 4.5분 | liblinear 반복 30 | fold 2 BA 0.5019 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 61.1분
+-- fit 13/20 [test fold 3, 뺀 fold 0]: train 행 1,620 | 4.5분 | liblinear 반복 31 | fold 3 BA 0.5208 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 65.6분
+-- fit 14/20 [test fold 3, 뺀 fold 1]: train 행 1,620 | 4.5분 | liblinear 반복 31 | fold 3 BA 0.5059 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 70.1분
+-- fit 15/20 [test fold 3, 뺀 fold 2]: train 행 1,620 | 4.4분 | liblinear 반복 29 | fold 3 BA 0.5079 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 74.6분
+-- fit 16/20 [test fold 3, 뺀 fold 4]: train 행 1,620 | 4.6분 | liblinear 반복 31 | fold 3 BA 0.5060 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 79.1분
+-- fit 17/20 [test fold 4, 뺀 fold 0]: train 행 1,619 | 4.5분 | liblinear 반복 31 | fold 4 BA 0.4778 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 83.7분
+-- fit 18/20 [test fold 4, 뺀 fold 1]: train 행 1,619 | 4.5분 | liblinear 반복 31 | fold 4 BA 0.4759 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 88.2분
+-- fit 19/20 [test fold 4, 뺀 fold 2]: train 행 1,619 | 4.5분 | liblinear 반복 31 | fold 4 BA 0.4889 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 92.7분
+-- fit 20/20 [test fold 4, 뺀 fold 3]: train 행 1,620 | 4.5분 | liblinear 반복 31 | fold 4 BA 0.4815 | 이 fit 최대 메모리 8.2GB, 전체 최대 8.2GB, MemAvailable 최소 3.6GB | 97.2분
+B (3개 fold로 맞춘 SVC 4개 평균) OOF BA 0.5030 | SVC 하나씩 평균 BA 0.5008
+저장: out/v15/H2/p0c/h2_nested.npz | 총 97.2분, 최대 메모리(RssAnon) 8.2GB, MemAvailable 최소 3.6GB
+p0c fit 끝
+A = 로컬 oof_ng (out/v15/H2/p0/h2_ng_local.npz), B = out/v15/H2/p0c/h2_nested.npz B, KOOF = v15 커널 n-gram OOF | LoRA·DeBERTa OOF: out/v14/H41/kernel_out/oof_v10.npz | n = 2699, 프롬프트 150개
+[A] n-gram 단독 0.5012 | 블렌드 0.6342 | 게이트 뒤 0.6424 | 게이트 + Sinkhorn(rho 0.35) 0.6446 [0.1분]
+[B] n-gram 단독 0.5030 | 블렌드 0.6346 | 게이트 뒤 0.6405 | 게이트 + Sinkhorn(rho 0.35) 0.6409 [0.1분]
+[KOOF] n-gram 단독 0.5016 | 블렌드 0.6342 | 게이트 뒤 0.6420 | 게이트 + Sinkhorn(rho 0.35) 0.6446 [0.1분]
+   (커널 로그 기준: n-gram 0.5016, 블렌드 0.6342, 게이트 0.6427, SK 0.6446. KOOF 판의 게이트는 로컬 LR 수치 차이로 0.6420 근처가 알려진 값)
+
+== 차이 (프롬프트 150개 단위 paired bootstrap 2000회): D = 1순위가 다른 train 행 비율, Δ = BA 차이 [95% 구간] P(Δ > 0), 고침 / 망침
+  [B − A]  (B: 3개 fold SVC 4개 평균, A: 4개 fold SVC 1개 = 표준 OOF)
+    n-gram 단독     : D 0.0482 (130 / 2699) | BA 0.5012 → 0.5030 | Δ +0.0019 [-0.0033, +0.0074] P(Δ>0) 0.742 | 고침 35 / 망침 30 / 둘 다 틀림 65
+    블렌드           : D 0.0082 (22 / 2699) | BA 0.6342 → 0.6346 | Δ +0.0004 [-0.0022, +0.0030] P(Δ>0) 0.563 | 고침 7 / 망침 6 / 둘 다 틀림 9
+    게이트 뒤         : D 0.0122 (33 / 2699) | BA 0.6424 → 0.6405 | Δ -0.0019 [-0.0056, +0.0015] P(Δ>0) 0.139 | 고침 9 / 망침 14 / 둘 다 틀림 10
+    게이트 + Sinkhorn: D 0.0119 (32 / 2699) | BA 0.6446 → 0.6409 | Δ -0.0037 [-0.0074, -0.0004] P(Δ>0) 0.016 | 고침 7 / 망침 17 / 둘 다 틀림 8
+  [KOOF − A]  (환경: v15 커널 OOF − 로컬 OOF)
+    n-gram 단독     : D 0.0037 (10 / 2699) | BA 0.5012 → 0.5016 | Δ +0.0004 [-0.0011, +0.0019] P(Δ>0) 0.625 | 고침 3 / 망침 2 / 둘 다 틀림 5
+    블렌드           : D 0.0000 (0 / 2699) | BA 0.6342 → 0.6342 | Δ +0.0000 [+0.0000, +0.0000] P(Δ>0) 0.000 | 고침 0 / 망침 0 / 둘 다 틀림 0
+    게이트 뒤         : D 0.0004 (1 / 2699) | BA 0.6424 → 0.6420 | Δ -0.0004 [-0.0011, +0.0000] P(Δ>0) 0.000 | 고침 0 / 망침 1 / 둘 다 틀림 0
+    게이트 + Sinkhorn: D 0.0000 (0 / 2699) | BA 0.6446 → 0.6446 | Δ +0.0000 [+0.0000, +0.0000] P(Δ>0) 0.000 | 고침 0 / 망침 0 / 둘 다 틀림 0
+
+B를 이루는 SVC 하나씩(3개 fold 학습)의 n-gram 단독 BA(자기가 점수 낸 행): [0.507, 0.4895, 0.5029, 0.5019, 0.5029] (평균 0.5008) | A(4개 fold 학습) 0.5012 | B(4개 평균) 0.5030
+주의: B의 모델은 A보다 train이 25% 적습니다(1,620 vs 2,160행). 부호가 음수여도 기각 근거로 쓰지 않고 D의 크기를 봅니다(design 4.4).
+표: out/v15/H2/p0c/p0c_table.csv
+p0c eval 끝
+	Command being timed: "bash -c set -e; .venv/bin/python -I -W ignore analysis_v15/H2_ng_folds/p0c_nested.py fit; .venv/bin/python -I -W ignore analysis_v15/H2_ng_folds/p0c_nested.py eval"
+	User time (seconds): 5649.00
+	System time (seconds): 252.02
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:38:10
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8657980
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 342
+	Minor (reclaiming a frame) page faults: 44055287
+	Voluntary context switches: 26355
+	Involuntary context switches: 95219
+	Swaps: 0
+	File system inputs: 257384
+	File system outputs: 12656
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
