@@ -1,0 +1,128 @@
+[2026-12-03 16:31:53] run_h20_gpu.sh p0 시작 | PY /home/linux/jw/venv-ntl/bin/python | git 1689607 | 시간 한도 3.5시간
+NVIDIA GeForce RTX 3060, 203 MiB, 12288 MiB
+[   0.0분] == H20 GPU 시작: 모드 p0 | 시간 한도 3.5시간 | 백본 /home/linux/jw/models/Qwen3-4B-Base | CFG {"seed": 42, "n_folds": 5, "keep_layers": 18, "depths": [2, 4, 6, 9, 12, 15, 18], "lora_r": 16, "lora_alpha": 32, "lora_dropout": 0.05, "head_lr_mult": 5, "max_len": 384, "batch_size": 4, "grad_accum": 2, "echo_input": true, "stage1_ckpt_min": 0, "stage2_epochs": 2, "stage2_lr": 5e-05, "stage2_budget_h": 1.0, "predict_batch_size": 16, "grad_ckpt": true, "gpu_mem_cap_gib": 10.5, "ext_weight": 0.5, "max_hours": 3.5}
+[   0.0분] GPU NVIDIA GeForce RTX 3060 전체 12.00GiB, 상한 10.5GiB | torch 2.15.0+cu132 | transformers 5.24.1
+[   0.0분] T1 fold = analysis_v4/oof_v4.npz fold, ids·y = analysis_v10/oof_v10.npz | {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'labels_v4': True, 'fold_sizes': True, 'group_ok': True} -> True
+[   0.0분] T3 E out/v14/H20/data/ext_rows.parquet md5 1aab056f554d725c6e62b85536cd39fc (기대 1aab056f554d725c6e62b85536cd39fc) | 1,050행 | 라벨별 [150, 150, 150, 150, 150, 150, 150] (claude-fable-5, glm-5.3, glm-5.3-flash, claude-opus-4-6, claude-opus-4-8, claude-opus-5, claude-sonnet-5) | 3자 짝 unit 75개 × ['claude-fable-5', 'glm-5.3', 'glm-5.3-flash'] | 점검 {'md5': True, 'rows': True, 'per_label': True, 'tri_units': True, 'tri_each': True, 'no_nan_label': True, 'exact_dup_train': True} -> True
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:   0%|          | 1/200 [00:00<00:24,  8.24it/s]Loading weights:  16%|█▋        | 33/200 [00:00<00:01, 164.11it/s]Loading weights:  30%|██▉       | 59/200 [00:00<00:00, 186.95it/s]Loading weights:  44%|████▍     | 88/200 [00:00<00:00, 206.30it/s]Loading weights:  56%|█████▌    | 111/200 [00:00<00:00, 213.75it/s]Loading weights:  68%|██████▊   | 136/200 [00:00<00:00, 202.53it/s]Loading weights:  80%|███████▉  | 159/200 [00:00<00:00, 200.49it/s]Loading weights:  94%|█████████▍| 188/200 [00:00<00:00, 219.68it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 208.00it/s]
+[   0.1분] T2 백본 {'model_type': 'qwen3', 'hidden_size': 2560, 'num_hidden_layers': 36, 'keep': 18, 'n_lora': 72, 'n_trainable': 6256658} | 누락 키 0 | 어텐션 sdpa | 몸통 torch.float16, autocast torch.float16 | 깊이 [2, 4, 6, 9, 12, 15, 18] | v9 Stage 1 md5 8dc7e64718c355674cf5af37126e1fa7 (기대 8dc7e64718c355674cf5af37126e1fa7), 키 160개, 남는 키 0, 라벨 = oof_v4 True, 학습 파라미터 전부 덮음 True, v9 cfg (batch, accum) (4, 2) | GPU 할당 4.13GiB | 읽기 3초 -> True
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[   0.6분] T2 Stage-1만 fold 0 (540행) BA 0.5611 (기대 0.5611 ± 0.003) | 예측 33초 -> True
+[   0.6분] == stage2-C0-s42-fold0: 학습 행 train 2,159 (fold 0 지문 0개) + E 0 = 2,159 | 기대 스텝 540 | T4 {'leak0': True, 'rows': True, 'steps_formula': True, 'rows_f0': True, 'steps_f0': True} | T5 가중 train 1.0 / E - 합 - -> True | T8 b(0) fable 0.4887 / glm-5.3 0.4855 / 그 밖 E 라벨 [np.float64(0.4855)] / E 밖 11라벨 최대 |b| 0.0 -> True
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[   0.6분] [stage2-C0-s42-fold0] 행 2,159개 | 스텝 540 | warmup 27 | 최대 lr 본체 5e-05 / 헤드 0.00025 | 배치 seed [42, 43] | 마이크로 배치 4 x 누적 2 (epoch별 마이크로 [540, 540]) | 순서 해시 ['036883cbd234', 'e9879d16e55b'] | 가중 없음 (v9 mean) | GradScaler True | checkpointing True
+[   0.6분] [stage2-C0-s42-fold0] T6 첫 갱신 LoRA B grad norm 4.264e+00 (> 0) -> True | 몸통 torch.float16 | autocast torch.float16 | GradScaler True | checkpointing True
+[   2.1분] [stage2-C0-s42-fold0] 54/540 loss 1.479 | 1.5분
+[   3.7분] [stage2-C0-s42-fold0] 108/540 loss 1.303 | 3.1분
+[   5.4분] [stage2-C0-s42-fold0] 162/540 loss 1.302 | 4.8분
+[   7.0분] [stage2-C0-s42-fold0] 216/540 loss 1.361 | 6.4분
+[   8.7분] [stage2-C0-s42-fold0] 270/540 loss 1.334 | 8.0분
+[  10.2분] [stage2-C0-s42-fold0] 324/540 loss 1.176 | 9.6분
+[  12.1분] [stage2-C0-s42-fold0] 378/540 loss 0.999 | 11.4분
+[  13.6분] [stage2-C0-s42-fold0] 432/540 loss 1.095 | 13.0분
+[  15.1분] [stage2-C0-s42-fold0] 486/540 loss 1.069 | 14.5분
+[  16.7분] [stage2-C0-s42-fold0] 540/540 loss 1.072 | 16.1분
+[  16.7분] [stage2-C0-s42-fold0] 완료: 540스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 16.1분
+[  16.7분] T4 stage2-C0-s42-fold0 스텝 540/540 warmup 27 lr 5e-05/0.00025 배치 seed [42, 43] -> {'steps': True, 'warmup': True, 'lr': True, 'seeds': True, 'warmup_f0': True} | T6 {'fp16': True, 'scaler': True, 'ckpt': True, 'grad': True} | T7 overflow로 건너뛴 갱신 1 (≤ 3) -> True | 비정상 손실 건너뜀 0 | GPU 최대 5.19GiB
+[  17.3분] stage2-C0-s42-fold0: fold 0 540행 단독 BA 0.5852 | 비정상 로짓 0 | 예측 33초 | 군 전체 16.6분
+[  17.3분] 저장 out/v14/H20/h20_fold0_logits.npz 키 ['C0_42', 'S1', 'b0', 'ids', 'labels', 'rows', 'y']
+[  17.3분] == stage2-H20-s42-fold0: 학습 행 train 2,159 (fold 0 지문 0개) + E 1,050 = 3,209 | 기대 스텝 804 | T4 {'leak0': True, 'rows': True, 'steps_formula': True, 'rows_f0': True, 'steps_f0': True} | T5 가중 train 1.0 / E 0.5 합 2,684.0 -> True | T8 b(0) fable 0.4887 / glm-5.3 0.4855 / 그 밖 E 라벨 [np.float64(0.4855)] / E 밖 11라벨 최대 |b| 0.0 -> True
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[  17.3분] [stage2-H20-s42-fold0] 행 3,209개 | 스텝 804 | warmup 40 | 최대 lr 본체 5e-05 / 헤드 0.00025 | 배치 seed [42, 43] | 마이크로 배치 4 x 누적 2 (epoch별 마이크로 [803, 803]) | 순서 해시 ['9e0482308cc5', '4ea3803a163d'] | 가중 합 2,684.0 | GradScaler True | checkpointing True
+[  17.3분] [stage2-H20-s42-fold0] T6 첫 갱신 LoRA B grad norm 2.550e+00 (> 0) -> True | 몸통 torch.float16 | autocast torch.float16 | GradScaler True | checkpointing True
+[  19.7분] [stage2-H20-s42-fold0] 80/804 loss 1.157 | 2.4분
+[  21.9분] [stage2-H20-s42-fold0] 160/804 loss 1.192 | 4.6분
+[  24.4분] [stage2-H20-s42-fold0] 240/804 loss 1.165 | 7.2분
+[  26.9분] [stage2-H20-s42-fold0] 320/804 loss 1.064 | 9.6분
+[  29.4분] [stage2-H20-s42-fold0] 400/804 loss 1.199 | 12.1분
+[  31.8분] [stage2-H20-s42-fold0] 480/804 loss 0.951 | 14.5분
+[  34.2분] [stage2-H20-s42-fold0] 560/804 loss 0.918 | 16.9분
+[  36.6분] [stage2-H20-s42-fold0] 640/804 loss 0.955 | 19.3분
+[  39.0분] [stage2-H20-s42-fold0] 720/804 loss 0.900 | 21.7분
+[  41.5분] [stage2-H20-s42-fold0] 800/804 loss 0.903 | 24.2분
+[  41.6분] [stage2-H20-s42-fold0] 완료: 804스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 24.3분
+[  41.6분] T4 stage2-H20-s42-fold0 스텝 804/804 warmup 40 lr 5e-05/0.00025 배치 seed [42, 43] -> {'steps': True, 'warmup': True, 'lr': True, 'seeds': True, 'warmup_f0': True} | T6 {'fp16': True, 'scaler': True, 'ckpt': True, 'grad': True} | T7 overflow로 건너뛴 갱신 1 (≤ 3) -> True | 비정상 손실 건너뜀 0 | GPU 최대 5.19GiB
+[  42.1분] stage2-H20-s42-fold0: fold 0 540행 단독 BA 0.5593 (보정 전 H20raw) / 보정 뒤 H20 0.5593 | 비정상 로짓 0 | 예측 33초 | 군 전체 24.8분
+[  42.1분] 저장 out/v14/H20/h20_fold0_logits.npz 키 ['C0_42', 'H20_42', 'H20raw_42', 'S1', 'b0', 'ids', 'labels', 'rows', 'y']
+[  42.1분] == stage2-C0-s1042-fold0: 학습 행 train 2,159 (fold 0 지문 0개) + E 0 = 2,159 | 기대 스텝 540 | T4 {'leak0': True, 'rows': True, 'steps_formula': True, 'rows_f0': True, 'steps_f0': True} | T5 가중 train 1.0 / E - 합 - -> True | T8 b(0) fable 0.4887 / glm-5.3 0.4855 / 그 밖 E 라벨 [np.float64(0.4855)] / E 밖 11라벨 최대 |b| 0.0 -> True
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[  42.1분] [stage2-C0-s1042-fold0] 행 2,159개 | 스텝 540 | warmup 27 | 최대 lr 본체 5e-05 / 헤드 0.00025 | 배치 seed [1042, 1043] | 마이크로 배치 4 x 누적 2 (epoch별 마이크로 [540, 540]) | 순서 해시 ['dd7ce574c6dc', 'bc4511210eae'] | 가중 없음 (v9 mean) | GradScaler True | checkpointing True
+[  42.2분] [stage2-C0-s1042-fold0] T6 첫 갱신 LoRA B grad norm 4.184e+00 (> 0) -> True | 몸통 torch.float16 | autocast torch.float16 | GradScaler True | checkpointing True
+[  43.8분] [stage2-C0-s1042-fold0] 54/540 loss 1.306 | 1.7분
+[  45.3분] [stage2-C0-s1042-fold0] 108/540 loss 1.388 | 3.2분
+[  46.9분] [stage2-C0-s1042-fold0] 162/540 loss 1.354 | 4.8분
+[  48.6분] [stage2-C0-s1042-fold0] 216/540 loss 1.288 | 6.5분
+[  50.2분] [stage2-C0-s1042-fold0] 270/540 loss 1.346 | 8.1분
+[  51.9분] [stage2-C0-s1042-fold0] 324/540 loss 1.086 | 9.8분
+[  53.5분] [stage2-C0-s1042-fold0] 378/540 loss 1.096 | 11.4분
+[  55.0분] [stage2-C0-s1042-fold0] 432/540 loss 1.039 | 12.9분
+[  56.7분] [stage2-C0-s1042-fold0] 486/540 loss 1.050 | 14.6분
+[  58.3분] [stage2-C0-s1042-fold0] 540/540 loss 1.053 | 16.1분
+[  58.3분] [stage2-C0-s1042-fold0] 완료: 540스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 16.1분
+[  58.3분] T4 stage2-C0-s1042-fold0 스텝 540/540 warmup 27 lr 5e-05/0.00025 배치 seed [1042, 1043] -> {'steps': True, 'warmup': True, 'lr': True, 'seeds': True, 'warmup_f0': True} | T6 {'fp16': True, 'scaler': True, 'ckpt': True, 'grad': True} | T7 overflow로 건너뛴 갱신 1 (≤ 3) -> True | 비정상 손실 건너뜀 0 | GPU 최대 5.22GiB
+[  58.8분] stage2-C0-s1042-fold0: fold 0 540행 단독 BA 0.5722 | 비정상 로짓 0 | 예측 33초 | 군 전체 16.7분
+[  58.8분] 저장 out/v14/H20/h20_fold0_logits.npz 키 ['C0_1042', 'C0_42', 'H20_42', 'H20raw_42', 'S1', 'b0', 'ids', 'labels', 'rows', 'y']
+[  58.8분] == stage2-H20-s1042-fold0: 학습 행 train 2,159 (fold 0 지문 0개) + E 1,050 = 3,209 | 기대 스텝 804 | T4 {'leak0': True, 'rows': True, 'steps_formula': True, 'rows_f0': True, 'steps_f0': True} | T5 가중 train 1.0 / E 0.5 합 2,684.0 -> True | T8 b(0) fable 0.4887 / glm-5.3 0.4855 / 그 밖 E 라벨 [np.float64(0.4855)] / E 밖 11라벨 최대 |b| 0.0 -> True
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[  58.8분] [stage2-H20-s1042-fold0] 행 3,209개 | 스텝 804 | warmup 40 | 최대 lr 본체 5e-05 / 헤드 0.00025 | 배치 seed [1042, 1043] | 마이크로 배치 4 x 누적 2 (epoch별 마이크로 [803, 803]) | 순서 해시 ['99550c98ae3d', 'f1ac2b47236e'] | 가중 합 2,684.0 | GradScaler True | checkpointing True
+[  58.8분] [stage2-H20-s1042-fold0] T6 첫 갱신 LoRA B grad norm 3.866e+00 (> 0) -> True | 몸통 torch.float16 | autocast torch.float16 | GradScaler True | checkpointing True
+[  61.3분] [stage2-H20-s1042-fold0] 80/804 loss 1.086 | 2.5분
+[  63.6분] [stage2-H20-s1042-fold0] 160/804 loss 1.110 | 4.8분
+[  65.9분] [stage2-H20-s1042-fold0] 240/804 loss 1.176 | 7.1분
+[  68.3분] [stage2-H20-s1042-fold0] 320/804 loss 1.125 | 9.5분
+[  70.9분] [stage2-H20-s1042-fold0] 400/804 loss 1.108 | 12.0분
+[  73.2분] [stage2-H20-s1042-fold0] 480/804 loss 0.931 | 14.4분
+[  75.5분] [stage2-H20-s1042-fold0] 560/804 loss 0.969 | 16.7분
+[  77.9분] [stage2-H20-s1042-fold0] 640/804 loss 0.880 | 19.1분
+[  80.4분] [stage2-H20-s1042-fold0] 720/804 loss 0.882 | 21.6분
+[  82.9분] [stage2-H20-s1042-fold0] 800/804 loss 0.903 | 24.1분
+[  83.0분] [stage2-H20-s1042-fold0] 완료: 804스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 24.2분
+[  83.0분] T4 stage2-H20-s1042-fold0 스텝 804/804 warmup 40 lr 5e-05/0.00025 배치 seed [1042, 1043] -> {'steps': True, 'warmup': True, 'lr': True, 'seeds': True, 'warmup_f0': True} | T6 {'fp16': True, 'scaler': True, 'ckpt': True, 'grad': True} | T7 overflow로 건너뛴 갱신 1 (≤ 3) -> True | 비정상 손실 건너뜀 0 | GPU 최대 5.22GiB
+[  83.6분] stage2-H20-s1042-fold0: fold 0 540행 단독 BA 0.5667 (보정 전 H20raw) / 보정 뒤 H20 0.5648 | 비정상 로짓 0 | 예측 33초 | 군 전체 24.8분
+[  83.6분] 저장 out/v14/H20/h20_fold0_logits.npz 키 ['C0_1042', 'C0_42', 'H20_1042', 'H20_42', 'H20raw_1042', 'H20raw_42', 'S1', 'b0', 'ids', 'labels', 'rows', 'y']
+[  83.6분] == stage2-C0-s2042-fold0: 학습 행 train 2,159 (fold 0 지문 0개) + E 0 = 2,159 | 기대 스텝 540 | T4 {'leak0': True, 'rows': True, 'steps_formula': True, 'rows_f0': True, 'steps_f0': True} | T5 가중 train 1.0 / E - 합 - -> True | T8 b(0) fable 0.4887 / glm-5.3 0.4855 / 그 밖 E 라벨 [np.float64(0.4855)] / E 밖 11라벨 최대 |b| 0.0 -> True
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[  83.6분] [stage2-C0-s2042-fold0] 행 2,159개 | 스텝 540 | warmup 27 | 최대 lr 본체 5e-05 / 헤드 0.00025 | 배치 seed [2042, 2043] | 마이크로 배치 4 x 누적 2 (epoch별 마이크로 [540, 540]) | 순서 해시 ['7c2c5034b105', 'a09cfad2490c'] | 가중 없음 (v9 mean) | GradScaler True | checkpointing True
+[  83.6분] [stage2-C0-s2042-fold0] T6 첫 갱신 LoRA B grad norm 3.631e+00 (> 0) -> True | 몸통 torch.float16 | autocast torch.float16 | GradScaler True | checkpointing True
+[  85.2분] [stage2-C0-s2042-fold0] 54/540 loss 1.414 | 1.6분
+[  86.7분] [stage2-C0-s2042-fold0] 108/540 loss 1.395 | 3.1분
+[  88.4분] [stage2-C0-s2042-fold0] 162/540 loss 1.390 | 4.8분
+[  90.0분] [stage2-C0-s2042-fold0] 216/540 loss 1.381 | 6.5분
+[  91.6분] [stage2-C0-s2042-fold0] 270/540 loss 1.332 | 8.1분
+[  93.3분] [stage2-C0-s2042-fold0] 324/540 loss 1.094 | 9.7분
+[  94.9분] [stage2-C0-s2042-fold0] 378/540 loss 1.022 | 11.3분
+[  96.6분] [stage2-C0-s2042-fold0] 432/540 loss 1.049 | 13.0분
+[  98.1분] [stage2-C0-s2042-fold0] 486/540 loss 1.066 | 14.5분
+[  99.7분] [stage2-C0-s2042-fold0] 540/540 loss 1.071 | 16.1분
+[  99.7분] [stage2-C0-s2042-fold0] 완료: 540스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 16.1분
+[  99.7분] T4 stage2-C0-s2042-fold0 스텝 540/540 warmup 27 lr 5e-05/0.00025 배치 seed [2042, 2043] -> {'steps': True, 'warmup': True, 'lr': True, 'seeds': True, 'warmup_f0': True} | T6 {'fp16': True, 'scaler': True, 'ckpt': True, 'grad': True} | T7 overflow로 건너뛴 갱신 1 (≤ 3) -> True | 비정상 손실 건너뜀 0 | GPU 최대 5.22GiB
+[ 100.2분] stage2-C0-s2042-fold0: fold 0 540행 단독 BA 0.5759 | 비정상 로짓 0 | 예측 33초 | 군 전체 16.7분
+[ 100.2분] 저장 out/v14/H20/h20_fold0_logits.npz 키 ['C0_1042', 'C0_2042', 'C0_42', 'H20_1042', 'H20_42', 'H20raw_1042', 'H20raw_42', 'S1', 'b0', 'ids', 'labels', 'rows', 'y']
+[ 100.2분] == stage2-H20-s2042-fold0: 학습 행 train 2,159 (fold 0 지문 0개) + E 1,050 = 3,209 | 기대 스텝 804 | T4 {'leak0': True, 'rows': True, 'steps_formula': True, 'rows_f0': True, 'steps_f0': True} | T5 가중 train 1.0 / E 0.5 합 2,684.0 -> True | T8 b(0) fable 0.4887 / glm-5.3 0.4855 / 그 밖 E 라벨 [np.float64(0.4855)] / E 밖 11라벨 최대 |b| 0.0 -> True
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[ 100.2분] [stage2-H20-s2042-fold0] 행 3,209개 | 스텝 804 | warmup 40 | 최대 lr 본체 5e-05 / 헤드 0.00025 | 배치 seed [2042, 2043] | 마이크로 배치 4 x 누적 2 (epoch별 마이크로 [803, 803]) | 순서 해시 ['f848020fa96b', '7cbd6a44e211'] | 가중 합 2,684.0 | GradScaler True | checkpointing True
+[ 100.3분] [stage2-H20-s2042-fold0] T6 첫 갱신 LoRA B grad norm 3.082e+00 (> 0) -> True | 몸통 torch.float16 | autocast torch.float16 | GradScaler True | checkpointing True
+[ 102.6분] [stage2-H20-s2042-fold0] 80/804 loss 1.139 | 2.4분
+[ 105.0분] [stage2-H20-s2042-fold0] 160/804 loss 1.179 | 4.7분
+[ 107.4분] [stage2-H20-s2042-fold0] 240/804 loss 1.132 | 7.1분
+[ 109.8분] [stage2-H20-s2042-fold0] 320/804 loss 1.125 | 9.5분
+[ 112.3분] [stage2-H20-s2042-fold0] 400/804 loss 1.113 | 12.1분
+[ 114.6분] [stage2-H20-s2042-fold0] 480/804 loss 0.903 | 14.4분
+[ 117.2분] [stage2-H20-s2042-fold0] 560/804 loss 0.895 | 16.9분
+[ 119.7분] [stage2-H20-s2042-fold0] 640/804 loss 0.914 | 19.4분
+[ 122.1분] [stage2-H20-s2042-fold0] 720/804 loss 0.887 | 21.8분
+[ 124.4분] [stage2-H20-s2042-fold0] 800/804 loss 0.882 | 24.1분
+[ 124.5분] [stage2-H20-s2042-fold0] 완료: 804스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 24.2분
+[ 124.5분] T4 stage2-H20-s2042-fold0 스텝 804/804 warmup 40 lr 5e-05/0.00025 배치 seed [2042, 2043] -> {'steps': True, 'warmup': True, 'lr': True, 'seeds': True, 'warmup_f0': True} | T6 {'fp16': True, 'scaler': True, 'ckpt': True, 'grad': True} | T7 overflow로 건너뛴 갱신 1 (≤ 3) -> True | 비정상 손실 건너뜀 0 | GPU 최대 5.22GiB
+[ 125.0분] stage2-H20-s2042-fold0: fold 0 540행 단독 BA 0.5593 (보정 전 H20raw) / 보정 뒤 H20 0.5611 | 비정상 로짓 0 | 예측 33초 | 군 전체 24.8분
+[ 125.0분] 저장 out/v14/H20/h20_fold0_logits.npz 키 ['C0_1042', 'C0_2042', 'C0_42', 'H20_1042', 'H20_2042', 'H20_42', 'H20raw_1042', 'H20raw_2042', 'H20raw_42', 'S1', 'b0', 'ids', 'labels', 'rows', 'y']
+[ 125.0분] npz out/v14/H20/h20_fold0_logits.npz 428,698B md5 79776bc1703f7704f80ab4dbb82bb381 | 키 ['C0_1042', 'C0_2042', 'C0_42', 'H20_1042', 'H20_2042', 'H20_42', 'H20raw_1042', 'H20raw_2042', 'H20raw_42', 'S1', 'b0', 'ids', 'labels', 'rows', 'y'] | 전체 125.0분
+== H20 P0 GPU DONE ==
+[2026-12-03 18:36:56] run_h20_gpu.sh p0 끝 (종료 코드 0)
