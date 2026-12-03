@@ -1,0 +1,38 @@
+[  0.0분] config {'architectures': ['LlamaForCausalLM'], 'model_type': 'llama', 'hidden_size': 4096, 'num_hidden_layers': 32, 'num_attention_heads': 32, 'num_key_value_heads': 8, 'intermediate_size': 14336, 'vocab_size': 128256, 'rope_theta': 500000.0, 'max_position_embeddings': 131072, 'bos_token_id': 128000, 'eos_token_id': 128001, 'torch_dtype': 'bfloat16'}
+[  0.1분] A model-00001-of-00004.safetensors: 4,976,698,672B sha256 f8b9704ab09cdeb0… = HF LFS True
+[  0.1분] A model-00002-of-00004.safetensors: 4,999,802,720B sha256 c28b25e754175105… = HF LFS True
+[  0.1분] A model-00003-of-00004.safetensors: 4,915,916,176B sha256 d8e9504dd4e4a146… = HF LFS True
+[  0.2분] A model-00004-of-00004.safetensors: 1,168,138,808B sha256 e4486f35c040f683… = HF LFS True
+[  0.2분] A revision d04e592bb4f6aa9cfee91e2e20afa771667e1d4b, safetensors 모두 일치 True
+[  0.2분] tokenizer bos 128000 eos 128001 pad None vocab 128256
+[  0.3분] B Stage 1 표본 44,984행 (H6 표본과 같음 True)
+[  0.3분] B train 토큰 수(BOS 없이): 평균 146.6 중앙 130 99% 315 최대 381 | BOS 포함 384 넘어 잘림 0.0000 | 256 넘어 잘림 0.1097
+[  0.3분] B stage1 토큰 수(BOS 없이): 평균 144.2 중앙 128 99% 317 최대 396 | BOS 포함 384 넘어 잘림 0.0000 | 256 넘어 잘림 0.1030
+[  0.3분] versions {'torch': '2.15.0+cu132', 'transformers': '5.24.1', 'bitsandbytes': '0.50.2', 'accelerate': '1.16.0'}
+[  0.3분] GPU NVIDIA GeForce RTX 3060 빈 10.98 / 전체 12.00GiB, 상한 10.5GiB
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:   0%|          | 1/218 [00:00<00:46,  4.64it/s]Loading weights:   4%|▎         | 8/218 [00:00<00:06, 30.68it/s]Loading weights:  10%|█         | 22/218 [00:00<00:02, 67.21it/s]Loading weights:  16%|█▌        | 34/218 [00:00<00:02, 84.58it/s]Loading weights:  22%|██▏       | 48/218 [00:00<00:01, 100.57it/s]Loading weights:  27%|██▋       | 59/218 [00:00<00:01, 102.12it/s]Loading weights:  35%|███▍      | 76/218 [00:00<00:01, 116.26it/s]Loading weights:  40%|████      | 88/218 [00:00<00:01, 111.87it/s]Loading weights:  47%|████▋     | 102/218 [00:01<00:01, 114.52it/s]Loading weights:  54%|█████▎    | 117/218 [00:01<00:00, 123.64it/s]Loading weights:  60%|██████    | 131/218 [00:01<00:00, 122.77it/s]Loading weights:  67%|██████▋   | 147/218 [00:01<00:00, 130.32it/s]Loading weights:  74%|███████▍  | 161/218 [00:01<00:00, 113.77it/s]Loading weights:  79%|███████▉  | 173/218 [00:01<00:00, 112.37it/s]Loading weights:  85%|████████▍ | 185/218 [00:01<00:00, 99.62it/s] Loading weights:  90%|████████▉ | 196/218 [00:01<00:00, 101.73it/s]Loading weights:  95%|█████████▍| 207/218 [00:02<00:00, 101.56it/s]Loading weights: 100%|██████████| 218/218 [00:02<00:00, 102.79it/s]Loading weights: 100%|██████████| 218/218 [00:02<00:00, 101.02it/s]
+[transformers] LlamaModel LOAD REPORT from: /home/linux/jw/models/Llama-3.1-8B
+Key                                                                           | Status     |  | 
+------------------------------------------------------------------------------+------------+--+-
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+lm_head.weight                                                                | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.input_layernorm.weight          | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[  0.4분] C 몸통 읽기 2초 | 층 24 | 누락 키 0 [] | 남는 키 73 (층 24~31·lm_head 기대) 예 ['lm_head.weight', 'model.layers.24.input_layernorm.weight', 'model.layers.24.mlp.down_proj.weight']
+[  0.4분] C LoRA 층 96, Linear4bit 168, 학습 파라미터 10,878,994, GPU 할당 3.54GiB, 임베딩 dtype torch.bfloat16
+[  1.0분] C 탐침 {'name': 'P1', 'bs': 2, 'accum': 4, 'ckpt': True, 'peak_384_gib': 4.062759876251221, 's_per_step': 2.717718410491943, 'peak_gib': 4.106194972991943, 'oom': False}
+[  1.5분] C 탐침 {'name': 'P2', 'bs': 4, 'accum': 2, 'ckpt': True, 'peak_384_gib': 4.496926784515381, 's_per_step': 2.115635561943054, 'peak_gib': 4.496926784515381, 'oom': False}
+[  2.1분] C 탐침 {'name': 'P3', 'bs': 8, 'accum': 1, 'ckpt': True, 'peak_384_gib': 5.204492092132568, 's_per_step': 1.8378127098083497, 'peak_gib': 5.204492092132568, 'oom': False}
+[  2.8분] C 탐침 {'name': 'P4', 'bs': 1, 'accum': 8, 'ckpt': True, 'peak_384_gib': 3.9642691612243652, 's_per_step': 3.4414280891418456, 'peak_gib': 3.9642691612243652, 'oom': False}
+[  3.2분] C 탐침 {'name': 'P5', 'bs': 2, 'accum': 4, 'ckpt': False, 'peak_384_gib': 7.26750373840332, 's_per_step': 1.755181574821472, 'peak_gib': 7.26750373840332, 'oom': False}
+[  3.9분] C 추론 11.8행/초 (배치 16, train 길이 표본)
+[  3.9분] == S2 FEAS DONE == /home/linux/jw/name-that-llm/out/v14/H46/s2_feas.json
