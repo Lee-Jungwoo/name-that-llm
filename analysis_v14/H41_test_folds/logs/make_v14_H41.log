@@ -1,0 +1,124 @@
+저장: name_that_llm_v14_H41.ipynb 919346cc6064e2c2268305978a2468b1 | analysis_v14/H41_test_folds/kernel/name-that-llm-v14-h41.ipynb 919346cc6064e2c2268305978a2468b1 | 같음: True
+v11 노트북 md5 (바꾸지 않음): 364593b3664b88d9b0c8a5db81422a2b
+메타데이터: analysis_v14/H41_test_folds/kernel/kernel-metadata.json
+{
+  "id": "blkbeansoymilk/name-that-llm-v14-h41",
+  "title": "name-that-llm-v14-h41",
+  "code_file": "name-that-llm-v14-h41.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "blkbeansoymilk/ntl-open-pool-20261118",
+    "blkbeansoymilk/ntl-lora-weights-v9-fullpool",
+    "blkbeansoymilk/ntl-deberta-v11h4",
+    "blkbeansoymilk/ntl-h41-proxy"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/4b-base/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}
+v11 메타데이터 대비 바뀐 키: ['code_file', 'dataset_sources', 'id', 'title']
+
+== v11 노트북 대비 코드 셀 diff
+-- 셀 8
+@@ -38 +38,2 @@
+-    lora_test="full",            # 테스트 로짓: "folds" = fold 모델 5개 평균, "full" = train 전체로 Stage 2를 한 번 더 학습한 모델
++    lora_test="folds",           # 테스트 로짓: "folds" = fold 모델 5개 평균, "full" = train 전체로 Stage 2를 한 번 더 학습한 모델
++                                 # v14-H41: v11의 "full" → "folds". full 로짓도 계산해 h41_test_logits.npz에 저장(비교용, 제출에는 쓰지 않음)
+-- 셀 10
+@@ -25,0 +26,38 @@
++
++# v14-H41: 대리 test 행(라벨 있는 풀 행, 데이터셋 ntl-h41-proxy)의 분기별 로짓을 커밋 실행에서만 계산해 저장합니다.
++# 제출 경로에는 쓰지 않습니다. 실패해도 제출 경로는 그대로 가고, 로그에 "H41 PROXY FAILED"를 찍습니다.
++H41_PROXY, H41_PX, H41_LORA_FOLDS = None, {}, []
++H41_PROXY_ON = "KAGGLE_IS_COMPETITION_RERUN" not in os.environ and len(test) < CFG["sinkhorn_min_rows"]
++if H41_PROXY_ON:
++    try:
++        _h41_path = find_optional("h41_proxy.parquet")
++        if _h41_path is None:
++            print("H41 대리: 입력에 h41_proxy.parquet이 없어 대리 계산을 건너뜁니다.")
++        else:
++            H41_PROXY = pd.read_parquet(_h41_path)
++            H41_PROXY["text"] = H41_PROXY["text"].fillna("").astype(str)
++            print(f"H41 대리: {_h41_path}, {len(H41_PROXY):,}행, 라벨 {H41_PROXY.model.nunique()}개")
++    except Exception as e:  # noqa: BLE001
++        H41_PROXY = None
++        print(f"H41 PROXY FAILED (읽기): {type(e).__name__}: {e}")
++else:
++    print("H41 대리: 채점 재실행이거나 test가 커서 대리 계산을 하지 않습니다.")
++
++
++def h41_proxy(key, fn):
++    """대리 행 로짓 fn()을 H41_PX[key]에 둡니다(lora_folds는 덧붙임). 실패하면 대리 계산을 끄고 H41 PROXY FAILED를 찍습니다."""
++    global H41_PROXY
++    if H41_PROXY is None:
++        return
++    try:
++        _t = time.time()
++        out = np.asarray(fn(), dtype=np.float32)
++        assert out.shape == (len(H41_PROXY), K), out.shape
++        if key == "lora_folds":
++            H41_PX.setdefault(key, []).append(out)
++        else:
++            H41_PX[key] = out
++        print(f"H41 대리 {key}: {out.shape} ({time.time() - _t:.0f}초)")
++    except Exception as e:  # noqa: BLE001
++        H41_PROXY = None
++        print(f"H41 PROXY FAILED ({key}): {type(e).__name__}: {e}")
+-- 셀 16
+@@ -196 +196,5 @@
+-ng_test = svc_scores(fit_svc(np.arange(len(train)), ngram_w), X_test, S_test)
++ng_full_svc = fit_svc(np.arange(len(train)), ngram_w)  # v14-H41: 대리 행 점수에도 쓰려고 변수로 받음 (값은 v11과 같음)
++ng_test = svc_scores(ng_full_svc, X_test, S_test)
++h41_proxy("ng", lambda: svc_scores(ng_full_svc, vectorizer.transform(H41_PROXY.text),
++                                    stylo_raw(H41_PROXY.text) if use_stylo else None))  # v14-H41
++del ng_full_svc
+-- 셀 18
+@@ -314,0 +315,2 @@
++        h41_proxy("lora_folds", lambda: predict_logits(model, tok, device, H41_PROXY.text.values))  # v14-H41
++    H41_LORA_FOLDS[:] = tests  # v14-H41: fold별 test 로짓 (h41_test_logits.npz의 lora_folds)
+-- 셀 19
+@@ -35,0 +36,2 @@
++    lora_full_test = full_test_logits(model, tok, device)  # v14-H41: "folds"여도 full 로짓을 계산해 저장 (비교용)
++    h41_proxy("lora_full", lambda: predict_logits(model, tok, device, H41_PROXY.text.values))  # v14-H41
+@@ -37 +39 @@
+-        lora_test = full_test_logits(model, tok, device)
++        lora_test = lora_full_test
+@@ -40,0 +43,8 @@
++    try:  # v14-H41: 공개 test 행의 LoRA full·fold별 로짓 저장
++        _folds = np.stack(H41_LORA_FOLDS)
++        np.savez(WORK_DIR / "h41_test_logits.npz", lora_full=lora_full_test, lora_folds=_folds, lora_test=lora_test,
++                 ids=test.id.astype(str).values.astype("U"))
++        print(f"H41 저장: {WORK_DIR / 'h41_test_logits.npz'} lora_folds {_folds.shape} | 제출 LoRA test − fold 평균 최대 차이 "
++              f"{np.abs(lora_test - _folds.mean(0)).max():.3g}, − full 최대 차이 {np.abs(lora_test - lora_full_test).max():.3g}")
++    except Exception as e:  # noqa: BLE001
++        print(f"H41 SAVE FAILED (test 로짓): {type(e).__name__}: {e}")
+-- 셀 22
+@@ -12,0 +13 @@
++        h41_proxy("deb", lambda: deb_predict(model, dtok, device, H41_PROXY.text.values))  # v14-H41 (deb_test="full" 가중치)
+@@ -59,0 +61,10 @@
++
++# v14-H41: 대리 행 로짓 저장 (커밋 실행에서만)
++if H41_PROXY is not None:
++    try:
++        np.savez(WORK_DIR / "h41_proxy_logits.npz", ng=H41_PX["ng"], lora_full=H41_PX["lora_full"],
++                 lora_folds=np.stack(H41_PX["lora_folds"]), deb=H41_PX["deb"], ids=H41_PROXY.id.astype(str).values.astype("U"))
++        print(f"H41 대리 저장: {WORK_DIR / 'h41_proxy_logits.npz'} | {len(H41_PROXY):,}행, lora_folds "
++              f"{np.stack(H41_PX['lora_folds']).shape} | {elapsed()}")
++    except Exception as e:  # noqa: BLE001
++        print(f"H41 PROXY FAILED (저장): {type(e).__name__}: {e}")
+== 바뀐 코드 셀 [8, 10, 16, 18, 19, 22], 코드에서 바뀐 줄 72개(+/- 합), 바뀐 마크다운 셀 [0], 셀 수 36 -> 36
+make_v14_H41 끝

@@ -1,0 +1,127 @@
+노트북 name_that_llm_v14_H41.ipynb: 셀 36개, nbformat 4, md5 919346cc6064e2c2268305978a2468b1 | 커널 사본 md5 919346cc6064e2c2268305978a2468b1
+  [통과] 노트북 JSON 유효, 커널 사본과 같음
+  [통과] 코드 셀 모두 ast.parse 통과, CFG lora_test == 'folds' | lora_test='folds'
+셀 16 바뀐 부분 5줄, 셀 18 함수 28줄 추출
+
+[A_proxy] test 3행, 대리 데이터셋 있음, 재실행 False, lora_test='folds', 대리 실패 fold None
+   > H41 대리: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/proxy/h41_proxy.parquet, 2,700행, 라벨 18개
+   > H41 대리: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/proxy/h41_proxy.parquet, 2,700행, 라벨 18개
+   > H41 대리 ng: (2700, 18) (0초)
+   > H41 대리 lora_folds: (2700, 18) (0초)
+   > H41 대리 lora_folds: (2700, 18) (0초)
+   > H41 대리 lora_folds: (2700, 18) (0초)
+   > H41 대리 lora_folds: (2700, 18) (0초)
+   > H41 대리 lora_folds: (2700, 18) (0초)
+   > H41 대리 lora_full: (2700, 18) (0초)
+   > 테스트 로짓: fold 모델 5개 평균
+   > H41 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/A_proxy/h41_test_logits.npz lora_folds (5, 3, 18) | 제출 LoRA test − fold 평균 최대 차이 0, − full 최대 차이 2.32
+   > 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/A_proxy/ntl_lora_v9_oof.npz
+   > H41 대리 deb: (2700, 18) (0초)
+   > 테스트 로짓: train 전체로 학습한 모델 1개
+   > H41 대리 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/A_proxy/h41_proxy_logits.npz | 2,700행, lora_folds (5, 2700, 18) | 0.0분
+  [통과] 셀이 죽지 않음
+  [통과] 제출에 쓰는 lora_test = fold 5개 평균 | 최대 차이 0, full과의 최대 차이 2.32
+  [통과] LORA_OOF_FILE의 test = 제출 lora_test
+  [통과] h41_test_logits.npz 키·모양·값 | 키 ['ids', 'lora_folds', 'lora_full', 'lora_test'], lora_folds (5, 3, 18)
+  [통과] h41_proxy_logits.npz 있음
+  [통과] 대리 npz 키·모양·출처 가중치(fold k / full / deb full / svc full) | 키 ['deb', 'ids', 'lora_folds', 'lora_full', 'ng'], 행 2700
+  [통과] v11과 같은 LoRA 로그 문구
+
+[B_no_proxy] test 3행, 대리 데이터셋 없음, 재실행 False, lora_test='folds', 대리 실패 fold None
+   > H41 대리: 입력에 h41_proxy.parquet이 없어 대리 계산을 건너뜁니다.
+   > H41 대리: 입력에 h41_proxy.parquet이 없어 대리 계산을 건너뜁니다.
+   > 테스트 로짓: fold 모델 5개 평균
+   > H41 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/B_no_proxy/h41_test_logits.npz lora_folds (5, 3, 18) | 제출 LoRA test − fold 평균 최대 차이 0, − full 최대 차이 2.32
+   > 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/B_no_proxy/ntl_lora_v9_oof.npz
+   > 테스트 로짓: train 전체로 학습한 모델 1개
+  [통과] 셀이 죽지 않음
+  [통과] 제출에 쓰는 lora_test = fold 5개 평균 | 최대 차이 0, full과의 최대 차이 2.32
+  [통과] LORA_OOF_FILE의 test = 제출 lora_test
+  [통과] h41_test_logits.npz 키·모양·값 | 키 ['ids', 'lora_folds', 'lora_full', 'lora_test'], lora_folds (5, 3, 18)
+  [통과] h41_proxy_logits.npz 없음
+  [통과] 대리 데이터셋 없음 문구
+  [통과] v11과 같은 LoRA 로그 문구
+
+[C_rerun] test 3행, 대리 데이터셋 있음, 재실행 True, lora_test='folds', 대리 실패 fold None
+   > H41 대리: 채점 재실행이거나 test가 커서 대리 계산을 하지 않습니다.
+   > H41 대리: 채점 재실행이거나 test가 커서 대리 계산을 하지 않습니다.
+   > 테스트 로짓: fold 모델 5개 평균
+   > H41 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/C_rerun/h41_test_logits.npz lora_folds (5, 3, 18) | 제출 LoRA test − fold 평균 최대 차이 0, − full 최대 차이 2.32
+   > 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/C_rerun/ntl_lora_v9_oof.npz
+   > 테스트 로짓: train 전체로 학습한 모델 1개
+  [통과] 셀이 죽지 않음
+  [통과] 제출에 쓰는 lora_test = fold 5개 평균 | 최대 차이 0, full과의 최대 차이 2.32
+  [통과] LORA_OOF_FILE의 test = 제출 lora_test
+  [통과] h41_test_logits.npz 키·모양·값 | 키 ['ids', 'lora_folds', 'lora_full', 'lora_test'], lora_folds (5, 3, 18)
+  [통과] h41_proxy_logits.npz 없음
+  [통과] 대리 계산 안 함 문구
+  [통과] v11과 같은 LoRA 로그 문구
+
+[D_big_test] test 250행, 대리 데이터셋 있음, 재실행 False, lora_test='folds', 대리 실패 fold None
+   > H41 대리: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/proxy/h41_proxy.parquet, 2,700행, 라벨 18개
+   > H41 대리: 채점 재실행이거나 test가 커서 대리 계산을 하지 않습니다.
+   > 테스트 로짓: fold 모델 5개 평균
+   > H41 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/D_big_test/h41_test_logits.npz lora_folds (5, 250, 18) | 제출 LoRA test − fold 평균 최대 차이 0, − full 최대 차이 4
+   > 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/D_big_test/ntl_lora_v9_oof.npz
+   > 테스트 로짓: train 전체로 학습한 모델 1개
+  [통과] 셀이 죽지 않음
+  [통과] 제출에 쓰는 lora_test = fold 5개 평균 | 최대 차이 0, full과의 최대 차이 4
+  [통과] LORA_OOF_FILE의 test = 제출 lora_test
+  [통과] h41_test_logits.npz 키·모양·값 | 키 ['ids', 'lora_folds', 'lora_full', 'lora_test'], lora_folds (5, 250, 18)
+  [통과] h41_proxy_logits.npz 없음
+  [통과] 대리 계산 안 함 문구
+  [통과] v11과 같은 LoRA 로그 문구
+
+[E_fail_fold2] test 3행, 대리 데이터셋 있음, 재실행 False, lora_test='folds', 대리 실패 fold 2
+   > H41 대리: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/proxy/h41_proxy.parquet, 2,700행, 라벨 18개
+   > H41 대리: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/proxy/h41_proxy.parquet, 2,700행, 라벨 18개
+   > H41 대리 ng: (2700, 18) (0초)
+   > H41 대리 lora_folds: (2700, 18) (0초)
+   > H41 대리 lora_folds: (2700, 18) (0초)
+   > H41 PROXY FAILED (lora_folds): RuntimeError: 가짜 CUDA OOM
+   > 테스트 로짓: fold 모델 5개 평균
+   > H41 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/E_fail_fold2/h41_test_logits.npz lora_folds (5, 3, 18) | 제출 LoRA test − fold 평균 최대 차이 0, − full 최대 차이 2.32
+   > 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/E_fail_fold2/ntl_lora_v9_oof.npz
+   > 테스트 로짓: train 전체로 학습한 모델 1개
+  [통과] 셀이 죽지 않음
+  [통과] 제출에 쓰는 lora_test = fold 5개 평균 | 최대 차이 0, full과의 최대 차이 2.32
+  [통과] LORA_OOF_FILE의 test = 제출 lora_test
+  [통과] h41_test_logits.npz 키·모양·값 | 키 ['ids', 'lora_folds', 'lora_full', 'lora_test'], lora_folds (5, 3, 18)
+  [통과] h41_proxy_logits.npz 없음
+  [통과] 실패가 H41 PROXY FAILED로 찍힘
+  [통과] v11과 같은 LoRA 로그 문구
+
+[F_full] test 3행, 대리 데이터셋 있음, 재실행 False, lora_test='full', 대리 실패 fold None
+   > H41 대리: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/proxy/h41_proxy.parquet, 2,700행, 라벨 18개
+   > H41 대리: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/proxy/h41_proxy.parquet, 2,700행, 라벨 18개
+   > H41 대리 ng: (2700, 18) (0초)
+   > H41 대리 lora_folds: (2700, 18) (0초)
+   > H41 대리 lora_folds: (2700, 18) (0초)
+   > H41 대리 lora_folds: (2700, 18) (0초)
+   > H41 대리 lora_folds: (2700, 18) (0초)
+   > H41 대리 lora_folds: (2700, 18) (0초)
+   > H41 대리 lora_full: (2700, 18) (0초)
+   > 테스트 로짓: train 전체로 학습한 모델 1개
+   > H41 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/F_full/h41_test_logits.npz lora_folds (5, 3, 18) | 제출 LoRA test − fold 평균 최대 차이 2.32, − full 최대 차이 0
+   > 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/F_full/ntl_lora_v9_oof.npz
+   > H41 대리 deb: (2700, 18) (0초)
+   > 테스트 로짓: train 전체로 학습한 모델 1개
+   > H41 대리 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/check/F_full/h41_proxy_logits.npz | 2,700행, lora_folds (5, 2700, 18) | 0.1분
+  [통과] 셀이 죽지 않음
+  [통과] 제출에 쓰는 lora_test = full | 최대 차이 0, full과의 최대 차이 0
+  [통과] LORA_OOF_FILE의 test = 제출 lora_test
+  [통과] h41_test_logits.npz 키·모양·값 | 키 ['ids', 'lora_folds', 'lora_full', 'lora_test'], lora_folds (5, 3, 18)
+  [통과] h41_proxy_logits.npz 있음
+  [통과] 대리 npz 키·모양·출처 가중치(fold k / full / deb full / svc full) | 키 ['deb', 'ids', 'lora_folds', 'lora_full', 'ng'], 행 2700
+  [통과] v11과 같은 LoRA 로그 문구
+
+[G 하류 smoke] v11 OOF + 셀 24·26·30·32·34, test 3행 (test 로짓 = OOF 0~2행)
+  [통과] 커널 로그 값 재현: 'n-gram 온도: 0.2'
+  [통과] 커널 로그 값 재현: 'LoRA 온도: 1'
+  [통과] 커널 로그 값 재현: 'DeBERTa 온도: 1'
+  [통과] 커널 로그 값 재현: '최종 검증 BA (OOF, n=2699): 0.6342'
+  [통과] 커널 로그 값 재현: 'OOF BA: 블렌드 0.6342 -> 게이트 0.6420'
+  [통과] 커널 로그 값 재현: 'rho=0.35: BA 0.6446'
+  [통과] submission.parquet 3행, 열 id·model | [{'id': '00353fb1c541', 'model': 'qwen3.8-max'}, {'id': '005f5a9a6139', 'model': 'claude-opus-4-8'}, {'id': '0062a53d5487', 'model': 'gemini-3.6-flash'}]
+
+check_cell 결과: 모두 통과 [0.1분]

@@ -1,0 +1,14 @@
+{
+  "title": "v14-H41 대리 test 집합",
+  "requester_name": "v14 실험 H41",
+  "requester_dispatch": "ctx_7577e1473311",
+  "kind": "cpu",
+  "job_id": "h41_proxy",
+  "cmd": "set -e; .venv/bin/python -I analysis_v14/H41_test_folds/make_proxy.py",
+  "log": "analysis_v14/H41_test_folds/logs/make_proxy.log",
+  "outputs": ["out/v14/H41/proxy/h41_proxy.parquet"],
+  "done_marker": "H41 proxy 끝",
+  "est_mem_gb": 4,
+  "est_cores": 1,
+  "timeout_h": 1
+}

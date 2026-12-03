@@ -1,0 +1,96 @@
+===== expq h41_proxy 시작 2026-12-03 17:33:49 =====
+난수 seed crc32(b'h41_proxy') = 1185497330, 라벨당 최대 150행
+train 2699행, 프롬프트 150개, 단어 수 범위 36~274
+고정 풀 231,036행 | 금지 sha1 (고정 풀 ∪ train) 233,735개 | 5초
+갱신 풀 245,586행 → 고정 풀에 없는 id 14,550행
+union 296,669행 → pool_origin nlm_pool_v5·claude_code_gen 37,697행 {'nlm_pool_v5': 22584, 'claude_code_gen': 15113}
+후보 합계 52,247행 | 출처별 {'nlm_pool_v5': 22584, 'claude_code_gen': 15113, 'open_pool_20261130_new': 14550}
+  제외 18라벨 밖: 0행 {} → 남음 52,247
+  제외 source openai_codex_stage1_gap_fill_*: 0행 {} → 남음 52,247
+  제외 단어 수 36~274 밖: 170행 {'nlm_pool_v5': 141, 'claude_code_gen': 29} → 남음 52,077
+  제외 정규화 본문 sha1이 고정 풀 또는 train에 있음: 0행 {} → 남음 52,077
+  제외 prompt_group 끝·prompt_canon·v5_prompt_key가 train prompt_id와 같음: 0행 {} → 남음 52,077
+  제외 flag_train_prompt_regen 또는 flag_near_train_prompt 참: 0행 {} → 남음 52,077
+  제외 후보 안 같은 sha1 (처음 것만 남김): 0행 {} → 남음 52,077
+정제 뒤 후보 52,077행, 프롬프트 14,405개
+정제 뒤 라벨별 후보: {'gpt-5.5': 992, 'gpt-5.6-luna': 2061, 'gpt-5.6-sol': 1679, 'gpt-5.6-terra': 1642, 'gpt-6-astra': 556, 'gemini-3.1-pro-preview': 732, 'gemini-3.6-flash': 1078, 'gemini-3.7-flash': 7007, 'gemini-3.8-flash': 4719, 'claude-fable-5': 3446, 'claude-opus-4-6': 5264, 'claude-opus-4-8': 5321, 'claude-opus-5': 4878, 'claude-sonnet-5': 6108, 'qwen3.8-max': 345, 'glm-5.3': 2264, 'glm-5.3-flash': 3218, 'kimi-k3': 767}
+
+== 대리 test 집합: 2,700행, 프롬프트 978개 → out/v14/H41/proxy/h41_proxy.parquet (1.23MB)
+라벨별 행 수:
+  gpt-5.5                  150
+  gpt-5.6-luna             150
+  gpt-5.6-sol              150
+  gpt-5.6-terra            150
+  gpt-6-astra              150
+  gemini-3.1-pro-preview   150
+  gemini-3.6-flash         150
+  gemini-3.7-flash         150
+  gemini-3.8-flash         150
+  claude-fable-5           150
+  claude-opus-4-6          150
+  claude-opus-4-8          150
+  claude-opus-5            150
+  claude-sonnet-5          150
+  qwen3.8-max              150
+  glm-5.3                  150
+  glm-5.3-flash            150
+  kimi-k3                  150
+50행 이상 라벨 18개 / 18
+출처(origin)별 행 수: {'nlm_pool_v5': 1728, 'open_pool_20261130_new': 486, 'claude_code_gen': 486}
+출처(source)별 행 수 (상위 30):
+source
+nlm_pool_v5|prvsiyan/prvsiyans-extended-name-that-llm-dataset             621
+nlm_pool_v5|maniceet/name-that-llm-openrouter-openai-generations          583
+claude_code_gen|self/claude-code-cli                                      486
+open_pool_20261130_new|c0nn1e/ntl-gemini-37-38-flash-matched-pairs        184
+open_pool_20261130_new|tadeuhayashida/ntl-gen003-claude-panel             161
+nlm_pool_v5|ayhampar/ntl-ft-olmo-pair:pool_clean                          100
+nlm_pool_v5|drjcfmd/ntl-generated-v2                                       96
+nlm_pool_v5|local/kaggle_harvest                                           93
+nlm_pool_v5|own_gen                                                        69
+open_pool_20261130_new|ankiteshtiwari/ntl-blocks-v1                        62
+open_pool_20261130_new|beroli/ntl-benchmark-c2-generated-panels            60
+nlm_pool_v5|abdelghanyrageh/ntl-extra-merged                               35
+open_pool_20261130_new|beroli/ntl-benchmark-c1-generated-panels            19
+nlm_pool_v5|illiadolenko/ntl-generated-corpus-v1                           18
+nlm_pool_v5|michaelsemenoff/ntl-pool-v3                                    18
+nlm_pool_v5|darragh1walsh/ntl-kaggle-ai-gen-run-1                          16
+nlm_pool_v5|willrice/name-that-llm-openrouter-harvest                      15
+nlm_pool_v5|chosunghwan/ntl-gemini-new-prompts                             13
+nlm_pool_v5|dhruvtibarewal/nlm-matched-clean:pool_v2                       10
+nlm_pool_v5|lucasboesen/ntl-free-proxy-generations                         10
+nlm_pool_v5|lxdlxdlxd/ntl-synth-generations-v1                              7
+nlm_pool_v5|pukkei37/ntl-pool-v2                                            6
+nlm_pool_v5|ahmedberatozer/ntl-pool-v4                                      6
+nlm_pool_v5|alperen5252525/ntl-vertex-gemini-proxy-gpt-generations          4
+nlm_pool_v5|zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations      4
+nlm_pool_v5|local/evren_batch_pilot                                         2
+nlm_pool_v5|seyitkaangunes/ntl-extra-api-passages                           1
+nlm_pool_v5|sunny114514/ntl-mega-corpus                                     1
+프롬프트당 행 수 분포 (행 수: 프롬프트 수): {1: 540, 2: 167, 3: 43, 4: 40, 5: 60, 6: 19, 7: 26, 8: 16, 9: 32, 10: 4, 11: 9, 12: 4, 13: 4, 15: 1, 17: 2, 18: 1, 20: 1, 21: 2, 22: 4, 23: 3}
+프롬프트당 행 수 평균 2.76, 중앙값 1, 최대 23
+단어 수 최소 37 / 중앙 105 / 최대 270
+H41 proxy 끝 [16초]
+	Command being timed: "bash -c set -e; .venv/bin/python -I analysis_v14/H41_test_folds/make_proxy.py"
+	User time (seconds): 14.54
+	System time (seconds): 1.54
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.39
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1709892
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 339630
+	Voluntary context switches: 200
+	Involuntary context switches: 470
+	Swaps: 0
+	File system inputs: 509408
+	File system outputs: 2520
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
