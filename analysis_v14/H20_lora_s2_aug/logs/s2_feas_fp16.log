@@ -1,0 +1,10 @@
+[fp16] config model_type qwen3 hidden 2560 층 36 vocab 151936 pad '<|endoftext|>' 151643 bos None
+
+읽기 3초, LoRA 층 72, 학습 파라미터 6,256,658, v9 Stage 1 키 160개 얹음 (남는 키 0), GPU 가중치 4.13GiB
+train 2,699행 echo 길이 평균 294.6 중앙 261 99% 633 최대 763 | 384 잘림 0.0000
+Stage-1만 fold 0 BA 0.5611 (v9 로그 0.5611, 허용 ±0.003) -> True | 추론 16.3행/초 (배치 16, 길이순)
+A {'bs': 4, 'accum': 2, 'gc': False, 'oom': True}
+B {'bs': 2, 'accum': 4, 'gc': False, 'peak_gib': 8.64, 's_per_step': 1.203}
+C {'bs': 1, 'accum': 8, 'gc': False, 'peak_gib': 6.26, 's_per_step': 1.625}
+D {'bs': 4, 'accum': 2, 'gc': True, 'peak_gib': 5.19, 's_per_step': 1.149}
+{"prec": "fp16", "stage1_fold0_ba": 0.5611, "probe": {"A": {"bs": 4, "accum": 2, "gc": false, "oom": true}, "B": {"bs": 2, "accum": 4, "gc": false, "peak_gib": 8.64, "s_per_step": 1.203}, "C": {"bs": 1, "accum": 8, "gc": false, "peak_gib": 6.26, "s_per_step": 1.625}, "D": {"bs": 4, "accum": 2, "gc": true, "peak_gib": 5.19, "s_per_step": 1.149}}}
