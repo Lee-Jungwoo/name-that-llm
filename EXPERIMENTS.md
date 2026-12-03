@@ -4424,3 +4424,32 @@ G 평균은 대부분 kimi·qwen 한 쌍(+0.1092)에서 왔습니다. glm-5.3·f
 - 작은 묶음(m6·m3)에서는 S·SEL 모두 BASE와 V1보다 양수였습니다. test 묶음이 작다고 보면(11-H1 LB) 이 몫이 볼 만합니다. 다만 R 20 반복 범위가 0을 넘나들고, 이 실험의 판정 조건이 아니라 결과 뒤 해석입니다(추정). 잇는다면 "작은 묶음 전용 스칼라 보정"을 새 가설로 미리 기준을 정해 재야 합니다.
 
 파일: 설계 [analysis_v14/H24_group_push/design.md](analysis_v14/H24_group_push/design.md), 결과 [result.md](analysis_v14/H24_group_push/result.md), S3 스펙 `spec_S3.md`, 코드 `h24lib.py`·`h24_fit.py`·`h24_p0.py`·`sim_h24.py`·`run_h24.sh`, 로그 `logs/h24_fit.log`·`logs/h24_p0.log`. 실행: expq `v14_h24_all` 19분, 최대 RSS 0.46GB. 산출물 `out/v14/H24/`(336KB, 기각이라 전체가 삭제 후보, selftest 187KB).
+
+## 실험 14-H28. 가중치 공개 타깃 모델(GLM-5.3-Flash 등) 직접 실행 — 자기 우도 / 로컬 짝 생성 (조사만, 출처: 리포트 §4.4 변형, 새 정보원 + 새 데이터)
+
+> [!NOTE]
+> **요약** · 18라벨 중 가중치가 공개된 모델을 조사했습니다(P0-0, 비용 0). 공개된 것은 glm-5.3-flash, glm-5.3, kimi-k3, qwen3.8-max 넷입니다. 가장 작은 GLM-5.3-Flash도 320B MoE(활성 18B)이고, 2비트 GGUF가 **87.3GB**입니다. RTX 3060 12GB에도, Kaggle T4×2 32GB에도 들어가지 않습니다. 제출 커널에서 test를 채점할 길이 없어 S1 결정으로 **기각**했습니다. GPU와 다운로드는 쓰지 않았습니다.
+
+### P0-0 조사 표
+
+| 라벨 | 공개 가중치 | 크기 | 가장 작은 판 | 라이선스 |
+|---|---|---|---|---|
+| glm-5.3-flash | 있음 | 320B MoE, 활성 18B | GGUF IQ2_XXS 87.3GB (IQ1_S 93.1GB) | MIT |
+| glm-5.3 | 있음 | 744B MoE, 활성 40B | 커뮤니티 GGUF | GLM-5.3 License |
+| kimi-k3 | 있음 | 2.8T MoE (1.56TB) | 공식 | Kimi K3 License |
+| qwen3.8-max | 있음 (보도 1곳) | 2.4T MoE, 활성 95B | 공식 | 매출 조건부 |
+| claude·gpt·gemini 14개 | 없음 | — | — | — |
+
+### 자원
+
+| 장소 | GPU | RAM | 87.3GB를 올리려면 |
+|---|---|---|---|
+| WSL | 3060 12GB | 23GB | 디스크 mmap 스트리밍 |
+| Kaggle 제출 커널 | T4×2 32GB | 약 29GB (추정) | 디스크 mmap 스트리밍. 리포트 §4.4에서 I/O 병목으로 실패한 길 |
+
+### 결론
+- **기각**(P0-0 거짓). 자원에 들어가는 공개 타깃이 없습니다. 신호가 있어도 test 경로가 막혀 LB 후보가 될 수 없습니다.
+- (B) 로컬 짝 생성은 하지 않았습니다. flash 원본 생성은 NIM 무료로 이미 823행이 있고 포화했습니다(docs/12 3.2절). glm-5.3은 로컬 생성이 불가능합니다.
+- 같은 계열 작은 모델 Qwen3.8-27B는 대리 LM이고, 12-H8·14-H16에서 대리 LM이 두 번 실패해 쓰지 않았습니다.
+
+파일: 설계 [analysis_v14/H28_self_lik/design.md](analysis_v14/H28_self_lik/design.md), 결과 [result.md](analysis_v14/H28_self_lik/result.md). 산출물·삭제 후보 없음.
