@@ -130,3 +130,16 @@ SK (게이트 뒤 + Sinkhorn):
 - `out/v14/H25/` (git 제외) 합계 7.3MB: `h25_eval.json`, `sim_h25.json`, `sim_runs.csv`(69KB), `scores.npz`(3.7MB), selftest 산출물 `h25_eval_selftest.json`, `sim_h25_selftest.json`, `scores_selftest.npz`(3.7MB), `selftest/sim_runs.csv`.
 - 지울 후보: `out/v14/H25/scores_selftest.npz`(3.7MB)와 `out/v14/H25/selftest/`(약 70KB). 이 세션이 만든 파일입니다. 지우지 않았습니다.
 - 입력 파일(R8·v4·v10·S43·S44 OOF)은 읽기만 했습니다.
+
+## 10. 판정 (S2, 2026-12-03)
+
+- **기각**: P0 규칙상 참이지만 S1 판단으로 P1을 하지 않았습니다(test 경로 몫 ≈ 0). S1 답 msg_c25d151527f6.
+
+| 비교 | Δ_SK | P | fold | G2 Δ̄ | P7 최솟값 |
+|---|---|---|---|---|---|
+| R8 − V11 | −0.0022 | 0.397 | 2/5 | −0.0076 | −0.0101 |
+| R8 − R4 | +0.0074 | 0.904 | 4/5 | −0.0002 | −0.0041 |
+| R4 − V11 | −0.0096 | 0.082 | 0/5 | −0.0075 | −0.0088 |
+
+- 4쌍 SK 상호 오답 합(V11 → R4 → R8): 270 → 261 → 270.
+- 이유: 같은 표본 8B 몫이 G2 test 경로에서 Δ̄ −0.0002(P 0.491)이고, nested 온도면 SK +0.0041입니다. 그래서 P1 판정 C2(G2 Δ̄ > 0)를 넘기 어렵습니다. GPU는 쓰지 않았습니다.
