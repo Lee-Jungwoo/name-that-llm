@@ -1,0 +1,63 @@
+v9 Stage 1 풀: data/open-pool/ntl_open_pool.parquet (md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8) 231,036행 → 라벨 18개 231,036 → train 정규화 중복 0행 제외 → 출처 프롬프트 id가 train prompt_id인 행 86개 제외 → 230,950행 (기대 230,950, 86개)
+정제 통과 풀 행 218,789 (설계 218,789) | LABELS 순서(k_l): 0:gpt-5.5, 1:gpt-5.6-luna, 2:gpt-5.6-sol, 3:gpt-5.6-terra, 4:gpt-6-astra, 5:gemini-3.1-pro-preview, 6:gemini-3.6-flash, 7:gemini-3.7-flash, 8:gemini-3.8-flash, 9:claude-fable-5, 10:claude-opus-4-6, 11:claude-opus-4-8, 12:claude-opus-5, 13:claude-sonnet-5, 14:qwen3.8-max, 15:glm-5.3, 16:glm-5.3-flash, 17:kimi-k3
+
+[s = 0, fable F2] C0 63,000행, H12 63,000행 (라벨별 3,500: True) | H12 추가 행 14,729 (23.4%) | 손대지 않은 7개 라벨 H12 = C0 같은 행·순서 True | 결정성 (두 번 만들어 같음) True
+  == 3.2 표 비교 (s = 0): | 라벨 | C0 | H12 추가 u_l / a_l | H12 replay | C0와 같은 replay 행 | 설계 |
+  | gpt-5.5 | 3,500 | 0 / 0 | 3,500 | 3,425 | (0, 0, 3500) 같음 |
+  | gpt-5.6-luna | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | gpt-5.6-sol | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | gpt-5.6-terra | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | gpt-6-astra | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | gemini-3.1-pro-preview | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | gemini-3.6-flash | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | gemini-3.7-flash | 3,500 | 785 / 785 | 2,715 | 2,715 | (785, 785, 2715) 같음 |
+  | gemini-3.8-flash | 3,500 | 0 / 0 | 3,500 | 3,384 | (0, 0, 3500) 같음 |
+  | claude-fable-5 | 3,500 | 1,750 / 2,785 | 1,750 | 1,750 | (1750, 2785, 1750) 같음 |
+  | claude-opus-4-6 | 3,500 | 1,750 / 2,778 | 1,750 | 1,750 | (1750, 2778, 1750) 같음 |
+  | claude-opus-4-8 | 3,500 | 1,750 / 2,812 | 1,750 | 1,750 | (1750, 2812, 1750) 같음 |
+  | claude-opus-5 | 3,500 | 1,750 / 2,850 | 1,750 | 1,750 | (1750, 2850, 1750) 같음 |
+  | claude-sonnet-5 | 3,500 | 1,750 / 2,780 | 1,750 | 1,750 | (1750, 2780, 1750) 같음 |
+  | qwen3.8-max | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | glm-5.3 | 3,500 | 1,694 / 1,694 | 1,806 | 1,806 | (1694, 1694, 1806) 같음 |
+  | glm-5.3-flash | 3,500 | 1,750 / 3,256 | 1,750 | 1,750 | (1750, 3256, 1750) 같음 |
+  | kimi-k3 | 3,500 | 1,750 / 2,492 | 1,750 | 880 | (1750, 2492, 1750) 같음 |
+  합계 추가 14,729 (설계 14,729) → 3.2 표와 같음 True
+  추가 행 출처별: gemini-3.7-flash {'markbarney': 785}; claude-fable-5 {'cc': 1750}; claude-opus-4-6 {'cc': 1750}; claude-opus-4-8 {'cc': 1750}; claude-opus-5 {'cc': 1750}; claude-sonnet-5 {'cc': 1750}; glm-5.3 {'maniceet': 1694}; glm-5.3-flash {'maniceet': 1451, 'nim': 299}; kimi-k3 {'adisak': 1138, 'markbarney': 612}
+  저장 out/v14/H12/stage1b/C0_s0.parquet md5 2c6309b05cc1a0e67b0ae209e75e4776
+  저장 out/v14/H12/stage1b/H12F2_s0.parquet md5 e6894fcdc402ec0062f199d3b1d1c4d5
+
+[s = 0, fable F6] C0 63,000행, H12 63,000행 (라벨별 3,500: True) | H12 추가 행 14,729 (23.4%) | 손대지 않은 7개 라벨 H12 = C0 같은 행·순서 True | 결정성 (두 번 만들어 같음) True
+  == 3.2 표 비교 (s = 0): | 라벨 | C0 | H12 추가 u_l / a_l | H12 replay | C0와 같은 replay 행 | 설계 |
+  | gpt-5.5 | 3,500 | 0 / 0 | 3,500 | 3,425 | (0, 0, 3500) 같음 |
+  | gpt-5.6-luna | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | gpt-5.6-sol | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | gpt-5.6-terra | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | gpt-6-astra | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | gemini-3.1-pro-preview | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | gemini-3.6-flash | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | gemini-3.7-flash | 3,500 | 785 / 785 | 2,715 | 2,715 | (785, 785, 2715) 같음 |
+  | gemini-3.8-flash | 3,500 | 0 / 0 | 3,500 | 3,384 | (0, 0, 3500) 같음 |
+  | claude-fable-5 | 3,500 | 1,750 / 1,949 | 1,750 | 1,750 | (1750, 1949, 1750) 같음 |
+  | claude-opus-4-6 | 3,500 | 1,750 / 2,778 | 1,750 | 1,750 | (1750, 2778, 1750) 같음 |
+  | claude-opus-4-8 | 3,500 | 1,750 / 2,812 | 1,750 | 1,750 | (1750, 2812, 1750) 같음 |
+  | claude-opus-5 | 3,500 | 1,750 / 2,850 | 1,750 | 1,750 | (1750, 2850, 1750) 같음 |
+  | claude-sonnet-5 | 3,500 | 1,750 / 2,780 | 1,750 | 1,750 | (1750, 2780, 1750) 같음 |
+  | qwen3.8-max | 3,500 | 0 / 0 | 3,500 | 3,500 | (0, 0, 3500) 같음 |
+  | glm-5.3 | 3,500 | 1,694 / 1,694 | 1,806 | 1,806 | (1694, 1694, 1806) 같음 |
+  | glm-5.3-flash | 3,500 | 1,750 / 3,256 | 1,750 | 1,750 | (1750, 3256, 1750) 같음 |
+  | kimi-k3 | 3,500 | 1,750 / 2,492 | 1,750 | 880 | (1750, 2492, 1750) 같음 |
+  합계 추가 14,729 (설계 14,729) → 3.2 표와 같음 True
+  추가 행 출처별: gemini-3.7-flash {'markbarney': 785}; claude-fable-5 {'cc': 1750}; claude-opus-4-6 {'cc': 1750}; claude-opus-4-8 {'cc': 1750}; claude-opus-5 {'cc': 1750}; claude-sonnet-5 {'cc': 1750}; glm-5.3 {'maniceet': 1694}; glm-5.3-flash {'maniceet': 1451, 'nim': 299}; kimi-k3 {'adisak': 1138, 'markbarney': 612}
+  저장 out/v14/H12/stage1b/H12F6_s0.parquet md5 d55d13672bfb278ac633a23d055fcff2
+
+[s = 1, fable F2] C0 63,000행, H12 63,000행 (라벨별 3,500: True) | H12 추가 행 14,729 (23.4%) | 손대지 않은 7개 라벨 H12 = C0 같은 행·순서 True | 결정성 (두 번 만들어 같음) True
+  추가 행 출처별: gemini-3.7-flash {'markbarney': 785}; claude-fable-5 {'cc': 1750}; claude-opus-4-6 {'cc': 1750}; claude-opus-4-8 {'cc': 1750}; claude-opus-5 {'cc': 1750}; claude-sonnet-5 {'cc': 1750}; glm-5.3 {'maniceet': 1694}; glm-5.3-flash {'maniceet': 1461, 'nim': 289}; kimi-k3 {'adisak': 1119, 'markbarney': 631}
+  저장 out/v14/H12/stage1b/C0_s1.parquet md5 e268c7b52a350cc4f269fdfdefd52b7f
+  저장 out/v14/H12/stage1b/H12F2_s1.parquet md5 0c9635bac3678e2e4349fb7cb7998a30
+
+[s = 1, fable F6] C0 63,000행, H12 63,000행 (라벨별 3,500: True) | H12 추가 행 14,729 (23.4%) | 손대지 않은 7개 라벨 H12 = C0 같은 행·순서 True | 결정성 (두 번 만들어 같음) True
+  추가 행 출처별: gemini-3.7-flash {'markbarney': 785}; claude-fable-5 {'cc': 1750}; claude-opus-4-6 {'cc': 1750}; claude-opus-4-8 {'cc': 1750}; claude-opus-5 {'cc': 1750}; claude-sonnet-5 {'cc': 1750}; glm-5.3 {'maniceet': 1694}; glm-5.3-flash {'maniceet': 1461, 'nim': 289}; kimi-k3 {'adisak': 1119, 'markbarney': 631}
+  저장 out/v14/H12/stage1b/H12F6_s1.parquet md5 76ca9bb7dff3caa39e38a39ed61356da
+
+저장: out/v14/H12/stage1b/manifest.json | 0.3분
+### H12 sample 끝

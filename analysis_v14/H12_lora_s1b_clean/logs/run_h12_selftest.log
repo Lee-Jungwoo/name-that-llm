@@ -1,0 +1,108 @@
+===== expq v14_h12_selftest 시작 2026-12-03 04:19:33 =====
+### 2026-12-03 04:19:33 H12 selftest 시작 (commit 5dbab73)
+### 2026-12-03 04:19:33 노트북 생성 (make_v14_H12.py) -> analysis_v14/H12_lora_s1b_clean/logs/make_v14_H12.log
+원본: name_that_llm_v12_H4.ipynb md5 b4db05ac08cdf62568cfab54968bb8d0 (기대 b4db05ac08cdf62568cfab54968bb8d0 ) True
+저장: name_that_llm_v14_H12.ipynb md5 d63990ccd1417f76e545780fd606f26d
+바뀐 코드 셀: 3개 (셀 [8, 18, 19]) | 더한 줄 134, 뺀 줄 17
+### 2026-12-03 04:19:33 CPU smoke (작은 무작위 Qwen3) -> analysis_v14/H12_lora_s1b_clean/logs/smoke_cpu.log
+[점검] 맞음: 가짜 v9 Stage 1 가중치
+[점검] 맞음: A 멈춤 표시, Stage 1b 체크포인트 저장, Stage 1b 가중치 없음
+[점검] 맞음: A T1 줄 (이 서버 scikit-learn은 자체 분할이 다를 수 있음; 바꾼 뒤 KFold BA 0.3145 = Kaggle 분할)
+[점검] 맞음: A T2 md5 줄
+[점검] 맞음: A T3 줄 (행 1620, 스텝 203, warmup 10, lr 1e-4)
+[점검] 맞음: A Stage 1b 표본 md5·행 줄
+[점검] 맞음: A 0% 전이 곡선 줄 (T2·T4)
+[점검] 맞음: A 체크포인트 step 0, bi 0, curve_done [0]
+[점검] 맞음: B 이어 한 뒤 중간에서 멈춤 (체크포인트 step 10, bi 20, curve_done [0])
+[점검] 맞음: C 이어 하기 10 -> 203스텝, 건너뜀 0회, 끝 표시
+[점검] 맞음: C 전이 곡선 지점 [0, 51, 102, 152, 203] (기대 [0, 51, 102, 152, 203])
+[점검] 맞음: C Stage 1b 가중치 저장, 체크포인트 지움
+[점검] 맞음: C T7 fold·full 시작 상태 해시 = Stage 1b 가중치 해시 (5ecab83f2559, fold [('0', '5ecab83f2559'), ('1', '5ecab83f2559'), ('2', '5ecab83f2559'), ('3', '5ecab83f2559'), ('4', '5ecab83f2559')], full 5ecab83f2559)
+[점검] 맞음: C T5 줄 (fold 스텝 [540, 540, 540, 540, 540], full 676)
+[점검] 맞음: C 파일 ['ntl_lora_v14h12_fold0.pt', 'ntl_lora_v14h12_fold1.pt', 'ntl_lora_v14h12_fold2.pt', 'ntl_lora_v14h12_fold3.pt', 'ntl_lora_v14h12_fold4.pt', 'ntl_lora_v14h12_full.pt', 'ntl_lora_v14h12_oof.npz', 'ntl_lora_v14h12_stage1b.pt']
+[점검] 맞음: C OOF 키 ['fold', 'ids', 'oof', 'test', 'test_ids', 'y'], 모양 (2699, 18), T6 fold·y·ids = oof_v4·oof_v10
+[점검] 맞음: C full 전 OOF 저장, full test
+[점검] 맞음: C Stage 1b 가중치의 저장 cfg
+[점검] 맞음: D C0 끝까지 (Stage 1b 처음부터)
+[점검] 맞음: D T8 줄 ([stage1b] T8 처음 200스텝 평균 0.479초/스텝 (기준 ≤ 2.0))
+[점검] 맞음: D T4 0% 손실 C0 3.039969 = H12 3.039969 (≤ 0.002), 곡선 지점
+[점검] 맞음: D T7 C0 해시 032bc48c7747 ≠ H12 5ecab83f2559
+[점검] 맞음: D C0 표본 파일
+[점검] 맞음: D 파일 (full 없음) ['ntl_lora_v14h12c0_fold0.pt', 'ntl_lora_v14h12c0_fold1.pt', 'ntl_lora_v14h12c0_fold2.pt', 'ntl_lora_v14h12c0_fold3.pt', 'ntl_lora_v14h12c0_fold4.pt', 'ntl_lora_v14h12c0_oof.npz', 'ntl_lora_v14h12c0_stage1b.pt']
+[점검] 맞음: E Stage 1b 건너뜀, 시작 해시 = H12 Stage 1b (5ecab83f2559)
+[점검] 맞음: E Stage 2 seed 43 (배치 순서 해시가 seed 42와 다름)
+[점검] 맞음: E 파일 (full 없음, Stage 1b는 시작 상태 사본) ['ntl_lora_v14h12r_fold0.pt', 'ntl_lora_v14h12r_fold1.pt', 'ntl_lora_v14h12r_fold2.pt', 'ntl_lora_v14h12r_fold3.pt', 'ntl_lora_v14h12r_fold4.pt', 'ntl_lora_v14h12r_oof.npz', 'ntl_lora_v14h12r_stage1b.pt']
+[점검] 맞음: E OOF 모양, H12와 다른 값
+[점검] 맞음: F 실패 표시, Stage 1b 학습 안 함
+[점검] 맞음: G1 끝난 fold 건너뜀, 받아 둔 full 가중치는 시간이 모자라도 불러옴, 끝 표시
+[점검] 맞음: G2 full 건너뜀(45분 규칙), fold 평균 test, 끝 표시
+smoke 통과: 점검 31/31 | 21.1분
+### 2026-12-03 04:40:40 h12_eval.py --selftest -> analysis_v14/H12_lora_s1b_clean/logs/h12_eval_selftest.log
+### 2026-12-03 04:40:51 sim_h12.py --selftest -> analysis_v14/H12_lora_s1b_clean/logs/sim_h12_selftest.log
+--- 재현 점검
+analysis_v14/H12_lora_s1b_clean/logs/h12_eval_selftest.log:== 4. 재현 점검 R1 (V11, 허용 ±0.0005) / R2 (LoRA 자리 = S43·S44: SK Δ, h4_eval.log, 허용 ±0.0002)
+analysis_v14/H12_lora_s1b_clean/logs/h12_eval_selftest.log:  R1 V11 M1: 0.6342 (기대 0.6342) 맞음
+analysis_v14/H12_lora_s1b_clean/logs/h12_eval_selftest.log:  R1 V11 M2: 0.6420 (기대 0.642) 맞음
+analysis_v14/H12_lora_s1b_clean/logs/h12_eval_selftest.log:  R1 V11 SK: 0.6446 (기대 0.6446) 맞음
+analysis_v14/H12_lora_s1b_clean/logs/h12_eval_selftest.log:  R2 SK Δ(S43 − V11): -0.0015 (기대 -0.0015) 맞음
+analysis_v14/H12_lora_s1b_clean/logs/h12_eval_selftest.log:  R2 SK Δ(S44 − V11): -0.0044 (기대 -0.0044) 맞음
+analysis_v14/H12_lora_s1b_clean/logs/h12_eval_selftest.log:  R1 -> 맞음 | R2 -> 맞음
+analysis_v14/H12_lora_s1b_clean/logs/h12_eval_selftest.log:  R4 V11 게이트 뒤 v12 pair_table 8쌍 합 418, 전체 오답 966 (기대 418, 966) -> 맞음
+analysis_v14/H12_lora_s1b_clean/logs/h12_eval_selftest.log:  재현 점검: R1 맞음, R2 맞음, R4 맞음 (R3은 sim_h12.log)
+analysis_v14/H12_lora_s1b_clean/logs/h12_eval_selftest.log:  R5 selftest: H12 − C0·H12 − V11·H12r − C0·C0 − V11·H12r − V11·H12 − H12r의 모든 Δ(점 추정·fold별·bootstrap 구간), 쌍 표, 라벨 recall, C6이 정확히 0 / 같음 -> 맞음
+analysis_v14/H12_lora_s1b_clean/logs/sim_h12_selftest.log:  selftest: C0 = H12 = H12r = V11 LoRA 로짓 사본 (모든 Δ가 정확히 0이어야 함)
+analysis_v14/H12_lora_s1b_clean/logs/sim_h12_selftest.log:== 3b. 재현 점검 R3: BASE(V11)의 (시나리오, seed)별 BA vs /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H3/sim_runs.csv ba_BASE [1.4분]
+analysis_v14/H12_lora_s1b_clean/logs/sim_h12_selftest.log:  재현 점검: R3 맞음 (BASE = /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H3/sim_runs.csv ba_BASE, 위 3b), 추가 점검 게이트·H6 맞음
+analysis_v14/H12_lora_s1b_clean/logs/sim_h12_selftest.log:  selftest: 모든 (시나리오, seed)의 Δ(H12 − V11·H12 − C0·C0 − V11·H12r − V11·H12 − H12r), 바뀐 지문, Δ̄ bootstrap이 정확히 0 -> 맞음
+--- 판정 입력
+== 판정 입력 (design 7장, 실행 전 고정. 판정은 S2) — selftest [0.2분]
+  C1 Δ_SK(H12 − C0) +0.0000 (+0.000000) (기준 ≥ +0.0044) -> 거짓 | P(Δ>0) 0.000 (≥ 0.90) -> 거짓 | Δ>0 fold 0/5 (≥ 4) -> 거짓 | 95% 구간 [+0.0000, +0.0000] | -> 거짓
+  C2 Δ_SK(H12 − V11) +0.0000 (+0.000000) (기준 ≥ +0.0044) -> 거짓 | P(Δ>0) 0.000 (≥ 0.90) -> 거짓 | Δ>0 fold 0/5 (≥ 4) -> 거짓 | 95% 구간 [+0.0000, +0.0000] | -> 거짓
+  C3·C4: sim_h12.log '판정 입력' 줄
+  C5 Δ_SK(H12r − C0) +0.0000 (+0.000000) > 0 -> 거짓 | P(Δ>0) 0.000 | Δ>0 fold 0/5
+  C6 손대지 않은 7개 라벨 SK recall 평균 Δ(H12 − C0) +0.0000 (+0.000000) (기준 ≥ −0.005) -> 참
+  (기각 규칙) Δ_SK(H12 − C0) ≤ 0 -> 참 | (C3의 Δ̄ < −0.0020은 sim_h12.log)
+  P0-a 참이고 Δ_SK(H12 − C0) ≤ 0 -> 참 (P0-a True)
+  부분 주장 'colajia를 빼면 gemini-3.7이 떨어지지 않는다': gemini-3.7 SK recall Δ(H12 − C0) +0.0000 -> 지지
+  (보고) C0 − V11 Δ_SK +0.0000, H12r − V11 Δ_SK +0.0000, H12 − H12r Δ_SK +0.0000
+  재현 점검: R1 맞음, R2 맞음, R4 맞음 (R3은 sim_h12.log)
+  R5 selftest: H12 − C0·H12 − V11·H12r − C0·C0 − V11·H12r − V11·H12 − H12r의 모든 Δ(점 추정·fold별·bootstrap 구간), 쌍 표, 라벨 recall, C6이 정확히 0 / 같음 -> 맞음
+  저장: out/v14/H12/h12_eval_selftest.json
+
+### H12 평가 끝 [0.2분]
+== 판정 입력 (design 6장, 실행 전 고정. 판정은 S2) — 참고용 실행 [1.5분]
+  C3 G2 test 경로 P 6개 Δ̄(H12 − V11) (m18·m12·m9·m6·m3·mvar 시나리오 평균 Δ의 평균) +0.0000 (+0.000000) (기준 > 0) -> 거짓 | Δ̄ bootstrap 2.5 / 97.5 백분위수 +0.0000 / +0.0000
+  C4 G2 test 경로 P 7개(+ imb) 시나리오 평균 Δ(H12 − V11)의 최솟값 +0.0000 (+0.000000) (기준 ≥ −0.0030) -> 참 | m18 +0.0000, m12 +0.0000, m9 +0.0000, m6 +0.0000, m3 +0.0000, mvar +0.0000, imb +0.0000
+  (기각 규칙) C3의 Δ̄ < −0.0020 -> 거짓
+  (보고) H12 − C0: P 6개 Δ̄ +0.0000, P 7개 최솟값 +0.0000 | Δ̄ bootstrap 2.5 / 97.5 +0.0000 / +0.0000
+  (보고) C0 − V11: P 6개 Δ̄ +0.0000, P 7개 최솟값 +0.0000 | Δ̄ bootstrap 2.5 / 97.5 +0.0000 / +0.0000
+  (보고) H12r − V11: P 6개 Δ̄ +0.0000, P 7개 최솟값 +0.0000 | Δ̄ bootstrap 2.5 / 97.5 +0.0000 / +0.0000
+  재현 점검: R3 맞음 (BASE = /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H3/sim_runs.csv ba_BASE, 위 3b), 추가 점검 게이트·H6 맞음
+  selftest: 모든 (시나리오, seed)의 Δ(H12 − V11·H12 − C0·C0 − V11·H12r − V11·H12 − H12r), 바뀐 지문, Δ̄ bootstrap이 정확히 0 -> 맞음
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H12/sim_h12_selftest.json
+
+### H12 시뮬레이션 끝 [1.5분]
+### H12 eval 끝 (selftest, 2026-12-03 04:42:22)
+	Command being timed: "bash -c bash analysis_v14/H12_lora_s1b_clean/run_h12.sh selftest"
+	User time (seconds): 2022.09
+	System time (seconds): 50.39
+	Percent of CPU this job got: 151%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 22:48.77
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 860224
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 46
+	Minor (reclaiming a frame) page faults: 11319565
+	Voluntary context switches: 534292
+	Involuntary context switches: 30812
+	Swaps: 0
+	File system inputs: 356904
+	File system outputs: 121152
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

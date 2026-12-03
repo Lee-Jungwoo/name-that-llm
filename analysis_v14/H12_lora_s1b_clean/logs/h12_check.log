@@ -1,0 +1,68 @@
+v9 Stage 1 풀: data/open-pool/ntl_open_pool.parquet (md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8) 231,036행 → 라벨 18개 231,036 → train 정규화 중복 0행 제외 → 출처 프롬프트 id가 train prompt_id인 행 86개 제외 → 230,950행 (기대 230,950, 86개)
+v9 Stage 1 풀 라벨별 행 수 = out/v9/v9_run1.log 'Stage 1 데이터 (full)' 줄: True | 행 230,950, 뺀 행 86 -> 맞음
+v9 Stage 1 가중치 out/v9/ntl_lora_v9_stage1.pt md5 8dc7e64718c355674cf5af37126e1fa7 (기대 8dc7e64718c355674cf5af37126e1fa7) True (읽기만)
+LOW_FID_BY_MODEL (analysis_v14/AUG_pairs/build_matched_pairs_v14.py, import): gemini-3.7-flash ['prvsiyan/prvsiyans-extended-name-that-llm-dataset']; gemini-3.8-flash ['adurey/ntl-proxy-gen-20261031', 'bingli283/ntl-gen-pilot-v1', 'kilupy/ntl-18-model-corpus']; glm-5.3 ['hansamaqht/name-that-llm-glm-extra', 'kilupy/ntl-18-model-corpus']; glm-5.3-flash ['hansamaqht/name-that-llm-glm-extra', 'kilupy/ntl-18-model-corpus']; claude-fable-5 ['bingli283/ntl-gen-pilot-v1']; gpt-5.5 ['kilupy/ntl-18-model-corpus']; kimi-k3 ['kilupy/ntl-18-model-corpus']
+추가 행 out/v14/H12/add_rows.parquet (md5 2a608b54c33cd0a7139eaa5c168af624): F2 22,232행, F6 21,396행
+
+== R-D1: 2.3 행 수 변화표 다시 셈 (괄호 = 설계 표, 다르면 *)
+| 라벨 | v9 풀 | Q1 저충실도 | Q2 kimi ≠ high | Q3 glm low | 정제 뒤 | 추가 (2.2, fable F2) | 풀 전체 (A) |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| gemini-3.8-flash | 23,537 | 767 | 0 | 0 | 22,770 | 0 | 22,770 |
+| gpt-5.6-luna | 18,874 | 0 | 0 | 0 | 18,874 | 0 | 18,874 |
+| gemini-3.6-flash | 18,447 | 0 | 0 | 0 | 18,447 | 0 | 18,447 |
+| gpt-5.6-terra | 15,697 | 0 | 0 | 0 | 15,697 | 0 | 15,697 |
+| gpt-5.6-sol | 14,720 | 0 | 0 | 0 | 14,720 | 0 | 14,720 |
+| gpt-5.5 | 14,315 | 299 | 0 | 0 | 14,016 | 0 | 14,016 |
+| claude-sonnet-5 | 13,218 | 0 | 0 | 0 | 13,218 | 2,780 | 15,998 |
+| claude-fable-5 | 12,764 | 39 | 0 | 0 | 12,725 | 2,785 | 15,510 |
+| glm-5.3-flash | 12,745 | 511 | 0 | 0 | 12,234 | 3,256 | 15,490 |
+| glm-5.3 | 12,450 | 503 | 0 | 1,933 | 10,014 | 1,694 | 11,708 |
+| claude-opus-4-8 | 12,158 | 0 | 0 | 0 | 12,158 | 2,812 | 14,970 |
+| gpt-6-astra | 11,841 | 0 | 0 | 0 | 11,841 | 0 | 11,841 |
+| claude-opus-4-6 | 11,168 | 0 | 0 | 0 | 11,168 | 2,778 | 13,946 |
+| kimi-k3 | 10,516 | 295 | 7,548 | 0 | 2,673 | 2,492 | 5,165 |
+| gemini-3.1-pro-preview | 10,513 | 0 | 0 | 0 | 10,513 | 0 | 10,513 |
+| claude-opus-5 | 9,880 | 0 | 0 | 0 | 9,880 | 2,850 | 12,730 |
+| qwen3.8-max | 4,566 | 0 | 0 | 0 | 4,566 | 0 | 4,566 |
+| gemini-3.7-flash | 3,541 | 266 | 0 | 0 | 3,275 | 785 | 4,060 |
+| 합계 | 230,950 | 2,680 | 7,548 | 1,933 | 218,789 | 22,232 | 241,021 |  (설계 (230950, 2680, 7548, 1933, 218789, 22232, 241021)) 같음
+  fable F6이면 풀 전체 fable 14,674 (설계 14,674) True
+  손대지 않은 라벨 7개: ['gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra', 'gemini-3.1-pro-preview', 'gemini-3.6-flash', 'qwen3.8-max'] | 설계 7개와 같음 True
+
+D1 (진단): 정제로 뺀 풀 행 (규칙·라벨·출처별 행 수, 단어 수, em dash) | 남은 풀 행
+  Q1 claude-fable-5 · bingli283/ntl-gen-pilot-v1: 39행, 단어 수 평균 111.5, em dash 있는 행 비율 0.487
+  Q1 gemini-3.7-flash · prvsiyan/prvsiyans-extended-name-that-llm-dataset: 266행, 단어 수 평균 90.7, em dash 있는 행 비율 0.000
+  Q1 gemini-3.8-flash · adurey/ntl-proxy-gen-20261031: 391행, 단어 수 평균 109.3, em dash 있는 행 비율 0.000
+  Q1 gemini-3.8-flash · bingli283/ntl-gen-pilot-v1: 146행, 단어 수 평균 124.0, em dash 있는 행 비율 0.000
+  Q1 gemini-3.8-flash · kilupy/ntl-18-model-corpus: 230행, 단어 수 평균 99.3, em dash 있는 행 비율 0.000
+  Q1 glm-5.3 · hansamaqht/name-that-llm-glm-extra: 220행, 단어 수 평균 109.8, em dash 있는 행 비율 0.677
+  Q1 glm-5.3 · kilupy/ntl-18-model-corpus: 283행, 단어 수 평균 104.7, em dash 있는 행 비율 0.364
+  Q1 glm-5.3-flash · hansamaqht/name-that-llm-glm-extra: 214행, 단어 수 평균 108.2, em dash 있는 행 비율 0.701
+  Q1 glm-5.3-flash · kilupy/ntl-18-model-corpus: 297행, 단어 수 평균 103.3, em dash 있는 행 비율 0.367
+  Q1 gpt-5.5 · kilupy/ntl-18-model-corpus: 299행, 단어 수 평균 100.2, em dash 있는 행 비율 0.027
+  Q1 kimi-k3 · kilupy/ntl-18-model-corpus: 295행, 단어 수 평균 102.5, em dash 있는 행 비율 0.403
+  Q2 kimi-k3 · arxitekton/ntl-claude-gen-v1: 28행, 단어 수 평균 120.2, em dash 있는 행 비율 0.643
+  Q2 kimi-k3 · danielandresmiranda/ntl-openrouter-glm-kimi: 315행, 단어 수 평균 106.6, em dash 있는 행 비율 0.410
+  Q2 kimi-k3 · drjcfmd/ntl-generated-v2: 1,247행, 단어 수 평균 110.0, em dash 있는 행 비율 0.855
+  Q2 kimi-k3 · earthmaker/ntl-own-prompt-generations: 17행, 단어 수 평균 132.5, em dash 있는 행 비율 0.235
+  Q2 kimi-k3 · elliotthankinson/ntl-exact-gens-v3: 2,717행, 단어 수 평균 99.0, em dash 있는 행 비율 0.616
+  Q2 kimi-k3 · elliotthankinson/ntl-tells-v4: 785행, 단어 수 평균 110.8, em dash 있는 행 비율 0.682
+  Q2 kimi-k3 · lxdlxdlxd/ntl-synth-generations-v1: 358행, 단어 수 평균 118.8, em dash 있는 행 비율 0.570
+  Q2 kimi-k3 · michaelsemenoff/ntl-own-extra-v1: 251행, 단어 수 평균 111.3, em dash 있는 행 비율 0.633
+  Q2 kimi-k3 · michaelsemenoff/ntl-pool-v3: 250행, 단어 수 평균 103.9, em dash 있는 행 비율 0.628
+  Q2 kimi-k3 · nuridudak/ntl-130k-clean-passages: 11행, 단어 수 평균 167.9, em dash 있는 행 비율 0.909
+  Q2 kimi-k3 · willrice/name-that-llm-openrouter-harvest: 1,559행, 단어 수 평균 108.5, em dash 있는 행 비율 0.391
+  Q2 kimi-k3 · zeminglii/ntl-own-exact-route-generations: 10행, 단어 수 평균 101.7, em dash 있는 행 비율 0.900
+  Q3 glm-5.3 · arxitekton/ntl-claude-gen-v1: 954행, 단어 수 평균 120.1, em dash 있는 행 비율 0.628
+  Q3 glm-5.3 · lxdlxdlxd/ntl-synth-generations-v1: 30행, 단어 수 평균 130.9, em dash 있는 행 비율 0.833
+  Q3 glm-5.3 · willrice/name-that-llm-openrouter-harvest: 949행, 단어 수 평균 120.2, em dash 있는 행 비율 0.643
+  남은 풀 gpt-5.5: 14,016행, 단어 수 평균 116.4, em dash 있는 행 비율 0.134
+  남은 풀 gemini-3.7-flash: 3,275행, 단어 수 평균 109.4, em dash 있는 행 비율 0.000
+  남은 풀 gemini-3.8-flash: 22,770행, 단어 수 평균 104.6, em dash 있는 행 비율 0.000
+  남은 풀 claude-fable-5: 12,725행, 단어 수 평균 110.3, em dash 있는 행 비율 0.727
+  남은 풀 glm-5.3: 10,014행, 단어 수 평균 111.5, em dash 있는 행 비율 0.753
+  남은 풀 glm-5.3-flash: 12,234행, 단어 수 평균 115.3, em dash 있는 행 비율 0.751
+  남은 풀 kimi-k3: 2,673행, 단어 수 평균 116.5, em dash 있는 행 비율 0.489
+
+R-D1 2.3 표와 한 행도 다르지 않음 -> 맞음 | v9 풀 재현 맞음 | Stage 1 md5 맞음 | 0.2분
+### H12 check 끝

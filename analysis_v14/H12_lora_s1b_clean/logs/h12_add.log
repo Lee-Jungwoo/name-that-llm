@@ -1,0 +1,52 @@
+v9 Stage 1 풀: data/open-pool/ntl_open_pool.parquet (md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8) 231,036행 → 라벨 18개 231,036 → train 정규화 중복 0행 제외 → 출처 프롬프트 id가 train prompt_id인 행 86개 제외 → 230,950행 (기대 230,950, 86개)
+[cc] data/aug_pairs/filtered_v14/ystsuji_claude_code_f2_filtered.parquet (md5 65e796954bd4b28cc1ac70ac7b3df6be) 필터 F2(파일 그대로) → 14,005행 | 라벨별 {'claude-fable-5': 2785, 'claude-opus-4-6': 2778, 'claude-opus-4-8': 2812, 'claude-opus-5': 2850, 'claude-sonnet-5': 2780} | 설계 2.2 표와 같음 True | fable-5 pass_f6_prop70 1,949 (설계 1,949)
+[maniceet] data/aug_pairs/filtered_v14/ystsuji_maniceet_glm_f2_filtered.parquet (md5 29b2a2343872f30326e8fceaf2c0152a) 필터 F2(파일 그대로) → 4,374행 | 라벨별 {'glm-5.3': 1694, 'glm-5.3-flash': 2680} | 설계 2.2 표와 같음 True
+[nim] data/aug_pairs/gen_glm-5_3-flash/nim_glm53flash_v14_clean.parquet (md5 83342e7947b1afb2ae70f7468885f32a) 필터 pass_f6_prop70 → 576행 | 라벨별 {'glm-5.3-flash': 576} | 설계 2.2 표와 같음 True
+[adisak] data/aug_pairs/filtered_v14/adisak_kimi_k3_f2_filtered.parquet (md5 0df19bb206789ff8dde5bcfbd1c52971) 필터 reasoning_effort == "high" & pass_f3_typo → 1,587행 | 라벨별 {'kimi-k3': 1587} | 설계 2.2 표와 같음 True
+[markbarney] data/aug_pairs/filtered_v12/markbarney_4labels_f2_filtered.parquet (md5 2fb8578b33d3df617a99e9857f698282) 필터 F2 (그 두 라벨만) → 1,690행 | 라벨별 {'kimi-k3': 905, 'gemini-3.7-flash': 785} | 설계 2.2 표와 같음 True
+추가 행 후보 22,232행 (A1~A5, 행 순서 = 라벨(LABELS) → 출처 A1~A5 → 파일 순서) | 2.2 표와 같음: True
+
+  점검 (1)~(6) 라벨·출처별 행 수 (정규화 = common.norm; 누수 = sim_train_prompt ≥ 0.184 또는 max_cos_train ≥ 0.3, 결측은 0)
+  | 라벨 | 출처 | 행 | (1) 안 중복 | (2) train 중복 | (3) v9 풀 중복 | (4) 누수 | (5) 빈 텍스트 | (6) 18개 라벨 밖 | 뺀 행 (하나라도) | 뺀 비율 | 남은 행 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | gemini-3.7-flash | (라벨 합) | 785 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 785 |
+  | gemini-3.7-flash | markbarney | 785 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 785 |
+  | claude-fable-5 | (라벨 합) | 2,785 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 2,785 |
+  | claude-fable-5 | cc | 2,785 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 2,785 |
+  | claude-opus-4-6 | (라벨 합) | 2,778 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 2,778 |
+  | claude-opus-4-6 | cc | 2,778 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 2,778 |
+  | claude-opus-4-8 | (라벨 합) | 2,812 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 2,812 |
+  | claude-opus-4-8 | cc | 2,812 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 2,812 |
+  | claude-opus-5 | (라벨 합) | 2,850 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 2,850 |
+  | claude-opus-5 | cc | 2,850 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 2,850 |
+  | claude-sonnet-5 | (라벨 합) | 2,780 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 2,780 |
+  | claude-sonnet-5 | cc | 2,780 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 2,780 |
+  | glm-5.3 | (라벨 합) | 1,694 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 1,694 |
+  | glm-5.3 | maniceet | 1,694 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 1,694 |
+  | glm-5.3-flash | (라벨 합) | 3,256 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 3,256 |
+  | glm-5.3-flash | maniceet | 2,680 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 2,680 |
+  | glm-5.3-flash | nim | 576 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 576 |
+  | kimi-k3 | (라벨 합) | 2,492 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 2,492 |
+  | kimi-k3 | adisak | 1,587 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 1,587 |
+  | kimi-k3 | markbarney | 905 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0000 | 905 |
+  합계 22,232행 → 뺀 행 0 → 22,232행
+  (참고) fable-5 F6_prop70 판: 1,949행 → 점검 뒤 1,949행 (뺀 비율 0.0000)
+
+D1 (진단): 추가 행 라벨·출처별 행 수, 단어 수 평균, em dash 있는 행 비율 | 같은 라벨 v9 풀 행 | train
+| 라벨 | 출처 | 추가 행 | v9 풀 | train |
+|---|---|---|---|---|
+| gemini-3.7-flash | markbarney | 785행, 단어 수 평균 108.4, em dash 있는 행 비율 0.000 | 3,541행, 단어 수 평균 108.0, em dash 있는 행 비율 0.000 | 150행, 단어 수 평균 117.1, em dash 있는 행 비율 0.007 |
+| claude-fable-5 | cc | 2,785행, 단어 수 평균 112.1, em dash 있는 행 비율 0.715 | 12,764행, 단어 수 평균 110.3, em dash 있는 행 비율 0.726 | 149행, 단어 수 평균 112.5, em dash 있는 행 비율 0.832 |
+| claude-opus-4-6 | cc | 2,778행, 단어 수 평균 121.4, em dash 있는 행 비율 0.683 | 11,168행, 단어 수 평균 118.8, em dash 있는 행 비율 0.633 | 150행, 단어 수 평균 115.1, em dash 있는 행 비율 0.753 |
+| claude-opus-4-8 | cc | 2,812행, 단어 수 평균 113.6, em dash 있는 행 비율 0.568 | 12,158행, 단어 수 평균 117.7, em dash 있는 행 비율 0.545 | 150행, 단어 수 평균 123.6, em dash 있는 행 비율 0.627 |
+| claude-opus-5 | cc | 2,850행, 단어 수 평균 116.7, em dash 있는 행 비율 0.662 | 9,880행, 단어 수 평균 119.0, em dash 있는 행 비율 0.719 | 150행, 단어 수 평균 123.4, em dash 있는 행 비율 0.813 |
+| claude-sonnet-5 | cc | 2,780행, 단어 수 평균 117.7, em dash 있는 행 비율 0.659 | 13,218행, 단어 수 평균 121.4, em dash 있는 행 비율 0.688 | 150행, 단어 수 평균 120.0, em dash 있는 행 비율 0.733 |
+| glm-5.3 | maniceet | 1,694행, 단어 수 평균 117.5, em dash 있는 행 비율 0.689 | 12,450행, 단어 수 평균 112.7, em dash 있는 행 비율 0.725 | 150행, 단어 수 평균 110.3, em dash 있는 행 비율 0.820 |
+| glm-5.3-flash | maniceet | 2,680행, 단어 수 평균 114.9, em dash 있는 행 비율 0.715 | 12,745행, 단어 수 평균 114.9, em dash 있는 행 비율 0.741 | 150행, 단어 수 평균 119.2, em dash 있는 행 비율 0.793 |
+| glm-5.3-flash | nim | 576행, 단어 수 평균 111.7, em dash 있는 행 비율 0.731 | 12,745행, 단어 수 평균 114.9, em dash 있는 행 비율 0.741 | 150행, 단어 수 평균 119.2, em dash 있는 행 비율 0.793 |
+| kimi-k3 | adisak | 1,587행, 단어 수 평균 107.0, em dash 있는 행 비율 0.669 | 10,516행, 단어 수 평균 108.6, em dash 있는 행 비율 0.571 | 150행, 단어 수 평균 107.4, em dash 있는 행 비율 0.520 |
+| kimi-k3 | markbarney | 905행, 단어 수 평균 113.3, em dash 있는 행 비율 0.508 | 10,516행, 단어 수 평균 108.6, em dash 있는 행 비율 0.571 | 150행, 단어 수 평균 107.4, em dash 있는 행 비율 0.520 |
+
+추가 행 22,232행 (fable F2) / 21,396행 (fable F6) | 라벨별 gemini-3.7-flash 785, claude-fable-5 2,785, claude-opus-4-6 2,778, claude-opus-4-8 2,812, claude-opus-5 2,850, claude-sonnet-5 2,780, glm-5.3 1,694, glm-5.3-flash 3,256, kimi-k3 2,492
+저장: out/v14/H12/add_rows.parquet (22,232행, md5 2a608b54c33cd0a7139eaa5c168af624), out/v14/H12/add.json | 0.5분
+### H12 add 끝

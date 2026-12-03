@@ -1,0 +1,54 @@
+===== expq v14_h12_data 시작 2026-12-03 04:10:32 =====
+### 2026-12-03 04:10:32 H12 data 시작 (commit 89e1ff7)
+### 2026-12-03 04:10:32 h12_data.py add -> analysis_v14/H12_lora_s1b_clean/logs/h12_add.log
+### H12 add 끝
+### 2026-12-03 04:11:06 h12_data.py check -> analysis_v14/H12_lora_s1b_clean/logs/h12_check.log
+### H12 check 끝
+### 2026-12-03 04:11:23 h12_data.py sample -> analysis_v14/H12_lora_s1b_clean/logs/h12_sample.log
+### H12 sample 끝
+### 2026-12-03 04:11:43 h12_data.py p0 -> analysis_v14/H12_lora_s1b_clean/logs/h12_p0.log
+### H12 P0 끝
+--- 점검 요약
+analysis_v14/H12_lora_s1b_clean/logs/h12_check.log:v9 Stage 1 풀 라벨별 행 수 = out/v9/v9_run1.log 'Stage 1 데이터 (full)' 줄: True | 행 230,950, 뺀 행 86 -> 맞음
+analysis_v14/H12_lora_s1b_clean/logs/h12_check.log:R-D1 2.3 표와 한 행도 다르지 않음 -> 맞음 | v9 풀 재현 맞음 | Stage 1 md5 맞음 | 0.2분
+analysis_v14/H12_lora_s1b_clean/logs/h12_sample.log:[s = 0, fable F2] C0 63,000행, H12 63,000행 (라벨별 3,500: True) | H12 추가 행 14,729 (23.4%) | 손대지 않은 7개 라벨 H12 = C0 같은 행·순서 True | 결정성 (두 번 만들어 같음) True
+analysis_v14/H12_lora_s1b_clean/logs/h12_sample.log:  합계 추가 14,729 (설계 14,729) → 3.2 표와 같음 True
+analysis_v14/H12_lora_s1b_clean/logs/h12_sample.log:[s = 0, fable F6] C0 63,000행, H12 63,000행 (라벨별 3,500: True) | H12 추가 행 14,729 (23.4%) | 손대지 않은 7개 라벨 H12 = C0 같은 행·순서 True | 결정성 (두 번 만들어 같음) True
+analysis_v14/H12_lora_s1b_clean/logs/h12_sample.log:  합계 추가 14,729 (설계 14,729) → 3.2 표와 같음 True
+analysis_v14/H12_lora_s1b_clean/logs/h12_sample.log:[s = 1, fable F2] C0 63,000행, H12 63,000행 (라벨별 3,500: True) | H12 추가 행 14,729 (23.4%) | 손대지 않은 7개 라벨 H12 = C0 같은 행·순서 True | 결정성 (두 번 만들어 같음) True
+analysis_v14/H12_lora_s1b_clean/logs/h12_sample.log:[s = 1, fable F6] C0 63,000행, H12 63,000행 (라벨별 3,500: True) | H12 추가 행 14,729 (23.4%) | 손대지 않은 7개 라벨 H12 = C0 같은 행·순서 True | 결정성 (두 번 만들어 같음) True
+analysis_v14/H12_lora_s1b_clean/logs/h12_add.log:  합계 22,232행 → 뺀 행 0 → 22,232행
+--- P0 판정 입력
+== P0 판정 입력 (design 5장, 실행 전 고정. 판정은 S2)
+  P0-sel fable 4쌍 × 2시드 평균 쌍 AUC: H12(F2) 0.7008 (0.700813), H12(F6) 0.6963 (0.696287) → F6 > F2 거짓 → 고른 판 F2
+  H12(F2) − C0: T 8쌍 × 2시드 평균 쌍 AUC Δ +0.0190 (+0.018988), G 6쌍 +0.0206 (+0.020558) | 짝 정확도 Δ T +0.0280, G +0.0200
+  H12(F6) − C0: T 8쌍 × 2시드 평균 쌍 AUC Δ +0.0167 (+0.016725), G 6쌍 +0.0206 (+0.020558) | 짝 정확도 Δ T +0.0247, G +0.0200
+  P0-a T 8쌍 × 2시드 평균 쌍 AUC Δ(H12(F2) − C0) +0.0190 (+0.018988) ≥ +0.0050 -> 참
+  P0-b G 6쌍 × 2시드 평균 쌍 AUC Δ(H12(F2) − C0) +0.0206 (+0.020558) ≥ −0.0050 -> 참
+  P0 = P0-a 그리고 P0-b -> 참
+저장: out/v14/H12/p0.json | 7.5분
+### H12 P0 끝
+### H12 data 끝 (2026-12-03 04:19:14)
+	Command being timed: "bash -c bash analysis_v14/H12_lora_s1b_clean/run_h12.sh data"
+	User time (seconds): 1678.63
+	System time (seconds): 26.46
+	Percent of CPU this job got: 326%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:41.93
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1878196
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 6512295
+	Voluntary context switches: 1330
+	Involuntary context switches: 341485
+	Swaps: 0
+	File system inputs: 52480
+	File system outputs: 650272
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
