@@ -1,0 +1,96 @@
+===== expq v15h2_p0a 시작 2026-12-04 00:20:31 =====
+예상 최대 메모리 8.5GB, MemAvailable 11.6GB
+노트북 name_that_llm_v15_H2.ipynb md5 cfaac634c1a5d2a4aea9dba32397b4fa | 셀 10·14·24·26·30·32·34는 기준(v14-H41)과 글자 그대로
+입력 ntl_open_pool.parquet: data/open-pool/ntl_open_pool.parquet, md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 일치
+입력 h41_proxy.parquet: out/v14/H41/proxy/h41_proxy.parquet, md5 5a71a9e42639fd1796724cf6651f3c60 일치
+-- 셀 8 실행 [0.0분]
+-- 셀 10 실행 [0.0분]
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+H41 대리: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H2/p0/input/ntl-h41-proxy/h41_proxy.parquet, 2,700행, 라벨 18개
+-- 셀 14 실행 [0.3분]
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+CFG: {'ngram_pool_per_label': 5000, 'ngram_pool_balance': True, 'ngram_train_weights': [12.0], 'stylo_alpha': 0.2, 'svc_c': 0.1, 'ngram_test': 'folds', 'n_folds': 5, 'seed': 42}
+fold: 커널 분할(out/v11/final_kernel_out/ntl_lora_v9_oof.npz 키 fold)로 바꿈. 로컬 StratifiedGroupKFold 분할과 같은가: False | fold별 행 수 [540, 540, 540, 539, 540]
+
+-- 셀 16 A (정의, 표본 추출, 벡터화) 실행 [0.7분]
+특성 수: 493279 | 6.0분
+문체 피처 27개, alpha=0.2 | 6.8분
+풀 표본 88,107행 (라벨당 최대 5,000개) | 라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+  5,000개에 못 미치는 라벨: {'gemini-3.7-flash': 3541, 'qwen3.8-max': 4566}
+풀 행 가중치 (라벨 균형 켬): 최소 0.9790 / 최대 1.3823 / 평균 1.0000 | 라벨별 가중치 합 최소 4,894.8 / 최대 4,894.8
+H2 대리: 2,700행 벡터화 (2700, 493279) (12초)
+-- 벡터화까지 7.0분, 최대 메모리(RssAnon) 5.0GB
+
+R0-1 풀 공유: 맞음 | 풀 표본 88,107행 (기준 88,107, 커널 로그 88,107) | 라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+   커널 로그 줄: 풀 표본 88,107행 (라벨당 최대 5,000개) | 라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]
+   라벨별 수가 커널 로그와 같은가: True | 풀 행렬 (88107, 493279), nnz 191,454,901, dtype float32
+
+R0-2 대리 누수 없음: 맞음 | 대리 2,700행 | 대리 id ∩ 풀 표본 id 0 (풀 표본 id 88,107개 고유), 대리 id ∩ train id 0 | 대리 정규화 sha1 ∩ 풀 표본 sha1 0, ∩ train sha1 0 (풀 표본 sha1 88,107개, train sha1 2,699개) | 겹쳐서 뺄 행 0, 남는 대리 행 2,700 (기준 ≥ 1,000)
+   풀 표본 id 목록: out/v15/H2/p0/pool_sample_ids.txt (88,107줄)
+
+-- 셀 16 B (fold SVC 5번 → train 전체 SVC 1번, 저장) 실행 [7.4분]
+-- fit 1 [fold 0]: train 행 2,159 (가중치 12) + 풀 88,107행 | 4.6분 | liblinear 반복 31 | 이 fit 최대 메모리(RssAnon) 8.1GB, 전체 최대 8.1GB, MemAvailable 최소 3.5GB | 12.0분
+-- fit 2 [fold 1]: train 행 2,159 (가중치 12) + 풀 88,107행 | 4.6분 | liblinear 반복 31 | 이 fit 최대 메모리(RssAnon) 8.1GB, 전체 최대 8.1GB, MemAvailable 최소 3.5GB | 16.6분
+-- fit 3 [fold 2]: train 행 2,159 (가중치 12) + 풀 88,107행 | 4.5분 | liblinear 반복 30 | 이 fit 최대 메모리(RssAnon) 8.0GB, 전체 최대 8.1GB, MemAvailable 최소 3.5GB | 21.1분
+-- fit 4 [fold 3]: train 행 2,160 (가중치 12) + 풀 88,107행 | 4.5분 | liblinear 반복 31 | 이 fit 최대 메모리(RssAnon) 8.1GB, 전체 최대 8.1GB, MemAvailable 최소 3.5GB | 25.7분
+-- fit 5 [fold 4]: train 행 2,159 (가중치 12) + 풀 88,107행 | 4.6분 | liblinear 반복 30 | 이 fit 최대 메모리(RssAnon) 8.0GB, 전체 최대 8.1GB, MemAvailable 최소 3.5GB | 30.3분
+train 가중치 12.0: OOF BA 0.5012 (fold별 [0.48, 0.531, 0.513, 0.5, 0.481]) | 30.2분
+선택한 train 가중치: 12.0 -> n-gram OOF BA: 0.5012
+-- fit 6 [train 전체 (full)]: train 행 2,699 (가중치 12) + 풀 88,107행 | 4.6분 | liblinear 반복 31 | 이 fit 최대 메모리(RssAnon) 8.0GB, 전체 최대 8.1GB, MemAvailable 최소 3.5GB | 34.9분
+n-gram 테스트 점수: fold SVC 5개 평균
+H2 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H2/p0/work/h2_test_logits.npz ng_folds (5, 3, 18) | 제출 n-gram test − fold 평균 최대 차이 0, − full 최대 차이 0.042 | fold 평균과 full의 1순위가 다른 행 0 / 3
+H2 대리 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H2/p0/work/h2_proxy_logits.npz | 2,700행, ng_folds (5, 2700, 18) | 34.9분
+H2 대리: LoRA·DeBERTa 대리 로짓은 다시 계산하지 않습니다 (뒤 셀의 H41 대리 호출 건너뜀).
+-- 셀 16 점검: ng_test(블렌드에 들어갈 값) − ng_folds.mean(0) 최대 차이 0, 저장 ng_test와 같음 True, − ng_full 최대 차이 0.042 | H41_PROXY 비움 True | 저장 dtype float64/float64
+
+-- C0: fit_svc(np.arange(len(train)), ngram_w)를 한 번 더 [34.9분]
+-- fit 7 [train 전체 다시 (C0)]: train 행 2,699 (가중치 12) + 풀 88,107행 | 4.6분 | liblinear 반복 31 | 이 fit 최대 메모리(RssAnon) 8.0GB, 전체 최대 8.1GB, MemAvailable 최소 3.5GB | 39.5분
+   R0-1 (이어서) fit 7번 앞뒤 풀 행렬: 같은 객체 True, 모양·nnz·값 합·가중치 합·문체 행 수 같음 True | ((88107, 493279), 191454901, 4931800.624105712, 88107.0, 88107)
+
+-- 셀 16 C (풀 행렬 삭제) 실행 [39.5분]
+n-gram 구간까지 프로세스 최대 메모리(RSS): 8.1GB | 39.5분
+
+R0-3 로컬 재현: 맞음
+   로컬 n-gram OOF BA 0.5012 (기준 0.5012 ± 0.002; 커널 OOF BA 0.5016) | fold별 [0.4796, 0.5315, 0.513, 0.5004, 0.4815]
+   로컬 OOF vs 커널 OOF(v15 커널 oof_v10.npz ng_logits): 1순위 일치 0.9963 (기준 ≥ 0.99), 다른 행 10 / 2699, 상관 0.999993, 최대 절대 차이 0.0205
+   대리 ng_full(로컬) vs 커널 ng(h41_proxy_logits.npz, float32): 1순위 일치 0.9981 (기준 ≥ 0.98), 다른 행 5 / 2700, 상관 0.999993, 최대 절대 차이 0.0213
+   참고: 앞선 로컬 실행(out/pool/ngram_oof_n5000_bal.npz, verify_v8과 같은 값)과 점수 최대 차이 0.00e+00, 1순위 다른 행 0 / 2699
+
+== 미리 보기 (n-gram 단독, 대리 행. 판정은 p0b.py)
+   대리 BA: full 0.4426, fold 평균 0.4456, C0 0.4426, fold 하나씩 [0.4396, 0.4422, 0.4415, 0.4396, 0.4444], 커널 ng 0.4422
+   1순위 다른 행: full vs fold 평균 89 / 2700, full vs C0 0 / 2700 (full − C0 최대 절대 차이 0.0000)
+   공개 test 3행: full vs fold 평균 1순위 다른 행 0 / 3, full vs C0 0 / 3
+
+fit별: 1번 4.6분 8.1GB; 2번 4.6분 8.1GB; 3번 4.5분 8.0GB; 4번 4.5분 8.1GB; 5번 4.6분 8.0GB; 6번 4.6분 8.0GB; 7번 4.6분 8.0GB
+저장: out/v15/H2/p0/h2_ng_local.npz, out/v15/H2/p0/r0.json, 셀이 쓴 out/v15/H2/p0/work/h2_test_logits.npz·h2_proxy_logits.npz
+R0-1 맞음 / R0-2 맞음 / R0-3 맞음 (R0-4는 p0b.py)
+총 39.5분, 최대 메모리(RssAnon) 8.1GB, MemAvailable 최소 3.5GB
+p0a 끝
+	Command being timed: "bash -c set -e; .venv/bin/python -I -W ignore analysis_v15/H2_ng_folds/p0a_ng.py"
+	User time (seconds): 2277.76
+	System time (seconds): 89.54
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 39:31.36
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8520776
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 171
+	Minor (reclaiming a frame) page faults: 17699633
+	Voluntary context switches: 67970
+	Involuntary context switches: 47201
+	Swaps: 0
+	File system inputs: 79544
+	File system outputs: 12992
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
