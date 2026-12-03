@@ -42,7 +42,7 @@
 | v14-H35 | Stage 2 가중치 평균(EMA/SWA)으로 평평한 해, DeBERTa 자리 교체 | 새 학습 방식 (GPU P0 ≤ 3h) | 자체 | **기각** (P0: EMA Δ̄ −0.0009, SWA −0.0028 모두 거짓; cosine lr이 0까지 내려가 평균 ≈ 마지막 가중치) | WSL W팀장 |
 | v14-H36 | 이미 있는 5 fold OOF로 블렌드 세 자리 교체 탐색(nested, G2 경로 기준) | 기존 산출물 재사용 (CPU) | 자체 | **보류** (nested 교체 4/5가 H12 LoRA, SK +0.0030 P 0.731 3/5 < +0.004, G2 Δ̄ +0.0026; 다른 기존 OOF 몫 없음) | ctx_d0e0c332c57b |
 | v14-H37 | 다른 프롬프트 같은 모델 양성 SupCon 보조 손실(같은 프롬프트 쌍 제외), DeBERTa Stage 2 | 새 학습 목적 (GPU P0 ≤ 3h) | 자체 (H14 반대 방향) | **기각** (P0: 두 시드 SK Δ 평균 0.0000(+0.0056/−0.0056), 고침 4 / 망침 4; 배치 방식만으로 −0.0093) | ctx_bc85752ec9e9 |
-| v14-H38 | 블렌드 가중·Sinkhorn ρ를 G2 test 경로 기준으로 다시 맞추기(nested) | 후처리·블렌드 (CPU) | 자체 (SK→G2 사라짐 4번) | 대기 (CPU) | 스펙 spec_S2_v14_H38.md |
+| v14-H38 | 블렌드 가중·Sinkhorn ρ를 G2 test 경로 기준으로 다시 맞추기(nested) | 후처리·블렌드 (CPU) | 자체 (SK→G2 사라짐 4번) | 버림 (12-04: G2 경로가 판정 지표에서 빠짐, 블렌드 가중 계열 닫힘) | 스펙 spec_S2_v14_H38.md |
 | v14-H39 | 상위권 거리 진단: 공개 고득점 노트북을 그대로 다시 돌려 같은 LB에서 재고 요소별 비교 | 진단 (Kaggle GPU ≤ 9h, 제출 1) | 자체 (docs/05 12번) | 진행 (GPU 자리, Kaggle) | ctx_a65844882d7c |
 | v14-H40 | 타이포그래피 불변식 + Bayesian 타이포그래피(train에서 0인 표지 칸으로 라벨 낮춤) | 후처리·새 특징 (CPU) | H39 P1 5.3 4번, 공개 AC 46 +0.006 | 기각 (SK −0.0022, 고침 4/망침 10, G2 +0.0002 — v11이 이미 불변식 지킴) | ctx_868f0995da4b, spec_S2_v14_H40.md |
 | v14-H41 | test 추론 방식 바꾸기(전체 학습 모델 ↔ fold 5개 평균), LB로만 | 추론 방식 (CPU + Kaggle 제출 1) | v12 대기 5번·리포트 §7 | **채택 → v15 기준** (Public LB 0.615 > 0.610; 대리 test ΔBA_path +0.0026 P 0.838, 고침 29/망침 22; OOF 같음) | ctx_e4fd081fabde |
@@ -51,12 +51,12 @@
 | v14-H44 | ★ GLM-5.3·Flash 토큰 우도(층 조각 GGUF 스트리밍) + PB-115 헤드 — H28 재검토 | 타깃 모델 우도 (Kaggle GPU) | H39 P1 G항, 공개 AC 95 +0.010 | 거절 (사용자 불허: 공개 가중치) | — |
 | v14-H45 | ★ Qwen3-Embedding-8B 5-fold native 전문가(몫 0.40) | 새 분기 (Kaggle GPU) | H39 P1 5.3 3번, 공개 AC 80 +0.007 | 거절 (사용자 불허: 공개 가중치) | — |
 | v14-H46 | 우리가 직접 학습하는 L24 판독기: Llama-3.1-8B base 앞 24층 LoRA를 넷째 분기로(다른 계열) | 새 아키텍처 (GPU: WSL/Kaggle) | H39 P1 B항 구조, 공개 AC 36 +0.012 | 기각 (fold 0 P0 넷 다 거짓: 단독 BA 0.5333 < 0.5570, nested SK −0.0056 P 0.145, 고침 5/망침 11, G2 −0.0010) | 스펙 spec_S2_v14_H46.md |
-| v14-H47 | 우리가 직접 학습하는 Qwen3-Embedding-8B 전문가 분기(동결+선형 / LoRA) | 새 아키텍처 (GPU: WSL/Kaggle) | H39 P1 B항 구조, 공개 AC 80 +0.007 | 대기 (GPU) | 스펙 spec_S2_v14_H47.md |
+| v14-H47 | 우리가 직접 학습하는 Qwen3-Embedding-8B 전문가 분기(동결+선형 / LoRA) | 새 아키텍처 (GPU: WSL/Kaggle) | H39 P1 B항 구조, 공개 AC 80 +0.007 | 묶음 후보 (12-04 카드: 기대 +0.004 < 문턱 +0.007, analysis_v15/hypotheses_v15.md) | 스펙 spec_S2_v14_H47.md |
 | v14-H48 | 공개 계단의 큰 학습 레시피(two-stage·Teach More·nlm-v27) 중 안 해 본 요소 하나를 우리 LoRA v9에 직접 적용 | 학습 레시피 (P0-0 CPU → GPU) | H39 p00 5장 AC 14·25·36 | 진행 (CPU → GPU) | ctx_efb703df0b5a, spec_S2_v14_H48.md |
 | v14-H49 | 공개 정제 데이터(nlm-matched-clean·Open Pool v13 판)로 Stage 1 다시 학습, DeBERTa 먼저 | 새 데이터 (CPU 감사 → GPU) | H39 P1 A항 | 진행 (WSL) | 스펙 spec_S2_v14_H49.md |
 | v14-H50 | H12 보류 다시: 안 돌린 VM 2(C0 → H12r)로 H12 − C0 판정 | 새 데이터 재확인 (GPU, Colab) | 사용자 지시 | 진행 (Colab 2순위) | ctx_6a951bcadd03, spec_S2_v14_H50.md |
 | v14-H51 | H22 보류 다시: 안 돌린 H22s(seed 142)로 G2 경로 부호가 잡음인지 | 새 아키텍처 재확인 (GPU, Colab) | 사용자 지시 | 진행 (Colab 1순위) | ctx_6a951bcadd03, spec_S2_v14_H50.md |
-| v14-H52 | 주 LoRA에 MLP LoRA + 층 18 → 24(공개 판독기 구조를 우리 데이터로 직접), 축소판 Stage 1 대조 | 새 아키텍처 (GPU) | H48 P0-0 다음 후보, H39 P1 B항 | 대기 (GPU) | 스펙 spec_S2_v14_H52.md |
+| v14-H52 | 주 LoRA에 MLP LoRA + 층 18 → 24(공개 판독기 구조를 우리 데이터로 직접), 축소판 Stage 1 대조 | 새 아키텍처 (GPU) | H48 P0-0 다음 후보, H39 P1 B항 | v15-H3에 합침 (12-04, H25 8B 교체와 묶음) | 스펙 spec_S2_v14_H52.md |
 
 ## 고른 이유 (2026-12-02 18:30)
 - 리포트 요소는 v12에서 다 썼다. v14는 사용자 새 규칙(새 아키텍처·새 데이터)을 따른다. 출처는 모두 자체로 센다.
