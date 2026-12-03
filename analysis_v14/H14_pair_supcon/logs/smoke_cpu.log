@@ -1,0 +1,527 @@
+짝 데이터: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/pairs
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 76.65it/s]
+가짜 모델: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/tiny_qwen3
+
+######## init (가짜 v9 Stage 1 가중치): name_that_llm_v14_H14.ipynb | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/init | NTL_CFG {"force_lora": true, "max_len": 96}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+특성 수: 197085 | 0.6분
+문체 피처 27개, alpha=0.2 | 0.6분
+train 가중치  1.0: OOF BA 0.3864 (fold별 [0.361, 0.402, 0.394, 0.378, 0.396]) | 1.0분
+선택한 train 가중치: 1.0 -> n-gram OOF BA: 0.3864
+n-gram 구간까지 프로세스 최대 메모리(RSS): 0.6GB | 1.1분
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+가짜 v9 Stage 1 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/lora_v9/ntl_lora_v9_stage1.pt
+######## init (가짜 v9 Stage 1 가중치) 끝: 종료 코드 0, 75초
+[점검] 맞음: 가짜 v9 Stage 1 가중치
+
+######## T5 v12H4: name_that_llm_v12_H4.ipynb | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/t5_v12H4 | NTL_CFG {"force_lora": true, "max_len": 96, "batch_size": 4, "grad_accum": 2} | T5_OUT /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/t5/v12H4
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 0055b4c270d0 / 실행 seed 42 0055b4c270d0
+[stage2-fold0] 1/16 loss 2.599 | 0.0분
+[stage2-fold0] 2/16 loss 2.611 | 0.0분
+[stage2-fold0] 3/16 loss 2.624 | 0.0분
+[stage2-fold0] 4/16 loss 2.631 | 0.0분
+[stage2-fold0] 5/16 loss 2.650 | 0.0분
+[stage2-fold0] 6/16 loss 2.671 | 0.0분
+[stage2-fold0] 7/16 loss 2.690 | 0.1분
+[stage2-fold0] 8/16 loss 2.706 | 0.1분
+[stage2-fold0] 9/16 loss 2.719 | 0.1분
+[stage2-fold0] 10/16 loss 2.716 | 0.1분
+[stage2-fold0] 11/16 loss 2.733 | 0.1분
+[stage2-fold0] 12/16 loss 2.741 | 0.1분
+[stage2-fold0] 13/16 loss 2.745 | 0.1분
+[stage2-fold0] 14/16 loss 2.750 | 0.1분
+[stage2-fold0] 15/16 loss 2.750 | 0.1분
+[stage2-fold0] 16/16 loss 2.752 | 0.1분
+[stage2-fold0] 완료: 16스텝, 비정상 손실로 건너뜀 0회, 0.1분
+T5 자식 결과: {}
+######## T5 v12H4 끝: 종료 코드 0, 44초
+[점검] 맞음: T5 v12H4 자식 실행
+
+######## T5 H14_off: name_that_llm_v14_H14.ipynb | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/t5_H14_off | NTL_CFG {"force_lora": true, "max_len": 96, "batch_size": 4, "grad_accum": 2, "lora_pair_con": false, "lora_h14_groups": [{"name": "C0_42", "seed": 42, "pair_con": false, "folds": [0]}]} | T5_OUT /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/t5/H14_off
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 0055b4c270d0 / 실행 seed 42 0055b4c270d0
+[stage2-fold0] 행 64개 | 스텝 16 | warmup 1 | 배치 4 x 누적 2 | 사각 묶음 대조 False
+[stage2-fold0] 1/16 loss 2.599 | 0.0분
+[stage2-fold0] 2/16 loss 2.611 | 0.0분
+[stage2-fold0] 3/16 loss 2.624 | 0.0분
+[stage2-fold0] 4/16 loss 2.631 | 0.0분
+[stage2-fold0] 5/16 loss 2.650 | 0.0분
+[stage2-fold0] 6/16 loss 2.671 | 0.0분
+[stage2-fold0] 7/16 loss 2.690 | 0.1분
+[stage2-fold0] 8/16 loss 2.706 | 0.1분
+[stage2-fold0] 9/16 loss 2.719 | 0.1분
+[stage2-fold0] 10/16 loss 2.716 | 0.1분
+[stage2-fold0] 11/16 loss 2.733 | 0.1분
+[stage2-fold0] 12/16 loss 2.741 | 0.1분
+[stage2-fold0] 13/16 loss 2.745 | 0.1분
+[stage2-fold0] 14/16 loss 2.750 | 0.1분
+[stage2-fold0] 15/16 loss 2.750 | 0.1분
+[stage2-fold0] 16/16 loss 2.752 | 0.1분
+[stage2-fold0] H14 기록 16/16: CE 2.7525 | overflow 0 | 0.1분
+[stage2-fold0] 완료: 16스텝, 비정상 손실로 건너뜀 0회, 0.1분
+T5 자식 결과: {"feats_logits_equal": true, "feats_shape": [40, 224], "feats_dtype": "float16", "forward_equal": true, "feat_dim": 224, "equal_feats_loss": 1.0986123085021973, "log3": 1.0986122886681098, "hand_loss": 2.579479694366455, "hand_manual": 2.579479965736828, "hand_cor": 3, "hand_manual_cor": 3, "style_loss": 4.96196371386759e-05, "style_cor": 4, "info": {"stage2-fold0": {"rows": 64, "n_steps": 16, "warmup": 1, "pair_con": false, "seed": 42, "status": "done", "steps_done": 16, "batch_hash": "0055b4c270d0", "skipped": 0, "squares": 0, "sq_correct": 0, "sq_anchors": 0, "con_skipped": 0, "overflow": 0, "sq_meta": null, "minutes": 0.12}}}
+######## T5 H14_off 끝: 종료 코드 0, 45초
+[점검] 맞음: T5 H14_off 자식 실행
+
+######## T5 H14_on: name_that_llm_v14_H14.ipynb | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/t5_H14_on | NTL_CFG {"force_lora": true, "max_len": 96, "batch_size": 4, "grad_accum": 2, "lora_pair_con": true, "lora_pair_file": "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/pairs/pairs_train.parquet"} | T5_OUT /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/t5/H14_on
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 0055b4c270d0 / 실행 seed 42 0055b4c270d0
+짝 학습 행 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/pairs/pairs_train.parquet md5 36557f204f93b9e234e198a8b7b330fb | 40,848행 | 종류별 프롬프트 FG 4,232 (claude-fable-5 · glm-5.3), FF 4,232 (claude-fable-5 · glm-5.3-flash), GF 6,328 (glm-5.3 · glm-5.3-flash), GM 5,632 (gemini-3.7-flash · gemini-3.8-flash)
+사각 묶음 순서: seed 14042 | 해시 9f3201bc5799 | 갱신 16 x 2개 | 종류별 사각 묶음 {'FG': 4, 'FF': 8, 'GF': 12, 'GM': 8} | 쓰는 짝 행 128개
+[stage2-fold0] 행 64개 | 스텝 16 | warmup 1 | 배치 4 x 누적 2 | 사각 묶음 대조 True (λ 0.5, τ 0.1, 램프 10%, 갱신당 2개)
+[stage2-fold0] 1/16 loss 2.599 | 0.0분
+[stage2-fold0] 2/16 loss 2.608 | 0.0분
+[stage2-fold0] 3/16 loss 2.625 | 0.0분
+[stage2-fold0] 4/16 loss 2.631 | 0.1분
+[stage2-fold0] 5/16 loss 2.645 | 0.1분
+[stage2-fold0] 6/16 loss 2.667 | 0.1분
+[stage2-fold0] 7/16 loss 2.688 | 0.1분
+[stage2-fold0] 8/16 loss 2.710 | 0.1분
+[stage2-fold0] 9/16 loss 2.720 | 0.1분
+[stage2-fold0] 10/16 loss 2.724 | 0.2분
+[stage2-fold0] 11/16 loss 2.744 | 0.2분
+[stage2-fold0] 12/16 loss 2.752 | 0.2분
+[stage2-fold0] 13/16 loss 2.756 | 0.2분
+[stage2-fold0] 14/16 loss 2.763 | 0.2분
+[stage2-fold0] 15/16 loss 2.767 | 0.2분
+[stage2-fold0] 16/16 loss 2.765 | 0.2분
+[stage2-fold0] H14 기록 16/16: CE 2.7652 | L_con 7.0784 | 사각 정확도(최근 기록 구간) 0.1406 | λ 0.500 | overflow 0 | 0.2분
+[stage2-fold0] 완료: 16스텝, 비정상 손실로 건너뜀 0회, 0.2분
+[stage2-fold0] 사각 묶음 32개 (L_con 건너뜀 0회) | 학습 사각 정확도 처음 50스텝 0.1406 / 끝 50스텝 0.1406 / 전체 0.1406 | fp16 overflow 0회
+T5 자식 결과: {"feats_logits_equal": true, "feats_shape": [40, 224], "feats_dtype": "float16", "forward_equal": true, "feat_dim": 224, "equal_feats_loss": 1.0986123085021973, "log3": 1.0986122886681098, "hand_loss": 2.579479694366455, "hand_manual": 2.579479965736828, "hand_cor": 3, "hand_manual_cor": 3, "style_loss": 4.96196371386759e-05, "style_cor": 4, "info": {"stage2-fold0": {"rows": 64, "n_steps": 16, "warmup": 1, "pair_con": true, "seed": 42, "status": "done", "steps_done": 16, "batch_hash": "0055b4c270d0", "skipped": 0, "squares": 32, "sq_correct": 18, "sq_anchors": 128, "con_skipped": 0, "overflow": 0, "sq_meta": {"square_hash": "9f3201bc5799", "squares_by_kind": {"FG": 4, "FF": 8, "GF": 12, "GM": 8}, "rows": 128}, "minutes": 0.24, "sq_acc_first50": 0.140625, "sq_acc_last50": 0.140625}}}
+######## T5 H14_on 끝: 종료 코드 0, 54초
+[점검] 맞음: T5 H14_on 자식 실행
+[점검] 맞음: T5 lora_pair_con=False(군 실행 기록 켬) 로짓 = v12-H4 노트북 로짓 (정확히 같음, 최대 차 0.0)
+[점검] 맞음: T5 lora_pair_con=True 로짓은 다름 (최대 차 0.16385683417320251)
+[점검] 맞음: T5 H14_off forward(return_feats) 로짓 = 보통 forward, predict_logits_feats 로짓 = predict_logits, 특징 [40, 224] float16
+[점검] 맞음: T5 H14_on forward(return_feats) 로짓 = 보통 forward, predict_logits_feats 로짓 = predict_logits, 특징 [40, 224] float16
+[점검] 맞음: T5 L_con 네 특징이 같으면 앵커마다 log 3: 1.0986123085021973 vs 1.0986122886681098
+[점검] 맞음: T5 L_con 손으로 만든 예: 2.579479694366455 vs 손 계산 2.579479965736828 (1e-6 안), 맞힌 앵커 3 = 3
+[점검] 맞음: T5 같은 라벨 특징이 같으면 손실 4.96196371386759e-05 ≈ 0, 4개 다 맞힘 (4)
+[점검] 맞음: T5 H14_on 기록: 스텝 16/16, 사각 묶음 32 (기대 32), 종류별 {'square_hash': '9f3201bc5799', 'squares_by_kind': {'FG': 4, 'FF': 8, 'GF': 12, 'GM': 8}, 'rows': 128}
+[점검] 맞음: T5 H14_on 기록 줄 (스텝 16에서 한 번): [{'step': 16, 'ce_ema': 2.76518, 'con_ema': 7.07844, 'sq_acc_recent': 0.1406, 'lam': 0.5, 'overflow': 0, 'minutes': 0.24}]
+[점검] 맞음: T5 H14_off 기록: 사각 묶음 0, 배치 순서 해시 = H14_on (0055b4c270d0)
+[점검] 맞음: T5 H14_on 시작 줄 (행 64, 스텝 16, warmup 1), 사각 묶음 순서 seed 14042
+
+######## A (P0, NTL_STOP_AT = 1): ntl-v14h14-p0.ipynb | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/p0 | NTL_STOP_AT 1 | SMOKE_CFG {"force_lora": true, "max_len": 96}
+v14-H14 Kaggle 단계 p0 | NTL_STOP_AT 1 | 입력: ['ntl_lora_v9_stage1.pt', 'pairs_heldout.parquet', 'pairs_train.parquet', 'sample_submission.parquet']
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_test": "folds", "lora_dump_feats": true, "lora_skip_full": true, "lora_run_folds": [0], "lora_h14_stage": "p0", "lora_h14_groups": [{"name": "C0_42", "seed": 42, "pair_con": false, "folds": [0], "full": false, "eext": true}, {"name": "H14_42", "seed": 42, "pair_con": true, "folds": [0], "full": false, "eext": true}, {"name": "C0_43", "seed": 43, "pair_con": false, "folds": [0], "full": false, "eext": true}, {"name": "H14_43", "seed": 43, "pair_con": true, "folds": [0], "full": false, "eext": true}], "force_lora": true, "max_len": 96}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+T1 fold 0 행 수: 540 (기대 540)
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/tiny_qwen3, LoRA 실행=True
+== H14 START == p0 | 군 ['C0_42', 'H14_42', 'C0_43', 'H14_43'] | CFG seed 42 | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/p0 | NTL_STOP_AT 1 | 0.5분
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 Stage 1 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/lora_v9/ntl_lora_v9_stage1.pt md5 b4a3f0efcb34239cf2bb388c3e292f94 (기대 8dc7e64718c355674cf5af37126e1fa7, 같음 False)
+E-ext /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/pairs/pairs_heldout.parquet: 고유 행 2,100개, 고정 사각 묶음 600개
+T2 Stage 1만 fold 0 BA 0.0685 (기대 0.5611 ± 0.003 -> 밖) | 코사인 간격 fold 0 +0.1967 | E-ext 사각 정확도 0.1437 | 1.2분
+== H14 군 C0_42: Stage 2 seed 42, 사각 묶음 대조 False, fold [0], full False, E-ext True | 1.2분
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 af754e46b7a4 / 실행 seed 42 af754e46b7a4
+[stage2-fold0] 행 2,159개 | 스텝 540 | warmup 27 | 배치 4 x 누적 2 | 사각 묶음 대조 False
+[stage2-fold0] NTL_STOP_AT 도달, 0/540 스텝에서 멈춤
+== H14 STOP == p0 | SystemExit: C0_42_fold0가 NTL_STOP_AT에 걸려 끝나지 않았습니다(저장하지 않음). 다시 실행하면 이어 합니다.
+자식 SystemExit (cell 6): C0_42_fold0가 NTL_STOP_AT에 걸려 끝나지 않았습니다(저장하지 않음). 다시 실행하면 이어 합니다.
+######## A (P0, NTL_STOP_AT = 1) 끝: 종료 코드 3, 74초
+[점검] 맞음: A 멈춤 표시, Stage 1 기록만 있음, C0_42 저장 안 함
+[점검] 맞음: A T1 줄 (바꾼 뒤 fold 0 540행, KFold BA 0.3145 = Kaggle 분할)
+[점검] 맞음: A T2 md5·Stage 1 fold 0 BA 줄
+[점검] 맞음: A E-ext 줄 (고유 행 2100, 사각 묶음 600)
+
+######## B (P0, 이어서 끝까지): ntl-v14h14-p0.ipynb | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/p0 | SMOKE_CFG {"force_lora": true, "max_len": 96}
+v14-H14 Kaggle 단계 p0 | NTL_STOP_AT 1796276829 | 입력: ['ntl_lora_v9_stage1.pt', 'pairs_heldout.parquet', 'pairs_train.parquet', 'sample_submission.parquet']
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_test": "folds", "lora_dump_feats": true, "lora_skip_full": true, "lora_run_folds": [0], "lora_h14_stage": "p0", "lora_h14_groups": [{"name": "C0_42", "seed": 42, "pair_con": false, "folds": [0], "full": false, "eext": true}, {"name": "H14_42", "seed": 42, "pair_con": true, "folds": [0], "full": false, "eext": true}, {"name": "C0_43", "seed": 43, "pair_con": false, "folds": [0], "full": false, "eext": true}, {"name": "H14_43", "seed": 43, "pair_con": true, "folds": [0], "full": false, "eext": true}], "force_lora": true, "max_len": 96}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+T1 fold 0 행 수: 540 (기대 540)
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/tiny_qwen3, LoRA 실행=True
+== H14 START == p0 | 군 ['C0_42', 'H14_42', 'C0_43', 'H14_43'] | CFG seed 42 | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/p0 | NTL_STOP_AT 1796276829 | 0.5분
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 Stage 1 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/lora_v9/ntl_lora_v9_stage1.pt md5 b4a3f0efcb34239cf2bb388c3e292f94 (기대 8dc7e64718c355674cf5af37126e1fa7, 같음 False)
+E-ext /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/pairs/pairs_heldout.parquet: 고유 행 2,100개, 고정 사각 묶음 600개
+T2 Stage 1만 fold 0 BA 0.0685 (기대 0.5611 ± 0.003 -> 밖) | 코사인 간격 fold 0 +0.1967 | E-ext 사각 정확도 0.1437 | 0.6분
+== H14 군 C0_42: Stage 2 seed 42, 사각 묶음 대조 False, fold [0], full False, E-ext True | 0.6분
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 af754e46b7a4 / 실행 seed 42 af754e46b7a4
+[stage2-fold0] 행 2,159개 | 스텝 540 | warmup 27 | 배치 4 x 누적 2 | 사각 묶음 대조 False
+[stage2-fold0] H14 기록 50/540: CE 2.9644 | overflow 0 | 0.4분
+[stage2-fold0] 54/540 loss 2.956 | 0.4분
+[stage2-fold0] H14 기록 100/540: CE 2.9829 | overflow 0 | 0.8분
+[stage2-fold0] 108/540 loss 2.962 | 0.8분
+[stage2-fold0] H14 기록 150/540: CE 2.9539 | overflow 0 | 1.1분
+[stage2-fold0] 162/540 loss 2.956 | 1.2분
+[stage2-fold0] H14 기록 200/540: CE 2.9355 | overflow 0 | 1.5분
+[stage2-fold0] 216/540 loss 2.927 | 1.6분
+[stage2-fold0] H14 기록 250/540: CE 2.9265 | overflow 0 | 1.9분
+[stage2-fold0] 270/540 loss 2.923 | 2.1분
+[stage2-fold0] H14 기록 300/540: CE 2.8853 | overflow 0 | 2.3분
+[stage2-fold0] 324/540 loss 2.881 | 2.5분
+[stage2-fold0] H14 기록 350/540: CE 2.8480 | overflow 0 | 2.7분
+[stage2-fold0] 378/540 loss 2.852 | 2.9분
+[stage2-fold0] H14 기록 400/540: CE 2.8326 | overflow 0 | 3.1분
+[stage2-fold0] 432/540 loss 2.848 | 3.3분
+[stage2-fold0] H14 기록 450/540: CE 2.8462 | overflow 0 | 3.5분
+[stage2-fold0] 486/540 loss 2.837 | 3.7분
+[stage2-fold0] H14 기록 500/540: CE 2.8411 | overflow 0 | 3.8분
+[stage2-fold0] 540/540 loss 2.842 | 4.1분
+[stage2-fold0] H14 기록 540/540: CE 2.8423 | overflow 0 | 4.1분
+[stage2-fold0] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 4.1분
+C0_42_fold0: LoRA BA 0.1037 | 코사인 간격 +0.1933 (같은 프롬프트 0.4989, 같은 라벨 0.3056) | E-ext 사각 정확도 0.1558 | 5.3분
+== H14 군 H14_42: Stage 2 seed 42, 사각 묶음 대조 True, fold [0], full False, E-ext True | 5.3분
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 af754e46b7a4 / 실행 seed 42 af754e46b7a4
+짝 학습 행 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/pairs/pairs_train.parquet md5 36557f204f93b9e234e198a8b7b330fb | 40,848행 | 종류별 프롬프트 FG 4,232 (claude-fable-5 · glm-5.3), FF 4,232 (claude-fable-5 · glm-5.3-flash), GF 6,328 (glm-5.3 · glm-5.3-flash), GM 5,632 (gemini-3.7-flash · gemini-3.8-flash)
+사각 묶음 순서: seed 14042 | 해시 af77d84144db | 갱신 540 x 2개 | 종류별 사각 묶음 {'FG': 240, 'FF': 272, 'GF': 300, 'GM': 268} | 쓰는 짝 행 4,320개
+[stage2-fold0] 행 2,159개 | 스텝 540 | warmup 27 | 배치 4 x 누적 2 | 사각 묶음 대조 True (λ 0.5, τ 0.1, 램프 10%, 갱신당 2개)
+[stage2-fold0] H14 기록 50/540: CE 2.9684 | L_con 4.4997 | 사각 정확도(최근 기록 구간) 0.145 | λ 0.454 | overflow 0 | 0.8분
+[stage2-fold0] 54/540 loss 2.952 | 0.9분
+[stage2-fold0] H14 기록 100/540: CE 2.9970 | L_con 3.1853 | 사각 정확도(최근 기록 구간) 0.1325 | λ 0.500 | overflow 0 | 1.6분
+[stage2-fold0] 108/540 loss 2.971 | 1.7분
+[stage2-fold0] H14 기록 150/540: CE 2.9741 | L_con 2.4786 | 사각 정확도(최근 기록 구간) 0.1575 | λ 0.500 | overflow 0 | 2.4분
+[stage2-fold0] 162/540 loss 2.955 | 2.6분
+[stage2-fold0] H14 기록 200/540: CE 2.9531 | L_con 2.0112 | 사각 정확도(최근 기록 구간) 0.125 | λ 0.500 | overflow 0 | 3.2분
+[stage2-fold0] 216/540 loss 2.931 | 3.4분
+[stage2-fold0] H14 기록 250/540: CE 2.9369 | L_con 1.8165 | 사각 정확도(최근 기록 구간) 0.1275 | λ 0.500 | overflow 0 | 4.0분
+[stage2-fold0] 270/540 loss 2.935 | 4.3분
+[stage2-fold0] H14 기록 300/540: CE 2.9122 | L_con 1.6041 | 사각 정확도(최근 기록 구간) 0.17 | λ 0.500 | overflow 0 | 4.7분
+[stage2-fold0] 324/540 loss 2.899 | 5.1분
+[stage2-fold0] H14 기록 350/540: CE 2.8871 | L_con 1.7307 | 사각 정확도(최근 기록 구간) 0.155 | λ 0.500 | overflow 0 | 5.5분
+[stage2-fold0] 378/540 loss 2.872 | 6.0분
+[stage2-fold0] H14 기록 400/540: CE 2.8851 | L_con 1.6373 | 사각 정확도(최근 기록 구간) 0.145 | λ 0.500 | overflow 0 | 6.3분
+[stage2-fold0] 432/540 loss 2.888 | 6.8분
+[stage2-fold0] H14 기록 450/540: CE 2.8883 | L_con 1.3511 | 사각 정확도(최근 기록 구간) 0.115 | λ 0.500 | overflow 0 | 7.1분
+[stage2-fold0] 486/540 loss 2.887 | 7.6분
+[stage2-fold0] H14 기록 500/540: CE 2.8924 | L_con 1.5891 | 사각 정확도(최근 기록 구간) 0.18 | λ 0.500 | overflow 0 | 7.8분
+[stage2-fold0] 540/540 loss 2.886 | 8.5분
+[stage2-fold0] H14 기록 540/540: CE 2.8864 | L_con 1.8551 | 사각 정확도(최근 기록 구간) 0.125 | λ 0.500 | overflow 0 | 8.5분
+[stage2-fold0] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 8.5분
+[stage2-fold0] 사각 묶음 1080개 (L_con 건너뜀 0회) | 학습 사각 정확도 처음 50스텝 0.1450 / 끝 50스텝 0.1225 / 전체 0.1437 | fp16 overflow 0회
+H14_42_fold0: LoRA BA 0.0796 | 코사인 간격 +0.0406 (같은 프롬프트 0.8779, 같은 라벨 0.8372) | E-ext 사각 정확도 0.1388 | 14.4분
+== H14 군 C0_43: Stage 2 seed 43, 사각 묶음 대조 False, fold [0], full False, E-ext True | 14.4분
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 af754e46b7a4 / 실행 seed 43 b39b2562e779
+[stage2-fold0] 행 2,159개 | 스텝 540 | warmup 27 | 배치 4 x 누적 2 | 사각 묶음 대조 False
+[stage2-fold0] H14 기록 50/540: CE 3.0153 | overflow 0 | 0.4분
+[stage2-fold0] 54/540 loss 3.018 | 0.4분
+[stage2-fold0] H14 기록 100/540: CE 2.9753 | overflow 0 | 0.8분
+[stage2-fold0] 108/540 loss 2.963 | 0.8분
+[stage2-fold0] H14 기록 150/540: CE 2.9577 | overflow 0 | 1.2분
+[stage2-fold0] 162/540 loss 2.923 | 1.3분
+[stage2-fold0] H14 기록 200/540: CE 2.9334 | overflow 0 | 1.5분
+[stage2-fold0] 216/540 loss 2.911 | 1.7분
+[stage2-fold0] H14 기록 250/540: CE 2.9117 | overflow 0 | 1.9분
+[stage2-fold0] 270/540 loss 2.925 | 2.1분
+[stage2-fold0] H14 기록 300/540: CE 2.8662 | overflow 0 | 2.3분
+[stage2-fold0] 324/540 loss 2.868 | 2.5분
+[stage2-fold0] H14 기록 350/540: CE 2.8635 | overflow 0 | 2.7분
+[stage2-fold0] 378/540 loss 2.866 | 2.9분
+[stage2-fold0] H14 기록 400/540: CE 2.8705 | overflow 0 | 3.1분
+[stage2-fold0] 432/540 loss 2.837 | 3.3분
+[stage2-fold0] H14 기록 450/540: CE 2.8308 | overflow 0 | 3.5분
+[stage2-fold0] 486/540 loss 2.838 | 3.7분
+[stage2-fold0] H14 기록 500/540: CE 2.8457 | overflow 0 | 3.9분
+[stage2-fold0] 540/540 loss 2.862 | 4.2분
+[stage2-fold0] H14 기록 540/540: CE 2.8624 | overflow 0 | 4.2분
+[stage2-fold0] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 4.2분
+C0_43_fold0: LoRA BA 0.0944 | 코사인 간격 +0.1986 (같은 프롬프트 0.4939, 같은 라벨 0.2953) | E-ext 사각 정확도 0.1633 | 19.2분
+== H14 군 H14_43: Stage 2 seed 43, 사각 묶음 대조 True, fold [0], full False, E-ext True | 19.2분
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 af754e46b7a4 / 실행 seed 43 b39b2562e779
+사각 묶음 순서: seed 14043 | 해시 3cd86257a360 | 갱신 540 x 2개 | 종류별 사각 묶음 {'FG': 256, 'FF': 250, 'GF': 272, 'GM': 302} | 쓰는 짝 행 4,320개
+[stage2-fold0] 행 2,159개 | 스텝 540 | warmup 27 | 배치 4 x 누적 2 | 사각 묶음 대조 True (λ 0.5, τ 0.1, 램프 10%, 갱신당 2개)
+[stage2-fold0] H14 기록 50/540: CE 3.0284 | L_con 3.4579 | 사각 정확도(최근 기록 구간) 0.1525 | λ 0.454 | overflow 0 | 0.8분
+[stage2-fold0] 54/540 loss 3.014 | 0.9분
+[stage2-fold0] H14 기록 100/540: CE 2.9739 | L_con 3.0601 | 사각 정확도(최근 기록 구간) 0.135 | λ 0.500 | overflow 0 | 1.6분
+[stage2-fold0] 108/540 loss 2.956 | 1.8분
+[stage2-fold0] H14 기록 150/540: CE 2.9443 | L_con 2.3774 | 사각 정확도(최근 기록 구간) 0.1625 | λ 0.500 | overflow 0 | 2.4분
+[stage2-fold0] 162/540 loss 2.919 | 2.6분
+[stage2-fold0] H14 기록 200/540: CE 2.9382 | L_con 2.1269 | 사각 정확도(최근 기록 구간) 0.1275 | λ 0.500 | overflow 0 | 3.2분
+[stage2-fold0] 216/540 loss 2.910 | 3.4분
+[stage2-fold0] H14 기록 250/540: CE 2.9497 | L_con 1.7501 | 사각 정확도(최근 기록 구간) 0.1625 | λ 0.500 | overflow 0 | 4.0분
+[stage2-fold0] 270/540 loss 2.941 | 4.3분
+[stage2-fold0] H14 기록 300/540: CE 2.9012 | L_con 1.8597 | 사각 정확도(최근 기록 구간) 0.11 | λ 0.500 | overflow 0 | 4.8분
+[stage2-fold0] 324/540 loss 2.930 | 5.2분
+[stage2-fold0] H14 기록 350/540: CE 2.9057 | L_con 1.5729 | 사각 정확도(최근 기록 구간) 0.105 | λ 0.500 | overflow 0 | 5.5분
+[stage2-fold0] 378/540 loss 2.896 | 6.0분
+[stage2-fold0] H14 기록 400/540: CE 2.8911 | L_con 1.5475 | 사각 정확도(최근 기록 구간) 0.1175 | λ 0.500 | overflow 0 | 6.3분
+[stage2-fold0] 432/540 loss 2.887 | 6.8분
+[stage2-fold0] H14 기록 450/540: CE 2.8910 | L_con 1.4872 | 사각 정확도(최근 기록 구간) 0.1425 | λ 0.500 | overflow 0 | 7.1분
+[stage2-fold0] 486/540 loss 2.889 | 7.7분
+[stage2-fold0] H14 기록 500/540: CE 2.8910 | L_con 1.5675 | 사각 정확도(최근 기록 구간) 0.1725 | λ 0.500 | overflow 0 | 7.9분
+[stage2-fold0] 540/540 loss 2.911 | 8.5분
+[stage2-fold0] H14 기록 540/540: CE 2.9109 | L_con 1.3726 | 사각 정확도(최근 기록 구간) 0.1219 | λ 0.500 | overflow 0 | 8.5분
+[stage2-fold0] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 8.5분
+[stage2-fold0] 사각 묶음 1080개 (L_con 건너뜀 0회) | 학습 사각 정확도 처음 50스텝 0.1525 / 끝 50스텝 0.1300 / 전체 0.1375 | fp16 overflow 0회
+H14_43_fold0: LoRA BA 0.0944 | 코사인 간격 +0.0359 (같은 프롬프트 0.8733, 같은 라벨 0.8374) | E-ext 사각 정확도 0.1442 | 28.4분
+== H14 학습 점검
+T3 C0_42_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 0개(기대 0), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T3 H14_42_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 1080개(기대 1080), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T3 C0_43_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 0개(기대 0), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T3 H14_43_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 1080개(기대 1080), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T4 H14_42_fold0: 첫 epoch CE 배치 순서 해시 C0 af754e46b7a4 / H14 af754e46b7a4 -> 같음
+T8 H14_42_fold0: 학습 시간 H14 8.5분 / C0 4.2분 = 2.04배 (기준 ≤ 2.5) -> 안
+T4 H14_43_fold0: 첫 epoch CE 배치 순서 해시 C0 b39b2562e779 / H14 b39b2562e779 -> 같음
+T8 H14_43_fold0: 학습 시간 H14 8.5분 / C0 4.2분 = 2.04배 (기준 ≤ 2.5) -> 안
+T6 C0_42_fold0 LoRA BA 0.1037 vs V11 0.5870 ± 0.02 -> 밖
+T6 C0_43_fold0 LoRA BA 0.0944 vs S43 0.5759 ± 0.02 -> 밖
+== H14 TRAIN DONE p0 == 28.4분
+######## B (P0, 이어서 끝까지) 끝: 종료 코드 0, 1706초
+[점검] 맞음: B 끝 표시
+[점검] 맞음: B 군 순서 C0_42 → H14_42 → C0_43 → H14_43
+[점검] 맞음: B 시작 줄 4번 (fold 0 학습 2,159행, 540스텝, warmup 27)
+[점검] 맞음: B T3 줄 4개 맞음 [('C0_42_fold0', '0', '0'), ('H14_42_fold0', '1080', '1080'), ('C0_43_fold0', '0', '0'), ('H14_43_fold0', '1080', '1080')]
+[점검] 맞음: B T4 같은 시드끼리 같음, 시드끼리 다름 [('H14_42_fold0', 'af754e46b7a4', 'af754e46b7a4'), ('H14_43_fold0', 'b39b2562e779', 'b39b2562e779')]
+[점검] 맞음: B T8 줄 2개
+[점검] 맞음: B T6 줄 2개
+[점검] 맞음: B 사각 묶음 순서 seed 14042, 14043
+[점검] 맞음: B C0_42: npz 키·모양·fold 0 위치·y·ids·E-ext, 곡선 [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 540], 기록(사각 묶음 0, 처음/끝 50 None/None), 가중치
+[점검] 맞음: B H14_42: npz 키·모양·fold 0 위치·y·ids·E-ext, 곡선 [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 540], 기록(사각 묶음 1080, 처음/끝 50 0.145/0.1225), 가중치
+[점검] 맞음: B C0_43: npz 키·모양·fold 0 위치·y·ids·E-ext, 곡선 [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 540], 기록(사각 묶음 0, 처음/끝 50 None/None), 가중치
+[점검] 맞음: B H14_43: npz 키·모양·fold 0 위치·y·ids·E-ext, 곡선 [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 540], 기록(사각 묶음 1080, 처음/끝 50 0.1525/0.13), 가중치
+[점검] 맞음: B Stage 1 기록 (fold 0 로짓·특징, E-ext 특징, 사각 정확도)
+[점검] 맞음: B λ 램프 (스텝 49 λ 0.4537, 기대 0.4537; 끝 0.5)
+[점검] 맞음: B H14_42 가중치의 저장 cfg
+
+######## C (같은 폴더 다시): ntl-v14h14-p0.ipynb | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/p0 | SMOKE_CFG {"force_lora": true, "max_len": 96}
+v14-H14 Kaggle 단계 p0 | NTL_STOP_AT 1796278535 | 입력: ['ntl_lora_v9_stage1.pt', 'pairs_heldout.parquet', 'pairs_train.parquet', 'sample_submission.parquet']
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_test": "folds", "lora_dump_feats": true, "lora_skip_full": true, "lora_run_folds": [0], "lora_h14_stage": "p0", "lora_h14_groups": [{"name": "C0_42", "seed": 42, "pair_con": false, "folds": [0], "full": false, "eext": true}, {"name": "H14_42", "seed": 42, "pair_con": true, "folds": [0], "full": false, "eext": true}, {"name": "C0_43", "seed": 43, "pair_con": false, "folds": [0], "full": false, "eext": true}, {"name": "H14_43", "seed": 43, "pair_con": true, "folds": [0], "full": false, "eext": true}], "force_lora": true, "max_len": 96}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+T1 fold 0 행 수: 540 (기대 540)
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/tiny_qwen3, LoRA 실행=True
+== H14 START == p0 | 군 ['C0_42', 'H14_42', 'C0_43', 'H14_43'] | CFG seed 42 | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/p0 | NTL_STOP_AT 1796278535 | 0.5분
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 Stage 1 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/lora_v9/ntl_lora_v9_stage1.pt md5 b4a3f0efcb34239cf2bb388c3e292f94 (기대 8dc7e64718c355674cf5af37126e1fa7, 같음 False)
+E-ext /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/pairs/pairs_heldout.parquet: 고유 행 2,100개, 고정 사각 묶음 600개
+T2 Stage 1만 fold 0 BA 0.0685 (기대 0.5611 ± 0.003 -> 밖) | 코사인 간격 fold 0 +0.1967 | E-ext 사각 정확도 0.1437 | 0.6분
+== H14 군 C0_42: Stage 2 seed 42, 사각 묶음 대조 False, fold [0], full False, E-ext True | 0.6분
+C0_42_fold0: 결과 파일 h14_C0_42_fold0.npz이 있어 건너뜁니다.
+== H14 군 H14_42: Stage 2 seed 42, 사각 묶음 대조 True, fold [0], full False, E-ext True | 0.6분
+H14_42_fold0: 결과 파일 h14_H14_42_fold0.npz이 있어 건너뜁니다.
+== H14 군 C0_43: Stage 2 seed 43, 사각 묶음 대조 False, fold [0], full False, E-ext True | 0.6분
+C0_43_fold0: 결과 파일 h14_C0_43_fold0.npz이 있어 건너뜁니다.
+== H14 군 H14_43: Stage 2 seed 43, 사각 묶음 대조 True, fold [0], full False, E-ext True | 0.6분
+H14_43_fold0: 결과 파일 h14_H14_43_fold0.npz이 있어 건너뜁니다.
+== H14 학습 점검
+T3 C0_42_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 0개(기대 0), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T3 H14_42_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 1080개(기대 1080), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T3 C0_43_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 0개(기대 0), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T3 H14_43_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 1080개(기대 1080), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T4 H14_42_fold0: 첫 epoch CE 배치 순서 해시 C0 af754e46b7a4 / H14 af754e46b7a4 -> 같음
+T8 H14_42_fold0: 학습 시간 H14 8.5분 / C0 4.2분 = 2.04배 (기준 ≤ 2.5) -> 안
+T4 H14_43_fold0: 첫 epoch CE 배치 순서 해시 C0 b39b2562e779 / H14 b39b2562e779 -> 같음
+T8 H14_43_fold0: 학습 시간 H14 8.5분 / C0 4.2분 = 2.04배 (기준 ≤ 2.5) -> 안
+T6 C0_42_fold0 LoRA BA 0.1037 vs V11 0.5870 ± 0.02 -> 밖
+T6 C0_43_fold0 LoRA BA 0.0944 vs S43 0.5759 ± 0.02 -> 밖
+== H14 TRAIN DONE p0 == 0.6분
+######## C (같은 폴더 다시) 끝: 종료 코드 0, 38초
+[점검] 맞음: C 모두 건너뜀, 끝 표시
+
+######## D (H14_42 결과만 지우고 다시): ntl-v14h14-p0.ipynb | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/p0 | SMOKE_CFG {"force_lora": true, "max_len": 96}
+v14-H14 Kaggle 단계 p0 | NTL_STOP_AT 1796278573 | 입력: ['ntl_lora_v9_stage1.pt', 'pairs_heldout.parquet', 'pairs_train.parquet', 'sample_submission.parquet']
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_test": "folds", "lora_dump_feats": true, "lora_skip_full": true, "lora_run_folds": [0], "lora_h14_stage": "p0", "lora_h14_groups": [{"name": "C0_42", "seed": 42, "pair_con": false, "folds": [0], "full": false, "eext": true}, {"name": "H14_42", "seed": 42, "pair_con": true, "folds": [0], "full": false, "eext": true}, {"name": "C0_43", "seed": 43, "pair_con": false, "folds": [0], "full": false, "eext": true}, {"name": "H14_43", "seed": 43, "pair_con": true, "folds": [0], "full": false, "eext": true}], "force_lora": true, "max_len": 96}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+T1 fold 0 행 수: 540 (기대 540)
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/tiny_qwen3, LoRA 실행=True
+== H14 START == p0 | 군 ['C0_42', 'H14_42', 'C0_43', 'H14_43'] | CFG seed 42 | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/p0 | NTL_STOP_AT 1796278573 | 0.5분
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 Stage 1 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/lora_v9/ntl_lora_v9_stage1.pt md5 b4a3f0efcb34239cf2bb388c3e292f94 (기대 8dc7e64718c355674cf5af37126e1fa7, 같음 False)
+E-ext /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/pairs/pairs_heldout.parquet: 고유 행 2,100개, 고정 사각 묶음 600개
+T2 Stage 1만 fold 0 BA 0.0685 (기대 0.5611 ± 0.003 -> 밖) | 코사인 간격 fold 0 +0.1967 | E-ext 사각 정확도 0.1437 | 0.5분
+== H14 군 C0_42: Stage 2 seed 42, 사각 묶음 대조 False, fold [0], full False, E-ext True | 0.5분
+C0_42_fold0: 결과 파일 h14_C0_42_fold0.npz이 있어 건너뜁니다.
+== H14 군 H14_42: Stage 2 seed 42, 사각 묶음 대조 True, fold [0], full False, E-ext True | 0.5분
+H14_42_fold0: 저장된 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/p0/ntl_lora_v14h14_H14_42_fold0.pt를 사용합니다.
+H14_42_fold0: LoRA BA 0.0796 | 코사인 간격 +0.0406 (같은 프롬프트 0.8779, 같은 라벨 0.8372) | E-ext 사각 정확도 0.1388 | 1.2분
+== H14 군 C0_43: Stage 2 seed 43, 사각 묶음 대조 False, fold [0], full False, E-ext True | 1.2분
+C0_43_fold0: 결과 파일 h14_C0_43_fold0.npz이 있어 건너뜁니다.
+== H14 군 H14_43: Stage 2 seed 43, 사각 묶음 대조 True, fold [0], full False, E-ext True | 1.2분
+H14_43_fold0: 결과 파일 h14_H14_43_fold0.npz이 있어 건너뜁니다.
+== H14 학습 점검
+T3 C0_42_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 0개(기대 0), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T3 H14_42_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 1080개(기대 1080), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T3 C0_43_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 0개(기대 0), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T3 H14_43_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 1080개(기대 1080), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T4 H14_42_fold0: 첫 epoch CE 배치 순서 해시 C0 af754e46b7a4 / H14 af754e46b7a4 -> 같음
+T8 H14_42_fold0: 학습 시간 H14 8.5분 / C0 4.2분 = 2.04배 (기준 ≤ 2.5) -> 안
+T4 H14_43_fold0: 첫 epoch CE 배치 순서 해시 C0 b39b2562e779 / H14 b39b2562e779 -> 같음
+T8 H14_43_fold0: 학습 시간 H14 8.5분 / C0 4.2분 = 2.04배 (기준 ≤ 2.5) -> 안
+T6 C0_42_fold0 LoRA BA 0.1037 vs V11 0.5870 ± 0.02 -> 밖
+T6 C0_43_fold0 LoRA BA 0.0944 vs S43 0.5759 ± 0.02 -> 밖
+== H14 TRAIN DONE p0 == 1.2분
+######## D (H14_42 결과만 지우고 다시) 끝: 종료 코드 0, 75초
+[점검] 맞음: D 저장된 가중치로 예측만, 로짓·특징·E-ext가 B와 같음
+
+######## E (새 폴더 + 입력에 B 산출): ntl-v14h14-p0.ipynb | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/p0_resume | SMOKE_CFG {"force_lora": true, "max_len": 96}
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/h14_C0_42_fold0.npz
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/h14_C0_43_fold0.npz
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/h14_H14_42_fold0.npz
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/h14_H14_43_fold0.npz
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/h14_stage1_fold0.npz
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/ntl_lora_v14h14_C0_42_fold0.pt
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/ntl_lora_v14h14_C0_43_fold0.pt
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/ntl_lora_v14h14_H14_42_fold0.pt
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/ntl_lora_v14h14_H14_43_fold0.pt
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/curve_C0_42_fold0.csv
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/curve_C0_43_fold0.csv
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/curve_H14_42_fold0.csv
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/curve_H14_43_fold0.csv
+이어 하기: 입력에서 복사 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/prev_p0/h14_info.json
+v14-H14 Kaggle 단계 p0 | NTL_STOP_AT 1796278648 | 입력: ['ntl_lora_v14h14_C0_42_fold0.pt', 'ntl_lora_v14h14_C0_43_fold0.pt', 'ntl_lora_v14h14_H14_42_fold0.pt', 'ntl_lora_v14h14_H14_43_fold0.pt', 'ntl_lora_v9_stage1.pt', 'pairs_heldout.parquet', 'pairs_train.parquet', 'sample_submission.parquet']
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_test": "folds", "lora_dump_feats": true, "lora_skip_full": true, "lora_run_folds": [0], "lora_h14_stage": "p0", "lora_h14_groups": [{"name": "C0_42", "seed": 42, "pair_con": false, "folds": [0], "full": false, "eext": true}, {"name": "H14_42", "seed": 42, "pair_con": true, "folds": [0], "full": false, "eext": true}, {"name": "C0_43", "seed": 43, "pair_con": false, "folds": [0], "full": false, "eext": true}, {"name": "H14_43", "seed": 43, "pair_con": true, "folds": [0], "full": false, "eext": true}], "force_lora": true, "max_len": 96}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+T1 fold 0 행 수: 540 (기대 540)
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/tiny_qwen3, LoRA 실행=True
+== H14 START == p0 | 군 ['C0_42', 'H14_42', 'C0_43', 'H14_43'] | CFG seed 42 | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/p0_resume | NTL_STOP_AT 1796278648 | 0.5분
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 Stage 1 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/lora_v9/ntl_lora_v9_stage1.pt md5 b4a3f0efcb34239cf2bb388c3e292f94 (기대 8dc7e64718c355674cf5af37126e1fa7, 같음 False)
+E-ext /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/pairs/pairs_heldout.parquet: 고유 행 2,100개, 고정 사각 묶음 600개
+T2 Stage 1만 fold 0 BA 0.0685 (기대 0.5611 ± 0.003 -> 밖) | 코사인 간격 fold 0 +0.1967 | E-ext 사각 정확도 0.1437 | 0.5분
+== H14 군 C0_42: Stage 2 seed 42, 사각 묶음 대조 False, fold [0], full False, E-ext True | 0.5분
+C0_42_fold0: 결과 파일 h14_C0_42_fold0.npz이 있어 건너뜁니다.
+== H14 군 H14_42: Stage 2 seed 42, 사각 묶음 대조 True, fold [0], full False, E-ext True | 0.5분
+H14_42_fold0: 결과 파일 h14_H14_42_fold0.npz이 있어 건너뜁니다.
+== H14 군 C0_43: Stage 2 seed 43, 사각 묶음 대조 False, fold [0], full False, E-ext True | 0.5분
+C0_43_fold0: 결과 파일 h14_C0_43_fold0.npz이 있어 건너뜁니다.
+== H14 군 H14_43: Stage 2 seed 43, 사각 묶음 대조 True, fold [0], full False, E-ext True | 0.5분
+H14_43_fold0: 결과 파일 h14_H14_43_fold0.npz이 있어 건너뜁니다.
+== H14 학습 점검
+T3 C0_42_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 0개(기대 0), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T3 H14_42_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 1080개(기대 1080), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T3 C0_43_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 0개(기대 0), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T3 H14_43_fold0: 스텝 540/540, 비정상 손실로 건너뜀 0회, 사각 묶음 1080개(기대 1080), L_con 건너뜀 0회, fp16 overflow 0회, 상태 done -> 맞음
+T4 H14_42_fold0: 첫 epoch CE 배치 순서 해시 C0 af754e46b7a4 / H14 af754e46b7a4 -> 같음
+T8 H14_42_fold0: 학습 시간 H14 8.5분 / C0 4.2분 = 2.04배 (기준 ≤ 2.5) -> 안
+T4 H14_43_fold0: 첫 epoch CE 배치 순서 해시 C0 b39b2562e779 / H14 b39b2562e779 -> 같음
+T8 H14_43_fold0: 학습 시간 H14 8.5분 / C0 4.2분 = 2.04배 (기준 ≤ 2.5) -> 안
+T6 C0_42_fold0 LoRA BA 0.1037 vs V11 0.5870 ± 0.02 -> 밖
+T6 C0_43_fold0 LoRA BA 0.0944 vs S43 0.5759 ± 0.02 -> 밖
+== H14 TRAIN DONE p0 == 0.5분
+######## E (새 폴더 + 입력에 B 산출) 끝: 종료 코드 0, 37초
+[점검] 맞음: E 맨 앞 셀이 입력의 npz 5·가중치 4·곡선 4·기록 1을 복사, 학습 없이 끝
+
+######## F (짝 파일 없음): ntl-v14h14-p0.ipynb | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/p0_nopairs | SMOKE_CFG {"force_lora": true, "max_len": 96, "lora_pair_file": "no_such_pairs.parquet", "lora_h14_groups": [{"name": "H14_42", "seed": 42, "pair_con": true, "folds": [0], "full": false, "eext": false}]}
+v14-H14 Kaggle 단계 p0 | NTL_STOP_AT 1796278685 | 입력: ['ntl_lora_v9_stage1.pt', 'pairs_heldout.parquet', 'pairs_train.parquet', 'sample_submission.parquet']
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_test": "folds", "lora_dump_feats": true, "lora_skip_full": true, "lora_run_folds": [0], "lora_h14_stage": "p0", "lora_h14_groups": [{"name": "H14_42", "seed": 42, "pair_con": true, "folds": [0], "full": false, "eext": false}], "force_lora": true, "max_len": 96, "lora_pair_file": "no_such_pairs.parquet"}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+T1 fold 0 행 수: 540 (기대 540)
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/tiny_qwen3, LoRA 실행=True
+== H14 START == p0 | 군 ['H14_42'] | CFG seed 42 | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/p0_nopairs | NTL_STOP_AT 1796278685 | 0.5분
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 Stage 1 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/lora_v9/ntl_lora_v9_stage1.pt md5 b4a3f0efcb34239cf2bb388c3e292f94 (기대 8dc7e64718c355674cf5af37126e1fa7, 같음 False)
+T2 Stage 1만 fold 0 BA 0.0685 (기대 0.5611 ± 0.003 -> 밖) | 코사인 간격 fold 0 +0.1967 | 0.7분
+== H14 군 H14_42: Stage 2 seed 42, 사각 묶음 대조 True, fold [0], full False, E-ext False | 0.7분
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 af754e46b7a4 / 실행 seed 42 af754e46b7a4
+== H14 FAIL == p0 | AssertionError: 짝 학습 파일 no_such_pairs.parquet를 찾지 못했습니다.
+TB| TB (most recent call last):
+TB|   File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v14/H14_pair_supcon/smoke_cpu.py", line 45, in child
+TB|     exec(compile(src, f"<cell {i}>", "exec"), g)
+TB|   File "<cell 6>", line 19, in <module>
+TB|   File "<cell 5>", line 675, in run_h14_groups
+TB|   File "<cell 5>", line 225, in train_stage
+TB|   File "<cell 5>", line 483, in pair_square_schedule
+TB|   File "<cell 5>", line 462, in load_pair_data
+TB| AssertionError: 짝 학습 파일 no_such_pairs.parquet를 찾지 못했습니다.
+자식 예외 (cell 6): AssertionError: 짝 학습 파일 no_such_pairs.parquet를 찾지 못했습니다.
+######## F (짝 파일 없음) 끝: 종료 코드 4, 45초
+[점검] 맞음: F 실패 표시
+
+######## G (본 단계 꼴: H14_42 fold 1 + full, 시간 예산 짧게): ntl-v14h14-p0.ipynb | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/a | SMOKE_CFG {"force_lora": true, "max_len": 96, "stage2_budget_h": 0.002, "lora_h14_stage": "a", "lora_run_folds": null, "lora_skip_full": false, "lora_h14_groups": [{"name": "H14_42", "seed": 42, "pair_con": true, "folds": [1], "full": true, "eext": false}]}
+v14-H14 Kaggle 단계 p0 | NTL_STOP_AT 1796278730 | 입력: ['ntl_lora_v9_stage1.pt', 'pairs_heldout.parquet', 'pairs_train.parquet', 'sample_submission.parquet']
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_test": "folds", "lora_dump_feats": true, "lora_skip_full": false, "lora_run_folds": null, "lora_h14_stage": "a", "lora_h14_groups": [{"name": "H14_42", "seed": 42, "pair_con": true, "folds": [1], "full": true, "eext": false}], "force_lora": true, "max_len": 96, "stage2_budget_h": 0.002}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+T1 fold 0 행 수: 540 (기대 540)
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/tiny_qwen3, LoRA 실행=True
+== H14 START == a | 군 ['H14_42'] | CFG seed 42 | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/work/a | NTL_STOP_AT 1796278730 | 0.5분
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 Stage 1 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/lora_v9/ntl_lora_v9_stage1.pt md5 b4a3f0efcb34239cf2bb388c3e292f94 (기대 8dc7e64718c355674cf5af37126e1fa7, 같음 False)
+T2 Stage 1만 fold 0 BA 0.0685 (기대 0.5611 ± 0.003 -> 밖) | 코사인 간격 fold 0 +0.1967 | 0.7분
+== H14 군 H14_42: Stage 2 seed 42, 사각 묶음 대조 True, fold [1], full True, E-ext False | 0.7분
+[stage2-fold1] 첫 epoch 배치 순서 해시: seed 42 6f5dd4480b42 / 실행 seed 42 6f5dd4480b42
+짝 학습 행 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/smoke/input/pairs/pairs_train.parquet md5 36557f204f93b9e234e198a8b7b330fb | 40,848행 | 종류별 프롬프트 FG 4,232 (claude-fable-5 · glm-5.3), FF 4,232 (claude-fable-5 · glm-5.3-flash), GF 6,328 (glm-5.3 · glm-5.3-flash), GM 5,632 (gemini-3.7-flash · gemini-3.8-flash)
+사각 묶음 순서: seed 14042 | 해시 af77d84144db | 갱신 540 x 2개 | 종류별 사각 묶음 {'FG': 240, 'FF': 272, 'GF': 300, 'GM': 268} | 쓰는 짝 행 4,320개
+[stage2-fold1] 행 2,159개 | 스텝 540 | warmup 27 | 배치 4 x 누적 2 | 사각 묶음 대조 True (λ 0.5, τ 0.1, 램프 10%, 갱신당 2개)
+[stage2-fold1] 시간 예산 도달, 5/540 스텝에서 중단
+H14_42_fold1: LoRA BA 0.0556 | 코사인 간격 +0.2206 (같은 프롬프트 0.5334, 같은 라벨 0.3128) | 1.0분
+[stage2-full] 첫 epoch 배치 순서 해시: seed 42 220325984fbf / 실행 seed 42 220325984fbf
+사각 묶음 순서: seed 14042 | 해시 cd73d37a5662 | 갱신 676 x 2개 | 종류별 사각 묶음 {'FG': 314, 'FF': 332, 'GF': 368, 'GM': 338} | 쓰는 짝 행 5,408개
+[stage2-full] 행 2,699개 | 스텝 676 | warmup 33 | 배치 4 x 누적 2 | 사각 묶음 대조 True (λ 0.5, τ 0.1, 램프 10%, 갱신당 2개)
+[stage2-full] 시간 예산 도달, 6/676 스텝에서 중단
+H14_42_full: test 로짓 (3, 18) 저장 | 1.1분
+== H14 학습 점검
+T3 H14_42_fold1: 스텝 5/540, 비정상 손실로 건너뜀 0회, 사각 묶음 10개(기대 1080), L_con 건너뜀 0회, fp16 overflow 0회, 상태 budget -> 틀림
+T3 H14_42_full: 스텝 6/676, 비정상 손실로 건너뜀 0회, 사각 묶음 12개(기대 1352), L_con 건너뜀 0회, fp16 overflow 0회, 상태 budget -> 틀림
+== H14 TRAIN DONE a == 1.1분
+######## G (본 단계 꼴: H14_42 fold 1 + full, 시간 예산 짧게) 끝: 종료 코드 0, 71초
+[점검] 맞음: G fold 1 결과(E-ext 없음), full 시작 줄(2,699행, 676스텝), full 가중치·test 로짓, 끝 표시 a
+
+smoke 통과: 점검 39/39 | 37.9분

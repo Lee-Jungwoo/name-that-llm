@@ -1,0 +1,53 @@
+===== expq v14_h14_kds_pairs 시작 2026-12-03 09:06:32 =====
+### 2026-12-03 09:06:32 H14 kds 시작 (commit c249bdc)
+total 14244
+drwxrwxr-x 2 ubuntu ubuntu     4096 12월  3 09:06 .
+drwxrwxr-x 3 ubuntu ubuntu     4096 12월  3 09:06 ..
+-rw-rw-r-- 1 ubuntu ubuntu      111 12월  3 09:06 dataset-metadata.json
+-rw-rw-r-- 1 ubuntu ubuntu   111607 12월  3 09:06 eext_squares.json
+-rw-rw-r-- 1 ubuntu ubuntu    21077 12월  3 09:06 manifest.json
+-rw-rw-r-- 1 ubuntu ubuntu   737266 12월  3 09:06 pairs_heldout.parquet
+-rw-rw-r-- 1 ubuntu ubuntu 13693627 12월  3 09:06 pairs_train.parquet
+c8b3a2128a358665f8540deb5d08f7e7  out/v14/H14/kaggle_ds/pairs/pairs_heldout.parquet
+36557f204f93b9e234e198a8b7b330fb  out/v14/H14/kaggle_ds/pairs/pairs_train.parquet
+7d6165c65480b08f6c0bb1666db9ae8b  out/v14/H14/kaggle_ds/pairs/dataset-metadata.json
+1c0b43b15a5c6c8c44f1cf7dbd7c9208  out/v14/H14/kaggle_ds/pairs/eext_squares.json
+e1165d3d9833d479fcd8b43947a5996c  out/v14/H14/kaggle_ds/pairs/manifest.json
+Starting upload for file pairs_heldout.parquet
+  0%|          | 0.00/720k [00:00<?, ?B/s]  2%|▏         | 16.0k/720k [00:00<00:06, 119kB/s] 40%|████      | 288k/720k [00:00<00:00, 1.46MB/s]100%|██████████| 720k/720k [00:01<00:00, 522kB/s] 
+Upload successful: pairs_heldout.parquet (720KB)
+Starting upload for file eext_squares.json
+  0%|          | 0.00/109k [00:00<?, ?B/s] 15%|█▍        | 16.0k/109k [00:00<00:00, 156kB/s]100%|██████████| 109k/109k [00:00<00:00, 116kB/s] 
+Upload successful: eext_squares.json (109KB)
+Starting upload for file pairs_train.parquet
+  0%|          | 0.00/13.1M [00:00<?, ?B/s]  0%|          | 16.0k/13.1M [00:00<01:29, 152kB/s]  2%|▏         | 288k/13.1M [00:00<00:08, 1.54MB/s] 13%|█▎        | 1.69M/13.1M [00:00<00:03, 3.03MB/s] 19%|█▉        | 2.48M/13.1M [00:00<00:03, 3.63MB/s] 43%|████▎     | 5.61M/13.1M [00:00<00:00, 9.61MB/s] 72%|███████▏  | 9.42M/13.1M [00:01<00:00, 13.9MB/s] 84%|████████▍ | 11.0M/13.1M [00:01<00:00, 14.1MB/s]100%|██████████| 13.1M/13.1M [00:01<00:00, 7.00MB/s]
+Upload successful: pairs_train.parquet (13MB)
+Starting upload for file manifest.json
+  0%|          | 0.00/20.6k [00:00<?, ?B/s] 78%|███████▊  | 16.0k/20.6k [00:00<00:00, 135kB/s]100%|██████████| 20.6k/20.6k [00:00<00:00, 23.8kB/s]
+Upload successful: manifest.json (21KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/blkbeansoymilk/ntl-v14h14-pairs
+### H14 kds 실패 (종료 코드 1, 2026-12-03 09:06:51)
+Command exited with non-zero status 1
+	Command being timed: "bash -c bash analysis_v14/H14_pair_supcon/run_h14.sh kds out/v14/H14/kaggle_ds/pairs"
+	User time (seconds): 1.73
+	System time (seconds): 0.24
+	Percent of CPU this job got: 10%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:18.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 51048
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 31437
+	Voluntary context switches: 123
+	Involuntary context switches: 676
+	Swaps: 0
+	File system inputs: 2784
+	File system outputs: 72
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

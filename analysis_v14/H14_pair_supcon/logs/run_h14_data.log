@@ -1,0 +1,72 @@
+===== expq v14_h14_data 시작 2026-12-03 09:06:00 =====
+### 2026-12-03 09:06:00 H14 data 시작 (commit c249bdc)
+### 2026-12-03 09:06:00 h14_data.py -> analysis_v14/H14_pair_supcon/logs/h14_data.log
+### H14 data 시작 2026-12-03 09:06:01
+입력 triples_fable_glm53_flash_v14.parquet md5 ef10bdae3b45b2e1af267bf5ce3c65ce
+입력 pair_glm53_flash_matched_clean.parquet md5 7ce7fab5ce63ea921c7847f7c2dc2a12
+입력 pair_gemini37_38_matched_clean.parquet md5 cdef2b0a78d1aea5e3c8962f3b2801f4
+== 3.1 거르기 (종류별, 행 수는 그 종류 두 라벨의 행)
+종류   파일                                              행  (1)train  (2)flag   (3)빈     프롬프트 뺀 프롬프트     남은     뺀 비율
+FG   triples_fable_glm53_flash_v14.parquet        9676         0        0      0     4838      0   4838    0.00%
+FF   triples_fable_glm53_flash_v14.parquet        9676         0        0      0     4838      0   4838    0.00%
+GF   pair_glm53_flash_matched_clean.parquet      14106         0        0      0     7053      0   7053    0.00%
+GM   pair_gemini37_38_matched_clean.parquet      12332         0        0      0     6166      0   6166    0.00%
+5% 규칙: 모든 종류 통과 (뺀 비율 최대 0.00%)
+== 보류 프롬프트 (rng 14014): triples 300 (후보 4838), GF 300, GM 300 | 서로 다른 prompt_canon 900
+종류      남은 프롬프트   보류(E-ext)        보류 때문에 학습에서 뺀      학습 프롬프트     학습 행  E-ext 행
+FG         4838         300                  306         4232     8464      600
+FF         4838         300                  306         4232     8464      600
+GF         7053         300                  425         6328    12656      600
+GM         6166         300                  234         5632    11264      600
+== E-ext: 행 2,400개 (고유 텍스트 2,100개), 고정 사각 묶음 600개 (rng 14015, 종류당 150)
+== T7 누수 점검 (기대 모두 0)
+  T7 train_rows_norm_in_train: 0
+  T7 heldout_rows_norm_in_train: 0
+  T7 train_rows_with_heldout_prompt: 0
+  T7 train_heldout_sha1_overlap: 0
+  T7 통과
+== 파일 md5
+  pairs_train.parquet: 36557f204f93b9e234e198a8b7b330fb (13.7MB)
+  pairs_heldout.parquet: c8b3a2128a358665f8540deb5d08f7e7 (0.7MB)
+  eext_squares.json: 1c0b43b15a5c6c8c44f1cf7dbd7c9208 (0.1MB)
+  manifest.json: e1165d3d9833d479fcd8b43947a5996c
+== 결정성: 두 번 만든 파일 md5 같음: True {'pairs_train.parquet': True, 'pairs_heldout.parquet': True, 'eext_squares.json': True}
+### H14 data 끝 (0.3분)
+--- Kaggle 데이터셋 폴더 out/v14/H14/kaggle_ds/pairs
+total 14244
+drwxrwxr-x 2 ubuntu ubuntu     4096 12월  3 09:06 .
+drwxrwxr-x 3 ubuntu ubuntu     4096 12월  3 09:06 ..
+-rw-rw-r-- 1 ubuntu ubuntu      111 12월  3 09:06 dataset-metadata.json
+-rw-rw-r-- 1 ubuntu ubuntu   111607 12월  3 09:06 eext_squares.json
+-rw-rw-r-- 1 ubuntu ubuntu    21077 12월  3 09:06 manifest.json
+-rw-rw-r-- 1 ubuntu ubuntu   737266 12월  3 09:06 pairs_heldout.parquet
+-rw-rw-r-- 1 ubuntu ubuntu 13693627 12월  3 09:06 pairs_train.parquet
+c8b3a2128a358665f8540deb5d08f7e7  out/v14/H14/kaggle_ds/pairs/pairs_heldout.parquet
+36557f204f93b9e234e198a8b7b330fb  out/v14/H14/kaggle_ds/pairs/pairs_train.parquet
+7d6165c65480b08f6c0bb1666db9ae8b  out/v14/H14/kaggle_ds/pairs/dataset-metadata.json
+1c0b43b15a5c6c8c44f1cf7dbd7c9208  out/v14/H14/kaggle_ds/pairs/eext_squares.json
+e1165d3d9833d479fcd8b43947a5996c  out/v14/H14/kaggle_ds/pairs/manifest.json
+### H14 data 끝 (2026-12-03 09:06:17)
+	Command being timed: "bash -c bash analysis_v14/H14_pair_supcon/run_h14.sh data"
+	User time (seconds): 12.87
+	System time (seconds): 0.83
+	Percent of CPU this job got: 85%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 456552
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 38
+	Minor (reclaiming a frame) page faults: 103277
+	Voluntary context switches: 128
+	Involuntary context switches: 4102
+	Swaps: 0
+	File system inputs: 36640
+	File system outputs: 85408
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

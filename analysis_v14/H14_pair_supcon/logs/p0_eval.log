@@ -1,0 +1,46 @@
+### H14 P0 평가 시작 2026-12-03 12:37:34 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/p0
+V11 fold 0 SK BA 0.6296, SK 오답 200개
+
+== 군별 fold 0 (540행) 지표
+군          단독 BA     쌍정확도    쌍AUC   SK BA     고침/망침 vs V11   vs C0_s     V11SK오답중정답       간격     같은프롬     같은라벨     목표간격      E간격     E사각
+stage1    0.5611   0.5708  0.6097  0.6019            15/30         -        24 / 200  +0.0636   0.3268   0.2632  +0.1070  +0.3358  0.0163
+C0_42     0.5870   0.6042  0.6278  0.6259              0/2         -        23 / 200  +0.0537   0.3311   0.2774  +0.1019  +0.3251  0.0154
+H14_42    0.5741   0.5958  0.6214  0.6222             7/11      8/10        28 / 200  -0.0133   0.9017   0.9150  -0.0064  +0.0270  0.0567
+C0_43     0.5759   0.5875  0.6278  0.6204             5/10         -        21 / 200  +0.0489   0.3259   0.2769  +0.0997  +0.3244  0.0158
+H14_43    0.5593   0.5750  0.6200  0.6111             7/17      9/14        25 / 200  -0.0108   0.8646   0.8754  -0.0013  +0.0424  0.0546
+
+== 쌍별 (쌍 안 정확도 / 쌍 AUC, 각 60행)
+  stage1  claude-fable-5|glm-5.3 0.617 / 0.658 | claude-fable-5|glm-5.3-flash 0.567 / 0.673 | glm-5.3|glm-5.3-flash 0.533 / 0.557 | gemini-3.7-flash|gemini-3.8-flash 0.567 / 0.551
+  C0_42   claude-fable-5|glm-5.3 0.667 / 0.684 | claude-fable-5|glm-5.3-flash 0.617 / 0.698 | glm-5.3|glm-5.3-flash 0.567 / 0.603 | gemini-3.7-flash|gemini-3.8-flash 0.567 / 0.526
+  H14_42  claude-fable-5|glm-5.3 0.633 / 0.701 | claude-fable-5|glm-5.3-flash 0.600 / 0.676 | glm-5.3|glm-5.3-flash 0.550 / 0.547 | gemini-3.7-flash|gemini-3.8-flash 0.600 / 0.562
+  C0_43   claude-fable-5|glm-5.3 0.633 / 0.689 | claude-fable-5|glm-5.3-flash 0.617 / 0.704 | glm-5.3|glm-5.3-flash 0.567 / 0.599 | gemini-3.7-flash|gemini-3.8-flash 0.533 / 0.519
+  H14_43  claude-fable-5|glm-5.3 0.600 / 0.673 | claude-fable-5|glm-5.3-flash 0.550 / 0.657 | glm-5.3|glm-5.3-flash 0.583 / 0.591 | gemini-3.7-flash|gemini-3.8-flash 0.567 / 0.559
+
+== E-ext 사각 정확도 종류별
+  stage1  FG 0.0217, FF 0.0167, GF 0.0167, GM 0.0100
+  C0_42   FG 0.0250, FF 0.0150, GF 0.0117, GM 0.0100
+  H14_42  FG 0.0617, FF 0.0567, GF 0.0683, GM 0.0400
+  C0_43   FG 0.0233, FF 0.0167, GF 0.0133, GM 0.0100
+  H14_43  FG 0.0600, FF 0.0683, GF 0.0617, GM 0.0283
+
+== 학습 기록 (h14_info.json)
+  C0_42   {'steps_done': 540, 'n_steps': 540, 'skipped': 0, 'squares': 0, 'con_skipped': 0, 'overflow': 1, 'sq_acc_first50': None, 'sq_acc_last50': None, 'train_sec': 799.3, 'pred_sec': 213.5, 'batch_hash': '036883cbd234', 'status': 'done'}
+  H14_42  {'steps_done': 540, 'n_steps': 540, 'skipped': 0, 'squares': 1080, 'con_skipped': 0, 'overflow': 1, 'sq_acc_first50': 0.015, 'sq_acc_last50': 0.0425, 'train_sec': 1961.0, 'pred_sec': 214.1, 'batch_hash': '036883cbd234', 'status': 'done'}
+  C0_43   {'steps_done': 540, 'n_steps': 540, 'skipped': 0, 'squares': 0, 'con_skipped': 0, 'overflow': 1, 'sq_acc_first50': None, 'sq_acc_last50': None, 'train_sec': 800.0, 'pred_sec': 213.6, 'batch_hash': 'e9879d16e55b', 'status': 'done'}
+  H14_43  {'steps_done': 540, 'n_steps': 540, 'skipped': 0, 'squares': 1080, 'con_skipped': 0, 'overflow': 1, 'sq_acc_first50': 0.0175, 'sq_acc_last50': 0.0475, 'train_sec': 1955.5, 'pred_sec': 214.2, 'batch_hash': 'e9879d16e55b', 'status': 'done'}
+
+== C0_s − V11 (fold 0): C0_42: 단독 BA +0.0000, SK BA -0.0037, 쌍 정확도 +0.0125, C0_43: 단독 BA -0.0111, SK BA -0.0092, 쌍 정확도 -0.0042
+
+== 같은 시드 Δ (H14_s − C0_s)
+  seed 42: gap -0.0670, pair_acc -0.0083, ba -0.0130, pair_auc -0.0064, fix 8, brk 10, fix_minus_break -2, sk -0.0037, gap_target -0.1083, eext_gap -0.2981, eext_square_acc +0.0412
+  seed 43: gap -0.0597, pair_acc -0.0125, ba -0.0167, pair_auc -0.0078, fix 9, brk 14, fix_minus_break -5, sk -0.0093, gap_target -0.1009, eext_gap -0.2821, eext_square_acc +0.0387
+
+== P0 판정 입력 (design 5장, 문턱은 실행 전 고정)
+  P0-1: [-0.0670, -0.0597] | 기준 두 시드 모두 < 0 -> 참
+  P0-2: -0.0104 | 기준 평균 ≥ +0.020 -> 거짓
+  P0-3: -0.0148 | 기준 평균 ≥ −0.005 -> 거짓
+  P0-4: -0.0071 | 기준 평균 ≥ +0.010 -> 거짓
+  P0-5: -7 | 기준 두 시드 합 > 0 -> 거짓
+  P0 (P0-1 ~ P0-5 모두 참): 거짓
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H14/p0.json
+### H14 P0 평가 끝 (0.5분)

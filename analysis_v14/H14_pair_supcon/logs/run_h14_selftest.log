@@ -1,0 +1,107 @@
+===== expq v14_h14_selftest 시작 2026-12-03 09:12:10 =====
+### 2026-12-03 09:12:10 H14 selftest 시작 (commit d4f60d1)
+### 2026-12-03 09:12:10 노트북·실행 사본 생성 (make_v14_H14.py) -> analysis_v14/H14_pair_supcon/logs/make_v14_H14.log
+원본: name_that_llm_v12_H4.ipynb md5 b4db05ac08cdf62568cfab54968bb8d0 (기대 b4db05ac08cdf62568cfab54968bb8d0 ) True
+저장: name_that_llm_v14_H14.ipynb md5 58f76ad3abbe768cb9cf5dc955c8aae4
+바뀐 코드 셀: 3개 (셀 [8, 18, 19]) | 더한 줄 351, 뺀 줄 2
+Kaggle 실행 사본: analysis_v14/H14_pair_supcon/kernel_p0/ntl-v14h14-p0.ipynb (7 셀) | id blkbeansoymilk/ntl-v14h14-p0 | docker gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01 | machine NvidiaTeslaT4 | 데이터 ['blkbeansoymilk/ntl-lora-weights-v9-fullpool', 'blkbeansoymilk/ntl-v14h14-pairs'] | NTL_CFG {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_test": "folds", "lora_dump_feats": true, "lora_skip_full": true, "lora_run_folds": [0], "lora_h14_stage": "p0", "lora_h14_groups": [{"name": "C0_42", "seed": 42, "pair_con": false, "folds": [0], "full": false, "eext": true}, {"name": "H14_42", "seed": 42, "pair_con": true, "folds": [0], "full": false, "eext": true}, {"name": "C0_43", "seed": 43, "pair_con": false, "folds": [0], "full": false, "eext": true}, {"name": "H14_43", "seed": 43, "pair_con": true, "folds": [0], "full": false, "eext": true}]}
+### 2026-12-03 09:12:10 CPU smoke (작은 무작위 Qwen3) -> analysis_v14/H14_pair_supcon/logs/smoke_cpu.log
+[점검] 맞음: 가짜 v9 Stage 1 가중치
+[점검] 맞음: T5 v12H4 자식 실행
+[점검] 맞음: T5 H14_off 자식 실행
+[점검] 맞음: T5 H14_on 자식 실행
+[점검] 맞음: T5 lora_pair_con=False(군 실행 기록 켬) 로짓 = v12-H4 노트북 로짓 (정확히 같음, 최대 차 0.0)
+[점검] 맞음: T5 lora_pair_con=True 로짓은 다름 (최대 차 0.16385683417320251)
+[점검] 맞음: T5 H14_off forward(return_feats) 로짓 = 보통 forward, predict_logits_feats 로짓 = predict_logits, 특징 [40, 224] float16
+[점검] 맞음: T5 H14_on forward(return_feats) 로짓 = 보통 forward, predict_logits_feats 로짓 = predict_logits, 특징 [40, 224] float16
+[점검] 맞음: T5 L_con 네 특징이 같으면 앵커마다 log 3: 1.0986123085021973 vs 1.0986122886681098
+[점검] 맞음: T5 L_con 손으로 만든 예: 2.579479694366455 vs 손 계산 2.579479965736828 (1e-6 안), 맞힌 앵커 3 = 3
+[점검] 맞음: T5 같은 라벨 특징이 같으면 손실 4.96196371386759e-05 ≈ 0, 4개 다 맞힘 (4)
+[점검] 맞음: T5 H14_on 기록: 스텝 16/16, 사각 묶음 32 (기대 32), 종류별 {'square_hash': '9f3201bc5799', 'squares_by_kind': {'FG': 4, 'FF': 8, 'GF': 12, 'GM': 8}, 'rows': 128}
+[점검] 맞음: T5 H14_on 기록 줄 (스텝 16에서 한 번): [{'step': 16, 'ce_ema': 2.76518, 'con_ema': 7.07844, 'sq_acc_recent': 0.1406, 'lam': 0.5, 'overflow': 0, 'minutes': 0.24}]
+[점검] 맞음: T5 H14_off 기록: 사각 묶음 0, 배치 순서 해시 = H14_on (0055b4c270d0)
+[점검] 맞음: T5 H14_on 시작 줄 (행 64, 스텝 16, warmup 1), 사각 묶음 순서 seed 14042
+[점검] 맞음: A 멈춤 표시, Stage 1 기록만 있음, C0_42 저장 안 함
+[점검] 맞음: A T1 줄 (바꾼 뒤 fold 0 540행, KFold BA 0.3145 = Kaggle 분할)
+[점검] 맞음: A T2 md5·Stage 1 fold 0 BA 줄
+[점검] 맞음: A E-ext 줄 (고유 행 2100, 사각 묶음 600)
+[점검] 맞음: B 끝 표시
+[점검] 맞음: B 군 순서 C0_42 → H14_42 → C0_43 → H14_43
+[점검] 맞음: B 시작 줄 4번 (fold 0 학습 2,159행, 540스텝, warmup 27)
+[점검] 맞음: B T3 줄 4개 맞음 [('C0_42_fold0', '0', '0'), ('H14_42_fold0', '1080', '1080'), ('C0_43_fold0', '0', '0'), ('H14_43_fold0', '1080', '1080')]
+[점검] 맞음: B T4 같은 시드끼리 같음, 시드끼리 다름 [('H14_42_fold0', 'af754e46b7a4', 'af754e46b7a4'), ('H14_43_fold0', 'b39b2562e779', 'b39b2562e779')]
+[점검] 맞음: B T8 줄 2개
+[점검] 맞음: B T6 줄 2개
+[점검] 맞음: B 사각 묶음 순서 seed 14042, 14043
+[점검] 맞음: B C0_42: npz 키·모양·fold 0 위치·y·ids·E-ext, 곡선 [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 540], 기록(사각 묶음 0, 처음/끝 50 None/None), 가중치
+[점검] 맞음: B H14_42: npz 키·모양·fold 0 위치·y·ids·E-ext, 곡선 [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 540], 기록(사각 묶음 1080, 처음/끝 50 0.145/0.1225), 가중치
+[점검] 맞음: B C0_43: npz 키·모양·fold 0 위치·y·ids·E-ext, 곡선 [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 540], 기록(사각 묶음 0, 처음/끝 50 None/None), 가중치
+[점검] 맞음: B H14_43: npz 키·모양·fold 0 위치·y·ids·E-ext, 곡선 [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 540], 기록(사각 묶음 1080, 처음/끝 50 0.1525/0.13), 가중치
+[점검] 맞음: B Stage 1 기록 (fold 0 로짓·특징, E-ext 특징, 사각 정확도)
+[점검] 맞음: B λ 램프 (스텝 49 λ 0.4537, 기대 0.4537; 끝 0.5)
+[점검] 맞음: B H14_42 가중치의 저장 cfg
+[점검] 맞음: C 모두 건너뜀, 끝 표시
+[점검] 맞음: D 저장된 가중치로 예측만, 로짓·특징·E-ext가 B와 같음
+[점검] 맞음: E 맨 앞 셀이 입력의 npz 5·가중치 4·곡선 4·기록 1을 복사, 학습 없이 끝
+[점검] 맞음: F 실패 표시
+[점검] 맞음: G fold 1 결과(E-ext 없음), full 시작 줄(2,699행, 676스텝), full 가중치·test 로짓, 끝 표시 a
+smoke 통과: 점검 39/39 | 37.9분
+### 2026-12-03 09:50:02 p0_eval.py --selftest -> analysis_v14/H14_pair_supcon/logs/p0_eval_selftest.log
+### H14 P0 평가 시작 2026-12-03 09:50:05 | selftest
+  R6 V11: {'ba': 0.587, 'pair_acc': 0.5917, 'pair_auc': 0.6322, 'wrong_correct': 22, 'sk': 0.6296, 'fix': None, 'brk': None} | 설계 2장 {'ba': 0.587, 'pair_acc': 0.5917, 'pair_auc': 0.6322, 'wrong_correct': 22, 'sk': 0.6296, 'fix': None, 'brk': None} -> 같음
+  R6 S43: {'ba': 0.5759, 'pair_acc': 0.5875, 'pair_auc': 0.6272, 'wrong_correct': 21, 'sk': 0.6185, 'fix': 4, 'brk': 10} | 설계 2장 {'ba': 0.5759, 'pair_acc': 0.5875, 'pair_auc': 0.6272, 'wrong_correct': 21, 'sk': 0.6185, 'fix': 4, 'brk': 10} -> 같음
+  R6 S44: {'ba': 0.5704, 'pair_acc': 0.5833, 'pair_auc': 0.6244, 'wrong_correct': 20, 'sk': 0.6222, 'fix': 4, 'brk': 8} | 설계 2장 {'ba': 0.5704, 'pair_acc': 0.5833, 'pair_auc': 0.6244, 'wrong_correct': 20, 'sk': 0.6222, 'fix': 4, 'brk': 8} -> 같음
+  R6 V11 쌍별 {'claude-fable-5|glm-5.3': (0.667, 0.691), 'claude-fable-5|glm-5.3-flash': (0.6, 0.696), 'glm-5.3|glm-5.3-flash': (0.567, 0.608), 'gemini-3.7-flash|gemini-3.8-flash': (0.533, 0.534)} -> 같음
+  R5 H14_s = C0_s = V11: 모든 Δ 정확히 0 True, 고침 = 망침 = 0 [(0, 0), (0, 0)], P0 거짓 True -> 맞음
+  R5b C0 = V11, H14_42 = S43, H14_43 = S44: 고침/망침 vs C0 [(4, 10), (4, 8)] (기대 R6 [(4, 10), (4, 8)]), Δ 단독 BA·쌍 정확도 평균 = R6 차 -> 맞음
+  selftest 통과 (R5 True, R5b True, R6 True)
+### H14 P0 평가 끝 (0.3분)
+### 2026-12-03 09:50:25 h14_eval.py --selftest -> analysis_v14/H14_pair_supcon/logs/h14_eval_selftest.log
+### 2026-12-03 09:50:35 sim_h14.py --selftest -> analysis_v14/H14_pair_supcon/logs/sim_h14_selftest.log
+--- 재현 점검
+analysis_v14/H14_pair_supcon/logs/p0_eval_selftest.log:== 재현 점검 (selftest)
+analysis_v14/H14_pair_supcon/logs/p0_eval_selftest.log:  R6 V11: {'ba': 0.587, 'pair_acc': 0.5917, 'pair_auc': 0.6322, 'wrong_correct': 22, 'sk': 0.6296, 'fix': None, 'brk': None} | 설계 2장 {'ba': 0.587, 'pair_acc': 0.5917, 'pair_auc': 0.6322, 'wrong_correct': 22, 'sk': 0.6296, 'fix': None, 'brk': None} -> 같음
+analysis_v14/H14_pair_supcon/logs/p0_eval_selftest.log:  R6 S43: {'ba': 0.5759, 'pair_acc': 0.5875, 'pair_auc': 0.6272, 'wrong_correct': 21, 'sk': 0.6185, 'fix': 4, 'brk': 10} | 설계 2장 {'ba': 0.5759, 'pair_acc': 0.5875, 'pair_auc': 0.6272, 'wrong_correct': 21, 'sk': 0.6185, 'fix': 4, 'brk': 10} -> 같음
+analysis_v14/H14_pair_supcon/logs/p0_eval_selftest.log:  R6 S44: {'ba': 0.5704, 'pair_acc': 0.5833, 'pair_auc': 0.6244, 'wrong_correct': 20, 'sk': 0.6222, 'fix': 4, 'brk': 8} | 설계 2장 {'ba': 0.5704, 'pair_acc': 0.5833, 'pair_auc': 0.6244, 'wrong_correct': 20, 'sk': 0.6222, 'fix': 4, 'brk': 8} -> 같음
+analysis_v14/H14_pair_supcon/logs/p0_eval_selftest.log:  R6 V11 쌍별 {'claude-fable-5|glm-5.3': (0.667, 0.691), 'claude-fable-5|glm-5.3-flash': (0.6, 0.696), 'glm-5.3|glm-5.3-flash': (0.567, 0.608), 'gemini-3.7-flash|gemini-3.8-flash': (0.533, 0.534)} -> 같음
+analysis_v14/H14_pair_supcon/logs/p0_eval_selftest.log:  R5 H14_s = C0_s = V11: 모든 Δ 정확히 0 True, 고침 = 망침 = 0 [(0, 0), (0, 0)], P0 거짓 True -> 맞음
+analysis_v14/H14_pair_supcon/logs/p0_eval_selftest.log:  R5b C0 = V11, H14_42 = S43, H14_43 = S44: 고침/망침 vs C0 [(4, 10), (4, 8)] (기대 R6 [(4, 10), (4, 8)]), Δ 단독 BA·쌍 정확도 평균 = R6 차 -> 맞음
+analysis_v14/H14_pair_supcon/logs/p0_eval_selftest.log:  selftest 통과 (R5 True, R5b True, R6 True)
+analysis_v14/H14_pair_supcon/logs/h14_eval_selftest.log:== 4. 재현 점검 R1 (V11, 허용 ±0.0005) / R2 (LoRA 자리 = S43·S44: SK Δ, h4_eval.log, 허용 ±0.0002)
+analysis_v14/H14_pair_supcon/logs/h14_eval_selftest.log:  R1 V11 M1: 0.6342 (기대 0.6342) 맞음
+analysis_v14/H14_pair_supcon/logs/h14_eval_selftest.log:  R1 V11 M2: 0.6420 (기대 0.642) 맞음
+analysis_v14/H14_pair_supcon/logs/h14_eval_selftest.log:  R1 V11 SK: 0.6446 (기대 0.6446) 맞음
+analysis_v14/H14_pair_supcon/logs/h14_eval_selftest.log:  R2 SK Δ(S43 − V11): -0.0015 (기대 -0.0015) 맞음
+analysis_v14/H14_pair_supcon/logs/h14_eval_selftest.log:  R2 SK Δ(S44 − V11): -0.0044 (기대 -0.0044) 맞음
+analysis_v14/H14_pair_supcon/logs/h14_eval_selftest.log:  R1 -> 맞음 | R2 -> 맞음
+analysis_v14/H14_pair_supcon/logs/h14_eval_selftest.log:  R4 V11 게이트 뒤 v12 pair_table 8쌍 합 418, 전체 오답 966 (기대 418, 966) -> 맞음
+analysis_v14/H14_pair_supcon/logs/h14_eval_selftest.log:  재현 점검: R1 맞음, R2 맞음, R4 맞음 (R3은 sim_h14.log)
+analysis_v14/H14_pair_supcon/logs/h14_eval_selftest.log:  R5 selftest: H14_42 − C0_42·H14_42 − V11·C0_42 − V11·H14_43 − V11·H14_42 − H14_43·H14_43 − C0_42의 모든 Δ(점 추정·fold별·bootstrap 구간), 쌍 표, 라벨 recall, 손대지 않은 라벨 평균 Δ가 정확히 0 / 같음 -> 맞음
+analysis_v14/H14_pair_supcon/logs/sim_h14_selftest.log:  selftest: C0_42 = H14_42 = H14_43 = V11 LoRA 로짓 사본 (모든 Δ가 정확히 0이어야 함)
+analysis_v14/H14_pair_supcon/logs/sim_h14_selftest.log:== 3b. 재현 점검 R3: BASE(V11)의 (시나리오, seed)별 BA vs /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H3/sim_runs.csv ba_BASE [1.6분]
+analysis_v14/H14_pair_supcon/logs/sim_h14_selftest.log:  재현 점검: R3 맞음 (BASE = /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H3/sim_runs.csv ba_BASE, 위 3b), 추가 점검 게이트·H6 맞음
+analysis_v14/H14_pair_supcon/logs/sim_h14_selftest.log:  selftest: 모든 (시나리오, seed)의 Δ(H14_42 − V11·H14_42 − C0_42·C0_42 − V11·H14_43 − V11·H14_42 − H14_43), 바뀐 지문, Δ̄ bootstrap이 정확히 0 -> 맞음
+### H14 selftest 끝 (2026-12-03 09:52:25)
+	Command being timed: "bash -c bash analysis_v14/H14_pair_supcon/run_h14.sh selftest"
+	User time (seconds): 3305.87
+	System time (seconds): 152.90
+	Percent of CPU this job got: 143%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 40:15.20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 960340
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 45997035
+	Voluntary context switches: 1395716
+	Involuntary context switches: 112496
+	Swaps: 0
+	File system inputs: 10448
+	File system outputs: 155880
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
