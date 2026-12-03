@@ -1,0 +1,121 @@
+===== expq h41_p0b 시작 2026-12-03 22:30:55 =====
+kernel_out /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/kernel_out → p0b /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/p0b
+대리 행 2,700, 프롬프트 978, 라벨 18개 | lora_folds (5, 2700, 18) | ng (2700, 18) deb (2700, 18)
+
+[V11] 경로 계산 55초
+    n-gram 온도: 0.2
+    LoRA 온도: 1
+    DeBERTa 온도: 1
+    최종 검증 BA (OOF, n=2699): 0.6342 | fold 0만 (v3과 비교용): 0.6148
+    OOF BA: 블렌드 0.6342 -> 게이트 0.6420 | OOF에서 바뀐 지문 201개, 테스트에서 바뀐 지문 206개 / 2700개
+    테스트 묶음 746개, 중심화 대상 지문 2149개 / 2700개 | 중심화 강도 γ(n_c) = G2
+      rho=0.35: BA 0.6446 | 클래스별 예측 수 최소 101 / 최대 174  <- 사용
+      rho=0.35: BA 0.5034 | 클래스별 예측 수 최소 99 / 최대 212  <- 사용
+    테스트에 적용: 예측이 바뀐 지문 137개 / 2700개 | 클래스별 예측 수 최소 50 / 최대 204
+
+[H41] 경로 계산 54초
+    n-gram 온도: 0.2
+    LoRA 온도: 1
+    DeBERTa 온도: 1
+    최종 검증 BA (OOF, n=2699): 0.6342 | fold 0만 (v3과 비교용): 0.6148
+    OOF BA: 블렌드 0.6342 -> 게이트 0.6420 | OOF에서 바뀐 지문 201개, 테스트에서 바뀐 지문 214개 / 2700개
+    테스트 묶음 746개, 중심화 대상 지문 2149개 / 2700개 | 중심화 강도 γ(n_c) = G2
+      rho=0.35: BA 0.6446 | 클래스별 예측 수 최소 101 / 최대 174  <- 사용
+      rho=0.35: BA 0.5034 | 클래스별 예측 수 최소 99 / 최대 212  <- 사용
+    테스트에 적용: 예측이 바뀐 지문 133개 / 2700개 | 클래스별 예측 수 최소 50 / 최대 208
+
+대리 묶음 746개, 중심화 대상(2~18) 2149행, 묶음 크기 최대 32
+
+== 핵심
+D_path (경로 끝 1순위가 다른 대리 행 비율) 0.0300 (81 / 2700)
+D_lora (LoRA 단독 1순위가 다른 비율) 0.0544 (147 / 2700)
+대리 BA (경로 끝, 있는 라벨 18개 recall 평균): V11 0.5681 → H41 0.5707
+ΔBA_path (H41 − V11) +0.0026, 프롬프트 단위 paired bootstrap 2000회 95% 구간 [-0.0025, +0.0080], P(Δ > 0) 0.838, bootstrap 평균 +0.0026
+바뀐 행 중 고침 29 / 망침 22 / 둘 다 틀림 30
+
+== 단계별 (대리 행): D = 1순위 다른 비율, BA = 있는 라벨 recall 평균
+stage      D  BA_V11  BA_H41     dBA
+ lora 0.0544  0.5170  0.5230  0.0059
+blend 0.0378  0.5485  0.5500  0.0015
+ gate 0.0359  0.5456  0.5456  0.0000
+   g2 0.0230  0.5659  0.5641 -0.0019
+final 0.0300  0.5681  0.5707  0.0026
+
+== 보정 (LoRA 단독, T=1): entropy = 평균 엔트로피(nat), maxprob = 평균 최대 확률, nll = 정답 음의 로그 우도, acc·ba
+set               model         n  entropy  maxprob    nll    acc     ba
+ 대리           fold 0 모델 2700.0000   1.1898   0.5911 1.3250 0.5230 0.5230
+ 대리           fold 1 모델 2700.0000   1.1972   0.5873 1.3209 0.5211 0.5211
+ 대리           fold 2 모델 2700.0000   1.1820   0.5934 1.3271 0.5170 0.5170
+ 대리           fold 3 모델 2700.0000   1.2004   0.5876 1.3246 0.5207 0.5207
+ 대리           fold 4 모델 2700.0000   1.1922   0.5887 1.3271 0.5237 0.5237
+ 대리 fold 모델 하나 (5개 평균값) 2700.0000   1.1923   0.5896 1.3249 0.5211 0.5211
+ 대리    fold 평균 로짓 (H41) 2700.0000   1.1940   0.5889 1.3183 0.5230 0.5230
+ 대리          full (V11) 2700.0000   1.1822   0.5938 1.3320 0.5170 0.5170
+OOF fold 0 모델 (자기 검증 행)  540.0000   1.1873   0.5842 1.1149 0.5870 0.5870
+OOF fold 1 모델 (자기 검증 행)  540.0000   1.1561   0.5998 1.0648 0.6333 0.6333
+OOF fold 2 모델 (자기 검증 행)  540.0000   1.1178   0.6126 1.0524 0.6259 0.6259
+OOF fold 3 모델 (자기 검증 행)  539.0000   1.1980   0.5806 1.0317 0.5955 0.5949
+OOF fold 4 모델 (자기 검증 행)  540.0000   1.1880   0.5785 1.0856 0.5944 0.5944
+OOF      fold 모델 OOF 전체 2699.0000   1.1694   0.5911 1.0699 0.6073 0.6072
+평균 로짓 노름: OOF 9.342, 대리 fold 모델 하나 9.289, fold 평균 9.271, full 9.340
+fold 모델 하나 vs fold 평균 1순위 일치 평균 0.9413, fold 모델 둘씩 일치 평균 0.9065, full vs fold 하나 일치 평균 0.9219
+
+== 경로 끝 예측 라벨 수 (대리 행, 정답은 라벨당 150)
+V11: 최소 50 / 최대 204, 균등 대비 KL 0.0563
+H41: 최소 50 / 최대 208, 균등 대비 KL 0.0551
+                 label  n_true  pred_V11  pred_H41  recall_V11  recall_H41  d_recall
+               gpt-5.5     150       203       200       0.780       0.767    -0.013
+          gpt-5.6-luna     150       161       160       0.613       0.627     0.013
+           gpt-5.6-sol     150       104       108       0.400       0.413     0.013
+         gpt-5.6-terra     150       133       136       0.493       0.513     0.020
+           gpt-6-astra     150       189       192       0.893       0.900     0.007
+gemini-3.1-pro-preview     150       197       196       0.867       0.867     0.000
+      gemini-3.6-flash     150       154       153       0.613       0.620     0.007
+      gemini-3.7-flash     150       108       107       0.307       0.313     0.007
+      gemini-3.8-flash     150       120       123       0.367       0.387     0.020
+        claude-fable-5     150       176       178       0.347       0.360     0.013
+       claude-opus-4-6     150       203       208       0.847       0.847     0.000
+       claude-opus-4-8     150       196       191       0.713       0.707    -0.007
+         claude-opus-5     150       204       204       0.947       0.940    -0.007
+       claude-sonnet-5     150       190       189       0.900       0.893    -0.007
+           qwen3.8-max     150       133       127       0.587       0.587     0.000
+               glm-5.3     150        63        67       0.140       0.140     0.000
+         glm-5.3-flash     150       116       111       0.227       0.220    -0.007
+               kimi-k3     150        50        50       0.187       0.173    -0.013
+
+== 출처(origin)별 경로 끝 BA·D
+  claude_code_gen            486행 | D 0.0226 | BA V11 0.7542 → H41 0.7536
+  nlm_pool_v5               1728행 | D 0.0336 | BA V11 0.5716 → H41 0.5764
+  open_pool_20261130_new     486행 | D 0.0247 | BA V11 0.6617 → H41 0.6595
+
+== 공개 test 3행: LoRA 단독 1순위 변화 0 / 3, 경로 끝(submission) v11 대비 변화 0 / 3
+
+== 제출 문턱 (design.md 6.2)
+대리 행 2,700 (≥ 1,000), D_path 0.0300 (문턱 0.010), ΔBA_path +0.0026 (해 문턱 −0.010), P(Δ>0) 0.838 (해 문턱 0.05)
+결과: 제출 1회 (4번)
+
+표: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H41/p0b/summary.json, stages.csv, calibration.csv, per_label.csv
+p0b 끝 [1.8분]
+	Command being timed: "bash -c set -e; .venv/bin/python -I -W ignore analysis_v14/H41_test_folds/p0b.py"
+	User time (seconds): 121.64
+	System time (seconds): 2.60
+	Percent of CPU this job got: 110%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:52.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 963508
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 331804
+	Voluntary context switches: 124
+	Involuntary context switches: 6813
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3680
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

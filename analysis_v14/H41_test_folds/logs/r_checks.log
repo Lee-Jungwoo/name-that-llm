@@ -1,0 +1,38 @@
+커널 로그 out/v14/H41/kernel_out/name-that-llm-v14-h41.log (99줄) | v11 로그 (88줄)
+R1: 맞음 | n-gram 0.5016 (v11 로그 0.5016, 기준 0.5016); LoRA 0.6072 (v11 로그 0.6072, 기준 0.6072); DeBERTa 0.5972 (v11 로그 0.5972, 기준 0.5972); 블렌드 0.6342 (v11 로그 0.6342, 기준 0.6342); 게이트 0.6427 (v11 로그 0.6427, 기준 0.6427); Sinkhorn ρ 0.35 0.6446 (v11 로그 0.6446, 기준 0.6446)
+  관련 로그 줄:
+    선택한 train 가중치: 12.0 -> n-gram OOF BA: 0.5016
+    LoRA OOF BA: 0.6072 (fold 0: 0.5870) | 56.9분
+    DeBERTa OOF BA: 0.5972 (fold 0: 0.6019) | 58.1분
+    n-gram 온도: 0.2
+    LoRA 온도: 1
+    DeBERTa 온도: 1
+    최종 검증 BA (OOF, n=2699): 0.6342 | fold 0만 (v3과 비교용): 0.6148
+    OOF BA: 블렌드 0.6342 -> 게이트 0.6427 | OOF에서 바뀐 지문 201개, 테스트에서 바뀐 지문 1개 / 3개
+      rho=0.35: BA 0.6446 | 클래스별 예측 수 최소 101 / 최대 174  <- 사용
+      rho=0.35: BA 0.5034 | 클래스별 예측 수 최소 99 / 최대 212  <- 사용
+R2: 맞음 | 로그 문구 있음, lora_folds (5, 3, 18), 저장 lora_test − lora_folds.mean(0) 최대 차이 0, ntl_lora_v9_oof.npz test − fold 평균 최대 차이 0
+    H41 대리: /kaggle/input/datasets/blkbeansoymilk/ntl-h41-proxy/h41_proxy.parquet, 2,700행, 라벨 18개
+    H41 대리 ng: (2700, 18) (8초)
+    저장된 fold 가중치를 사용합니다: ['/kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_fold0.pt', '/kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_fold1.pt', '/kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_fold2.pt', '/kag
+    H41 대리 lora_folds: (2700, 18) (228초)
+    H41 대리 lora_folds: (2700, 18) (241초)
+    H41 대리 lora_folds: (2700, 18) (241초)
+    H41 대리 lora_folds: (2700, 18) (241초)
+    H41 대리 lora_folds: (2700, 18) (241초)
+    저장된 전체 학습 가중치를 사용합니다: /kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_full.pt
+    H41 대리 lora_full: (2700, 18) (241초)
+    테스트 로짓: fold 모델 5개 평균
+    H41 저장: h41_test_logits.npz lora_folds (5, 3, 18) | 제출 LoRA test − fold 평균 최대 차이 0, − full 최대 차이 0.399
+    저장된 DeBERTa 결과를 사용합니다: /kaggle/input/datasets/blkbeansoymilk/ntl-deberta-v11h4/ntl_deb_v11h4_oof.npz ['/kaggle/input/datasets/blkbeansoymilk/ntl-deberta-v11h4/ntl_deb_v11h4_full.pt']
+    H41 대리 deb: (2700, 18) (36초)
+    테스트 로짓: train 전체로 학습한 모델 1개
+    H41 대리 저장: h41_proxy_logits.npz | 2,700행, lora_folds (5, 2700, 18) | 58.1분
+R3: 맞음 | 3행 lora_full − v11 저장 test 로짓 최대 절대 차이 0 (기준 ≤ 0.05), ids 같음 True
+   참고: 3행 fold 평균 − full 최대 차이 0.3992, 1순위 다름 0행
+R4: 맞음 | == 바뀐 코드 셀 [8, 10, 16, 18, 19, 22], 코드에서 바뀐 줄 72개(+/- 합), 바뀐 마크다운 셀 [0], 셀 수 36 -> 36 | 커널 노트북 = 저장소 노트북 md5 True (바뀐 줄 내용은 logs/make_v14_H41.log; 셀 8 lora_test, 10·16·18·19·22는 4.2 저장)
+R5: 맞음 | (3, 2) ['id', 'model'] [{'id': '00353fb1c541', 'model': 'claude-sonnet-5'}, {'id': '005f5a9a6139', 'model': 'gpt-5.5'}, {'id': '0062a53d5487', 'model': 'gemini-3.1-pro-preview'}]
+   참고: v11 submission 대비 1순위가 바뀐 행 0 / 3
+로그의 FAILED·Traceback 줄 0개
+
+R1~R5: 모두 맞음
