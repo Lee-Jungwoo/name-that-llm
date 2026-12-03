@@ -1,0 +1,62 @@
+h37_gpu.py CFG 덮어쓰기: {'deb_grad_ckpt': True, 'deb_stage2_budget_h': 1.0, 'deb_file_tag': 'v14h37'}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v4/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 10100.35it/s]
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+작은 Stage 1 파일: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H37/smoke/tiny_stage1.pt
+[점검] 맞음: T1 seed 42: 배치 137개 (기대 137) | 16행 133 (기대 133) | 그 밖 [4, 4, 8, 15] (기대 [4, 4, 8, 15]) | 행 2159 중복 0 | 같은 프롬프트 쌍 0 | 라벨 4개 배치 134 (기대 134)
+[점검] 맞음: T1 seed 43: 배치 136개 (기대 136) | 16행 133 (기대 133) | 그 밖 [4, 12, 15] (기대 [4, 12, 15]) | 행 2159 중복 0 | 같은 프롬프트 쌍 0 | 라벨 4개 배치 134 (기대 134)
+[점검] 맞음: T1 seed_offset 0: n_steps 273 (기대 273), warmup 27 (기대 27), texts 위치 -> train 행 = pk_batches 출력 True
+[점검] 맞음: T1 seed 1042: 배치 136개 (기대 136) | 16행 133 (기대 133) | 그 밖 [4, 12, 15] (기대 [4, 12, 15]) | 행 2159 중복 0 | 같은 프롬프트 쌍 0 | 라벨 4개 배치 134 (기대 134)
+[점검] 맞음: T1 seed 1043: 배치 136개 (기대 136) | 16행 133 (기대 133) | 그 밖 [4, 12, 15] (기대 [4, 12, 15]) | 행 2159 중복 0 | 같은 프롬프트 쌍 0 | 라벨 4개 배치 134 (기대 134)
+[점검] 맞음: T1 seed_offset 1000: n_steps 272 (기대 272), warmup 27 (기대 27), texts 위치 -> train 행 = pk_batches 출력 True
+[점검] 맞음: T2 torch.float64: h37_supcon 4.5561346108 vs numpy 4.5561346108 상대 차이 0.00e+00 (< 1e-12) | 앵커 10 = 10 | 같은 프롬프트 순서쌍 10 (기대 10) | 마스크 없는 판 5.459663 (다름)
+[점검] 맞음: T2 torch.float32: h37_supcon 7.5669374466 vs numpy 7.5669368089 상대 차이 8.43e-08 (< 1e-06) | 앵커 10 = 10 | 같은 프롬프트 순서쌍 10 (기대 10) | 마스크 없는 판 6.987363 (다름)
+[점검] 맞음: T2 앵커 0(프롬프트 10)의 손실 기울기: 같은 프롬프트 3·14번 u 방향 0 (0.0e+00, 0.0e+00), 양성 1번 > 0
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v14/H37_xp_supcon/smoke_cpu.py:149: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  check(abs(float(torch.stack(per).mean()) - float(lt2)) < 1e-12 and abs(float(per[0]) - float(l0)) < 1e-12,
+[점검] 맞음: T2 행별 손실 평균 6.5824774453 = h37_supcon 6.5824774453, 앵커 10개 (행 4·5·6·10·13: 양성 없음)
+[점검] 맞음: T2 앵커가 없는 배치: 손실 0.0, 앵커 0
+[t3-C0] 행 2,159개 | 스텝 2 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch) | h37: PK 배치 epoch별 [1, 1], SupCon λ None, τ 0.1
+[t3-C0] 1/2 loss 2.923 | 0.0분 | 건너뜀 0, fp16 overflow 0 | h37: CE 이동 평균 2.923, 앵커 None, 같은 프롬프트 쌍 합 0, 배치 라벨 수 4
+[t3-C0] 2/2 loss 2.920 | 0.0분 | 건너뜀 0, fp16 overflow 0 | h37: CE 이동 평균 2.920, 앵커 None, 같은 프롬프트 쌍 합 0, 배치 라벨 수 4
+[t3-C0] 완료: 2스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.0분
+  T3 C0: 끝 True, hook {'proj': 0, 'body': 2, 'proj_nz': 0, 'body_nz': 2}, 투영 머리 가중치 바뀜 False
+[t3-H37] 행 2,159개 | 스텝 2 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch) | h37: PK 배치 epoch별 [1, 1], SupCon λ 0.3, τ 0.1
+[t3-H37] 1/2 loss 3.731 | 0.0분 | 건너뜀 0, fp16 overflow 0 | h37: CE 이동 평균 2.923, L_sup 이동 평균 2.693, 앵커 16, 같은 프롬프트 쌍 합 0, 배치 라벨 수 4
+[t3-H37] 2/2 loss 3.729 | 0.0분 | 건너뜀 0, fp16 overflow 0 | h37: CE 이동 평균 2.920, L_sup 이동 평균 2.694, 앵커 16, 같은 프롬프트 쌍 합 0, 배치 라벨 수 4
+[t3-H37] 완료: 2스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.0분
+  T3 H37: 끝 True, hook {'proj': 8, 'body': 2, 'proj_nz': 8, 'body_nz': 2}, 투영 머리 가중치 바뀜 True
+[점검] 맞음: T3 H37: 투영 머리 파라미터 4개 × 2스텝 기울기(0 아님), 본체 기울기 2스텝, 투영 머리 가중치 바뀜
+[점검] 맞음: T3 C0: 투영 머리 기울기 hook 0회(None), 투영 머리 가중치 그대로, 본체 기울기 2스텝
+[점검] 맞음: T3 H37 스텝 기록: CE 2.923 L_sup 2.693 앵커 16 같은 프롬프트 쌍 0 라벨 4; CE 2.813 L_sup 2.716 앵커 16 같은 프롬프트 쌍 0 라벨 4
+  하위 프로세스 p0: 종료 코드 0, 45초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H37/smoke/run_p0.log
+[점검] 맞음: T6 h37_gpu.py p0 (군 5개) 종료 코드 0, 끝 표시, Traceback 없음
+[점검] 맞음: T6 로그: fold = oof_v4, 연산 정밀도(CPU fp32), R5 줄, h37_predict 로짓 = deb_predict 로짓 (차이 0)
+[점검] 맞음: T6 C0_42: 행 2,159개 | 스텝 4 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch) | h37: PK 배치 epoch별 [2, 2], SupCon λ None, τ 0.1
+[점검] 맞음: T6 H37_42: 행 2,159개 | 스텝 4 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch) | h37: PK 배치 epoch별 [2, 2], SupCon λ 0.3, τ 0.1
+[점검] 맞음: T6 C0_1042: 행 2,159개 | 스텝 4 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 1042(+epoch) | h37: PK 배치 epoch별 [2, 2], SupCon λ None, τ 0.1
+[점검] 맞음: T6 H37_1042: 행 2,159개 | 스텝 4 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 1042(+epoch) | h37: PK 배치 epoch별 [2, 2], SupCon λ 0.3, τ 0.1
+[점검] 맞음: T6 R_42: 행 32개 | 스텝 4 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[점검] 맞음: T6 h37_fold0.npz 키 ['ids', 'logits_C0_1042', 'logits_C0_42', 'logits_H37_1042', 'logits_H37_42', 'logits_R_42', 'logits_stage1b', 'prompt', 'rows', 'u_H37_1042', 'u_H37_42', 'y', 'z_C0_1042', 'z_C0_42', 'z_H37_1042', 'z_H37_42', 'z_R_42', 'z_stage1b'] | 로짓 [540 × 18] fp32 유한, z [540 × 32(작은 모델)] fp16, u [540 × 128] fp16, rows·ids·y·prompt = fold 0
+[점검] 맞음: T6 h37_train.json 군 ['C0_1042', 'C0_42', 'H37_1042', 'H37_42', 'R_42'] | H37_42 n_steps 4, 배치(전체) [137, 136], 같은 프롬프트 쌍 합 0 | C0_1042 배치 [136, 136]
+[점검] 맞음: T6 deb_curve_v14h37.csv stage ['deb-stage2-fold0-C0_1042', 'deb-stage2-fold0-C0_42', 'deb-stage2-fold0-H37_1042', 'deb-stage2-fold0-H37_42', 'deb-stage2-fold0-R_42'], 군마다 검증 점 ≥ 2
+[점검] 맞음: T6 h37_steps_v14h37.csv: H37_42 4줄 (L_sup 있음, 같은 프롬프트 쌍 0), C0 줄은 L_sup 없음 | 총 16줄
+[점검] 맞음: T6 로그 끝에 원본과의 줄 단위 diff 출력
+  하위 프로세스 p0 C0:42: 종료 코드 0, 20초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H37/smoke/run_c0_repeat.log
+[점검] 맞음: T4 같은 설정 C0:42를 다시 돌리면 로짓·z 완전히 같음
+[점검] 맞음: T4 C0_42 ≠ C0_1042 (최대 차이 6.59e-03)
+  하위 프로세스 p0 H37:42: 종료 코드 0, 20초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H37/smoke/run_h37_lam0.log
+[점검] 맞음: T5 λ = 0인 H37 코드 = C0: 로짓 최대 절대 차이 0.0 (기준 0), z 같음
+[점검] 맞음: T5 참고: λ = 0.3 H37_42 ≠ C0_42 (최대 차이 2.80e-04)
+  하위 프로세스 p0 C0:42: 종료 코드 0, 10초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H37/smoke/run_stop.log
+[점검] 맞음: T6 NTL_STOP_AT이 지났으면 군을 시작하지 않음, 저장 없음, 끝 표시
+점검 31/31 맞음 | 1.8분
+== H37 SMOKE 끝 ==

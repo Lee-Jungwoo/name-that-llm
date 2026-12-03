@@ -1,0 +1,15 @@
+{
+ "title": "v14 H37 평가 selftest (p0_eval R6·R4·R5, sim_h37 --p0 --selftest, h37_eval R1'·R6', sim_h37 R3'·R6')",
+ "requester_name": "v14 실험 H37",
+ "requester_dispatch": "ctx_3f220956cdfc",
+ "kind": "cpu",
+ "job_id": "v14_h37_selftest",
+ "cmd": "bash analysis_v14/H37_xp_supcon/run_h37.sh selftest",
+ "log": "analysis_v14/H37_xp_supcon/logs/run_h37_selftest.log",
+ "est_mem_gb": 2.5,
+ "est_cores": 2,
+ "outputs": ["out/v14/H37/p0_eval_selftest.json", "out/v14/H37/selftest_sim_runs.csv", "out/v14/H37/selftest_sim_runs_p0.csv"],
+ "done_marker": "== RUN_H37 selftest DONE ==",
+ "fail_marker": "실패",
+ "timeout_h": 1.5
+}
