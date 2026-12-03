@@ -5302,3 +5302,70 @@ G2 test 경로 시나리오별 Δ(H22 − V11)와 적용 행 수 X (R 20, m18은
 - 삭제 후보(지우지 않음): `out/v14/H46/smoke/` 88M, `out/v14/H46/run/` 131M(Stage 1·fold 0 가중치 42M × 3, 표본 기록 5.9M), selftest 산출 약 30K, 몸통 `/home/linux/jw/models/Llama-3.1-8B/` 15GB(기각이라 후보. 다시 받는 데 약 4분).
 
 파일: 설계 [analysis_v14/H46_llama_l24/design.md](analysis_v14/H46_llama_l24/design.md), 결과 [result.md](analysis_v14/H46_llama_l24/result.md)(이 PC 참고값), S3 지시 `spec_S3.md`, 코드 `s2_feas.py`·`s2_download.py`·`s2_p0_ref.py`·`train_h46.py`·`smoke_cpu.py`·`h46_p0_eval.py`·`run_h46_gpu.sh`·`run_h46_p0.sh`, 로그 `logs/`(이 PC). 산출물 `out/v14/H46/`(git 제외, `h46_fold0_logits.npz` md5 fca179fd0e55667c2b9efd99d7523d15, `h46_gpu.json` md5 24e61f99ddd4f7acd611996f26893d48).
+
+## 실험 14-H41. 제출용 LoRA test 로짓을 full 모델 대신 fold 모델 5개 평균으로 (Kaggle 커널 1회 + 제출 1회, 출처: 자체 (v4 folds/full, v12 §7 미실행), test 로짓 출처, 채택 후보 + LB 0.615)
+
+> [!NOTE]
+> **요약** · v11은 LoRA·DeBERTa·n-gram 세 분기 모두 train 전체로 다시 학습한 full 모델로 test 로짓을 만듭니다. 이번에는 **LoRA 분기 하나만** test 로짓을 fold 모델 5개 평균으로 바꿨습니다(CFG `lora_test="folds"`). 나머지 경로와 OOF는 v11과 같습니다. **Public LB 0.615로 v11 0.610보다 0.005 높았습니다.** 설계 6.3 기준(≥ 0.615)에 딱 닿아 **채택 후보**입니다. v15 기준으로 쓸지는 S1이 정합니다.
+> 기준선에 딱 닿은 값입니다. 공개 LB 잡음이 크다는 점(H29 경로 Δ̄ +0.0038이 LB −0.004)을 함께 봐야 합니다.
+
+> [!IMPORTANT]
+> - 판정 기준(6.3), 제출 문턱(6.2), 제출 전 점검(R1~R5)은 실행 전에 설계에 고정했습니다(`analysis_v14/H41_test_folds/design.md`, 커밋 ea10c6d). 코드 커밋은 510962d·18af95b로, 커널 결과를 보기 전입니다.
+> - OOF는 구성상 v11과 같습니다. 그래서 SK·G2 경로 판정(v14 기본 규칙)은 쓰지 않고, LB만으로 판정했습니다.
+> - 서버에 Qwen3-4B가 없어 P0(CPU 근사)를 따로 돌릴 수 없었습니다. 대신 커널 커밋 실행에서 대리 test 2,700행의 로짓을 함께 저장하고, 제출 전에 CPU로 비교했습니다(P0-b). 이 숫자는 제출 문턱에만 쓰고 판정에는 쓰지 않았습니다.
+> - fold 모델은 Colab에서 540스텝, full 모델은 Kaggle에서 676스텝을 학습했습니다(조기 종료 없음).
+
+### P0-0. 분기별 test 로짓 출처
+
+| 분기 | v11 | H41 |
+|---|---|---|
+| n-gram (SVC) | train 전체 적합 | 같음 |
+| LoRA v9 (Qwen3-4B 앞 18층) | full 모델 1개 | **fold 모델 5개 로짓 평균** |
+| DeBERTa H4 | full 모델 1개 | 같음 (fold 모델을 저장하지 않아 바꿀 수 없음) |
+
+### 대리 test 집합
+
+- 갱신 풀 중 고정 풀에 없는 행과 ystsuji union의 `nlm_pool_v5`·`claude_code_gen` 행에서 뽑았습니다. train 텍스트·프롬프트와 겹치는 행, 단어 수 36~274 밖은 뺐습니다.
+- 프롬프트 통째로 라벨당 150행을 뽑았습니다. **2,700행, 라벨 18개, 프롬프트 978개**입니다.
+- 비공개 Kaggle 데이터셋 `blkbeansoymilk/ntl-h41-proxy` v1 (1.29MB)로 커널에 넣었습니다.
+
+### 제출 전 점검 (design 6.1)
+
+| 점검 | 결과 | 값 |
+|---|---|---|
+| R1 OOF가 v11과 같음 | 맞음 | n-gram 0.5016 / LoRA 0.6072 / DeBERTa 0.5972 / 블렌드 0.6342 / 게이트 0.6427 / Sinkhorn 0.6446 |
+| R2 제출 LoRA = fold 평균 | 맞음 | 로그 `테스트 로짓: fold 모델 5개 평균`, 최대 차이 0 |
+| R3 `lora_full` = v11 test 로짓 | 맞음 | 최대 차이 0 (기준 ≤ 0.05) |
+| R4 코드 차이 최소 | 맞음 | 바뀐 코드 셀 [8, 10, 16, 18, 19, 22] (셀 8 CFG 외에는 저장 코드) |
+| R5 제출 파일 | 맞음 | (3, 2) `id`, `model` |
+
+### P0-b. 대리 test 경로 비교 (제출 문턱용, 판정에 쓰지 않음)
+
+| 값 | V11 (full) | H41 (fold 평균) | 차이 |
+|---|---|---|---|
+| 경로 끝 BA | 0.5681 | 0.5707 | **+0.0026**, 95% [−0.0025, +0.0080], P(Δ > 0) 0.838 |
+| D_path (경로 끝 1순위 다름) | | | **0.0300** (81 / 2,700) |
+| D_lora (LoRA 단독 1순위 다름) | | | 0.0544 (147 / 2,700) |
+| 바뀐 행 | | | 고침 29 / 망침 22 / 둘 다 틀림 30 |
+
+- 단계별 dBA는 LoRA 단독 +0.0059, 블렌드 +0.0015, 게이트 0.0000, G2 −0.0019, 끝 +0.0026입니다. 이득은 대부분 LoRA 단독에서 나오고, 뒤 단계를 지나며 줄어듭니다.
+- LoRA 단독 대리 NLL은 fold 평균 1.3183, fold 하나(5개 평균값) 1.3249, full 1.3320입니다. 대리 BA는 full(0.5170)이 fold 5개 중 가장 낮은 값과 같았습니다.
+- 문턱 적용: 대리 행 2,700 ≥ 1,000, D_path 0.0300 ≥ 0.010, ΔBA_path가 해 문턱(−0.010)보다 높음 → **제출 1회**.
+
+### 제출과 판정 (design 6.3)
+
+| 항목 | 값 |
+|---|---|
+| 커널 | 비공개 `blkbeansoymilk/name-that-llm-v14-h41` **v1**, 58.1분 (대리 로짓 계산 포함, v11은 32.0분) |
+| 공개 test 3행 | 1순위 v11과 같음 (0 / 3 바뀜) |
+| 제출 | expq `h41_submit` 1회, ref **59304215**, `v14-H41 v11 + LoRA test = fold mean` |
+| **Public LB** | **0.615** (v11 0.610 대비 **+0.005**) |
+| 판정 | ≥ 0.615 → **채택 후보** (v15 기준 후보, S1 결정) |
+
+### 결론
+- **채택 후보**입니다. 제출용 LoRA test 로짓만 fold 5개 평균으로 바꾼 판이 Public LB 0.615로, v11보다 0.005 높았습니다. 대리 test 경로 BA도 같은 방향(+0.0026, P 0.838)입니다.
+- 다만 기준선에 딱 닿은 값입니다. 공개 3행은 바뀌지 않았으므로, 차이는 숨은 test 행에서 나왔습니다. 대리 D_path로 보면 숨은 행의 약 3%에서 1순위가 바뀐 것으로 봅니다(추정). 제출 하나로는 잡음과 가를 수 없습니다.
+- fold 평균은 학습을 더 하지 않는 변경입니다. 비용은 커널 추론 시간뿐입니다(LoRA 추론 5회, 제출 실행에서 약 20분 늘어남, 추정). 같은 방식을 DeBERTa에 쓰려면 fold 모델을 저장해 다시 학습해야 합니다. n-gram은 이 가설에서 다루지 않았습니다.
+- 삭제 후보(지우지 않음): `out/v14/H41/` 약 16MB(`check/` 9.9M, `kernel_out/` 2.9M, `p0b/` 1.9M, `proxy/` 1.3M). Kaggle 데이터셋 `ntl-h41-proxy`와 커널은 재현에 필요해 남깁니다.
+
+파일: 설계 [analysis_v14/H41_test_folds/design.md](analysis_v14/H41_test_folds/design.md), 결과 [result.md](analysis_v14/H41_test_folds/result.md), S3 지시 `spec_S3.md`, 코드 `make_proxy.py`·`make_v14_H41.py`·`check_cell.py`·`r_checks.py`·`p0b.py`·`h41lib.py`, 노트북 `name_that_llm_v14_H41.ipynb`.
