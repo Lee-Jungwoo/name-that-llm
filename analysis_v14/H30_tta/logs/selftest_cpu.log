@@ -1,0 +1,24 @@
+h30_gpu.py CFG 덮어쓰기: {'deb_grad_ckpt': True, 'deb_stage2_budget_h': 2.0, 'deb_file_tag': 'v14h30'}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/linux/jw/name-that-llm/analysis_v4/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+[  2.0초] T1 fold = oof_v4 fold, fold 0 540행, V11 OOF ids·y·fold 같음: fold별 [540, 540, 540, 539, 540] -> 통과
+[  2.0초] 치환 amp/풀: amp 줄·풀 줄 각 1개, pool None, CFG 덮어쓰기, 파일 이름 -> 통과
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+DeBERTa: /home/linux/jw/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[  4.5초] T2 S = 0 적응 -> 로짓 같음: 최대 절대 차이 0.0 -> 통과
+/home/linux/jw/name-that-llm/analysis_v14/H30_tta/selftest_cpu.py:89: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  pmax = float(p.max(1).values.mean())
+[  4.5초] T3 λ 1.0 m 2: 대리 손실 누적 기울기 = L 기울기: 상대 차이 9.58e-07 | |∇L| 3.655e+00 | LayerNorm 파라미터 384개 | 평균 max p 0.930 | L 재계산 -0.340273 vs -0.340273 -> 통과
+[  4.6초] T3 λ 1.0 m 4: 대리 손실 누적 기울기 = L 기울기: 상대 차이 3.21e-07 | |∇L| 3.655e+00 | LayerNorm 파라미터 384개 | 평균 max p 0.930 | L 재계산 -0.340273 vs -0.340273 -> 통과
+[  4.6초] T3 λ 0.0 m 2: 대리 손실 누적 기울기 = L 기울기: 상대 차이 2.86e-06 | |∇L| 1.844e+00 | LayerNorm 파라미터 384개 | 평균 max p 0.930 | L 재계산 0.217991 vs 0.217991 -> 통과
+[  4.6초] T3 λ 0.0 m 4: 대리 손실 누적 기울기 = L 기울기: 상대 차이 2.26e-06 | |∇L| 1.844e+00 | LayerNorm 파라미터 384개 | 평균 max p 0.930 | L 재계산 0.217991 vs 0.217991 -> 통과
+[  4.7초] T4 LayerNorm 밖 바뀜 0, LayerNorm 바뀜 > 0, requires_grad 복구: LayerNorm 밖 바뀐 텐서 0개 [] | LayerNorm 바뀐 텐서 12/12개 | 머리 바뀜 False | 스텝 기록 [-0.2665, -0.2768, -0.4245] -> 통과
+[  4.7초] 배치 계획 B개, 배치 안 반복 없음, 같은 seed 같음, 앞 16배치 반복 없음: 540행: 16배치 × 32 = 512행 뒤 새 순열 -> 통과
+[  4.7초] A_m3 행: 30프롬프트 × 3 = 90행, d마다 다름: d0 앞 6개 [0, 4, 19, 30, 44, 52] -> 통과
+== H30 selftest 통과 == (10개 점검, 4.7초)
