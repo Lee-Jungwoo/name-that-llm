@@ -1,0 +1,35 @@
+===== expq v14_h16_p0eval 시작 2026-12-03 09:47:45 =====
+### 2026-12-03 09:47:45 H16 p0 시작 (commit d4f60d1, pid 2653936)
+### 2026-12-03 09:47:45 .venv/bin/python -I -W ignore analysis_v14/H16_lm_ratio/p0_eval.py -> analysis_v14/H16_lm_ratio/logs/p0_eval.log
+    Maximum resident set size (kbytes): 198768 | Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.66
+== P0 판정 입력 (design 5.3절, 실행 전 고정. 판정은 S2) [0.0분]
+  P0-1 gem S 215행 섞은 d′ 쌍 안 정확도 0.6419 (138/215) (기준 ≥ 0.6765, 146행 이상) -> 거짓 | fold 0 0.5778
+  P0-2 gem P 300행 z̃ 단독 쌍 AUC 0.5813 (기준 ≥ 0.6913) -> 거짓 | fold 0 0.5456
+  (참고) H16e1: P0-1 0.6372, P0-2 0.5464 | V11 0.6465 / 0.6913 | C4 섞은 0.6698
+  재현 점검: R1 참, R2 참, R4(gem) 참, R5(gem) 참, R6 참 (모두 맞음)
+  판정 숫자 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H16/p0.json
+### H16 P0 끝 [0.0분]
+### H16 p0 끝 (2026-12-03 09:47:48)
+	Command being timed: "bash -c bash analysis_v14/H16_lm_ratio/run_h16.sh p0"
+	User time (seconds): 4.82
+	System time (seconds): 0.21
+	Percent of CPU this job got: 135%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 198768
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 35390
+	Voluntary context switches: 48
+	Involuntary context switches: 1715
+	Swaps: 0
+	File system inputs: 24
+	File system outputs: 48
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

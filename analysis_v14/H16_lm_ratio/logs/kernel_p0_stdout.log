@@ -1,0 +1,100 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+v14-H16 단계 p0 | 실행 폴더 /kaggle/working
+Writing /kaggle/working/h16_train.py
+== H16 plan p0 [0.1분] | torch 2.11.0+cu130 | GPU 2개 ['Tesla T4', 'Tesla T4'] | 입력 /kaggle/input | 실행 폴더 /kaggle/working
+  transformers 5.20.2 | SMOKE {}
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/310 [00:05<26:23,  5.13s/it]
+Loading weights:  61%|██████▏   | 190/310 [00:05<00:02, 50.17it/s]
+Loading weights:  80%|████████  | 248/310 [00:06<00:01, 54.43it/s]
+Loading weights:  91%|█████████▏| 283/310 [00:06<00:00, 57.02it/s]
+Loading weights:  99%|█████████▉| 307/310 [00:07<00:00, 59.35it/s]
+Loading weights: 100%|██████████| 310/310 [00:07<00:00, 44.16it/s]
+[R8] 모델 /kaggle/input/models/qwen-lm/qwen-3/transformers/1.7b-base/1 | config {'model_type': 'qwen3', 'num_hidden_layers': 28, 'hidden_size': 2048, 'intermediate_size': 6144, 'num_attention_heads': 16, 'num_key_value_heads': 8, 'head_dim': 128, 'vocab_size': 151936} -> 같음 (기대 {'model_type': 'qwen3', 'num_hidden_layers': 28, 'hidden_size': 2048, 'intermediate_size': 6144, 'num_attention_heads': 16, 'num_key_value_heads': 8, 'head_dim': 128, 'vocab_size': 151936})
+[R8] LoRA 모듈 196개, 학습 파라미터 17,432,576 (기대 17,432,576) -> 같음
+[R8] train 지문 2699개 중 511토큰 넘어 잘린 지문 0개 (0.0000) | 글 토큰 수 중앙값 130, 평균 146.8
+  탐침 (gemini-3.7-flash E1 7,148행) [0.7분]
+  탐침 16×1 ckpt 끔: OOM -> 제외
+  탐침 16×1 ckpt 켬: 최대 메모리 allocated 5.85 / reserved 6.44 GiB (배치 최대 길이 424), s/스텝 3.938 -> 후보
+  탐침 8×2 ckpt 끔: OOM -> 제외
+  탐침 8×2 ckpt 켬: 최대 메모리 allocated 5.50 / reserved 6.29 GiB (배치 최대 길이 424), s/스텝 3.709 -> 후보
+  탐침 4×4 ckpt 끔: 최대 메모리 allocated 11.28 / reserved 11.79 GiB (배치 최대 길이 424), s/스텝 2.494 -> 후보
+  탐침 4×4 ckpt 켬: 최대 메모리 allocated 5.30 / reserved 6.11 GiB (배치 최대 길이 424), s/스텝 3.350 -> 후보
+  탐침 2×8 ckpt 끔: 최대 메모리 allocated 8.66 / reserved 9.12 GiB (배치 최대 길이 424), s/스텝 2.470 -> 후보
+  탐침 2×8 ckpt 켬: 최대 메모리 allocated 4.89 / reserved 5.15 GiB (배치 최대 길이 424), s/스텝 3.756 -> 후보
+  선택: 마이크로 4 × 누적 4, checkpointing 끔, s/스텝 2.4942606568336485
+  예상 (탐침 s/스텝 기준, 추정): 작업별 gemini-3.7-flash s0 0.51h, gemini-3.8-flash s0 0.51h | 일꾼 2개 몫 0.51h, 0.51h | 지금까지 0.16h | 커널 전체 예상 0.66h (한도 3.5h)
+== H16 PLAN OK p0 == [9.4분]
+일꾼 0 시작 (CUDA_VISIBLE_DEVICES=0): ['gemini-3.7-flash']
+일꾼 1 시작 (CUDA_VISIBLE_DEVICES=1): ['gemini-3.8-flash']
+[10분] 일꾼 0: == H16 work p0 일꾼 0 [9.5분] | 장치 cuda:0 Tesla T4 | 작업 ['gemini-3.7-flash s0']
+[10분] 일꾼 1: == H16 work p0 일꾼 1 [9.5분] | 장치 cuda:0 Tesla T4 | 작업 ['gemini-3.8-flash s0']
+[20분] 일꾼 0: [gemini-3.7-flash_s0] E1 7,148행, 511토큰 넘어 잘린 행 0 (0.0000), 글 토큰 평균 137.4 | 마이크로 4 × 누적 4 ckpt False [9.8분]
+[20분] 일꾼 1: [gemini-3.8-flash_s0] E1 7,148행, 511토큰 넘어 잘린 행 0 (0.0000), 글 토큰 평균 138.2 | 마이크로 4 × 누적 4 ckpt False [9.8분]
+[30분] 일꾼 0: [gemini-3.7-flash_s0] E1 끝: 447스텝, 1096초 (2.453 s/스텝), 손실 처음 3.0708 -> 마지막 10% 2.6719, GradScaler 건너뜀 0 (0.0000), 첫 갱신 LoRA B grad norm 1.176 [28.1분]
+[30분] 일꾼 1: [gemini-3.8-flash_s0] E1 끝: 447스텝, 1091초 (2.441 s/스텝), 손실 처음 3.3094 -> 마지막 10% 2.7939, GradScaler 건너뜀 1 (0.0022), 첫 갱신 LoRA B grad norm 1.227 [28.0분]
+
+===== 일꾼 0 로그 (종료 코드 0) =====
+== H16 work p0 일꾼 0 [9.5분] | 장치 cuda:0 Tesla T4 | 작업 ['gemini-3.7-flash s0']
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/310 [00:01<08:14,  1.60s/it]
+Loading weights:  54%|█████▍    | 168/310 [00:01<00:01, 130.88it/s]
+Loading weights:  74%|███████▍  | 230/310 [00:02<00:00, 125.74it/s]
+Loading weights:  87%|████████▋ | 269/310 [00:02<00:00, 121.51it/s]
+Loading weights:  96%|█████████▌| 297/310 [00:02<00:00, 127.57it/s]
+Loading weights: 100%|██████████| 310/310 [00:02<00:00, 106.24it/s]
+[gemini-3.7-flash_s0] E1 7,148행, 511토큰 넘어 잘린 행 0 (0.0000), 글 토큰 평균 137.4 | 마이크로 4 × 누적 4 ckpt False [9.8분]
+[gemini-3.7-flash_s0] E1 끝: 447스텝, 1096초 (2.453 s/스텝), 손실 처음 3.0708 -> 마지막 10% 2.6719, GradScaler 건너뜀 0 (0.0000), 첫 갱신 LoRA B grad norm 1.176 [28.1분]
+[gemini-3.7-flash_s0] E1 점수 2,699행 119초 | 정답 gemini-3.7-flash 지문 평균 s -2.9075, 그 밖 -3.1790 [30.1분]
+[gemini-3.7-flash_s0] E2 fold 0: 학습 120행 (fold 0 지문 0개), 30스텝 40초, 손실 2.7791 -> 2.7506, 건너뜀 0 | fold 0 540행 점수, 정답 gemini-3.7-flash 평균 s -2.8253 [31.1분]
+[gemini-3.7-flash_s0] E2 fold 1: 학습 120행 (fold 1 지문 0개), 30스텝 40초, 손실 2.8910 -> 2.6483, 건너뜀 0 | fold 1 540행 점수, 정답 gemini-3.7-flash 평균 s -3.0115 [32.2분]
+[gemini-3.7-flash_s0] E2 fold 2: 학습 120행 (fold 2 지문 0개), 30스텝 41초, 손실 2.6756 -> 2.8708, 건너뜀 0 | fold 2 540행 점수, 정답 gemini-3.7-flash 평균 s -2.8612 [33.3분]
+[gemini-3.7-flash_s0] E2 fold 3: 학습 120행 (fold 3 지문 0개), 30스텝 41초, 손실 2.9001 -> 2.7417, 건너뜀 0 | fold 3 539행 점수, 정답 gemini-3.7-flash 평균 s -2.8762 [34.3분]
+[gemini-3.7-flash_s0] E2 fold 4: 학습 120행 (fold 4 지문 0개), 30스텝 39초, 손실 2.8481 -> 2.7059, 건너뜀 0 | fold 4 540행 점수, 정답 gemini-3.7-flash 평균 s -2.8771 [35.4분]
+[gemini-3.7-flash_s0] 작업 끝 (1540초, 최대 메모리 11.01 GiB) [35.4분]
+== H16 WORK DONE p0 일꾼 0 == [35.4분]
+
+
+===== 일꾼 1 로그 (종료 코드 0) =====
+== H16 work p0 일꾼 1 [9.5분] | 장치 cuda:0 Tesla T4 | 작업 ['gemini-3.8-flash s0']
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/310 [00:01<09:27,  1.84s/it]
+Loading weights:  65%|██████▍   | 201/310 [00:02<00:00, 138.04it/s]
+Loading weights:  88%|████████▊ | 272/310 [00:02<00:00, 142.25it/s]
+Loading weights: 100%|██████████| 310/310 [00:02<00:00, 117.85it/s]
+[gemini-3.8-flash_s0] E1 7,148행, 511토큰 넘어 잘린 행 0 (0.0000), 글 토큰 평균 138.2 | 마이크로 4 × 누적 4 ckpt False [9.8분]
+[gemini-3.8-flash_s0] E1 끝: 447스텝, 1091초 (2.441 s/스텝), 손실 처음 3.3094 -> 마지막 10% 2.7939, GradScaler 건너뜀 1 (0.0022), 첫 갱신 LoRA B grad norm 1.227 [28.0분]
+[gemini-3.8-flash_s0] E1 점수 2,699행 119초 | 정답 gemini-3.8-flash 지문 평균 s -3.0245, 그 밖 -3.1619 [30.0분]
+[gemini-3.8-flash_s0] E2 fold 0: 학습 120행 (fold 0 지문 0개), 30스텝 36초, 손실 3.1084 -> 2.7529, 건너뜀 0 | fold 0 540행 점수, 정답 gemini-3.8-flash 평균 s -2.9345 [31.0분]
+[gemini-3.8-flash_s0] E2 fold 1: 학습 120행 (fold 1 지문 0개), 30스텝 35초, 손실 2.9956 -> 2.8510, 건너뜀 0 | fold 1 540행 점수, 정답 gemini-3.8-flash 평균 s -3.1972 [32.0분]
+[gemini-3.8-flash_s0] E2 fold 2: 학습 120행 (fold 2 지문 0개), 30스텝 36초, 손실 3.1247 -> 2.7264, 건너뜀 0 | fold 2 540행 점수, 정답 gemini-3.8-flash 평균 s -2.9430 [33.0분]
+[gemini-3.8-flash_s0] E2 fold 3: 학습 120행 (fold 3 지문 0개), 30스텝 36초, 손실 3.0667 -> 2.8296, 건너뜀 0 | fold 3 539행 점수, 정답 gemini-3.8-flash 평균 s -2.9718 [34.0분]
+[gemini-3.8-flash_s0] E2 fold 4: 학습 120행 (fold 4 지문 0개), 30스텝 37초, 손실 2.6701 -> 2.7440, 건너뜀 0 | fold 4 540행 점수, 정답 gemini-3.8-flash 평균 s -2.9860 [35.0분]
+[gemini-3.8-flash_s0] 작업 끝 (1515초, 최대 메모리 10.56 GiB) [35.0분]
+== H16 WORK DONE p0 일꾼 1 == [35.0분]
+
+[R8] h16_scores_G_s0.npz: 키 ['s_e1', 's_e2', 'sum_e1', 'sum_e2'] [2699 × 2], 값 유한 맞음, ids·y·fold = train_folds 표 | 라벨 LM별 평균 s_e2 gemini-3.7-flash -3.1771, gemini-3.8-flash -3.1677
+    gemini-3.7-flash LM: 정답 gemini-3.7-flash 지문 평균 s_e2 -2.8903 / s_e1 -2.9075 | 그 밖 지문 s_e2 -3.1940 / s_e1 -3.1790
+    gemini-3.8-flash LM: 정답 gemini-3.8-flash 지문 평균 s_e2 -3.0065 / s_e1 -3.0245 | 그 밖 지문 s_e2 -3.1772 / s_e1 -3.1619
+== H16 KERNEL DONE p0 == [35.5분]
+전체 0.59시간 | 출력: ['__notebook__.ipynb', 'adapters/gemini-3.7-flash_s0_e1.pt', 'adapters/gemini-3.8-flash_s0_e1.pt', 'h16_scores_G_s0.npz', 'h16_train.py', 'log_work_p0_0.txt', 'log_work_p0_1.txt', 'parts/gemini-3.7-flash_s0_e1_curve.csv', 'parts/gemini-3.7-flash_s0_e1score.npz', 'parts/gemini-3.7-flash_s0_e2f0.npz', 'parts/gemini-3.7-flash_s0_e2f1.npz', 'parts/gemini-3.7-flash_s0_e2f2.npz', 'parts/gemini-3.7-flash_s0_e2f3.npz', 'parts/gemini-3.7-flash_s0_e2f4.npz', 'parts/gemini-3.7-flash_s0_info.json', 'parts/gemini-3.8-flash_s0_e1_curve.csv', 'parts/gemini-3.8-flash_s0_e1score.npz', 'parts/gemini-3.8-flash_s0_e2f0.npz', 'parts/gemini-3.8-flash_s0_e2f1.npz', 'parts/gemini-3.8-flash_s0_e2f2.npz', 'parts/gemini-3.8-flash_s0_e2f3.npz', 'parts/gemini-3.8-flash_s0_e2f4.npz', 'parts/gemini-3.8-flash_s0_info.json', 'plan.json', 'probe.json', 'times.json', 'train_log.csv']
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 58978 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 530646 bytes to __results__.html
