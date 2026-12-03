@@ -327,8 +327,10 @@ class Selector:
 
     @staticmethod
     def pick(ba, group):
-        """Δ = BA(c) − BA(ZERO) > 0 중 최대(동률이면 순서 앞), 없으면 ZERO(0번)."""
+        """Δ = BA(c) − BA(ZERO) > 0 중 최대(동률이면 순서 앞), 없으면 ZERO(0번).
+        |Δ| ≤ 1e-12는 부동소수 합산 순서 차이(같은 BA)라 0으로 봄 (1차 실행에서 f1 Δ_in 1.1e-16으로 INV가 골라진 것을 고침)."""
         d = ba - ba[0]
+        d = np.where(np.abs(d) <= 1e-12, 0.0, d)
         best = 0
         for i in GROUPS[group]:
             if d[i] > 0 and (best == 0 or d[i] > d[best]):
