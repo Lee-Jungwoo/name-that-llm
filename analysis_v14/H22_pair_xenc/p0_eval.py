@@ -37,11 +37,15 @@ ap.add_argument("--scores", default=str(SCORES[42]))
 ap.add_argument("--val", default=str(VAL_SCORES[42]))
 ap.add_argument("--times", default=str(TIMES[42]))
 ap.add_argument("--selftest", action="store_true")
+ap.add_argument("--json_out", default="", help="P0 JSON 경로(기본: out/v14/H22/p0_eval[_selftest].json). H51용 선택 인자")
+ap.add_argument("--show_f", action="store_true", help="H51용 선택 인자: SK argmax가 V11과 다른 지문 비율 f(v15 보고)도 출력")
 args = ap.parse_args()
 P01_REF, P01_MIN_ROWS, XS_ROWS = 0.6279, 183, 291
 S1_GEM_REF, C4_GEM = 0.6765, 0.6698
 H9_E1 = ROOT / "out/v14/H9/p0/ntl_pairexp_v14h9_gem_oof.npz"
 JSON_OUT = ROOT / ("out/v14/H22/p0_eval_selftest.json" if args.selftest else "out/v14/H22/p0_eval.json")
+if args.json_out:
+    JSON_OUT = Path(args.json_out).resolve()
 
 
 def el():
@@ -137,6 +141,9 @@ def main():
     log(f"\n== 2. H22 군(β {BETA}, nested T) OOF SK, {N}행: BA {bas(y, SKH):.4f} (V11 {bas(y, SK0):.4f}, Δ {bas(y, SKH) - bas(y, SK0):+.4f}) | "
         f"V11 대비 고침 {fix} / 망침 {brk} | fold 0 고침 {fix0} / 망침 {brk0} | 게이트 뒤 BA {bas(y, GH.argmax(1)):.4f} | "
         f"S1H-X 군 SK {bas(y, sinkhorn_balance(GS1).argmax(1)):.4f}, D4P SK {bas(y, sinkhorn_balance(GD).argmax(1)):.4f} {el()}")
+    if args.show_f:
+        nch = int((SKH != SK0).sum())
+        log(f"  (H51 v15 보고) SK argmax가 V11과 다른 지문 {nch} / {N} -> 바뀌는 예측 비율 f {nch / N:.4f} | 고침 {fix} / 망침 {brk} / 둘 다 틀림인데 바뀜 {nch - fix - brk}")
 
     # ------------------------------------------------------------ 짝 단위 정확도
     log(f"\n== 3. 짝 단위 정확도 (진짜 짝: 같은 프롬프트의 a 지문 i, b 지문 j; 맞음 = sign(c(i, j)) > 0, V11 = sign(d_i − d_j)) {el()}")

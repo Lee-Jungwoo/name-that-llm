@@ -49,6 +49,7 @@ ap.add_argument("--csv", default="")
 ap.add_argument("--scores", default=str(SCORES[42]))
 ap.add_argument("--scores_s", default=str(SCORES[142]))
 ap.add_argument("--selftest", action="store_true")
+ap.add_argument("--json_in", default="", help="h22_eval.py가 쓴 JSON 경로(기본: out/v14/H22/h22_eval[_selftest].json). H51용 선택 인자")
 args = ap.parse_args()
 if not args.csv:
     args.csv = str(ROOT / ("out/v14/H22/sim_runs_selftest.csv" if args.selftest else "out/v14/H22/sim_runs.csv"))
@@ -58,6 +59,8 @@ FAIL = "### H22 시뮬레이션 실패"
 DONE = "### H22 시뮬레이션 끝"
 REF_BETAS = (0.25, 0.75, 1.0)  # 참고 군 (판정 안 함)
 JSON_IN = ROOT / ("out/v14/H22/h22_eval_selftest.json" if args.selftest else "out/v14/H22/h22_eval.json")
+if args.json_in:
+    JSON_IN = Path(args.json_in).resolve()
 R5_X = {"m18": 393.0, "m6": 52.2, "m3": 11.6}  # 설계 2.4절 (s2_ref.log 3장)
 SCEN_COUNTS = ROOT / "out/v14/H22/s2/s2_scen_counts.csv"  # S2가 만든 표본별 A·X 수 (읽기만)
 

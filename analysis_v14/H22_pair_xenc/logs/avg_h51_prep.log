@@ -1,0 +1,43 @@
+== H51 평균 표 (s_avg = (s_42 + s_142) / 2, design_H51.md 3장)
+  짝 점수 표 A: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/s42/xenc_scores_s42.parquet (14,344행) | B: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/s142/xenc_scores_s142.parquet (14,344행)
+    s       |A − B| 최대 3.87589, 평균 0.533257, 상관 0.964927 | 부호 같은 비율 0.9115
+    s_s1h   |A − B| 최대 0, 평균 0, 상관 1.000000 | 부호 같은 비율 1.0000
+    s_gem   |A − B| 최대 2.8304, 평균 0.429147, 상관 0.975386 | 부호 같은 비율 0.9275
+    s_glm   |A − B| 최대 1.08549, 평균 0.19226, 상관 0.952214 | 부호 같은 비율 0.9086
+    s_fg53  |A − B| 최대 4.03457, 평균 0.56908, 상관 0.920260 | 부호 같은 비율 0.8791
+    s_fgfl  |A − B| 최대 4.06812, 평균 0.598822, 상관 0.916887 | 부호 같은 비율 0.8740
+  평균한 열: ['s', 's_s1h', 's_gem', 's_glm', 's_fg53', 's_fgfl'] | 그대로 둔 열(두 표 같음 확인): ['i', 'j', 'pair', 'id_i', 'id_j', 'needed', 'true_pair']
+  점검: c_avg(i, j) − (c_42 + c_142) / 2 최대 절대 차이 4.77e-07 (float32 반올림 정도면 맞음), 대칭 순서쌍 14,344개
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/s_avg/xenc_scores_avg.parquet (14,344행, 열 ['i', 'j', 'id_i', 'id_j', 'pair', 's', 's_s1h', 'needed', 'true_pair', 's_gem', 's_glm', 's_fg53', 's_fgfl'])
+  검증 짝 표 A: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/s42/val_scores_s42.parquet (1,223행) | B: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/s142/val_scores_s142.parquet (1,223행)
+    s_ab    |A − B| 최대 4.06636, 평균 0.498032, 상관 0.933886 | 부호 같은 비율 0.9174
+    s_ba    |A − B| 최대 4.59457, 평균 0.498029, 상관 0.935133 | 부호 같은 비율 0.9240
+    s1h_ab  |A − B| 최대 0, 평균 0, 상관 1.000000 | 부호 같은 비율 1.0000
+    s1h_ba  |A − B| 최대 0, 평균 0, 상관 1.000000 | 부호 같은 비율 1.0000
+  평균한 열: ['s_ab', 's_ba', 's1h_ab', 's1h_ba'] | 그대로 둔 열(두 표 같음 확인): ['pair', 'prompt_canon']
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H22/s_avg/val_scores_avg.parquet (1,223행)
+
+### H51 평균 표 끝 [0.3초]
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H22_pair_xenc/h51_avg.py"
+	User time (seconds): 0.87
+	System time (seconds): 0.11
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 181988
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 19346
+	Voluntary context switches: 150
+	Involuntary context switches: 384
+	Swaps: 0
+	File system inputs: 1232
+	File system outputs: 1216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -43,6 +43,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--scores", default=str(SCORES[42]))
 ap.add_argument("--scores_s", default=str(SCORES[142]), help="H22s (seed 142). 없으면 H22s 군 없이")
 ap.add_argument("--selftest", action="store_true")
+ap.add_argument("--json_out", default="", help="판정 숫자 JSON 경로(기본: out/v14/H22/h22_eval[_selftest].json). H51용 선택 인자")
 args = ap.parse_args()
 TOL = 0.0005
 K = len(LABELS)
@@ -56,6 +57,8 @@ R5_REF = {"gem": (226, 215, 171, 160), "glm": (168, 118, 114, 76), "fg53": (88, 
 R5_SUM = dict(v11=174, d4pn=179, xs=291)
 BREF = [0.25, 0.75, 1.0]
 JSON_OUT = ROOT / ("out/v14/H22/h22_eval_selftest.json" if args.selftest else "out/v14/H22/h22_eval.json")
+if args.json_out:
+    JSON_OUT = Path(args.json_out).resolve()
 
 
 def el():
