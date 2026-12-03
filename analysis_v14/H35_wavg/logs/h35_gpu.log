@@ -1,0 +1,156 @@
+[2026-12-03 15:26:17] run_h35_gpu.sh p0 시작 | PY /home/linux/jw/venv-ntl/bin/python | git dd8c39a | H35_ACC cpu | H35_DROP 0
+NVIDIA GeForce RTX 3060, 203 MiB, 12288 MiB
+h35_gpu.py CFG 덮어쓰기: {'deb_grad_ckpt': True, 'deb_stage2_budget_h': 2.0, 'deb_file_tag': 'v14h35'}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | analysis_v4/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+[   0.0분] GPU: NVIDIA GeForce RTX 3060 | cc (8, 6) | torch 2.15.0+cu132 | transformers 5.24.1 | deb_amp auto (치환: float16 고정) | grad ckpt True | stage2 budget 2.0 | 멈춤 2.5시간 | 누적기 위치 cpu | H35_DROP 0 | 시드 [42, 1042, 2042, 3042] | RAM 여유 20.5GiB | CPU 스레드 12
+[   0.0분] 훅 치환: DeBERTa 함수 셀 'step += 1' 뒤 '_h35_hook(model, step, n_steps)' 1곳 | 주 설정 EMA d 0.99, SWA s₀ = ⌊T/2⌋ + 1 | 변형(시드 42·1042) EMA98 d 0.98, EMA995 d 0.995, SWA75 s₀ = ⌊3T/4⌋ + 1
+[   0.0분] fold 0 = oof_v4 fold 0 = V11 OOF fold 0: 540행 (학습 2159행) | V11 fold 0 단독 BA 0.6019
+[   0.1분] 시작 가중치 /home/linux/jw/name-that-llm/out/v11/H4/ntl_deb_v11h4_stage1.pt md5 7e8c71a25a23d3d0ec04957bab563d6c (기대 7e8c71a25a23d3d0ec04957bab563d6c) -> 같음
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+DeBERTa: out/v11/H4/kaggle_ds/ntl_deb_base | 파라미터 434,030,610개 (전부 학습) | 연산 정밀도 torch.float16 | 풀링 mean
+[   0.2분] R6 GPU 모델: _BatchNorm 0개 | LayerNorm 50개 | 버퍼 [('backbone.embeddings.position_ids', 'torch.int64', [1, 512])] | 부동소수 버퍼 [] (0개) | 파라미터 434,030,610개 (392텐서, 기대 434,030,610)
+[   0.2분] == 시드 42: 누적기 ['EMA', 'SWA', 'EMA98', 'EMA995', 'SWA75'] (cpu, fp32, 각 1.62GiB) | 뺀 변형 없음 | RAM 여유 16.8GiB | seed_offset 0 (배치 seed 42, 43) | torch·cuda·numpy·random 시드 42
+[deb-stage2-fold0-s42] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[deb-stage2-fold0-s42] val 0/270: loss 1.2015, BA 0.5648 (train loss 0.000) | 0.1분
+[deb-stage2-fold0-s42] 27/270 loss 1.566 | 0.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s42] val 27/270: loss 1.2756, BA 0.5407 (train loss 1.566) | 0.8분
+[deb-stage2-fold0-s42] 54/270 loss 1.446 | 1.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s42] val 54/270: loss 1.1644, BA 0.5741 (train loss 1.446) | 1.4분
+[deb-stage2-fold0-s42] 81/270 loss 1.326 | 2.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s42] val 81/270: loss 1.1560, BA 0.5870 (train loss 1.326) | 2.1분
+[deb-stage2-fold0-s42] 108/270 loss 1.270 | 2.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s42] val 108/270: loss 1.1183, BA 0.5907 (train loss 1.270) | 2.8분
+[deb-stage2-fold0-s42] 135/270 loss 1.326 | 3.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s42] val 135/270: loss 1.1582, BA 0.5815 (train loss 1.326) | 3.5분
+[deb-stage2-fold0-s42] 162/270 loss 1.073 | 4.1분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s42] val 162/270: loss 1.1130, BA 0.5907 (train loss 1.073) | 4.2분
+[deb-stage2-fold0-s42] 189/270 loss 0.933 | 4.9분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s42] val 189/270: loss 1.1873, BA 0.5759 (train loss 0.933) | 5.0분
+[deb-stage2-fold0-s42] 216/270 loss 0.925 | 5.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s42] val 216/270: loss 1.1250, BA 0.5870 (train loss 0.925) | 5.7분
+[deb-stage2-fold0-s42] 243/270 loss 0.931 | 6.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s42] val 243/270: loss 1.1199, BA 0.6074 (train loss 0.931) | 6.5분
+[deb-stage2-fold0-s42] 270/270 loss 0.921 | 7.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s42] val 270/270: loss 1.1182, BA 0.6074 (train loss 0.921) | 7.2분
+[deb-stage2-fold0-s42] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 7.2분
+[   7.4분] [시드 42] Stage 2 7.2분 (누적 2.8분 포함) | GPU 최대 8.08GiB | 곡선 마지막 {'step': 270, 'skipped': 0, 'overflow': 0} | RAM 여유 6.6GiB
+[   7.4분] [시드 42] R5 훅: 호출 270 (T 270, 스텝 [1, 270] 연속 True) | EMA n 270 Σw 1.000000000 | SWA n 135 s₀ 136 처음 136 | EMA98 n 270 Σw 1.000000000 | EMA995 n 270 Σw 1.000000000 | SWA75 n 68 s₀ 203 처음 203 -> 맞음
+[   7.4분] [시드 42] 훅 버퍼(마지막 호출) vs 모델 파라미터 최대 절대 차이 0.0 (기대 0: buf = θ_T)
+[   7.5분] [시드 42] C0: 단독 BA 0.6074 | CE 1.11818 | 예측 4.5초 | NaN/inf 행 0
+[   7.9분]   [B7 C0_42] 평평함 대리: CE(잡음 없음) 1.11818 | σ 0.002: CE 증가 draw0 -0.00080, draw1 -0.00384, 평균 -0.00232 | σ 0.005: CE 증가 draw0 -0.00223, draw1 -0.00909, 평균 -0.00566
+[   8.0분] [시드 42] EMA: 단독 BA 0.6074 (+0.0000 vs C0) | CE 1.12192 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000233 | 1순위가 C0와 다른 행 23 | NaN/inf 행 0
+[   8.3분]   [B7 EMA_42] 평평함 대리: CE(잡음 없음) 1.12192 | σ 0.002: CE 증가 draw0 -0.00071, draw1 -0.00353, 평균 -0.00212 | σ 0.005: CE 증가 draw0 -0.00209, draw1 -0.00831, 평균 -0.00520
+[   8.5분] [시드 42] SWA: 단독 BA 0.5981 (-0.0093 vs C0) | CE 1.12357 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000126 | 1순위가 C0와 다른 행 33 | NaN/inf 행 0
+[   8.8분]   [B7 SWA_42] 평평함 대리: CE(잡음 없음) 1.12357 | σ 0.002: CE 증가 draw0 -0.00055, draw1 -0.00349, 평균 -0.00202 | σ 0.005: CE 증가 draw0 -0.00159, draw1 -0.00841, 평균 -0.00500
+[   8.9분] [시드 42] EMA98: 단독 BA 0.6019 (-0.0056 vs C0) | CE 1.12197 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000084 | 1순위가 C0와 다른 행 18 | NaN/inf 행 0
+[   9.1분] [시드 42] EMA995: 단독 BA 0.6019 (-0.0056 vs C0) | CE 1.12263 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000380 | 1순위가 C0와 다른 행 29 | NaN/inf 행 0
+[   9.2분] [시드 42] SWA75: 단독 BA 0.5981 (-0.0093 vs C0) | CE 1.12321 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000024 | 1순위가 C0와 다른 행 13 | NaN/inf 행 0
+[   9.2분] [시드 42] 끝: 시드 전체 9.0분 (Stage 2 7.2분, 예측·평평함 1.7분) | GPU 최대(예측 포함) 8.08GiB | 저장 h35_fold0_logits.npz
+[   9.2분] == 시드 1042: 누적기 ['EMA', 'SWA', 'EMA98', 'EMA995', 'SWA75'] (cpu, fp32, 각 1.62GiB) | 뺀 변형 없음 | RAM 여유 14.5GiB | seed_offset 1000 (배치 seed 1042, 1043) | torch·cuda·numpy·random 시드 1042
+[deb-stage2-fold0-s1042] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 1042(+epoch)
+[deb-stage2-fold0-s1042] val 0/270: loss 1.2015, BA 0.5648 (train loss 0.000) | 0.1분
+[deb-stage2-fold0-s1042] 27/270 loss 1.274 | 0.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s1042] val 27/270: loss 1.2263, BA 0.5537 (train loss 1.274) | 0.8분
+[deb-stage2-fold0-s1042] 54/270 loss 1.360 | 1.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s1042] val 54/270: loss 1.1828, BA 0.5556 (train loss 1.360) | 1.4분
+[deb-stage2-fold0-s1042] 81/270 loss 1.231 | 2.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s1042] val 81/270: loss 1.1885, BA 0.5778 (train loss 1.231) | 2.1분
+[deb-stage2-fold0-s1042] 108/270 loss 1.283 | 2.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s1042] val 108/270: loss 1.1559, BA 0.5722 (train loss 1.283) | 2.8분
+[deb-stage2-fold0-s1042] 135/270 loss 1.303 | 3.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s1042] val 135/270: loss 1.1463, BA 0.5833 (train loss 1.303) | 3.5분
+[deb-stage2-fold0-s1042] 162/270 loss 1.100 | 4.1분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s1042] val 162/270: loss 1.1528, BA 0.5648 (train loss 1.100) | 4.2분
+[deb-stage2-fold0-s1042] 189/270 loss 0.978 | 4.8분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s1042] val 189/270: loss 1.0740, BA 0.5963 (train loss 0.978) | 4.9분
+[deb-stage2-fold0-s1042] 216/270 loss 0.951 | 5.6분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s1042] val 216/270: loss 1.1380, BA 0.5741 (train loss 0.951) | 5.7분
+[deb-stage2-fold0-s1042] 243/270 loss 0.918 | 6.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s1042] val 243/270: loss 1.1556, BA 0.5778 (train loss 0.918) | 6.5분
+[deb-stage2-fold0-s1042] 270/270 loss 0.907 | 7.1분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s1042] val 270/270: loss 1.1511, BA 0.5796 (train loss 0.907) | 7.2분
+[deb-stage2-fold0-s1042] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 7.2분
+[  16.4분] [시드 1042] Stage 2 7.2분 (누적 2.8분 포함) | GPU 최대 8.08GiB | 곡선 마지막 {'step': 270, 'skipped': 0, 'overflow': 1} | RAM 여유 6.5GiB
+[  16.4분] [시드 1042] R5 훅: 호출 270 (T 270, 스텝 [1, 270] 연속 True) | EMA n 270 Σw 1.000000000 | SWA n 135 s₀ 136 처음 136 | EMA98 n 270 Σw 1.000000000 | EMA995 n 270 Σw 1.000000000 | SWA75 n 68 s₀ 203 처음 203 -> 맞음
+[  16.4분] [시드 1042] 훅 버퍼(마지막 호출) vs 모델 파라미터 최대 절대 차이 0.0 (기대 0: buf = θ_T)
+[  16.5분] [시드 1042] C0: 단독 BA 0.5796 | CE 1.15111 | 예측 4.5초 | NaN/inf 행 0
+[  16.8분]   [B7 C0_1042] 평평함 대리: CE(잡음 없음) 1.15111 | σ 0.002: CE 증가 draw0 -0.00085, draw1 -0.00335, 평균 -0.00210 | σ 0.005: CE 증가 draw0 -0.00235, draw1 -0.00816, 평균 -0.00525
+[  17.0분] [시드 1042] EMA: 단독 BA 0.5741 (-0.0056 vs C0) | CE 1.12899 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000230 | 1순위가 C0와 다른 행 16 | NaN/inf 행 0
+[  17.3분]   [B7 EMA_1042] 평평함 대리: CE(잡음 없음) 1.12899 | σ 0.002: CE 증가 draw0 -0.00074, draw1 -0.00317, 평균 -0.00195 | σ 0.005: CE 증가 draw0 -0.00202, draw1 -0.00741, 평균 -0.00471
+[  17.4분] [시드 1042] SWA: 단독 BA 0.5778 (-0.0019 vs C0) | CE 1.12634 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000122 | 1순위가 C0와 다른 행 21 | NaN/inf 행 0
+[  17.8분]   [B7 SWA_1042] 평평함 대리: CE(잡음 없음) 1.12634 | σ 0.002: CE 증가 draw0 -0.00066, draw1 -0.00309, 평균 -0.00187 | σ 0.005: CE 증가 draw0 -0.00190, draw1 -0.00709, 평균 -0.00450
+[  17.9분] [시드 1042] EMA98: 단독 BA 0.5796 (+0.0000 vs C0) | CE 1.13625 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000082 | 1순위가 C0와 다른 행 8 | NaN/inf 행 0
+[  18.0분] [시드 1042] EMA995: 단독 BA 0.5796 (+0.0000 vs C0) | CE 1.12680 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000377 | 1순위가 C0와 다른 행 21 | NaN/inf 행 0
+[  18.2분] [시드 1042] SWA75: 단독 BA 0.5778 (-0.0019 vs C0) | CE 1.14584 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000023 | 1순위가 C0와 다른 행 10 | NaN/inf 행 0
+[  18.2분] [시드 1042] 끝: 시드 전체 9.0분 (Stage 2 7.2분, 예측·평평함 1.7분) | GPU 최대(예측 포함) 8.08GiB | 저장 h35_fold0_logits.npz
+[  18.2분] == 시드 2042: 누적기 ['EMA', 'SWA'] (cpu, fp32, 각 1.62GiB) | 뺀 변형 없음 | RAM 여유 14.5GiB | seed_offset 2000 (배치 seed 2042, 2043) | torch·cuda·numpy·random 시드 2042
+[deb-stage2-fold0-s2042] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 2042(+epoch)
+[deb-stage2-fold0-s2042] val 0/270: loss 1.2015, BA 0.5648 (train loss 0.000) | 0.1분
+[deb-stage2-fold0-s2042] 27/270 loss 1.439 | 0.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s2042] val 27/270: loss 1.3376, BA 0.5056 (train loss 1.439) | 0.6분
+[deb-stage2-fold0-s2042] 54/270 loss 1.316 | 1.1분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s2042] val 54/270: loss 1.2641, BA 0.5426 (train loss 1.316) | 1.2분
+[deb-stage2-fold0-s2042] 81/270 loss 1.293 | 1.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s2042] val 81/270: loss 1.1760, BA 0.5574 (train loss 1.293) | 1.7분
+[deb-stage2-fold0-s2042] 108/270 loss 1.322 | 2.2분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s2042] val 108/270: loss 1.2046, BA 0.5667 (train loss 1.322) | 2.2분
+[deb-stage2-fold0-s2042] 135/270 loss 1.335 | 2.7분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s2042] val 135/270: loss 1.1765, BA 0.5722 (train loss 1.335) | 2.8분
+[deb-stage2-fold0-s2042] 162/270 loss 1.062 | 3.3분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s2042] val 162/270: loss 1.1690, BA 0.5722 (train loss 1.062) | 3.4분
+[deb-stage2-fold0-s2042] 189/270 loss 0.987 | 3.9분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s2042] val 189/270: loss 1.1227, BA 0.5981 (train loss 0.987) | 4.0분
+[deb-stage2-fold0-s2042] 216/270 loss 1.012 | 4.5분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s2042] val 216/270: loss 1.1400, BA 0.5889 (train loss 1.012) | 4.5분
+[deb-stage2-fold0-s2042] 243/270 loss 0.948 | 5.0분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s2042] val 243/270: loss 1.1261, BA 0.6019 (train loss 0.948) | 5.1분
+[deb-stage2-fold0-s2042] 270/270 loss 0.911 | 5.6분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s2042] val 270/270: loss 1.1284, BA 0.6019 (train loss 0.911) | 5.7분
+[deb-stage2-fold0-s2042] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 5.7분
+[  23.8분] [시드 2042] Stage 2 5.7분 (누적 1.2분 포함) | GPU 최대 8.08GiB | 곡선 마지막 {'step': 270, 'skipped': 0, 'overflow': 1} | RAM 여유 11.4GiB
+[  23.8분] [시드 2042] R5 훅: 호출 270 (T 270, 스텝 [1, 270] 연속 True) | EMA n 270 Σw 1.000000000 | SWA n 135 s₀ 136 처음 136 -> 맞음
+[  23.8분] [시드 2042] 훅 버퍼(마지막 호출) vs 모델 파라미터 최대 절대 차이 0.0 (기대 0: buf = θ_T)
+[  23.9분] [시드 2042] C0: 단독 BA 0.6019 | CE 1.12838 | 예측 4.5초 | NaN/inf 행 0
+[  24.0분] [시드 2042] EMA: 단독 BA 0.5944 (-0.0074 vs C0) | CE 1.12532 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000230 | 1순위가 C0와 다른 행 10 | NaN/inf 행 0
+[  24.1분] [시드 2042] SWA: 단독 BA 0.5963 (-0.0056 vs C0) | CE 1.12694 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000124 | 1순위가 C0와 다른 행 9 | NaN/inf 행 0
+[  24.1분] [시드 2042] 끝: 시드 전체 6.0분 (Stage 2 5.7분, 예측·평평함 0.2분) | GPU 최대(예측 포함) 8.08GiB | 저장 h35_fold0_logits.npz
+[  24.1분] == 시드 3042: 누적기 ['EMA', 'SWA'] (cpu, fp32, 각 1.62GiB) | 뺀 변형 없음 | RAM 여유 14.4GiB | seed_offset 3000 (배치 seed 3042, 3043) | torch·cuda·numpy·random 시드 3042
+[deb-stage2-fold0-s3042] 행 2,159개 | 스텝 270 (epoch 2, 실효 배치 16) | warmup 27 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 3042(+epoch)
+[deb-stage2-fold0-s3042] val 0/270: loss 1.2015, BA 0.5648 (train loss 0.000) | 0.1분
+[deb-stage2-fold0-s3042] 27/270 loss 1.355 | 0.5분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s3042] val 27/270: loss 1.2219, BA 0.5611 (train loss 1.355) | 0.6분
+[deb-stage2-fold0-s3042] 54/270 loss 1.414 | 1.1분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s3042] val 54/270: loss 1.2528, BA 0.5500 (train loss 1.414) | 1.1분
+[deb-stage2-fold0-s3042] 81/270 loss 1.339 | 1.6분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s3042] val 81/270: loss 1.2673, BA 0.5407 (train loss 1.339) | 1.7분
+[deb-stage2-fold0-s3042] 108/270 loss 1.249 | 2.2분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s3042] val 108/270: loss 1.2542, BA 0.5389 (train loss 1.249) | 2.2분
+[deb-stage2-fold0-s3042] 135/270 loss 1.320 | 2.7분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s3042] val 135/270: loss 1.1184, BA 0.5852 (train loss 1.320) | 2.8분
+[deb-stage2-fold0-s3042] 162/270 loss 1.073 | 3.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s3042] val 162/270: loss 1.1347, BA 0.5685 (train loss 1.073) | 3.4분
+[deb-stage2-fold0-s3042] 189/270 loss 0.959 | 3.9분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s3042] val 189/270: loss 1.1056, BA 0.6000 (train loss 0.959) | 4.0분
+[deb-stage2-fold0-s3042] 216/270 loss 0.959 | 4.4분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s3042] val 216/270: loss 1.1388, BA 0.5778 (train loss 0.959) | 4.5분
+[deb-stage2-fold0-s3042] 243/270 loss 0.963 | 5.0분 | 건너뜀 0, fp16 overflow 0, scale 65536
+[deb-stage2-fold0-s3042] val 243/270: loss 1.1313, BA 0.5907 (train loss 0.963) | 5.1분
+[deb-stage2-fold0-s3042] 270/270 loss 0.917 | 5.6분 | 건너뜀 0, fp16 overflow 1, scale 32768
+[deb-stage2-fold0-s3042] val 270/270: loss 1.1339, BA 0.5889 (train loss 0.917) | 5.7분
+[deb-stage2-fold0-s3042] 완료: 270스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 1회, 5.7분
+[  29.8분] [시드 3042] Stage 2 5.7분 (누적 1.2분 포함) | GPU 최대 8.08GiB | 곡선 마지막 {'step': 270, 'skipped': 0, 'overflow': 1} | RAM 여유 11.5GiB
+[  29.8분] [시드 3042] R5 훅: 호출 270 (T 270, 스텝 [1, 270] 연속 True) | EMA n 270 Σw 1.000000000 | SWA n 135 s₀ 136 처음 136 -> 맞음
+[  29.8분] [시드 3042] 훅 버퍼(마지막 호출) vs 모델 파라미터 최대 절대 차이 0.0 (기대 0: buf = θ_T)
+[  29.9분] [시드 3042] C0: 단독 BA 0.5889 | CE 1.13388 | 예측 4.5초 | NaN/inf 행 0
+[  30.0분] [시드 3042] EMA: 단독 BA 0.5944 (+0.0056 vs C0) | CE 1.11826 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000230 | 1순위가 C0와 다른 행 30 | NaN/inf 행 0
+[  30.1분] [시드 3042] SWA: 단독 BA 0.5815 (-0.0074 vs C0) | CE 1.11717 | ‖θ_X − θ_T‖/‖θ_T‖ 0.000123 | 1순위가 C0와 다른 행 38 | NaN/inf 행 0
+[  30.1분] [시드 3042] 끝: 시드 전체 6.0분 (Stage 2 5.7분, 예측·평평함 0.2분) | GPU 최대(예측 포함) 8.08GiB | 저장 h35_fold0_logits.npz
+[  30.1분] 저장: out/v14/H35/h35_fold0_logits.npz (md5 ef4a96dce8b0d9dd02ebcb1620d87621), out/v14/H35/h35_gpu.json
+[  30.1분] == H35 P0 GPU DONE == 30.1분
+[2026-12-03 15:56:23] run_h35_gpu.sh p0 끝 (종료 코드 0)
