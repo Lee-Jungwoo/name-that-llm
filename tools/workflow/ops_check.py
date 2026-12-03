@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""운영 점검 한 번 (읽기만 합니다. 아무것도 고치거나 멈추지 않습니다).
+
+오케스트레이터의 정기 점검(약 30분)이 눈으로 보던 것을 한 줄씩 냅니다.
+  ALARM  지금 손을 써야 함   WARN  곧 문제가 됨   OK  이상 없음
+ALARM이 하나라도 있으면 종료 코드 1입니다.
+
+점검 항목 (v14에서 실제로 난 사고에서 뽑음)
+  disk     서버 디스크 사용률 (12-03 100%로 멈춤)
+  expq     큐 데몬이 살아 있는지, 대기 중인 작업의 가장 긴 대기 시간, 마지막 알림 실패
+  s4       requests.md에 적힌 Colab 요청이 queue.md에 올랐는지 (12-03 04:43 S4 입력창 막힘),
+           running 줄의 로그가 멈췄는지, queued만 있고 running이 없는지
+  mail     S1이 자기 dispatch로 보낸 status (오케스트레이터가 못 받음, H13 위임 사고),
+           답 없이 닫힌 ask, 오케스트레이터 메일함의 안 읽은 메일
+  wsl      사용자 PC GPU가 비어 있는지 (--wsl을 줄 때만 ssh로 확인)
+
+사용 예
+  .venv/bin/python tools/workflow/ops_check.py --run run_bb6f3b4598af --s1 ctx_e33261833b1a --wsl
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ORCH = os.path.join(ROOT, "out", "orchestration")
+ORCA = os.path.expanduser("~/.orca/cli/bin/orca")
+OUT = []
+
+
+def say(level, check, text):
+    OUT.append((level, check, text))
+    print(f"{level:5s} {check:5s} {text}")
+
+
+def ts(s):
+    return dt.datetime.strptime(s.strip()[:19], "%Y-%m-%d %H:%M:%S").timestamp()
+
+
+def rows(path):
+    if not os.path.exists(path):
+        return []
+    out = []
+    for line in open(path, encoding="utf-8"):
+        if line.startswith("| 20"):
+            out.append([c.strip() for c in line.strip().strip("|").split("|")])
+    return out
+
+
+def check_disk(a):
+    u = shutil.disk_usage(ROOT)
+    pct, free = 100 * u.used / u.total, u.free / 2**30
+    level = "ALARM" if pct >= a.disk_alarm else "WARN" if pct >= a.disk_warn else "OK"
+    say(level, "disk", f"사용 {pct:.0f}%, 남은 {free:.0f}G (경고 {a.disk_warn}%, 경보 {a.disk_alarm}%)")
+
+
+def check_expq(a):
+    qd = os.path.join(ORCH, "queue")
+    pidf, state = os.path.join(qd, "daemon.pid"), os.path.join(qd, "state.json")
+    alive = False
+    try:
+        pid = int(open(pidf).read().split()[0])
+        alive = os.path.exists(f"/proc/{pid}")
+    except Exception:
+        pid = None
+    if not alive:
+        say("ALARM", "expq", f"데몬이 안 돕니다 (pid {pid}). 오케스트레이터가 Orca 터미널 expq에서 다시 띄웁니다")
+    try:
+        s = json.load(open(state, encoding="utf-8"))
+    except Exception as e:
+        say("ALARM", "expq", f"state.json을 못 읽음: {e}")
+        return
+    jobs = list(s["jobs"].values()) if isinstance(s["jobs"], dict) else s["jobs"]
+    now = time.time()
+    waiting = [j for j in jobs if j.get("status") in ("queued", "waiting")]
+    running = [j for j in jobs if j.get("status") == "running"]
+    longest = max((now - j.get("requested_at", now)) / 60 for j in waiting) if waiting else 0
+    level = "WARN" if longest > a.wait_warn_min else "OK"
+    if alive:
+        say(level, "expq", f"데몬 정상, 실행 {len(running)}개, 대기 {len(waiting)}개 (가장 긴 대기 {longest:.0f}분)")
+    if s.get("last_notify_error"):
+        say("WARN", "expq", f"마지막 알림 실패: {str(s['last_notify_error'])[:120]}")
+
+
+def check_s4(a):
+    req, que = rows(os.path.join(ORCH, "requests.md")), rows(os.path.join(ORCH, "queue.md"))
+    now = time.time()
+    did = re.compile(r"ctx_[0-9a-f]+")
+    qrows = []
+    for r in que:
+        m = did.search(r[1]) if len(r) > 1 else None
+        try:
+            qrows.append((ts(r[0]), m.group(0) if m else "", r))
+        except ValueError:
+            pass
+    miss = 0
+    for r in req:
+        try:
+            t = ts(r[0])
+        except ValueError:
+            continue
+        age = (now - t) / 60
+        title = r[2] if len(r) > 2 else ""
+        if age < a.s4_min or age > 48 * 60 or re.search(r"취소|멈춤 요청", title):
+            continue
+        m = did.search(r[1])
+        d = m.group(0) if m else ""
+        if not any(qd == d and qt >= t - 1 for qt, qd, _ in qrows):
+            miss += 1
+            say("ALARM", "s4", f"{r[0]} 요청이 {age:.0f}분째 queue.md에 없음: {title[:60]} → S4 입력창·상태 확인")
+    run = [q for q in qrows if q[2][4].startswith("running")]
+    queued = [q for q in qrows if q[2][4].startswith("queued")]
+    for qt, qd, r in run:
+        logs = [os.path.join(ROOT, p.strip()) for p in r[6].split(",")]
+        mt = [os.path.getmtime(p) for p in logs if os.path.isfile(p)]
+        if mt and (now - max(mt)) / 60 > a.s4_stale_min:
+            say("WARN", "s4", f"running {r[1][:40]}: 로그가 {(now - max(mt)) / 60:.0f}분째 안 바뀜 ({r[6][:60]})")
+    if queued and not run:
+        oldest = min(q[0] for q in queued)
+        if (now - oldest) / 60 > a.s4_min:
+            say("ALARM", "s4", f"queued {len(queued)}개인데 running이 없음 ({(now - oldest) / 60:.0f}분째) → Colab GPU가 놀고 있음")
+    if not miss:
+        say("OK", "s4", f"요청 누락 없음, running {len(run)}개, queued {len(queued)}개")
+
+
+def check_mail(a):
+    if not a.run:
+        return
+    try:
+        p = subprocess.run([ORCA, "orchestration", "inbox", "--run", a.run, "--limit", str(a.mail_limit), "--json", "--full"],
+                           capture_output=True, text=True, timeout=60)
+        msgs = json.loads(p.stdout)["result"]["messages"]
+    except Exception as e:
+        say("WARN", "mail", f"inbox를 못 읽음: {e}")
+        return
+    now = time.time()
+
+    def age_min(m):
+        t = dt.datetime.strptime(m["created_at"][:19].replace("T", " "), "%Y-%m-%d %H:%M:%S").replace(tzinfo=dt.timezone.utc)
+        return (now - t.timestamp()) / 60
+    recent = [m for m in msgs if age_min(m) <= a.mail_hours * 60]
+    bad = 0
+    if a.s1:
+        # S1의 터미널 = 최근 run 메일함으로 가장 많이 보낸 터미널
+        cnt = {}
+        for m in recent:
+            if m["to_handle"] == f"run:{a.run}" and m["from_handle"].startswith("term_"):
+                cnt[m["from_handle"]] = cnt.get(m["from_handle"], 0) + 1
+        s1_term = max(cnt, key=cnt.get) if cnt else None
+        for m in recent:
+            if s1_term and m["from_handle"] == s1_term and m["to_handle"] == f"dispatch:{a.s1}":
+                bad += 1
+                say("ALARM", "mail", f"S1이 자기 dispatch로 보낸 메일 ({age_min(m):.0f}분 전): {m['subject'][:70]} → 오케스트레이터가 직접 읽을 것")
+    closed = [m for m in recent if "stopped without answering" in (m.get("body") or "")]
+    if closed:
+        say("WARN", "mail", f"최근 {a.mail_hours}시간에 답 없이 닫힌 ask {len(closed)}건 (묻는 쪽이 혼자 정함)")
+    unread = [m for m in recent if m["to_handle"] == f"run:{a.run}" and not m.get("read") and age_min(m) > a.unread_min]
+    if unread:
+        bad += 1
+        say("ALARM", "mail", f"오케스트레이터 메일함에 {a.unread_min}분 넘게 안 읽은 메일 {len(unread)}건: {unread[0]['subject'][:60]}")
+    if not bad:
+        say("OK", "mail", f"최근 {a.mail_hours}시간 메일 {len(recent)}건, 경로 실수·안 읽은 메일 없음")
+
+
+def check_wsl(a):
+    cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", a.wsl_host,
+           "/usr/lib/wsl/lib/nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader,nounits"]
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        util, mem = [float(x) for x in p.stdout.strip().split(",")[:2]]
+    except Exception as e:
+        say("WARN", "wsl", f"PC에 못 붙음 ({a.wsl_host}): {str(e)[:80]}")
+        return
+    if mem < a.wsl_idle_mb:
+        say("WARN", "wsl", f"PC GPU 비어 있음 (사용률 {util:.0f}%, 메모리 {mem:.0f}MiB) → 진행 중인 WSL 가설이 없으면 S1이 바로 채움")
+    else:
+        say("OK", "wsl", f"PC GPU 사용 중 (사용률 {util:.0f}%, 메모리 {mem:.0f}MiB)")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--run", help="오케스트레이터 Run id (메일 점검)")
+    ap.add_argument("--s1", help="S1 dispatch id (경로 실수 점검)")
+    ap.add_argument("--wsl", action="store_true", help="사용자 PC GPU도 ssh로 확인")
+    ap.add_argument("--wsl-host", default="linux@6p-wsl")
+    ap.add_argument("--wsl-idle-mb", type=float, default=1000)
+    ap.add_argument("--disk-warn", type=float, default=85)
+    ap.add_argument("--disk-alarm", type=float, default=93)
+    ap.add_argument("--wait-warn-min", type=float, default=60)
+    ap.add_argument("--s4-min", type=float, default=20, help="요청 뒤 이 분 수가 지나도 queue.md에 없으면 경보")
+    ap.add_argument("--s4-stale-min", type=float, default=45)
+    ap.add_argument("--mail-hours", type=float, default=6)
+    ap.add_argument("--unread-min", type=float, default=15)
+    ap.add_argument("--mail-limit", type=int, default=400)
+    a = ap.parse_args()
+    for fn in (check_disk, check_expq, check_s4, check_mail):
+        try:
+            fn(a)
+        except Exception as e:  # 점검 하나가 죽어도 나머지는 계속
+            say("WARN", fn.__name__[6:], f"점검 실패: {type(e).__name__}: {e}")
+    if a.wsl:
+        check_wsl(a)
+    return 1 if any(level == "ALARM" for level, _, _ in OUT) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
