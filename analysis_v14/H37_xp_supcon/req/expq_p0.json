@@ -1,0 +1,15 @@
+{
+ "title": "v14 H37 P0 평가 (p0_eval P0-1~3·R1~R5, sim_h37 --p0 G2 경로 근사)",
+ "requester_name": "v14 실험 H37",
+ "requester_dispatch": "ctx_3f220956cdfc",
+ "kind": "cpu",
+ "job_id": "v14_h37_p0",
+ "cmd": "bash analysis_v14/H37_xp_supcon/run_h37.sh p0",
+ "log": "analysis_v14/H37_xp_supcon/logs/run_h37_p0.log",
+ "est_mem_gb": 2.5,
+ "est_cores": 2,
+ "outputs": ["out/v14/H37/p0_eval.json", "out/v14/H37/sim_runs_p0.csv"],
+ "done_marker": "== RUN_H37 p0 DONE ==",
+ "fail_marker": "실패",
+ "timeout_h": 1.0
+}
