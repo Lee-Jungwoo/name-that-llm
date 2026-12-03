@@ -1,0 +1,221 @@
+[selftest] (a) build_arms 두 번 같음: N 119,130 / 119,130, 키 21개 -> 맞음
+[selftest] (a) 저장된 arms.npz와 같음: arms.npz md5 5271b694129ed45568476b9296cac342 -> 맞음
+[selftest] 우리 풀: 원본 231,036행 -> 18라벨·train norm 제외 231,036행 -> 프롬프트 id 제외 86행 -> Stage 1 230,950행
+[selftest] 군 데이터 /home/linux/jw/name-that-llm/out/v14/H49/arms.npz: N 119,130 | H49 digest 85e196715d9e… | C digest a99e1195f05a… (원본 파일에서 다시 읽어 같음 확인)
+[selftest] (a) arm_frames 다시 읽기 (digest·라벨 같음): N 119,130 -> 맞음
+h49_gpu.py CFG 덮어쓰기: {'deb_grad_ckpt': True, 'deb_stage1_ckpt_min': 30, 'deb_stage1_budget_h': 14.0, 'deb_stage2_budget_h': 2.0, 'deb_val_points': [10, 10], 'deb_file_tag': 'v14h49_H49'}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/linux/jw/name-that-llm/analysis_v4/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+[   0.0분] 장치: cpu | torch 2.15.0+cu132 | transformers 5.24.1 | deb_amp auto (치환: float16 고정) | grad ckpt True | stage1 ckpt 30 분 | stage1 budget 14.0 | stage2 budget 2.0 | val points [10, 10] | 배치 8 × 누적 2 | CPU 스레드 4 | PYTORCH_CUDA_ALLOC_CONF None
+[   0.0분] fold 0 = oof_v4 fold 0 = V11 OOF fold 0: 540행 (학습 2159행) | V11 fold 0 단독 BA 0.6019
+[   0.0분] 군 라벨별 행 수: H49 [0, 0, 0, 0, 0, 0, 0, 0, 24, 5, 5, 5, 5, 4, 0, 0, 0, 0] | C [0, 0, 0, 0, 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 24, 0, 0]
+DeBERTa: /home/linux/jw/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[   0.1분] [R5-H49] 시작 모델: build_deberta(/home/linux/jw/name-that-llm/out/v11/H4/smoke/tiny_base) 직전 torch·cuda·numpy·random 시드 42 | 헤드 가중치 합 0.4095473411 | 토크나이저 DebertaV2Tokenizer pad 0
+DeBERTa: /home/linux/jw/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[   0.1분] [R5-C] 시작 모델: build_deberta(/home/linux/jw/name-that-llm/out/v11/H4/smoke/tiny_base) 직전 torch·cuda·numpy·random 시드 42 | 헤드 가중치 합 0.4095473411 | 토크나이저 DebertaV2Tokenizer pad 0
+[   0.1분] R5 사전 점검: 시작 모델 두 번 (군 순서 ['H49', 'C']) train 검증 64행 손실 2.890742 / 2.890742, BA 0.05556 / 0.05556 | 가중치 최대 절대 차이 0.0 -> 맞음
+[   0.1분] ===== 군 H49: N 48 | 파일 태그 v14h49_H49 =====
+DeBERTa: /home/linux/jw/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[   0.1분] [H49] 시작 모델: build_deberta(/home/linux/jw/name-that-llm/out/v11/H4/smoke/tiny_base) 직전 torch·cuda·numpy·random 시드 42 | 헤드 가중치 합 0.4095473411 | 토크나이저 DebertaV2Tokenizer pad 0
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 0.333 / 최대 2.000 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 48행 | 라벨별 최소 0 / 최대 24
+[H49-stage1] 행 48개 | 스텝 3 (epoch 1, 실효 배치 16) | warmup 1 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 42(+epoch)
+[H49-stage1] val 0/3: loss 2.8907, BA 0.0556 (train loss 0.000) | 0.0분
+[   0.1분] [H49-stage1] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 3/3 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[H49-stage1] 1/3 loss 3.323 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage1] val 1/3: loss 2.8907, BA 0.0556 (train loss 3.323) | 0.0분
+[H49-stage1] 2/3 loss 3.299 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage1] val 2/3: loss 2.8906, BA 0.0556 (train loss 3.299) | 0.0분
+[H49-stage1] 3/3 loss 3.247 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage1] val 3/3: loss 2.8905, BA 0.0556 (train loss 3.247) | 0.0분
+[H49-stage1] 완료: 3스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.0분
+[   0.1분] [H49-stage1] 끝: 이번 실행 0.0분 | GPU 최대 NoneGiB | 곡선 마지막 {'step': 3, 'n_steps': 3, 'train_loss': 3.24719, 'val_loss': 2.89052, 'val_ba': 0.05556, 'minutes': 0.01, 'skipped': 0, 'overflow': 0} | 저장 ntl_deb_v14h49_H49_stage1.pt (md5 7a29c1789ace63c9de85dbb99cf4430b) -> load_deb (fp16 반올림) | 체크포인트 지움
+[   0.1분] [S1_H49] fold 0 단독 BA 0.0481 | NaN/inf 행 0 | 예측 0.3초
+[H49-stage1b] 행 48개 | 스텝 3 (epoch 1, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[H49-stage1b] val 0/3: loss 2.8905, BA 0.0556 (train loss 0.000) | 0.0분
+[   0.1분] [H49-stage1b] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 3/3 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[H49-stage1b] 1/3 loss 3.328 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage1b] val 1/3: loss 2.8905, BA 0.0556 (train loss 3.328) | 0.0분
+[H49-stage1b] 2/3 loss 3.284 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage1b] val 2/3: loss 2.8904, BA 0.0556 (train loss 3.284) | 0.0분
+[H49-stage1b] 3/3 loss 3.252 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage1b] val 3/3: loss 2.8904, BA 0.0556 (train loss 3.252) | 0.0분
+[H49-stage1b] 완료: 3스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.0분
+[   0.1분] [H49-stage1b] 끝: 이번 실행 0.0분 | GPU 최대 NoneGiB | 곡선 마지막 {'step': 3, 'n_steps': 3, 'train_loss': 3.25245, 'val_loss': 2.89042, 'val_ba': 0.05556, 'minutes': 0.01, 'skipped': 0, 'overflow': 0} | 저장 ntl_deb_v14h49_H49_stage1b.pt (md5 3db9323829deabdaafd988dadae3e86c) -> load_deb (fp16 반올림) | 체크포인트 지움
+[   0.1분] [S1b_H49] fold 0 단독 BA 0.0500 | NaN/inf 행 0 | 예측 0.3초
+[H49-stage2-fold0-s42] 행 64개 | 스텝 8 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[H49-stage2-fold0-s42] val 0/8: loss 2.8972, BA 0.0500 (train loss 0.000) | 0.0분
+[   0.1분] [H49-stage2-fold0-s42] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 3/3 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[H49-stage2-fold0-s42] 1/8 loss 2.886 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s42] val 1/8: loss 2.8972, BA 0.0500 (train loss 2.886) | 0.0분
+[H49-stage2-fold0-s42] 2/8 loss 2.885 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s42] val 2/8: loss 2.8971, BA 0.0500 (train loss 2.885) | 0.0분
+[H49-stage2-fold0-s42] 3/8 loss 2.885 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s42] val 3/8: loss 2.8971, BA 0.0500 (train loss 2.885) | 0.0분
+[H49-stage2-fold0-s42] 4/8 loss 2.885 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s42] val 4/8: loss 2.8971, BA 0.0500 (train loss 2.885) | 0.0분
+[H49-stage2-fold0-s42] 5/8 loss 2.886 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s42] val 5/8: loss 2.8971, BA 0.0500 (train loss 2.886) | 0.0분
+[H49-stage2-fold0-s42] 6/8 loss 2.886 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s42] val 6/8: loss 2.8971, BA 0.0500 (train loss 2.886) | 0.0분
+[H49-stage2-fold0-s42] 7/8 loss 2.885 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s42] val 7/8: loss 2.8970, BA 0.0500 (train loss 2.885) | 0.1분
+[H49-stage2-fold0-s42] 8/8 loss 2.886 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s42] val 8/8: loss 2.8970, BA 0.0500 (train loss 2.886) | 0.1분
+[H49-stage2-fold0-s42] 완료: 8스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.1분
+[   0.2분] [H49_42] fold 0 단독 BA 0.0500 | NaN/inf 행 0 | 예측 0.3초
+[   0.2분] [H49-stage2-fold0-s42] Stage 2 0.1분 | GPU 최대 NoneGiB | 곡선 마지막 {'step': 8, 'n_steps': 8, 'train_loss': 2.88572, 'val_loss': 2.89705, 'val_ba': 0.05, 'minutes': 0.06, 'skipped': 0, 'overflow': 0}
+[H49-stage2-fold0-s1042] 행 64개 | 스텝 8 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 1042(+epoch)
+[H49-stage2-fold0-s1042] val 0/8: loss 2.8972, BA 0.0500 (train loss 0.000) | 0.0분
+[   0.2분] [H49-stage2-fold0-s1042] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 3/3 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[H49-stage2-fold0-s1042] 1/8 loss 2.831 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s1042] val 1/8: loss 2.8971, BA 0.0500 (train loss 2.831) | 0.0분
+[H49-stage2-fold0-s1042] 2/8 loss 2.833 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s1042] val 2/8: loss 2.8971, BA 0.0500 (train loss 2.833) | 0.0분
+[H49-stage2-fold0-s1042] 3/8 loss 2.835 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s1042] val 3/8: loss 2.8971, BA 0.0500 (train loss 2.835) | 0.0분
+[H49-stage2-fold0-s1042] 4/8 loss 2.837 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s1042] val 4/8: loss 2.8971, BA 0.0500 (train loss 2.837) | 0.0분
+[H49-stage2-fold0-s1042] 5/8 loss 2.839 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s1042] val 5/8: loss 2.8970, BA 0.0519 (train loss 2.839) | 0.0분
+[H49-stage2-fold0-s1042] 6/8 loss 2.841 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s1042] val 6/8: loss 2.8970, BA 0.0519 (train loss 2.841) | 0.0분
+[H49-stage2-fold0-s1042] 7/8 loss 2.842 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s1042] val 7/8: loss 2.8970, BA 0.0519 (train loss 2.842) | 0.1분
+[H49-stage2-fold0-s1042] 8/8 loss 2.845 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[H49-stage2-fold0-s1042] val 8/8: loss 2.8970, BA 0.0519 (train loss 2.845) | 0.1분
+[H49-stage2-fold0-s1042] 완료: 8스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.1분
+[   0.2분] [H49_1042] fold 0 단독 BA 0.0519 | NaN/inf 행 0 | 예측 0.3초
+[   0.2분] [H49-stage2-fold0-s1042] Stage 2 0.1분 | GPU 최대 NoneGiB | 곡선 마지막 {'step': 8, 'n_steps': 8, 'train_loss': 2.84487, 'val_loss': 2.89702, 'val_ba': 0.05185, 'minutes': 0.06, 'skipped': 0, 'overflow': 0}
+[   0.2분] 저장: /home/linux/jw/name-that-llm/out/v14/H49/selftest_tiny/h49_fold0_logits.npz (md5 cd94bd6f9ba0906428211b14b46aaba6), /home/linux/jw/name-that-llm/out/v14/H49/selftest_tiny/h49_gpu.json | 키 ['H49_1042', 'H49_42', 'S1_H49', 'S1b_H49', 'ids', 'rows', 'y']
+[selftest] (c) 1회(H49만) 로짓 키: ['H49_1042', 'H49_42', 'S1_H49', 'S1b_H49'] | 14초 -> 맞음
+[selftest] (b) R5 사전 점검: {'val': [[2.8907416942097486, 0.05555555555555555], [2.8907416942097486, 0.05555555555555555]], 'state_maxdiff': 0.0, 'ok': True} -> 맞음
+[selftest] (c) Stage 1·1b 가중치 저장, 체크포인트 없음: ['deb_curve_v14h49_H49.csv', 'h49_fold0_logits.npz', 'h49_gpu.json', 'ntl_deb_v14h49_H49_stage1.pt', 'ntl_deb_v14h49_H49_stage1b.pt'] -> 맞음
+[selftest] (c) grad ckpt 확인 기록 (학습 모드에서 켬): [3, 3, 3, 3] -> 맞음
+h49_gpu.py CFG 덮어쓰기: {'deb_grad_ckpt': True, 'deb_stage1_ckpt_min': 30, 'deb_stage1_budget_h': 14.0, 'deb_stage2_budget_h': 2.0, 'deb_val_points': [10, 10], 'deb_file_tag': 'v14h49_H49'}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/linux/jw/name-that-llm/analysis_v4/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+[   0.2분] 이어 하기: h49_fold0_logits.npz에 있는 로짓 ['H49_1042', 'H49_42', 'S1_H49', 'S1b_H49']
+[   0.2분] 장치: cpu | torch 2.15.0+cu132 | transformers 5.24.1 | deb_amp auto (치환: float16 고정) | grad ckpt True | stage1 ckpt 30 분 | stage1 budget 14.0 | stage2 budget 2.0 | val points [10, 10] | 배치 8 × 누적 2 | CPU 스레드 4 | PYTORCH_CUDA_ALLOC_CONF None
+[   0.2분] fold 0 = oof_v4 fold 0 = V11 OOF fold 0: 540행 (학습 2159행) | V11 fold 0 단독 BA 0.6019
+[   0.2분] 군 라벨별 행 수: H49 [0, 0, 0, 0, 0, 0, 0, 0, 24, 5, 5, 5, 5, 4, 0, 0, 0, 0] | C [0, 0, 0, 0, 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 24, 0, 0]
+[   0.3분] R5 사전 점검: 이미 함 {'val': [[2.8907416942097486, 0.05555555555555555], [2.8907416942097486, 0.05555555555555555]], 'state_maxdiff': 0.0, 'ok': True}
+[   0.3분] ===== 군 H49: N 48 | 파일 태그 v14h49_H49 =====
+[   0.3분] [H49] 모두 끝남 (Stage 1b 가중치와 로짓 ['S1_H49', 'S1b_H49', 'H49_42', 'H49_1042']) -> 건너뜀
+[   0.3분] ===== 군 C: N 48 | 파일 태그 v14h49_C =====
+DeBERTa: /home/linux/jw/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[   0.3분] [C] 시작 모델: build_deberta(/home/linux/jw/name-that-llm/out/v11/H4/smoke/tiny_base) 직전 torch·cuda·numpy·random 시드 42 | 헤드 가중치 합 0.4095473411 | 토크나이저 DebertaV2Tokenizer pad 0
+DeBERTa Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.000 / 평균 1.000
+DeBERTa Stage 1 데이터 (full): 48행 | 라벨별 최소 0 / 최대 24
+[C-stage1] 행 48개 | 스텝 3 (epoch 1, 실효 배치 16) | warmup 1 | 최대 lr 본체 2e-05 / 헤드 0.0004 | 배치 seed 42(+epoch)
+[C-stage1] val 0/3: loss 2.8907, BA 0.0556 (train loss 0.000) | 0.0분
+[   0.3분] [C-stage1] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 3/3 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[C-stage1] 1/3 loss 2.897 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage1] val 1/3: loss 2.8908, BA 0.0556 (train loss 2.897) | 0.0분
+[C-stage1] 2/3 loss 2.896 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage1] val 2/3: loss 2.8909, BA 0.0556 (train loss 2.896) | 0.0분
+[C-stage1] 3/3 loss 2.896 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage1] val 3/3: loss 2.8909, BA 0.0556 (train loss 2.896) | 0.0분
+[C-stage1] 완료: 3스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.0분
+[   0.3분] [C-stage1] 끝: 이번 실행 0.0분 | GPU 최대 NoneGiB | 곡선 마지막 {'step': 3, 'n_steps': 3, 'train_loss': 2.89645, 'val_loss': 2.8909, 'val_ba': 0.05556, 'minutes': 0.01, 'skipped': 0, 'overflow': 0} | 저장 ntl_deb_v14h49_C_stage1.pt (md5 3b78c539504418ab73eb1f8f9efdd552) -> load_deb (fp16 반올림) | 체크포인트 지움
+[   0.3분] [S1_C] fold 0 단독 BA 0.0481 | NaN/inf 행 0 | 예측 0.3초
+[C-stage1b] 행 48개 | 스텝 3 (epoch 1, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 43(+epoch)
+[C-stage1b] val 0/3: loss 2.8909, BA 0.0556 (train loss 0.000) | 0.0분
+[   0.3분] [C-stage1b] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 3/3 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[C-stage1b] 1/3 loss 2.881 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage1b] val 1/3: loss 2.8909, BA 0.0556 (train loss 2.881) | 0.0분
+[C-stage1b] 2/3 loss 2.881 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage1b] val 2/3: loss 2.8910, BA 0.0556 (train loss 2.881) | 0.0분
+[C-stage1b] 3/3 loss 2.880 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage1b] val 3/3: loss 2.8910, BA 0.0556 (train loss 2.880) | 0.0분
+[C-stage1b] 완료: 3스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.0분
+[   0.3분] [C-stage1b] 끝: 이번 실행 0.0분 | GPU 최대 NoneGiB | 곡선 마지막 {'step': 3, 'n_steps': 3, 'train_loss': 2.88039, 'val_loss': 2.89099, 'val_ba': 0.05556, 'minutes': 0.01, 'skipped': 0, 'overflow': 0} | 저장 ntl_deb_v14h49_C_stage1b.pt (md5 095095a2ef964331ef4d47dc837d43d0) -> load_deb (fp16 반올림) | 체크포인트 지움
+[   0.3분] [S1b_C] fold 0 단독 BA 0.0481 | NaN/inf 행 0 | 예측 0.3초
+[C-stage2-fold0-s42] 행 64개 | 스텝 8 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch)
+[C-stage2-fold0-s42] val 0/8: loss 2.8973, BA 0.0481 (train loss 0.000) | 0.0분
+[   0.3분] [C-stage2-fold0-s42] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 3/3 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[C-stage2-fold0-s42] 1/8 loss 2.889 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s42] val 1/8: loss 2.8972, BA 0.0481 (train loss 2.889) | 0.0분
+[C-stage2-fold0-s42] 2/8 loss 2.888 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s42] val 2/8: loss 2.8972, BA 0.0481 (train loss 2.888) | 0.0분
+[C-stage2-fold0-s42] 3/8 loss 2.888 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s42] val 3/8: loss 2.8972, BA 0.0481 (train loss 2.888) | 0.0분
+[C-stage2-fold0-s42] 4/8 loss 2.888 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s42] val 4/8: loss 2.8971, BA 0.0481 (train loss 2.888) | 0.0분
+[C-stage2-fold0-s42] 5/8 loss 2.889 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s42] val 5/8: loss 2.8971, BA 0.0481 (train loss 2.889) | 0.0분
+[C-stage2-fold0-s42] 6/8 loss 2.889 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s42] val 6/8: loss 2.8971, BA 0.0481 (train loss 2.889) | 0.0분
+[C-stage2-fold0-s42] 7/8 loss 2.888 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s42] val 7/8: loss 2.8971, BA 0.0481 (train loss 2.888) | 0.1분
+[C-stage2-fold0-s42] 8/8 loss 2.888 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s42] val 8/8: loss 2.8971, BA 0.0481 (train loss 2.888) | 0.1분
+[C-stage2-fold0-s42] 완료: 8스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.1분
+[   0.4분] [C_42] fold 0 단독 BA 0.0481 | NaN/inf 행 0 | 예측 0.3초
+[   0.4분] [C-stage2-fold0-s42] Stage 2 0.1분 | GPU 최대 NoneGiB | 곡선 마지막 {'step': 8, 'n_steps': 8, 'train_loss': 2.88821, 'val_loss': 2.8971, 'val_ba': 0.04815, 'minutes': 0.06, 'skipped': 0, 'overflow': 0}
+[C-stage2-fold0-s1042] 행 64개 | 스텝 8 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 1042(+epoch)
+[C-stage2-fold0-s1042] val 0/8: loss 2.8973, BA 0.0481 (train loss 0.000) | 0.0분
+[   0.4분] [C-stage2-fold0-s1042] grad ckpt 확인 (학습 모드 첫 forward): model.training True | is_gradient_checkpointing True | gradient_checkpointing 켠 모듈 3/3 (['DebertaV2Encoder', 'DebertaV2Layer']), 모두 training True -> 켬
+[C-stage2-fold0-s1042] 1/8 loss 2.833 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s1042] val 1/8: loss 2.8972, BA 0.0481 (train loss 2.833) | 0.0분
+[C-stage2-fold0-s1042] 2/8 loss 2.835 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s1042] val 2/8: loss 2.8972, BA 0.0481 (train loss 2.835) | 0.0분
+[C-stage2-fold0-s1042] 3/8 loss 2.838 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s1042] val 3/8: loss 2.8971, BA 0.0481 (train loss 2.838) | 0.0분
+[C-stage2-fold0-s1042] 4/8 loss 2.839 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s1042] val 4/8: loss 2.8971, BA 0.0481 (train loss 2.839) | 0.0분
+[C-stage2-fold0-s1042] 5/8 loss 2.841 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s1042] val 5/8: loss 2.8971, BA 0.0519 (train loss 2.841) | 0.0분
+[C-stage2-fold0-s1042] 6/8 loss 2.843 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s1042] val 6/8: loss 2.8971, BA 0.0519 (train loss 2.843) | 0.0분
+[C-stage2-fold0-s1042] 7/8 loss 2.844 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s1042] val 7/8: loss 2.8971, BA 0.0519 (train loss 2.844) | 0.0분
+[C-stage2-fold0-s1042] 8/8 loss 2.847 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[C-stage2-fold0-s1042] val 8/8: loss 2.8971, BA 0.0519 (train loss 2.847) | 0.1분
+[C-stage2-fold0-s1042] 완료: 8스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.1분
+[   0.4분] [C_1042] fold 0 단독 BA 0.0519 | NaN/inf 행 0 | 예측 0.3초
+[   0.4분] [C-stage2-fold0-s1042] Stage 2 0.1분 | GPU 최대 NoneGiB | 곡선 마지막 {'step': 8, 'n_steps': 8, 'train_loss': 2.84687, 'val_loss': 2.89708, 'val_ba': 0.05185, 'minutes': 0.06, 'skipped': 0, 'overflow': 0}
+[   0.4분] R5 두 군 Stage 1 0스텝 검증: H49 손실 2.89074 BA 0.05556 | C 손실 2.89074 BA 0.05556 | 차이 0.00e+00 / 0.00e+00 (≤ 1e-4) -> 맞음
+[   0.4분] 저장: /home/linux/jw/name-that-llm/out/v14/H49/selftest_tiny/h49_fold0_logits.npz (md5 97b2e42610cf7e451f3df81cda44b8ea), /home/linux/jw/name-that-llm/out/v14/H49/selftest_tiny/h49_gpu.json | 키 ['C_1042', 'C_42', 'H49_1042', 'H49_42', 'S1_C', 'S1_H49', 'S1b_C', 'S1b_H49', 'ids', 'rows', 'y']
+[selftest] (c) 2회(H49 건너뜀 + C) 로짓 키: ['C_1042', 'C_42', 'H49_1042', 'H49_42', 'S1_C', 'S1_H49', 'S1b_C', 'S1b_H49'] | 11초 -> 맞음
+[selftest] (c) 2회에서 H49 로짓 그대로:  -> 맞음
+[selftest] (b) R5 두 군 Stage 1 0스텝 검증 같음: d_loss 0.0 d_ba 0.0 -> 맞음
+[selftest] (c) 두 군 로짓이 다름 (데이터가 다르면 학습 결과가 다름):  -> 맞음
+h49_gpu.py CFG 덮어쓰기: {'deb_grad_ckpt': True, 'deb_stage1_ckpt_min': 30, 'deb_stage1_budget_h': 14.0, 'deb_stage2_budget_h': 2.0, 'deb_val_points': [10, 10], 'deb_file_tag': 'v14h49_H49'}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/linux/jw/name-that-llm/analysis_v4/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+[   0.4분] 이어 하기: h49_fold0_logits.npz에 있는 로짓 ['C_1042', 'C_42', 'H49_1042', 'H49_42', 'S1_C', 'S1_H49', 'S1b_C', 'S1b_H49']
+[   0.4분] 장치: cpu | torch 2.15.0+cu132 | transformers 5.24.1 | deb_amp auto (치환: float16 고정) | grad ckpt True | stage1 ckpt 30 분 | stage1 budget 14.0 | stage2 budget 2.0 | val points [10, 10] | 배치 8 × 누적 2 | CPU 스레드 4 | PYTORCH_CUDA_ALLOC_CONF None
+[   0.4분] fold 0 = oof_v4 fold 0 = V11 OOF fold 0: 540행 (학습 2159행) | V11 fold 0 단독 BA 0.6019
+[   0.4분] 군 라벨별 행 수: H49 [0, 0, 0, 0, 0, 0, 0, 0, 24, 5, 5, 5, 5, 4, 0, 0, 0, 0] | C [0, 0, 0, 0, 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 24, 0, 0]
+[   0.4분] R5 사전 점검: 이미 함 {'val': [[2.8907416942097486, 0.05555555555555555], [2.8907416942097486, 0.05555555555555555]], 'state_maxdiff': 0.0, 'ok': True}
+[   0.4분] ===== 군 H49: N 48 | 파일 태그 v14h49_H49 =====
+[   0.4분] [H49] 모두 끝남 (Stage 1b 가중치와 로짓 ['S1_H49', 'S1b_H49', 'H49_42', 'H49_1042']) -> 건너뜀
+[   0.4분] ===== 군 C: N 48 | 파일 태그 v14h49_C =====
+[   0.4분] [C] 모두 끝남 (Stage 1b 가중치와 로짓 ['S1_C', 'S1b_C', 'C_42', 'C_1042']) -> 건너뜀
+[   0.4분] R5 두 군 Stage 1 0스텝 검증: H49 손실 2.89074 BA 0.05556 | C 손실 2.89074 BA 0.05556 | 차이 0.00e+00 / 0.00e+00 (≤ 1e-4) -> 맞음
+[   0.4분] 저장: /home/linux/jw/name-that-llm/out/v14/H49/selftest_tiny/h49_fold0_logits.npz (md5 97b2e42610cf7e451f3df81cda44b8ea), /home/linux/jw/name-that-llm/out/v14/H49/selftest_tiny/h49_gpu.json | 키 ['C_1042', 'C_42', 'H49_1042', 'H49_42', 'S1_C', 'S1_H49', 'S1b_C', 'S1b_H49', 'ids', 'rows', 'y']
+[selftest] (c) 3회 모두 건너뜀, npz 로짓 같음: npz md5 97b2e42610cf7e451f3df81cda44b8ea -> 97b2e42610cf7e451f3df81cda44b8ea -> 맞음
+[selftest] (c) 로짓 NaN/inf 없음:  -> 맞음
+[selftest]   eval: P0 입력 줄: P0-1 참 (B1 Δ̄ +0.0000) | P0-2 거짓 (B2 Δ̄ +0.0000) | P0-3 거짓 (고침 0 / 망침 0) | P0-4 참 (Δ̄_f0 +0.0000) | 넷 다 참: 거짓 | R1 틀림 (이 PC 값; P0-2~4 판정은 서버 값)
+[selftest]   eval: [  0.1분] R6 모든 H49 = C -> B1 Δ 0 참 | B2 Δ 정확히 0 참 | 고침 = 망침 = 0 참 | B4 G2 근사 Δ 0 (fold 0·전체 행) 참 | B5 Δ 0 참 | B8 불일치 0 참 | 되돌림 참 -> 맞음
+[selftest]   eval: [  0.1분] ### H49 P0 selftest 끝 (R4 틀림: 이 PC BLAS 차이일 수 있음, 서버 값으로 판단)
+[selftest] (d) 평가 R6 (tiny 로짓): 종료 코드 0 -> 맞음
+[selftest]   eval: P0 입력 줄: P0-1 참 (B1 Δ̄ +0.0000) | P0-2 거짓 (B2 Δ̄ +0.0000) | P0-3 거짓 (고침 0 / 망침 0) | P0-4 참 (Δ̄_f0 +0.0000) | 넷 다 참: 거짓 | R1 틀림 (이 PC 값; P0-2~4 판정은 서버 값)
+[selftest]   eval: [  0.1분] R6 모든 H49 = C -> B1 Δ 0 참 | B2 Δ 정확히 0 참 | 고침 = 망침 = 0 참 | B4 G2 근사 Δ 0 (fold 0·전체 행) 참 | B5 Δ 0 참 | B8 불일치 0 참 | 되돌림 참 -> 맞음
+[selftest]   eval: [  0.1분] ### H49 P0 selftest 끝 (R4 틀림: 이 PC BLAS 차이일 수 있음, 서버 값으로 판단)
+[selftest] (d) 평가 R6 (기본 폴더(로짓 없으면 V11)): 종료 코드 0 -> 맞음
+[selftest] 결과: 15/15 맞음
+### H49 selftest_cpu 끝 (모두 맞음)

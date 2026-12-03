@@ -1,0 +1,67 @@
+[   0.0분] == A1 메타데이터·라이선스·크기 ==
+[   0.0분]   data/nlm-matched-clean/nlm_pool_v5.parquet: 54,745,036B md5 caa4624d3a12868225cb2ac41af84881
+[   0.0분]   data/nlm-matched-clean/nlm_pool_v2.parquet: 17,484,290B md5 f56801049fac14e590a29aa752fd7642
+[   0.0분]   data/nlm-matched-clean/nlm_matched_clean.parquet: 11,146,946B md5 92821d1343cb8aed64617462ea0dc678
+[   0.0분]   data/nlm-matched-clean/dataset-metadata.json: 2,724B md5 7cc3bd01c44b1dab0a5e059bbaf9d2d1
+[   0.0분]   data/open-pool/ntl_open_pool.parquet: 115,325,974B md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8
+[   0.0분]   data/open-pool-v13/ntl_open_pool.parquet: 122,298,391B md5 615a92a87496c02d99aa6f468f06b547
+[   0.0분]   data/open-pool-v13/dataset-metadata.json: 46,959B md5 706ac84910e053939ba384113398809e
+[   0.0분]   nlm-matched-clean 메타데이터: title nlm-matched-clean | licenses [{'name': 'MIT'}] | 설명 중 라이선스 언급 줄 1개: ['Upstream licences apply to their rows (`src` column).']
+[   0.0분]   open-pool-v13 메타데이터: title Name That LLM Open Pool: 245k Route-Checked Texts | licenses [{'name': 'CC-BY-SA-4.0'}] | 설명 중 라이선스 언급 줄 6개: ['| License | **CC BY-SA 4.0** |', '| the same plus licence/provenance filters and 8.6k new passages | 0.492 | +0.000 | 2 |', 'v9 and v10 use the licence and provenance filters (no loss) and keep the Kaggle Benchmarks proxy rows, flagged in', '| Licence or provenance risk (licence-excluded source re-uploaded as CC0, unverifiable origin) | 4,289 |', '| `sources.csv` | passages credited to each source dataset, with its licence |', '| `source_license` | licence of `source_dataset` |']
+[   0.1분] 우리 풀: 원본 231,036행 -> 18라벨·train norm 제외 231,036행 -> 프롬프트 id 제외 86행 -> Stage 1 230,950행
+[   0.3분] == A2 라벨 대응·라벨별 행 수 ==
+[   0.3분]   라벨 이름이 train 18라벨 안인가: {'ours_stage1': True, 'v5': True, 'v2': True, 'matched_clean': True, 'H49': True, 'C': True}
+[   0.3분]   라벨 | ours_stage1 | v5 | v2 | matched_clean | H49 | C
+[   0.3분]   gpt-5.5                  | 14,315 | 7,958 | 2,456 | 1,261 | 7,928 | 7,411
+[   0.3분]   gpt-5.6-luna             | 18,874 | 11,022 | 2,595 | 1,475 | 10,923 | 9,739
+[   0.3분]   gpt-5.6-sol              | 14,720 | 9,032 | 2,591 | 1,382 | 8,977 | 7,631
+[   0.3분]   gpt-5.6-terra            | 15,697 | 9,318 | 2,690 | 1,478 | 9,250 | 8,083
+[   0.3분]   gpt-6-astra              | 11,841 | 6,644 | 2,173 | 1,003 | 6,628 | 6,151
+[   0.3분]   gemini-3.1-pro-preview   | 10,513 | 3,677 | 1,091 | 1,211 | 3,647 | 5,414
+[   0.3분]   gemini-3.6-flash         | 18,447 | 6,521 | 2,372 | 1,727 | 6,492 | 9,501
+[   0.3분]   gemini-3.7-flash         | 3,541 | 4,797 | 2,143 | 1,127 | 4,689 | 1,856
+[   0.3분]   gemini-3.8-flash         | 23,537 | 9,088 | 2,847 | 1,855 | 9,053 | 12,108
+[   0.3분]   claude-fable-5           | 12,764 | 6,716 | 1,608 | 1,627 | 6,706 | 6,527
+[   0.3분]   claude-opus-4-6          | 11,168 | 4,107 | 1,894 | 1,918 | 4,083 | 5,820
+[   0.3분]   claude-opus-4-8          | 12,158 | 4,677 | 1,916 | 1,924 | 4,655 | 6,255
+[   0.3분]   claude-opus-5            | 9,880 | 3,123 | 1,763 | 1,770 | 3,111 | 5,120
+[   0.3분]   claude-sonnet-5          | 13,218 | 5,026 | 1,902 | 1,927 | 4,995 | 6,793
+[   0.3분]   qwen3.8-max              | 4,566 | 4,093 | 1,371 | 663 | 4,080 | 2,336
+[   0.3분]   glm-5.3                  | 12,450 | 8,046 | 1,950 | 709 | 7,961 | 6,418
+[   0.3분]   glm-5.3-flash            | 12,745 | 9,466 | 1,984 | 713 | 9,376 | 6,588
+[   0.3분]   kimi-k3                  | 10,516 | 6,588 | 1,906 | 673 | 6,576 | 5,379
+[   0.3분] == A3 누수 ==
+[   0.3분]   train 정규화 텍스트 같음: {'v5': 0, 'v2': 0, 'matched_clean': 0} | v5 prompt_key = train prompt_id 0 (':' 마지막 부분 기준 4) | v5 중 86행과 norm 같음 5 (86행 = 86)
+[   0.5분]   v5_out_ours(5번 대상): 22,584행 | sim_train_prompt 50/90/99/99.9/최대 0.0843/0.1399/0.2285/0.2911/0.3608 | max_cos_train 0.0899/0.1318/0.1952/0.2511/0.3011 | ≥0.184 763, ≥0.3 1, 둘 중 하나 764 (3.38%)
+[   0.5분]   v5_in_ours: 97,310행 | sim_train_prompt 50/90/99/99.9/최대 0.0837/0.1428/0.2286/0.2684/0.3576 | max_cos_train 0.0895/0.1342/0.2011/0.2517/0.3107 | ≥0.184 3,488, ≥0.3 1, 둘 중 하나 3,489 (3.59%)
+[   0.5분]   ours_sample_20k: 20,000행 | sim_train_prompt 50/90/99/99.9/최대 0.0838/0.1566/0.3212/0.3796/0.4089 | max_cos_train 0.0897/0.1448/0.2622/0.2998/0.3133 | ≥0.184 1,327, ≥0.3 20, 둘 중 하나 1,327 (6.63%)
+[   0.5분] == A4 출처 ==
+[   0.5분]   v5_src_top30: {'drjcfmd/ntl-generated-v2': 13499, 'arxitekton/ntl-claude-gen-v1': 12377, 'willrice/name-that-llm-openrouter-harvest': 10625, 'trnhip/ntl-api-gen': 8224, 'maniceet/name-that-llm-openrouter-openai-generations': 7548, 'prvsiyan/prvsiyans-extended-name-that-llm-dataset': 6185, 'seyitkaangunes/ntl-extra-api-passages': 4924, 'lxdlxdlxd/ntl-synth-generations-v1': 4330, 'alperen5252525/ntl-vertex-gemini-proxy-gpt-generations': 3675, 'michaelsemenoff/ntl-pool-v3': 3506, 'arxitekton/ntl-claude-gen-v2': 3311, 'abhinavsaipodugu/ntl-proxy-gpt-gemini-passages': 2942, 'pardheev/ntl-proxy-extra-passages': 2731, 'lucasboesen/ntl-free-proxy-generations': 2691, 'ayhampar/ntl-ft-olmo-pair:pool_clean': 2653, 'aswathvanan/ntl-proxy-passages': 2583, 'kenandemirci/ntl-glm-gemini-generations': 2128, 'chosunghwan/ntl-gemini-new-prompts': 2007, 'zbigniewkirchner/ntl-extra-gpt-passages': 1926, 'ahmedberatozer/ntl-pool-v4': 1920, 'tadeuhayashida/ntl-claude-fable-5-generations': 1454, 'dedruck/ntl-proxy-gen': 1443, 'trnhip/ntl-proxy-gen': 1412, 'bingli283/ntl-gen-pilot-v1': 1375, 'dhruvtibarewal/nlm-matched-clean:pool_v2': 1249, 'own_gen': 1223, 'darragh1walsh/ntl-kaggle-ai-gen-run-1': 1135, 'illiadolenko/ntl-generated-corpus-v1': 1126, 'abdullah1afify/ntl-generations': 990, 'nishantdahal/ntl-two-stage-lora:pool_v1': 982}
+[   0.5분]   v5_out_ours_src_top30: {'maniceet/name-that-llm-openrouter-openai-generations': 7548, 'prvsiyan/prvsiyans-extended-name-that-llm-dataset': 5287, 'ayhampar/ntl-ft-olmo-pair:pool_clean': 1300, 'dhruvtibarewal/nlm-matched-clean:pool_v2': 1249, 'drjcfmd/ntl-generated-v2': 1246, 'own_gen': 1223, 'local/kaggle_harvest': 798, 'willrice/name-that-llm-openrouter-harvest': 765, 'michaelsemenoff/ntl-pool-v3': 710, 'chosunghwan/ntl-gemini-new-prompts': 569, 'abdelghanyrageh/ntl-extra-merged': 451, 'illiadolenko/ntl-generated-corpus-v1': 292, 'ahmedberatozer/ntl-pool-v4': 267, 'darragh1walsh/ntl-kaggle-ai-gen-run-1': 141, 'alperen5252525/ntl-vertex-gemini-proxy-gpt-generations': 119, 'pukkei37/ntl-pool-v2': 115, 'lxdlxdlxd/ntl-synth-generations-v1': 93, 'lucasboesen/ntl-free-proxy-generations': 89, 'seyitkaangunes/ntl-extra-api-passages': 50, 'sunny114514/ntl-mega-corpus': 50, 'local/evren_batch_pilot': 43, 'ziyuzhou1207/ntl-zz-proxy-generations': 31, 'zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations': 29, 'prvsiyan/ntl-public-in-style-pool-v1': 29, 'trnhip/ntl-api-gen': 18, 'bingli283/ntl-gen-pilot-v1': 18, 'arxitekton/ntl-claude-gen-v1': 11, 'pardheev/ntl-proxy-extra-passages': 10, 'kenandemirci/ntl-glm-gemini-generations': 9, 'arxitekton/ntl-claude-gen-v2': 5}
+[   0.5분]   v5_in_ours_source_dataset_top20: {'arxitekton/ntl-claude-gen-v1': 12366, 'drjcfmd/ntl-generated-v2': 12253, 'willrice/name-that-llm-openrouter-harvest': 12040, 'trnhip/ntl-api-gen': 8206, 'vbandaru/ntl-extra-passages-w05': 4350, 'lxdlxdlxd/ntl-synth-generations-v1': 4237, 'alperen5252525/ntl-vertex-gemini-proxy-gpt-generations': 3556, 'arxitekton/ntl-claude-gen-v2': 3306, 'abhinavsaipodugu/ntl-proxy-gpt-gemini-passages': 2940, 'michaelsemenoff/ntl-pool-v3': 2796, 'pardheev/ntl-proxy-extra-passages': 2721, 'aswathvanan/ntl-proxy-passages': 2579, 'michaelsemenoff/ntl-own-extra-v1': 2517, 'seyitkaangunes/ntl-extra-api-passages': 2307, 'kenandemirci/ntl-glm-gemini-generations': 2119, 'zbigniewkirchner/ntl-extra-gpt-passages': 1924, 'tadeuhayashida/ntl-claude-fable-5-generations': 1586, 'chosunghwan/ntl-gemini-new-prompts': 1438, 'dedruck/ntl-proxy-gen': 1414, 'trnhip/ntl-proxy-gen': 1411}
+[   0.5분]   H49_src_top30: {'drjcfmd/ntl-generated-v2': 13414, 'arxitekton/ntl-claude-gen-v1': 12377, 'willrice/name-that-llm-openrouter-harvest': 10610, 'trnhip/ntl-api-gen': 8223, 'maniceet/name-that-llm-openrouter-openai-generations': 7267, 'prvsiyan/prvsiyans-extended-name-that-llm-dataset': 6063, 'seyitkaangunes/ntl-extra-api-passages': 4924, 'lxdlxdlxd/ntl-synth-generations-v1': 4322, 'alperen5252525/ntl-vertex-gemini-proxy-gpt-generations': 3675, 'michaelsemenoff/ntl-pool-v3': 3488, 'arxitekton/ntl-claude-gen-v2': 3311, 'abhinavsaipodugu/ntl-proxy-gpt-gemini-passages': 2942, 'pardheev/ntl-proxy-extra-passages': 2728, 'lucasboesen/ntl-free-proxy-generations': 2690, 'ayhampar/ntl-ft-olmo-pair:pool_clean': 2598, 'aswathvanan/ntl-proxy-passages': 2583, 'kenandemirci/ntl-glm-gemini-generations': 2128, 'chosunghwan/ntl-gemini-new-prompts': 2004, 'zbigniewkirchner/ntl-extra-gpt-passages': 1926, 'ahmedberatozer/ntl-pool-v4': 1916, 'tadeuhayashida/ntl-claude-fable-5-generations': 1454, 'dedruck/ntl-proxy-gen': 1443, 'trnhip/ntl-proxy-gen': 1412, 'bingli283/ntl-gen-pilot-v1': 1370, 'dhruvtibarewal/nlm-matched-clean:pool_v2': 1215, 'own_gen': 1172, 'darragh1walsh/ntl-kaggle-ai-gen-run-1': 1129, 'illiadolenko/ntl-generated-corpus-v1': 1117, 'abdullah1afify/ntl-generations': 990, 'nishantdahal/ntl-two-stage-lora:pool_v1': 982}
+[   0.5분] == A5 교집합·차집합 ==
+[   0.6분]   v5_and_ours: 97310
+[   0.6분]   v5_minus_ours: 22589
+[   0.6분]   ours_minus_v5: 133640
+[   0.6분]   ours_minus_v5_by_label: {'gemini-3.8-flash': 15694, 'gemini-3.6-flash': 12710, 'gpt-5.6-luna': 9840, 'claude-sonnet-5': 8956, 'claude-opus-4-8': 8228, 'gpt-5.6-terra': 7955, 'claude-opus-4-6': 7796, 'gemini-3.1-pro-preview': 7513, 'gpt-5.6-sol': 7309, 'gpt-5.5': 7308, 'claude-opus-5': 7104, 'glm-5.3': 6712, 'glm-5.3-flash': 6507, 'claude-fable-5': 6477, 'gpt-6-astra': 5679, 'kimi-k3': 4700, 'gemini-3.7-flash': 2333, 'qwen3.8-max': 819}
+[   0.6분]   ours_minus_v5_source_top20: {'harshitkmr/ntl-google-gen-v1': 17798, 'kilupy/ntl-claude-family-passages': 14148, 'elliotthankinson/ntl-exact-gens-v3': 13359, 'abdullah1afify/ntl-generations': 13326, 'trnhip/ntl-api-gen': 8612, 'drjcfmd/ntl-generated-v2': 8147, 'darragh1walsh/ntl-kaggle-ai-gen-run-1': 6595, 'adurey/ntl-proxy-gen-20261031': 4742, 'elliotthankinson/ntl-tells-v4': 4393, 'davidpiln/ntl-vertex-gemini-gen': 4187, 'alessandrolair/ntl-kaggle-benchmarks-generated-passages': 3701, 'lucasboesen/ntl-free-proxy-generations': 3674, 'kilupy/ntl-18-model-corpus': 3359, 'parkjinsu1/ntl-kb-proxy-panels': 2908, 'yutoab/ntl-free-proxy-thin-labels': 2119, 'mathleteutd/ntl-12-model-proxy-passages': 2063, 'vidhikishorwaghela/ntl-own-proxy-generations': 2018, 'zeminglii/ntl-own-exact-route-generations': 2000, 'dhananjayk2609/ntl-panel-gap-passages-kaggle-benchmarks': 1942, 'aswathvanan/ntl-proxy-passages': 1675}
+[   0.6분]   ours_source_top20: {'drjcfmd/ntl-generated-v2': 20400, 'harshitkmr/ntl-google-gen-v1': 17798, 'trnhip/ntl-api-gen': 16818, 'abdullah1afify/ntl-generations': 14314, 'kilupy/ntl-claude-family-passages': 14148, 'elliotthankinson/ntl-exact-gens-v3': 13359, 'arxitekton/ntl-claude-gen-v1': 12463, 'willrice/name-that-llm-openrouter-harvest': 12083, 'darragh1walsh/ntl-kaggle-ai-gen-run-1': 7589, 'adurey/ntl-proxy-gen-20261031': 4742, 'elliotthankinson/ntl-tells-v4': 4393, 'vbandaru/ntl-extra-passages-w05': 4359, 'lxdlxdlxd/ntl-synth-generations-v1': 4348, 'aswathvanan/ntl-proxy-passages': 4254, 'davidpiln/ntl-vertex-gemini-gen': 4187, 'abhinavsaipodugu/ntl-proxy-gpt-gemini-passages': 3914, 'alessandrolair/ntl-kaggle-benchmarks-generated-passages': 3701, 'lucasboesen/ntl-free-proxy-generations': 3674, 'alperen5252525/ntl-vertex-gemini-proxy-gpt-generations': 3573, 'kilupy/ntl-18-model-corpus': 3359}
+[   0.6분]   v5_in_v18: 97315
+[   0.6분]   v5_minus_v18: 22584
+[   0.6분]   v18_minus_v5: 148271
+[   0.6분]   H49_in_ours: 97310
+[   0.6분]   H49_out_ours: 21820
+[   0.6분] == A6 플래그 ==
+[   0.6분]   ours_raw: {'flag_train_prompt_regen': 0, 'flag_near_train_prompt': 0, 'flag_kb_proxy': 87963, 'flag_kb_proxy_after_ruling': 21154}
+[   0.6분]   ours_stage1: {'flag_train_prompt_regen': 0, 'flag_near_train_prompt': 0, 'flag_kb_proxy': 87963, 'flag_kb_proxy_after_ruling': 21154}
+[   0.6분]   H49_flag_kb_proxy: {'rows_in_ours': 97310, 'flagged': 24068, 'frac_of_in_ours': 0.2473332648237591}
+[   0.6분]   C_flag_kb_proxy: {'rows': 119130, 'flagged': 45291, 'frac': 0.380181314530345}
+[   0.6분]   H49_flag_kb_proxy_after_ruling: {'rows_in_ours': 97310, 'flagged': 0, 'frac_of_in_ours': 0.0}
+[   0.6분]   C_flag_kb_proxy_after_ruling: {'rows': 119130, 'flagged': 10848, 'frac': 0.09106018635104508}
+[   0.6분] == A7 길이 (단어 수, v11 토크나이저 토큰 수 max_len 512) ==
+[   0.8분]   H49: 단어 50/90/99/최대 102/205/251/300 (평균 114.6) | 토큰 127/251/309/512 (평균 142.7) | 512 잘림 6
+[   0.9분]   C: 단어 50/90/99/최대 102/202/251/275 (평균 113.0) | 토큰 127/247/309/512 (평균 140.9) | 512 잘림 3
+[   0.9분]   train: 단어 50/90/99/최대 101/206/248/274 (평균 114.7) | 토큰 125/248/299/351 (평균 140.9) | 512 잘림 0
+[   0.9분] 저장 /home/linux/jw/name-that-llm/out/v14/H49/p00_audit.json
+== H49 AUDIT DONE ==
