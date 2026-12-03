@@ -1,0 +1,40 @@
+===== expq v14_h36_cands 시작 2026-12-03 16:31:32 =====
+### 2026-12-03 16:31:32 H36 cands 시작 (commit 390c353)
+### 2026-12-03 16:31:32 h36_cands.py -> analysis_v14/H36_oof_swap/logs/h36_cands.log
+== 3. 집합
+  M (판정, 28개): L_8B, L_V4, L_S43, L_S44, L_H12, L_GEM, L_GEMs, D_V10, D_V7, D_H11, D_H5, D_H9, D_KNN, D_S1H, N_H3A1, N_H3B0, N_H3B1, N_H9B0, N_H9B1, N_K0, N_K1, N_KH0, N_Y0, N_Y1, N_YQ0, N_SRC, N_CENT, N_CLM
+  R (참고, 32개 = M + D_H11c0, D_H4c0, D_H5c0, D_H9r): L_8B, L_V4, L_S43, L_S44, L_H12, L_GEM, L_GEMs, D_V10, D_V7, D_H11, D_H11c0, D_H4c0, D_H5, D_H5c0, D_H9, D_H9r, D_KNN, D_S1H, N_H3A1, N_H3B0, N_H3B1, N_H9B0, N_H9B1, N_K0, N_K1, N_KH0, N_Y0, N_Y1, N_YQ0, N_SRC, N_CENT, N_CLM
+  뺀 후보·R만인 후보와 이유:
+    D_H11c0: test 경로 없음 (full·fold 가중치 없음) → R만
+    D_H4c0: test 경로 없음 (full·fold 가중치 없음) → R만
+    D_H5c0: test 경로 없음 (full·fold 가중치 없음) → R만
+    D_H9r: test 경로 없음 (full·fold 가중치 없음) → R만
+    N_MIL: A1 거짓 (모양 (2699, 18) float64, 유한 True, 0 행 2159, rows 키 540행 (fold별 [540, 0, 0, 0, 0]), done [0])
+  R4 (M0 = 기록 ±0.0005, 기록 있는 R 후보): 모두 맞음
+  저장: out/v14/H36/cands.json
+
+### H36 후보 점검 끝 [1초]
+### H36 평가 끝 (run_h36.sh cands, 2026-12-03 16:31:35)
+	Command being timed: "bash -c bash analysis_v14/H36_oof_swap/run_h36.sh cands"
+	User time (seconds): 2.27
+	System time (seconds): 0.33
+	Percent of CPU this job got: 90%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.88
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 187528
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 79451
+	Voluntary context switches: 58
+	Involuntary context switches: 300
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 240
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

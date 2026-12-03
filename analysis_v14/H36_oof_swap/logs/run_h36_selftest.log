@@ -1,0 +1,35 @@
+===== expq v14_h36_selftest 시작 2026-12-03 16:32:33 =====
+### 2026-12-03 16:32:33 H36 selftest 시작 (commit 390c353)
+### 2026-12-03 16:32:33 h36_eval.py --selftest -> analysis_v14/H36_oof_swap/logs/h36_eval_selftest.log
+### 2026-12-03 16:45:27 h36_eval.py --plant -> analysis_v14/H36_oof_swap/logs/h36_eval_plant.log
+--- 재현 점검
+analysis_v14/H36_oof_swap/logs/h36_eval_selftest.log:== 4b. 재현 점검 R3: V11 (시나리오, seed)별 BA vs out/v12/H3/sim_runs.csv ba_BASE: 302개, 최대 절대 차이 0, 없는 표본 0 -> 맞음
+analysis_v14/H36_oof_swap/logs/h36_eval_selftest.log:== R6 selftest: 안쪽 Δ̄·SK Δ 모두 0 True, a*_k 모두 BASE True, 이어 붙인 점수 = BASE_N·V11 True, SK Δ·fold·구간 0 True, G2 (시나리오, seed)별 Δ·bootstrap 0 True, 바뀐 지문 0·a_full BASE True -> 맞음
+analysis_v14/H36_oof_swap/logs/h36_eval_selftest.log:  재현 점검: R1 맞음, R2 맞음, R3 맞음, R4 맞음, R5 맞음 (+0.0000), R6 맞음 (R7은 plant 로그)
+analysis_v14/H36_oof_swap/logs/h36_eval_plant.log:  R8 -> 맞음
+analysis_v14/H36_oof_swap/logs/h36_eval_plant.log:== R7 plant: a*_k(NEST) = ['PLANT', 'PLANT', 'PLANT', 'PLANT', 'PLANT'] (모두 PLANT True), NEST SK Δ − BASE_N +0.3250 (> +0.05 True) -> 맞음
+analysis_v14/H36_oof_swap/logs/h36_eval_plant.log:  재현 점검 (plant): R7 맞음, R8 맞음, R1 맞음, R4 맞음, R5 맞음 | R2 맞음 (참고, plant 집합)
+### H36 평가 끝 (run_h36.sh selftest, 2026-12-03 17:00:29)
+	Command being timed: "bash -c bash analysis_v14/H36_oof_swap/run_h36.sh selftest"
+	User time (seconds): 1660.42
+	System time (seconds): 12.42
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 27:56.26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 767988
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1733692
+	Voluntary context switches: 141
+	Involuntary context switches: 32706
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1312
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

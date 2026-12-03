@@ -1,0 +1,266 @@
+== 0. 기준 자리 로짓: lora = analysis_v10/oof_v10.npz lora_logits, deb = out/v11/H4/ntl_deb_v11h4_oof.npz oof, ng = oof_v10.npz ng_logits
+   y·fold·prompt_id = analysis_v4/oof_v4.npz, ids = analysis_v10/oof_v10.npz ids (2699행, 18라벨)
+   v11 단독 BA(M0): lora 0.6072, deb 0.5972, ng 0.5016
+
+== 1. 후보 점검 표 (A1 ~ A6, design 2.1; M0 = 그 로짓 argmax BA, R4 허용 ±0.0005)
+| 이름 | 자리 | 파일 (키) | A1 | A2 | A3 | A4 | A5 | A6 (최대 절대 차이) | M0 | 기록 M0 (출처) | R4 | 1순위 불일치 vs 그 자리 v11 | 집합 |
+|---|---|---|:-:|:-:|:-:|:-:|:-:|---|---:|---|:-:|---:|---|
+| L_8B | lora | `out/v12/H6/stage2/ntl_lora_v12h6_8b_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (7.6) | 0.5834 | 0.5834 (v14-H25 result.md 2장 R4) | 맞음 | 0.3231 | M |
+| L_V4 | lora | `analysis_v4/oof_v4.npz` (lora_oof) | 참 | 참 | 참 | 참 | 참 | 참 (6.74) | 0.5631 | 0.5631 (v14-H25 result.md 2장 R4) | 맞음 | 0.3020 | M |
+| L_S43 | lora | `out/v12/H4/s43/ntl_lora_v12h4_s43_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (0.838) | 0.6001 | 0.6001 (v14-H12 result.md 6장 S43) | 맞음 | 0.0711 | M |
+| L_S44 | lora | `out/v12/H4/s44/ntl_lora_v12h4_s44_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (0.889) | 0.6042 | 0.6042 (v14-H12 result.md 6장 S44) | 맞음 | 0.0641 | M |
+| L_H12 | lora | `out/v14/H12/H12/ntl_lora_v14h12_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (2.94) | 0.5990 | 0.5990 (v14-H12 result.md 6장 H12) | 맞음 | 0.1604 | M |
+| L_GEM | lora | `out/v14/H6/ntl_lora_v14h6_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (8.08) | 0.4890 | 0.4890 (v14-H6 result.md 12.1 H6) | 맞음 | 0.4098 | M |
+| L_GEMs | lora | `out/v14/H6/h6s/ntl_lora_v14h6s_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (8.29) | 0.4882 | 0.4882 (v14-H6 result.md 12.1 H6s) | 맞음 | 0.4079 | M |
+| D_V10 | deb | `analysis_v10/ntl_deb_v10_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (2.83) | 0.5765 | 0.5765 (v11-H11 result.md BASE M0) | 맞음 | 0.1619 | M |
+| D_V7 | deb | `out/v7/dataset/ntl_deb_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (6.54) | 0.5053 | 0.5053 (EXPERIMENTS.md 실험 7 요약) | 맞음 | 0.3727 | M |
+| D_H11 | deb | `out/v11/H11/ntl_deb_v11h11_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (3.15) | 0.5769 | 0.5769 (v11-H11 result.md H11 M0) | 맞음 | 0.2082 | M |
+| D_H11c0 | deb | `out/v11/H11/c0/ntl_deb_v11h11c0_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (2.98) | 0.5835 | 0.5835 (v11-H11 result.md C0b M0) | 맞음 | 0.1567 | R |
+| D_H4c0 | deb | `out/v11/H4/c0/ntl_deb_v11c0_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (3.05) | 0.5820 | 0.5820 (v11-H11 result.md C0a(H4 C0) M0) | 맞음 | 0.1589 | R |
+| D_H5 | deb | `out/v12/H5/ntl_deb_v12h5_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (2.23) | 0.5791 | 0.5791 (v12-H5 result.md H5 M0) | 맞음 | 0.0808 | M |
+| D_H5c0 | deb | `out/v12/H5/ntl_deb_v12h5c0_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (0.943) | 0.6039 | 0.6039 (v12-H5 result.md C0 M0) | 맞음 | 0.0545 | R |
+| D_H9 | deb | `out/v12/H9/ntl_deb_v12h9_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (2.96) | 0.5972 | 0.5972 (v12-H9 result.md H9 M0) | 맞음 | 0.1412 | M |
+| D_H9r | deb | `out/v12/H9/h9r/ntl_deb_v12h9r_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (3.04) | 0.5954 | 0.5954 (v12-H9 result.md H9r M0) | 맞음 | 0.1419 | R |
+| D_KNN | deb | `out/v14/H8/knn/ntl_knn_v14h8_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (12.6) | 0.5724 | 0.5724 (v14-H8 result.md 4장 H8 M0) | 맞음 | 0.2816 | M |
+| D_S1H | deb | `out/v14/H8/knn/ntl_s1h_v14h8_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (3.24) | 0.5698 | 0.5698 (v14-H8 result.md 4장 S1H M0) | 맞음 | 0.1853 | M |
+| N_H3A1 | ng | `out/v11_H3/A1/ngram_oof_n5000_bal.npz` (oof_ng) | 참 | 참 | 참 | 참 | 참 | 참 (0.506) | 0.5068 | 0.5068 (v11-H3 result.md 새 군 fit) | 맞음 | 0.2342 | M |
+| N_H3B0 | ng | `out/v11_H3/B0/ngram_oof_n5000_bal.npz` (oof_ng) | 참 | 참 | 참 | 참 | 참 | 참 (0.5) | 0.4986 | 0.4986 (v11-H3 result.md 새 군 fit) | 맞음 | 0.2130 | M |
+| N_H3B1 | ng | `out/v11_H3/B1/ngram_oof_n5000_bal.npz` (oof_ng) | 참 | 참 | 참 | 참 | 참 | 참 (0.49) | 0.4956 | 0.4956 (v11-H3 result.md 새 군 fit) | 맞음 | 0.2557 | M |
+| N_H9B0 | ng | `out/v11_H9/B0/ngram_oof_n5000_bal.npz` (oof_ng) | 참 | 참 | 참 | 참 | 참 | 참 (0.476) | 0.5001 | 0.5001 (v11-H9 result.md M0) | 맞음 | 0.0404 | M |
+| N_H9B1 | ng | `out/v11_H9/B1/ngram_oof_n5000_bal.npz` (oof_ng) | 참 | 참 | 참 | 참 | 참 | 참 (0.571) | 0.5060 | 0.5060 (v11-H9 result.md M0) | 맞음 | 0.2460 | M |
+| N_K0 | ng | `out/v14/H3/K0/ngram_oof_n5000_bal.npz` (oof_ng) | 참 | 참 | 참 | 참 | 참 | 참 (0.914) | 0.5082 | 0.5082 (v14-H3 result.md M0) | 맞음 | 0.0741 | M |
+| N_K1 | ng | `out/v14/H3/K1/ngram_oof_n5000_bal.npz` (oof_ng) | 참 | 참 | 참 | 참 | 참 | 참 (0.949) | 0.5112 | 0.5112 (v14-H3 result.md M0) | 맞음 | 0.2519 | M |
+| N_KH0 | ng | `out/v14/H3/KH0/ngram_oof_n5000_bal.npz` (oof_ng) | 참 | 참 | 참 | 참 | 참 | 참 (1.03) | 0.5079 | 0.5079 (v14-H3 result.md M0) | 맞음 | 0.0608 | M |
+| N_Y0 | ng | `out/v14/H11/Y0/ngram_oof_n5000_bal.npz` (oof_ng) | 참 | 참 | 참 | 참 | 참 | 참 (0.31) | 0.5082 | 0.5082 (v14-H11 result.md 표 n-gram OOF BA) | 맞음 | 0.0915 | M |
+| N_Y1 | ng | `out/v14/H11/Y1/ngram_oof_n5000_bal.npz` (oof_ng) | 참 | 참 | 참 | 참 | 참 | 참 (0.511) | 0.5045 | 0.5045 (v14-H11 result.md 표 n-gram OOF BA) | 맞음 | 0.2408 | M |
+| N_YQ0 | ng | `out/v14/H11/YQ0/ngram_oof_n5000_bal.npz` (oof_ng) | 참 | 참 | 참 | 참 | 참 | 참 (0.475) | 0.5030 | 0.5030 (v14-H11 result.md 표 n-gram OOF BA) | 맞음 | 0.1204 | M |
+| N_SRC | ng | `out/pool/ngram_oof_n5000src_bal.npz` (oof_ng) | 참 | 참 | 참 | 참 | 참 | 참 (0.538) | 0.5016 | 0.5016 (docs/08_hard_pairs.md 5.6절 표) | 맞음 | 0.1004 | M |
+| N_CENT | ng | `out/v11/H2/oof_cent.npz` (oof_cluster) | 참 | 참 | 참 | 참 | 참 | 참 (1.67) | 0.5353 | 0.5353 (v11-H2 logs/centered_fit.log 15줄 군집) | 맞음 | 0.3368 | M |
+| N_CLM | ng | `out/v14/H15/ntl_charlm_v14h15_oof.npz` (oof) | 참 | 참 | 참 | 참 | 참 | 참 (52.8) | 0.3345 | — (기록 없음 (P0는 fold 0만, 0.3370)) | — | 0.6706 | M |
+| N_MIL | ng | `out/v14/H5/ntl_mil_v14h5_oof.npz` (oof) | 거짓 | 참 | 참 | 참 | 참 | 참 (11.3) | 0.1393 | — (기록 없음) | — | 0.7862 | 뺌 |
+
+== 1b. 점검 세부 (A1·A2·A3·A4 근거)
+  [L_8B] 수정 시각 2026-11-30 19:42 | 키 ['fold', 'ids', 'oof', 'test', 'test_ids', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.5630 / 0.5907 / 0.6000 / 0.5837 / 0.5796
+  [L_V4] 수정 시각 2026-11-24 18:34 | 키 ['T_LORA', 'T_NG', 'blend_w', 'eval_lp', 'fold', 'labels', 'lora_lp', 'lora_oof', 'ng_oof_lp', 'oof_ng', 'prompt_id', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, y True, prompt_id True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.5426 / 0.5759 / 0.5815 / 0.5598 / 0.5556
+  [L_S43] 수정 시각 2026-11-30 09:39 | 키 ['fold', 'ids', 'oof', 'test', 'test_ids', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.5759 / 0.6315 / 0.6259 / 0.5838 / 0.5833
+  [L_S44] 수정 시각 2026-11-30 09:39 | 키 ['fold', 'ids', 'oof', 'test', 'test_ids', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.5704 / 0.6333 / 0.6222 / 0.5950 / 0.6000
+  [L_H12] 수정 시각 2026-12-03 11:33 | 키 ['fold', 'ids', 'oof', 'test', 'test_ids', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.5722 / 0.6185 / 0.6167 / 0.5837 / 0.6037
+  [L_GEM] 수정 시각 2026-12-03 02:53 | 키 ['fold', 'ids', 'oof', 'test', 'test_ids', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4944 / 0.5204 / 0.4926 / 0.4707 / 0.4667
+  [L_GEMs] 수정 시각 2026-12-03 04:01 | 키 ['fold', 'ids', 'oof', 'test', 'test_ids', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4907 / 0.5222 / 0.4907 / 0.4819 / 0.4556
+  [D_V10] 수정 시각 2026-11-29 07:19 | 키 ['fold', 'ids', 'oof', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.5833 / 0.5611 / 0.6000 / 0.5697 / 0.5685
+  [D_V7] 수정 시각 2026-11-25 05:34 | 키 ['ids', 'oof']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: ids True | A3: fold 키 없음 → 근거 줄 analysis_v7/colab/make_deb_run.py:29 있음; analysis_v7/colab/make_deb_run.py:36 있음; EXPERIMENTS.md:532 있음
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.5000 / 0.4889 / 0.5185 / 0.5305 / 0.4889
+       근거 analysis_v7/colab/make_deb_run.py:29 있음 — "fold는 Kaggle 커널의 분할(oof_v4.npz의 fold)을 그대로 씁니다"
+       근거 analysis_v7/colab/make_deb_run.py:36 있음 — "cv_folds = [(np.where(_z["fold"] != k)[0], np.where(_z["fold"] == k)[0])"
+       근거 EXPERIMENTS.md:532 있음 — "fold는 커널의 분할입니다. Colab(scikit-learn 1.6.1)의 분할이 `analysis_v4/oof_v4.npz`의 `fold`와 2,699개 모두 같음을 확인"
+  [D_H11] 수정 시각 2026-11-30 07:37 | 키 ['fold', 'ids', 'oof', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.5611 / 0.5722 / 0.5926 / 0.5805 / 0.5778
+  [D_H11c0] 수정 시각 2026-11-30 07:37 | 키 ['fold', 'ids', 'oof', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.5907 / 0.5648 / 0.6056 / 0.5696 / 0.5870
+  [D_H4c0] 수정 시각 2026-11-30 04:13 | 키 ['fold', 'ids', 'oof', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.5926 / 0.5556 / 0.6019 / 0.5844 / 0.5759
+  [D_H5] 수정 시각 2026-11-30 19:04 | 키 ['fold', 'ids', 'oof', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.6000 / 0.5556 / 0.5796 / 0.5825 / 0.5778
+  [D_H5c0] 수정 시각 2026-11-30 19:04 | 키 ['fold', 'ids', 'oof', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.6148 / 0.5963 / 0.6074 / 0.5991 / 0.6019
+  [D_H9] 수정 시각 2026-12-01 02:44 | 키 ['fold', 'ids', 'oof', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.5926 / 0.5741 / 0.6241 / 0.6029 / 0.5926
+  [D_H9r] 수정 시각 2026-12-01 02:44 | 키 ['fold', 'ids', 'oof', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.6037 / 0.5741 / 0.6019 / 0.6048 / 0.5926
+  [D_KNN] 수정 시각 2026-12-03 00:17 | 키 ['fold', 'ids', 'oof', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: 근거 줄 analysis_v14/H8_deb_knn/design.md:20 있음; analysis_v14/H8_deb_knn/design.md:34 있음 | M0 fold별 0.5630 / 0.5833 / 0.5778 / 0.5731 / 0.5648
+       근거 analysis_v14/H8_deb_knn/design.md:20 있음 — "train 지문을 한 번도 보지 않음 → 누수 없음"
+       근거 analysis_v14/H8_deb_knn/design.md:34 있음 — "**train 지문은 색인에 넣지 않습니다**(주 분기)"
+  [D_S1H] 수정 시각 2026-12-03 00:17 | 키 ['fold', 'ids', 'oof', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: 근거 줄 analysis_v14/H8_deb_knn/design.md:20 있음; analysis_v14/H8_deb_knn/design.md:34 있음 | M0 fold별 0.5648 / 0.6037 / 0.5648 / 0.5585 / 0.5574
+       근거 analysis_v14/H8_deb_knn/design.md:20 있음 — "train 지문을 한 번도 보지 않음 → 누수 없음"
+       근거 analysis_v14/H8_deb_knn/design.md:34 있음 — "**train 지문은 색인에 넣지 않습니다**(주 분기)"
+  [N_H3A1] 수정 시각 2026-11-29 21:01 | 키 ['balanced', 'dropped', 'fit_min', 'fold_min', 'leak_tau', 'n', 'n_iter', 'oof_ng', 'peak_anon_gb', 'rows', 'train_weight']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 0 | A2: y·ids 키 없음 (행 순서 근거 = A3 근거 줄) | A3: fold 키 없음 → 근거 줄 analysis_pool/pool_oof.py:262 있음; analysis_pool/pool_oof.py:263 있음; analysis_pool/pool_oof.py:264 있음; analysis_pool/pool_oof.py:299 있음; analysis_v11/H3_pool1125/h3_pool.py:148 있음
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4796 / 0.5611 / 0.4963 / 0.5078 / 0.4889
+       근거 analysis_pool/pool_oof.py:262 있음 — "v4 = np.load(ROOT / "analysis_v4" / "oof_v4.npz""
+       근거 analysis_pool/pool_oof.py:263 있음 — "assert (v4["y"] == G["y"]).all() and (v4["prompt_id"] == G["train"].prompt_id.values).all()"
+       근거 analysis_pool/pool_oof.py:264 있음 — "G["cv_folds"] = [(np.where(v4["fold"] != k)[0], np.where(v4["fold"] == k)[0])"
+       근거 analysis_pool/pool_oof.py:299 있음 — "G = notebook_defs()"
+       근거 analysis_v11/H3_pool1125/h3_pool.py:148 있음 — "pool_oof.fit(name)"
+  [N_H3B0] 수정 시각 2026-11-29 21:30 | 키 ['balanced', 'dropped', 'fit_min', 'fold_min', 'leak_tau', 'n', 'n_iter', 'oof_ng', 'peak_anon_gb', 'rows', 'train_weight']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 0 | A2: y·ids 키 없음 (행 순서 근거 = A3 근거 줄) | A3: fold 키 없음 → 근거 줄 analysis_pool/pool_oof.py:262 있음; analysis_pool/pool_oof.py:263 있음; analysis_pool/pool_oof.py:264 있음; analysis_pool/pool_oof.py:299 있음; analysis_v11/H3_pool1125/h3_pool.py:148 있음
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4833 / 0.5315 / 0.4907 / 0.5004 / 0.4870
+       근거 analysis_pool/pool_oof.py:262 있음 — "v4 = np.load(ROOT / "analysis_v4" / "oof_v4.npz""
+       근거 analysis_pool/pool_oof.py:263 있음 — "assert (v4["y"] == G["y"]).all() and (v4["prompt_id"] == G["train"].prompt_id.values).all()"
+       근거 analysis_pool/pool_oof.py:264 있음 — "G["cv_folds"] = [(np.where(v4["fold"] != k)[0], np.where(v4["fold"] == k)[0])"
+       근거 analysis_pool/pool_oof.py:299 있음 — "G = notebook_defs()"
+       근거 analysis_v11/H3_pool1125/h3_pool.py:148 있음 — "pool_oof.fit(name)"
+  [N_H3B1] 수정 시각 2026-11-29 21:59 | 키 ['balanced', 'dropped', 'fit_min', 'fold_min', 'leak_tau', 'n', 'n_iter', 'oof_ng', 'peak_anon_gb', 'rows', 'train_weight']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 0 | A2: y·ids 키 없음 (행 순서 근거 = A3 근거 줄) | A3: fold 키 없음 → 근거 줄 analysis_pool/pool_oof.py:262 있음; analysis_pool/pool_oof.py:263 있음; analysis_pool/pool_oof.py:264 있음; analysis_pool/pool_oof.py:299 있음; analysis_v11/H3_pool1125/h3_pool.py:148 있음
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4759 / 0.5333 / 0.4907 / 0.5022 / 0.4759
+       근거 analysis_pool/pool_oof.py:262 있음 — "v4 = np.load(ROOT / "analysis_v4" / "oof_v4.npz""
+       근거 analysis_pool/pool_oof.py:263 있음 — "assert (v4["y"] == G["y"]).all() and (v4["prompt_id"] == G["train"].prompt_id.values).all()"
+       근거 analysis_pool/pool_oof.py:264 있음 — "G["cv_folds"] = [(np.where(v4["fold"] != k)[0], np.where(v4["fold"] == k)[0])"
+       근거 analysis_pool/pool_oof.py:299 있음 — "G = notebook_defs()"
+       근거 analysis_v11/H3_pool1125/h3_pool.py:148 있음 — "pool_oof.fit(name)"
+  [N_H9B0] 수정 시각 2026-11-30 04:02 | 키 ['R0', 'balanced', 'dropped', 'fit_min', 'fold_min', 'leak_tau', 'n', 'n_iter', 'oof_ng', 'peak_anon_gb', 'rows', 'train_weight']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 0 | A2: y·ids 키 없음 (행 순서 근거 = A3 근거 줄) | A3: fold 키 없음 → 근거 줄 analysis_pool/pool_oof.py:262 있음; analysis_pool/pool_oof.py:263 있음; analysis_pool/pool_oof.py:264 있음; analysis_pool/pool_oof.py:299 있음; analysis_v11/H9_aug_gemini/h9_pool.py:364 있음
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4685 / 0.5315 / 0.5148 / 0.5023 / 0.4833
+       근거 analysis_pool/pool_oof.py:262 있음 — "v4 = np.load(ROOT / "analysis_v4" / "oof_v4.npz""
+       근거 analysis_pool/pool_oof.py:263 있음 — "assert (v4["y"] == G["y"]).all() and (v4["prompt_id"] == G["train"].prompt_id.values).all()"
+       근거 analysis_pool/pool_oof.py:264 있음 — "G["cv_folds"] = [(np.where(v4["fold"] != k)[0], np.where(v4["fold"] == k)[0])"
+       근거 analysis_pool/pool_oof.py:299 있음 — "G = notebook_defs()"
+       근거 analysis_v11/H9_aug_gemini/h9_pool.py:364 있음 — "G = pool_oof.notebook_defs()"
+  [N_H9B1] 수정 시각 2026-11-30 04:34 | 키 ['R0', 'balanced', 'dropped', 'fit_min', 'fold_min', 'leak_tau', 'n', 'n_iter', 'oof_ng', 'peak_anon_gb', 'rows', 'train_weight']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 0 | A2: y·ids 키 없음 (행 순서 근거 = A3 근거 줄) | A3: fold 키 없음 → 근거 줄 analysis_pool/pool_oof.py:262 있음; analysis_pool/pool_oof.py:263 있음; analysis_pool/pool_oof.py:264 있음; analysis_pool/pool_oof.py:299 있음; analysis_v11/H9_aug_gemini/h9_pool.py:364 있음
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4907 / 0.5481 / 0.5019 / 0.4967 / 0.4926
+       근거 analysis_pool/pool_oof.py:262 있음 — "v4 = np.load(ROOT / "analysis_v4" / "oof_v4.npz""
+       근거 analysis_pool/pool_oof.py:263 있음 — "assert (v4["y"] == G["y"]).all() and (v4["prompt_id"] == G["train"].prompt_id.values).all()"
+       근거 analysis_pool/pool_oof.py:264 있음 — "G["cv_folds"] = [(np.where(v4["fold"] != k)[0], np.where(v4["fold"] == k)[0])"
+       근거 analysis_pool/pool_oof.py:299 있음 — "G = notebook_defs()"
+       근거 analysis_v11/H9_aug_gemini/h9_pool.py:364 있음 — "G = pool_oof.notebook_defs()"
+  [N_K0] 수정 시각 2026-12-03 02:45 | 키 ['R0', 'balanced', 'dropped', 'fit_min', 'fold_min', 'leak_tau', 'n', 'n_iter', 'oof_ng', 'peak_anon_gb', 'rows', 'train_weight']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 0 | A2: y·ids 키 없음 (행 순서 근거 = A3 근거 줄) | A3: fold 키 없음 → 근거 줄 analysis_pool/pool_oof.py:262 있음; analysis_pool/pool_oof.py:263 있음; analysis_pool/pool_oof.py:264 있음; analysis_pool/pool_oof.py:299 있음; analysis_v14/H3_kimi_pool/h3k_pool.py:413 있음
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4907 / 0.5204 / 0.5222 / 0.5133 / 0.4944
+       근거 analysis_pool/pool_oof.py:262 있음 — "v4 = np.load(ROOT / "analysis_v4" / "oof_v4.npz""
+       근거 analysis_pool/pool_oof.py:263 있음 — "assert (v4["y"] == G["y"]).all() and (v4["prompt_id"] == G["train"].prompt_id.values).all()"
+       근거 analysis_pool/pool_oof.py:264 있음 — "G["cv_folds"] = [(np.where(v4["fold"] != k)[0], np.where(v4["fold"] == k)[0])"
+       근거 analysis_pool/pool_oof.py:299 있음 — "G = notebook_defs()"
+       근거 analysis_v14/H3_kimi_pool/h3k_pool.py:413 있음 — "G = pool_oof.notebook_defs()"
+  [N_K1] 수정 시각 2026-12-03 03:13 | 키 ['R0', 'balanced', 'dropped', 'fit_min', 'fold_min', 'leak_tau', 'n', 'n_iter', 'oof_ng', 'peak_anon_gb', 'rows', 'train_weight']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 0 | A2: y·ids 키 없음 (행 순서 근거 = A3 근거 줄) | A3: fold 키 없음 → 근거 줄 analysis_pool/pool_oof.py:262 있음; analysis_pool/pool_oof.py:263 있음; analysis_pool/pool_oof.py:264 있음; analysis_pool/pool_oof.py:299 있음; analysis_v14/H3_kimi_pool/h3k_pool.py:413 있음
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4852 / 0.5444 / 0.5037 / 0.5188 / 0.5037
+       근거 analysis_pool/pool_oof.py:262 있음 — "v4 = np.load(ROOT / "analysis_v4" / "oof_v4.npz""
+       근거 analysis_pool/pool_oof.py:263 있음 — "assert (v4["y"] == G["y"]).all() and (v4["prompt_id"] == G["train"].prompt_id.values).all()"
+       근거 analysis_pool/pool_oof.py:264 있음 — "G["cv_folds"] = [(np.where(v4["fold"] != k)[0], np.where(v4["fold"] == k)[0])"
+       근거 analysis_pool/pool_oof.py:299 있음 — "G = notebook_defs()"
+       근거 analysis_v14/H3_kimi_pool/h3k_pool.py:413 있음 — "G = pool_oof.notebook_defs()"
+  [N_KH0] 수정 시각 2026-12-03 03:41 | 키 ['R0', 'balanced', 'dropped', 'fit_min', 'fold_min', 'leak_tau', 'n', 'n_iter', 'oof_ng', 'peak_anon_gb', 'rows', 'train_weight']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 0 | A2: y·ids 키 없음 (행 순서 근거 = A3 근거 줄) | A3: fold 키 없음 → 근거 줄 analysis_pool/pool_oof.py:262 있음; analysis_pool/pool_oof.py:263 있음; analysis_pool/pool_oof.py:264 있음; analysis_pool/pool_oof.py:299 있음; analysis_v14/H3_kimi_pool/h3k_pool.py:413 있음
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4907 / 0.5296 / 0.5241 / 0.5040 / 0.4907
+       근거 analysis_pool/pool_oof.py:262 있음 — "v4 = np.load(ROOT / "analysis_v4" / "oof_v4.npz""
+       근거 analysis_pool/pool_oof.py:263 있음 — "assert (v4["y"] == G["y"]).all() and (v4["prompt_id"] == G["train"].prompt_id.values).all()"
+       근거 analysis_pool/pool_oof.py:264 있음 — "G["cv_folds"] = [(np.where(v4["fold"] != k)[0], np.where(v4["fold"] == k)[0])"
+       근거 analysis_pool/pool_oof.py:299 있음 — "G = notebook_defs()"
+       근거 analysis_v14/H3_kimi_pool/h3k_pool.py:413 있음 — "G = pool_oof.notebook_defs()"
+  [N_Y0] 수정 시각 2026-12-03 05:55 | 키 ['R0', 'balanced', 'dropped', 'fit_min', 'fold_min', 'leak_tau', 'n', 'n_iter', 'oof_ng', 'peak_anon_gb', 'rows', 'train_weight']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 0 | A2: y·ids 키 없음 (행 순서 근거 = A3 근거 줄) | A3: fold 키 없음 → 근거 줄 analysis_pool/pool_oof.py:262 있음; analysis_pool/pool_oof.py:263 있음; analysis_pool/pool_oof.py:264 있음; analysis_pool/pool_oof.py:299 있음; analysis_v14/H11_ystsuji_pool/h11_pool.py:793 있음
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4981 / 0.5352 / 0.5185 / 0.5022 / 0.4870
+       근거 analysis_pool/pool_oof.py:262 있음 — "v4 = np.load(ROOT / "analysis_v4" / "oof_v4.npz""
+       근거 analysis_pool/pool_oof.py:263 있음 — "assert (v4["y"] == G["y"]).all() and (v4["prompt_id"] == G["train"].prompt_id.values).all()"
+       근거 analysis_pool/pool_oof.py:264 있음 — "G["cv_folds"] = [(np.where(v4["fold"] != k)[0], np.where(v4["fold"] == k)[0])"
+       근거 analysis_pool/pool_oof.py:299 있음 — "G = notebook_defs()"
+       근거 analysis_v14/H11_ystsuji_pool/h11_pool.py:793 있음 — "G = pool_oof.notebook_defs()"
+  [N_Y1] 수정 시각 2026-12-03 06:45 | 키 ['R0', 'balanced', 'dropped', 'fit_min', 'fold_min', 'leak_tau', 'n', 'n_iter', 'oof_ng', 'peak_anon_gb', 'rows', 'train_weight']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 0 | A2: y·ids 키 없음 (행 순서 근거 = A3 근거 줄) | A3: fold 키 없음 → 근거 줄 analysis_pool/pool_oof.py:262 있음; analysis_pool/pool_oof.py:263 있음; analysis_pool/pool_oof.py:264 있음; analysis_pool/pool_oof.py:299 있음; analysis_v14/H11_ystsuji_pool/h11_pool.py:793 있음
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4852 / 0.5537 / 0.5019 / 0.5003 / 0.4815
+       근거 analysis_pool/pool_oof.py:262 있음 — "v4 = np.load(ROOT / "analysis_v4" / "oof_v4.npz""
+       근거 analysis_pool/pool_oof.py:263 있음 — "assert (v4["y"] == G["y"]).all() and (v4["prompt_id"] == G["train"].prompt_id.values).all()"
+       근거 analysis_pool/pool_oof.py:264 있음 — "G["cv_folds"] = [(np.where(v4["fold"] != k)[0], np.where(v4["fold"] == k)[0])"
+       근거 analysis_pool/pool_oof.py:299 있음 — "G = notebook_defs()"
+       근거 analysis_v14/H11_ystsuji_pool/h11_pool.py:793 있음 — "G = pool_oof.notebook_defs()"
+  [N_YQ0] 수정 시각 2026-12-03 07:20 | 키 ['R0', 'balanced', 'dropped', 'fit_min', 'fold_min', 'leak_tau', 'n', 'n_iter', 'oof_ng', 'peak_anon_gb', 'rows', 'train_weight']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 0 | A2: y·ids 키 없음 (행 순서 근거 = A3 근거 줄) | A3: fold 키 없음 → 근거 줄 analysis_pool/pool_oof.py:262 있음; analysis_pool/pool_oof.py:263 있음; analysis_pool/pool_oof.py:264 있음; analysis_pool/pool_oof.py:299 있음; analysis_v14/H11_ystsuji_pool/h11_pool.py:793 있음
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4870 / 0.5296 / 0.5204 / 0.4948 / 0.4833
+       근거 analysis_pool/pool_oof.py:262 있음 — "v4 = np.load(ROOT / "analysis_v4" / "oof_v4.npz""
+       근거 analysis_pool/pool_oof.py:263 있음 — "assert (v4["y"] == G["y"]).all() and (v4["prompt_id"] == G["train"].prompt_id.values).all()"
+       근거 analysis_pool/pool_oof.py:264 있음 — "G["cv_folds"] = [(np.where(v4["fold"] != k)[0], np.where(v4["fold"] == k)[0])"
+       근거 analysis_pool/pool_oof.py:299 있음 — "G = notebook_defs()"
+       근거 analysis_v14/H11_ystsuji_pool/h11_pool.py:793 있음 — "G = pool_oof.notebook_defs()"
+  [N_SRC] 수정 시각 2026-11-29 17:11 | 키 ['balanced', 'dropped', 'fit_min', 'fold_min', 'leak_tau', 'n', 'n_iter', 'oof_ng', 'peak_anon_gb', 'rows', 'train_weight']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 0 | A2: y·ids 키 없음 (행 순서 근거 = A3 근거 줄) | A3: fold 키 없음 → 근거 줄 analysis_pool/pool_oof.py:262 있음; analysis_pool/pool_oof.py:263 있음; analysis_pool/pool_oof.py:264 있음; analysis_pool/pool_oof.py:299 있음; docs/08_hard_pairs.md:517 있음; analysis_hard_pairs/logs/ngram_source_balance.log:23 있음
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4796 / 0.5352 / 0.5019 / 0.5042 / 0.4870
+       근거 analysis_pool/pool_oof.py:262 있음 — "v4 = np.load(ROOT / "analysis_v4" / "oof_v4.npz""
+       근거 analysis_pool/pool_oof.py:263 있음 — "assert (v4["y"] == G["y"]).all() and (v4["prompt_id"] == G["train"].prompt_id.values).all()"
+       근거 analysis_pool/pool_oof.py:264 있음 — "G["cv_folds"] = [(np.where(v4["fold"] != k)[0], np.where(v4["fold"] == k)[0])"
+       근거 analysis_pool/pool_oof.py:299 있음 — "G = notebook_defs()"
+       근거 docs/08_hard_pairs.md:517 있음 — "`fit n5000src_bal`"
+       근거 analysis_hard_pairs/logs/ngram_source_balance.log:23 있음 — "n5000src_bal: n-gram OOF BA 0.5016"
+  [N_CENT] 수정 시각 2026-11-29 20:29 | 키 ['fold_min', 'k', 'n_iter', 'need_gb', 'nnz_fit', 'oof_cluster', 'oof_oracle', 'peak_anon_gb', 'pool_kept', 'train_weight']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 0 | A2: y·ids 키 없음 (행 순서 근거 = A3 근거 줄) | A3: fold 키 없음 → 근거 줄 analysis_v11/H2_centered_twins/centered_fit.py:41 있음; analysis_v11/H2_centered_twins/centered_fit.py:42 있음; analysis_v11/H2_centered_twins/centered_fit.py:45 있음; analysis_v11/H2_centered_twins/centered_fit.py:89 있음
+     A4: 근거 줄 EXPERIMENTS.md:1256 있음 | M0 fold별 0.5130 / 0.5444 / 0.5352 / 0.5450 / 0.5389
+       근거 analysis_v11/H2_centered_twins/centered_fit.py:41 있음 — "v4 = np.load(HERE.parent.parent / "analysis_v4" / "oof_v4.npz""
+       근거 analysis_v11/H2_centered_twins/centered_fit.py:42 있음 — "same_fold = all(np.array_equal(b, np.where(v4["fold"] == f)[0])"
+       근거 analysis_v11/H2_centered_twins/centered_fit.py:45 있음 — "assert same_fold"
+       근거 analysis_v11/H2_centered_twins/centered_fit.py:89 있음 — "oof_cluster=oof_cl"
+       근거 EXPERIMENTS.md:1256 있음 — "| 검증 중심화 | 군집(train 2,699개 전체에 v10 `topic_clusters` 거리 0.9"
+  [N_CLM] 수정 시각 2026-12-03 07:38 | 키 ['T', 'fold', 'ids', 'oof', 'oof_n4', 'oof_n5', 'oof_n7', 'oof_r', 'y']
+     A1: 모양 (2699, 18) float32, 유한 True, 0 행 0 | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: 근거 줄 analysis_v14/H15_charlm/h15_lm.py:194 있음 | M0 fold별 0.3370 / 0.3796 / 0.3185 / 0.3446 / 0.2926
+       근거 analysis_v14/H15_charlm/h15_lm.py:194 있음 — "oof[te] = m.predict_log_proba(sc.transform(X[te]))"
+  [N_MIL] 수정 시각 2026-12-03 08:01 | 키 ['T', 'done', 'fold', 'ids', 'm', 'oof', 'oof_max', 'oof_mean', 'rows', 'tau', 'win_ba', 'y']
+     A1: 모양 (2699, 18) float64, 유한 True, 0 행 2159, rows 키 540행 (fold별 [540, 0, 0, 0, 0]), done [0] | A2: y True, ids True | A3: fold 키 = oof_v4 fold: True
+     A4: fold 밖 학습 OOF (가설 문서), 다른 파이프라인 예측·가짜 라벨·스태킹 없음 | M0 fold별 0.4741 / 0.0556 / 0.0556 / 0.0556 / 0.0556
+
+== 2. test 경로 (design 2.3; 커널 합계 > 480분이면 M에서 뺌, 시간은 근거 줄 실측에서 만든 추정)
+| 이름 | 가중치 (위치·형태) | 확인 | 커널 추론 방식 | 커널 합계 (분, 추정) | 근거 |
+|---|---|:-:|---|---:|---|
+| L_8B | out/v12/H6/stage2/ntl_lora_v12h6_8b_full.pt 있음 (31MB) | 참 | 8B full 모델 1개로 OOF 다시 계산 2,699 + test 4,000 (v11 방식) | 50 | ; analysis_v14/H25_8b_swap/design.md:175 |
+| L_V4 | data/weights_v4/ntl_lora_full.pt 있음 (24MB) | 참 | 4B LoRA (v11 커널 LoRA 셀과 같은 구조, Qwen3-4B), full 가중치 1개 (v13-H1 커널이 추론함) | 32 | v11 커널과 같은 구조라 v11 커널 실행 32.0분과 같음; EXPERIMENTS.md:2120; analysis_v14/H25_8b_swap/design.md:178 |
+| L_S43 | out/v12/H4/s43/ntl_lora_v12h4_s43_full.pt 있음 (24MB) | 참 | 4B LoRA (v11 커널 LoRA 셀과 같은 구조, Qwen3-4B), full 가중치 1개 | 32 | v11 커널과 같은 구조라 v11 커널 실행 32.0분과 같음; EXPERIMENTS.md:2120 |
+| L_S44 | out/v12/H4/s44/ntl_lora_v12h4_s44_full.pt 있음 (24MB) | 참 | 4B LoRA (v11 커널 LoRA 셀과 같은 구조, Qwen3-4B), full 가중치 1개 | 32 | v11 커널과 같은 구조라 v11 커널 실행 32.0분과 같음; EXPERIMENTS.md:2120 |
+| L_H12 | out/v14/H12/H12/ntl_lora_v14h12_full.pt 있음 (24MB) | 참 | 4B LoRA (v11 커널 LoRA 셀과 같은 구조, Qwen3-4B), full 가중치 1개 | 32 | v11 커널과 같은 구조라 v11 커널 실행 32.0분과 같음; EXPERIMENTS.md:2120 |
+| L_GEM | WSL ls 종료 코드 0: ntl_lora_v14h6_full.pt 19MB | 참 | Gemma-4-E4B 앞 18층 + LoRA full 가중치 1개 (WSL에만 있음, 업로드 필요; Kaggle에서 Gemma 백본 접근은 확인 안 함) | 34 | 3060 예측 540행 0.59분 → 6,699행 약 7.3분, T4는 약 2배로 약 15분, 4B 13분 대신 (추정); analysis_v14/H6_gemma_lora/result.md:152; EXPERIMENTS.md:2120; analysis_v14/H25_8b_swap/design.md:178 |
+| L_GEMs | WSL ls 종료 코드 0: ntl_lora_v14h6s_fold0.pt 19MB | ntl_lora_v14h6s_fold1.pt 19MB | ntl_lora_v14h6s_fold2.pt 19MB | ntl_lora_v14h6s_fold3.pt 19MB | ntl_lora_v14h6s_fold4.pt 19MB | 참 | Gemma 앞 18층 + LoRA fold 가중치 5개, test = 5개 평균 (WSL에만 있음, 업로드 필요) | 70 | 2,699 + 4,000 × 5 = 22,699행, 3060 약 25분, T4 약 50분, 4B 13분 대신 (추정); analysis_v14/H6_gemma_lora/result.md:152; EXPERIMENTS.md:2120; analysis_v14/H25_8b_swap/design.md:178 |
+| D_V10 | out/v10/ntl_deb_v10_full.pt 있음 (828MB) | 참 | DeBERTa-v3-large (v11 커널 DeBERTa 셀과 같은 구조), full 가중치 1개 (v10 커널과 같음) | 32 | v11 커널과 같은 구조라 v11 커널 실행 32.0분과 같음; EXPERIMENTS.md:2120 |
+| D_V7 | out/v7/dataset/ntl_deb_full.pt 있음 (828MB) | 참 | DeBERTa-v3-large (v11 커널 DeBERTa 셀과 같은 구조), full 가중치 1개 (Kaggle 데이터셋 ntl-deberta-v7) | 32 | v11 커널과 같은 구조라 v11 커널 실행 32.0분과 같음; EXPERIMENTS.md:2120; EXPERIMENTS.md:525 |
+| D_H11 | out/v11/H11/ntl_deb_v11h11_full.pt 있음 (828MB) | 참 | DeBERTa-v3-large (v11 커널 DeBERTa 셀과 같은 구조), full 가중치 1개 | 32 | v11 커널과 같은 구조라 v11 커널 실행 32.0분과 같음; EXPERIMENTS.md:2120 |
+| D_H11c0 | full·fold 가중치 없음 | 거짓 | 가중치 없음 (OOF만) | — | ;  |
+| D_H4c0 | full·fold 가중치 없음 | 거짓 | 가중치 없음 (OOF만) | — | ;  |
+| D_H5 | out/v12/H5/ntl_deb_v12h5_full.pt 있음 (828MB) | 참 | DeBERTa-v3-large (v11 커널 DeBERTa 셀과 같은 구조), full 가중치 1개 | 32 | v11 커널과 같은 구조라 v11 커널 실행 32.0분과 같음; EXPERIMENTS.md:2120 |
+| D_H5c0 | full·fold 가중치 없음 | 거짓 | 가중치 없음 (OOF와 test 3행 npy만) | — | ;  |
+| D_H9 | out/v12/H9/ntl_deb_v12h9_full.pt 있음 (828MB) | 참 | DeBERTa-v3-large (v11 커널 DeBERTa 셀과 같은 구조), full 가중치 1개 | 32 | v11 커널과 같은 구조라 v11 커널 실행 32.0분과 같음; EXPERIMENTS.md:2120 |
+| D_H9r | full·fold 가중치 없음 | 거짓 | 가중치 없음 (OOF만) | — | ;  |
+| D_KNN | out/v11/H4/ntl_deb_v11h4_stage1.pt 있음 (828MB); out/v14/H8/emb/pool_emb.npy 있음 (451MB); out/v14/H8/emb/pool_meta.npz 있음 (115MB) | 참 | DeBERTa Stage 1b 순전파로 test 임베딩 + 풀 임베딩 색인(미리 계산, 업로드) 정확 검색 | 33 | DeBERTa 순전파 시간은 v11 DeBERTa와 같고, 6,699 × 230,950 행렬곱 검색은 1분 안 (추정); EXPERIMENTS.md:2120; analysis_v14/H8_deb_knn/design.md:36 |
+| D_S1H | out/v11/H4/ntl_deb_v11h4_stage1.pt 있음 (828MB) | 참 | DeBERTa-v3-large (v11 커널 DeBERTa 셀과 같은 구조), Stage 1b 가중치 1개 (train을 보지 않은 모델, 머리 로짓) | 32 | v11 커널과 같은 구조라 v11 커널 실행 32.0분과 같음; EXPERIMENTS.md:2120 |
+| N_H3A1 | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 (v11 커널 n-gram 셀과 같은 코드, 풀 입력·표본 설정만 바꿈). 풀 데이터는 공개(Open Pool) 또는 업로드 가능 | 65.8 | npz fit_min 22.3분 (fold별 [4.5, 4.6, 4.4, 4.4, 4.5]) + prepare 약 7분 + 전체 fit 약 fold 1개분; v11 커널의 v8 n-gram 시간을 빼지 않은 상한; EXPERIMENTS.md:2120 |
+| N_H3B0 | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 (v11 커널 n-gram 셀과 같은 코드, 풀 입력·표본 설정만 바꿈). 풀 데이터는 공개(Open Pool) 또는 업로드 가능 | 65.4 | npz fit_min 22.0분 (fold별 [4.5, 4.5, 4.3, 4.4, 4.4]) + prepare 약 7분 + 전체 fit 약 fold 1개분; v11 커널의 v8 n-gram 시간을 빼지 않은 상한; EXPERIMENTS.md:2120 |
+| N_H3B1 | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 (v11 커널 n-gram 셀과 같은 코드, 풀 입력·표본 설정만 바꿈). 풀 데이터는 공개(Open Pool) 또는 업로드 가능 | 65.3 | npz fit_min 21.9분 (fold별 [4.3, 4.4, 4.3, 4.4, 4.4]) + prepare 약 7분 + 전체 fit 약 fold 1개분; v11 커널의 v8 n-gram 시간을 빼지 않은 상한; EXPERIMENTS.md:2120 |
+| N_H9B0 | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 (v11 커널 n-gram 셀과 같은 코드, 풀 입력·표본 설정만 바꿈). 풀 데이터는 공개(Open Pool) 또는 업로드 가능 + 더한 행 업로드 | 69.3 | npz fit_min 25.3분 (fold별 [5.3, 5.9, 4.7, 4.6, 4.7]) + prepare 약 7분 + 전체 fit 약 fold 1개분; v11 커널의 v8 n-gram 시간을 빼지 않은 상한; EXPERIMENTS.md:2120 |
+| N_H9B1 | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 (v11 커널 n-gram 셀과 같은 코드, 풀 입력·표본 설정만 바꿈). 풀 데이터는 공개(Open Pool) 또는 업로드 가능 + 더한 행 업로드 | 68.9 | npz fit_min 24.9분 (fold별 [5.0, 5.1, 5.0, 4.9, 4.9]) + prepare 약 7분 + 전체 fit 약 fold 1개분; v11 커널의 v8 n-gram 시간을 빼지 않은 상한; EXPERIMENTS.md:2120 |
+| N_K0 | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 (v11 커널 n-gram 셀과 같은 코드, 풀 입력·표본 설정만 바꿈). 풀 데이터는 공개(Open Pool) 또는 업로드 가능 + 더한 행 업로드 | 65.9 | npz fit_min 22.4분 (fold별 [4.5, 4.5, 4.5, 4.5, 4.5]) + prepare 약 7분 + 전체 fit 약 fold 1개분; v11 커널의 v8 n-gram 시간을 빼지 않은 상한; EXPERIMENTS.md:2120 |
+| N_K1 | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 (v11 커널 n-gram 셀과 같은 코드, 풀 입력·표본 설정만 바꿈). 풀 데이터는 공개(Open Pool) 또는 업로드 가능 + 더한 행 업로드 | 64.9 | npz fit_min 21.6분 (fold별 [4.3, 4.3, 4.4, 4.4, 4.3]) + prepare 약 7분 + 전체 fit 약 fold 1개분; v11 커널의 v8 n-gram 시간을 빼지 않은 상한; EXPERIMENTS.md:2120 |
+| N_KH0 | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 (v11 커널 n-gram 셀과 같은 코드, 풀 입력·표본 설정만 바꿈). 풀 데이터는 공개(Open Pool) 또는 업로드 가능 + 더한 행 업로드 | 64.0 | npz fit_min 20.9분 (fold별 [4.2, 4.2, 4.2, 4.1, 4.1]) + prepare 약 7분 + 전체 fit 약 fold 1개분; v11 커널의 v8 n-gram 시간을 빼지 않은 상한; EXPERIMENTS.md:2120 |
+| N_Y0 | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 (v11 커널 n-gram 셀과 같은 코드, 풀 입력·표본 설정만 바꿈). 풀 데이터는 공개(Open Pool) 또는 업로드 가능 + 더한 행 업로드 | 71.2 | npz fit_min 26.8분 (fold별 [5.5, 5.4, 5.3, 5.3, 5.3]) + prepare 약 7분 + 전체 fit 약 fold 1개분; v11 커널의 v8 n-gram 시간을 빼지 않은 상한; EXPERIMENTS.md:2120 |
+| N_Y1 | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 (v11 커널 n-gram 셀과 같은 코드, 풀 입력·표본 설정만 바꿈). 풀 데이터는 공개(Open Pool) 또는 업로드 가능 + 더한 행 업로드 | 72.1 | npz fit_min 27.6분 (fold별 [5.6, 5.7, 5.5, 5.4, 5.3]) + prepare 약 7분 + 전체 fit 약 fold 1개분; v11 커널의 v8 n-gram 시간을 빼지 않은 상한; EXPERIMENTS.md:2120 |
+| N_YQ0 | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 (v11 커널 n-gram 셀과 같은 코드, 풀 입력·표본 설정만 바꿈). 풀 데이터는 공개(Open Pool) 또는 업로드 가능 + 더한 행 업로드 | 71.9 | npz fit_min 27.4분 (fold별 [5.4, 5.6, 5.4, 5.5, 5.5]) + prepare 약 7분 + 전체 fit 약 fold 1개분; v11 커널의 v8 n-gram 시간을 빼지 않은 상한; EXPERIMENTS.md:2120 |
+| N_SRC | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 (v11 커널 n-gram 셀과 같은 코드, 풀 입력·표본 설정만 바꿈). 풀 데이터는 공개(Open Pool) 또는 업로드 가능 | 66.2 | npz fit_min 22.7분 (fold별 [4.5, 4.5, 4.5, 4.6, 4.6]) + prepare 약 7분 + 전체 fit 약 fold 1개분; v11 커널의 v8 n-gram 시간을 빼지 않은 상한; EXPERIMENTS.md:2120 |
+| N_CENT | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 (v11-H2 커널 방식: 중심화 n-gram fit, 묶음 = test 군집) | 58.0 | centered_fit.log fit 15.3분·전체 16.0분 + canon·prepare 약 7분 + 전체 fit 약 3분; v8 n-gram 시간을 빼지 않은 상한; EXPERIMENTS.md:2120; analysis_v11/H2_centered_twins/logs/centered_fit.log:15 |
+| N_CLM | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU: 라벨별 문자 LM 18개 build + 보정 LR | 36.7 | h15_lm build 2분 39초(LM 18개 + train 점수) + test 4,000행 점수 약 2분 (추정); EXPERIMENTS.md:2120; analysis_v14/H15_charlm/result.md:19 |
+| N_MIL | 가중치 필요 없음 (커널 안 CPU 학습) | 참 | 커널 안 CPU 학습 | — | 기록 없음; EXPERIMENTS.md:2120 |
+
+== 3. 집합
+  M (판정, 28개): L_8B, L_V4, L_S43, L_S44, L_H12, L_GEM, L_GEMs, D_V10, D_V7, D_H11, D_H5, D_H9, D_KNN, D_S1H, N_H3A1, N_H3B0, N_H3B1, N_H9B0, N_H9B1, N_K0, N_K1, N_KH0, N_Y0, N_Y1, N_YQ0, N_SRC, N_CENT, N_CLM
+  R (참고, 32개 = M + D_H11c0, D_H4c0, D_H5c0, D_H9r): L_8B, L_V4, L_S43, L_S44, L_H12, L_GEM, L_GEMs, D_V10, D_V7, D_H11, D_H11c0, D_H4c0, D_H5, D_H5c0, D_H9, D_H9r, D_KNN, D_S1H, N_H3A1, N_H3B0, N_H3B1, N_H9B0, N_H9B1, N_K0, N_K1, N_KH0, N_Y0, N_Y1, N_YQ0, N_SRC, N_CENT, N_CLM
+  뺀 후보·R만인 후보와 이유:
+    D_H11c0: test 경로 없음 (full·fold 가중치 없음) → R만
+    D_H4c0: test 경로 없음 (full·fold 가중치 없음) → R만
+    D_H5c0: test 경로 없음 (full·fold 가중치 없음) → R만
+    D_H9r: test 경로 없음 (full·fold 가중치 없음) → R만
+    N_MIL: A1 거짓 (모양 (2699, 18) float64, 유한 True, 0 행 2159, rows 키 540행 (fold별 [540, 0, 0, 0, 0]), done [0])
+  R4 (M0 = 기록 ±0.0005, 기록 있는 R 후보): 모두 맞음
+  저장: out/v14/H36/cands.json
+
+### H36 후보 점검 끝 [1초]
