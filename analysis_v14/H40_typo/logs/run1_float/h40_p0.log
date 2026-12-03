@@ -1,0 +1,207 @@
+== 0. 입력 [0.0분]
+  OOF 2699행, 라벨 18개, 프롬프트 150개 | 표지 40개 | 후보 22개 | 군 ['BASE', 'SEL', 'INV', 'BAY', 'SEL_pre', 'INV_R1fix', 'WA1']
+  분기 온도 (bh.T): {'ng': 0.2, 'lora': 1, 'deb': 1}
+
+== 1. 재현 점검 (design 5장) [0.1분]
+  R1 v11 M1 / 게이트 뒤 / SK: 0.6342 / 0.6420 / 0.6446 (기대 0.6342 / 0.642 / 0.6446 ± 0.0005) -> 맞음
+  R7 train 전체 표지 행 수 (1.3): ' — ' 86, '—' 1052, '–' 11, '’' 567, '‘' 0, '“' 93, '”' 93, '"' 109, "'" 835, '…' 0, '•' 0 -> 맞음
+  R5 1.2 규칙 옮김 (노트북 코드에서 다시 뽑음): R1 spaced 표지 같음; R1 em 표지 같음; R1 curly 문자 같음; R1 spaced 허용 4 같음; R1 셀 8 감사 spaced 허용 같음; R1 curly 금지(claude·glm) 같음; R1 em 금지(gemini) 같음; GUARDS 5개 (표지·허용 집합) 같음; V31 표지 37개 같음; V31 상수 kappa (24.0,) 같음; V31 상수 rate (0.01, 0.99) 같음; V31 상수 fw (0.25, 2.0) 같음; V31 상수 ev_mult (1.5,) 같음; V31 상수 ev_clip (0.3, 0.3) 같음; V31 상수 conf (0.6, 0.6) 같음; V31 상수 len (80.0, 0.4) 같음; V31 상수 cov (4.0, 0.45) 같음 -> 같음
+  R6 BAY_WA(λ1, T_full, SK lp 2,699행) vs 노트북 V31 블록 exec: max|lp′ 차이| 0 (기준 ≤ 1e-9), 바뀐 argmax 다른 지문 0개 | 참조의 pre→post 바뀐 지문 18개 -> 맞음
+  R2 (SK 경로) 모든 c = ZERO, WA1 λ0, INV_R1fix ε1: 군별 BASE와 다른 지문 {'BASE': 0, 'SEL': 0, 'INV': 0, 'BAY': 0, 'SEL_pre': 0, 'INV_R1fix': 0, 'WA1': 0} | max|lp′ − lp| BASE 0, SEL 0, INV 0, BAY 0, SEL_pre 0, INV_R1fix 0, WA1 0 | INV 12개 ε 1: max|lp′ − lp| 0 | BAY_WA·BAY_L λ 0: 0 (기준 0개, ≤ 1e-12) -> 맞음
+  R4 누수 (fold f의 y를 섞음, seed 100 + f): f0: 섞인 행 502, T_f·T_(f,g) 같음 True, c_f(SEL·INV·BAY) 같음 True, BA_in 최대 차이 0; f1: 섞인 행 514, T_f·T_(f,g) 같음 True, c_f(SEL·INV·BAY) 같음 True, BA_in 최대 차이 0; f2: 섞인 행 506, T_f·T_(f,g) 같음 True, c_f(SEL·INV·BAY) 같음 True, BA_in 최대 차이 0; f3: 섞인 행 514, T_f·T_(f,g) 같음 True, c_f(SEL·INV·BAY) 같음 True, BA_in 최대 차이 0; f4: 섞인 행 511, T_f·T_(f,g) 같음 True, c_f(SEL·INV·BAY) 같음 True, BA_in 최대 차이 0 -> 맞음
+  재현 점검 요약: R1 참, R2(SK) 참, R4 참, R5 참, R6 참, R7 참
+
+== 2. P0-0 표 (design 4.1): 표지 40개 × 18라벨 출현 행 수 (train 전체) [0.1분]
+  표: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H40/p00_counts.csv
+  라벨별 n_k: gpt-5.5 150, gpt-5.6-luna 150, gpt-5.6-sol 150, gpt-5.6-terra 150, gpt-6-astra 150, gemini-3.1-pro-preview 150, gemini-3.6-flash 150, gemini-3.7-flash 150, gemini-3.8-flash 150, claude-fable-5 149, claude-opus-4-6 150, claude-opus-4-8 150, claude-opus-5 150, claude-sonnet-5 150, qwen3.8-max 150, glm-5.3 150, glm-5.3-flash 150, kimi-k3 150
+  | 표지 | 합계 | 0인 칸 | e_min 5 금지 칸 | e_min 0 금지 칸 | fold마다 달라지는 0인 칸 | 0인 라벨 (e_min 5 금지면 *) |
+  | ' — ' | 86 | 14 | 0 | 14 | 0 | gpt-5.5, gpt-5.6-luna, gpt-5.6-sol, gpt-5.6-terra, gpt-6-astra, gemini-3.1-pro-preview, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash, claude-fable-5, claude-opus-4-8, claude-sonnet-5, qwen3.8-max, kimi-k3 |
+  | '—' | 1052 | 3 | 3 | 3 | 1 | gemini-3.1-pro-preview*, gemini-3.6-flash*, gemini-3.8-flash* |
+  | '–' | 11 | 12 | 0 | 12 | 1 | gpt-5.5, gpt-6-astra, gemini-3.1-pro-preview, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash, claude-fable-5, claude-opus-4-6, claude-opus-4-8, claude-sonnet-5, qwen3.8-max, glm-5.3 |
+  | '’' | 567 | 7 | 7 | 7 | 0 | claude-fable-5*, claude-opus-4-6*, claude-opus-4-8*, claude-opus-5*, claude-sonnet-5*, glm-5.3*, glm-5.3-flash* |
+  | '‘' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | '“' | 93 | 10 | 10 | 10 | 1 | gemini-3.1-pro-preview*, gemini-3.6-flash*, gemini-3.7-flash*, claude-fable-5*, claude-opus-4-6*, claude-opus-4-8*, claude-opus-5*, claude-sonnet-5*, glm-5.3*, glm-5.3-flash* |
+  | '”' | 93 | 10 | 10 | 10 | 1 | gemini-3.1-pro-preview*, gemini-3.6-flash*, gemini-3.7-flash*, claude-fable-5*, claude-opus-4-6*, claude-opus-4-8*, claude-opus-5*, claude-sonnet-5*, glm-5.3*, glm-5.3-flash* |
+  | '«' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | '»' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | '"' | 109 | 6 | 6 | 6 | 1 | gpt-5.6-luna*, gpt-5.6-sol*, gpt-5.6-terra*, gpt-6-astra*, gemini-3.7-flash*, qwen3.8-max* |
+  | ';' | 1044 | 0 | 0 | 0 | 0 |  |
+  | ':' | 1407 | 0 | 0 | 0 | 0 |  |
+  | '(' | 29 | 6 | 0 | 6 | 4 | gpt-5.5, gemini-3.1-pro-preview, gemini-3.8-flash, claude-opus-4-6, qwen3.8-max, glm-5.3-flash |
+  | ')' | 29 | 6 | 0 | 6 | 4 | gpt-5.5, gemini-3.1-pro-preview, gemini-3.8-flash, claude-opus-4-6, qwen3.8-max, glm-5.3-flash |
+  | '[' | 1 | 17 | 0 | 17 | 1 | gpt-5.5, gpt-5.6-sol, gpt-5.6-terra, gpt-6-astra, gemini-3.1-pro-preview, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash, claude-fable-5, claude-opus-4-6, claude-opus-4-8, claude-opus-5, claude-sonnet-5, qwen3.8-max, glm-5.3, glm-5.3-flash, kimi-k3 |
+  | ']' | 1 | 17 | 0 | 17 | 1 | gpt-5.5, gpt-5.6-sol, gpt-5.6-terra, gpt-6-astra, gemini-3.1-pro-preview, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash, claude-fable-5, claude-opus-4-6, claude-opus-4-8, claude-opus-5, claude-sonnet-5, qwen3.8-max, glm-5.3, glm-5.3-flash, kimi-k3 |
+  | '**' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | '`' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | '…' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | '•' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | '\n' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | '\n\n' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | 'e.g.' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | 'i.e.' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | 'However,' | 15 | 11 | 0 | 11 | 4 | gpt-5.5, gpt-5.6-sol, gpt-5.6-terra, claude-fable-5, claude-opus-4-8, claude-opus-5, claude-sonnet-5, qwen3.8-max, glm-5.3, glm-5.3-flash, kimi-k3 |
+  | 'Overall,' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | 'In conclusion' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | 'Therefore,' | 6 | 15 | 0 | 15 | 1 | gpt-5.5, gpt-5.6-luna, gpt-5.6-sol, gpt-5.6-terra, gpt-6-astra, gemini-3.8-flash, claude-fable-5, claude-opus-4-6, claude-opus-4-8, claude-opus-5, claude-sonnet-5, qwen3.8-max, glm-5.3, glm-5.3-flash, kimi-k3 |
+  | 'Moreover,' | 2 | 16 | 0 | 16 | 2 | gpt-5.5, gpt-5.6-sol, gpt-5.6-terra, gpt-6-astra, gemini-3.1-pro-preview, gemini-3.6-flash, gemini-3.7-flash, claude-fable-5, claude-opus-4-6, claude-opus-4-8, claude-opus-5, claude-sonnet-5, qwen3.8-max, glm-5.3, glm-5.3-flash, kimi-k3 |
+  | '\t' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | ' - ' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | ' = ' | 3 | 15 | 0 | 15 | 3 | gpt-5.5, gpt-6-astra, gemini-3.1-pro-preview, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash, claude-fable-5, claude-opus-4-6, claude-opus-4-8, claude-opus-5, claude-sonnet-5, qwen3.8-max, glm-5.3, glm-5.3-flash, kimi-k3 |
+  | '\n- ' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | '\n1.' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | '###' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | '```' | 0 | 18 | 0 | 0 | 0 | (모두) |
+  | '> ' | 1 | 17 | 0 | 17 | 1 | gpt-5.5, gpt-5.6-luna, gpt-5.6-sol, gpt-5.6-terra, gpt-6-astra, gemini-3.1-pro-preview, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash, claude-fable-5, claude-opus-4-6, claude-opus-4-8, claude-sonnet-5, qwen3.8-max, glm-5.3, glm-5.3-flash, kimi-k3 |
+  | curly(’‘“”) | 607 | 7 | 7 | 7 | 0 | claude-fable-5*, claude-opus-4-6*, claude-opus-4-8*, claude-opus-5*, claude-sonnet-5*, glm-5.3*, glm-5.3-flash* |
+  | '(straight) | 835 | 1 | 1 | 1 | 1 | gpt-5.6-sol* |
+  | 붙인 —(\S—|—\S) | 966 | 3 | 3 | 3 | 1 | gemini-3.1-pro-preview*, gemini-3.6-flash*, gemini-3.8-flash* |
+  합계: 0인 칸 535 / 720, e_min 5 금지 칸 47, e_min 0 금지 칸 193 | fold 표 T_0..T_4 0인 칸 546 / 541 / 542 / 536 / 538, e_min 5 금지 칸 21 / 21 / 22 / 27 / 29 | fold마다 달라지는 0인 칸 28개
+  규칙 감사 (train 전체, 표지가 있는데 라벨이 금지 집합인 행; R1 셀 8 _audit 정의 + GUARDS):
+    R1 spaced ' — ': 표지 있는 행 86, 위반 0
+    R1 curly ’‘“”: 표지 있는 행 607, 위반 0
+    R1 em —: 표지 있는 행 1052, 위반 1
+    (R1 셀 8 참고) Em-dash + Curly overlap 132
+    GUARD ' — ' (허용 4): 표지 있는 행 86, 위반 0
+    GUARD '’' (허용 11): 표지 있는 행 567, 위반 0
+    GUARD '"' (허용 13): 표지 있는 행 109, 위반 0
+    GUARD '“' (허용 8): 표지 있는 행 93, 위반 0
+    GUARD '–' (허용 7): 표지 있는 행 11, 위반 0
+
+== 3. P0-1 분기별 위반 (design 4.2): 규칙 2개(fold 표), 걸린 행 = F_i가 비지 않음 [0.1분]
+  [INV(M_R1, e_min 0)] 걸린 행 1527 / 2699 (0.5658), 그중 18라벨 전부 금지 0, 참 라벨이 금지인 행(규칙 오탐) 1 (0.0007)
+    | 점수 | 위반 수 (argmax ∈ F) | 그중 참 라벨도 F | 금지 질량 평균 | 걸린 행 정확도 |
+    | ngram | 3 | 1 | 0.0227 | 0.4787 |
+    | LoRA | 1 | 1 | 0.0141 | 0.5979 |
+    | DeBERTa_H4 | 1 | 0 | 0.0134 | 0.5894 |
+    | BL | 1 | 1 | 0.0127 | 0.6149 |
+    | G | 1 | 1 | 0.0125 | 0.6261 |
+    | SK | 1 | 1 | 0.0124 | 0.6300 |
+  [INV(M_ALL, e_min 5)] 걸린 행 1806 / 2699 (0.6691), 그중 18라벨 전부 금지 0, 참 라벨이 금지인 행(규칙 오탐) 2 (0.0011)
+    | 점수 | 위반 수 (argmax ∈ F) | 그중 참 라벨도 F | 금지 질량 평균 | 걸린 행 정확도 |
+    | ngram | 4 | 1 | 0.0217 | 0.4790 |
+    | LoRA | 2 | 1 | 0.0141 | 0.6008 |
+    | DeBERTa_H4 | 2 | 1 | 0.0122 | 0.5914 |
+    | BL | 2 | 2 | 0.0127 | 0.6229 |
+    | G | 2 | 2 | 0.0122 | 0.6312 |
+    | SK | 2 | 2 | 0.0121 | 0.6346 |
+  n-gram 벡터라이저 (v10 노트북 셀 16, v8 n-gram): 적합된 벡터라이저가 없어 같은 설정으로 train 전체(2,699행)에 맞춰 확인
+    공통 인자 (MultiViewVectorizer): lowercase=False, sublinear_tf=True, min_df=2, dtype=np.float32 | 문체 블록 27개에 —, ' — ', –, ’, ', “+”, " 100단어당 개수 포함 (stylo_feats)
+    view char: analyzer char, ngram_range (3, 5), lowercase False, strip_accents None, token_pattern '(char: 쓰지 않음)', max_features 250000, 가중 1.0 | 어휘 127861 | 문자를 포함한 n-gram 수: ' — ' 122, '—' 3153, '’' 966, '“' 253, '"' 497, '–' 48
+    view word: analyzer word, ngram_range (1, 2), lowercase False, strip_accents None, token_pattern '\\w+|[^\\w\\s]', max_features 150000, 가중 0.7 | 어휘 57793 | 문자를 포함한 n-gram 수: ' — ' 0, '—' 513, '’' 136, '“' 35, '"' 68, '–' 9
+    view shape: analyzer char, ngram_range (2, 6), lowercase False, strip_accents None, token_pattern '(char: 쓰지 않음)', max_features 60000, 가중 0.5 | 어휘 3549 | 문자를 포함한 n-gram 수: ' — ' 19, '—' 300, '’' 150, '“' 173, '"' 281, '–' 23
+    view func: analyzer word, ngram_range (1, 3), lowercase False, strip_accents None, token_pattern '\\S+', max_features 50000, 가중 0.5 | 어휘 7882 | 문자를 포함한 n-gram 수: ' — ' 64, '—' 319, '’' 47, '“' 70, '"' 127, '–' 6
+    살아남는가 (어떤 view든 그 문자를 포함한 n-gram이 있음): ' — ' 예, '—' 예, '’' 예, '“' 예, '"' 예, '–' 예
+
+== 4. nested 선택 (design 3.3): 안쪽 BA_in(c) = 안쪽 4 fold(T_(f,g))의 SK 예측 이어 붙인 BA, Δ_in = BA_in(c) − BA_in(ZERO) [0.2분]
+  | 후보 | f0 BA_in (Δ_in) | f1 BA_in (Δ_in) | f2 BA_in (Δ_in) | f3 BA_in (Δ_in) | f4 BA_in (Δ_in) | 전체 OOF BA (Δ) |
+  |  0 ZERO | 0.6483 (+0.0000) | 0.6414 (+0.0000) | 0.6391 (+0.0000) | 0.6495 (+0.0000) | 0.6446 (+0.0000) | 0.6446 (+0.0000) |
+  |  1 INV M_R1 e5 ε0.01 | 0.6483 (+0.0000) | 0.6414 (+0.0000) | 0.6391 (+0.0000) | 0.6495 (+0.0000) | 0.6446 (+0.0000) | 0.6446 (+0.0000) |
+  |  2 INV M_R1 e5 ε0 | 0.6483 (+0.0000) | 0.6414 (+0.0000) | 0.6391 (+0.0000) | 0.6495 (+0.0000) | 0.6446 (+0.0000) | 0.6446 (+0.0000) |
+  |  3 INV M_R1 e0 ε0.01 | 0.6483 (+0.0000) | 0.6414 (+0.0000) | 0.6391 (+0.0000) | 0.6495 (+0.0000) | 0.6446 (+0.0000) | 0.6446 (+0.0000) |
+  |  4 INV M_R1 e0 ε0 | 0.6483 (+0.0000) | 0.6414 (+0.0000) | 0.6391 (+0.0000) | 0.6495 (+0.0000) | 0.6446 (+0.0000) | 0.6446 (+0.0000) |
+  |  5 INV M_G5 e5 ε0.01 | 0.6483 (+0.0000) | 0.6414 (+0.0000) | 0.6391 (+0.0000) | 0.6495 (+0.0000) | 0.6446 (+0.0000) | 0.6446 (+0.0000) |
+  |  6 INV M_G5 e5 ε0 | 0.6483 (+0.0000) | 0.6414 (+0.0000) | 0.6391 (+0.0000) | 0.6495 (+0.0000) | 0.6446 (+0.0000) | 0.6446 (+0.0000) |
+  |  7 INV M_G5 e0 ε0.01 | 0.6474 (-0.0009) | 0.6414 (+0.0000) | 0.6386 (-0.0005) | 0.6486 (-0.0009) | 0.6446 (+0.0000) | 0.6442 (-0.0004) |
+  |  8 INV M_G5 e0 ε0 | 0.6474 (-0.0009) | 0.6414 (+0.0000) | 0.6377 (-0.0014) | 0.6481 (-0.0014) | 0.6446 (+0.0000) | 0.6442 (-0.0004) |
+  |  9 INV M_ALL e5 ε0.01 | 0.6479 (-0.0005) | 0.6409 (-0.0005) | 0.6400 (+0.0009) | 0.6491 (-0.0005) | 0.6441 (-0.0005) | 0.6442 (-0.0004) |
+  | 10 INV M_ALL e5 ε0 | 0.6479 (-0.0005) | 0.6409 (-0.0005) | 0.6400 (+0.0009) | 0.6491 (-0.0005) | 0.6441 (-0.0005) | 0.6442 (-0.0004) |
+  | 11 INV M_ALL e0 ε0.01 | 0.6465 (-0.0018) | 0.6395 (-0.0019) | 0.6400 (+0.0009) | 0.6472 (-0.0023) | 0.6441 (-0.0005) | 0.6438 (-0.0007) |
+  | 12 INV M_ALL e0 ε0 | 0.6446 (-0.0037) | 0.6386 (-0.0028) | 0.6386 (-0.0005) | 0.6444 (-0.0051) | 0.6428 (-0.0018) | 0.6427 (-0.0018) |
+  | 13 BAY_WA λ0.5 | 0.6502 (+0.0019) | 0.6409 (-0.0005) | 0.6400 (+0.0009) | 0.6500 (+0.0005) | 0.6460 (+0.0014) | 0.6453 (+0.0007) |
+  | 14 BAY_WA λ1 | 0.6465 (-0.0019) | 0.6409 (-0.0005) | 0.6395 (+0.0005) | 0.6500 (+0.0005) | 0.6451 (+0.0005) | 0.6450 (+0.0004) |
+  | 15 BAY_WA λ2 | 0.6488 (+0.0005) | 0.6400 (-0.0014) | 0.6414 (+0.0023) | 0.6519 (+0.0023) | 0.6451 (+0.0005) | 0.6457 (+0.0011) |
+  | 16 BAY_WA λ4 | 0.6493 (+0.0009) | 0.6409 (-0.0005) | 0.6386 (-0.0005) | 0.6509 (+0.0014) | 0.6460 (+0.0014) | 0.6446 (+0.0000) |
+  | 17 BAY_L λ0.01 | 0.6493 (+0.0009) | 0.6400 (-0.0014) | 0.6386 (-0.0005) | 0.6481 (-0.0014) | 0.6446 (+0.0000) | 0.6435 (-0.0011) |
+  | 18 BAY_L λ0.03 | 0.6497 (+0.0014) | 0.6409 (-0.0005) | 0.6395 (+0.0005) | 0.6495 (-0.0000) | 0.6451 (+0.0005) | 0.6453 (+0.0007) |
+  | 19 BAY_L λ0.1 | 0.6469 (-0.0014) | 0.6395 (-0.0019) | 0.6395 (+0.0005) | 0.6495 (-0.0000) | 0.6428 (-0.0019) | 0.6438 (-0.0007) |
+  | 20 BAY_L λ0.3 | 0.6400 (-0.0083) | 0.6335 (-0.0079) | 0.6293 (-0.0097) | 0.6403 (-0.0093) | 0.6321 (-0.0125) | 0.6335 (-0.0111) |
+  | 21 BAY_L λ1 | 0.6002 (-0.0482) | 0.5946 (-0.0468) | 0.5997 (-0.0394) | 0.5986 (-0.0509) | 0.6025 (-0.0421) | 0.6001 (-0.0444) |
+  SEL c_f: f0 BAY_WA λ0.5 / f1 INV M_G5 e0 ε0.01 / f2 BAY_WA λ2 / f3 BAY_WA λ2 / f4 BAY_WA λ0.5
+  INV c_f: f0 ZERO / f1 INV M_G5 e0 ε0.01 / f2 INV M_ALL e0 ε0.01 / f3 ZERO / f4 ZERO
+  BAY c_f: f0 BAY_WA λ0.5 / f1 ZERO / f2 BAY_WA λ2 / f3 BAY_WA λ2 / f4 BAY_WA λ0.5
+  c_full (5 fold OOF 전체, fold f 행은 T_f, SEL 규칙): BAY_WA λ2 (Δ +0.0011)
+  c_full이 BAY_WA λ2라 금지 칸 없음
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H40/sel.json
+
+== 5. SK 표 (design 4.3): 묶음 없음, 2,699행. Δ = 군 − BASE, 프롬프트 150개 paired bootstrap 1,000회 seed 0 [0.2분]
+  | 군 | SK BA | Δ [95%] | P(Δ>0) | fold별 Δ | Δ>0 fold | 바뀜 / 고침 / 망침 |
+  | BASE | 0.6446 | — | — | — | — | — |
+  | SEL | 0.6424 | -0.0022 (-0.002225) [-0.0048, +0.0004] | 0.042 | -0.0019 / +0.0000 / -0.0019 / -0.0056 / -0.0019 | 0/5 | 24 / 4 / 10 |
+  | INV | 0.6435 | -0.0011 (-0.001111) [-0.0026, +0.0000] | 0.000 | +0.0000 / +0.0000 / -0.0056 / +0.0000 / +0.0000 | 0/5 | 5 / 0 / 3 |
+  | BAY | 0.6424 | -0.0022 (-0.002225) [-0.0048, +0.0004] | 0.042 | -0.0019 / +0.0000 / -0.0019 / -0.0056 / -0.0019 | 0/5 | 23 / 4 / 10 |
+  | SEL_pre | 0.6424 | -0.0022 (-0.002225) [-0.0048, +0.0004] | 0.042 | -0.0019 / +0.0000 / -0.0019 / -0.0056 / -0.0019 | 0/5 | 24 / 4 / 10 |
+  | INV_R1fix | 0.6446 | +0.0000 (+0.000000) [+0.0000, +0.0000] | 0.000 | +0.0000 / +0.0000 / +0.0000 / +0.0000 / +0.0000 | 0/5 | 1 / 0 / 0 |
+  | WA1 | 0.6450 | +0.0004 (+0.000370) [-0.0015, +0.0026] | 0.588 | -0.0019 / +0.0074 / -0.0019 / +0.0000 / -0.0019 | 2/5 | 15 / 5 / 4 |
+  건드리는 행 (F_i가 비지 않은 행 = 걸린 행, 바뀐 행 = argmax가 BASE와 다름; |더한 값|은 금지 칸 밖, 행·라벨 전체 평균·최대):
+    SEL: 걸린 행 178 (0.0660), 바뀐 행 24 (0.0089), |더한 값| 평균 0.02957, 최대 0.5986
+    INV: 걸린 행 540 (0.2001), 바뀐 행 5 (0.0019), |더한 값| 평균 0, 최대 0
+    BAY: 걸린 행 0 (0.0000), 바뀐 행 23 (0.0085), |더한 값| 평균 0.02957, 최대 0.5986
+    SEL_pre: 걸린 행 178 (0.0660), 바뀐 행 24 (0.0089), |더한 값| 평균 0.02952, 최대 0.5947
+    INV_R1fix: 걸린 행 1 (0.0004), 바뀐 행 1 (0.0004), |더한 값| 평균 0, 최대 0
+    WA1: 걸린 행 0 (0.0000), 바뀐 행 15 (0.0056), |더한 값| 평균 0.03001, 최대 0.2993
+  오탐률 (INV 계열을 쓴 fold의 걸린 행 중 참 라벨 ∈ F_i):
+    SEL: 걸린 행 178, 참 라벨 금지 1 (0.0056) | 표지별 (금지 칸이 있는 표지가 있는 행, 그중 참 라벨 금지): ' — ' 0/24, '’' 0/127, '"' 0/21, '“' 1/22
+    INV: 걸린 행 540, 참 라벨 금지 7 (0.0130) | 표지별 (금지 칸이 있는 표지가 있는 행, 그중 참 라벨 금지): ' — ' 0/38, '’' 0/245, '"' 0/53, '“' 1/41, '–' 0/5, '—' 0/205, '”' 0/19, '(' 1/6, ')' 1/6, 'However,' 4/5, 'Therefore,' 0/1, 'Moreover,' 1/1, curly(’‘“”) 0/130, '(straight) 1/176, 붙인 —(\S—|—\S) 0/191
+  라벨별 recall Δ(SEL − BASE): gpt-5.5 +0.0000, gpt-5.6-luna +0.0000, gpt-5.6-sol +0.0000, gpt-5.6-terra +0.0000, gpt-6-astra +0.0000, gemini-3.1-pro-preview +0.0000, gemini-3.6-flash +0.0000, gemini-3.7-flash +0.0000, gemini-3.8-flash +0.0067, claude-fable-5 -0.0067, claude-opus-4-6 +0.0000, claude-opus-4-8 -0.0067, claude-opus-5 +0.0000, claude-sonnet-5 -0.0067, qwen3.8-max +0.0000, glm-5.3 -0.0133, glm-5.3-flash -0.0133, kimi-k3 +0.0000
+  바뀐 행 (정답, BASE → SEL) 상위 10: (glm-5.3-flash, glm-5.3-flash → glm-5.3) 2 망침; (glm-5.3, glm-5.3 → glm-5.3-flash) 2 망침; (gemini-3.8-flash, gemini-3.7-flash → gemini-3.8-flash) 1 고침; (qwen3.8-max, kimi-k3 → gemini-3.6-flash) 1; (gpt-5.6-luna, gpt-5.6-terra → gpt-5.6-luna) 1 고침; (claude-opus-4-8, claude-opus-4-8 → claude-sonnet-5) 1 망침; (claude-sonnet-5, glm-5.3-flash → claude-fable-5) 1; (glm-5.3, glm-5.3 → claude-opus-4-6) 1 망침; (glm-5.3, glm-5.3-flash → glm-5.3) 1 고침; (gpt-5.6-terra, gpt-5.5 → kimi-k3) 1
+
+== 6. 표지 비율 train / 대리 test / 풀 (design 4.4) [0.2분]
+  대리 test out/v14/H41/proxy/h41_proxy.parquet: 2700행, 라벨 18개 [0.3분]
+  풀 data/open-pool/ntl_open_pool.parquet: 231036행 중 18라벨 231036행 [0.4분]
+  표: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H40/rates.csv
+  | 표지 | train | 대리 | 풀 | 대리/train |
+  | ' — ' | 0.0319 | 0.0459 | 0.0279 | 1.44 |
+  | '—' | 0.3898 | 0.4170 | 0.3506 | 1.07 |
+  | '–' | 0.0041 | 0.0074 | 0.0130 | 1.82 |
+  | '’' | 0.2101 | 0.2704 | 0.2855 | 1.29 |
+  | '‘' | 0.0000 | 0.0000 | 0.0005 | nan |
+  | '“' | 0.0345 | 0.0726 | 0.0768 | 2.11 |
+  | '”' | 0.0345 | 0.0726 | 0.0768 | 2.11 |
+  | '«' | 0.0000 | 0.0000 | 0.0000 | nan |
+  | '»' | 0.0000 | 0.0000 | 0.0000 | nan |
+  | '"' | 0.0404 | 0.0781 | 0.0827 | 1.94 |
+  | ';' | 0.3868 | 0.3111 | 0.2980 | 0.80 |
+  | ':' | 0.5213 | 0.4841 | 0.4563 | 0.93 |
+  | '(' | 0.0107 | 0.0344 | 0.0473 | 3.21 |
+  | ')' | 0.0107 | 0.0344 | 0.0474 | 3.21 |
+  | '[' | 0.0004 | 0.0019 | 0.0007 | 5.00 |
+  | ']' | 0.0004 | 0.0019 | 0.0006 | 5.00 |
+  | '**' | 0.0000 | 0.0000 | 0.0000 | nan |
+  | '`' | 0.0000 | 0.0026 | 0.0004 | nan |
+  | '…' | 0.0000 | 0.0000 | 0.0005 | nan |
+  | '•' | 0.0000 | 0.0000 | 0.0000 | nan |
+  | '\n' | 0.0000 | 0.0000 | 0.0000 | nan |
+  | '\n\n' | 0.0000 | 0.0000 | 0.0000 | nan |
+  | 'e.g.' | 0.0000 | 0.0000 | 0.0003 | nan |
+  | 'i.e.' | 0.0000 | 0.0000 | 0.0000 | nan |
+  | 'However,' | 0.0056 | 0.0137 | 0.0287 | 2.47 |
+  | 'Overall,' | 0.0000 | 0.0000 | 0.0009 | nan |
+  | 'In conclusion' | 0.0000 | 0.0000 | 0.0000 | nan |
+  | 'Therefore,' | 0.0022 | 0.0011 | 0.0036 | 0.50 |
+  | 'Moreover,' | 0.0007 | 0.0022 | 0.0024 | 3.00 |
+  | '\t' | 0.0000 | 0.0000 | 0.0000 | nan |
+  | ' - ' | 0.0000 | 0.0044 | 0.0004 | nan |
+  | ' = ' | 0.0011 | 0.0130 | 0.0080 | 11.66 |
+  | '\n- ' | 0.0000 | 0.0000 | 0.0000 | nan |
+  | '\n1.' | 0.0000 | 0.0000 | 0.0000 | nan |
+  | '###' | 0.0000 | 0.0000 | 0.0000 | nan |
+  | '```' | 0.0000 | 0.0000 | 0.0000 | nan |
+  | '> ' | 0.0004 | 0.0030 | 0.0007 | 8.00 |
+  | curly(’‘“”) | 0.2249 | 0.2967 | 0.3136 | 1.32 |
+  | '(straight) | 0.3094 | 0.3019 | 0.2878 | 0.98 |
+  | 붙인 —(\S—|—\S) | 0.3579 | 0.3711 | 0.3228 | 1.04 |
+  r_core (M_G5 ∪ M_R1 = ["' — '", "'—'", "'–'", "'’'", "'“'", '\'"\'', 'curly(’‘“”)'] 중 하나라도 있는 행 비율): train 0.5769, 대리 0.6604, 풀 0.6313
+  r_core 라벨별 (train / 대리 / 풀): gpt-5.5 0.51/0.71/0.65, gpt-5.6-luna 0.69/0.77/0.73, gpt-5.6-sol 0.67/0.73/0.68, gpt-5.6-terra 0.59/0.73/0.69, gpt-6-astra 0.53/0.73/0.71, gemini-3.1-pro-preview 0.09/0.36/0.35, gemini-3.6-flash 0.21/0.31/0.35, gemini-3.7-flash 0.31/0.56/0.42, gemini-3.8-flash 0.27/0.42/0.43, claude-fable-5 0.83/0.75/0.76, claude-opus-4-6 0.77/0.80/0.67, claude-opus-4-8 0.66/0.63/0.60, claude-opus-5 0.82/0.79/0.76, claude-sonnet-5 0.75/0.78/0.74, qwen3.8-max 0.31/0.55/0.52, glm-5.3 0.85/0.79/0.77, glm-5.3-flash 0.81/0.73/0.78, kimi-k3 0.71/0.75/0.77
+  바깥 오탐률 (T_full 금지 칸을 대리·풀에 적용; 설정 ['INV M_R1 e0 ε0', 'INV M_ALL e5 ε0'] (c_full이 INV 계열이 아님)):
+    [INV M_R1 e0 ε0] proxy: 걸린 행 1732 / 2700 (0.6415), 그중 참 라벨 금지 0.0069 | 18라벨 전부 금지 0 | (전부 금지 뺀 적용 행 0.6415, 참 라벨 금지 0.0069)
+      깨지는 칸 상위 10 (표지 × 라벨, 행 수, 그 라벨 행 중 비율): ' — ' × kimi-k3 10 (0.067); ' — ' × claude-fable-5 2 (0.013)
+    [INV M_R1 e0 ε0] pool: 걸린 행 139592 / 231036 (0.6042), 그중 참 라벨 금지 0.0024 | 18라벨 전부 금지 26 | (전부 금지 뺀 적용 행 0.6041, 참 라벨 금지 0.0022)
+      깨지는 칸 상위 10 (표지 × 라벨, 행 수, 그 라벨 행 중 비율): ' — ' × kimi-k3 104 (0.010); ' — ' × claude-fable-5 69 (0.005); ' — ' × claude-sonnet-5 63 (0.005); curly(’‘“”) × claude-sonnet-5 60 (0.005); ' — ' × gpt-5.5 18 (0.001); ' — ' × qwen3.8-max 7 (0.002); ' — ' × gpt-5.6-sol 4 (0.000); ' — ' × claude-opus-4-8 3 (0.000); curly(’‘“”) × glm-5.3 1 (0.000); curly(’‘“”) × glm-5.3-flash 1 (0.000)
+    [INV M_ALL e5 ε0] proxy: 걸린 행 1991 / 2700 (0.7374), 그중 참 라벨 금지 0.0080 | 18라벨 전부 금지 0 | (전부 금지 뺀 적용 행 0.7374, 참 라벨 금지 0.0080)
+      깨지는 칸 상위 10 (표지 × 라벨, 행 수, 그 라벨 행 중 비율): '"' × gemini-3.7-flash 15 (0.100); '"' × qwen3.8-max 1 (0.007)
+    [INV M_ALL e5 ε0] pool: 걸린 행 164971 / 231036 (0.7140), 그중 참 라벨 금지 0.0028 | 18라벨 전부 금지 0 | (전부 금지 뺀 적용 행 0.7140, 참 라벨 금지 0.0028)
+      깨지는 칸 상위 10 (표지 × 라벨, 행 수, 그 라벨 행 중 비율): '"' × gemini-3.7-flash 275 (0.078); '(straight) × gpt-5.6-sol 65 (0.004); curly(’‘“”) × claude-sonnet-5 60 (0.005); '’' × claude-sonnet-5 57 (0.004); '“' × gemini-3.6-flash 32 (0.002); '”' × gemini-3.6-flash 32 (0.002); '“' × gemini-3.1-pro-preview 13 (0.001); '”' × gemini-3.1-pro-preview 13 (0.001); '"' × qwen3.8-max 11 (0.002); '“' × gemini-3.7-flash 5 (0.001)
+  H41 대리 로짓 참고값: 없음 (out/v14/H41/kernel_out/h41_proxy_logits.npz 없음; H41 result.md 없음)
+
+  저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H40/p0.json
+### H40 P0 끝 [0.4분]

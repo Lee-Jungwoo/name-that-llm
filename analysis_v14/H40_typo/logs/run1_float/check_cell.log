@@ -1,0 +1,51 @@
+c_full (sel.json, 수정 시각 2026-12-03 18:51:11): BAY_WA λ2 → CFG['typo40'] = {'kind': 'BAY_WA', 'lam': 2.0}
+v11 노트북 CFG: use_centering=True, center_gamma=G2, cluster_distance=0.9, sinkhorn rho/iters/damping/min_rows=0.35/10/0.5/200
+
+[m18] 2699행, 묶음 197개 | topic_clusters와 fast_clusters 분할 같음 True | 셀 30·32 lp − h24lib path_lp 최대 차이 0 | 셀 출력: 테스트 묶음 197개, 중심화 대상 지문 2569개 / 2699개 | 중심화 강도 γ(n_c) = G2 / 테스트에 적용: 예측이 바뀐 지문 85개 / 2699개 | 클래스별 예측 수 최소 75 / 최대 208
+  c_full BAY_WA λ2: 셀 대 h40lib(T_full) 예측 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | v11 대비 바뀜 45, 고침 16 / 망침 15, BA 0.6783 → 0.6787 | H40 타이포그래피 단계 {'kind': 'BAY_WA', 'lam': 2.0}: test 행 2699, 걸린 행 1743, argmax가 바뀐 행 45
+  참고 INV M_ALL e5 ε0.01: 셀 대 h40lib(T_full) 예측 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | v11 대비 바뀜 1, 고침 1 / 망침 0, BA 0.6783 → 0.6787 | H40 타이포그래피 단계 {'kind': 'INV', 'M': 'M_ALL', 'e_min': 5, 'eps': 0.01}: test 행 2699, 걸린 행 1819, argmax가 바뀐 행 1
+  참고 INV M_R1 e0 ε0: 셀 대 h40lib(T_full) 예측 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | v11 대비 바뀜 0, 고침 0 / 망침 0, BA 0.6783 → 0.6783 | H40 타이포그래피 단계 {'kind': 'INV', 'M': 'M_R1', 'e_min': 0, 'eps': 0.0}: test 행 2699, 걸린 행 1527, argmax가 바뀐 행 0
+  참고 BAY_WA λ1: 셀 대 h40lib(T_full) 예측 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | v11 대비 바뀜 26, 고침 9 / 망침 8, BA 0.6783 → 0.6787 | H40 타이포그래피 단계 {'kind': 'BAY_WA', 'lam': 1.0}: test 행 2699, 걸린 행 1743, argmax가 바뀐 행 26
+  참고 BAY_L λ0.1: 셀 대 h40lib(T_full) 예측 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | v11 대비 바뀜 74, 고침 18 / 망침 27, BA 0.6783 → 0.6749 | H40 타이포그래피 단계 {'kind': 'BAY_L', 'lam': 0.1}: test 행 2699, 걸린 행 2699, argmax가 바뀐 행 74
+  (43초)
+
+[m6 seed 0] 900행, 묶음 168개 | topic_clusters와 fast_clusters 분할 같음 True | 셀 30·32 lp − h24lib path_lp 최대 차이 0 | 셀 출력: 테스트 묶음 168개, 중심화 대상 지문 888개 / 900개 | 중심화 강도 γ(n_c) = G2 / 테스트에 적용: 예측이 바뀐 지문 24개 / 900개 | 클래스별 예측 수 최소 25 / 최대 63
+  c_full BAY_WA λ2: 셀 대 h40lib(T_full) 예측 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | v11 대비 바뀜 14, 고침 7 / 망침 4, BA 0.6677 → 0.6715 | H40 타이포그래피 단계 {'kind': 'BAY_WA', 'lam': 2.0}: test 행 900, 걸린 행 603, argmax가 바뀐 행 14
+  (3초)
+
+[mvar seed 0] 1535행, 묶음 185개 | topic_clusters와 fast_clusters 분할 같음 True | 셀 30·32 lp − h24lib path_lp 최대 차이 0 | 셀 출력: 테스트 묶음 185개, 중심화 대상 지문 1492개 / 1535개 | 중심화 강도 γ(n_c) = G2 / 테스트에 적용: 예측이 바뀐 지문 46개 / 1535개 | 클래스별 예측 수 최소 45 / 최대 112
+  c_full BAY_WA λ2: 셀 대 h40lib(T_full) 예측 다른 지문 0, lp 최대 차이 0 (기준 0, ≤ 1e-9) -> 통과 | v11 대비 바뀜 31, 고침 16 / 망침 6, BA 0.6680 → 0.6741 | H40 타이포그래피 단계 {'kind': 'BAY_WA', 'lam': 2.0}: test 행 1535, 걸린 행 1027, argmax가 바뀐 행 31
+  (11초)
+
+test 0행 BAY_WA λ2: 통과, final_lp (0, 18)
+test 0행 INV M_ALL e5 ε0.01: 통과, final_lp (0, 18)
+test 0행 INV M_R1 e0 ε0: 통과, final_lp (0, 18)
+test 0행 BAY_WA λ1: 통과, final_lp (0, 18)
+test 0행 BAY_L λ0.1: 통과, final_lp (0, 18)
+test 1행 BAY_WA λ2: 통과, final_lp (1, 18)
+test 1행 INV M_ALL e5 ε0.01: 통과, final_lp (1, 18)
+test 1행 INV M_R1 e0 ε0: 통과, final_lp (1, 18)
+test 1행 BAY_WA λ1: 통과, final_lp (1, 18)
+test 1행 BAY_L λ0.1: 통과, final_lp (1, 18)
+test 2행 BAY_WA λ2: 통과, final_lp (2, 18)
+test 2행 INV M_ALL e5 ε0.01: 통과, final_lp (2, 18)
+test 2행 INV M_R1 e0 ε0: 통과, final_lp (2, 18)
+test 2행 BAY_WA λ1: 통과, final_lp (2, 18)
+test 2행 BAY_L λ0.1: 통과, final_lp (2, 18)
+test 3행 BAY_WA λ2: 통과, final_lp (3, 18)
+test 3행 INV M_ALL e5 ε0.01: 통과, final_lp (3, 18)
+test 3행 INV M_R1 e0 ε0: 통과, final_lp (3, 18)
+test 3행 BAY_WA λ1: 통과, final_lp (3, 18)
+test 3행 BAY_L λ0.1: 통과, final_lp (3, 18)
+test 5행 BAY_WA λ2: 통과, final_lp (5, 18)
+test 5행 INV M_ALL e5 ε0.01: 통과, final_lp (5, 18)
+test 5행 INV M_R1 e0 ε0: 통과, final_lp (5, 18)
+test 5행 BAY_WA λ1: 통과, final_lp (5, 18)
+test 5행 BAY_L λ0.1: 통과, final_lp (5, 18)
+
+[로컬 3행 smoke] data/name-that-llm/test.csv, test_lp = OOF G 3행(대신 씀), 셀 30·32·H40·34
+  셀 출력: 테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2 / 테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다. / H40 타이포그래피 단계 {'kind': 'BAY_WA', 'lam': 2.0}: test 행 3, 걸린 행 0, argmax가 바뀐 행 0
+  submission.parquet (3, 2) ['id', 'model'] → /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H40/smoke/submission.parquet | [{'id': '00353fb1c541', 'model': 'qwen3.8-max'}, {'id': '005f5a9a6139', 'model': 'claude-opus-4-8'}, {'id': '0062a53d5487', 'model': 'gemini-3.6-flash'}] -> 통과
+
+check_cell 결과: 모두 같음 [1.1분]
+### H40 셀 점검 끝

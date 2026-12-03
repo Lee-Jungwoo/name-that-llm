@@ -1,0 +1,15 @@
+{
+  "title": "v14 H40 타이포그래피 (selftest + all)",
+  "requester_name": "v14 실험 H40",
+  "requester_dispatch": "ctx_77156d3fc595",
+  "kind": "cpu",
+  "job_id": "v14_H40_both",
+  "cmd": "bash analysis_v14/H40_typo/run_h40.sh both",
+  "log": "analysis_v14/H40_typo/logs/run_h40.log",
+  "outputs": ["out/v14/H40/p0.json", "out/v14/H40/sel.json", "out/v14/H40/sim_res.json", "out/v14/H40/sim_runs.csv", "out/v14/H40/p00_counts.csv", "out/v14/H40/rates.csv"],
+  "done_marker": "### run_h40 both 끝",
+  "fail_marker": "### run_h40 실패",
+  "est_mem_gb": 4,
+  "est_cores": 2,
+  "timeout_h": 3
+}

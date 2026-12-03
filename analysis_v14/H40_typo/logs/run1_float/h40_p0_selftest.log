@@ -1,0 +1,13 @@
+== 0. 입력 [0.0분] — SELFTEST (R1·R2·R4·R5·R6·R7만)
+  OOF 2699행, 라벨 18개, 프롬프트 150개 | 표지 40개 | 후보 22개 | 군 ['BASE', 'SEL', 'INV', 'BAY', 'SEL_pre', 'INV_R1fix', 'WA1']
+  분기 온도 (bh.T): {'ng': 0.2, 'lora': 1, 'deb': 1}
+
+== 1. 재현 점검 (design 5장) [0.1분]
+  R1 v11 M1 / 게이트 뒤 / SK: 0.6342 / 0.6420 / 0.6446 (기대 0.6342 / 0.642 / 0.6446 ± 0.0005) -> 맞음
+  R7 train 전체 표지 행 수 (1.3): ' — ' 86, '—' 1052, '–' 11, '’' 567, '‘' 0, '“' 93, '”' 93, '"' 109, "'" 835, '…' 0, '•' 0 -> 맞음
+  R5 1.2 규칙 옮김 (노트북 코드에서 다시 뽑음): R1 spaced 표지 같음; R1 em 표지 같음; R1 curly 문자 같음; R1 spaced 허용 4 같음; R1 셀 8 감사 spaced 허용 같음; R1 curly 금지(claude·glm) 같음; R1 em 금지(gemini) 같음; GUARDS 5개 (표지·허용 집합) 같음; V31 표지 37개 같음; V31 상수 kappa (24.0,) 같음; V31 상수 rate (0.01, 0.99) 같음; V31 상수 fw (0.25, 2.0) 같음; V31 상수 ev_mult (1.5,) 같음; V31 상수 ev_clip (0.3, 0.3) 같음; V31 상수 conf (0.6, 0.6) 같음; V31 상수 len (80.0, 0.4) 같음; V31 상수 cov (4.0, 0.45) 같음 -> 같음
+  R6 BAY_WA(λ1, T_full, SK lp 2,699행) vs 노트북 V31 블록 exec: max|lp′ 차이| 0 (기준 ≤ 1e-9), 바뀐 argmax 다른 지문 0개 | 참조의 pre→post 바뀐 지문 18개 -> 맞음
+  R2 (SK 경로) 모든 c = ZERO, WA1 λ0, INV_R1fix ε1: 군별 BASE와 다른 지문 {'BASE': 0, 'SEL': 0, 'INV': 0, 'BAY': 0, 'SEL_pre': 0, 'INV_R1fix': 0, 'WA1': 0} | max|lp′ − lp| BASE 0, SEL 0, INV 0, BAY 0, SEL_pre 0, INV_R1fix 0, WA1 0 | INV 12개 ε 1: max|lp′ − lp| 0 | BAY_WA·BAY_L λ 0: 0 (기준 0개, ≤ 1e-12) -> 맞음
+  R4 누수 (fold f의 y를 섞음, seed 100 + f): f0: 섞인 행 502, T_f·T_(f,g) 같음 True, c_f(SEL·INV·BAY) 같음 True, BA_in 최대 차이 0; f1: 섞인 행 514, T_f·T_(f,g) 같음 True, c_f(SEL·INV·BAY) 같음 True, BA_in 최대 차이 0; f2: 섞인 행 506, T_f·T_(f,g) 같음 True, c_f(SEL·INV·BAY) 같음 True, BA_in 최대 차이 0; f3: 섞인 행 514, T_f·T_(f,g) 같음 True, c_f(SEL·INV·BAY) 같음 True, BA_in 최대 차이 0; f4: 섞인 행 511, T_f·T_(f,g) 같음 True, c_f(SEL·INV·BAY) 같음 True, BA_in 최대 차이 0 -> 맞음
+  재현 점검 요약: R1 참, R2(SK) 참, R4 참, R5 참, R6 참, R7 참
+### H40 P0 끝 [0.1분]
