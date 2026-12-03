@@ -1,0 +1,66 @@
+h35_gpu.py CFG 덮어쓰기: {'deb_grad_ckpt': True, 'deb_stage2_budget_h': 2.0, 'deb_file_tag': 'v14h35'}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/linux/jw/name-that-llm/analysis_v4/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+[  2.6초] T1 fold = oof_v4 fold, fold 0 540행, V11 OOF ids·y·fold 같음: fold별 [540, 540, 540, 539, 540] -> 통과
+[  2.6초] 치환 amp/풀/matplotlib/훅: 각 1곳, deb_train_stage가 _h35_hook을 부름 True, pool None, CFG 덮어쓰기, 곡선 파일 deb_curve_v14h35.csv, 기본 훅 = 아무것도 안 함 -> 통과
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+DeBERTa: /home/linux/jw/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[selftest-hook-on] 행 40개 | 스텝 12 (epoch 4, 실효 배치 16) | warmup 1 | 최대 lr 본체 0.001 / 헤드 0.02 | 배치 seed 42(+epoch)
+[selftest-hook-on] 1/12 loss 2.904 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-on] 2/12 loss 2.903 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-on] 3/12 loss 2.903 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-on] 4/12 loss 2.895 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-on] 5/12 loss 2.884 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-on] 6/12 loss 2.880 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-on] 7/12 loss 2.865 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-on] 8/12 loss 2.851 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-on] 9/12 loss 2.844 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-on] 10/12 loss 2.827 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-on] 11/12 loss 2.814 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-on] 12/12 loss 2.807 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-on] 완료: 12스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.0분
+[  6.0초] T5 훅 호출 = T, SWA 개수 = T − s₀ + 1, EMA Σw = 1: T 기대 12, 호출 12, 스텝 [1, 12] 연속 True | EMA n 12 Σw 1.000000000000, SWA n 6 s₀ 7, EMA98 n 12 Σw 1.000000000000, EMA995 n 12 Σw 1.000000000000, SWA75 n 3 s₀ 10, EMA80 n 12 Σw 1.000000000000, EMA0 n 12 Σw 1.000000000000, SWAT n 1 s₀ 12 | Stage 1b 대비 가중치 최대 이동 0.129 -> 통과
+[  6.0초] 훅 버퍼(마지막 호출) = 모델 파라미터 θ_T: 최대 절대 차이 0.0 -> 통과
+[  6.2초] T3 EMA 재귀식 = 직접 가중 합: 상대 차이 9.11e-08 | Σw 1.000000000000 | 참고 ‖θ_X − θ_T‖/‖θ_T‖ 0.0124 -> 통과
+[  6.2초] T3 SWA 재귀식 = 직접 가중 합: 상대 차이 4.73e-08 | s₀ 7, 개수 6 | 참고 ‖θ_X − θ_T‖/‖θ_T‖ 0.0020 -> 통과
+[  6.2초] T3 EMA98 재귀식 = 직접 가중 합: 상대 차이 1.13e-07 | Σw 1.000000000000 | 참고 ‖θ_X − θ_T‖/‖θ_T‖ 0.0120 -> 통과
+[  6.3초] T3 EMA995 재귀식 = 직접 가중 합: 상대 차이 8.16e-08 | Σw 1.000000000000 | 참고 ‖θ_X − θ_T‖/‖θ_T‖ 0.0126 -> 통과
+[  6.3초] T3 SWA75 재귀식 = 직접 가중 합: 상대 차이 4.30e-08 | s₀ 10, 개수 3 | 참고 ‖θ_X − θ_T‖/‖θ_T‖ 0.0002 -> 통과
+[  6.4초] T3 EMA80 재귀식 = 직접 가중 합: 상대 차이 1.10e-07 | Σw 1.000000000000 | 참고 ‖θ_X − θ_T‖/‖θ_T‖ 0.0051 -> 통과
+[  6.4초] T2 EMA d = 0 = θ_T, SWA s₀ = T = θ_T, 그 로짓 = C0 로짓: 가중치 최대 절대 차이 EMA0 0.0, SWAT 0.0 | 로짓 최대 절대 차이 EMA0 0.0, SWAT 0.0 | SWAT 개수 1 -> 통과
+[  6.6초] 평평함 대리: 끝나면 모델 = 기준 가중치, 두 번 같은 값, 잡음이 CE를 바꿈: 복원 최대 절대 차이 0.0 | CE 증가 σ 0.002: [0.000259, 0.000144], σ 0.005: [0.000649, 0.000363] -> 통과
+[selftest-hook-off] 행 40개 | 스텝 12 (epoch 4, 실효 배치 16) | warmup 1 | 최대 lr 본체 0.001 / 헤드 0.02 | 배치 seed 42(+epoch)
+[selftest-hook-off] 1/12 loss 2.904 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off] 2/12 loss 2.903 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off] 3/12 loss 2.903 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off] 4/12 loss 2.895 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off] 5/12 loss 2.884 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off] 6/12 loss 2.880 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off] 7/12 loss 2.865 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off] 8/12 loss 2.851 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off] 9/12 loss 2.844 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off] 10/12 loss 2.827 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off] 11/12 loss 2.814 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off] 12/12 loss 2.807 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off] 완료: 12스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.0분
+[selftest-hook-off2] 행 40개 | 스텝 12 (epoch 4, 실효 배치 16) | warmup 1 | 최대 lr 본체 0.001 / 헤드 0.02 | 배치 seed 42(+epoch)
+[selftest-hook-off2] 1/12 loss 2.904 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off2] 2/12 loss 2.903 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off2] 3/12 loss 2.903 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off2] 4/12 loss 2.895 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off2] 5/12 loss 2.884 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off2] 6/12 loss 2.880 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off2] 7/12 loss 2.865 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off2] 8/12 loss 2.851 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off2] 9/12 loss 2.844 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off2] 10/12 loss 2.827 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off2] 11/12 loss 2.814 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off2] 12/12 loss 2.807 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[selftest-hook-off2] 완료: 12스텝, 비정상 손실로 건너뜀 0회, fp16 overflow로 건너뛴 갱신 0회, 0.0분
+[  7.9초] T4 훅 켬/끔 마지막 가중치 같음: 최대 절대 차이 켬 vs 끔 0.0 | 참고: 끔 vs 끔 0.0 -> 통과
+== H35 selftest 통과 == (13개 점검, 7.9초)
