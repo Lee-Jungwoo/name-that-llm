@@ -186,3 +186,18 @@
 
 - `out/v14/H29` 합 1.5 MB. 가중치·캐시 같은 큰 파일은 없습니다.
 - 9장 커널 준비(노트북·`kernel/`)는 규칙상 채택이 아니라 하지 않았습니다.
+
+## LB 확인 (spec_S3_lb.md, S1 결정)
+
+| 항목 | 값 |
+|---|---|
+| 노트북·커널 | `name_that_llm_v14_H29.ipynb` = v11 + 셀 8 CFG `push_k=9, push_a=3.0` + 셀 30 보정 한 단계 (`make_v14_H29.py`, 커밋 999e233). 비공개 커널 `blkbeansoymilk/name-that-llm-v14-h29` **v1** (expq `v14_h29_kernel`, done, 35분 16초, 14:51:34 끝) |
+| 커널 로그 대 v11 | Traceback 없음. 시간 말고 v11 커널 로그와 같고 한 줄만 더 있음: `작은 묶음 밀어내기 (k 9, a 3.0): 대상 지문(n_i ≤ k) 3개, 점수가 바뀐 지문 0개 / 3개`. n-gram OOF BA 0.5016, LoRA 0.6072, DeBERTa 0.5972, `OOF BA: 블렌드 0.6342 -> 게이트 0.6427 \| OOF에서 바뀐 지문 201개` (v11과 같음) |
+| 보이는 test 3행 | submission 3행이 v11 제출과 같음 (바뀐 지문 0개 / 3개, 묶음 크기 1이라 보정 없음) |
+| OOF 셀 점검 (`check_cell.py`) | 노트북 셀 30·32 대 h29lib (k 9, a 3): m18·m6 seed 0·m3 seed 0 모두 예측 다른 지문 0개, lp 최대 차이 0, topic_clusters = fast_clusters 분할 → 모두 같음. 0·1·2·3·5행 test 통과, 3행 smoke 통과 |
+| 바뀐 예측 비율 (v11 경로 대비, test 대리값) | m18 12 / 2699 (0.0044), 고침 6 / 망침 4, BA Δ +0.0007 · m6 seed 0 49 / 900 (0.0544), 22 / 13, Δ +0.0109 · m3 seed 0 14 / 450 (0.0311), 2 / 6, Δ −0.0097 |
+| 제출 | expq `v14_h29_submit` (kaggle_submit, s1_decision true) 1회, ref **59288087**, 메시지 `v14-H29 v11 + small-cluster push k9 a3`, 2026-12-03 05:52:06 UTC |
+| **Public LB** | **0.606** (SubmissionStatus.COMPLETE) — v11 0.610 대비 **−0.004** |
+
+- Public LB가 v11보다 0.004 낮습니다. 숨은 test에서 보정이 바꾼 지문 수는 커널 로그로 알 수 없습니다(보이는 3행만 출력됨).
+- −0.004가 Public 표본 잡음 안인지는 이 값 하나로 가를 수 없습니다(추정). 판정은 S2·S1이 합니다.
