@@ -1,0 +1,59 @@
+===== expq v14_h16_smoke 시작 2026-12-03 08:42:27 =====
+### 2026-12-03 08:42:27 H16 smoke 시작 (commit c249bdc, pid 2602258)
+### 2026-12-03 08:42:27 .venv/bin/python -I analysis_v14/H16_lm_ratio/make_v14_H16.py -> analysis_v14/H16_lm_ratio/logs/make_v14_H16.log
+    Maximum resident set size (kbytes): 16120 | Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.05
+저장 analysis_v14/H16_lm_ratio/name_that_llm_v14_H16.ipynb md5 9d0ce394e858b2579990ba06eff5ef55 | h16_train.py md5 ab75308065bfc8bcc7d962c5f49e54c1 (743줄, 셀 2와 같음)
+커널 analysis_v14/H16_lm_ratio/kernel_p0: ntl-v14h16-p0.ipynb, 메타데이터 is_private True enable_gpu True enable_internet False model ['qwen-lm/qwen-3/Transformers/1.7b-base/1'] kernel_sources [] | 원본과 코드 diff []
+커널 analysis_v14/H16_lm_ratio/kernel_m1: ntl-v14h16-m1.ipynb, 메타데이터 is_private True enable_gpu True enable_internet False model ['qwen-lm/qwen-3/Transformers/1.7b-base/1'] kernel_sources ['blkbeansoymilk/ntl-v14h16-p0'] | 원본과 코드 diff ['-STAGE = "p0"', '+STAGE = "m1"']
+커널 analysis_v14/H16_lm_ratio/kernel_m2: ntl-v14h16-m2.ipynb, 메타데이터 is_private True enable_gpu True enable_internet False model ['qwen-lm/qwen-3/Transformers/1.7b-base/1'] kernel_sources [] | 원본과 코드 diff ['-STAGE = "p0"', '+STAGE = "m2"']
+### 2026-12-03 08:42:27 out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v14/H16_lm_ratio/smoke_cpu.py -> analysis_v14/H16_lm_ratio/logs/smoke_cpu.log
+    Maximum resident set size (kbytes): 1400324 | Elapsed (wall clock) time (h:mm:ss or m:ss): 23:23.23
+[점검] 맞음: A: KERNEL DONE p0, 예외 없음
+[점검] 맞음: A: R8 config·LoRA 파라미터 수 줄 (작은 모델 기대값과 같음)
+[점검] 맞음: A: 일꾼 2개에 라벨 나눔 [['gemini-3.7-flash'], ['gemini-3.8-flash']]
+[점검] 맞음: h16_scores_G_s0.npz: 키 ['fold', 'ids', 'labels', 'ntok', 's_e1', 's_e2', 'sum_e1', 'sum_e2', 'y'], [2699 × 2], labels [np.str_('gemini-3.7-flash'), np.str_('gemini-3.8-flash')], ids·y·fold = oof_v10·oof_v4, 유한, s·ntok = sum, ntok 1~31
+[점검] 맞음: A: E2 fold k 학습 행에 fold k 지문 0, 점수 행은 모두 fold k (0)
+[점검] 맞음: A: 출력 파일 ['adapters/gemini-3.7-flash_s0_e1.pt', 'adapters/gemini-3.8-flash_s0_e1.pt', 'probe.json', 'plan.json', 'times.json', 'train_log.csv', 'log_work_p0_0.txt', 'log_work_p0_1.txt']
+[점검] 맞음: A: train_log.csv E1 곡선 (48행 / 16 = 3스텝, 6줄), times.json 작업 2개
+[점검] 맞음: A: 어댑터 28개 텐서, 32,768 파라미터, fp32
+[점검] 맞음: A: 첫 갱신 B grad norm 0.303 > 0, E2 fold 5개(24행 × 2 epoch / 8 = 6스텝)
+[점검] 맞음: B: 멈춤 표시, KERNEL FAIL, 3.7 조각 전부·3.8 E1 어댑터만 남음, npz 없음
+[점검] 맞음: C: 이어 하기(입력에서 복사 10번, 탐침 이전 결과, 3.7 E2 다시 안 함, 3.8 E1 읽음), KERNEL DONE
+[점검] 맞음: h16_scores_G_s0.npz: 키 ['fold', 'ids', 'labels', 'ntok', 's_e1', 's_e2', 'sum_e1', 'sum_e2', 'y'], [2699 × 2], labels [np.str_('gemini-3.7-flash'), np.str_('gemini-3.8-flash')], ids·y·fold = oof_v10·oof_v4, 유한, s·ntok = sum, ntok 1~31
+[점검] 맞음: C: 이어 한 점수 = A 점수 (최대 절대 차이 0, 일꾼 수 2 vs 1과 무관)
+[점검] 맞음: D: 탐침 후보 4개(2 × ckpt 끔/켬) 실행, 선택 4×1 ckpt False (CPU는 메모리 0으로 기록), plan.json
+[점검] 맞음: E: STOP 시간, 학습 시작 안 함
+[점검] 맞음: F: KERNEL DONE m1, E2 전체 어댑터 5개 ['claude-fable-5_s0_full.pt', 'gemini-3.7-flash_s0_full.pt', 'gemini-3.8-flash_s0_full.pt', 'glm-5.3-flash_s0_full.pt', 'glm-5.3_s0_full.pt'], G는 P0 E1 어댑터 읽음(점수 안 냄)
+[점검] 맞음: h16_scores_F_s0.npz: 키 ['fold', 'ids', 'labels', 'ntok', 's_e1', 's_e2', 'sum_e1', 'sum_e2', 'y'], [2699 × 3], labels [np.str_('claude-fable-5'), np.str_('glm-5.3'), np.str_('glm-5.3-flash')], ids·y·fold = oof_v10·oof_v4, 유한, s·ntok = sum, ntok 1~31
+[점검] 맞음: F: E2 전체 학습 행 24(cap) × 2 epoch / 8 = 6스텝
+[점검] 맞음: G: G E1 어댑터 없음 -> plan에서 FAIL, 학습 시작 안 함
+[점검] 맞음: H: KERNEL DONE m2
+[점검] 맞음: h16_scores_G_s1.npz: 키 ['fold', 'ids', 'labels', 'ntok', 's_e1', 's_e2', 'sum_e1', 'sum_e2', 'y'], [2699 × 2], labels [np.str_('gemini-3.7-flash'), np.str_('gemini-3.8-flash')], ids·y·fold = oof_v10·oof_v4, 유한, s·ntok = sum, ntok 1~31
+[점검] 맞음: h16_scores_F_s1.npz: 키 ['fold', 'ids', 'labels', 'ntok', 's_e1', 's_e2', 'sum_e1', 'sum_e2', 'y'], [2699 × 3], labels [np.str_('claude-fable-5'), np.str_('glm-5.3'), np.str_('glm-5.3-flash')], ids·y·fold = oof_v10·oof_v4, 유한, s·ntok = sum, ntok 1~31
+[점검] 맞음: H: seed 1 점수가 seed 0과 다름 (최대 절대 차이 0.00641)
+[점검] 맞음: 커널 메타데이터 3개: 비공개, GPU, 인터넷 끔, 모델·대회·데이터셋, m1 kernel_sources
+smoke 점검 24/24 맞음 [23.3분]
+### H16 smoke 끝 (2026-12-03 09:05:50)
+	Command being timed: "bash -c bash analysis_v14/H16_lm_ratio/run_h16.sh smoke"
+	User time (seconds): 3316.34
+	System time (seconds): 538.11
+	Percent of CPU this job got: 274%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:23.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1400324
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 280
+	Minor (reclaiming a frame) page faults: 334961657
+	Voluntary context switches: 1217944
+	Involuntary context switches: 1489122
+	Swaps: 0
+	File system inputs: 562776
+	File system outputs: 118728
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

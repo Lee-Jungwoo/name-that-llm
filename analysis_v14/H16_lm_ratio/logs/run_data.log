@@ -1,0 +1,83 @@
+===== expq v14_h16_data 시작 2026-12-03 08:35:26 =====
+### 2026-12-03 08:35:26 H16 data 시작 (commit c249bdc, pid 2596373)
+### 2026-12-03 08:35:26 .venv/bin/python -I -W ignore analysis_v14/H16_lm_ratio/build_data.py -> analysis_v14/H16_lm_ratio/logs/build_data.log
+    Maximum resident set size (kbytes): 775336 | Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.46
+[R7] 맞음: 묶음 F 39,761행 (기대 39,761), 라벨 × 출처 표가 H13 build_e1.log와 같음
+[R7] 맞음: 짝 없는 행 fable / glm-5.3 / flash [9728, 6184, 9335] (기대 [9728, 6184, 9335])
+[R7] 맞음: gem U md5 16ad135370f8ec92089bdc9ae9848a4f (기대 16ad135370f8ec92089bdc9ae9848a4f)
+[R7] 맞음: e1_G_s0: 라벨별 [7148, 7148] (기대 7148 × 2), 짝 행 [6166, 6166]
+[R7] 맞음: e1_G_s0: train 정규화 중복 0 (기대 0)
+[R7] 맞음: e1_G_s0: colajia 출처 0행 (기대 0)
+[R7] 맞음: e1_G_s0: 빈 글 없음
+[R7] 맞음: e1_F_s0: 라벨별 [11022, 11022, 11022] (기대 11022 × 3), 짝 행 [4838, 4838, 4838]
+[R7] 맞음: e1_F_s0: train 정규화 중복 0 (기대 0)
+[R7] 맞음: e1_F_s0: colajia 출처 0행 (기대 0)
+[R7] 맞음: e1_F_s0: 빈 글 없음
+[R7] 맞음: e1_G_s1: 라벨별 [7148, 7148] (기대 7148 × 2), 짝 행 [6166, 6166]
+[R7] 맞음: e1_G_s1: train 정규화 중복 0 (기대 0)
+[R7] 맞음: e1_G_s1: colajia 출처 0행 (기대 0)
+[R7] 맞음: e1_G_s1: 빈 글 없음
+[R7] 맞음: e1_F_s1: 라벨별 [11022, 11022, 11022] (기대 11022 × 3), 짝 행 [4838, 4838, 4838]
+[R7] 맞음: e1_F_s1: train 정규화 중복 0 (기대 0)
+[R7] 맞음: e1_F_s1: colajia 출처 0행 (기대 0)
+[R7] 맞음: e1_F_s1: 빈 글 없음
+[R7] 맞음: train.csv 라벨(v10 ids 순서) = oof_v4 y = oof_v10 y
+[R7] 맞음: E2 fold k 학습 행(정답 c, fold ≠ k)에 fold k 지문 0개 (기대 0)
+[R7] 맞음: 프롬프트가 한 fold에만 있음 (프롬프트별 fold 수 최대 1)
+[R7] 맞음: dataset-metadata.json isPrivate true
+R7 모두 맞음 (23/23)
+total 44896
+drwxrwxr-x 2 ubuntu ubuntu     4096 12월  3 08:35 .
+drwxrwxr-x 3 ubuntu ubuntu     4096 12월  3 08:35 ..
+-rw-rw-r-- 1 ubuntu ubuntu      138 12월  3 08:35 dataset-metadata.json
+-rw-rw-r-- 1 ubuntu ubuntu 16012057 12월  3 08:35 e1_F_s0.parquet
+-rw-rw-r-- 1 ubuntu ubuntu 15974929 12월  3 08:35 e1_F_s1.parquet
+-rw-rw-r-- 1 ubuntu ubuntu  6947187 12월  3 08:35 e1_G_s0.parquet
+-rw-rw-r-- 1 ubuntu ubuntu  6961108 12월  3 08:35 e1_G_s1.parquet
+-rw-rw-r-- 1 ubuntu ubuntu    49692 12월  3 08:35 train_folds.parquet
+3e4ff52df2faa95f9dce2a5c1d8297ee  out/v14/H16/data/kds/e1_F_s0.parquet
+92096eef9b8717f9f20ec5caac7d59e9  out/v14/H16/data/kds/e1_F_s1.parquet
+f30355e882b80d745f0a1023019e2044  out/v14/H16/data/kds/e1_G_s0.parquet
+d08795bbbdb6509c274b54bdd8ec701f  out/v14/H16/data/kds/e1_G_s1.parquet
+2f16989b6d11019d7c59b1bd904ec636  out/v14/H16/data/kds/train_folds.parquet
+Starting upload for file e1_F_s1.parquet
+  0%|          | 0.00/15.2M [00:00<?, ?B/s]  0%|          | 16.0k/15.2M [00:00<01:57, 136kB/s]  2%|▏         | 288k/15.2M [00:00<00:10, 1.51MB/s]  4%|▍         | 608k/15.2M [00:00<00:12, 1.26MB/s]  5%|▌         | 784k/15.2M [00:00<00:13, 1.10MB/s]  6%|▋         | 976k/15.2M [00:00<00:11, 1.29MB/s]  9%|▉         | 1.39M/15.2M [00:00<00:08, 1.77MB/s] 12%|█▏        | 1.88M/15.2M [00:01<00:06, 2.30MB/s] 16%|█▌        | 2.42M/15.2M [00:01<00:04, 2.82MB/s] 20%|██        | 3.09M/15.2M [00:01<00:03, 3.46MB/s] 26%|██▌       | 3.95M/15.2M [00:01<00:02, 4.33MB/s] 32%|███▏      | 4.94M/15.2M [00:01<00:02, 5.21MB/s] 41%|████      | 6.17M/15.2M [00:01<00:01, 6.39MB/s] 50%|█████     | 7.64M/15.2M [00:01<00:01, 7.86MB/s] 61%|██████    | 9.30M/15.2M [00:02<00:00, 9.23MB/s] 75%|███████▌  | 11.4M/15.2M [00:02<00:00, 11.2MB/s] 92%|█████████▏| 14.1M/15.2M [00:02<00:00, 13.7MB/s]100%|██████████| 15.2M/15.2M [00:03<00:00, 5.03MB/s]
+Upload successful: e1_F_s1.parquet (15MB)
+Starting upload for file e1_F_s0.parquet
+  0%|          | 0.00/15.3M [00:00<?, ?B/s]  0%|          | 16.0k/15.3M [00:00<01:49, 147kB/s]  3%|▎         | 480k/15.3M [00:00<00:06, 2.39MB/s] 11%|█         | 1.62M/15.3M [00:00<00:05, 2.40MB/s] 15%|█▍        | 2.25M/15.3M [00:00<00:05, 2.70MB/s] 49%|████▉     | 7.52M/15.3M [00:01<00:00, 9.30MB/s] 68%|██████▊   | 10.4M/15.3M [00:01<00:00, 11.3MB/s]100%|██████████| 15.3M/15.3M [00:02<00:00, 7.09MB/s]
+Upload successful: e1_F_s0.parquet (15MB)
+Starting upload for file e1_G_s1.parquet
+  0%|          | 0.00/6.64M [00:00<?, ?B/s]  0%|          | 16.0k/6.64M [00:00<00:43, 159kB/s]  4%|▍         | 288k/6.64M [00:00<00:04, 1.66MB/s] 25%|██▌       | 1.69M/6.64M [00:00<00:00, 7.54MB/s] 36%|███▋      | 2.42M/6.64M [00:00<00:01, 2.89MB/s] 75%|███████▌  | 5.00M/6.64M [00:00<00:00, 7.11MB/s]100%|██████████| 6.64M/6.64M [00:01<00:00, 3.50MB/s]
+Upload successful: e1_G_s1.parquet (7MB)
+Starting upload for file train_folds.parquet
+  0%|          | 0.00/48.5k [00:00<?, ?B/s] 33%|███▎      | 16.0k/48.5k [00:00<00:00, 157kB/s]100%|██████████| 48.5k/48.5k [00:00<00:00, 59.0kB/s]
+Upload successful: train_folds.parquet (49KB)
+Starting upload for file e1_G_s0.parquet
+  0%|          | 0.00/6.63M [00:00<?, ?B/s]  2%|▏         | 160k/6.63M [00:00<00:06, 986kB/s] 25%|██▍       | 1.64M/6.63M [00:00<00:01, 2.85MB/s] 35%|███▌      | 2.33M/6.63M [00:00<00:01, 3.09MB/s] 87%|████████▋ | 5.80M/6.63M [00:00<00:00, 9.38MB/s]100%|██████████| 6.63M/6.63M [00:01<00:00, 3.86MB/s]
+Upload successful: e1_G_s0.parquet (7MB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/blkbeansoymilk/ntl-v14h16-data
+### H16 실패 (단계 data, 종료 코드 1, 2026-12-03 08:36:03)
+Command exited with non-zero status 1
+	Command being timed: "bash -c bash analysis_v14/H16_lm_ratio/run_h16.sh data"
+	User time (seconds): 14.54
+	System time (seconds): 2.09
+	Percent of CPU this job got: 45%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:36.60
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 775336
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 402787
+	Voluntary context switches: 531
+	Involuntary context switches: 556
+	Swaps: 0
+	File system inputs: 236328
+	File system outputs: 131424
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

@@ -1,0 +1,92 @@
+== 1. 묶음 F 행 (H13 build_e1.py 규칙 복사)
+pool30 세 라벨 [12773, 12450, 12745] | train 정규화 중복 0 | 저충실도 출처 1062 | 누수 엄격 2562 | glm-5.3 low 1933 | v9 train prompt id 9
+  S5 p30_nolow 세 라벨: [11781, 9328, 11463] (S5 JSON: fable 11,781 / glm-5.3 9,328 / flash 11,463)
+합치기: train 정규화 중복 0행 뺌, 서로 중복 14484행 뺌
+
+라벨 × 출처 (행 수):
+is_triple         False                     True                  All
+origin         cc_fable maniceet pool30 cc_fable nim_f6 pool30       
+model                                                                
+claude-fable-5     1438        0   8290     1347      0   3491  14566
+glm-5.3               0     1694   4490        0      0   4838  11022
+glm-5.3-flash         0     2680   6655        0     30   4808  14173
+All                1438     4374  19435     1347     30  13137  39761
+[R7] 맞음: 묶음 F 39,761행 (기대 39,761), 라벨 × 출처 표가 H13 build_e1.log와 같음
+[R7] 맞음: 짝 없는 행 fable / glm-5.3 / flash [9728, 6184, 9335] (기대 [9728, 6184, 9335])
+저장 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H16/data/f_rows.parquet md5 eb9461a17857f557897ec6f61d26c164 (H13 e1_rows.parquet md5 7dcd559c…와 열이 다름(src 더함) — 비교는 위 표로 함)
+
+== 2. 묶음 G 행 (H10 gem U)
+[R7] 맞음: gem U md5 16ad135370f8ec92089bdc9ae9848a4f (기대 16ad135370f8ec92089bdc9ae9848a4f)
+in_pair_file      False  True 
+model                         
+gemini-3.7-flash    982   6166
+gemini-3.8-flash  18800   6166
+
+== 3. 학습 행 (라벨마다 default_rng(seed) 새로)
+[R7] 맞음: e1_G_s0: 라벨별 [7148, 7148] (기대 7148 × 2), 짝 행 [6166, 6166]
+[R7] 맞음: e1_G_s0: train 정규화 중복 0 (기대 0)
+[R7] 맞음: e1_G_s0: colajia 출처 0행 (기대 0)
+[R7] 맞음: e1_G_s0: 빈 글 없음
+  저장 e1_G_s0.parquet 14,296행 md5 f30355e882b80d745f0a1023019e2044 | 프롬프트 수는 F 표 참고
+[R7] 맞음: e1_F_s0: 라벨별 [11022, 11022, 11022] (기대 11022 × 3), 짝 행 [4838, 4838, 4838]
+[R7] 맞음: e1_F_s0: train 정규화 중복 0 (기대 0)
+[R7] 맞음: e1_F_s0: colajia 출처 0행 (기대 0)
+[R7] 맞음: e1_F_s0: 빈 글 없음
+  저장 e1_F_s0.parquet 33,066행 md5 3e4ff52df2faa95f9dce2a5c1d8297ee | 프롬프트 수는 F 표 참고
+[R7] 맞음: e1_G_s1: 라벨별 [7148, 7148] (기대 7148 × 2), 짝 행 [6166, 6166]
+[R7] 맞음: e1_G_s1: train 정규화 중복 0 (기대 0)
+[R7] 맞음: e1_G_s1: colajia 출처 0행 (기대 0)
+[R7] 맞음: e1_G_s1: 빈 글 없음
+  저장 e1_G_s1.parquet 14,296행 md5 d08795bbbdb6509c274b54bdd8ec701f | 프롬프트 수는 F 표 참고
+[R7] 맞음: e1_F_s1: 라벨별 [11022, 11022, 11022] (기대 11022 × 3), 짝 행 [4838, 4838, 4838]
+[R7] 맞음: e1_F_s1: train 정규화 중복 0 (기대 0)
+[R7] 맞음: e1_F_s1: colajia 출처 0행 (기대 0)
+[R7] 맞음: e1_F_s1: 빈 글 없음
+  저장 e1_F_s1.parquet 33,066행 md5 92096eef9b8717f9f20ec5caac7d59e9 | 프롬프트 수는 F 표 참고
+  seed 0·1 겹침: G gemini-3.8-flash 짝 없는 뽑은 행 공통 48 / 982 | F fable 공통 3956 / 6184, flash 공통 4080 / 6184
+
+== 4. train 표 (id, prompt_id, model, y, fold)
+[R7] 맞음: train.csv 라벨(v10 ids 순서) = oof_v4 y = oof_v10 y
+  저장 train_folds.parquet 2699행, fold별 [540, 540, 540, 539, 540]
+  gemini-3.7-flash: train 지문 150, E2 fold k 학습 행 수 [120, 120, 120, 120, 120]
+  gemini-3.8-flash: train 지문 150, E2 fold k 학습 행 수 [120, 120, 120, 120, 120]
+  claude-fable-5: train 지문 149, E2 fold k 학습 행 수 [119, 119, 119, 120, 119]
+  glm-5.3: train 지문 150, E2 fold k 학습 행 수 [120, 120, 120, 120, 120]
+  glm-5.3-flash: train 지문 150, E2 fold k 학습 행 수 [120, 120, 120, 120, 120]
+[R7] 맞음: E2 fold k 학습 행(정답 c, fold ≠ k)에 fold k 지문 0개 (기대 0)
+[R7] 맞음: 프롬프트가 한 fold에만 있음 (프롬프트별 fold 수 최대 1)
+[R7] 맞음: dataset-metadata.json isPrivate true
+
+데이터셋 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H16/data/kds
+  dataset-metadata.json 138 bytes
+  e1_F_s0.parquet 16,012,057 bytes
+  e1_F_s1.parquet 15,974,929 bytes
+  e1_G_s0.parquet 6,947,187 bytes
+  e1_G_s1.parquet 6,961,108 bytes
+  train_folds.parquet 49,692 bytes
+
+R7 모두 맞음 (23/23)
+### H16 data 끝
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H16_lm_ratio/build_data.py"
+	User time (seconds): 12.69
+	System time (seconds): 1.81
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.46
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 775336
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 369629
+	Voluntary context switches: 331
+	Involuntary context switches: 267
+	Swaps: 0
+	File system inputs: 236304
+	File system outputs: 131320
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

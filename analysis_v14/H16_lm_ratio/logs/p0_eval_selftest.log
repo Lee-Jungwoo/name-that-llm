@@ -1,0 +1,93 @@
+== 0. 입력 [0.0분] | selftest: 가짜 점수(v9 4B 로짓 / 100)
+  [R8] /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H16/selftest/k_p0/h16_scores_G_s0.npz: labels [np.str_('gemini-3.7-flash'), np.str_('gemini-3.8-flash')], ids·y·fold = oof_v10·oof_v4, s_e2·s_e1 유한 -> 맞음
+
+== 1. 재현 점검 [0.0분]
+  R1 V11 LORA: 0.6072 (기대 0.6072 ± 0.0005) 맞음
+  R1 V11 M1: 0.6342 (기대 0.6342 ± 0.0005) 맞음
+  R1 V11 M2: 0.6420 (기대 0.642 ± 0.0005) 맞음
+  R1 V11 SK: 0.6446 (기대 0.6446 ± 0.0005) 맞음
+  R5 gem: A 226 / S 215 (fold별 [45, 42, 42, 41, 45]) / P 300, V11 쌍 안 정확도(S) 0.6465, V11 쌍 AUC(P) 0.6913 (기대 {'A': 226, 'S': 215, 'Sf': [45, 42, 42, 41, 45], 'P': 300, 'acc': 0.6465, 'auc': 0.6913}) 맞음
+  R2 β = 0: G′ − G 최대 절대 차이 4.4e-16, SK argmax 다른 지문 0 맞음
+  R6 nested 누수: fold k 행의 y를 섞어(seed 100 + k) 다시 정한 b_k·T_k가 같음 -> 맞음
+  R4(gem 부분) C4 gem 섞은 쌍 안 정확도 0.6698 (기대 0.6698), gem만 SK 0.6457 (기대 0.6457) 맞음
+
+== 2. H16 (E2 OOF) gem [0.0분]
+  fold별 b_k [-0.0974, 0.0038, -0.0071, 0.0343, 0.0168] | T_k [1.5, 2, 1.5, 1.5, 1.5]
+  섞은 d′ 쌍 안 정확도(S 215행) 0.6651 (143/215) | z̃ 단독 쌍 AUC(P 300행) 0.6668 (보정 전 z 0.6724)
+  z̃ 단독 쌍 안 정확도(S) 0.6465 | 섞은 쌍 AUC(P) 0.6848 | 쌍 안 오답 겹침 vs V11 G 0.8026 (61/76), vs v9 4B 0.9494 (75/79)
+  Spearman(z̃, G_a − G_b) 0.8889 | (z̃, n-gram a − b) 0.4043 | (z̃, v4 a − b) 0.7517 (P 300행)
+  gem만 재분배(β 0.5): 게이트 뒤 BA 0.6435 / SK 0.6457 (V11 0.6420 / 0.6446, C4 gem만 SK 0.6457) | S에서 SK 고침 6 / 망침 3 | 전체 SK 고침 6 / 망침 3
+  | fold | S 행 | V11 쌍 안 정확도 | 섞은 d′ 쌍 안 정확도 (P0-1) | z̃ 쌍 AUC (P0-2) | b_k | T_k |
+  | 0 (fold 0) | 45 | 0.5556 | 0.5778 | 0.5344 | -0.0974 | 1.5 |
+  | 1 | 42 | 0.7619 | 0.7619 | 0.7589 | 0.0038 | 2 |
+  | 2 | 42 | 0.6905 | 0.7381 | 0.6689 | -0.0071 | 1.5 |
+  | 3 | 41 | 0.5854 | 0.5854 | 0.5967 | 0.0343 | 1.5 |
+  | 4 | 45 | 0.6444 | 0.6667 | 0.7411 | 0.0168 | 1.5 |
+
+== 2. H16e1 (E1, train 안 봄) gem [0.0분]
+  fold별 b_k [-0.0974, 0.0038, -0.0071, 0.0343, 0.0168] | T_k [1.5, 2, 1.5, 1.5, 1.5]
+  섞은 d′ 쌍 안 정확도(S 215행) 0.6651 (143/215) | z̃ 단독 쌍 AUC(P 300행) 0.6668 (보정 전 z 0.6724)
+  z̃ 단독 쌍 안 정확도(S) 0.6465 | 섞은 쌍 AUC(P) 0.6848 | 쌍 안 오답 겹침 vs V11 G 0.8026 (61/76), vs v9 4B 0.9494 (75/79)
+  Spearman(z̃, G_a − G_b) 0.8889 | (z̃, n-gram a − b) 0.4043 | (z̃, v4 a − b) 0.7517 (P 300행)
+  gem만 재분배(β 0.5): 게이트 뒤 BA 0.6435 / SK 0.6457 (V11 0.6420 / 0.6446, C4 gem만 SK 0.6457) | S에서 SK 고침 6 / 망침 3 | 전체 SK 고침 6 / 망침 3
+  | fold | S 행 | V11 쌍 안 정확도 | 섞은 d′ 쌍 안 정확도 (P0-1) | z̃ 쌍 AUC (P0-2) | b_k | T_k |
+  | 0 (fold 0) | 45 | 0.5556 | 0.5778 | 0.5344 | -0.0974 | 1.5 |
+  | 1 | 42 | 0.7619 | 0.7619 | 0.7589 | 0.0038 | 2 |
+  | 2 | 42 | 0.6905 | 0.7381 | 0.6689 | -0.0071 | 1.5 |
+  | 3 | 41 | 0.5854 | 0.5854 | 0.5967 | 0.0343 | 1.5 |
+  | 4 | 45 | 0.6444 | 0.6667 | 0.7411 | 0.0168 | 1.5 |
+
+== 3. LM 정보 [0.0분]
+  train 지문 평균 s_e2 (nats/토큰, 라벨 LM별 × 정답 라벨별):
+                   정답 라벨  지문  gemini-3.7-flash LM s_e2  gemini-3.8-flash LM s_e2   z 평균
+                 gpt-5.5 150                   -0.0117                   -0.0135  0.181
+            gpt-5.6-luna 150                   -0.0084                   -0.0147  0.637
+             gpt-5.6-sol 150                   -0.0076                   -0.0113  0.368
+           gpt-5.6-terra 150                   -0.0089                   -0.0135  0.459
+             gpt-6-astra 150                   -0.0066                   -0.0066  0.004
+  gemini-3.1-pro-preview 150                    0.0120                    0.0059  0.613
+        gemini-3.6-flash 150                    0.0354                    0.0282  0.720
+        gemini-3.7-flash 150                    0.0438                    0.0407  0.307
+        gemini-3.8-flash 150                    0.0431                    0.0464 -0.327
+          claude-fable-5 149                   -0.0153                   -0.0168  0.151
+         claude-opus-4-6 150                   -0.0090                   -0.0128  0.374
+         claude-opus-4-8 150                   -0.0125                   -0.0122 -0.034
+           claude-opus-5 150                   -0.0122                   -0.0064 -0.585
+         claude-sonnet-5 150                   -0.0114                   -0.0139  0.250
+             qwen3.8-max 150                   -0.0096                   -0.0114  0.177
+                 glm-5.3 150                   -0.0153                   -0.0160  0.065
+           glm-5.3-flash 150                   -0.0160                   -0.0172  0.116
+                 kimi-k3 150                   -0.0110                   -0.0107 -0.023
+  n_x(글 토큰 수): 평균 100.0, 백분위 5/25/50/75/95 [100.0, 100.0, 100.0, 100.0, 100.0], 511에서 잘린 지문 0 (0.0000)
+
+== P0 판정 입력 (design 5.3절, 실행 전 고정. 판정은 S2) [0.0분]
+  P0-1 gem S 215행 섞은 d′ 쌍 안 정확도 0.6651 (143/215) (기준 ≥ 0.6765, 146행 이상) -> 거짓 | fold 0 0.5778
+  P0-2 gem P 300행 z̃ 단독 쌍 AUC 0.6668 (기준 ≥ 0.6913) -> 거짓 | fold 0 0.5344
+  (참고) H16e1: P0-1 0.6651, P0-2 0.6668 | V11 0.6465 / 0.6913 | C4 섞은 0.6698
+  재현 점검: R1 참, R2 참, R4(gem) 참, R5(gem) 참, R6 참 (모두 맞음)
+  판정 숫자 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H16/selftest/p0.json
+### H16 P0 끝 [0.0분]
+P0 거짓 (P0-1 거짓 0.6651, P0-2 거짓 0.6668; 모두 참이면 통과)
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v14/H16_lm_ratio/p0_eval.py --selftest"
+	User time (seconds): 4.54
+	System time (seconds): 0.14
+	Percent of CPU this job got: 141%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 194228
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 32436
+	Voluntary context switches: 6
+	Involuntary context switches: 668
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 752
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
