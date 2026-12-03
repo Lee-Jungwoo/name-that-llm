@@ -52,6 +52,7 @@
 
 - `StandardScaler` → `LogisticRegression(C=1.0, max_iter=5000, lbfgs)`, 목표 = train(1) / 풀(0).
 - 학습 가중치: train 행 각 1/2,699, 풀 행 각 1/(18 × n_label(풀)) → 두 쪽 합이 같고, 풀 쪽은 라벨마다 합이 같습니다(train은 이미 라벨 균형). 그래서 D는 라벨 구성 차이가 아니라 같은 라벨 분포 아래의 문체 차이를 배웁니다.
+  - (2026-12-03 보충, 본 P0a 실행 전, S3 질문에 답함) 위 값은 **비**만 정합니다. fit마다 학습 행의 가중치 평균이 1이 되게 sw × n / Σsw로 다시 맞춥니다(sklearn 목적 C·Σ s_i·loss_i에서 C = 1이 보통 뜻이 되게). 합 2 그대로 쓰면 C = 1이 표본 2개 분량의 정규화라 D가 거의 학습되지 않습니다. A1 AUC는 학습 행 가중치의 비만 쓰므로 영향 없습니다.
 - **5-fold 교차적합**: train 행은 `oof_v4` fold, 풀 행은 묶음 단위 fold(묶음 id를 `default_rng(0).permutation`한 순위 mod 5). fold k 모델 = fold k 밖 train·풀로 학습 → fold k의 train·풀 행 예측 p.
 
 ### 3.2 지표
