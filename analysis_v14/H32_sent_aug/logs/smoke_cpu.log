@@ -1,0 +1,47 @@
+h32_gpu.py CFG 덮어쓰기: {'deb_grad_ckpt': True, 'deb_stage2_budget_h': 1.5, 'deb_file_tag': 'v14h32'}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+StratifiedGroupKFold가 Kaggle 커널 분할(oof_v4 fold)과 같은가: False | scikit-learn 1.9.1 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v4/oof_v4.npz
+fold별 검증 행 수: [540, 540, 540, 539, 540]
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 5793.45it/s]
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+작은 Stage 1 파일: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H32/smoke/tiny_stage1.pt
+[   0.1분] 증강 파일 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H32/aug/h32_aug.parquet md5 94b1dbb1177e5fdeafe0cd49ea890652 (manifest 94b1dbb1177e5fdeafe0cd49ea890652) -> 같음 | 행 4,942 (shuf 2,654, crop 2,288)
+[점검] 맞음: S1 C0 fold 0: 행 2,159 (기대 2,159) | 스텝 270 (기대 270) | warmup 27 (기대 27) | src_row ⊂ 학습 행, 검증 행 0 | 라벨 = 원본 라벨 | 앞부분 = 원본 순서
+[   0.1분]   [H32 fold 0] 원본 2,159 + 변형 3,944 (shuf 2,122, crop 1,822) = 6,103행 | A4 누수 0건 (검증 행 540개와 src_row 겹침 없음)
+[점검] 맞음: S1 H32 fold 0: 행 6,103 (기대 6,103) | 스텝 764 (기대 764) | warmup 76 (기대 76) | src_row ⊂ 학습 행, 검증 행 0 | 라벨 = 원본 라벨 | 앞부분 = 원본 순서
+[   0.1분]   [H32sh fold 0] 원본 2,159 + 변형 2,122 (shuf 2,122) = 4,281행 | A4 누수 0건 (검증 행 540개와 src_row 겹침 없음)
+[점검] 맞음: S1 H32sh fold 0: 행 4,281 (기대 4,281) | 스텝 536 (기대 536) | warmup 53 (기대 53) | src_row ⊂ 학습 행, 검증 행 0 | 라벨 = 원본 라벨 | 앞부분 = 원본 순서
+[점검] 맞음: S1 C0r fold 0: 행 2,159 (기대 2,159) | 스텝 810 (기대 810) | warmup 81 (기대 81) | src_row ⊂ 학습 행, 검증 행 0 | 라벨 = 원본 라벨 | 앞부분 = 원본 순서
+[   0.1분]   [H32 fold 1] 원본 2,159 + 변형 3,955 (shuf 2,123, crop 1,832) = 6,114행 | A4 누수 0건 (검증 행 540개와 src_row 겹침 없음)
+[   0.1분]   [H32 fold 2] 원본 2,159 + 변형 3,967 (shuf 2,132, crop 1,835) = 6,126행 | A4 누수 0건 (검증 행 540개와 src_row 겹침 없음)
+[   0.2분]   [H32 fold 3] 원본 2,160 + 변형 3,960 (shuf 2,121, crop 1,839) = 6,120행 | A4 누수 0건 (검증 행 539개와 src_row 겹침 없음)
+[   0.2분]   [H32 fold 4] 원본 2,159 + 변형 3,942 (shuf 2,118, crop 1,824) = 6,101행 | A4 누수 0건 (검증 행 540개와 src_row 겹침 없음)
+[점검] 맞음: S1 fold 1~4 H32 행 [6114, 6126, 6120, 6101] (기대 [6114, 6126, 6120, 6101])
+[점검] 맞음: S2 검증 지문(train 행 2)의 shuf·crop 변형을 학습 행 이름으로 끼우면 arm_data가 AssertionError(A4 내용): {'shuf': True, 'crop': True}
+[   0.2분]   [H32 fold 0] 원본 2,159 + 변형 3,944 (shuf 2,122, crop 1,822) = 6,103행 | A4 누수 0건 (검증 행 540개와 src_row 겹침 없음)
+[점검] 맞음: S2 정상 표: 붙인 행의 src_row에 검증 행 없음
+  하위 프로세스 p0 C0:42 H32:42 C0r:42 H32sh:42 C0:1042 H32:1042: 종료 코드 0, 55초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H32/smoke/run_p0.log
+[점검] 맞음: S3 h32_gpu.py p0 종료 코드 0, 끝 표시, Traceback 없음
+[점검] 맞음: S3 로그: fold = oof_v4, 연산 정밀도(CPU fp32), 증강 md5 = manifest, 4,942행
+[점검] 맞음: S3 C0_42: npz 로짓·섞은 검증판 [540 × 18] fp32 유한, rows = fold 0 | 행 32개 | 스텝 4 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch) | json 곡선 5점
+[점검] 맞음: S3 H32_42: npz 로짓·섞은 검증판 [540 × 18] fp32 유한, rows = fold 0 | 행 32개 | 스텝 4 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch) | json 곡선 5점
+[점검] 맞음: S3 C0r_42: npz 로짓·섞은 검증판 [540 × 18] fp32 유한, rows = fold 0 | 행 16개 | 스텝 6 (epoch 6, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch) | json 곡선 7점
+[점검] 맞음: S3 H32sh_42: npz 로짓·섞은 검증판 [540 × 18] fp32 유한, rows = fold 0 | 행 32개 | 스텝 4 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 42(+epoch) | json 곡선 5점
+[점검] 맞음: S3 C0_1042: npz 로짓·섞은 검증판 [540 × 18] fp32 유한, rows = fold 0 | 행 32개 | 스텝 4 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 1042(+epoch) | json 곡선 5점
+[점검] 맞음: S3 H32_1042: npz 로짓·섞은 검증판 [540 × 18] fp32 유한, rows = fold 0 | 행 32개 | 스텝 4 (epoch 2, 실효 배치 16) | warmup 1 | 최대 lr 본체 1e-05 / 헤드 0.0002 | 배치 seed 1042(+epoch) | json 곡선 5점
+[점검] 맞음: S3 섞은 검증판: 섞인 행 532 / 540
+[점검] 맞음: S3 로그에 A4 누수 0건 줄 (H32·H32sh)
+  하위 프로세스 p0 C0:42: 종료 코드 0, 19초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H32/smoke/run_p0_repeat.log
+[점검] 맞음: S4 같은 시드(C0:42)를 다시 돌리면 로짓·섞은 검증판 로짓이 완전히 같음
+[점검] 맞음: S4 C0_42 ≠ C0_1042 (최대 차이 8.11e-04)
+  하위 프로세스 merge /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H32/smoke/w1: 종료 코드 0, 0초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H32/smoke/merge.log
+[점검] 맞음: S5 merge 키 ['C0_1042', 'C0_1042_shufval', 'C0_42', 'C0_42_shufval', 'C0r_42', 'C0r_42_shufval', 'H32_1042', 'H32_1042_shufval', 'H32_42', 'H32_42_shufval', 'H32sh_42', 'H32sh_42_shufval', 'ids', 'rows', 'shufval_changed', 'y'], rows·ids = oof_v4 fold 0
+  하위 프로세스 p0 C0:42: 종료 코드 0, 10초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H32/smoke/run_stop.log
+[점검] 맞음: S6 NTL_STOP_AT이 지났으면 군을 시작하지 않음, 저장 없음, 종료 코드 0
+점검 21/21 맞음 | 1.6분
+== H32 SMOKE 끝 ==
