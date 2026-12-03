@@ -50,10 +50,10 @@
 | v14-H43 | ★ 공개 L24 판독기 앙상블(nlm-l24-adapters-v5 Qwen3-14B/8B·Llama-3.1-8B fold 어댑터) 추론 분기 추가 | 새 분기 (Kaggle GPU) | H39 P1 5.3 1번, 공개 AC 36 +0.012 | 거절 (사용자 불허: 공개 가중치) | — |
 | v14-H44 | ★ GLM-5.3·Flash 토큰 우도(층 조각 GGUF 스트리밍) + PB-115 헤드 — H28 재검토 | 타깃 모델 우도 (Kaggle GPU) | H39 P1 G항, 공개 AC 95 +0.010 | 거절 (사용자 불허: 공개 가중치) | — |
 | v14-H45 | ★ Qwen3-Embedding-8B 5-fold native 전문가(몫 0.40) | 새 분기 (Kaggle GPU) | H39 P1 5.3 3번, 공개 AC 80 +0.007 | 거절 (사용자 불허: 공개 가중치) | — |
-| v14-H46 | 우리가 직접 학습하는 L24 판독기: Llama-3.1-8B base 앞 24층 LoRA를 넷째 분기로(다른 계열) | 새 아키텍처 (GPU: WSL/Kaggle) | H39 P1 B항 구조, 공개 AC 36 +0.012 | 진행 (WSL) | 스펙 spec_S2_v14_H46.md |
+| v14-H46 | 우리가 직접 학습하는 L24 판독기: Llama-3.1-8B base 앞 24층 LoRA를 넷째 분기로(다른 계열) | 새 아키텍처 (GPU: WSL/Kaggle) | H39 P1 B항 구조, 공개 AC 36 +0.012 | 기각 (fold 0 P0 넷 다 거짓: 단독 BA 0.5333 < 0.5570, nested SK −0.0056 P 0.145, 고침 5/망침 11, G2 −0.0010) | 스펙 spec_S2_v14_H46.md |
 | v14-H47 | 우리가 직접 학습하는 Qwen3-Embedding-8B 전문가 분기(동결+선형 / LoRA) | 새 아키텍처 (GPU: WSL/Kaggle) | H39 P1 B항 구조, 공개 AC 80 +0.007 | 대기 (GPU) | 스펙 spec_S2_v14_H47.md |
 | v14-H48 | 공개 계단의 큰 학습 레시피(two-stage·Teach More·nlm-v27) 중 안 해 본 요소 하나를 우리 LoRA v9에 직접 적용 | 학습 레시피 (P0-0 CPU → GPU) | H39 p00 5장 AC 14·25·36 | 진행 (CPU → GPU) | ctx_efb703df0b5a, spec_S2_v14_H48.md |
-| v14-H49 | 공개 정제 데이터(nlm-matched-clean·Open Pool v13 판)로 Stage 1 다시 학습, DeBERTa 먼저 | 새 데이터 (CPU 감사 → GPU) | H39 P1 A항 | 대기 (GPU) | 스펙 spec_S2_v14_H49.md |
+| v14-H49 | 공개 정제 데이터(nlm-matched-clean·Open Pool v13 판)로 Stage 1 다시 학습, DeBERTa 먼저 | 새 데이터 (CPU 감사 → GPU) | H39 P1 A항 | 진행 (WSL) | 스펙 spec_S2_v14_H49.md |
 | v14-H50 | H12 보류 다시: 안 돌린 VM 2(C0 → H12r)로 H12 − C0 판정 | 새 데이터 재확인 (GPU, Colab) | 사용자 지시 | 진행 (Colab 2순위) | ctx_6a951bcadd03, spec_S2_v14_H50.md |
 | v14-H51 | H22 보류 다시: 안 돌린 H22s(seed 142)로 G2 경로 부호가 잡음인지 | 새 아키텍처 재확인 (GPU, Colab) | 사용자 지시 | 진행 (Colab 1순위) | ctx_6a951bcadd03, spec_S2_v14_H50.md |
 
@@ -115,3 +115,4 @@
 - H40 기각(12-03): v11은 타이포그래피 불변식을 이미 거의 지킴(위반 1행). Bayesian 보정은 형제 사이를 흔들어 망침. 문장부호 규칙·우도 보정 방향 닫음. CPU에 H42(형제 잔차, 형제 쌍별 켜고 끄기 추가). 새 대기 H48 = 공개 계단 최대 요인(판독기 학습 레시피)을 우리 학습으로. 참고: H46(다른 계열 Llama)은 H6 Gemma 실패와 같은 축이라 기대 낮음(추정).
 - H42 기각(12-03): 문체 특징 형제 잔차는 회사 안 정확도가 게이트보다 낮음(gpt 0.38 vs 0.71 등). Sibling Odds는 의견 줄 GLM 우도 단계가 없어 쓸 데 없음. 형제 재분배 방향(D4P·H40·H42, v12-H11) 닫음. CPU에 H48(공개 계단 학습 레시피). 새 대기 H49(공개 정제 데이터로 Stage 1).
 - 사용자 지시(12-03 밤): 보류 H12·H22를 다시 돌린다. H12는 H36 nested 교체(4/5 H12 LoRA)와 같은 방향이라 C0로 확인, H22는 시드로 G2 부호 확인. Colab 순서 H51 → H50 → H48. WSL은 H46이 쓰는 중.
+- H46 기각 뒤(12-03): 직접 학습한 Llama-3.1-8B L24는 단독 0.5333으로 Qwen3-4B·8B보다 낮고, v11 오답 중 맞힌 행이 다른 분기와 같음(공동 오답 0.29~0.30). 다른 계열 분기는 H6 Gemma와 같은 모양으로 닫는다. WSL에 H49(공개 정제 데이터로 DeBERTa Stage 1, fold 0, 같은 PC 대조).
