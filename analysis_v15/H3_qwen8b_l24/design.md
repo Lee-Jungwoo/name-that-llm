@@ -184,3 +184,28 @@ P0-0(다운로드·탐침 GPU 약 11분) + P0는 승인 8시간 안입니다. �
 - **남김**: 최종 가중치(Stage 1, fold 0~4, P0 fold 0 두 시드), OOF·로짓 npz, 로그, 곡선, result.md. 받은 사전학습 모델(`/home/linux/jw/models/Qwen3-8B-Base`, `Qwen3-4B-Base`)은 지우지 않습니다. 다른 가설 파일(H46·H49 등)은 건드리지 않습니다.
 - **서버로 가져갈 것** (`out/v15/H3/`, S1이 `wsl_sync.sh pull`): `oof.npz`, P0 로짓 npz, fold 가중치 5개(작음, 8B 몸통은 보내지 않음), `h3_gpu_*.json`·로그·곡선, `s2_feas.json`. 목록과 md5를 result.md에 적습니다.
 - 코드·문서 `analysis_v15/H3_qwen8b_l24/`, 실험 기록 `EXPERIMENTS.md` "실험 15-H3".
+
+## 10. H3m: 본 학습을 L18A로 (S2 "실험 설계 v15-H3m (WSL)", 2026-12-04, 결과 전에 커밋)
+
+위임 `out/orchestration/wsl/inbox/H3m.md`(S1 결정 (a)). P0는 미결(예산 부족)이었고 P0-1이 거짓이라, 5장에 미리 적은 대로 **본 학습 구조는 L18A**(Qwen3-8B-Base 앞 18층 attention LoRA, echo, v12-H6 구조)입니다. 잴 것은 "8B + 풀 전체"뿐입니다(`analysis_v15/budget_ladder.md` 5절 빈칸 "예산 B의 8B"). **6장(순서·멈춤)과 7장(판정 기준)은 그대로이며 바꾸지 않습니다.** 이 절은 실행 방법만 적습니다.
+
+### 10.1 시간 다시 셈 (P0 실측 비, 6.2절 규칙)
+- P0 실측 비 r = Stage 1 실측 2.3686초/스텝(`h3_gpu_p0.json` run.stage1.s_per_step, 검증 시간 뺌) ÷ P0 탐침 P2 2.1638초/스텝 = **1.0946**.
+- L18A(S2 탐침 P1 2 × 4, 3.174초/스텝) × r = 3.474초/스텝(추정). Stage 1 28,869스텝 = **27.9시간**, Stage 2 5 fold × 540스텝 = 2.6시간, 예측(곡선 8점 + fold마다 epoch 1·최종·test, 9,735행 ÷ 9.30행/초) 0.3시간 → **합계 약 30.8시간(추정) < 40시간**. 그래서 `need` 파일 없이 `stage1_frac 1.0`(풀 전체)으로 시작합니다.
+- 본 실행의 탐침이 다른 값을 고르면 S3가 그 값 × r로 다시 셉니다. 40시간을 넘으면 6.1-4(a) 기본값(`NTL_CFG='{"stage1_frac": 0.6}'`, 앞 60% 갱신, cosine 다시 잡음)으로 다시 시작하고, S2가 `out/orchestration/wsl/outbox/H3m_need_<시각>.md`를 씁니다(첫 줄 기본값 "Stage 1을 풀 전체의 앞 60%에서 멈추고 그 체크포인트로 Stage 2").
+- 코드의 40시간 멈춤 점검(`choose_probe_config`)은 탐침 값 그대로 셉니다. 실측 비를 곱한 점검은 S3가 로그의 탐침 줄로 합니다(코드에 `h3_speed_ratio`를 더해도 됨, 기본 1.0).
+
+### 10.2 코드 고침 하나 (9장과 맞춤)
+- P0에서 `train_h3.py` `run_stage1`이 Stage 1 가중치를 저장한 직후 이어 하기 체크포인트 `*_stage1_ckpt.pt`를 스스로 지웠습니다(H46에서 물려받은 동작). 본 학습은 **판정 입력이 나올 때까지 체크포인트를 남깁니다.** 그 줄을 지우고 "체크포인트를 남김(판정 뒤 삭제, 설계 9장)"이라고 로그에 적게 바꿉니다. 이어 하기는 Stage 1 가중치 파일이 있으면 그것을 먼저 읽으므로(`stage1_source()`), 남은 체크포인트가 Stage 1을 다시 돌리게 하지 않습니다. smoke의 체크포인트 점검을 이 동작에 맞게 고치고 `### H3 SMOKE 통과`를 다시 확인합니다.
+- 체크포인트는 30분마다 같은 파일에 덮어씁니다(LoRA + 옵티마이저 + 난수 상태 + 누적 학습 초). 끊기면 같은 명령으로 이어 하고, 끊긴 시간은 GPU 사용 분에 넣지 않습니다.
+
+### 10.3 중간 점검과 진행 보고
+- Stage 1 검증은 12.5%마다 8점(fold 0 540행 검증 손실·BA, `run_main/ntl_lora_v15h3_stage1_val.jsonl`). Stage 2는 fold·epoch마다 BA.
+- **다섯째 점(62.5%)이 찍히면** S3가 S2를 깨우고, S2가 `out/orchestration/wsl/outbox/H3m_p0_<시각>.md`(진행 보고, 판정 아님)를 한 번 씁니다: 곡선 5점, 경과 시간, 남은 예상.
+- 참고값(판정에 안 씀): 같은 예산 A 8B L18A Stage-1만 fold 0 0.5259, 예산 B 4B(v9) Stage-1만 fold 0 0.5611·단독 fold 0 0.5870·단독 OOF 0.6072.
+
+### 10.4 판정 (7장 그대로)
+- 명령: `/home/linux/jw/venv-ntl/bin/python -I -W ignore tools/eval/ntl_eval.py --allow-mismatch --cand H3=out/v15/H3/oof.npz:oof --mode replace --slot lora` (이 PC 게이트 뒤 기준 0.6431).
+- 채택 후보: SK Δ ≥ +0.007 이고 95% 구간 아래 끝 > 0. 묶음 후보: 0 < SK Δ < +0.007(잡음 안). 기각: SK Δ ≤ 0. "문턱에서 1 SD 안" 표기는 7장 정의 그대로(s = 도구의 "OOF 차이의 SD").
+- 함께 보고: 7장 (1)~(6), 구조가 L24M이 아니라 L18A라는 것, `budget_ladder.md` 예산 B 표에 넣을 한 줄(분기 | Stage 1만 fold 0 | 단독 fold 0 | 단독 OOF | 출처).
+- 삭제: 9장 그대로(판정 입력이 나온 뒤 `run_main/*_ckpt*.pt`·캐시를 지움). `run_p0/`(L24M P0, 미결)는 체크포인트가 이미 없고 남은 파일은 모두 남깁니다. 백본 두 개(Qwen3-8B-Base, Qwen3-4B-Base)와 다른 가설 파일은 건드리지 않습니다.
