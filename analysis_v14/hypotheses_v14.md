@@ -54,7 +54,7 @@
 | v14-H47 | 우리가 직접 학습하는 Qwen3-Embedding-8B 전문가 분기(동결+선형 / LoRA) | 새 아키텍처 (GPU: WSL/Kaggle) | H39 P1 B항 구조, 공개 AC 80 +0.007 | 묶음 후보 (12-04 카드: 기대 +0.004 < 문턱 +0.007, analysis_v15/hypotheses_v15.md) | 스펙 spec_S2_v14_H47.md |
 | v14-H48 | 공개 계단의 큰 학습 레시피(two-stage·Teach More·nlm-v27) 중 안 해 본 요소 하나를 우리 LoRA v9에 직접 적용 | 학습 레시피 (P0-0 CPU → GPU) | H39 p00 5장 AC 14·25·36 | 진행 (CPU → GPU) | ctx_efb703df0b5a, spec_S2_v14_H48.md |
 | v14-H49 | 공개 정제 데이터(nlm-matched-clean·Open Pool v13 판)로 Stage 1 다시 학습, DeBERTa 먼저 | 새 데이터 (CPU 감사 → GPU) | H39 P1 A항 | 기각 (fold 0 P0-1 거짓: 단독 BA Δ̄(H49 − C) −0.0065; SK +0.0046·고침 32/망침 27·G2 +0.0046은 잡음 안. 두 군 모두 V11s1보다 단독 −0.05) | 끝, result.md, 스펙 spec_S2_v14_H49.md |
-| v14-H50 | H12 보류 다시: 안 돌린 VM 2(C0 → H12r)로 H12 − C0 판정 | 새 데이터 재확인 (GPU, Colab) | 사용자 지시 | 진행 (Colab 2순위) | ctx_6a951bcadd03, spec_S2_v14_H50.md |
+| v14-H50 | H12 보류 다시: 안 돌린 VM 2(C0 → H12r)로 H12 − C0 판정 | 새 데이터 재확인 (GPU, Colab) | 사용자 지시 | 끝: 보류 → 묶음 후보 (H12 − C0 SK +0.0056, P 0.883, 2/5, 잡음 안; 제출 없음, 12-04) | ctx_6a951bcadd03 (release), spec_S2_v14_H50.md |
 | v14-H51 | H22 보류 다시: 안 돌린 H22s(seed 142)로 G2 경로 부호가 잡음인지 | 새 아키텍처 재확인 (GPU, Colab) | 사용자 지시 | **묶음 후보** (SK +0.0059 P 0.989, 고침 37 / 망침 21, 작은 묶음 경로 0.0000, 제출 안 함) | 끝, result_H51.md (afacdec) |
 | v14-H52 | 주 LoRA에 MLP LoRA + 층 18 → 24(공개 판독기 구조를 우리 데이터로 직접), 축소판 Stage 1 대조 | 새 아키텍처 (GPU) | H48 P0-0 다음 후보, H39 P1 B항 | v15-H3에 합침 (12-04, H25 8B 교체와 묶음) | 스펙 spec_S2_v14_H52.md |
 
