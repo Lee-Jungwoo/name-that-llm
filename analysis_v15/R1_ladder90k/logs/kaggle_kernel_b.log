@@ -1,0 +1,132 @@
+[{"stream_name":"stderr","time":7.195422873,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.195493897,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.177760793,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.177807091,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.177812842,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.177816849,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.811806387,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.811832564,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.811835883,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.811838431,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.69873412,"data":"Open Pool 파일: /kaggle/input/datasets/blkbeansoymilk/ntl-open-pool-20261118/ntl_open_pool.parquet | md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 | 고정판 True\n"}
+,{"stream_name":"stdout","time":28.136562865,"data":"train (2699, 4), 프롬프트 150개, test (3, 2)\n"}
+,{"stream_name":"stdout","time":28.13662042,"data":"Open Pool: 231,036개 지문\n"}
+,{"stream_name":"stdout","time":28.136625614,"data":"프롬프트당 지문 수: {18: 149, 17: 1}\n"}
+,{"stream_name":"stdout","time":28.136628889,"data":"단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}\n"}
+,{"stream_name":"stdout","time":28.321509933,"data":"StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: True | scikit-learn 1.6.1\n"}
+,{"stream_name":"stdout","time":28.321549241,"data":"fold별 행 수: [540, 540, 540, 539, 540]\n"}
+,{"stream_name":"stdout","time":40.549633479,"data":"프롬프트 그룹 KFold BA: 0.3145\n"}
+,{"stream_name":"stdout","time":52.249326159,"data":"일반 KFold BA        : 0.1530\n"}
+,{"stream_name":"stdout","time":52.2493706,"data":"무작위 추측 BA       : 0.0556\n"}
+,{"stream_name":"stdout","time":60.258749506,"data":"이어 하기 입력 복사: /kaggle/input/notebooks/blkbeansoymilk/ntl-v15r1-ladder90k/ntl_lora_v15r1_90k_stage1_ckpt.pt -\u003e ntl_lora_v15r1_90k_stage1_ckpt.pt\n"}
+,{"stream_name":"stdout","time":60.258795699,"data":"이어 하기 입력 복사: /kaggle/input/notebooks/blkbeansoymilk/ntl-v15r1-ladder90k/ntl_lora_v15r1_90k_stage1_val.jsonl -\u003e ntl_lora_v15r1_90k_stage1_val.jsonl\n"}
+,{"stream_name":"stdout","time":60.25880327,"data":"이어 할 체크포인트: 2087/11250 스텝, 행 90,000개, 마이크로 배치 4 x 누적 2, 다음 마이크로 배치 4174, 건너뜀 0\n"}
+,{"stream_name":"stdout","time":60.634338993,"data":"== R1 START == | 실행 폴더 /kaggle/working | 파일 ntl_lora_v15r1_90k_stage1.pt ntl_lora_v15r1_90k_stage1_ckpt.pt ntl_lora_v15r1_90k_fold0.pt ntl_lora_v15r1_90k_oof_fold0.npz | lora_pool_n 90000 | stage1_budget_h 5.1 | stage1_ckpt_min 15 | 검증 점 8 | 0.8분\n"}
+,{"stream_name":"stdout","time":61.199550731,"data":"device=cuda:0, base=/kaggle/input/models/qwen-lm/qwen-3/transformers/4b-base/1, LoRA 실행=True\n"}
+,{"stream_name":"stdout","time":74.040302953,"data":"GPU: Tesla T4 | capability (7, 5) | torch 2.11.0+cu130 | transformers 5.20.2 | 정밀도 fp16 + GradScaler | GPU 수 2\n"}
+,{"stream_name":"stdout","time":94.315722063,"data":"LoRA 층 72개, 학습 파라미터 6,256,658개, 깊이 [2, 4, 6, 9, 12, 15, 18]\n"}
+,{"stream_name":"stdout","time":94.315773248,"data":"T2 백본 config: hidden_size 2560 / num_hidden_layers 36 / 남긴 층 18 / LoRA 층 72\n"}
+,{"stream_name":"stdout","time":94.619867908,"data":"Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 86개를 뺍니다.\n"}
+,{"stream_name":"stdout","time":94.932944492,"data":"Stage 1 strat 표본: 풀 230,950행 → 90,000행 (seed 42) | 행 번호 합 10382285878 | 첫 5개 [0, 1, 3, 13, 19] | 지문 md5의 md5 b00ce0811fa474a6498b1426f5bebc1b\n"}
+,{"stream_name":"stdout","time":94.932981193,"data":"로컬 고정판으로 미리 뽑은 표본과 같은가: True | 기대 {'n_pool': 230950, 'n': 90000, 'idx_sum': 10382285878, 'text_md5': 'b00ce0811fa474a6498b1426f5bebc1b'}\n"}
+,{"stream_name":"stdout","time":94.932987609,"data":"Stage 1 행 가중치(라벨 균형): 최소 0.545 / 최대 3.623 / 평균 1.000 | 라벨별 가중치 합 5,000.0 ~ 5,000.0\n"}
+,{"stream_name":"stdout","time":94.932993375,"data":"Stage 1 데이터 (strat): 90,000행 | 라벨별 최소 1,380 / 최대 9,172 | gpt-5.5 5,579, gpt-5.6-luna 7,355, gpt-5.6-sol 5,736, gpt-5.6-terra 6,117, gpt-6-astra 4,614, gemini-3.1-pro-preview 4,097, gemini-3.6-flash 7,189, gemini-3.7-flash 1,380, gemini-3.8-flash 9,172, claude-fable-5 4,974, claude-opus-4-6 4,352, claude-opus-4-8 4,738, claude-opus-5 3,850, claude-sonnet-5 5,151, qwen3.8-max 1,779, glm-5.3 4,852, glm-5.3-flash 4,967, kimi-k3 4,098\n"}
+,{"stream_name":"stdout","time":94.933001005,"data":"이어 하기: 탐침을 쓰지 않은 실행이라 배치 설정은 CFG 그대로입니다(체크포인트의 배치 설정과 같은지는 train_stage가 확인).\n"}
+,{"stream_name":"stdout","time":115.36506926,"data":"[stage1] 체크포인트에서 이어 하기: 2087/11250 스텝 (epoch 0, 마이크로 배치 4174부터), loss 2.149\n"}
+,{"stream_name":"stdout","time":119.031785987,"data":"[stage1] 첫 갱신 LoRA B grad norm 3.218e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 4 x 누적 2\n"}
+,{"stream_name":"stdout","time":336.627871936,"data":"[stage1] 2250/11250 loss 2.209 | 3.7분 | GPU 메모리 지금 4.20 / 구간 최대 9.97 / 잡아 둔 10.31GiB | 나눠 돌린 배치 72 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":663.789549846,"data":"[stage1] 2475/11250 loss 2.035 | 9.1분 | GPU 메모리 지금 4.20 / 구간 최대 9.42 / 잡아 둔 10.31GiB | 나눠 돌린 배치 190 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":1005.146725376,"data":"[stage1] 2700/11250 loss 2.052 | 14.8분 | GPU 메모리 지금 4.20 / 구간 최대 10.19 / 잡아 둔 10.45GiB | 나눠 돌린 배치 313 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":1017.731775486,"data":"[stage1] 체크포인트 저장: 2708/11250 스텝 | 15.0분\n"}
+,{"stream_name":"stdout","time":1214.468301928,"data":"[stage1-val] 2812/11250 (25%) | fold 0 검증 손실 1.8193 | BA 0.3500 | 0.7분 걸림 | 20.0분\n"}
+,{"stream_name":"stdout","time":1383.747037819,"data":"[stage1] 2925/11250 loss 1.970 | 21.1분 | GPU 메모리 지금 4.20 / 구간 최대 10.05 / 잡아 둔 10.45GiB | 나눠 돌린 배치 433 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":1717.883238321,"data":"[stage1] 3150/11250 loss 1.970 | 26.7분 | GPU 메모리 지금 4.20 / 구간 최대 10.07 / 잡아 둔 10.45GiB | 나눠 돌린 배치 550 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":1918.479773026,"data":"[stage1] 체크포인트 저장: 3282/11250 스텝 | 30.1분\n"}
+,{"stream_name":"stdout","time":2055.660896963,"data":"[stage1] 3375/11250 loss 1.902 | 32.3분 | GPU 메모리 지금 4.20 / 구간 최대 9.99 / 잡아 둔 10.45GiB | 나눠 돌린 배치 671 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":2394.769349736,"data":"[stage1] 3600/11250 loss 1.727 | 38.0분 | GPU 메모리 지금 4.20 / 구간 최대 9.82 / 잡아 둔 10.45GiB | 나눠 돌린 배치 785 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":2739.025127307,"data":"[stage1] 3825/11250 loss 1.820 | 43.7분 | GPU 메모리 지금 4.20 / 구간 최대 10.37 / 잡아 둔 10.66GiB | 나눠 돌린 배치 917 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":2819.595503671,"data":"[stage1] 체크포인트 저장: 3875/11250 스텝 | 45.1분\n"}
+,{"stream_name":"stdout","time":3066.293591088,"data":"[stage1] 4050/11250 loss 1.916 | 49.2분 | GPU 메모리 지금 4.20 / 구간 최대 10.27 / 잡아 둔 10.66GiB | 나눠 돌린 배치 1022 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":3360.598364602,"data":"[stage1-val] 4218/11250 (37%) | fold 0 검증 손실 1.7167 | BA 0.3741 | 0.7분 걸림 | 55.8분\n"}
+,{"stream_name":"stdout","time":3447.917900013,"data":"[stage1] 4275/11250 loss 1.794 | 55.5분 | GPU 메모리 지금 4.20 / 구간 최대 10.34 / 잡아 둔 10.69GiB | 나눠 돌린 배치 1145 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":3719.878934448,"data":"[stage1] 체크포인트 저장: 4464/11250 스텝 | 60.1분\n"}
+,{"stream_name":"stdout","time":3769.291912565,"data":"[stage1] 4500/11250 loss 1.894 | 60.9분 | GPU 메모리 지금 4.20 / 구간 최대 10.29 / 잡아 둔 10.69GiB | 나눠 돌린 배치 1256 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":4110.77121393,"data":"[stage1] 4725/11250 loss 1.856 | 66.6분 | GPU 메모리 지금 4.20 / 구간 최대 9.73 / 잡아 둔 10.69GiB | 나눠 돌린 배치 1378 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":4432.241318654,"data":"[stage1] 4950/11250 loss 1.818 | 71.9분 | GPU 메모리 지금 4.20 / 구간 최대 10.07 / 잡아 둔 10.69GiB | 나눠 돌린 배치 1481 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":4621.805579064,"data":"[stage1] 체크포인트 저장: 5080/11250 스텝 | 75.1분\n"}
+,{"stream_name":"stdout","time":4761.596861132,"data":"[stage1] 5175/11250 loss 1.715 | 77.4분 | GPU 메모리 지금 4.20 / 구간 최대 9.63 / 잡아 둔 10.69GiB | 나눠 돌린 배치 1598 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":5105.304691772,"data":"[stage1] 5400/11250 loss 1.722 | 83.2분 | GPU 메모리 지금 4.20 / 구간 최대 9.85 / 잡아 둔 10.69GiB | 나눠 돌린 배치 1730 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":5492.961998571,"data":"[stage1-val] 5624/11250 (50%) | fold 0 검증 손실 1.4985 | BA 0.4481 | 0.7분 걸림 | 91.3분\n"}
+,{"stream_name":"stdout","time":5494.089622692,"data":"[stage1] 5625/11250 loss 1.597 | 89.6분 | GPU 메모리 지금 4.20 / 구간 최대 9.85 / 잡아 둔 10.69GiB | 나눠 돌린 배치 1856 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":5522.081006729,"data":"[stage1] 체크포인트 저장: 5642/11250 스텝 | 90.1분\n"}
+,{"stream_name":"stdout","time":5814.83316119,"data":"[stage1] 5850/11250 loss 1.694 | 95.0분 | GPU 메모리 지금 4.20 / 구간 최대 9.54 / 잡아 둔 10.69GiB | 나눠 돌린 배치 1959 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":6153.863696748,"data":"[stage1] 6075/11250 loss 1.539 | 100.6분 | GPU 메모리 지금 4.20 / 구간 최대 10.07 / 잡아 둔 10.69GiB | 나눠 돌린 배치 2082 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":6422.228329288,"data":"[stage1] 체크포인트 저장: 6262/11250 스텝 | 105.1분\n"}
+,{"stream_name":"stdout","time":6479.488891101,"data":"[stage1] 6300/11250 loss 1.618 | 106.1분 | GPU 메모리 지금 4.20 / 구간 최대 10.22 / 잡아 둔 10.69GiB | 나눠 돌린 배치 2193 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":6804.592728163,"data":"[stage1] 6525/11250 loss 1.564 | 111.5분 | GPU 메모리 지금 4.20 / 구간 최대 10.12 / 잡아 둔 10.69GiB | 나눠 돌린 배치 2299 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":7145.930003569,"data":"[stage1] 6750/11250 loss 1.532 | 117.2분 | GPU 메모리 지금 4.20 / 구간 최대 10.12 / 잡아 둔 10.69GiB | 나눠 돌린 배치 2421 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":7322.72242451,"data":"[stage1] 체크포인트 저장: 6873/11250 스텝 | 120.1분\n"}
+,{"stream_name":"stdout","time":7463.349193934,"data":"[stage1] 6975/11250 loss 1.505 | 122.5분 | GPU 메모리 지금 4.20 / 구간 최대 9.56 / 잡아 둔 10.69GiB | 나눠 돌린 배치 2522 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":7580.314361197,"data":"[stage1-val] 7030/11250 (62%) | fold 0 검증 손실 1.3545 | BA 0.4926 | 0.7분 걸림 | 126.1분\n"}
+,{"stream_name":"stdout","time":7826.665173594,"data":"[stage1] 7200/11250 loss 1.521 | 128.5분 | GPU 메모리 지금 4.20 / 구간 최대 10.24 / 잡아 둔 10.69GiB | 나눠 돌린 배치 2628 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":8161.512426449,"data":"[stage1] 7425/11250 loss 1.509 | 134.1분 | GPU 메모리 지금 4.20 / 구간 최대 9.66 / 잡아 둔 10.69GiB | 나눠 돌린 배치 2747 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":8223.989795386,"data":"[stage1] 체크포인트 저장: 7467/11250 스텝 | 135.1분\n"}
+,{"stream_name":"stdout","time":8489.663602762,"data":"[stage1] 7650/11250 loss 1.457 | 139.6분 | GPU 메모리 지금 4.20 / 구간 최대 10.35 / 잡아 둔 10.71GiB | 나눠 돌린 배치 2859 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":8820.544486877,"data":"[stage1] 7875/11250 loss 1.548 | 145.1분 | GPU 메모리 지금 4.20 / 구간 최대 10.42 / 잡아 둔 10.73GiB | 나눠 돌린 배치 2967 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":9125.799141597,"data":"[stage1] 체크포인트 저장: 8080/11250 스텝 | 150.2분\n"}
+,{"stream_name":"stdout","time":9151.886839523,"data":"[stage1] 8100/11250 loss 1.468 | 150.6분 | GPU 메모리 지금 4.20 / 구간 최대 10.04 / 잡아 둔 10.73GiB | 나눠 돌린 배치 3077 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":9482.941017551,"data":"[stage1] 8325/11250 loss 1.493 | 156.1분 | GPU 메모리 지금 4.20 / 구간 최대 9.99 / 잡아 둔 10.73GiB | 나눠 돌린 배치 3186 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":9684.034335441,"data":"[stage1-val] 8436/11250 (75%) | fold 0 검증 손실 1.3314 | BA 0.5000 | 0.7분 걸림 | 161.2분\n"}
+,{"stream_name":"stdout","time":9852.540407336,"data":"[stage1] 8550/11250 loss 1.468 | 162.3분 | GPU 메모리 지금 4.20 / 구간 최대 10.53 / 잡아 둔 10.90GiB | 나눠 돌린 배치 3301 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":10026.421576849,"data":"[stage1] 체크포인트 저장: 8666/11250 스텝 | 165.2분\n"}
+,{"stream_name":"stdout","time":10181.318140769,"data":"[stage1] 8775/11250 loss 1.545 | 167.8분 | GPU 메모리 지금 4.20 / 구간 최대 9.87 / 잡아 둔 10.90GiB | 나눠 돌린 배치 3413 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":10504.320470427,"data":"[stage1] 9000/11250 loss 1.525 | 173.1분 | GPU 메모리 지금 4.20 / 구간 최대 9.46 / 잡아 둔 10.90GiB | 나눠 돌린 배치 3521 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":10834.905706252,"data":"[stage1] 9225/11250 loss 1.566 | 178.7분 | GPU 메모리 지금 4.20 / 구간 최대 10.29 / 잡아 둔 10.90GiB | 나눠 돌린 배치 3643 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":10926.676838798,"data":"[stage1] 체크포인트 저장: 9288/11250 스텝 | 180.2분\n"}
+,{"stream_name":"stdout","time":11156.187034776,"data":"[stage1] 9450/11250 loss 1.545 | 184.0분 | GPU 메모리 지금 4.20 / 구간 최대 9.89 / 잡아 둔 10.90GiB | 나눠 돌린 배치 3747 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":11485.864242286,"data":"[stage1] 9675/11250 loss 1.456 | 189.5분 | GPU 메모리 지금 4.20 / 구간 최대 10.02 / 잡아 둔 10.90GiB | 나눠 돌린 배치 3847 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":11780.213993853,"data":"[stage1-val] 9842/11250 (87%) | fold 0 검증 손실 1.3073 | BA 0.5241 | 0.7분 걸림 | 196.1분\n"}
+,{"stream_name":"stdout","time":11826.907886248,"data":"[stage1] 체크포인트 저장: 9875/11250 스텝 | 195.2분\n"}
+,{"stream_name":"stdout","time":11861.991226921,"data":"[stage1] 9900/11250 loss 1.445 | 195.8분 | GPU 메모리 지금 4.20 / 구간 최대 10.14 / 잡아 둔 10.90GiB | 나눠 돌린 배치 3961 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":12186.071512344,"data":"[stage1] 10125/11250 loss 1.432 | 201.2분 | GPU 메모리 지금 4.20 / 구간 최대 10.30 / 잡아 둔 10.90GiB | 나눠 돌린 배치 4069 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":12516.072125892,"data":"[stage1] 10350/11250 loss 1.429 | 206.7분 | GPU 메모리 지금 4.20 / 구간 최대 9.94 / 잡아 둔 10.90GiB | 나눠 돌린 배치 4180 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":12728.298378918,"data":"[stage1] 체크포인트 저장: 10486/11250 스텝 | 210.2분\n"}
+,{"stream_name":"stdout","time":12859.559800525,"data":"[stage1] 10575/11250 loss 1.421 | 212.4분 | GPU 메모리 지금 4.20 / 구간 최대 9.90 / 잡아 둔 10.90GiB | 나눠 돌린 배치 4301 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":13191.806876082,"data":"[stage1] 10800/11250 loss 1.561 | 217.9분 | GPU 메모리 지금 4.20 / 구간 최대 10.14 / 잡아 둔 10.90GiB | 나눠 돌린 배치 4419 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":13537.596196478,"data":"[stage1] 11025/11250 loss 1.372 | 223.7분 | GPU 메모리 지금 4.20 / 구간 최대 10.35 / 잡아 둔 10.90GiB | 나눠 돌린 배치 4552 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":13629.095982001,"data":"[stage1] 체크포인트 저장: 11088/11250 스텝 | 225.2분\n"}
+,{"stream_name":"stdout","time":13892.675743134,"data":"[stage1-val] 11248/11250 (100%) | fold 0 검증 손실 1.3033 | BA 0.5315 | 0.7분 걸림 | 231.3분\n"}
+,{"stream_name":"stdout","time":13894.715809162,"data":"[stage1] 11250/11250 loss 1.544 | 229.7분 | GPU 메모리 지금 4.20 / 구간 최대 9.97 / 잡아 둔 10.90GiB | 나눠 돌린 배치 4653 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":13895.056312392,"data":"[stage1] 완료: 11250스텝, 비정상 손실로 건너뜀 0회, 229.7분\n"}
+,{"stream_name":"stdout","time":13895.056353647,"data":"Stage 1 GPU 메모리 최대 사용량: 10.5GB\n"}
+,{"stream_name":"stdout","time":13936.357436139,"data":"stage1 fold 0 BA: 0.5315 | 232.0분\n"}
+,{"stream_name":"stdout","time":13936.650596109,"data":"[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 036883cbd234 / 실행 seed 42 036883cbd234\n"}
+,{"stream_name":"stdout","time":13937.638902411,"data":"[stage2-fold0] 첫 갱신 LoRA B grad norm 3.019e+00 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 4 x 누적 2\n"}
+,{"stream_name":"stdout","time":14010.271802396,"data":"[stage2-fold0] 54/540 loss 1.549 | 1.2분 | GPU 메모리 지금 4.20 / 구간 최대 12.31 / 잡아 둔 12.64GiB | 나눠 돌린 배치 4653 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":14090.075463419,"data":"[stage2-fold0] 108/540 loss 1.434 | 2.6분 | GPU 메모리 지금 4.20 / 구간 최대 11.74 / 잡아 둔 12.64GiB | 나눠 돌린 배치 4653 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":14172.287738754,"data":"[stage2-fold0] 162/540 loss 1.462 | 3.9분 | GPU 메모리 지금 4.20 / 구간 최대 13.19 / 잡아 둔 13.52GiB | 나눠 돌린 배치 4653 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":14249.089371811,"data":"[stage2-fold0] 216/540 loss 1.484 | 5.2분 | GPU 메모리 지금 4.20 / 구간 최대 11.57 / 잡아 둔 13.52GiB | 나눠 돌린 배치 4653 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":14330.562946542,"data":"[stage2-fold0] 270/540 loss 1.450 | 6.6분 | GPU 메모리 지금 4.20 / 구간 최대 12.42 / 잡아 둔 13.52GiB | 나눠 돌린 배치 4653 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":14405.996106476,"data":"[stage2-fold0] 324/540 loss 1.265 | 7.8분 | GPU 메모리 지금 4.20 / 구간 최대 12.16 / 잡아 둔 13.52GiB | 나눠 돌린 배치 4653 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":14497.565173164,"data":"[stage2-fold0] 378/540 loss 1.100 | 9.3분 | GPU 메모리 지금 4.20 / 구간 최대 12.35 / 잡아 둔 13.52GiB | 나눠 돌린 배치 4653 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":14573.318245326,"data":"[stage2-fold0] 432/540 loss 1.193 | 10.6분 | GPU 메모리 지금 4.20 / 구간 최대 13.19 / 잡아 둔 13.52GiB | 나눠 돌린 배치 4653 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":14647.083970607,"data":"[stage2-fold0] 486/540 loss 1.222 | 11.8분 | GPU 메모리 지금 4.20 / 구간 최대 11.88 / 잡아 둔 13.52GiB | 나눠 돌린 배치 4653 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":14725.087702194,"data":"[stage2-fold0] 540/540 loss 1.234 | 13.1분 | GPU 메모리 지금 4.20 / 구간 최대 12.38 / 잡아 둔 13.52GiB | 나눠 돌린 배치 4653 | 메모리 부족 뒤 다시 0\n"}
+,{"stream_name":"stdout","time":14725.280021355,"data":"[stage2-fold0] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 13.1분\n"}
+,{"stream_name":"stdout","time":14766.706526247,"data":"fold 0: LoRA BA 0.5407 | 조각 ntl_lora_v15r1_90k_oof_fold0.npz | 245.9분\n"}
+,{"stream_name":"stdout","time":14766.706565122,"data":"테스트 로짓: fold 모델 5개 평균\n"}
+,{"stream_name":"stdout","time":14766.706571115,"data":"fold 부분 실행 [0] 끝. OOF는 fold별 조각으로 저장했습니다. | 245.9분\n"}
+,{"stream_name":"stdout","time":14767.147885113,"data":"Stage 1 검증 점(fold 0): 스텝, 검증 손실, BA = [(1406, 1.9506, 0.3037), (2812, 1.8193, 0.35), (4218, 1.7167, 0.3741), (5624, 1.4985, 0.4481), (7030, 1.3545, 0.4926), (8436, 1.3314, 0.5), (9842, 1.3073, 0.5241), (11248, 1.3033, 0.5315)]\n"}
+,{"stream_name":"stdout","time":14767.147919973,"data":"[R1] Stage 1만 fold 0 BA 0.5315 (540행) | ntl_lora_v15r1_90k_stage1_fold0.npz\n"}
+,{"stream_name":"stdout","time":14767.147925154,"data":"[R1] Stage 2 fold 0 단독 BA(BA90) 0.5407 (540행) | ntl_lora_v15r1_90k_oof_fold0.npz\n"}
+,{"stream_name":"stdout","time":14767.1479289,"data":"실행 폴더 파일: [('__notebook__.ipynb', 116716), ('ntl_lora_v15r1_90k_fold0.pt', 25083141), ('ntl_lora_v15r1_90k_oof_fold0.npz', 75506), ('ntl_lora_v15r1_90k_stage1.pt', 25083307), ('ntl_lora_v15r1_90k_stage1_ckpt.pt', 75283291), ('ntl_lora_v15r1_90k_stage1_fold0.npz', 74658), ('ntl_lora_v15r1_90k_stage1_val.jsonl', 854)]\n"}
+,{"stream_name":"stdout","time":14767.147941924,"data":"== R1 DONE == 245.9분\n"}
+,{"stream_name":"stderr","time":14772.603523875,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14772.603555331,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14772.791570191,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14772.791599325,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":14773.649809086,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":14773.744124631,"data":"[NbConvertApp] Writing 109470 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":14776.295194445,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":14777.080781845,"data":"[NbConvertApp] Writing 643760 bytes to __results__.html\n"}
+]
