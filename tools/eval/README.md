@@ -67,3 +67,4 @@ v14에서는 가설 폴더마다 평가 스크립트를 따로 썼습니다(평�
   LB에 낸 다른 구성들의 경로 값을 `analysis_v15/lb_calibration.md`에 채우는 일이 남아 있습니다.
 - Public 지문 수 1,600은 공개 노트북에서 읽은 추정입니다(`out/orchestration/workflow_review_v14.md` 3.1).
 - 도구에 없는 표(라벨별 recall, 쌍별 혼동, test 대리 경로 등)가 필요하면 이 폴더에 더합니다. 고친 뒤에는 `--selftest`가 그대로 통과해야 합니다.
+- 대리 test 행의 두 경로 비교(프롬프트 단위 paired bootstrap)는 `proxy_boot.py`의 `paired_group_boot`를 씁니다(v14-H41 `p0b.py`의 계산을 옮긴 것, `--selftest`로 원문과 같은 값인지 확인). v15-B3k가 더했습니다.
