@@ -1,0 +1,15 @@
+{
+  "title": "v15-B3k 커널 CPU 점검 (작은 가짜 Qwen3·DeBERTa, test 3행·대리 약 120행 + test 240행 재실행 길, 약 25분)",
+  "requester_name": "v15-B3k",
+  "requester_dispatch": "ctx_c956399f870b",
+  "kind": "cpu",
+  "job_id": "v15_b3k_smoke",
+  "cmd": "bash analysis_v15/B3k_kernel/run_smoke.sh",
+  "log": "analysis_v15/B3k_kernel/logs/smoke_cpu.log",
+  "outputs": ["out/v15/B3k/smoke/run_A/b3k_report.json", "out/v15/B3k/smoke/run_D/b3k_report.json"],
+  "done_marker": "### B3k CPU 점검 끝",
+  "fail_marker": "== SMOKE 실패 ==",
+  "est_mem_gb": 4,
+  "est_cores": 1,
+  "timeout_h": 1.5
+}

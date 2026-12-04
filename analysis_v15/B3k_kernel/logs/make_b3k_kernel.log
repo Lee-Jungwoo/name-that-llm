@@ -1,0 +1,53 @@
+저장: analysis_v15/B3k_kernel/kernel/ntl-v15-b3k.ipynb bc20f21230572c3ea04e8cfdcd52404d
+v15 커널 노트북 md5 (바꾸지 않음): 919346cc6064e2c2268305978a2468b1
+R5 커널 노트북 md5 (바꾸지 않음): 08e012d95e6e7d957e51ce0bac6a927e
+상수 (b3k_config.json): w 0.4 | T {'gem': 1.5, 'glm': 1.0, 'fg53': 3.0, 'fgfl': 2.0} | OOF 기대 {'blend': 0.641243, 'gate': 0.647559, 'gate_x': 0.654966, 'sk': 0.656448, 'fix': 104, 'broke': 72, 'x_used': 336, 'x_all': 368, 'need': 518, 'got': 442}
+원문 그대로 넣은 함수: ['ab', 'top2', 'pair_T', 'partner_struct', 'zvals', 'need_keys', 'nested_T', 'redistribute_slots'] (h22lib.py) ['h22_tokenize', 'h22_trunc', 'H22Seqs', 'H22XEnc', 'h22_score'] (name_that_llm_v14_H22.ipynb) topic_clusters (셀 30)
+메타데이터: analysis_v15/B3k_kernel/kernel/kernel-metadata.json
+{
+  "id": "blkbeansoymilk/ntl-v15-b3k",
+  "title": "ntl-v15-b3k",
+  "code_file": "ntl-v15-b3k.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "blkbeansoymilk/ntl-open-pool-20261118",
+    "blkbeansoymilk/ntl-lora-weights-v9-fullpool",
+    "blkbeansoymilk/ntl-deberta-v11h4",
+    "blkbeansoymilk/ntl-h41-proxy",
+    "blkbeansoymilk/ntl-v15-b3k-weights"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/4b-base/1",
+    "qwen-lm/qwen-3/Transformers/8b-base/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}
+v15 커널 메타데이터 대비 바뀐 키: ['code_file', 'dataset_sources', 'id', 'model_sources', 'title']
+\n== v15 커널 노트북 대비 코드 셀 diff (새 셀은 줄 수만)
+-- 셀 8 (새 번호 8)
+@@ -85,0 +86,17 @@\n+    # v15-B3k: 8B 넷째 분기 (analysis_v15/B3k_kernel/design.md)\n+    b3_w=0.4,                    # 8B 몫. lora 0.6에서 떼어 옴 (전체 OOF SK 최고, select_w.py)\n+    b3_seeds=[["s42", "ntl_lora_v12h6_8b_fold{k}.pt"], ["s1042", "ntl_lora_v15r3_s1042_fold{k}.pt"]],  # 이 순서로 fold 0 ~ 4\n+    b3_oof_file="ntl_lora_v15r3_savg_oof.npz",  # 두 시드 평균 OOF 로짓 (온도와 OOF 점검에만 씀)\n+    b3_pred_bs=16,               # 8B 추론 배치 (R5와 같음. 4B는 32)\n+    b3_trainable=8241170,        # 8B 앞 18층 LoRA + 머리의 학습 파라미터 수 (v12-H6 로그)\n+    b3_stop_h=8.0,               # fold 시작 전 '경과 + fold 평균 시간'이 이 값을 넘으면 남은 8B fold를 건너뜀\n+    b3_commit_stop_h=3.3,        # 커밋 실행에서만: 이 값을 넘길 것 같으면 남은 대리 계산을 끔 (Kaggle GPU 사용량 묶기)\n+    b3_proxy_rows=None,          # 8B·X 슬롯 대리 계산에 쓸 대리 행 수 (고르게 고름. None이면 전부)\n+    # v15-B3k: 게이트 뒤 X 슬롯 재분배 (v14-H22 방식)\n+    b3_x_beta=0.5,\n+    b3_x_T=dict(gem=1.5, glm=1.0, fg53=3.0, fgfl=2.0),  # 전체 OOF로 고른 T_p (select_w.py)\n+    b3_x_seeds=[42, 142], b3_x_file="xenc_seed{seed}.pt",  # 두 시드 모두 순전파하고 s를 평균\n+    b3_x_max_len=640, h22_infer_batch=32,  # h22_infer_batch: h22_score(원문 그대로)가 읽는 이름\n+    b3_x_pair_cap=20000, b3_x_partner_cap=8,  # 필요한 순서쌍이 cap을 넘으면 슬롯마다 짝 상대를 앞 8개로 줄임 (OOF에서는 최대 3개)\n+    b3_x_table="xenc_scores_avg.parquet",     # OOF 짝 점수 표 (커널 안 OOF 점검에만 씀)\n+    b3_expect=dict(blend=0.641243, gate=0.647559, gate_x=0.654966, sk=0.656448),  # 서버 OOF 기대값 (select_w.py)\n@@ -87,0 +105,13 @@\n+\n+# v15-B3k: 기록. marks = 노트북 시작부터 구간 끝까지의 초. b3k_report.json으로 저장\n+B3 = dict(marks={}, folds=[], skipped=[], notes=[], rerun="KAGGLE_IS_COMPETITION_RERUN" in os.environ)\n+\n+\n+def b3_mark(name):\n+    B3["marks"][name] = round(time.time() - T0, 1)\n+    print(f"[B3K] 구간 끝 {name}: {B3['marks'][name]:.0f}초 ({(time.time() - T0) / 60:.1f}분)", flush=True)\n+\n+\n+def b3_save():\n+    with open(WORK_DIR / "b3k_report.json", "w", encoding="utf-8") as f:\n+        json.dump(B3, f, ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
+-- 셀 18 (새 번호 18)
+@@ -246 +246 @@\n-def predict_logits(model, tok, device, texts):\n+def predict_logits(model, tok, device, texts, bs=None):  # v15-B3k: bs (None이면 v15와 같음)\n@@ -251 +251 @@\n-    for batch in make_batches(lengths, CFG["batch_size"] * 2, False):\n+    for batch in make_batches(lengths, bs or CFG["batch_size"] * 2, False):
+-- 새 셀 20 [markdown] 8줄: ## 4-1b. Qwen3-8B 넷째 분기 (v15-B3k)
+-- 새 셀 21 [code] 150줄: # v15-B3k: 8B 넷째 분기 (fold 어댑터 test 추론만. 틀은 R5 커널의 8B 셀)
+-- 셀 24 (새 번호 26)
+@@ -38,0 +39,6 @@\n+b8_lp = b8_test_lp = None\n+if b8_oof is not None:  # v15-B3k: 8B 넷째 분기 (온도는 다른 분기와 같은 식)\n+    T_B8 = best_temperature(b8_oof, y)\n+    b8_lp, b8_test_lp = log_softmax_np(b8_oof, T_B8), log_softmax_np(b8_test, T_B8)\n+    oof_lps["b8"], test_lps["b8"] = b8_lp, b8_test_lp\n+    print("8B 온도:", T_B8)\n@@ -57,0 +64,5 @@\n+    if "b8" in oof_lps:  # v15-B3k: 8B 몫 w를 lora에서 떼어 옴 (ntl_eval.py --mode add --take lora와 같은 식)\n+        fixed = dict(CFG["blend3"])\n+        fixed["lora"] = round(fixed["lora"] - CFG["b3_w"], 4)\n+        fixed["b8"] = CFG["b3_w"]\n+        assert fixed["lora"] >= 0, fixed\n@@ -87,0 +99 @@\n+B3["weights"] = dict(weights)  # v15-B3k
+-- 새 셀 29 [markdown] 8줄: ### 5-2. X 슬롯 재분배 (v15-B3k, v14-H22 방식)
+-- 새 셀 30 [code] 350줄: # v15-B3k: X 슬롯 재분배 정의 (실행은 다음 셀)
+-- 새 셀 31 [code] 83줄: # v15-B3k: X 슬롯 재분배 실행 (게이트 뒤, 중심화·Sinkhorn 앞). test는 필수(실패하면 멈춤), 대리 행은 커밋 실행에서만(실패해도 계속)
+-- 새 셀 40 [code] 100줄: # v15-B3k: 요약 (제출 파일 저장 뒤. 여기서 나는 오류는 제출 파일에 영향을 주지 않습니다)
+== 바뀐 셀 [('md', 0), ('code', 8), ('code', 18), ('code', 24)], 바뀐 코드 줄 46개(+/- 합), 새 셀 [20, 21, 29, 30, 31, 40], 셀 수 36 -> 42
+make_b3k_kernel 끝

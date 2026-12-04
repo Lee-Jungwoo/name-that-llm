@@ -1,0 +1,15 @@
+{
+  "title": "v15-B3k 비공개 데이터셋 올리기 (우리가 학습한 8B fold 어댑터 10개 + H22 교차 인코더 2개 + OOF, 약 2.1GB, 약 15분)",
+  "requester_name": "v15-B3k",
+  "requester_dispatch": "ctx_c956399f870b",
+  "kind": "cpu",
+  "job_id": "v15_b3k_upload_ds",
+  "cmd": "bash analysis_v15/B3k_kernel/upload_ds.sh",
+  "log": "analysis_v15/B3k_kernel/logs/upload_ds.log",
+  "outputs": ["out/v15/B3k/kds_files.txt", "out/v15/B3k/kds_md5.txt"],
+  "done_marker": "### B3k 데이터셋 올림",
+  "fail_marker": "== B3K DS 실패 ==",
+  "est_mem_gb": 1,
+  "est_cores": 1,
+  "timeout_h": 1.5
+}
