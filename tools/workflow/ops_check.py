@@ -14,6 +14,7 @@ ALARM이 하나라도 있으면 종료 코드 1입니다.
   mail     S1이 자기 dispatch로 보낸 status (오케스트레이터가 못 받음, H13 위임 사고),
            답 없이 닫힌 ask, 오케스트레이터 메일함의 안 읽은 메일
   wsl      사용자 PC GPU가 비어 있는지 (--wsl을 줄 때만 ssh로 확인)
+  extw     최근 48시간 Colab 요청서(requests.md 본문)·wsl/inbox 위임에 "외부 가중치:" 줄이 있는지 (S7 12-05)
 
 사용 예
   .venv/bin/python tools/workflow/ops_check.py --run run_bb6f3b4598af --s1 ctx_e33261833b1a --wsl
@@ -88,6 +89,50 @@ def check_expq(a):
         say("WARN", "expq", f"마지막 알림 실패: {str(s['last_notify_error'])[:120]}")
 
 
+EXTW = re.compile(r"외부 가중치\s*[:：]")
+EXTW_SINCE = "2026-12-04 20:00:00"  # 이 규칙(expq 출처 가드 d8cf3ee) 뒤의 요청서만 봄
+
+
+def check_extw_req(req, now, hours=48):
+    """Colab 요청서(requests.md 줄의 '본문 <경로>')에 '외부 가중치:' 줄이 없으면 WARN (S7 12-05, 사용자 결정 12-03/04).
+    expq kaggle_kernel은 출처 가드가 있지만 Colab 요청서·WSL 위임은 기계 가드가 없음."""
+    bad = 0
+    for r in req:
+        try:
+            t = ts(r[0])
+        except ValueError:
+            continue
+        if (now - t) / 3600 > hours or t < ts(EXTW_SINCE):
+            continue
+        text = " ".join(r[1:])
+        m = re.search(r"본문\s+`?([\w./-]+\.md)", text)
+        body = ""
+        if m and os.path.exists(os.path.join(ROOT, m.group(1))):
+            body = open(os.path.join(ROOT, m.group(1)), encoding="utf-8", errors="replace").read()
+        if not EXTW.search(text + body):
+            bad += 1
+            say("WARN", "extw", f"{r[0]} 요청서에 '외부 가중치:' 줄 없음: {(r[2] if len(r) > 2 else '')[:50]}"
+                + (f" (본문 {m.group(1)})" if m else " (본문 경로 없음)"))
+    return bad
+
+
+def check_extw_wsl(a, hours=48):
+    d = os.path.join(ORCH, "wsl", "inbox")
+    if not os.path.isdir(d):
+        return
+    now, bad = time.time(), 0
+    for f in sorted(os.listdir(d)):
+        p = os.path.join(d, f)
+        if (not f.endswith(".md") or (now - os.path.getmtime(p)) / 3600 > hours
+                or os.path.getmtime(p) < ts(EXTW_SINCE)):
+            continue
+        if not EXTW.search(open(p, encoding="utf-8", errors="replace").read()):
+            bad += 1
+            say("WARN", "extw", f"wsl/inbox/{f}에 '외부 가중치:' 줄 없음 → 위임 전에 채움")
+    if not bad:
+        say("OK", "extw", "최근 48시간 Colab 요청서·WSL 위임에 '외부 가중치:' 줄 있음 (요청서 쪽 WARN이 없으면)")
+
+
 def check_s4(a):
     req, que = rows(os.path.join(ORCH, "requests.md")), rows(os.path.join(ORCH, "queue.md"))
     now = time.time()
@@ -117,6 +162,7 @@ def check_s4(a):
                    for qt, qd, q in qrows):
             miss += 1
             say("ALARM", "s4", f"{r[0]} 요청이 {age:.0f}분째 queue.md에 없음: {title[:60]} → S4 입력창·상태 확인")
+    check_extw_req(req, now)
     run = [q for q in qrows if q[2][4].startswith("running")]
     queued = [q for q in qrows if q[2][4].startswith("queued")]
     for qt, qd, r in run:
@@ -215,7 +261,7 @@ def main():
     ap.add_argument("--unread-min", type=float, default=15)
     ap.add_argument("--mail-limit", type=int, default=400)
     a = ap.parse_args()
-    for fn in (check_disk, check_expq, check_s4, check_mail):
+    for fn in (check_disk, check_expq, check_s4, check_extw_wsl, check_mail):
         try:
             fn(a)
         except Exception as e:  # 점검 하나가 죽어도 나머지는 계속
