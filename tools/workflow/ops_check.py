@@ -110,7 +110,10 @@ def check_s4(a):
             continue
         m = did.search(r[1])
         d = m.group(0) if m else ""
-        if not any(qd == d and qt >= t - 1 for qt, qd, _ in qrows):
+        # 같은 dispatch의 queue 줄이 요청 뒤에 생겼거나, 요청 전에 이미 올라 running·queued이면 맞음
+        # (예: S4가 먼저 재개하고 S3가 뒤에 requests.md에 적은 '이어 하기' 요청, 12-04 H48)
+        if not any(qd == d and (qt >= t - 1 or (len(q) > 4 and q[4].startswith(("running", "queued"))))
+                   for qt, qd, q in qrows):
             miss += 1
             say("ALARM", "s4", f"{r[0]} 요청이 {age:.0f}분째 queue.md에 없음: {title[:60]} → S4 입력창·상태 확인")
     run = [q for q in qrows if q[2][4].startswith("running")]
