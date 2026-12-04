@@ -1,0 +1,15 @@
+{
+  "title": "v15-R5 커널 CPU 점검 (작은 가짜 Qwen3, test 3행·대리 40행, 약 10분)",
+  "requester_name": "재는 일 v15-R5",
+  "requester_dispatch": "ctx_d867df1a7852",
+  "kind": "cpu",
+  "job_id": "v15_r5_smoke",
+  "cmd": "bash analysis_v15/R5_8b_kernel_time/run_smoke.sh",
+  "log": "analysis_v15/R5_8b_kernel_time/logs/smoke_cpu.log",
+  "outputs": ["out/v15/R5/smoke/run_A/r5_timing.json", "out/v15/R5/smoke/run_B/r5_timing.json"],
+  "done_marker": "### R5 CPU 점검 끝",
+  "fail_marker": "== SMOKE 실패 ==",
+  "est_mem_gb": 3,
+  "est_cores": 1,
+  "timeout_h": 1
+}

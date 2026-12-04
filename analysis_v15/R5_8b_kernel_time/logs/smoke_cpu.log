@@ -1,0 +1,582 @@
+===== expq v15_r5_smoke 시작 2026-12-05 01:07:02 =====
+### 2026-12-05 01:07:02 R5 CPU 점검 시작 (21bd346)
+919346cc6064e2c2268305978a2468b1  analysis_v14/H41_test_folds/kernel/name-that-llm-v14-h41.ipynb
+08e012d95e6e7d957e51ce0bac6a927e  analysis_v15/R5_8b_kernel_time/kernel/ntl-v15r5-8b-time.ipynb
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3626.75it/s]
+노트북 ntl-v15r5-8b-time.ipynb: 셀 36개, 코드 셀 [6, 7, 8, 10, 12, 14, 16, 18, 19, 21, 22, 24, 26, 28, 30, 32, 34, 35] | md5 08e012d95e6e7d957e51ce0bac6a927e
+대리 행 40개 (가장 긴 지문 2527자)
+가짜 fold 어댑터 5개: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2 | 키 160개 | md5 서로 다름 True
+
+######## A 전체: 셀 6 ~ 35 | 실행 폴더 run_A | 0.1분
+[smoke] A 전체 셀 6 끝 | 0.1분
+[smoke] A 전체 셀 7 끝 | 0.1분
+[smoke] A 전체 셀 8 끝 | 0.1분
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+H41 대리: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/datasets/blkbeansoymilk/ntl-h41-proxy/h41_proxy.parquet, 40행, 라벨 2개
+[smoke] A 전체 셀 10 끝 | 0.1분
+[smoke] A 전체 셀 12 끝 | 0.1분
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+[smoke] A 전체 셀 14 끝 | 0.6분
+특성 수: 197085 | 0.6분
+문체 피처 27개, alpha=0.2 | 0.6분
+train 가중치  1.0: OOF BA 0.3864 (fold별 [0.361, 0.402, 0.394, 0.378, 0.396]) | 1.0분
+선택한 train 가중치: 1.0 -> n-gram OOF BA: 0.3864
+H41 대리 ng: (40, 18) (0초)
+n-gram 구간까지 프로세스 최대 메모리(RSS): 1.0GB | 1.1분
+[R5] 구간 끝 ngram: 69초 (1.1분)
+[smoke] A 전체 셀 16 끝 | 1.3분
+[smoke] A 전체 셀 18 끝 | 1.3분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/tiny_qwen3, LoRA 실행=True
+[R5] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'device': 'cpu', 'pred_bs': 16, 'stop_h': 2.5, 'test_rows': 3, 'proxy_rows': 40, 'rerun': False}
+CPU 점검: 8B config assert 끔 (hidden_size 32, num_hidden_layers 18)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3866.45it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+[R5] T2 백본 config: hidden_size 32 / num_hidden_layers 18 / 남긴 층 18 / LoRA 층 72 / 학습 파라미터 69,010 | 가중치 torch.float32
+[R5] M1 모델 올리기 1.2초 (토크나이저·config 1.0 + 몸통 읽기 0.1 + LoRA·GPU로 0.0)
+[R5] 입력 길이 train: 2,699행 | echo 뒤 토큰 평균 294.6 / 중앙 261 / 95% 567 / 최대 763 | 패딩 포함 합 800,489 (배치 16)
+[R5] 입력 길이 proxy: 40행 | echo 뒤 토큰 평균 302.9 / 중앙 270 / 95% 478 / 최대 769 | 패딩 포함 합 15,720 (배치 16)
+[R5] M2c 가장 긴 배치 2행 x 769토큰: OOM False | 0.255초/배치 (0.1277초/행)
+[R5] M2c 가장 긴 배치 4행 x 769토큰: OOM False | 0.477초/배치 (0.1193초/행)
+[R5] 구간 끝 lora_ready: 74초 (1.2분)
+저장된 fold 가중치를 사용합니다: ['/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold0.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold1.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold2.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold3.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold4.pt']
+H41 대리 lora_folds: (40, 18) (2초)
+[R5] fold 0: 어댑터 ntl_lora_v12h6_8b_fold0.pt md5 88e6a5d8ace6e492867d940711951038 읽기 0.0초 | 검증 539행 21.0초 (0.0390초/행) | test 3행 0.2초 | 대리 40행 2.4초 (0.0610초/행) | fold 합 23.7초 | fold BA 0.0667 (저장 조각 없음) | 1.6분
+H41 대리 lora_folds: (40, 18) (2초)
+[R5] fold 1: 어댑터 ntl_lora_v12h6_8b_fold1.pt md5 e92807776f0fe5b51bb889ba1521b664 읽기 0.0초 | 검증 540행 20.1초 (0.0373초/행) | test 3행 0.2초 | 대리 40행 2.5초 (0.0613초/행) | fold 합 22.8초 | fold BA 0.0704 (저장 조각 없음) | 2.0분
+H41 대리 lora_folds: (40, 18) (2초)
+[R5] fold 2: 어댑터 ntl_lora_v12h6_8b_fold2.pt md5 ccf9f31a42d897c9941d5f4d96f16c1f 읽기 0.0초 | 검증 540행 21.6초 (0.0400초/행) | test 3행 0.2초 | 대리 40행 2.5초 (0.0613초/행) | fold 합 24.3초 | fold BA 0.0648 (저장 조각 없음) | 2.4분
+H41 대리 lora_folds: (40, 18) (2초)
+[R5] fold 3: 어댑터 ntl_lora_v12h6_8b_fold3.pt md5 427e6c4b2b7eafde6de936835d8f56fd 읽기 0.0초 | 검증 540행 20.4초 (0.0378초/행) | test 3행 0.2초 | 대리 40행 2.5초 (0.0618초/행) | fold 합 23.1초 | fold BA 0.0593 (저장 조각 없음) | 2.8분
+H41 대리 lora_folds: (40, 18) (2초)
+[R5] fold 4: 어댑터 ntl_lora_v12h6_8b_fold4.pt md5 bdaf94783b6e69445b9de4f36d3d24ed 읽기 0.0초 | 검증 540행 21.2초 (0.0393초/행) | test 3행 0.2초 | 대리 40행 2.5초 (0.0623초/행) | fold 합 24.0초 | fold BA 0.0519 (저장 조각 없음) | 3.2분
+테스트 로짓: fold 모델 5개 평균 (건너뜀 0개)
+[R5] 부 측정 기준(fp16): proxy 40행 2.5초 (0.0621초/행), 어댑터 ntl_lora_v12h6_8b_fold4.pt
+R5 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/run_A/r5_test_logits.npz lora_folds (5, 3, 18) | LoRA test − fold 평균 최대 차이 0 | NaN 0
+LoRA OOF BA: 0.0626 (fold 0: 0.0667) | 3.2분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/run_A/ntl_lora_v15r5_8b_oof.npz
+[R5] 구간 끝 lora_folds: 194초 (3.2분)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3467.83it/s]
+[R5] M2c 가장 긴 배치 2행 x 769토큰: OOM False | 0.256초/배치 (0.1279초/행)
+[R5] nf4 부 측정: 읽기 0.2초 | 40행 2.5초 (0.0613초/행, fp16 0.0621초/행의 0.99배) | fp16 로짓과 1순위 일치 1.0000, 최대 차이 0 | Linear4bit None | bitsandbytes None
+[R5] 구간 끝 lora: 198초 (3.3분)
+[smoke] A 전체 셀 19 끝 | 3.4분
+[smoke] A 전체 셀 21 끝 | 3.4분
+DeBERTa 폴더=None, 실행=False
+DeBERTa를 건너뜁니다. GPU와 DeBERTa 입력(사전학습 모델 또는 ntl_deb_base + 저장 결과)을 확인하세요.
+R5 대리 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/run_A/r5_proxy_logits.npz | 40행, ng (40, 18), lora_folds (5, 40, 18) | 3.3분
+[R5] 구간 끝 deberta: 198초 (3.3분)
+[smoke] A 전체 셀 22 끝 | 3.4분
+n-gram 온도: 0.1
+LoRA 온도: 3
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.0626 (fold 0: 0.0667)
+  OOF BA 0.3875 | lora=0.4, ng=0.6
+  OOF BA 0.3871 | lora=0.2, ng=0.8
+  OOF BA 0.3871 | lora=0.3, ng=0.7
+  OOF BA 0.3867 | lora=0.5, ng=0.5
+  OOF BA 0.3867 | lora=0.6, ng=0.4
+고정한 가중치: lora=0.6, ng=0.4
+최종 검증 BA (OOF, n=2699): 0.3867 | fold 0만 (v3과 비교용): 0.3615
+[smoke] A 전체 셀 24 끝 | 3.4분
+게이트 입력 분기: n-gram, LoRA
+[gpt] 회사 안 정확도 블렌드 0.456, 특화 분류기 0.445 | alpha 0.75 사용, alpha별 OOF BA {0: 0.3867, 0.25: 0.3871, 0.5: 0.3871, 0.75: 0.3864, 1.0: 0.3864}
+[gemini] 회사 안 정확도 블렌드 0.517, 특화 분류기 0.545 | alpha 0.25 사용, alpha별 OOF BA {0: 0.3864, 0.25: 0.3886, 0.5: 0.3904, 0.75: 0.3897, 1.0: 0.3915}
+[claude] 회사 안 정확도 블렌드 0.505, 특화 분류기 0.507 | alpha 0.5 사용, alpha별 OOF BA {0: 0.3886, 0.25: 0.3878, 0.5: 0.3886, 0.75: 0.3889, 1.0: 0.3889}
+[glm] 회사 안 정확도 블렌드 0.493, 특화 분류기 0.420 | alpha 1.0 사용, alpha별 OOF BA {0: 0.3886, 0.25: 0.3875, 0.5: 0.3886, 0.75: 0.3875, 1.0: 0.3852}
+OOF BA: 블렌드 0.3867 -> 게이트 0.3852 | OOF에서 바뀐 지문 418개, 테스트에서 바뀐 지문 0개 / 3개
+[smoke] A 전체 셀 26 끝 | 3.5분
+오답 중 같은 연구소 모델로 틀린 비율: 53.0%
+[smoke] A 전체 셀 28 끝 | 3.5분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] A 전체 셀 30 끝 | 3.5분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3852 | 클래스별 예측 수 최소 56 / 최대 234
+  rho=0.35: BA 0.3845 | 클래스별 예측 수 최소 58 / 최대 232  <- 사용
+  rho=0.7 : BA 0.3853 | 클래스별 예측 수 최소 57 / 최대 230
+  rho=1.0 : BA 0.3849 | 클래스별 예측 수 최소 61 / 최대 229
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] A 전체 셀 32 끝 | 3.5분
+model
+gemini-3.6-flash          1
+gpt-5.6-sol               1
+gemini-3.1-pro-preview    1
+submission.parquet 저장 완료: (3, 2) | 총 3.3분
+[R5] 구간 끝 end: 200초 (3.3분)
+[R5] M3b 커널 전체(커밋 실행) 3.3분 = n-gram까지 1.1 + LoRA 자리 2.2(그중 nf4 부 측정 0.1) + DeBERTa 0.0 + 그 뒤 0.0
+[R5] M1 모델 올리기 1.2초, 어댑터 읽기 fold당 0.03초 | M2a 검증 행 0.0387초/행 | M2b 대리 행 0.0615초/행 | M3a fold 5개 합 2.0분 (건너뜀 0개)
+[R5] M4 재실행 예상 T(k, N) = 그 밖 1.2분 + N x 0.0043초 + 모델 1초 + OOF 1.7분 + k x (어댑터 0.0초 + N x 0.0615초)
+[R5]   N     k   T(시간)  OOF를 파일에서 읽는 판  nf4 판 (행당 초 0.99배)
+[R5]  4000   5   0.40     0.37                  0.39
+[R5]  4000   3   0.26     0.23                  0.26
+[R5]  4000   2   0.19     0.16                  0.19
+[R5]  4000   1   0.12     0.09                  0.12
+[R5]  6000   5   0.57     0.54                  0.56
+[R5]  6000   3   0.36     0.33                  0.36
+[R5]  6000   2   0.26     0.23                  0.26
+[R5]  6000   1   0.16     0.13                  0.16
+[R5] 해석 입력: N = 4000, 한도 8.0시간 | fp16 판에서 들어가는 가장 큰 fold 수 5 | nf4 판 5 | 끝낸 fold 5 / 건너뜀 0
+== R5 DONE ==
+[smoke] A 전체 셀 34 끝 | 3.5분
+[smoke] A 전체 셀 35 끝 | 3.5분
+
+== A 점검 ==
+PASS A1 모든 셀이 순서대로 끝남, 끝 표시 
+PASS A2 fold 어댑터를 입력 폴더(커널 출력 자리)에서 찾음 
+PASS A3 구간 표시 6개가 순서대로 {'ngram': 68.7, 'lora_ready': 73.8, 'lora_folds': 194.5, 'lora': 198.4, 'deberta': 198.4, 'end': 199.5}
+PASS A4 fold 5개 시간 기록, 건너뜀 없음 [(539, 21.0, 40, 2.44), (540, 20.1, 40, 2.45), (540, 21.6, 40, 2.45), (540, 20.4, 40, 2.47), (540, 21.2, 40, 2.49)]
+FAIL A5 fold별 행 수 [540, 540, 540, 539, 540], test 3행, 대리 40행 
+PASS A6 모델 올리기 기록 {'tok_config_s': 1.0001976490020752, 'read_s': 0.12498950958251953, 'lora_to_device_s': 0.026386022567749023, 'total_s': 1.1515731811523438, 'gpu_alloc_gib': None, 'hidden_size': 32, 'layers_orig': 18, 'keep': 18, 'n_lora': 72, 'trainable': 69010, 'depths': [2, 4, 6, 9, 12, 15, 18], 'weights_dtype': 'torch.float32', 'base_dir': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/tiny_qwen3'}
+PASS A7 입력 길이: train 2,699행, 대리 행 최대 769토큰(사본당 384 + 구분 1) {'train': {'rows': 2699, 'mean': 294.60133382734347, 'p50': 261.0, 'p95': 567.0, 'max': 763, 'sum': 795129, 'padded_sum': 800489, 'copy_at_max_len': 0}, 'proxy': {'rows': 40, 'mean': 302.85, 'p50': 270.0, 'p95': 478.29999999999916, 'max': 769, 'sum': 12114, 'padded_sum': 15720, 'copy_at_max_len': 2}}
+PASS A8 가장 긴 배치 탐침 2개, 769토큰 [{'bs': 2, 'tokens': 769, 'oom': False, 'error': None, 's_per_batch': 0.2553367614746094, 'peak_alloc_gib': None, 'peak_reserved_gib': None, 'finite': True}, {'bs': 4, 'tokens': 769, 'oom': False, 'error': None, 's_per_batch': 0.4771428108215332, 'peak_alloc_gib': None, 'peak_reserved_gib': None, 'finite': True}]
+PASS A9 추론 배치 16 
+PASS A10 r5_test_logits.npz: lora_folds (5, 3, 18), fold 평균, ids, labels 
+PASS A11 r5_proxy_logits.npz: ng (40, 18), lora_folds (5, 40, 18), ids, y, labels (DeBERTa는 점검 입력에 없음) ['ids', 'labels', 'y', 'fold_ids', 'ng', 'lora_folds']
+PASS A12 OOF 파일: (2699, 18), ids·y가 기준 OOF와 같음 | fold 열이 v4 OOF와 같음 False (로컬 scikit-learn 분할이 다르면 False일 수 있음)
+PASS A13 submission.parquet (3, 2) id·model ['gemini-3.6-flash', 'gpt-5.6-sol', 'gemini-3.1-pro-preview']
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3276.77it/s]
+PASS A14 fold k의 OOF·대리 로짓이 fold k 어댑터에서 나옴 같은 어댑터 최대 차이 1.49e-08, 다른 어댑터와 차이 2.46e-01
+PASS A15 부 측정 코드 경로(양자화 끔): 같은 행 40개, fp16 기준과 로짓 같음 | 읽기 0.15651631355285645, 최대 차이 0.0
+PASS A16 재실행 예상 표: N 4000·6000 x k 5·3·2·1, 식 그대로, k에 따라 줄어듦 | T(5, 4000) 0.3951시간, 행당 0.06150초
+PASS A17 시간 합: 전체 = n-gram + LoRA 자리 + DeBERTa + 그 뒤 
+PASS A18 출력 줄 
+
+######## B 멈춤: 셀 19 ~ 35 | 실행 폴더 run_B | 3.5분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/tiny_qwen3, LoRA 실행=True
+[R5] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'device': 'cpu', 'pred_bs': 16, 'stop_h': 2.5, 'test_rows': 3, 'proxy_rows': 40, 'rerun': False}
+CPU 점검: 8B config assert 끔 (hidden_size 32, num_hidden_layers 18)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3603.69it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+[R5] T2 백본 config: hidden_size 32 / num_hidden_layers 18 / 남긴 층 18 / LoRA 층 72 / 학습 파라미터 69,010 | 가중치 torch.float32
+[R5] M1 모델 올리기 1.2초 (토크나이저·config 1.0 + 몸통 읽기 0.1 + LoRA·GPU로 0.0)
+[R5] 입력 길이 train: 2,699행 | echo 뒤 토큰 평균 294.6 / 중앙 261 / 95% 567 / 최대 763 | 패딩 포함 합 800,489 (배치 16)
+[R5] 입력 길이 proxy: 40행 | echo 뒤 토큰 평균 302.9 / 중앙 270 / 95% 478 / 최대 769 | 패딩 포함 합 15,720 (배치 16)
+[R5] M2c 가장 긴 배치 2행 x 769토큰: OOM False | 0.255초/배치 (0.1277초/행)
+[R5] M2c 가장 긴 배치 4행 x 769토큰: OOM False | 0.476초/배치 (0.1191초/행)
+[R5] 구간 끝 lora_ready: 207초 (3.5분)
+저장된 fold 가중치를 사용합니다: ['/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold0.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold1.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold2.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold3.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold4.pt']
+H41 대리 lora_folds: (40, 18) (2초)
+[R5] fold 0: 어댑터 ntl_lora_v12h6_8b_fold0.pt md5 88e6a5d8ace6e492867d940711951038 읽기 0.0초 | 검증 539행 21.1초 (0.0392초/행) | test 3행 0.2초 | 대리 40행 2.4초 (0.0605초/행) | fold 합 23.8초 | fold BA 0.0667 (저장 조각 0.0667, 1순위 일치 1.0000, 로짓 최대 차이 0, test 1순위 같음 True, test 로짓 최대 차이 0) | 3.9분
+H41 대리 lora_folds: (40, 18) (2초)
+[R5] fold 1: 어댑터 ntl_lora_v12h6_8b_fold1.pt md5 e92807776f0fe5b51bb889ba1521b664 읽기 0.0초 | 검증 540행 20.3초 (0.0377초/행) | test 3행 0.2초 | 대리 40행 2.5초 (0.0615초/행) | fold 합 23.0초 | fold BA 0.0704 (저장 조각 0.0704, 1순위 일치 1.0000, 로짓 최대 차이 0, test 1순위 같음 True, test 로짓 최대 차이 0) | 4.2분
+[R5] SKIP fold 2: 경과 0.07시간 + fold 평균 0.01시간 > 멈춤 0.0시간. OOF 행은 저장 조각으로 채움
+[R5] SKIP fold 3: 경과 0.07시간 + fold 평균 0.01시간 > 멈춤 0.0시간. OOF 행은 저장 조각으로 채움
+[R5] SKIP fold 4: 경과 0.07시간 + fold 평균 0.01시간 > 멈춤 0.0시간. OOF 행은 저장 조각으로 채움
+테스트 로짓: fold 모델 2개 평균 (건너뜀 3개)
+[R5] 부 측정 기준(fp16): proxy 40행 2.5초 (0.0617초/행), 어댑터 ntl_lora_v12h6_8b_fold1.pt
+R5 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/run_B/r5_test_logits.npz lora_folds (2, 3, 18) | LoRA test − fold 평균 최대 차이 0 | NaN 0
+LoRA OOF BA: 0.0626 (fold 0: 0.0667) | 4.3분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/run_B/ntl_lora_v15r5_8b_oof.npz
+[R5] 구간 끝 lora_folds: 257초 (4.3분)
+[R5] nf4 부 측정 안 함: 시간 부족 (경과 0.07시간 >= 멈춤 0.0 - 0.3)
+[R5] 구간 끝 lora: 257초 (4.3분)
+[smoke] B 멈춤 셀 19 끝 | 4.4분
+[smoke] B 멈춤 셀 21 끝 | 4.4분
+DeBERTa 폴더=None, 실행=False
+DeBERTa를 건너뜁니다. GPU와 DeBERTa 입력(사전학습 모델 또는 ntl_deb_base + 저장 결과)을 확인하세요.
+R5 대리 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/run_B/r5_proxy_logits.npz | 40행, ng (40, 18), lora_folds (2, 40, 18) | 4.3분
+[R5] 구간 끝 deberta: 257초 (4.3분)
+[smoke] B 멈춤 셀 22 끝 | 4.4분
+n-gram 온도: 0.1
+LoRA 온도: 3
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.0626 (fold 0: 0.0667)
+  OOF BA 0.3875 | lora=0.4, ng=0.6
+  OOF BA 0.3871 | lora=0.2, ng=0.8
+  OOF BA 0.3871 | lora=0.3, ng=0.7
+  OOF BA 0.3867 | lora=0.5, ng=0.5
+  OOF BA 0.3867 | lora=0.6, ng=0.4
+고정한 가중치: lora=0.6, ng=0.4
+최종 검증 BA (OOF, n=2699): 0.3867 | fold 0만 (v3과 비교용): 0.3615
+[smoke] B 멈춤 셀 24 끝 | 4.4분
+게이트 입력 분기: n-gram, LoRA
+[gpt] 회사 안 정확도 블렌드 0.456, 특화 분류기 0.445 | alpha 0.75 사용, alpha별 OOF BA {0: 0.3867, 0.25: 0.3871, 0.5: 0.3871, 0.75: 0.3864, 1.0: 0.3864}
+[gemini] 회사 안 정확도 블렌드 0.517, 특화 분류기 0.545 | alpha 0.25 사용, alpha별 OOF BA {0: 0.3864, 0.25: 0.3886, 0.5: 0.3904, 0.75: 0.3897, 1.0: 0.3915}
+[claude] 회사 안 정확도 블렌드 0.505, 특화 분류기 0.507 | alpha 0.5 사용, alpha별 OOF BA {0: 0.3886, 0.25: 0.3878, 0.5: 0.3886, 0.75: 0.3889, 1.0: 0.3889}
+[glm] 회사 안 정확도 블렌드 0.493, 특화 분류기 0.420 | alpha 1.0 사용, alpha별 OOF BA {0: 0.3886, 0.25: 0.3875, 0.5: 0.3886, 0.75: 0.3875, 1.0: 0.3852}
+OOF BA: 블렌드 0.3867 -> 게이트 0.3852 | OOF에서 바뀐 지문 418개, 테스트에서 바뀐 지문 0개 / 3개
+[smoke] B 멈춤 셀 26 끝 | 4.4분
+오답 중 같은 연구소 모델로 틀린 비율: 53.0%
+[smoke] B 멈춤 셀 28 끝 | 4.4분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] B 멈춤 셀 30 끝 | 4.4분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3852 | 클래스별 예측 수 최소 56 / 최대 234
+  rho=0.35: BA 0.3845 | 클래스별 예측 수 최소 58 / 최대 232  <- 사용
+  rho=0.7 : BA 0.3853 | 클래스별 예측 수 최소 57 / 최대 230
+  rho=1.0 : BA 0.3849 | 클래스별 예측 수 최소 61 / 최대 229
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] B 멈춤 셀 32 끝 | 4.4분
+model
+gemini-3.6-flash          1
+gpt-5.6-sol               1
+gemini-3.1-pro-preview    1
+submission.parquet 저장 완료: (3, 2) | 총 4.3분
+[R5] 구간 끝 end: 258초 (4.3분)
+[R5] M3b 커널 전체(커밋 실행) 4.3분 = n-gram까지 1.1 + LoRA 자리 3.1(그중 nf4 부 측정 0.0) + DeBERTa 0.0 + 그 뒤 0.0
+[R5] M1 모델 올리기 1.2초, 어댑터 읽기 fold당 0.03초 | M2a 검증 행 0.0384초/행 | M2b 대리 행 0.0610초/행 | M3a fold 2개 합 0.8분 (건너뜀 3개)
+[R5] M4 재실행 예상 T(k, N) = 그 밖 1.2분 + N x 0.0043초 + 모델 1초 + OOF 1.7분 + k x (어댑터 0.0초 + N x 0.0610초)
+[R5]   N     k   T(시간)  OOF를 파일에서 읽는 판  nf4 판
+[R5]  4000   5   0.39     0.36                  -
+[R5]  4000   3   0.26     0.23                  -
+[R5]  4000   2   0.19     0.16                  -
+[R5]  4000   1   0.12     0.09                  -
+[R5]  6000   5   0.56     0.54                  -
+[R5]  6000   3   0.36     0.33                  -
+[R5]  6000   2   0.26     0.23                  -
+[R5]  6000   1   0.16     0.13                  -
+[R5] 해석 입력: N = 4000, 한도 8.0시간 | fp16 판에서 들어가는 가장 큰 fold 수 5 | nf4 판 미측정 | 끝낸 fold 2 / 건너뜀 3
+== R5 DONE ==
+[smoke] B 멈춤 셀 34 끝 | 4.4분
+[smoke] B 멈춤 셀 35 끝 | 4.4분
+
+== B 점검 ==
+PASS B1 끝까지 감 
+PASS B2 fold 0, 1만 돌고 2, 3, 4는 건너뜀(조각으로 채움) 
+PASS B3 OOF: 건너뛴 fold는 저장 조각 값, 돈 fold는 다시 계산한 값 최대 차이 0.00e+00
+PASS B4 test 로짓은 끝낸 fold 2개 평균 
+PASS B5 저장 조각 비교 줄 [(1.0, 0.0), (1.0, 0.0)]
+PASS B6 요약: 끝낸 2 / 건너뜀 3, OOF 시간은 5 / 2배 
+PASS B7 부 측정은 시간 부족으로 안 함 
+PASS B8 대리 로짓 fold 2개 
+PASS B9 submission (3, 2) 
+
+######## C 어댑터 없음: 셀 19 ~ 19 | 실행 폴더 run_C | 4.4분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/tiny_qwen3, LoRA 실행=True
+== R5 FAIL == AssertionError: fold 어댑터가 입력에 없습니다(이 커널은 학습하지 않음): {'ntl_lora_v12h6_8b_fold0.pt': None, 'ntl_lora_v12h6_8b_fold1.pt': None, 'ntl_lora_v12h6_8b_fold2.pt': None, 'ntl_lora_v12h6_8b_fold3.pt': None, 'ntl_lora_v12h6_8b_fold4.pt': None}
+[smoke] C 어댑터 없음 셀 19 예외: AssertionError: fold 어댑터가 입력에 없습니다(이 커널은 학습하지 않음): {'ntl_lora_v12h6_8b_fold0.pt': None, 'ntl_lora_v12h6_8b_fold1.pt': None, 'ntl_lora_v12h6_8b_fold2.pt': None, 'ntl_lora_v12h6_8b_fold3.pt': None, 'ntl_lora_v12h6_8b_f
+
+== C 점검 ==
+PASS C1 어댑터가 없으면 학습하지 않고 실패 표시 
+
+최대 메모리(RSS) 1.09GB
+== SMOKE 실패 == 4.4분
+Command exited with non-zero status 1
+	Command being timed: "bash -c bash analysis_v15/R5_8b_kernel_time/run_smoke.sh"
+	User time (seconds): 258.04
+	System time (seconds): 10.29
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:28.54
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1146744
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 5607376
+	Voluntary context switches: 17233
+	Involuntary context switches: 5279
+	Swaps: 0
+	File system inputs: 7112
+	File system outputs: 70496
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+===== expq v15_r5_smoke-2 시작 2026-12-05 01:12:04 =====
+### 2026-12-05 01:12:04 R5 CPU 점검 시작 (21bd346)
+919346cc6064e2c2268305978a2468b1  analysis_v14/H41_test_folds/kernel/name-that-llm-v14-h41.ipynb
+08e012d95e6e7d957e51ce0bac6a927e  analysis_v15/R5_8b_kernel_time/kernel/ntl-v15r5-8b-time.ipynb
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3779.03it/s]
+노트북 ntl-v15r5-8b-time.ipynb: 셀 36개, 코드 셀 [6, 7, 8, 10, 12, 14, 16, 18, 19, 21, 22, 24, 26, 28, 30, 32, 34, 35] | md5 08e012d95e6e7d957e51ce0bac6a927e
+대리 행 40개 (가장 긴 지문 2527자)
+가짜 fold 어댑터 5개: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2 | 키 160개 | md5 서로 다름 True
+
+######## A 전체: 셀 6 ~ 35 | 실행 폴더 run_A | 0.1분
+[smoke] A 전체 셀 6 끝 | 0.1분
+[smoke] A 전체 셀 7 끝 | 0.1분
+[smoke] A 전체 셀 8 끝 | 0.1분
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+H41 대리: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/datasets/blkbeansoymilk/ntl-h41-proxy/h41_proxy.parquet, 40행, 라벨 2개
+[smoke] A 전체 셀 10 끝 | 0.1분
+[smoke] A 전체 셀 12 끝 | 0.1분
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+[smoke] A 전체 셀 14 끝 | 0.6분
+특성 수: 197085 | 0.6분
+문체 피처 27개, alpha=0.2 | 0.6분
+train 가중치  1.0: OOF BA 0.3864 (fold별 [0.361, 0.402, 0.394, 0.378, 0.396]) | 1.0분
+선택한 train 가중치: 1.0 -> n-gram OOF BA: 0.3864
+H41 대리 ng: (40, 18) (0초)
+n-gram 구간까지 프로세스 최대 메모리(RSS): 1.0GB | 1.1분
+[R5] 구간 끝 ngram: 68초 (1.1분)
+[smoke] A 전체 셀 16 끝 | 1.3분
+[smoke] A 전체 셀 18 끝 | 1.3분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/tiny_qwen3, LoRA 실행=True
+[R5] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'device': 'cpu', 'pred_bs': 16, 'stop_h': 2.5, 'test_rows': 3, 'proxy_rows': 40, 'rerun': False}
+CPU 점검: 8B config assert 끔 (hidden_size 32, num_hidden_layers 18)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 5237.61it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+[R5] T2 백본 config: hidden_size 32 / num_hidden_layers 18 / 남긴 층 18 / LoRA 층 72 / 학습 파라미터 69,010 | 가중치 torch.float32
+[R5] M1 모델 올리기 1.1초 (토크나이저·config 1.0 + 몸통 읽기 0.1 + LoRA·GPU로 0.0)
+[R5] 입력 길이 train: 2,699행 | echo 뒤 토큰 평균 294.6 / 중앙 261 / 95% 567 / 최대 763 | 패딩 포함 합 800,489 (배치 16)
+[R5] 입력 길이 proxy: 40행 | echo 뒤 토큰 평균 302.9 / 중앙 270 / 95% 478 / 최대 769 | 패딩 포함 합 15,720 (배치 16)
+[R5] M2c 가장 긴 배치 2행 x 769토큰: OOM False | 0.257초/배치 (0.1286초/행)
+[R5] M2c 가장 긴 배치 4행 x 769토큰: OOM False | 0.480초/배치 (0.1199초/행)
+[R5] 구간 끝 lora_ready: 73초 (1.2분)
+저장된 fold 가중치를 사용합니다: ['/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold0.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold1.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold2.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold3.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold4.pt']
+H41 대리 lora_folds: (40, 18) (2초)
+[R5] fold 0: 어댑터 ntl_lora_v12h6_8b_fold0.pt md5 88e6a5d8ace6e492867d940711951038 읽기 0.0초 | 검증 539행 21.1초 (0.0392초/행) | test 3행 0.2초 | 대리 40행 2.4초 (0.0610초/행) | fold 합 23.8초 | fold BA 0.0667 (저장 조각 없음) | 1.6분
+H41 대리 lora_folds: (40, 18) (3초)
+[R5] fold 1: 어댑터 ntl_lora_v12h6_8b_fold1.pt md5 e92807776f0fe5b51bb889ba1521b664 읽기 0.0초 | 검증 540행 20.1초 (0.0373초/행) | test 3행 0.2초 | 대리 40행 2.5초 (0.0625초/행) | fold 합 22.9초 | fold BA 0.0704 (저장 조각 없음) | 2.0분
+H41 대리 lora_folds: (40, 18) (2초)
+[R5] fold 2: 어댑터 ntl_lora_v12h6_8b_fold2.pt md5 ccf9f31a42d897c9941d5f4d96f16c1f 읽기 0.0초 | 검증 540행 21.3초 (0.0394초/행) | test 3행 0.2초 | 대리 40행 2.4초 (0.0605초/행) | fold 합 24.0초 | fold BA 0.0648 (저장 조각 없음) | 2.4분
+H41 대리 lora_folds: (40, 18) (2초)
+[R5] fold 3: 어댑터 ntl_lora_v12h6_8b_fold3.pt md5 427e6c4b2b7eafde6de936835d8f56fd 읽기 0.0초 | 검증 540행 20.1초 (0.0372초/행) | test 3행 0.2초 | 대리 40행 2.5초 (0.0613초/행) | fold 합 22.8초 | fold BA 0.0593 (저장 조각 없음) | 2.8분
+H41 대리 lora_folds: (40, 18) (2초)
+[R5] fold 4: 어댑터 ntl_lora_v12h6_8b_fold4.pt md5 bdaf94783b6e69445b9de4f36d3d24ed 읽기 0.0초 | 검증 540행 20.8초 (0.0385초/행) | test 3행 0.2초 | 대리 40행 2.5초 (0.0618초/행) | fold 합 23.5초 | fold BA 0.0519 (저장 조각 없음) | 3.2분
+테스트 로짓: fold 모델 5개 평균 (건너뜀 0개)
+[R5] 부 측정 기준(fp16): proxy 40행 2.5초 (0.0614초/행), 어댑터 ntl_lora_v12h6_8b_fold4.pt
+R5 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/run_A/r5_test_logits.npz lora_folds (5, 3, 18) | LoRA test − fold 평균 최대 차이 0 | NaN 0
+LoRA OOF BA: 0.0626 (fold 0: 0.0667) | 3.2분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/run_A/ntl_lora_v15r5_8b_oof.npz
+[R5] 구간 끝 lora_folds: 192초 (3.2분)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3622.27it/s]
+[R5] M2c 가장 긴 배치 2행 x 769토큰: OOM False | 0.256초/배치 (0.1282초/행)
+[R5] nf4 부 측정: 읽기 0.1초 | 40행 2.5초 (0.0615초/행, fp16 0.0614초/행의 1.00배) | fp16 로짓과 1순위 일치 1.0000, 최대 차이 0 | Linear4bit None | bitsandbytes None
+[R5] 구간 끝 lora: 196초 (3.3분)
+[smoke] A 전체 셀 19 끝 | 3.4분
+[smoke] A 전체 셀 21 끝 | 3.4분
+DeBERTa 폴더=None, 실행=False
+DeBERTa를 건너뜁니다. GPU와 DeBERTa 입력(사전학습 모델 또는 ntl_deb_base + 저장 결과)을 확인하세요.
+R5 대리 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/run_A/r5_proxy_logits.npz | 40행, ng (40, 18), lora_folds (5, 40, 18) | 3.3분
+[R5] 구간 끝 deberta: 196초 (3.3분)
+[smoke] A 전체 셀 22 끝 | 3.4분
+n-gram 온도: 0.1
+LoRA 온도: 3
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.0626 (fold 0: 0.0667)
+  OOF BA 0.3875 | lora=0.4, ng=0.6
+  OOF BA 0.3871 | lora=0.2, ng=0.8
+  OOF BA 0.3871 | lora=0.3, ng=0.7
+  OOF BA 0.3867 | lora=0.5, ng=0.5
+  OOF BA 0.3867 | lora=0.6, ng=0.4
+고정한 가중치: lora=0.6, ng=0.4
+최종 검증 BA (OOF, n=2699): 0.3867 | fold 0만 (v3과 비교용): 0.3615
+[smoke] A 전체 셀 24 끝 | 3.4분
+게이트 입력 분기: n-gram, LoRA
+[gpt] 회사 안 정확도 블렌드 0.456, 특화 분류기 0.445 | alpha 0.75 사용, alpha별 OOF BA {0: 0.3867, 0.25: 0.3871, 0.5: 0.3871, 0.75: 0.3864, 1.0: 0.3864}
+[gemini] 회사 안 정확도 블렌드 0.517, 특화 분류기 0.545 | alpha 0.25 사용, alpha별 OOF BA {0: 0.3864, 0.25: 0.3886, 0.5: 0.3904, 0.75: 0.3897, 1.0: 0.3915}
+[claude] 회사 안 정확도 블렌드 0.505, 특화 분류기 0.507 | alpha 0.5 사용, alpha별 OOF BA {0: 0.3886, 0.25: 0.3878, 0.5: 0.3886, 0.75: 0.3889, 1.0: 0.3889}
+[glm] 회사 안 정확도 블렌드 0.493, 특화 분류기 0.420 | alpha 1.0 사용, alpha별 OOF BA {0: 0.3886, 0.25: 0.3875, 0.5: 0.3886, 0.75: 0.3875, 1.0: 0.3852}
+OOF BA: 블렌드 0.3867 -> 게이트 0.3852 | OOF에서 바뀐 지문 418개, 테스트에서 바뀐 지문 0개 / 3개
+[smoke] A 전체 셀 26 끝 | 3.4분
+오답 중 같은 연구소 모델로 틀린 비율: 53.0%
+[smoke] A 전체 셀 28 끝 | 3.4분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] A 전체 셀 30 끝 | 3.4분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3852 | 클래스별 예측 수 최소 56 / 최대 234
+  rho=0.35: BA 0.3845 | 클래스별 예측 수 최소 58 / 최대 232  <- 사용
+  rho=0.7 : BA 0.3853 | 클래스별 예측 수 최소 57 / 최대 230
+  rho=1.0 : BA 0.3849 | 클래스별 예측 수 최소 61 / 최대 229
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] A 전체 셀 32 끝 | 3.4분
+model
+gemini-3.6-flash          1
+gpt-5.6-sol               1
+gemini-3.1-pro-preview    1
+submission.parquet 저장 완료: (3, 2) | 총 3.3분
+[R5] 구간 끝 end: 197초 (3.3분)
+[R5] M3b 커널 전체(커밋 실행) 3.3분 = n-gram까지 1.1 + LoRA 자리 2.1(그중 nf4 부 측정 0.1) + DeBERTa 0.0 + 그 뒤 0.0
+[R5] M1 모델 올리기 1.1초, 어댑터 읽기 fold당 0.03초 | M2a 검증 행 0.0383초/행 | M2b 대리 행 0.0614초/행 | M3a fold 5개 합 1.9분 (건너뜀 0개)
+[R5] M4 재실행 예상 T(k, N) = 그 밖 1.1분 + N x 0.0043초 + 모델 1초 + OOF 1.7분 + k x (어댑터 0.0초 + N x 0.0614초)
+[R5]   N     k   T(시간)  OOF를 파일에서 읽는 판  nf4 판 (행당 초 1.00배)
+[R5]  4000   5   0.39     0.37                  0.39
+[R5]  4000   3   0.26     0.23                  0.26
+[R5]  4000   2   0.19     0.16                  0.19
+[R5]  4000   1   0.12     0.09                  0.12
+[R5]  6000   5   0.57     0.54                  0.57
+[R5]  6000   3   0.36     0.33                  0.36
+[R5]  6000   2   0.26     0.23                  0.26
+[R5]  6000   1   0.16     0.13                  0.16
+[R5] 해석 입력: N = 4000, 한도 8.0시간 | fp16 판에서 들어가는 가장 큰 fold 수 5 | nf4 판 5 | 끝낸 fold 5 / 건너뜀 0
+== R5 DONE ==
+[smoke] A 전체 셀 34 끝 | 3.4분
+[smoke] A 전체 셀 35 끝 | 3.4분
+
+== A 점검 ==
+PASS A1 모든 셀이 순서대로 끝남, 끝 표시 
+PASS A2 fold 어댑터를 입력 폴더(커널 출력 자리)에서 찾음 
+PASS A3 구간 표시 6개가 순서대로 {'ngram': 67.5, 'lora_ready': 72.7, 'lora_folds': 192.4, 'lora': 196.3, 'deberta': 196.3, 'end': 197.3}
+PASS A4 fold 5개 시간 기록, 건너뜀 없음 [(539, 21.1, 40, 2.44), (540, 20.1, 40, 2.5), (540, 21.3, 40, 2.42), (540, 20.1, 40, 2.45), (540, 20.8, 40, 2.47)]
+PASS A5 fold별 행 수(합 2,699, 539 하나와 540 넷), test 3행, 대리 40행 [539, 540, 540, 540, 540] (Kaggle 분할은 [540, 540, 540, 539, 540]. 로컬 scikit-learn은 분할이 달라 순서가 다를 수 있음. 커널에서는 저장 조각의 ids와 fold 행이 같은지 assert로 확인)
+PASS A6 모델 올리기 기록 {'tok_config_s': 0.9614396095275879, 'read_s': 0.10239958763122559, 'lora_to_device_s': 0.025385141372680664, 'total_s': 1.0892243385314941, 'gpu_alloc_gib': None, 'hidden_size': 32, 'layers_orig': 18, 'keep': 18, 'n_lora': 72, 'trainable': 69010, 'depths': [2, 4, 6, 9, 12, 15, 18], 'weights_dtype': 'torch.float32', 'base_dir': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/tiny_qwen3'}
+PASS A7 입력 길이: train 2,699행, 대리 행 최대 769토큰(사본당 384 + 구분 1) {'train': {'rows': 2699, 'mean': 294.60133382734347, 'p50': 261.0, 'p95': 567.0, 'max': 763, 'sum': 795129, 'padded_sum': 800489, 'copy_at_max_len': 0}, 'proxy': {'rows': 40, 'mean': 302.85, 'p50': 270.0, 'p95': 478.29999999999916, 'max': 769, 'sum': 12114, 'padded_sum': 15720, 'copy_at_max_len': 2}}
+PASS A8 가장 긴 배치 탐침 2개, 769토큰 [{'bs': 2, 'tokens': 769, 'oom': False, 'error': None, 's_per_batch': 0.25713634490966797, 'peak_alloc_gib': None, 'peak_reserved_gib': None, 'finite': True}, {'bs': 4, 'tokens': 769, 'oom': False, 'error': None, 's_per_batch': 0.4797334671020508, 'peak_alloc_gib': None, 'peak_reserved_gib': None, 'finite': True}]
+PASS A9 추론 배치 16 
+PASS A10 r5_test_logits.npz: lora_folds (5, 3, 18), fold 평균, ids, labels 
+PASS A11 r5_proxy_logits.npz: ng (40, 18), lora_folds (5, 40, 18), ids, y, labels (DeBERTa는 점검 입력에 없음) ['ids', 'labels', 'y', 'fold_ids', 'ng', 'lora_folds']
+PASS A12 OOF 파일: (2699, 18), ids·y가 기준 OOF와 같음 | fold 열이 v4 OOF와 같음 False (로컬 scikit-learn 분할이 다르면 False일 수 있음)
+PASS A13 submission.parquet (3, 2) id·model ['gemini-3.6-flash', 'gpt-5.6-sol', 'gemini-3.1-pro-preview']
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3594.81it/s]
+PASS A14 fold k의 OOF·대리 로짓이 fold k 어댑터에서 나옴 같은 어댑터 최대 차이 1.49e-08, 다른 어댑터와 차이 2.46e-01
+PASS A15 부 측정 코드 경로(양자화 끔): 같은 행 40개, fp16 기준과 로짓 같음 | 읽기 0.14754557609558105, 최대 차이 0.0
+PASS A16 재실행 예상 표: N 4000·6000 x k 5·3·2·1, 식 그대로, k에 따라 줄어듦 | T(5, 4000) 0.3939시간, 행당 0.06140초
+PASS A17 시간 합: 전체 = n-gram + LoRA 자리 + DeBERTa + 그 뒤 
+PASS A18 출력 줄 
+
+######## B 멈춤: 셀 19 ~ 35 | 실행 폴더 run_B | 3.5분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/tiny_qwen3, LoRA 실행=True
+[R5] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'device': 'cpu', 'pred_bs': 16, 'stop_h': 2.5, 'test_rows': 3, 'proxy_rows': 40, 'rerun': False}
+CPU 점검: 8B config assert 끔 (hidden_size 32, num_hidden_layers 18)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3396.56it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+[R5] T2 백본 config: hidden_size 32 / num_hidden_layers 18 / 남긴 층 18 / LoRA 층 72 / 학습 파라미터 69,010 | 가중치 torch.float32
+[R5] M1 모델 올리기 1.2초 (토크나이저·config 1.1 + 몸통 읽기 0.1 + LoRA·GPU로 0.0)
+[R5] 입력 길이 train: 2,699행 | echo 뒤 토큰 평균 294.6 / 중앙 261 / 95% 567 / 최대 763 | 패딩 포함 합 800,489 (배치 16)
+[R5] 입력 길이 proxy: 40행 | echo 뒤 토큰 평균 302.9 / 중앙 270 / 95% 478 / 최대 769 | 패딩 포함 합 15,720 (배치 16)
+[R5] M2c 가장 긴 배치 2행 x 769토큰: OOM False | 0.256초/배치 (0.1282초/행)
+[R5] M2c 가장 긴 배치 4행 x 769토큰: OOM False | 0.476초/배치 (0.1191초/행)
+[R5] 구간 끝 lora_ready: 205초 (3.4분)
+저장된 fold 가중치를 사용합니다: ['/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold0.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold1.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold2.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold3.pt', '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/input/notebooks/blkbeansoymilk/ntl-v12h6-8b-stage2/ntl_lora_v12h6_8b_fold4.pt']
+H41 대리 lora_folds: (40, 18) (2초)
+[R5] fold 0: 어댑터 ntl_lora_v12h6_8b_fold0.pt md5 88e6a5d8ace6e492867d940711951038 읽기 0.0초 | 검증 539행 21.1초 (0.0391초/행) | test 3행 0.2초 | 대리 40행 2.4초 (0.0610초/행) | fold 합 23.7초 | fold BA 0.0667 (저장 조각 0.0667, 1순위 일치 1.0000, 로짓 최대 차이 0, test 1순위 같음 True, test 로짓 최대 차이 0) | 3.8분
+H41 대리 lora_folds: (40, 18) (2초)
+[R5] fold 1: 어댑터 ntl_lora_v12h6_8b_fold1.pt md5 e92807776f0fe5b51bb889ba1521b664 읽기 0.0초 | 검증 540행 20.4초 (0.0377초/행) | test 3행 0.2초 | 대리 40행 2.5초 (0.0625초/행) | fold 합 23.1초 | fold BA 0.0704 (저장 조각 0.0704, 1순위 일치 1.0000, 로짓 최대 차이 0, test 1순위 같음 True, test 로짓 최대 차이 0) | 4.2분
+[R5] SKIP fold 2: 경과 0.07시간 + fold 평균 0.01시간 > 멈춤 0.0시간. OOF 행은 저장 조각으로 채움
+[R5] SKIP fold 3: 경과 0.07시간 + fold 평균 0.01시간 > 멈춤 0.0시간. OOF 행은 저장 조각으로 채움
+[R5] SKIP fold 4: 경과 0.07시간 + fold 평균 0.01시간 > 멈춤 0.0시간. OOF 행은 저장 조각으로 채움
+테스트 로짓: fold 모델 2개 평균 (건너뜀 3개)
+[R5] 부 측정 기준(fp16): proxy 40행 2.5초 (0.0624초/행), 어댑터 ntl_lora_v12h6_8b_fold1.pt
+R5 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/run_B/r5_test_logits.npz lora_folds (2, 3, 18) | LoRA test − fold 평균 최대 차이 0 | NaN 0
+LoRA OOF BA: 0.0626 (fold 0: 0.0667) | 4.2분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/run_B/ntl_lora_v15r5_8b_oof.npz
+[R5] 구간 끝 lora_folds: 255초 (4.3분)
+[R5] nf4 부 측정 안 함: 시간 부족 (경과 0.07시간 >= 멈춤 0.0 - 0.3)
+[R5] 구간 끝 lora: 255초 (4.3분)
+[smoke] B 멈춤 셀 19 끝 | 4.4분
+[smoke] B 멈춤 셀 21 끝 | 4.4분
+DeBERTa 폴더=None, 실행=False
+DeBERTa를 건너뜁니다. GPU와 DeBERTa 입력(사전학습 모델 또는 ntl_deb_base + 저장 결과)을 확인하세요.
+R5 대리 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/run_B/r5_proxy_logits.npz | 40행, ng (40, 18), lora_folds (2, 40, 18) | 4.3분
+[R5] 구간 끝 deberta: 255초 (4.3분)
+[smoke] B 멈춤 셀 22 끝 | 4.4분
+n-gram 온도: 0.1
+LoRA 온도: 3
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.0626 (fold 0: 0.0667)
+  OOF BA 0.3875 | lora=0.4, ng=0.6
+  OOF BA 0.3871 | lora=0.2, ng=0.8
+  OOF BA 0.3871 | lora=0.3, ng=0.7
+  OOF BA 0.3867 | lora=0.5, ng=0.5
+  OOF BA 0.3867 | lora=0.6, ng=0.4
+고정한 가중치: lora=0.6, ng=0.4
+최종 검증 BA (OOF, n=2699): 0.3867 | fold 0만 (v3과 비교용): 0.3615
+[smoke] B 멈춤 셀 24 끝 | 4.4분
+게이트 입력 분기: n-gram, LoRA
+[gpt] 회사 안 정확도 블렌드 0.456, 특화 분류기 0.445 | alpha 0.75 사용, alpha별 OOF BA {0: 0.3867, 0.25: 0.3871, 0.5: 0.3871, 0.75: 0.3864, 1.0: 0.3864}
+[gemini] 회사 안 정확도 블렌드 0.517, 특화 분류기 0.545 | alpha 0.25 사용, alpha별 OOF BA {0: 0.3864, 0.25: 0.3886, 0.5: 0.3904, 0.75: 0.3897, 1.0: 0.3915}
+[claude] 회사 안 정확도 블렌드 0.505, 특화 분류기 0.507 | alpha 0.5 사용, alpha별 OOF BA {0: 0.3886, 0.25: 0.3878, 0.5: 0.3886, 0.75: 0.3889, 1.0: 0.3889}
+[glm] 회사 안 정확도 블렌드 0.493, 특화 분류기 0.420 | alpha 1.0 사용, alpha별 OOF BA {0: 0.3886, 0.25: 0.3875, 0.5: 0.3886, 0.75: 0.3875, 1.0: 0.3852}
+OOF BA: 블렌드 0.3867 -> 게이트 0.3852 | OOF에서 바뀐 지문 418개, 테스트에서 바뀐 지문 0개 / 3개
+[smoke] B 멈춤 셀 26 끝 | 4.4분
+오답 중 같은 연구소 모델로 틀린 비율: 53.0%
+[smoke] B 멈춤 셀 28 끝 | 4.4분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] B 멈춤 셀 30 끝 | 4.4분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3852 | 클래스별 예측 수 최소 56 / 최대 234
+  rho=0.35: BA 0.3845 | 클래스별 예측 수 최소 58 / 최대 232  <- 사용
+  rho=0.7 : BA 0.3853 | 클래스별 예측 수 최소 57 / 최대 230
+  rho=1.0 : BA 0.3849 | 클래스별 예측 수 최소 61 / 최대 229
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] B 멈춤 셀 32 끝 | 4.4분
+model
+gemini-3.6-flash          1
+gpt-5.6-sol               1
+gemini-3.1-pro-preview    1
+submission.parquet 저장 완료: (3, 2) | 총 4.3분
+[R5] 구간 끝 end: 256초 (4.3분)
+[R5] M3b 커널 전체(커밋 실행) 4.3분 = n-gram까지 1.1 + LoRA 자리 3.1(그중 nf4 부 측정 0.0) + DeBERTa 0.0 + 그 뒤 0.0
+[R5] M1 모델 올리기 1.2초, 어댑터 읽기 fold당 0.03초 | M2a 검증 행 0.0384초/행 | M2b 대리 행 0.0617초/행 | M3a fold 2개 합 0.8분 (건너뜀 3개)
+[R5] M4 재실행 예상 T(k, N) = 그 밖 1.1분 + N x 0.0043초 + 모델 1초 + OOF 1.7분 + k x (어댑터 0.0초 + N x 0.0617초)
+[R5]   N     k   T(시간)  OOF를 파일에서 읽는 판  nf4 판
+[R5]  4000   5   0.40     0.37                  -
+[R5]  4000   3   0.26     0.23                  -
+[R5]  4000   2   0.19     0.16                  -
+[R5]  4000   1   0.12     0.09                  -
+[R5]  6000   5   0.57     0.54                  -
+[R5]  6000   3   0.36     0.34                  -
+[R5]  6000   2   0.26     0.23                  -
+[R5]  6000   1   0.16     0.13                  -
+[R5] 해석 입력: N = 4000, 한도 8.0시간 | fp16 판에서 들어가는 가장 큰 fold 수 5 | nf4 판 미측정 | 끝낸 fold 2 / 건너뜀 3
+== R5 DONE ==
+[smoke] B 멈춤 셀 34 끝 | 4.4분
+[smoke] B 멈춤 셀 35 끝 | 4.4분
+
+== B 점검 ==
+PASS B1 끝까지 감 
+PASS B2 fold 0, 1만 돌고 2, 3, 4는 건너뜀(조각으로 채움) 
+PASS B3 OOF: 건너뛴 fold는 저장 조각 값, 돈 fold는 다시 계산한 값 최대 차이 0.00e+00
+PASS B4 test 로짓은 끝낸 fold 2개 평균 
+PASS B5 저장 조각 비교 줄 [(1.0, 0.0), (1.0, 0.0)]
+PASS B6 요약: 끝낸 2 / 건너뜀 3, OOF 시간은 5 / 2배 
+PASS B7 부 측정은 시간 부족으로 안 함 
+PASS B8 대리 로짓 fold 2개 
+PASS B9 submission (3, 2) 
+
+######## C 어댑터 없음: 셀 19 ~ 19 | 실행 폴더 run_C | 4.4분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R5/smoke/tiny_qwen3, LoRA 실행=True
+== R5 FAIL == AssertionError: fold 어댑터가 입력에 없습니다(이 커널은 학습하지 않음): {'ntl_lora_v12h6_8b_fold0.pt': None, 'ntl_lora_v12h6_8b_fold1.pt': None, 'ntl_lora_v12h6_8b_fold2.pt': None, 'ntl_lora_v12h6_8b_fold3.pt': None, 'ntl_lora_v12h6_8b_fold4.pt': None}
+[smoke] C 어댑터 없음 셀 19 예외: AssertionError: fold 어댑터가 입력에 없습니다(이 커널은 학습하지 않음): {'ntl_lora_v12h6_8b_fold0.pt': None, 'ntl_lora_v12h6_8b_fold1.pt': None, 'ntl_lora_v12h6_8b_fold2.pt': None, 'ntl_lora_v12h6_8b_fold3.pt': None, 'ntl_lora_v12h6_8b_f
+
+== C 점검 ==
+PASS C1 어댑터가 없으면 학습하지 않고 실패 표시 
+
+최대 메모리(RSS) 1.08GB
+== SMOKE 끝 == 4.4분
+### R5 CPU 점검 끝
+	Command being timed: "bash -c bash analysis_v15/R5_8b_kernel_time/run_smoke.sh"
+	User time (seconds): 255.76
+	System time (seconds): 10.57
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:26.46
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1133332
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 5692190
+	Voluntary context switches: 16036
+	Involuntary context switches: 4538
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 70504
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
