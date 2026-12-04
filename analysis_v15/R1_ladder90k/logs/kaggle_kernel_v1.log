@@ -1,0 +1,216 @@
+[{"stream_name":"stderr","time":5.51097625,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.511029815,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.274238482,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.274313573,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.274320375,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.27432475,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.837326165,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.837357423,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.837360627,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.837363098,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.386740618,"data":"Open Pool 파일: /kaggle/input/datasets/blkbeansoymilk/ntl-open-pool-20261118/ntl_open_pool.parquet | md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 | 고정판 True\n"}
+,{"stream_name":"stdout","time":24.280618703000002,"data":"train (2699, 4), 프롬프트 150개, test (3, 2)\n"}
+,{"stream_name":"stdout","time":24.28069914,"data":"Open Pool: 231,036개 지문\n"}
+,{"stream_name":"stdout","time":24.280704603,"data":"프롬프트당 지문 수: {18: 149, 17: 1}\n"}
+,{"stream_name":"stdout","time":24.280707774,"data":"단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}\n"}
+,{"stream_name":"stdout","time":24.458923138,"data":"StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: True | scikit-learn 1.6.1\n"}
+,{"stream_name":"stdout","time":24.458957383,"data":"fold별 행 수: [540, 540, 540, 539, 540]\n"}
+,{"stream_name":"stdout","time":35.317277437,"data":"프롬프트 그룹 KFold BA: 0.3145\n"}
+,{"stream_name":"stdout","time":45.694217563,"data":"일반 KFold BA        : 0.1530\n"}
+,{"stream_name":"stdout","time":45.694279647,"data":"무작위 추측 BA       : 0.0556\n"}
+,{"stream_name":"stdout","time":50.967803638,"data":"== R1 START == | 실행 폴더 /kaggle/working | 파일 ntl_lora_v15r1_90k_stage1.pt ntl_lora_v15r1_90k_stage1_ckpt.pt ntl_lora_v15r1_90k_fold0.pt ntl_lora_v15r1_90k_oof_fold0.npz | lora_pool_n 90000 | stage1_budget_h 6.0 | stage1_ckpt_min 30 | 검증 점 8 | 0.7분\n"}
+,{"stream_name":"stdout","time":51.468152473,"data":"device=cuda:0, base=/kaggle/input/models/qwen-lm/qwen-3/transformers/4b-base/1, LoRA 실행=True\n"}
+,{"stream_name":"stdout","time":60.591103663,"data":"GPU: Tesla T4 | capability (7, 5) | torch 2.11.0+cu130 | transformers 5.20.2 | 정밀도 fp16 + GradScaler | GPU 수 2\n"}
+,{"stream_name":"stdout","time":79.992822602,"data":"LoRA 층 72개, 학습 파라미터 6,256,658개, 깊이 [2, 4, 6, 9, 12, 15, 18]\n"}
+,{"stream_name":"stdout","time":79.992863019,"data":"T2 백본 config: hidden_size 2560 / num_hidden_layers 36 / 남긴 층 18 / LoRA 층 72\n"}
+,{"stream_name":"stdout","time":80.230005372,"data":"Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 86개를 뺍니다.\n"}
+,{"stream_name":"stdout","time":80.52582765,"data":"Stage 1 strat 표본: 풀 230,950행 → 90,000행 (seed 42) | 행 번호 합 10382285878 | 첫 5개 [0, 1, 3, 13, 19] | 지문 md5의 md5 b00ce0811fa474a6498b1426f5bebc1b\n"}
+,{"stream_name":"stdout","time":80.525862632,"data":"로컬 고정판으로 미리 뽑은 표본과 같은가: True | 기대 {'n_pool': 230950, 'n': 90000, 'idx_sum': 10382285878, 'text_md5': 'b00ce0811fa474a6498b1426f5bebc1b'}\n"}
+,{"stream_name":"stdout","time":80.525868224,"data":"Stage 1 행 가중치(라벨 균형): 최소 0.545 / 최대 3.623 / 평균 1.000 | 라벨별 가중치 합 5,000.0 ~ 5,000.0\n"}
+,{"stream_name":"stdout","time":80.525873399,"data":"Stage 1 데이터 (strat): 90,000행 | 라벨별 최소 1,380 / 최대 9,172 | gpt-5.5 5,579, gpt-5.6-luna 7,355, gpt-5.6-sol 5,736, gpt-5.6-terra 6,117, gpt-6-astra 4,614, gemini-3.1-pro-preview 4,097, gemini-3.6-flash 7,189, gemini-3.7-flash 1,380, gemini-3.8-flash 9,172, claude-fable-5 4,974, claude-opus-4-6 4,352, claude-opus-4-8 4,738, claude-opus-5 3,850, claude-sonnet-5 5,151, qwen3.8-max 1,779, glm-5.3 4,852, glm-5.3-flash 4,967, kimi-k3 4,098\n"}
+,{"stream_name":"stdout","time":102.310709778,"data":"[stage1] 첫 갱신 LoRA B grad norm 6.221e-01 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 4 x 누적 2\n"}
+,{"stream_name":"stdout","time":467.088098852,"data":"[stage1] 225/11250 loss 3.085 | 6.1분\n"}
+,{"stream_name":"stdout","time":853.160349589,"data":"[stage1] 450/11250 loss 2.556 | 12.6분\n"}
+,{"stream_name":"stdout","time":1233.209204429,"data":"[stage1] 675/11250 loss 2.715 | 18.9분\n"}
+,{"stream_name":"stdout","time":1617.652824982,"data":"[stage1] 900/11250 loss 2.444 | 25.3분\n"}
+,{"stream_name":"stdout","time":1902.102048373,"data":"[stage1] 체크포인트 저장: 1064/11250 스텝 | 30.0분\n"}
+,{"stream_name":"stdout","time":2005.19838712,"data":"[stage1] 1125/11250 loss 2.232 | 31.8분\n"}
+,{"stream_name":"stdout","time":2380.815092135,"data":"[stage1] 1350/11250 loss 2.209 | 38.0분\n"}
+,{"stream_name":"stdout","time":2529.309099718,"data":"[stage1-val] 1406/11250 (12%) | fold 0 검증 손실 1.9506 | BA 0.3037 | 0.8분 걸림 | 42.0분\n"}
+,{"stream_name":"stdout","time":2810.393945885,"data":"[stage1] 1575/11250 loss 2.158 | 45.2분\n"}
+,{"stream_name":"stdout","time":3202.49398697,"data":"[stage1] 1800/11250 loss 2.210 | 51.7분\n"}
+,{"stream_name":"stdout","time":3593.440363155,"data":"[stage1] 2025/11250 loss 2.068 | 58.2분\n"}
+,{"stream_name":"stdout","time":3702.387822212,"data":"[stage1] 체크포인트 저장: 2087/11250 스텝 | 60.0분\n"}
+,{"stream_name":"stdout","time":3971.1788152,"data":"[stage1] 2250/11250 loss 2.213 | 64.5분\n"}
+,{"stream_name":"stdout","time":4351.951320077,"data":"[stage1] 2475/11250 loss 2.019 | 70.9분\n"}
+,{"stream_name":"stdout","time":4748.225868313,"data":"[stage1] 2700/11250 loss 2.029 | 77.5분\n"}
+,{"stream_name":"stdout","time":4887.631041613,"data":"LoRA 실행 셀 실패: OutOfMemoryError('CUDA out of memory. Tried to allocate 158.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 52.81 MiB is free. Including non-PyTorch memory, this process has 14.51 GiB memory in use. Of the allocated memory 14.13 GiB is allocated by PyTorch, and 243.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)') | 81.3분\n"}
+,{"stream_name":"stderr","time":4887.689629878,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4887.689658846,"data":"  File \"/tmp/ipykernel_23/3644561042.py\", line 5, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":4887.689676925,"data":"    exec(compile(_RUN_SRC, \"\u003cv15-R1 LoRA 실행 셀\u003e\", \"exec\"), globals())\n"}
+,{"stream_name":"stderr","time":4887.689681752,"data":"    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.689685345,"data":"  File \"\u003cv15-R1 LoRA 실행 셀\u003e\", line 30, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":4887.689689086,"data":"  File \"/tmp/ipykernel_23/1782130154.py\", line 649, in run_stage1\n"}
+,{"stream_name":"stderr","time":4887.689692718,"data":"    done = train_stage(model, tok, device, texts, labels, CFG[\"stage1_epochs\"], CFG[\"stage1_lr\"], CFG[\"stage1_budget_h\"], \"stage1\",\n"}
+,{"stream_name":"stderr","time":4887.689696821,"data":"                       weights=lora_w, ckpt_path=WORK_DIR / STAGE1_CKPT, eval_fn=stage1_val)\n"}
+,{"stream_name":"stderr","time":4887.689705855,"data":"  File \"/tmp/ipykernel_23/1782130154.py\", line 275, in train_stage\n"}
+,{"stream_name":"stderr","time":4887.689709273,"data":"    per_row = F.cross_entropy(model(ids, mask, pool), labels[batch].to(device), label_smoothing=0.05, reduction=\"none\")\n"}
+,{"stream_name":"stderr","time":4887.689711834,"data":"                              ~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.689714098,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":4887.689716521,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.689718715,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.689720955,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":4887.689723294,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.68972547,"data":"  File \"/tmp/ipykernel_23/1782130154.py\", line 71, in forward\n"}
+,{"stream_name":"stderr","time":4887.689727733,"data":"    out = self.trunk(input_ids=input_ids, attention_mask=attention_mask,\n"}
+,{"stream_name":"stderr","time":4887.689730119,"data":"                     output_hidden_states=True, use_cache=False)\n"}
+,{"stream_name":"stderr","time":4887.689732349,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":4887.689734728,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.689736918,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.689739756,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":4887.689757553,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.689761569,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1081, in wrapper\n"}
+,{"stream_name":"stderr","time":4887.689765786,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.689769608,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py\", line 287, in wrapper\n"}
+,{"stream_name":"stderr","time":4887.689773609,"data":"    outputs = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.689778732,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3/modeling_qwen3.py\", line 405, in forward\n"}
+,{"stream_name":"stderr","time":4887.689786298,"data":"    hidden_states = decoder_layer(\n"}
+,{"stream_name":"stderr","time":4887.68978958,"data":"        hidden_states,\n"}
+,{"stream_name":"stderr","time":4887.689792792,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":4887.689796148,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":4887.689799358,"data":"    )\n"}
+,{"stream_name":"stderr","time":4887.68980257,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 111, in __call__\n"}
+,{"stream_name":"stderr","time":4887.689806094,"data":"    return super().__call__(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.689809285,"data":"           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.68981253,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":4887.689816163,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.689821159,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.689832969,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl\n"}
+,{"stream_name":"stderr","time":4887.689835375,"data":"    return inner()\n"}
+,{"stream_name":"stderr","time":4887.6898375,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1833, in inner\n"}
+,{"stream_name":"stderr","time":4887.689840793,"data":"    result = forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.689855646,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3/modeling_qwen3.py\", line 299, in forward\n"}
+,{"stream_name":"stderr","time":4887.689860129,"data":"    hidden_states, _ = self.self_attn(\n"}
+,{"stream_name":"stderr","time":4887.689864026,"data":"                       ~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":4887.689867818,"data":"        hidden_states=hidden_states,\n"}
+,{"stream_name":"stderr","time":4887.689871762,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.689875149,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":4887.689878503,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":4887.689881734,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.689884957,"data":"    )\n"}
+,{"stream_name":"stderr","time":4887.689888134,"data":"    ^\n"}
+,{"stream_name":"stderr","time":4887.689891277,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":4887.689894816,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.689898138,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.689901334,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl\n"}
+,{"stream_name":"stderr","time":4887.689904913,"data":"    return inner()\n"}
+,{"stream_name":"stderr","time":4887.689908118,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1833, in inner\n"}
+,{"stream_name":"stderr","time":4887.689911564,"data":"    result = forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.689914778,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3/modeling_qwen3.py\", line 258, in forward\n"}
+,{"stream_name":"stderr","time":4887.689918279,"data":"    attn_output, attn_weights = attention_interface(\n"}
+,{"stream_name":"stderr","time":4887.689925013,"data":"                                ~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":4887.68993309,"data":"        self,\n"}
+,{"stream_name":"stderr","time":4887.689936667,"data":"        ^^^^^\n"}
+,{"stream_name":"stderr","time":4887.689951135,"data":"    ...\u003c7 lines\u003e...\n"}
+,{"stream_name":"stderr","time":4887.689954896,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":4887.689958678,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.689962289,"data":"    )\n"}
+,{"stream_name":"stderr","time":4887.689966088,"data":"    ^\n"}
+,{"stream_name":"stderr","time":4887.689970359,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py\", line 170, in sdpa_attention_forward\n"}
+,{"stream_name":"stderr","time":4887.689974078,"data":"    attn_output = torch.nn.functional.scaled_dot_product_attention(\n"}
+,{"stream_name":"stderr","time":4887.689977342,"data":"        query,\n"}
+,{"stream_name":"stderr","time":4887.689980501,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":4887.689983733,"data":"        **sdpa_kwargs,\n"}
+,{"stream_name":"stderr","time":4887.689986973,"data":"    )\n"}
+,{"stream_name":"stderr","time":4887.689992348,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 158.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 52.81 MiB is free. Including non-PyTorch memory, this process has 14.51 GiB memory in use. Of the allocated memory 14.13 GiB is allocated by PyTorch, and 243.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":4887.690000468,"data":"\n"}
+,{"stream_name":"stderr","time":4887.690003585,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4887.690006768,"data":"  File \"/tmp/ipykernel_23/3644561042.py\", line 5, in \u003ccell line: 0\u003e\n"}
+,{"stream_name":"stderr","time":4887.690010428,"data":"    exec(compile(_RUN_SRC, \"\u003cv15-R1 LoRA 실행 셀\u003e\", \"exec\"), globals())\n"}
+,{"stream_name":"stderr","time":4887.690014168,"data":"    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.690017506,"data":"  File \"\u003cv15-R1 LoRA 실행 셀\u003e\", line 30, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":4887.690021012,"data":"  File \"/tmp/ipykernel_23/1782130154.py\", line 649, in run_stage1\n"}
+,{"stream_name":"stderr","time":4887.690026138,"data":"    done = train_stage(model, tok, device, texts, labels, CFG[\"stage1_epochs\"], CFG[\"stage1_lr\"], CFG[\"stage1_budget_h\"], \"stage1\",\n"}
+,{"stream_name":"stderr","time":4887.690033642,"data":"                       weights=lora_w, ckpt_path=WORK_DIR / STAGE1_CKPT, eval_fn=stage1_val)\n"}
+,{"stream_name":"stderr","time":4887.69004796,"data":"  File \"/tmp/ipykernel_23/1782130154.py\", line 275, in train_stage\n"}
+,{"stream_name":"stderr","time":4887.690052266,"data":"    per_row = F.cross_entropy(model(ids, mask, pool), labels[batch].to(device), label_smoothing=0.05, reduction=\"none\")\n"}
+,{"stream_name":"stderr","time":4887.690056289,"data":"                              ~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.690060523,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":4887.690064773,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.690072133,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.690075565,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":4887.690079196,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.690082414,"data":"  File \"/tmp/ipykernel_23/1782130154.py\", line 71, in forward\n"}
+,{"stream_name":"stderr","time":4887.690086329,"data":"    out = self.trunk(input_ids=input_ids, attention_mask=attention_mask,\n"}
+,{"stream_name":"stderr","time":4887.690089759,"data":"                     output_hidden_states=True, use_cache=False)\n"}
+,{"stream_name":"stderr","time":4887.690093053,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":4887.690096532,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.690099811,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.690103049,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":4887.6901065,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.690109738,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1081, in wrapper\n"}
+,{"stream_name":"stderr","time":4887.690113178,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.690116394,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py\", line 287, in wrapper\n"}
+,{"stream_name":"stderr","time":4887.690120023,"data":"    outputs = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.690128681,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3/modeling_qwen3.py\", line 405, in forward\n"}
+,{"stream_name":"stderr","time":4887.69014302,"data":"    hidden_states = decoder_layer(\n"}
+,{"stream_name":"stderr","time":4887.690146959,"data":"        hidden_states,\n"}
+,{"stream_name":"stderr","time":4887.690150586,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":4887.690154002,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":4887.690158291,"data":"    )\n"}
+,{"stream_name":"stderr","time":4887.690161842,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 111, in __call__\n"}
+,{"stream_name":"stderr","time":4887.690165436,"data":"    return super().__call__(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.690168665,"data":"           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.690171882,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":4887.690175388,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.69017855,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.690181792,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl\n"}
+,{"stream_name":"stderr","time":4887.690185312,"data":"    return inner()\n"}
+,{"stream_name":"stderr","time":4887.690188469,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1833, in inner\n"}
+,{"stream_name":"stderr","time":4887.690191904,"data":"    result = forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.69019841,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3/modeling_qwen3.py\", line 299, in forward\n"}
+,{"stream_name":"stderr","time":4887.690202083,"data":"    hidden_states, _ = self.self_attn(\n"}
+,{"stream_name":"stderr","time":4887.6902053,"data":"                       ~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":4887.690208516,"data":"        hidden_states=hidden_states,\n"}
+,{"stream_name":"stderr","time":4887.690211684,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.690216614,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":4887.690222991,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":4887.690225958,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.690239929,"data":"    )\n"}
+,{"stream_name":"stderr","time":4887.690243573,"data":"    ^\n"}
+,{"stream_name":"stderr","time":4887.690247742,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":4887.69025195,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.690255325,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.690258594,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl\n"}
+,{"stream_name":"stderr","time":4887.690262662,"data":"    return inner()\n"}
+,{"stream_name":"stderr","time":4887.690284781,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1833, in inner\n"}
+,{"stream_name":"stderr","time":4887.690288604,"data":"    result = forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":4887.690291873,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3/modeling_qwen3.py\", line 258, in forward\n"}
+,{"stream_name":"stderr","time":4887.690295363,"data":"    attn_output, attn_weights = attention_interface(\n"}
+,{"stream_name":"stderr","time":4887.690298684,"data":"                                ~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":4887.690301895,"data":"        self,\n"}
+,{"stream_name":"stderr","time":4887.690305144,"data":"        ^^^^^\n"}
+,{"stream_name":"stderr","time":4887.69031391,"data":"    ...\u003c7 lines\u003e...\n"}
+,{"stream_name":"stderr","time":4887.690317167,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":4887.690320243,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4887.690323849,"data":"    )\n"}
+,{"stream_name":"stderr","time":4887.690327346,"data":"    ^\n"}
+,{"stream_name":"stderr","time":4887.690331312,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py\", line 170, in sdpa_attention_forward\n"}
+,{"stream_name":"stderr","time":4887.690335926,"data":"    attn_output = torch.nn.functional.scaled_dot_product_attention(\n"}
+,{"stream_name":"stderr","time":4887.690340089,"data":"        query,\n"}
+,{"stream_name":"stderr","time":4887.690343686,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":4887.690346911,"data":"        **sdpa_kwargs,\n"}
+,{"stream_name":"stderr","time":4887.690350137,"data":"    )\n"}
+,{"stream_name":"stderr","time":4887.690353367,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 158.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 52.81 MiB is free. Including non-PyTorch memory, this process has 14.51 GiB memory in use. Of the allocated memory 14.13 GiB is allocated by PyTorch, and 243.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stdout","time":4887.71486909,"data":"Stage 1 검증 점(fold 0): 스텝, 검증 손실, BA = [(1406, 1.9506, 0.3037)]\n"}
+,{"stream_name":"stdout","time":4887.714889537,"data":"실행 폴더 파일: [('__notebook__.ipynb', 97442), ('ntl_lora_v15r1_90k_stage1_ckpt.pt', 75283291), ('ntl_lora_v15r1_90k_stage1_val.jsonl', 110)]\n"}
+,{"stream_name":"stdout","time":4887.714895054,"data":"== R1 FAIL == OutOfMemoryError('CUDA out of memory. Tried to allocate 158.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 52.81 MiB is free. Including non-PyTorch memory, this process has 14.51 GiB memory in use. Of the allocated memory 14.13 GiB is allocated by PyTorch, and 243.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)') | 검증 점 1 81.3분\n"}
+,{"stream_name":"stderr","time":4893.362304459,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4893.362349344,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4893.509796457,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4893.509819469,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4894.274978497,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4894.356727046,"data":"[NbConvertApp] Writing 100588 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4896.807065036,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4897.523247473,"data":"[NbConvertApp] Writing 612678 bytes to __results__.html\n"}
+]

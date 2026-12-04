@@ -13,7 +13,14 @@ analysis_v12/H6_qwen8b_lora/make_h6_run.py의 stage1 모드를 복사해 고쳤�
 NTL_CFG(맨 앞 셀): 4B, strat 90,000행, 탐침 끔(마이크로 배치 4 x 누적 2 = v9), fold 0만, Stage 1 검증 8점, 태그 v15r1_90k.
 끝 표시 줄: "== R1 DONE ==" / "== R1 STAGE1 INCOMPLETE ==" / "== R1 FAIL ==".
 
-사용: .venv/bin/python analysis_v15/R1_ladder90k/make_r1_kernel.py [실행 사본 경로]
+--resume (이어 하기 커널 kernel_b/ntl-v15r1-ladder90k-b.ipynb, 커널 v1이 Stage 1 2,780스텝 부근에서 GPU 메모리 부족으로 죽은 뒤 더함):
+5. 입력(커널 v1 출력)의 체크포인트(2,087스텝)와 검증 점 파일을 실행 폴더로 복사해 그 자리에서 이어 합니다(v12-H6 K1b와 같은 방식).
+6. Stage 1에서 넓은 마이크로 배치(행 수 x 폭 > lora_split_tokens)는 2행씩 두 번에 돌립니다. 조각 손실을 마이크로 배치 행 수로 나누므로
+   조각 기울기의 합이 원래 4행 평균의 기울기와 같습니다(배치 순서·갱신 횟수·학습률은 그대로).
+7. 마이크로 배치에서 메모리 부족이 나면 기울기를 그 마이크로 배치 전 상태로 되돌리고 한 행씩 다시 돌립니다(Stage 1·2 모두).
+8. 로그 줄에 GPU 메모리(지금·구간 최대)와 나눠 돌린 배치 수·다시 돌린 횟수를 적습니다. 체크포인트는 15분마다.
+
+사용: .venv/bin/python analysis_v15/R1_ladder90k/make_r1_kernel.py [실행 사본 경로] [--resume]
 """
 import ast, hashlib, json, sys
 from pathlib import Path
@@ -24,7 +31,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SRC = ROOT / "name_that_llm_v12_H6.ipynb"
 SRC_MD5_EXPECT = "c62d2de34eb126018c981b7d66efb37e"
-DST = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "kernel/ntl-v15r1-ladder90k.ipynb"
+RESUME = "--resume" in sys.argv
+_args = [a for a in sys.argv[1:] if a != "--resume"]
+DST = Path(_args[0]) if _args else HERE / ("kernel_b/ntl-v15r1-ladder90k-b.ipynb" if RESUME else "kernel/ntl-v15r1-ladder90k.ipynb")
 TAG = "v15r1_90k"
 POOL_MD5 = "10d1c13b5a9f9a8c3c2cf64a1d4508b8"
 # 로컬 고정판으로 미리 뽑은 표본의 요약 (logs/strat_sample_local.log). 커널에서 같아야 학습을 시작합니다.
@@ -33,6 +42,99 @@ BASE = {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_de
         "base_preference": ["4b-base"], "lora_pool_mode": "strat", "lora_pool_n": 90000,
         "lora_mem_probe": False, "lora_fold_subset": [0], "lora_stage1_eval_points": 8,
         "lora_file_tag": TAG, "stage1_budget_h": 6.0, "stage1_ckpt_min": 30, "lora_test": "folds"}
+RESUME_STEP = 2087  # 커널 v1 출력의 체크포인트 (60.0분에 저장한 것)
+if RESUME:
+    # 커널 v1이 GPU 1.36시간을 썼습니다. 이어 하기 Stage 1 예산 5.1시간 + Stage 2 약 0.32시간이면 합계 7시간 안입니다.
+    BASE.update(stage1_budget_h=5.1, stage1_ckpt_min=15, lora_split_tokens=1536)
+
+# ---- --resume: 넓은 마이크로 배치 나눠 돌리기 + 메모리 부족 뒤 다시 하기 (노트북의 import torch 셀 끝에 붙임) ----
+R1_MICRO_SRC = '''
+# ---- v15-R1 이어 하기: 넓은 마이크로 배치 나눠 돌리기 + 메모리 부족 뒤 다시 하기 (기울기는 원래 마이크로 배치와 같음) ----
+R1_MEM = dict(split=0, oom=0, calls=0, peak=0.0)
+_R1_FAKE_OOM = {int(x) for x in os.environ.get("NTL_R1_FAKE_OOM", "").split(",") if x}  # CPU 점검에서만: 이 번째 마이크로 배치에서 가짜 메모리 부족
+
+
+def r1_micro(model, tok, device, ids_list, starts, labels, weights, batch, n_parts, scaler, accum, fake_oom=False):
+    """마이크로 배치 하나의 순전파·역전파. n_parts = 1이면 v9 코드 그대로(행 평균). 2 이상이면 행을 n_parts 조각으로 나눠 조각마다 돌립니다.
+    조각 손실 = (행 손실 x 행 가중치)의 합 / 마이크로 배치 행 수라서, 조각 기울기의 합이 n_parts = 1의 기울기와 같습니다.
+    돌려주는 값: 손실(float). 손실이 비정상이면 None(이때 부른 쪽이 기울기를 마이크로 배치 전 상태로 되돌립니다)."""
+    if n_parts == 1:
+        ids, mask, pool = collate(ids_list, starts, batch, tok.pad_token_id, device)
+        if weights is None:
+            loss = F.cross_entropy(model(ids, mask, pool), labels[batch].to(device), label_smoothing=0.05)
+        else:  # v9: 가중치 평균이 1이므로 배치 크기로만 나눕니다(가중치 합으로 다시 나누지 않음).
+            per_row = F.cross_entropy(model(ids, mask, pool), labels[batch].to(device), label_smoothing=0.05, reduction="none")
+            loss = (per_row * weights[batch].to(device)).mean()
+        if not torch.isfinite(loss):
+            return None
+        scaler.scale(loss / accum).backward()
+        if fake_oom:
+            raise torch.cuda.OutOfMemoryError("CPU 점검용 가짜 메모리 부족 (역전파 뒤)")
+        return loss.item()
+    total = 0.0
+    for part in np.array_split(np.asarray(batch), n_parts):
+        ids, mask, pool = collate(ids_list, starts, part, tok.pad_token_id, device)
+        per_row = F.cross_entropy(model(ids, mask, pool), labels[part].to(device), label_smoothing=0.05, reduction="none")
+        if weights is not None:
+            per_row = per_row * weights[part].to(device)
+        loss = per_row.sum() / len(batch)
+        if not torch.isfinite(loss):
+            return None
+        scaler.scale(loss / accum).backward()
+        total += loss.item()
+        if fake_oom:
+            raise torch.cuda.OutOfMemoryError("CPU 점검용 가짜 메모리 부족 (첫 조각 역전파 뒤)")
+    return total
+
+
+def r1_micro_step(model, tok, device, ids_list, starts, lengths, labels, weights, batch, scaler, accum, params, name, split_tokens):
+    """마이크로 배치 하나. 넓으면(행 수 x 폭 > split_tokens, 3행 이상) 2조각으로 돌립니다. 메모리 부족이 나면 기울기를 이 마이크로 배치 전
+    상태로 되돌리고 메모리를 비운 뒤 한 행씩 다시 돌립니다. 그래도 나면 예외를 그대로 올립니다.
+    돌려주는 값: 손실 또는 None(비정상 손실, 기울기는 이 마이크로 배치 전 상태)."""
+    R1_MEM["calls"] += 1
+    wide = split_tokens > 0 and len(batch) > 2 and len(batch) * int(lengths[batch].max()) > split_tokens
+    first = 2 if wide else 1
+    plan = [first] + ([len(batch)] if len(batch) > first else [])
+    R1_MEM["split"] += int(wide)
+    saved = [None if p.grad is None else p.grad.detach().clone() for p in params]
+
+    def restore():
+        for p, g in zip(params, saved):
+            p.grad = None if g is None else g.clone()
+
+    for attempt, n_parts in enumerate(plan):
+        err = None
+        try:
+            lv = r1_micro(model, tok, device, ids_list, starts, labels, weights, batch, n_parts, scaler, accum,
+                          fake_oom=attempt == 0 and R1_MEM["calls"] in _R1_FAKE_OOM)
+        except torch.cuda.OutOfMemoryError as e:
+            if attempt + 1 == len(plan):
+                raise
+            err = str(e).splitlines()[0][:200]
+        if err is None:
+            if lv is None and n_parts > 1:
+                restore()  # 뒤 조각에서 비정상 손실이 나오면 앞 조각이 더한 기울기를 되돌림
+            return lv
+        restore()
+        R1_MEM["oom"] += 1
+        gc.collect()
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+        print(f"[{name}] 메모리 부족: 마이크로 배치 {R1_MEM['calls']}번째 ({len(batch)}행 x 폭 {int(lengths[batch].max())}, {n_parts}조각) → "
+              f"기울기를 되돌리고 {plan[attempt + 1]}조각으로 다시 돌립니다 | {err}", flush=True)
+
+
+def r1_mem_note(device):
+    """로그 줄 끝에 붙이는 메모리 기록. 구간 최대값을 읽고 다시 0부터 잽니다."""
+    note = f" | 나눠 돌린 배치 {R1_MEM['split']} | 메모리 부족 뒤 다시 {R1_MEM['oom']}"
+    if device.type != "cuda":
+        return note
+    now, peak, res = (f() / 2**30 for f in (torch.cuda.memory_allocated, torch.cuda.max_memory_allocated, torch.cuda.memory_reserved))
+    R1_MEM["peak"] = max(R1_MEM["peak"], peak)
+    gc.collect()
+    torch.cuda.reset_peak_memory_stats()
+    return f" | GPU 메모리 지금 {now:.2f} / 구간 최대 {peak:.2f} / 잡아 둔 {res:.2f}GiB" + note
+'''
 
 src_md5 = hashlib.md5(SRC.read_bytes()).hexdigest()
 print("원본:", SRC.name, "md5", src_md5, "(기대", SRC_MD5_EXPECT, ")", src_md5 == SRC_MD5_EXPECT)
@@ -140,6 +242,39 @@ STAGE1_FOLD0_FILE = f"ntl_lora_{CFG['lora_file_tag']}_stage1_fold0.npz"  # v15-R
         s = rep(s, '''    (WORK_DIR / STAGE1_CKPT).unlink(missing_ok=True)  # Stage 1 가중치를 저장했으므로 체크포인트는 지움
 ''', '''    # v15-R1: 체크포인트는 지우지 않고 출력에 남깁니다(결과 뒤 요청자가 지움)
 ''')
+        if RESUME:
+            # 6·7. 마이크로 배치 순전파·역전파를 r1_micro_step으로 (넓은 배치 나눠 돌리기는 Stage 1만, 메모리 부족 뒤 다시 하기는 Stage 1·2)
+            s = rep(s, '''            ids, mask, pool = collate(ids_list, starts, batch, tok.pad_token_id, device)
+            if weights is None:
+                loss = F.cross_entropy(model(ids, mask, pool), labels[batch].to(device), label_smoothing=0.05)
+            else:  # v9: 가중치 평균이 1이므로 배치 크기로만 나눕니다(가중치 합으로 다시 나누지 않음).
+                per_row = F.cross_entropy(model(ids, mask, pool), labels[batch].to(device), label_smoothing=0.05, reduction="none")
+                loss = (per_row * weights[batch].to(device)).mean()
+            if torch.isfinite(loss):
+                scaler.scale(loss / accum).backward()
+                running = 0.98 * running + 0.02 * loss.item() if running else loss.item()
+            else:
+''', '''            # v15-R1 이어 하기: 식은 r1_micro(n_parts = 1)에 그대로 옮김. Stage 2는 넓은 배치를 나누지 않음(seed 42의 난수 순서 유지)
+            _lv = r1_micro_step(model, tok, device, ids_list, starts, lengths, labels, weights, batch, scaler, accum, params, name,
+                                CFG.get("lora_split_tokens", 0) if name == "stage1" else 0)
+            if _lv is not None:
+                running = 0.98 * running + 0.02 * _lv if running else _lv
+            else:
+''')
+            # 8. 로그 줄에 메모리 기록
+            s = rep(s, '''                print(f"[{name}] {step}/{n_steps} loss {running:.3f} | {(time.time() - start) / 60:.1f}분", flush=True)''',
+                    '''                print(f"[{name}] {step}/{n_steps} loss {running:.3f} | {(time.time() - start) / 60:.1f}분" + r1_mem_note(device), flush=True)''')
+            s = rep(s, '''        print(f"Stage 1 GPU 메모리 최대 사용량: {torch.cuda.max_memory_allocated() / 2**30:.1f}GB")''',
+                    '''        print(f"Stage 1 GPU 메모리 최대 사용량: {max(R1_MEM['peak'], torch.cuda.max_memory_allocated() / 2**30):.1f}GB")''')
+            # 5. 탐침을 쓰지 않은 실행의 이어 하기: probe.json을 요구하지 않음
+            s = rep(s, '''    if (WORK_DIR / STAGE1_CKPT).exists():
+        assert apply_probe(find_saved(PROBE_FILE), model), "이어 하기에는 첫 실행의 probe.json이 필요합니다(같은 배치 설정)."
+''', '''    if (WORK_DIR / STAGE1_CKPT).exists() and not CFG["lora_mem_probe"]:
+        print("이어 하기: 탐침을 쓰지 않은 실행이라 배치 설정은 CFG 그대로입니다(체크포인트의 배치 설정과 같은지는 train_stage가 확인).")
+    elif (WORK_DIR / STAGE1_CKPT).exists():
+        assert apply_probe(find_saved(PROBE_FILE), model), "이어 하기에는 첫 실행의 probe.json이 필요합니다(같은 배치 설정)."
+''')
+            s = s.rstrip("\n") + "\n\n" + R1_MICRO_SRC
         s = (s.rstrip("\n") + "\n\n\n# ---- v15-R1: Stage 1 표본 규칙 strat (analysis_v15/R1_ladder90k/strat_sample.py와 같은 코드) ----\n"
              + STRAT_SRC + "\n\n\n" + f"R1_EXPECT = {R1_EXPECT!r}\n"
              + 'if os.environ.get("NTL_R1_CPU_CHECK") == "1":  # 실행 사본 전용: CPU 점검(작은 가짜 모델)에서만 4B config assert를 끔\n'
@@ -158,12 +293,32 @@ STAGE1_FOLD0_FILE = f"ntl_lora_{CFG['lora_file_tag']}_stage1_fold0.npz"  # v15-R
         break
     pre.append(s)
 assert run_cell is not None and len(pre) == 5, len(pre)
+if RESUME:
+    ast.parse(R1_MICRO_SRC)
 
 PRELUDE = ("# Kaggle 실행 사본 전용(재는 일 v15-R1, 예산 사다리 90,000행 점): 설정 덮어쓰기를 여기서 합니다.\n"
            "import os\n"
            f"os.environ[\"NTL_CFG\"] = {json.dumps(BASE)!r}\n"
            "os.environ[\"PYTORCH_CUDA_ALLOC_CONF\"] = \"expandable_segments:True\"\n")
 cells = [code_cell(PRELUDE)] + [code_cell(s) for s in pre]
+if RESUME:
+    cells.append(code_cell(
+        "# 실행 사본 전용(v15-R1 이어 하기): 입력(커널 v1 출력)의 체크포인트와 검증 점을 실행 폴더로 복사해 그 자리에서 이어 합니다.\n"
+        "import shutil\n"
+        "_ck = find_optional(STAGE1_CKPT)\n"
+        "assert _ck is not None, f\"입력에 {STAGE1_CKPT}가 없습니다(이어 할 체크포인트 없음).\"\n"
+        "for _name in [STAGE1_CKPT, STAGE1_VAL_FILE]:\n"
+        "    _p = find_optional(_name)\n"
+        "    if _p is not None and not (WORK_DIR / _name).exists():\n"
+        "        shutil.copy(_p, WORK_DIR / _name)\n"
+        "        print(\"이어 하기 입력 복사:\", _p, \"->\", WORK_DIR / _name)\n"
+        "_c = torch.load(WORK_DIR / STAGE1_CKPT, map_location=\"cpu\", weights_only=False)\n"
+        "print(f\"이어 할 체크포인트: {_c['step']}/{_c['n_steps']} 스텝, 행 {_c['n_rows']:,}개, 마이크로 배치 {_c.get('batch_size')} x 누적 {_c.get('grad_accum')}, \"\n"
+        "      f\"다음 마이크로 배치 {_c['bi']}, 건너뜀 {_c['skipped']}\")\n"
+        f"R1_RESUME_STEP = None if os.environ.get(\"NTL_R1_EXPECT\") == \"none\" else {RESUME_STEP}  # CPU 점검에서만 끔\n"
+        "assert R1_RESUME_STEP is None or (_c[\"step\"], _c[\"n_rows\"], _c[\"n_steps\"]) == (R1_RESUME_STEP, 90000, 11250), (_c[\"step\"], _c[\"n_rows\"], _c[\"n_steps\"])\n"
+        "assert CFG.get(\"lora_split_tokens\", 0) > 0\n"
+        "del _c\n"))
 cells.append(code_cell(
     "# 실행 사본 전용(v15-R1): 시작 확인. 입력에 이 태그의 가중치가 있으면 멈춥니다.\n"
     "assert CFG[\"lora_fold_subset\"] == [0], CFG[\"lora_fold_subset\"]\n"

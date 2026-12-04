@@ -1,0 +1,14 @@
+{
+  "title": "v15-R1 커널 v1 메모리 부족 진단 (배치 폭 재현, CPU 약 3분)",
+  "requester_name": "재는 일 v15-R1",
+  "requester_dispatch": "ctx_29c3f9ca83fe",
+  "kind": "cpu",
+  "job_id": "v15_r1_oomdiag",
+  "cmd": "set -e; export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1; out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v15/R1_ladder90k/oom_diag.py analysis_v15/R1_ladder90k/kernel/ntl-v15r1-ladder90k.ipynb out/v12/H4/cpu_check/tiny_qwen3",
+  "log": "analysis_v15/R1_ladder90k/logs/oom_diag.log",
+  "outputs": [],
+  "done_marker": "### OOM 진단 끝",
+  "est_mem_gb": 3,
+  "est_cores": 1,
+  "timeout_h": 0.5
+}

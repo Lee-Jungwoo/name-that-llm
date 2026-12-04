@@ -1,0 +1,84 @@
+===== expq v15_r1_oomdiag 시작 2026-12-04 21:49:18 =====
+노트북에서 꺼낸 함수: ['make_batches', 'tokenize_all'] | CFG {'echo_input': True, 'max_len': 384}
+표본 90,000행 | 행 번호 합 10382285878 | 지문 md5의 md5 b00ce0811fa474a6498b1426f5bebc1b | 커널 로그와 같음 True
+echo 뒤 토큰 수: 최대 769 | 중앙값 261 | 99% 643 | 최대 길이인 행 19개 (0.000)
+마이크로 배치 22,500개 → 11,250스텝 | 폭 최대 769 | 폭이 최대인 배치 19개
+
+== 1. 죽은 구간 (스텝 2,700 ~ 2,812 = 마이크로 배치 5400 ~ 5624)
+  구간 안 폭 최대 691 | 폭이 최대인 배치 0개 | 그 전(0 ~ 5400)에 지나간 폭 최대 배치 7개
+  속도로 본 죽은 자리(추정): 마이크로 배치 5617 부근 (스텝 2808) | 그 앞뒤 20개의 폭 [213, 307, 145, 479, 277, 127, 285, 191, 127, 261, 201, 353, 153, 463, 161, 621, 179, 543, 153, 453, 457, 257, 331, 299, 129, 389, 259, 169, 189, 577, 569, 455, 209, 281, 173, 269, 399, 479, 197, 721]
+  한 스텝의 두 마이크로 배치가 모두 폭 최대인 스텝: 전체 0개, 그중 2,700스텝 전 0개, 죽은 구간 0개
+
+== 2. 넓은 배치만 반으로 나눠 돌릴 때 (행 수 × 폭 > 문턱이면 2행씩 두 번, 손실은 4행 평균 그대로)
+  | 문턱(토큰) | 4행일 때 폭 | 나뉘는 배치 | 비율 | 나뉘는 배치의 토큰 비율 | 나뉘지 않는 배치의 최대 토큰 |
+  | 1536 | > 384 | 5,715 | 0.254 | 0.432 | 1532 |
+  | 2048 | > 512 | 2,422 | 0.108 | 0.213 | 2044 |
+  | 2400 | > 600 | 812 | 0.036 | 0.080 | 2396 |
+  | 2800 | > 700 | 120 | 0.005 | 0.013 | 2796 |
+  참고: 가장 넓은 배치 3076토큰(4 × 769), 반으로 나누면 1538토큰
+### OOM 진단 끝
+	Command being timed: "bash -c set -e; export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1; out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v15/R1_ladder90k/oom_diag.py analysis_v15/R1_ladder90k/kernel/ntl-v15r1-ladder90k.ipynb out/v12/H4/cpu_check/tiny_qwen3"
+	User time (seconds): 60.04
+	System time (seconds): 3.02
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:03.17
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1646356
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 576521
+	Voluntary context switches: 32
+	Involuntary context switches: 1127
+	Swaps: 0
+	File system inputs: 1312
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+===== expq v15_r1_oomdiag-2 시작 2026-12-04 22:03:54 =====
+노트북에서 꺼낸 함수: ['make_batches', 'tokenize_all'] | CFG {'echo_input': True, 'max_len': 384}
+표본 90,000행 | 행 번호 합 10382285878 | 지문 md5의 md5 b00ce0811fa474a6498b1426f5bebc1b | 커널 로그와 같음 True
+echo 뒤 토큰 수: 최대 769 | 중앙값 261 | 99% 643 | 최대 길이인 행 19개 (0.000)
+마이크로 배치 22,500개 → 11,250스텝 | 폭 최대 769 | 폭이 최대인 배치 19개
+
+== 1. 죽은 구간 (스텝 2,700 ~ 2,812 = 마이크로 배치 5400 ~ 5624)
+  구간 안 폭 최대 691 | 폭이 최대인 배치 0개 | 그 전(0 ~ 5400)에 지나간 폭 최대 배치 7개
+  속도로 본 죽은 자리(추정): 마이크로 배치 5563 부근 (스텝 2781) | 그 앞뒤 20개의 폭 [147, 303, 261, 103, 149, 101, 367, 195, 339, 195, 259, 299, 567, 177, 111, 319, 331, 169, 297, 691, 167, 233, 157, 191, 151, 357, 267, 297, 181, 435, 339, 579, 249, 267, 155, 147, 431, 189, 251, 259]
+  한 스텝의 두 마이크로 배치가 모두 폭 최대인 스텝: 전체 0개, 그중 2,700스텝 전 0개, 죽은 구간 0개
+
+== 2. 넓은 배치만 반으로 나눠 돌릴 때 (행 수 × 폭 > 문턱이면 2행씩 두 번, 손실은 4행 평균 그대로)
+  | 문턱(토큰) | 4행일 때 폭 | 나뉘는 배치 | 비율 | 나뉘는 배치의 토큰 비율 | 나뉘지 않는 배치의 최대 토큰 |
+  | 1536 | > 384 | 5,715 | 0.254 | 0.432 | 1532 |
+  | 2048 | > 512 | 2,422 | 0.108 | 0.213 | 2044 |
+  | 2400 | > 600 | 812 | 0.036 | 0.080 | 2396 |
+  | 2800 | > 700 | 120 | 0.005 | 0.013 | 2796 |
+  참고: 가장 넓은 배치 3076토큰(4 × 769), 반으로 나누면 1538토큰
+### OOM 진단 끝
+	Command being timed: "bash -c set -e; export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1; out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v15/R1_ladder90k/oom_diag.py analysis_v15/R1_ladder90k/kernel/ntl-v15r1-ladder90k.ipynb out/v12/H4/cpu_check/tiny_qwen3"
+	User time (seconds): 59.20
+	System time (seconds): 2.49
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:01.75
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1658480
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 568632
+	Voluntary context switches: 35
+	Involuntary context switches: 1069
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

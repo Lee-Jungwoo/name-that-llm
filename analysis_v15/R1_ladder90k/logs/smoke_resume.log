@@ -1,0 +1,247 @@
+===== expq v15_r1_smoke_resume 시작 2026-12-04 21:56:19 =====
+### 2026-12-04 21:56:19 R1 이어 하기 CPU 점검 시작 (75583af)
+out/v15/R1/run/r1.ipynb 9 cells | NTL_CFG {'batch_size': 4, 'grad_accum': 2, 'ngram_train_weights': [12.0], 'use_deberta': False, 'base_preference': ['4b-base'], 'lora_pool_mode': 'strat', 'lora_pool_n': 90000, 'lora_mem_probe': False, 'lora_fold_subset': [0], 'lora_stage1_eval_points': 8, 'lora_file_tag': 'v15r1_90k', 'stage1_budget_h': 6.0, 'stage1_ckpt_min': 30, 'lora_test': 'folds'} | md5 6e957f9733d06e6a61b2e71e068d8e45
+out/v15/R1/run/r1b.ipynb 10 cells | NTL_CFG {'batch_size': 4, 'grad_accum': 2, 'ngram_train_weights': [12.0], 'use_deberta': False, 'base_preference': ['4b-base'], 'lora_pool_mode': 'strat', 'lora_pool_n': 90000, 'lora_mem_probe': False, 'lora_fold_subset': [0], 'lora_stage1_eval_points': 8, 'lora_file_tag': 'v15r1_90k', 'stage1_budget_h': 5.1, 'stage1_ckpt_min': 15, 'lora_test': 'folds', 'lora_split_tokens': 1536} | md5 3445d90cf926a6973c2035741c1dc9c4
+커널 v1 폴더 노트북 = 점검 사본
+이어 하기 커널 폴더 노트북 = 점검 사본
+6e957f9733d06e6a61b2e71e068d8e45  out/v15/R1/run/r1.ipynb
+3445d90cf926a6973c2035741c1dc9c4  out/v15/R1/run/r1b.ipynb
+
+######## P v1 사본 예산 멈춤: r1.ipynb | 입력 input_p | 실행 폴더 run_P | 0.0분
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "base_preference": ["4b-base"], "lora_pool_mode": "strat", "lora_pool_n": 400, "lora_mem_probe": false, "lora_fold_subset": [0], "lora_stage1_eval_points": 8, "lora_file_tag": "v15r1_90k", "stage1_budget_h": 0.004, "stage1_ckpt_min": 30, "lora_test": "folds", "force_lora": true}
+[smoke] P v1 사본 예산 멈춤 셀 0 끝 | 0.0분
+[smoke] P v1 사본 예산 멈춤 셀 1 끝 | 0.0분
+Open Pool 파일: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R1/smoke_resume/input_p/open-pool/ntl_open_pool.parquet | md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 | 고정판 True
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+[smoke] P v1 사본 예산 멈춤 셀 2 끝 | 0.3분
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+fold별 행 수: [540, 540, 540, 539, 540]
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+[smoke] P v1 사본 예산 멈춤 셀 3 끝 | 0.7분
+[smoke] P v1 사본 예산 멈춤 셀 4 끝 | 0.7분
+[smoke] P v1 사본 예산 멈춤 셀 5 끝 | 0.7분
+== R1 START == | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R1/smoke_resume/run_P | 파일 ntl_lora_v15r1_90k_stage1.pt ntl_lora_v15r1_90k_stage1_ckpt.pt ntl_lora_v15r1_90k_fold0.pt ntl_lora_v15r1_90k_oof_fold0.npz | lora_pool_n 400 | stage1_budget_h 0.004 | stage1_ckpt_min 30 | 검증 점 8 | 0.7분
+[smoke] P v1 사본 예산 멈춤 셀 6 끝 | 0.7분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R1/smoke_resume/tiny_qwen3, LoRA 실행=True
+CPU 점검: 4B config assert 끔 (hidden_size 32, num_hidden_layers 18)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3548.95it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 백본 config: hidden_size 32 / num_hidden_layers 18 / 남긴 층 18 / LoRA 층 72
+Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 86개를 뺍니다.
+Stage 1 strat 표본: 풀 230,950행 → 400행 (seed 42) | 행 번호 합 45580013 | 첫 5개 [83, 316, 1350, 1790, 1889] | 지문 md5의 md5 50ea418d2109b74c44cc2ac936e9c516
+Stage 1 행 가중치(라벨 균형): 최소 0.542 / 최대 3.704 / 평균 1.000 | 라벨별 가중치 합 22.2 ~ 22.2
+Stage 1 데이터 (strat): 400행 | 라벨별 최소 6 / 최대 41 | gpt-5.5 25, gpt-5.6-luna 33, gpt-5.6-sol 25, gpt-5.6-terra 27, gpt-6-astra 21, gemini-3.1-pro-preview 18, gemini-3.6-flash 32, gemini-3.7-flash 6, gemini-3.8-flash 41, claude-fable-5 22, claude-opus-4-6 19, claude-opus-4-8 21, claude-opus-5 17, claude-sonnet-5 23, qwen3.8-max 8, glm-5.3 22, glm-5.3-flash 22, kimi-k3 18
+[stage1] 첫 갱신 LoRA B grad norm 1.510e+01 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 4 x 누적 2
+[stage1] 1/50 loss 2.366 | 0.0분
+[stage1] 2/50 loss 2.382 | 0.0분
+[stage1] 3/50 loss 2.388 | 0.0분
+[stage1] 4/50 loss 2.406 | 0.0분
+[stage1] 5/50 loss 2.429 | 0.1분
+[stage1] 6/50 loss 2.432 | 0.1분
+[stage1-val] 6/50 (12%) | fold 0 검증 손실 3.0669 | BA 0.0574 | 0.2분 걸림 | 1.1분
+[stage1] 시간 예산 도달, 6/50 스텝에서 중단
+[stage1] 체크포인트 저장: 6/50 스텝 | 0.3분
+STAGE1 미완료: 시간 예산 0.004시간에 닿았습니다. 체크포인트 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R1/smoke_resume/run_P/ntl_lora_v15r1_90k_stage1_ckpt.pt만 남기고 Stage 1 가중치 파일은 쓰지 않습니다(이어 하기 커널로 마저 함).
+LoRA 학습을 마치지 못했습니다(STAGE1 미완료 또는 탐침 멈춤). | 1.1분
+[smoke] P v1 사본 예산 멈춤 셀 7 끝 | 1.1분
+Stage 1 검증 점(fold 0): 스텝, 검증 손실, BA = [(6, 3.0669, 0.0574)]
+실행 폴더 파일: [('ntl_lora_v15r1_90k_stage1_ckpt.pt', 1025947), ('ntl_lora_v15r1_90k_stage1_val.jsonl', 105)]
+STAGE1 미완료: 체크포인트만 남김. == R1 STAGE1 INCOMPLETE == 1.1분
+[smoke] P v1 사본 예산 멈춤 셀 8 끝 | 1.1분
+
+== P 점검 ==
+PASS P1 체크포인트만 남음 
+PASS P2 끝 표시 INCOMPLETE 
+PASS P3 체크포인트가 중간 자리 | 6/50 스텝, 다음 마이크로 배치 12, 검증 점 1개
+이어 하기 입력: ['ntl_lora_v15r1_90k_stage1_ckpt.pt', 'ntl_lora_v15r1_90k_stage1_val.jsonl']
+
+######## R 이어 하기 끝까지: r1b.ipynb | 입력 input_r | 실행 폴더 run_R | 1.1분
+점검용 NTL_CFG: {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "base_preference": ["4b-base"], "lora_pool_mode": "strat", "lora_pool_n": 400, "lora_mem_probe": false, "lora_fold_subset": [0], "lora_stage1_eval_points": 8, "lora_file_tag": "v15r1_90k", "stage1_budget_h": 6.0, "stage1_ckpt_min": 15, "lora_test": "folds", "lora_split_tokens": 1536, "force_lora": true, "stage2_budget_h": 0.02}
+[smoke] R 이어 하기 끝까지 셀 0 끝 | 1.1분
+[smoke] R 이어 하기 끝까지 셀 1 끝 | 1.1분
+Open Pool 파일: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R1/smoke_resume/input_r/open-pool/ntl_open_pool.parquet | md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 | 고정판 True
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+[smoke] R 이어 하기 끝까지 셀 2 끝 | 1.4분
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+fold별 행 수: [540, 540, 540, 539, 540]
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+[smoke] R 이어 하기 끝까지 셀 3 끝 | 1.8분
+[smoke] R 이어 하기 끝까지 셀 4 끝 | 1.8분
+[smoke] R 이어 하기 끝까지 셀 5 끝 | 1.8분
+이어 하기 입력 복사: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R1/smoke_resume/input_r/ntl-v15r1-ladder90k/ntl_lora_v15r1_90k_stage1_ckpt.pt -> /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R1/smoke_resume/run_R/ntl_lora_v15r1_90k_stage1_ckpt.pt
+이어 하기 입력 복사: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R1/smoke_resume/input_r/ntl-v15r1-ladder90k/ntl_lora_v15r1_90k_stage1_val.jsonl -> /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R1/smoke_resume/run_R/ntl_lora_v15r1_90k_stage1_val.jsonl
+이어 할 체크포인트: 6/50 스텝, 행 400개, 마이크로 배치 4 x 누적 2, 다음 마이크로 배치 12, 건너뜀 0
+[smoke] R 이어 하기 끝까지 셀 6 끝 | 1.8분
+== R1 START == | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R1/smoke_resume/run_R | 파일 ntl_lora_v15r1_90k_stage1.pt ntl_lora_v15r1_90k_stage1_ckpt.pt ntl_lora_v15r1_90k_fold0.pt ntl_lora_v15r1_90k_oof_fold0.npz | lora_pool_n 400 | stage1_budget_h 6.0 | stage1_ckpt_min 15 | 검증 점 8 | 0.6분
+[smoke] R 이어 하기 끝까지 셀 7 끝 | 1.8분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R1/smoke_resume/tiny_qwen3, LoRA 실행=True
+CPU 점검: 4B config assert 끔 (hidden_size 32, num_hidden_layers 18)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3411.10it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 백본 config: hidden_size 32 / num_hidden_layers 18 / 남긴 층 18 / LoRA 층 72
+Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 86개를 뺍니다.
+Stage 1 strat 표본: 풀 230,950행 → 400행 (seed 42) | 행 번호 합 45580013 | 첫 5개 [83, 316, 1350, 1790, 1889] | 지문 md5의 md5 50ea418d2109b74c44cc2ac936e9c516
+Stage 1 행 가중치(라벨 균형): 최소 0.542 / 최대 3.704 / 평균 1.000 | 라벨별 가중치 합 22.2 ~ 22.2
+Stage 1 데이터 (strat): 400행 | 라벨별 최소 6 / 최대 41 | gpt-5.5 25, gpt-5.6-luna 33, gpt-5.6-sol 25, gpt-5.6-terra 27, gpt-6-astra 21, gemini-3.1-pro-preview 18, gemini-3.6-flash 32, gemini-3.7-flash 6, gemini-3.8-flash 41, claude-fable-5 22, claude-opus-4-6 19, claude-opus-4-8 21, claude-opus-5 17, claude-sonnet-5 23, qwen3.8-max 8, glm-5.3 22, glm-5.3-flash 22, kimi-k3 18
+이어 하기: 탐침을 쓰지 않은 실행이라 배치 설정은 CFG 그대로입니다(체크포인트의 배치 설정과 같은지는 train_stage가 확인).
+[stage1] 체크포인트에서 이어 하기: 6/50 스텝 (epoch 0, 마이크로 배치 12부터), loss 2.432
+[stage1] 첫 갱신 LoRA B grad norm 1.737e+01 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 4 x 누적 2
+[stage1] 7/50 loss 2.431 | 0.0분 | 나눠 돌린 배치 2 | 메모리 부족 뒤 다시 0
+[stage1] 8/50 loss 2.449 | 0.0분 | 나눠 돌린 배치 2 | 메모리 부족 뒤 다시 0
+[stage1] 9/50 loss 2.470 | 0.0분 | 나눠 돌린 배치 2 | 메모리 부족 뒤 다시 0
+[stage1] 메모리 부족: 마이크로 배치 7번째 (4행 x 폭 191, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage1] 10/50 loss 2.523 | 0.1분 | 나눠 돌린 배치 3 | 메모리 부족 뒤 다시 1
+[stage1] 11/50 loss 2.547 | 0.1분 | 나눠 돌린 배치 3 | 메모리 부족 뒤 다시 1
+[stage1] 12/50 loss 2.569 | 0.1분 | 나눠 돌린 배치 4 | 메모리 부족 뒤 다시 1
+[stage1-val] 12/50 (24%) | fold 0 검증 손실 3.0693 | BA 0.0481 | 0.2분 걸림 | 1.0분
+[stage1] 메모리 부족: 마이크로 배치 14번째 (4행 x 폭 107, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage1] 13/50 loss 2.570 | 0.3분 | 나눠 돌린 배치 4 | 메모리 부족 뒤 다시 2
+[stage1] 14/50 loss 2.639 | 0.4분 | 나눠 돌린 배치 5 | 메모리 부족 뒤 다시 2
+[stage1] 15/50 loss 2.640 | 0.4분 | 나눠 돌린 배치 5 | 메모리 부족 뒤 다시 2
+[stage1] 16/50 loss 2.721 | 0.4분 | 나눠 돌린 배치 7 | 메모리 부족 뒤 다시 2
+[stage1] 메모리 부족: 마이크로 배치 21번째 (4행 x 폭 245, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage1] 17/50 loss 2.742 | 0.4분 | 나눠 돌린 배치 7 | 메모리 부족 뒤 다시 3
+[stage1] 18/50 loss 2.743 | 0.4분 | 나눠 돌린 배치 7 | 메모리 부족 뒤 다시 3
+[stage1-val] 18/50 (36%) | fold 0 검증 손실 3.0644 | BA 0.0426 | 0.2분 걸림 | 1.3분
+[stage1] 19/50 loss 2.730 | 0.7분 | 나눠 돌린 배치 9 | 메모리 부족 뒤 다시 3
+[stage1] 메모리 부족: 마이크로 배치 28번째 (4행 x 폭 205, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage1] 20/50 loss 2.712 | 0.7분 | 나눠 돌린 배치 9 | 메모리 부족 뒤 다시 4
+[stage1] 21/50 loss 2.752 | 0.7분 | 나눠 돌린 배치 10 | 메모리 부족 뒤 다시 4
+[stage1] 22/50 loss 2.774 | 0.7분 | 나눠 돌린 배치 11 | 메모리 부족 뒤 다시 4
+[stage1] 23/50 loss 2.774 | 0.7분 | 나눠 돌린 배치 11 | 메모리 부족 뒤 다시 4
+[stage1] 메모리 부족: 마이크로 배치 35번째 (4행 x 폭 543, 2조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (첫 조각 역전파 뒤)
+[stage1] 24/50 loss 2.784 | 0.8분 | 나눠 돌린 배치 12 | 메모리 부족 뒤 다시 5
+[stage1-val] 24/50 (48%) | fold 0 검증 손실 3.0558 | BA 0.0389 | 0.2분 걸림 | 1.7분
+[stage1] 25/50 loss 2.845 | 1.0분 | 나눠 돌린 배치 13 | 메모리 부족 뒤 다시 5
+[stage1] 26/50 loss 2.841 | 1.0분 | 나눠 돌린 배치 13 | 메모리 부족 뒤 다시 5
+[stage1] 메모리 부족: 마이크로 배치 42번째 (4행 x 폭 115, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage1] 27/50 loss 2.883 | 1.0분 | 나눠 돌린 배치 13 | 메모리 부족 뒤 다시 6
+[stage1] 28/50 loss 2.872 | 1.1분 | 나눠 돌린 배치 14 | 메모리 부족 뒤 다시 6
+[stage1] 29/50 loss 2.873 | 1.1분 | 나눠 돌린 배치 14 | 메모리 부족 뒤 다시 6
+[stage1] 30/50 loss 2.861 | 1.1분 | 나눠 돌린 배치 14 | 메모리 부족 뒤 다시 6
+[stage1-val] 30/50 (60%) | fold 0 검증 손실 3.0304 | BA 0.0463 | 0.2분 걸림 | 2.0분
+[stage1] 메모리 부족: 마이크로 배치 49번째 (4행 x 폭 149, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage1] 31/50 loss 2.918 | 1.3분 | 나눠 돌린 배치 15 | 메모리 부족 뒤 다시 7
+[stage1] 32/50 loss 2.893 | 1.4분 | 나눠 돌린 배치 15 | 메모리 부족 뒤 다시 7
+[stage1] 33/50 loss 2.891 | 1.4분 | 나눠 돌린 배치 15 | 메모리 부족 뒤 다시 7
+[stage1] 메모리 부족: 마이크로 배치 56번째 (4행 x 폭 277, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage1] 34/50 loss 2.881 | 1.4분 | 나눠 돌린 배치 15 | 메모리 부족 뒤 다시 8
+[stage1] 35/50 loss 2.865 | 1.4분 | 나눠 돌린 배치 15 | 메모리 부족 뒤 다시 8
+[stage1] 36/50 loss 2.913 | 1.4분 | 나눠 돌린 배치 16 | 메모리 부족 뒤 다시 8
+[stage1-val] 36/50 (72%) | fold 0 검증 손실 3.0144 | BA 0.0481 | 0.2분 걸림 | 2.3분
+[stage1] 37/50 loss 2.909 | 1.6분 | 나눠 돌린 배치 16 | 메모리 부족 뒤 다시 8
+[stage1] 메모리 부족: 마이크로 배치 63번째 (4행 x 폭 347, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage1] 38/50 loss 2.907 | 1.7분 | 나눠 돌린 배치 16 | 메모리 부족 뒤 다시 9
+[stage1] 39/50 loss 2.888 | 1.7분 | 나눠 돌린 배치 18 | 메모리 부족 뒤 다시 9
+[stage1] 40/50 loss 2.931 | 1.7분 | 나눠 돌린 배치 19 | 메모리 부족 뒤 다시 9
+[stage1] 메모리 부족: 마이크로 배치 70번째 (4행 x 폭 481, 2조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (첫 조각 역전파 뒤)
+[stage1] 41/50 loss 2.917 | 1.8분 | 나눠 돌린 배치 20 | 메모리 부족 뒤 다시 10
+[stage1] 42/50 loss 2.904 | 1.8분 | 나눠 돌린 배치 20 | 메모리 부족 뒤 다시 10
+[stage1-val] 42/50 (84%) | fold 0 검증 손실 3.0095 | BA 0.0537 | 0.2분 걸림 | 2.7분
+[stage1] 43/50 loss 2.943 | 2.0분 | 나눠 돌린 배치 20 | 메모리 부족 뒤 다시 10
+[stage1] 44/50 loss 2.929 | 2.0분 | 나눠 돌린 배치 21 | 메모리 부족 뒤 다시 10
+[stage1] 메모리 부족: 마이크로 배치 77번째 (4행 x 폭 281, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage1] 45/50 loss 2.925 | 2.0분 | 나눠 돌린 배치 21 | 메모리 부족 뒤 다시 11
+[stage1] 46/50 loss 2.958 | 2.1분 | 나눠 돌린 배치 21 | 메모리 부족 뒤 다시 11
+[stage1] 47/50 loss 2.957 | 2.1분 | 나눠 돌린 배치 23 | 메모리 부족 뒤 다시 11
+[stage1] 메모리 부족: 마이크로 배치 84번째 (4행 x 폭 263, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage1] 48/50 loss 2.937 | 2.1분 | 나눠 돌린 배치 23 | 메모리 부족 뒤 다시 12
+[stage1-val] 48/50 (96%) | fold 0 검증 손실 3.0081 | BA 0.0556 | 0.2분 걸림 | 3.0분
+[stage1] 49/50 loss 2.981 | 2.4분 | 나눠 돌린 배치 24 | 메모리 부족 뒤 다시 12
+[stage1] 50/50 loss 2.986 | 2.4분 | 나눠 돌린 배치 25 | 메모리 부족 뒤 다시 12
+[stage1] 완료: 50스텝, 비정상 손실로 건너뜀 0회, 2.4분
+stage1 fold 0 BA: 0.0556 | 3.3분
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 efe8513b28b4 / 실행 seed 42 efe8513b28b4
+[stage2-fold0] 첫 갱신 LoRA B grad norm 1.828e+01 (0보다 커야 함) | gradient checkpointing False | 마이크로 배치 4 x 누적 2
+[stage2-fold0] 메모리 부족: 마이크로 배치 91번째 (4행 x 폭 229, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 98번째 (4행 x 폭 527, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 105번째 (4행 x 폭 525, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 112번째 (4행 x 폭 137, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 119번째 (4행 x 폭 135, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 126번째 (4행 x 폭 477, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 133번째 (4행 x 폭 271, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 140번째 (4행 x 폭 203, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 147번째 (4행 x 폭 539, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 154번째 (4행 x 폭 243, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 161번째 (4행 x 폭 115, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 168번째 (4행 x 폭 515, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 175번째 (4행 x 폭 381, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 182번째 (4행 x 폭 575, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 189번째 (4행 x 폭 129, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 196번째 (4행 x 폭 475, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 54/540 loss 3.031 | 0.9분 | 나눠 돌린 배치 25 | 메모리 부족 뒤 다시 28
+[stage2-fold0] 메모리 부족: 마이크로 배치 203번째 (4행 x 폭 301, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 210번째 (4행 x 폭 355, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 217번째 (4행 x 폭 481, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 메모리 부족: 마이크로 배치 224번째 (4행 x 폭 363, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[stage2-fold0] 시간 예산 도달, 68/540 스텝에서 중단
+fold 0: LoRA BA 0.0500 | 조각 ntl_lora_v15r1_90k_oof_fold0.npz | 4.7분
+테스트 로짓: fold 모델 5개 평균
+fold 부분 실행 [0] 끝. OOF는 fold별 조각으로 저장했습니다. | 4.7분
+[smoke] R 이어 하기 끝까지 셀 8 끝 | 5.9분
+Stage 1 검증 점(fold 0): 스텝, 검증 손실, BA = [(6, 3.0669, 0.0574), (12, 3.0693, 0.0481), (18, 3.0644, 0.0426), (24, 3.0558, 0.0389), (30, 3.0304, 0.0463), (36, 3.0144, 0.0481), (42, 3.0095, 0.0537), (48, 3.0081, 0.0556)]
+[R1] Stage 1만 fold 0 BA 0.0556 (540행) | ntl_lora_v15r1_90k_stage1_fold0.npz
+[R1] Stage 2 fold 0 단독 BA(BA90) 0.0500 (540행) | ntl_lora_v15r1_90k_oof_fold0.npz
+실행 폴더 파일: [('ntl_lora_v15r1_90k_fold0.pt', 332229), ('ntl_lora_v15r1_90k_oof_fold0.npz', 75506), ('ntl_lora_v15r1_90k_stage1.pt', 332395), ('ntl_lora_v15r1_90k_stage1_ckpt.pt', 1025947), ('ntl_lora_v15r1_90k_stage1_fold0.npz', 74658), ('ntl_lora_v15r1_90k_stage1_val.jsonl', 843)]
+== R1 DONE == 4.7분
+[smoke] R 이어 하기 끝까지 셀 9 끝 | 5.9분
+
+== R 점검 ==
+PASS R1 실제 커널 설정 {'stage1_budget_h': 5.1, 'stage1_ckpt_min': 15, 'lora_split_tokens': 1536, 'batch_size': 4, 'grad_accum': 2, 'lora_pool_n': 90000}
+PASS R2 체크포인트에서 이어 함 
+PASS R3 Stage 1 검증 8점 (P의 점 + 이어 한 점) [6, 12, 18, 24, 30, 36, 42, 48]
+PASS R4 넓은 배치 나눠 돌림 (Stage 1) | 25개
+PASS R5 가짜 메모리 부족 뒤 다시 돌림 (Stage 1·2) | Stage 1 12번, Stage 2 20번
+PASS R6 Stage 2에서는 나누지 않음 
+PASS R7 건너뜀 0회 
+PASS R8 Stage 1 가중치·fold 0 npz·조각 
+PASS R9 끝 표시 DONE 
+PASS R10 로그 줄에 메모리 기록 
+
+== U 기울기 점검 (dropout 끔) ==
+CPU 점검: 4B config assert 끔 (hidden_size 32, num_hidden_layers 18)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3427.08it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+T2 백본 config: hidden_size 32 / num_hidden_layers 18 / 남긴 층 18 / LoRA 층 72
+PASS U1 1조각 = 2조각 = 4조각 (가중치 있음) | 상대 차이 7.1e-07, 5.7e-07 | 손실 5.338243, 5.338243, 5.338243 | 폭 [695, 339, 183, 635]
+PASS U2 1조각 = 2조각 (가중치 없음, Stage 2) | 상대 차이 7.6e-07
+[점검] 메모리 부족: 마이크로 배치 226번째 (4행 x 폭 695, 1조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (역전파 뒤)
+[점검] 메모리 부족: 마이크로 배치 228번째 (4행 x 폭 695, 2조각) → 기울기를 되돌리고 4조각으로 다시 돌립니다 | CPU 점검용 가짜 메모리 부족 (첫 조각 역전파 뒤)
+PASS U3 메모리 부족 뒤 다시 돌린 누적 기울기 = 그냥 돌린 것 (1조각 뒤 / 2조각 중간) | 상대 차이 2.6e-07, 2.6e-07
+PASS U4 넓은 배치 나눠 돌린 누적 기울기 = 그냥 돌린 것 | 상대 차이 3.2e-07
+
+== SMOKE 끝 == 6.1분
+### R1 이어 하기 CPU 점검 끝
+	Command being timed: "bash -c bash analysis_v15/R1_ladder90k/run_smoke_resume.sh"
+	User time (seconds): 559.94
+	System time (seconds): 22.88
+	Percent of CPU this job got: 157%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:09.66
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1902856
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 7535532
+	Voluntary context switches: 114022
+	Involuntary context switches: 13972
+	Swaps: 0
+	File system inputs: 104
+	File system outputs: 69776
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
