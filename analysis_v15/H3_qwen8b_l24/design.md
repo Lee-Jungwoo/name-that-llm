@@ -210,3 +210,25 @@ P0-0(다운로드·탐침 GPU 약 11분) + P0는 승인 8시간 안입니다. �
 - 함께 보고: 7장 (1)~(6), 구조가 L24M이 아니라 L18A라는 것, `budget_ladder.md` 예산 B 표에 넣을 한 줄(분기 | Stage 1만 fold 0 | 단독 fold 0 | 단독 OOF | 출처).
 - **외부 가중치: Qwen/Qwen3-8B-Base(베이스 사전학습, 공식 원본, 커밋 `49e3418f…`)만.** 남이 학습해 공개한 가중치·어댑터·임베딩·모델 조각은 블렌드·초기값·진단 목적 재실행·제출 어디에도 쓰지 않습니다(사용자 결정 12-04, `out/orchestration/user_decisions.md`). 판정 기준과는 무관한 기록 줄입니다(2026-12-04 19:56 추가, 학습 진행 중·결과 전).
 - 삭제: 9장 그대로(판정 입력이 나온 뒤 `run_main/*_ckpt*.pt`·캐시를 지움). `run_p0/`(L24M P0, 미결)는 체크포인트가 이미 없고 남은 파일은 모두 남깁니다. 백본 두 개(Qwen3-8B-Base, Qwen3-4B-Base)와 다른 가설 파일은 건드리지 않습니다.
+
+## 11. H3m2: 같은 Stage 1에서 Stage 2만 시드 1042 (S1 위임 `out/orchestration/wsl/inbox/H3m_next.md`, 2026-12-05, H3m·H3m2 결과 전에 커밋)
+
+- 무엇: H3m(L18A, 풀 전체) Stage 1 가중치 `run_main/ntl_lora_v15h3_stage1.pt`에서 **Stage 2만 시드 1042로 fold 0~4**. 나머지(구조, 2 epoch, lr 5e-5, 배치 설정 = H3m `probe.json`, fold = `oof_v4`)는 H3m 그대로입니다.
+- 시작 조건: H3m 판정 입력 뒤 W팀장의 "H3m2 시작". **H3m이 기각(교체와 더하기 둘 다 SK Δ ≤ 0)이면 하지 않습니다.**
+- 외부 가중치: **`Qwen/Qwen3-8B-Base`(Qwen 공식 원본, revision 49e3418f) + 우리 H3m Stage 1.** 남이 학습한 가중치·어댑터 없음(사용자 결정 12-03/04).
+- 코드: 학습 코드 `train_h3.py`는 고치지 않고 그대로 씁니다. `run_h3_gpu.sh`를 복사한 **`run_h3m2_gpu.sh`** 가 시드(`NTL_CFG {"lora_stage2_seeds": [1042]}`)와 작업·산출 폴더(`out/v15/H3/s1042/`)만 바꾸고, Stage 1 가중치·`probe.json`·곡선은 `run_main/`의 파일을 심볼릭 링크로 읽기만 합니다(Stage 1을 다시 돌리지 않음). 두 시드 평균은 **`h3m2_mean.py`**(시드 42 `out/v15/H3/oof.npz` + 시드 1042 `out/v15/H3/s1042/oof.npz` 로짓 평균 → `out/v15/H3/s1042/oof_mean2.npz`, test도 평균).
+- GPU 승인: **8시간 안**(추정: H3m Stage 2 5 fold + 예측, 탐침 기준 약 2시간). 로그 `out/v15/H3/s1042/h3m2_gpu.log`, 끝 표시 `== H3 MAIN GPU DONE ==`.
+
+### 11.1 평가 명령 (이 PC, `PY=/home/linux/jw/venv-ntl/bin/python`, 모두 `-I -W ignore tools/eval/ntl_eval.py --allow-mismatch`)
+| # | 후보 | 명령 꼬리 | 로그 (`logs/`) |
+|:-:|---|---|---|
+| E1 | 시드 1042 | `--cand s1042=out/v15/H3/s1042/oof.npz:oof --mode replace --slot lora` | `h3m2_eval_s1042_replace.log` |
+| E2 | 시드 1042 | `--cand s1042=out/v15/H3/s1042/oof.npz:oof --mode add --take lora --w 0.1,0.2,0.3` | `h3m2_eval_s1042_add.log` |
+| **E3** | **두 시드 평균** | `--cand mean2=out/v15/H3/s1042/oof_mean2.npz:oof --mode replace --slot lora` | `h3m2_eval_mean2_replace.log` |
+| **E4** | **두 시드 평균** | `--cand mean2=out/v15/H3/s1042/oof_mean2.npz:oof --mode add --take lora --w 0.1,0.2,0.3` | `h3m2_eval_mean2_add.log` |
+
+### 11.2 판정 (spec_v15.md "판정" 그대로, **두 시드 평균 값**으로)
+- 판정 구성은 **E3(두 시드 평균, 교체)** 입니다(H3m 7장과 같은 자리). 채택 후보: SK Δ ≥ +0.007 이고 95% 구간 아래 끝 > 0. 묶음 후보: 0 < SK Δ < +0.007(잡음 안). 기각: SK Δ ≤ 0. 1 SD 표기는 7장 정의 그대로.
+- E4(두 시드 평균, 더하기)는 도구의 **nested 줄(fold 밖 SK로 몫을 고름, 0 포함)** 의 Δ를 같은 문턱에 대어 함께 적습니다. E3이 기각인데 E4 nested Δ > 0이면 "더하기 구성으로는 <범주>"라고 따로 적고, 어느 구성을 쓸지는 S1이 정합니다. w 0.1·0.2·0.3 각각의 Δ는 고르는 데 쓰지 않습니다(보고만).
+- E1·E2(시드 1042 하나)와 H3m(시드 42) 값은 시드 흔들림 참고로만 보고합니다. 고침·망침, f, 작은 묶음 경로 Δ, 단독 OOF BA(시드별·평균·fold별), 두 시드 1순위 불일치율을 함께 적습니다.
+- 삭제: H3m2가 끝나고 판정 입력이 나온 뒤에야 `run_main/*_ckpt*.pt`(Stage 1 이어 하기 체크포인트, "H3m2용 보관")를 지웁니다. `s1042/`의 심볼릭 링크는 지워도 원본에 영향이 없습니다. 최종 가중치(fold 0~4 시드 1042)·OOF·로그는 남깁니다.
