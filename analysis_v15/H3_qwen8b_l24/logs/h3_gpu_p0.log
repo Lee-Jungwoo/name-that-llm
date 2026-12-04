@@ -1,0 +1,162 @@
+[2026-12-04 08:07:27] run_h3_gpu.sh p0  시작 | PY /home/linux/jw/venv-ntl/bin/python | git f333d50 | DESKTOP-VVOBDL0 | 백본 /home/linux/jw/models/Qwen3-8B-Base | NTL_CFG 
+NVIDIA GeForce RTX 3060, 183 MiB, 12288 MiB
+== H3 시작: stage p0 | 구조 L24M | 작업 폴더 /home/linux/jw/name-that-llm/out/v15/H3/run_p0 | 산출 폴더 /home/linux/jw/name-that-llm/out/v15/H3 | 백본 /home/linux/jw/models/Qwen3-8B-Base | tag v15h3 | Stage 1 sample (stage1_frac 1.0) | Stage 2 시드 [42, 1042] | fold [0] | lora_test none | 2026-12-04 08:07:28
+CFG {"seed": 42, "n_folds": 5, "use_lora": true, "force_lora": false, "struct": "L24M", "lora_r": 16, "lora_alpha": 32, "lora_dropout": 0.05, "head_lr_mult": 5, "max_len": 384, "batch_size": 8, "grad_accum": 1, "predict_batch_size": 16, "bos_id": 151643, "pad_id": 151643, "echo_sep": "\n\n", "lora_test": "none", "lora_pool_mode": "sample", "lora_pool_per_label": 2500, "lora_pool_balance": true, "lora_drop_train_prompt_ids": true, "stage1_epochs": 1, "stage1_lr": 0.0002, "stage1_budget_h": 6.5, "stage1_frac": 1.0, "main_budget_h": 40.0, "probe_max_stage1_h": 6.0, "stage1_ckpt_min": 30, "stage2_epochs": 2, "stage2_lr": 5e-05, "stage2_budget_h": 1.5, "lora_stage2_seed": 42, "lora_stage2_seeds": [42, 1042], "lora_file_tag": "v15h3", "lora_grad_ckpt": true, "lora_mem_probe": true, "lora_fold_subset": [0], "lora_stage1_eval_points": 8, "pool_path": "data/open-pool/ntl_open_pool.parquet", "pool_md5": "10d1c13b5a9f9a8c3c2cf64a1d4508b8", "gpu_mem_cap_gib": 10.5, "stage1_skip_max": 0.01, "quant_4bit": true, "h3_expect_stage1_rows": 44984, "h3_h6_rows": "out/v14/H6/run/ntl_lora_v14h6_stage1_rows.npz", "h3_smoke_limit": null, "h3_fake_probe": null, "h3_fake_oom": null, "h3_fake_s_per_step": null, "h3_smoke_stop_step": null, "keep_layers": 24, "depths": [2, 4, 6, 8, 12, 16, 20, 24], "echo_input": false, "lora_targets": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"], "h3_expect": {"model_type": "qwen3", "hidden_size": 4096, "num_hidden_layers": 36, "keep": 24, "n_linear4bit": 168, "n_lora": 168, "n_trainable": 29753362, "missing": 0, "unexpected": 133}}
+Open Pool 파일 /home/linux/jw/name-that-llm/data/open-pool/ntl_open_pool.parquet md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540, 540, 540, 539, 540] -> True
+device=cuda:0, base=/home/linux/jw/models/Qwen3-8B-Base, LoRA 실행=True | 버전 {'torch': '2.15.0+cu132', 'transformers': '5.24.1', 'numpy': '2.5.5', 'pandas': '3.1.1', 'bitsandbytes': '0.50.2', 'accelerate': '1.16.0'}
+T7 GPU NVIDIA GeForce RTX 3060 전체 12.00GiB, 빈 10.98GiB, 메모리 상한 10.5GiB 설정 (fraction 0.8750)
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights:   0%|          | 1/266 [00:00<00:41,  6.31it/s]Loading weights:   5%|▌         | 14/266 [00:00<00:03, 64.71it/s]Loading weights:  14%|█▍        | 38/266 [00:00<00:01, 133.51it/s]Loading weights:  26%|██▌       | 69/266 [00:00<00:01, 192.36it/s]Loading weights:  35%|███▍      | 92/266 [00:00<00:00, 202.32it/s]Loading weights:  43%|████▎     | 115/266 [00:00<00:00, 206.63it/s]Loading weights:  54%|█████▍    | 143/266 [00:00<00:00, 227.50it/s]Loading weights:  63%|██████▎   | 168/266 [00:00<00:00, 233.38it/s]Loading weights:  72%|███████▏  | 192/266 [00:01<00:00, 208.50it/s]Loading weights:  80%|████████  | 214/266 [00:01<00:00, 180.65it/s]Loading weights:  92%|█████████▏| 245/266 [00:01<00:00, 208.71it/s]Loading weights: 100%|██████████| 266/266 [00:01<00:00, 191.90it/s]
+LoRA 층 168개 (종류별 {'q_proj': 24, 'k_proj': 24, 'v_proj': 24, 'o_proj': 24, 'gate_proj': 24, 'up_proj': 24, 'down_proj': 24}), 학습 파라미터 29,753,362개, 깊이 [2, 4, 6, 8, 12, 16, 20, 24] | 몸통 Qwen3Model | layer_types 24개 ['full_attention']
+T2 백본 config: 몸통 Qwen3Model / layer_types 24개 / model_type qwen3 / hidden 4096 / 원래 층 36 / 남긴 층 24 / Linear4bit 168 / LoRA 층 168 / 학습 파라미터 29,753,362 / 누락 키 0 / 남는 키 133 (예 ['lm_head.weight', 'model.layers.24.input_layernorm.weight']) | 어텐션 sdpa | 임베딩 torch.bfloat16 cuda:0 | 기대 {'model_type': 'qwen3', 'hidden_size': 4096, 'num_hidden_layers': 36, 'keep': 24, 'n_linear4bit': 168, 'n_lora': 168, 'n_trainable': 29753362, 'missing': 0, 'unexpected': 133} -> True
+가중치: cuda:0 3.50GiB (nf4 몸통 + 임베딩 torch.bfloat16 + LoRA + 머리) | LoRA A·B 장치/dtype ['cuda:0/torch.float32'] | 머리 cuda:0 | 몸통 읽기 1.8초
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[tok] train: 2,699행 | 접두 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | 접두 151643이 모든 입력의 첫 토큰 True | 지문 안 151643 0개 (0행, 기록만) | echo False 구분 [] | 최대 382토큰
+T5 train 2,699행: 접두 포함 384토큰 넘어 잘린 지문 0개 | 첫 토큰 151643 True | 풀링 마스크에 접두·패딩 없음, 지문 토큰 전체 True | 지문 안 151643 0개 (0행, 기록만) -> True
+Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다.
+T3 Stage 1 데이터 (sample): 44,984행 (기대 44,984) | 라벨별 최소 2,496 / 최대 2,500 | 라벨별 기대 2,496 ~ 2,500 | 지문 md5·라벨·순서가 out/v14/H6/run/ntl_lora_v14h6_stage1_rows.npz와 같음 True -> True | 행 md5 2641cee4a21dfb5094a5f24c784e6b87 | gpt-5.5 2,500, gpt-5.6-luna 2,496, gpt-5.6-sol 2,500, gpt-5.6-terra 2,496, gpt-6-astra 2,500, gemini-3.1-pro-preview 2,500, gemini-3.6-flash 2,500, gemini-3.7-flash 2,500, gemini-3.8-flash 2,499, claude-fable-5 2,497, claude-opus-4-6 2,500, claude-opus-4-8 2,500, claude-opus-5 2,500, claude-sonnet-5 2,496, qwen3.8-max 2,500, glm-5.3 2,500, glm-5.3-flash 2,500, kimi-k3 2,500
+Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.001 / 평균 1.000 | 라벨별 가중치 합 2,499.1 ~ 2,499.1
+[tok] stage1_data: 44,984행 | 접두 포함 384토큰 넘어 잘린 지문 3개 (0.0067%) | 접두 151643이 모든 입력의 첫 토큰 True | 지문 안 151643 0개 (0행, 기록만) | echo False 구분 [] | 최대 384토큰
+T5 Stage 1 데이터 44,984행: 잘린 지문 3개 (기록만) | 첫 토큰 151643 True | 지문 안 151643 0개 (기록만)
+[tok] probe: 44,984행 | 접두 포함 384토큰 넘어 잘린 지문 3개 (0.0067%) | 접두 151643이 모든 입력의 첫 토큰 True | 지문 안 151643 0개 (0행, 기록만) | echo False 구분 [] | 최대 384토큰
+[probe] Stage 1 데이터 44,984행, 최대 384토큰(BOS 포함). 후보 ['P1', 'P2', 'P3', 'P4']
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[probe] P1 마이크로 배치 2 x 누적 4, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 384토큰) 4.11GiB / 갱신 20번 뒤 4.27GiB | 2.708 s/스텝 | 10.0GiB 이하 True
+[probe] P2 마이크로 배치 4 x 누적 2, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 381토큰) 4.58GiB / 갱신 20번 뒤 4.58GiB | 2.164 s/스텝 | 10.0GiB 이하 True
+[probe] P3 마이크로 배치 8 x 누적 1, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 371토큰) 5.56GiB / 갱신 20번 뒤 5.56GiB | 2.274 s/스텝 | 10.0GiB 이하 True
+[probe] P4 마이크로 배치 1 x 누적 8, checkpointing True | OOM False | 최대 메모리(가장 긴 배치 384토큰) 3.92GiB / 갱신 20번 뒤 4.10GiB | 3.656 s/스텝 | 10.0GiB 이하 True
+[probe] 고른 설정: P2 (가장 빠른 2.164 s/스텝의 5% 안 후보 ['P2'] 중 P2 → P3 → P1 → P4 순서상 처음) | 마이크로 배치 4 x 누적 2, checkpointing True | 2.164 s/스텝 x 5623스텝 = 예상 Stage 1 3.38시간 (stage1_frac 1.0이면 3.38시간) + Stage 2 2번 x 540스텝 0.65시간 + 예측 7,020행 0.16시간 (12.2행/초, s2_feas.json) = 전체 4.19시간 | Stage 1 시간 예산 6.5시간 | T7 메모리 상한 설정 True, 고른 후보 최대 메모리 4.58GiB (≤ 10.0) -> True | 탐침 4.1분
+[probe] 저장: /home/linux/jw/name-that-llm/out/v15/H3/run_p0/probe.json
+[tok] stage1: 44,984행 | 접두 포함 384토큰 넘어 잘린 지문 3개 (0.0067%) | 접두 151643이 모든 입력의 첫 토큰 True | 지문 안 151643 0개 (0행, 기록만) | echo False 구분 [] | 최대 384토큰
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[stage1] T6 autocast torch.bfloat16 | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 8.239e-01 (> 0; attention 5.812e-01, MLP 5.839e-01) | 마이크로 배치 4 x 누적 2 | 어텐션 sdpa | 패딩 id 151643 -> True
+[stage1] 112/5623 loss 3.014 | 건너뜀 0 | 4.5분 | GPU 최대 4.63GiB
+[stage1] 224/5623 loss 2.959 | 건너뜀 0 | 8.7분 | GPU 최대 4.70GiB
+[stage1] 336/5623 loss 2.891 | 건너뜀 0 | 13.0분 | GPU 최대 4.72GiB
+[stage1] 448/5623 loss 2.684 | 건너뜀 0 | 17.4분 | GPU 최대 4.72GiB
+[stage1] 560/5623 loss 2.522 | 건너뜀 0 | 21.6분 | GPU 최대 4.72GiB
+[stage1] 672/5623 loss 2.442 | 건너뜀 0 | 26.1분 | GPU 최대 4.72GiB
+[stage1-val] 703/5623 (13%) | fold 0 검증 손실 2.4955 | BA 0.2463 | 0.7분 걸림 | 32.4분
+[stage1] 체크포인트 저장: 756/5623 스텝 | 30.0분
+[stage1] 784/5623 loss 2.499 | 건너뜀 0 | 31.2분 | GPU 최대 4.59GiB
+[stage1] 896/5623 loss 2.321 | 건너뜀 0 | 35.6분 | GPU 최대 4.70GiB
+[stage1] 1008/5623 loss 2.327 | 건너뜀 0 | 39.9분 | GPU 최대 4.80GiB
+[stage1] 1120/5623 loss 2.400 | 건너뜀 0 | 44.2분 | GPU 최대 4.80GiB
+[stage1] 1232/5623 loss 2.250 | 건너뜀 0 | 48.6분 | GPU 최대 4.80GiB
+[stage1] 1344/5623 loss 2.309 | 건너뜀 0 | 53.2분 | GPU 최대 4.80GiB
+[stage1-val] 1406/5623 (25%) | fold 0 검증 손실 1.9474 | BA 0.3259 | 0.7분 걸림 | 60.8분
+[stage1] 1456/5623 loss 2.313 | 건너뜀 0 | 58.4분 | GPU 최대 4.70GiB
+[stage1] 체크포인트 저장: 1499/5623 스텝 | 60.1분
+[stage1] 1568/5623 loss 2.189 | 건너뜀 0 | 62.7분 | GPU 최대 4.70GiB
+[stage1] 1680/5623 loss 2.142 | 건너뜀 0 | 67.3분 | GPU 최대 4.72GiB
+[stage1] 1792/5623 loss 2.088 | 건너뜀 0 | 71.7분 | GPU 최대 4.72GiB
+[stage1] 1904/5623 loss 2.121 | 건너뜀 0 | 75.9분 | GPU 최대 4.72GiB
+[stage1] 2016/5623 loss 1.950 | 건너뜀 0 | 80.2분 | GPU 최대 4.72GiB
+[stage1-val] 2109/5623 (38%) | fold 0 검증 손실 2.1110 | BA 0.3093 | 0.7분 걸림 | 89.3분
+[stage1] 2128/5623 loss 1.932 | 건너뜀 0 | 85.6분 | GPU 최대 4.61GiB
+[stage1] 2240/5623 loss 1.982 | 건너뜀 0 | 89.9분 | GPU 최대 4.77GiB
+[stage1] 체크포인트 저장: 2244/5623 스텝 | 90.1분
+[stage1] 2352/5623 loss 1.984 | 건너뜀 0 | 94.4분 | GPU 최대 4.77GiB
+[stage1] 2464/5623 loss 2.011 | 건너뜀 0 | 98.7분 | GPU 최대 4.77GiB
+[stage1] 2576/5623 loss 1.819 | 건너뜀 0 | 103.1분 | GPU 최대 4.77GiB
+[stage1] 2688/5623 loss 1.904 | 건너뜀 0 | 107.5분 | GPU 최대 4.80GiB
+[stage1] 2800/5623 loss 1.913 | 건너뜀 0 | 112.1분 | GPU 최대 4.80GiB
+[stage1-val] 2812/5623 (50%) | fold 0 검증 손실 1.6627 | BA 0.3981 | 0.7분 걸림 | 117.7분
+[stage1] 2912/5623 loss 1.868 | 건너뜀 0 | 117.1분 | GPU 최대 4.68GiB
+[stage1] 체크포인트 저장: 2987/5623 스텝 | 120.1분
+[stage1] 3024/5623 loss 1.890 | 건너뜀 0 | 121.5분 | GPU 최대 4.68GiB
+[stage1] 3136/5623 loss 1.764 | 건너뜀 0 | 125.9분 | GPU 최대 4.70GiB
+[stage1] 3248/5623 loss 1.759 | 건너뜀 0 | 130.4분 | GPU 최대 4.71GiB
+[stage1] 3360/5623 loss 1.658 | 건너뜀 0 | 134.9분 | GPU 최대 4.71GiB
+[stage1] 3472/5623 loss 1.741 | 건너뜀 0 | 139.4분 | GPU 최대 4.71GiB
+[stage1-val] 3515/5623 (63%) | fold 0 검증 손실 1.6503 | BA 0.3722 | 0.7분 걸림 | 146.4분
+[stage1] 3584/5623 loss 1.815 | 건너뜀 0 | 144.5분 | GPU 최대 4.61GiB
+[stage1] 3696/5623 loss 1.711 | 건너뜀 0 | 149.2분 | GPU 최대 4.68GiB
+[stage1] 체크포인트 저장: 3719/5623 스텝 | 150.1분
+[stage1] 3808/5623 loss 1.777 | 건너뜀 0 | 153.8분 | GPU 최대 4.71GiB
+[stage1] 3920/5623 loss 1.693 | 건너뜀 0 | 158.2분 | GPU 최대 4.77GiB
+[stage1] 4032/5623 loss 1.648 | 건너뜀 0 | 162.8분 | GPU 최대 4.77GiB
+[stage1] 4144/5623 loss 1.570 | 건너뜀 0 | 167.3분 | GPU 최대 4.77GiB
+[stage1-val] 4218/5623 (75%) | fold 0 검증 손실 1.4970 | BA 0.4426 | 0.7분 걸림 | 175.4분
+[stage1] 4256/5623 loss 1.594 | 건너뜀 0 | 172.5분 | GPU 최대 4.69GiB
+[stage1] 4368/5623 loss 1.624 | 건너뜀 0 | 176.8분 | GPU 최대 4.69GiB
+[stage1] 체크포인트 저장: 4451/5623 스텝 | 180.2분
+[stage1] 4480/5623 loss 1.623 | 건너뜀 0 | 181.3분 | GPU 최대 4.72GiB
+[stage1] 4592/5623 loss 1.585 | 건너뜀 0 | 185.5분 | GPU 최대 4.72GiB
+[stage1] 4704/5623 loss 1.535 | 건너뜀 0 | 190.1분 | GPU 최대 4.72GiB
+[stage1] 4816/5623 loss 1.637 | 건너뜀 0 | 194.4분 | GPU 최대 4.80GiB
+[stage1-val] 4921/5623 (88%) | fold 0 검증 손실 1.4170 | BA 0.4796 | 0.7분 걸림 | 203.6분
+[stage1] 4928/5623 loss 1.614 | 건너뜀 0 | 199.4분 | GPU 최대 4.51GiB
+[stage1] 5040/5623 loss 1.549 | 건너뜀 0 | 203.8분 | GPU 최대 4.74GiB
+[stage1] 5152/5623 loss 1.561 | 건너뜀 0 | 208.1분 | GPU 최대 4.74GiB
+[stage1] 체크포인트 저장: 5202/5623 스텝 | 210.2분
+[stage1] 5264/5623 loss 1.528 | 건너뜀 0 | 212.6분 | GPU 최대 4.74GiB
+[stage1] 5376/5623 loss 1.471 | 건너뜀 0 | 217.1분 | GPU 최대 4.74GiB
+[stage1] 5488/5623 loss 1.535 | 건너뜀 0 | 221.4분 | GPU 최대 4.74GiB
+[stage1] 5600/5623 loss 1.548 | 건너뜀 0 | 226.0분 | GPU 최대 4.75GiB
+[stage1-val] 5623/5623 (100%) | fold 0 검증 손실 1.4014 | BA 0.4833 | 0.7분 걸림 | 232.1분
+[stage1] 완료: 5623스텝, 비정상 손실로 건너뜀 0회, 227.6분
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+T4 Stage 1 스텝 5623/5623 (식 ⌈⌈44,984/4⌉/2⌉ = 5623, ⌈44,984/8⌉ = 5623) | warmup 281 | 비정상 손실로 건너뜀 0/11246 (0.0000%, 기준 < 1%) | 예산 미완료 없음 | GPU 최대 4.805GiB -> True
+Stage 1 곡선 (fold 0 540행): 12.5% BA 0.2463 손실 2.4955 | 25.0% BA 0.3259 손실 1.9474 | 37.5% BA 0.3093 손실 2.1110 | 50.0% BA 0.3981 손실 1.6627 | 62.5% BA 0.3722 손실 1.6503 | 75.0% BA 0.4426 손실 1.4970 | 87.5% BA 0.4796 손실 1.4170 | 100.0% BA 0.4833 손실 1.4014
+Stage-1만 fold 0 단독 BA 0.4833 | 232.8분
+[stage2-fold0-s42] 학습 행 2,159개 | fold 0 행과 겹치는 행 번호 0개 | fold 0 지문(md5)과 같은 학습 지문 0개 -> True
+[tok] stage2-fold0-s42: 2,159행 | 접두 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | 접두 151643이 모든 입력의 첫 토큰 True | 지문 안 151643 0개 (0행, 기록만) | echo False 구분 [] | 최대 382토큰
+[stage2-fold0-s42] 첫 epoch 배치 순서 해시: seed 42 036883cbd234 / 실행 seed 42 036883cbd234
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[stage2-fold0-s42] T6 autocast torch.bfloat16 | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 3.070e+00 (> 0; attention 1.993e+00, MLP 2.336e+00) | 마이크로 배치 4 x 누적 2 | 어텐션 sdpa | 패딩 id 151643 -> True
+[stage2-fold0-s42] 54/540 loss 1.703 | 건너뜀 0 | 2.1분 | GPU 최대 4.60GiB
+[stage2-fold0-s42] 108/540 loss 1.618 | 건너뜀 0 | 4.2분 | GPU 최대 4.60GiB
+[stage2-fold0-s42] 162/540 loss 1.620 | 건너뜀 0 | 6.5분 | GPU 최대 4.69GiB
+[stage2-fold0-s42] 216/540 loss 1.640 | 건너뜀 0 | 8.6분 | GPU 최대 4.69GiB
+[stage2-fold0-s42] 270/540 loss 1.552 | 건너뜀 0 | 10.8분 | GPU 최대 4.71GiB
+[stage2-fold0-s42] epoch 1/2 끝: fold 0 BA 0.5130 | 244.3분
+[stage2-fold0-s42] 324/540 loss 1.374 | 건너뜀 0 | 13.6분 | GPU 최대 5.23GiB
+[stage2-fold0-s42] 378/540 loss 1.189 | 건너뜀 0 | 16.1분 | GPU 최대 5.23GiB
+[stage2-fold0-s42] 432/540 loss 1.274 | 건너뜀 0 | 18.2분 | GPU 최대 5.23GiB
+[stage2-fold0-s42] 486/540 loss 1.300 | 건너뜀 0 | 20.2분 | GPU 최대 5.23GiB
+[stage2-fold0-s42] 540/540 loss 1.321 | 건너뜀 0 | 22.4분 | GPU 최대 5.23GiB
+[stage2-fold0-s42] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 22.4분
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+T4 stage2-fold0-s42: 행 2,159 | 스텝 540/540 (식 540) | warmup 27 | 건너뜀 0 | 22.37분, 2.4064초/스텝 | GPU 최대 5.235GiB -> True
+stage2-fold0-s42: fold 0 단독 BA 0.5296 (epoch 2) | 예측 0.71분 | 조각 ntl_lora_v15h3_oof_fold0_s42.npz | 255.9분
+[stage2-fold0-s1042] 학습 행 2,159개 | fold 0 행과 겹치는 행 번호 0개 | fold 0 지문(md5)과 같은 학습 지문 0개 -> True
+[tok] stage2-fold0-s1042: 2,159행 | 접두 포함 384토큰 넘어 잘린 지문 0개 (0.0000%) | 접두 151643이 모든 입력의 첫 토큰 True | 지문 안 151643 0개 (0행, 기록만) | echo False 구분 [] | 최대 382토큰
+[stage2-fold0-s1042] 첫 epoch 배치 순서 해시: seed 42 036883cbd234 / 실행 seed 1042 dd7ce574c6dc
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[stage2-fold0-s1042] T6 autocast torch.bfloat16 | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 3.755e+00 (> 0; attention 2.199e+00, MLP 3.044e+00) | 마이크로 배치 4 x 누적 2 | 어텐션 sdpa | 패딩 id 151643 -> True
+[stage2-fold0-s1042] 54/540 loss 1.580 | 건너뜀 0 | 2.2분 | GPU 최대 4.53GiB
+[stage2-fold0-s1042] 108/540 loss 1.613 | 건너뜀 0 | 4.3분 | GPU 최대 4.68GiB
+[stage2-fold0-s1042] 162/540 loss 1.631 | 건너뜀 0 | 6.4분 | GPU 최대 4.71GiB
+[stage2-fold0-s1042] 216/540 loss 1.534 | 건너뜀 0 | 8.7분 | GPU 최대 4.71GiB
+[stage2-fold0-s1042] 270/540 loss 1.631 | 건너뜀 0 | 10.8분 | GPU 최대 4.71GiB
+[stage2-fold0-s1042] epoch 1/2 끝: fold 0 BA 0.4963 | 267.4분
+[stage2-fold0-s1042] 324/540 loss 1.274 | 건너뜀 0 | 13.8분 | GPU 최대 5.23GiB
+[stage2-fold0-s1042] 378/540 loss 1.291 | 건너뜀 0 | 16.0분 | GPU 최대 5.23GiB
+[stage2-fold0-s1042] 432/540 loss 1.253 | 건너뜀 0 | 18.1분 | GPU 최대 5.23GiB
+[stage2-fold0-s1042] 486/540 loss 1.262 | 건너뜀 0 | 20.3분 | GPU 최대 5.23GiB
+[stage2-fold0-s1042] 540/540 loss 1.262 | 건너뜀 0 | 22.4분 | GPU 최대 5.23GiB
+[stage2-fold0-s1042] 완료: 540스텝, 비정상 손실로 건너뜀 0회, 22.4분
+/home/linux/jw/venv-ntl/lib/python3.12/site-packages/transformers/modeling_utils.py:3312: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+T4 stage2-fold0-s1042: 행 2,159 | 스텝 540/540 (식 540) | warmup 27 | 건너뜀 0 | 22.4분, 2.4107초/스텝 | GPU 최대 5.233GiB -> True
+stage2-fold0-s1042: fold 0 단독 BA 0.5185 (epoch 2) | 예측 0.71분 | 조각 ntl_lora_v15h3_oof_fold0_s1042.npz | 279.0분
+T8 로짓 NaN/inf 개수 {'S1': 0, 'L_42': 0, 'L_1042': 0} | 예측 중 0으로 바꾼 행 {'S1': 0, 'epoch_stage2-fold0-s42': 0, 'L42_fold0': 0, 'epoch_stage2-fold0-s1042': 0, 'L1042_fold0': 0} (Stage 1 곡선 0, 기록만) -> True
+저장: /home/linux/jw/name-that-llm/out/v15/H3/h3_p0_fold0_logits.npz | 키 ['L_1042', 'L_42', 'S1', 'ids', 'labels', 'rows', 'y'] | md5 083940dc2d652028045788674d00ee24 | S1 BA 0.4833 | L_42 BA 0.5296 | L_1042 BA 0.5185
+저장: /home/linux/jw/name-that-llm/out/v15/H3/h3_p0_L42.npz md5 4b79a4ad3c04d84345d886f136df0bf7
+저장: /home/linux/jw/name-that-llm/out/v15/H3/h3_p0_L1042.npz md5 f8caa24c47569ae0e23192f5f8d6ff87
+저장: /home/linux/jw/name-that-llm/out/v15/H3/h3_p0_mean.npz (두 시드 로짓 평균, 참고) BA 0.5241 md5 e22f7d0e144bd7d01bf7ab4e290c042c
+시드 42 vs 1042 fold 0 1순위 불일치율 0.0685
+저장: /home/linux/jw/name-that-llm/out/v15/H3/h3_gpu_p0.json md5 dcf944feaf0d05311de36a04990aaf94
+T 요약: T1 True | T1_stage2 True | T2 True | T3 True | T4 True | T5 True | T6 True | T7 True | T8 True
+== H3 P0 GPU DONE == | 279.0분
+[2026-12-04 12:46:29] run_h3_gpu.sh p0  끝 (종료 코드 0)
