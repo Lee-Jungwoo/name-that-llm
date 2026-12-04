@@ -5774,8 +5774,6 @@ train 2,699행에서 A(4개 fold로 맞춘 SVC 1개, 표준 OOF)와 B(3개 fold�
 
 파일: 설계 [design.md](analysis_v15/R1_ladder90k/design.md), 결과 [result.md](analysis_v15/R1_ladder90k/result.md), 코드 `bundle_eval.py`·`bundle2_eval.py`·`make_r1_kernel.py`·`smoke_cpu.py`·`smoke_resume.py`·`oom_diag.py`·`ladder_result.py`, 로그 `analysis_v15/R1_ladder90k/logs/`. 도구 `tools/eval/ntl_eval.py`에 `--xslot`·`--cand2`·`--save` 옵션을 더했습니다.
 
----
-
 ## 재는 일 15-R3. 8B 예산 A LoRA Stage 2 시드를 1042로 바꿔 넷째 분기 이득이 남는지 잼 (Colab GPU T4 2.90시간, 채택·기각 가설 아님, 제출 없음, "시드 운 포함")
 
 > [!NOTE]
@@ -5817,6 +5815,7 @@ train 2,699행에서 A(4개 fold로 맞춘 SVC 1개, 표준 OOF)와 B(3개 fold�
 - 두 시드의 1순위 불일치 비율은 0.0952입니다(둘 다 맞음 0.5491, 하나만 맞음 0.0593, 둘 다 틀림 0.3916).
 - s1042는 몫을 0.3에 고정하면 +0.0030(fold 4/5, 고침 51 / 망침 43)입니다. nested가 +0.0000인 까닭은 fold 0과 3이 몫 0.1을 골랐기 때문입니다.
 - 실행: Colab T4 1대, GPU **2.90시간**(승인 6시간 안, 이어 하기 없음). fold당 학습 28.8 ~ 29.2분, GPU 최대 11,047 MiB. CPU smoke 45개 PASS(expq 8.4분, 0.95GB).
+- 삭제함: smoke 산출물 30.8MB, 작업 폴더(실행 사본) 0.16MB, fetcher 표시 파일, smoke용 토크나이저 7.0MB(합 약 36MB). fold 가중치 5개·OOF·로그·실행된 노트북은 남겼습니다(약 159MB).
 
 ### 배운 것
 
