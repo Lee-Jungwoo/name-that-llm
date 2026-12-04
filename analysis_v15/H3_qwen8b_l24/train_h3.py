@@ -111,6 +111,7 @@ CFG = dict(
     stage1_budget_h=6.5,         # H3: p0 4.1-4(b) 6.5시간. main은 None이면 40 - (탐침 기준 Stage 2·예측 추정 + 0.5)시간 (6.1-4(b))
     stage1_frac=1.0,             # H3: 6.1-4(a) 기본값용. 배치 순서(seed 42)의 앞 이 비율 갱신에서 Stage 1을 끝냄(cosine은 줄인 스텝 수로 다시 잡음)
     main_budget_h=40.0,          # H3: 본 학습 GPU 승인 범위 (Stage 1 + Stage 2 5 fold + 예측)
+    h3_speed_ratio=1.0,          # H3m(설계 10.1): main 40시간 점검에서 탐침 예상 합계에 곱하는 실측 비 r (P0 실측 ÷ P0 탐침). Stage 1 시간 예산(6.1-4(b))에는 안 씀
     probe_max_stage1_h=6.0,      # H3: p0 4.1-4(a). main은 None(대신 main_budget_h로 전체 예상을 봄)
     stage1_ckpt_min=30,          # 30분마다 체크포인트
     stage2_epochs=2, stage2_lr=5e-5, stage2_budget_h=1.5,
@@ -966,9 +967,11 @@ def choose_probe_config(results, n_rows):
         return None, f"{pick['name']}의 예상 Stage 1 {est_h:.2f}시간이 {CFG['probe_max_stage1_h']}시간을 넘음 (4.1-4(a))"
     if ARGS.stage == "main":
         e = time_estimate(pick, n_rows)
-        if e["total_h"] > CFG["main_budget_h"]:
+        r_ = CFG.get("h3_speed_ratio", 1.0)  # H3m 설계 10.1: 탐침 예상 합계 x 실측 비 r로 40시간 점검
+        if e["total_h"] * r_ > CFG["main_budget_h"]:
             return None, (f"{pick['name']}의 예상 본 학습 {e['total_h']:.2f}시간 (Stage 1 {e['stage1_h']:.2f} (stage1_frac {CFG['stage1_frac']}) + "
-                          f"Stage 2 {e['stage2_h']:.2f} + 예측 {e['predict_h']:.2f})이 {CFG['main_budget_h']}시간을 넘음 (6.1-4(a))")
+                          f"Stage 2 {e['stage2_h']:.2f} + 예측 {e['predict_h']:.2f}) x 실측 비 {r_} = {e['total_h'] * r_:.2f}시간이 "
+                          f"{CFG['main_budget_h']}시간을 넘음 (6.1-4(a))")
     return pick, f"{pick['name']} (가장 빠른 {best:.3f} s/스텝의 5% 안 후보 {[r['name'] for r in near]} 중 P2 → P3 → P1 → P4 순서상 처음)"
 
 
@@ -1088,7 +1091,8 @@ def mem_probe(model, tok, device, texts, labels, weights):
             CFG["stage1_budget_h"] = round(CFG["main_budget_h"] - (est["stage2_h"] + est["predict_h"] + 0.5), 3)
         out.update(batch_size=pick["batch_size"], grad_accum=pick["grad_accum"], lora_grad_ckpt=pick["grad_ckpt"],
                    n_steps=n, est_stage1_h=pick["s_per_step"] * n / 3600, s_per_step=pick["s_per_step"], peak_gib=pick["peak_gib"],
-                   estimate=est, stage1_budget_h=CFG["stage1_budget_h"], stage1_frac=CFG["stage1_frac"])
+                   estimate=est, stage1_budget_h=CFG["stage1_budget_h"], stage1_frac=CFG["stage1_frac"],
+                   h3_speed_ratio=CFG.get("h3_speed_ratio", 1.0), est_total_h_x_ratio=est["total_h"] * CFG.get("h3_speed_ratio", 1.0))
         CFG.update(batch_size=pick["batch_size"], grad_accum=pick["grad_accum"])
         set_grad_ckpt(model, pick["grad_ckpt"])
         t7 = dict(cap_set=CHECKS.get("T7", {}).get("cap_set", device.type != "cuda"), peak_le_10=pick["peak_gib"] <= PROBE_MAX_GIB)
@@ -1097,7 +1101,7 @@ def mem_probe(model, tok, device, texts, labels, weights):
               f"checkpointing {pick['grad_ckpt']} | {pick['s_per_step']:.3f} s/스텝 x {n}스텝 = 예상 Stage 1 {out['est_stage1_h']:.2f}시간 "
               f"(stage1_frac {CFG['stage1_frac']}이면 {est['stage1_h']:.2f}시간) + Stage 2 {est['stage2_runs']}번 x {est['stage2_steps']}스텝 "
               f"{est['stage2_h']:.2f}시간 + 예측 {est['predict_rows']:,}행 {est['predict_h']:.2f}시간 ({est['infer_rows_per_s']:.1f}행/초, {est['infer_src']}) "
-              f"= 전체 {est['total_h']:.2f}시간 | Stage 1 시간 예산 {CFG['stage1_budget_h']}시간 | T7 메모리 상한 설정 {t7['cap_set']}, 고른 후보 최대 메모리 {pick['peak_gib']:.2f}GiB "
+              f"= 전체 {est['total_h']:.2f}시간 (x 실측 비 {CFG.get('h3_speed_ratio', 1.0)} = {out['est_total_h_x_ratio']:.2f}시간) | Stage 1 시간 예산 {CFG['stage1_budget_h']}시간 | T7 메모리 상한 설정 {t7['cap_set']}, 고른 후보 최대 메모리 {pick['peak_gib']:.2f}GiB "
               f"(≤ {PROBE_MAX_GIB}) -> {all(t7.values())} | 탐침 {out['minutes']:.1f}분", flush=True)
     else:
         print(f"[probe] 멈춤: {reason}. Stage 1을 시작하지 않습니다.", flush=True)
@@ -1183,7 +1187,9 @@ def run_stage1(model, tok, device, lora_pool, lora_w):
     CHECKS.setdefault("T4", {})["stage1"] = dict(t4, ok=all(t4.values()))
     assert all(t4.values()), f"T4 실패: {t4}"
     torch.save({"state": trainable_state(model), "cfg": CFG, "labels": LABELS}, WORK_DIR / STAGE1_FILE)
-    (WORK_DIR / STAGE1_CKPT).unlink(missing_ok=True)  # Stage 1 가중치를 저장했으므로 체크포인트는 지움 (이 실행이 만든 파일)
+    # H3m(설계 10.2): 체크포인트는 지우지 않음. 이어 하기는 stage1_source()가 Stage 1 가중치 파일을 먼저 읽으므로 Stage 1을 다시 돌리지 않음
+    print(f"Stage 1 가중치 저장: {WORK_DIR / STAGE1_FILE} | Stage 1 체크포인트를 남김(판정 입력 뒤 삭제, 설계 9장): {WORK_DIR / STAGE1_CKPT} "
+          f"(있음 {(WORK_DIR / STAGE1_CKPT).exists()})", flush=True)
     return True
 
 

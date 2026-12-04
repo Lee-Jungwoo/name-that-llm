@@ -10,6 +10,7 @@ CPU fp32, 양자화 없이 nn.Linear. 앞 3층을 잘라 씁니다(keep = 3 -> �
      잘린 몸통(norm = Identity) 은닉 상태 깊이 0~3 = 4층 전체 모델의 같은 깊이
 - U2 탐침 규칙·스텝 수·시간 추정(train_h3.py의 choose_probe_config·stage1_n_steps·time_estimate를 AST로 꺼내 가짜 값으로):
      p0 예상 Stage 1 > 6.0시간이면 멈춤, main 예상 본 학습 > 40시간이면 멈춤(stage1_frac 0.6이면 통과), 스텝 수 식, stage1_frac 식
+     (H3m 10.1) main 40시간 점검에 실측 비 h3_speed_ratio를 곱함
 - U3 풀링 마스크(collate·pool_mask_check를 AST로 꺼냄): echo 없음 = 접두·패딩 0, 지문 전체 1 / echo = 두 번째 사본만 1
 - U4 LoRA 개수: L24M 7종 x 3층 = 21, L18A 4종 x 3층 = 12 (실제 8B: 168 / 72), T2 학습 파라미터 식 (실제 29,753,362 / 8,241,170)
 - A  p0 1회 (Stage 1을 스텝 30에서 끊음): T1·T2·T3(44,984행, H6 표본 md5 같음)·T5, 탐침(가짜 값으로 P3), 체크포인트, "== H3 FAIL =="
@@ -17,9 +18,10 @@ CPU fp32, 양자화 없이 nn.Linear. 앞 3층을 잘라 씁니다(keep = 3 -> �
      h3_p0_fold0_logits.npz·h3_p0_L42/L1042/mean.npz 키·모양, fold 0 학습 행에 fold 0 지문 0개, "== H3 P0 GPU DONE =="
 - C  main L24M 1회(끊음) + 2회(이어 하기): 풀 전체 T3(설계 2.3절 행 수), 라벨 균형 가중치, fold 0~4 학습 행에 그 fold 지문 0개,
      oof.npz 키·모양·fold·ids·labels, test = fold 5개 평균, "== H3 MAIN GPU DONE =="
+     (H3m 10.2) Stage 1이 끝나도 체크포인트가 남음. C3: 남은 체크포인트가 있어도 다시 돌리면 Stage 1 가중치 파일을 먼저 읽고 아무것도 다시 학습하지 않음
 - D  main L18A, stage1_frac 0.6: echo T5, LoRA 12, Stage 1 스텝 = ⌈0.6 x 80⌉ = 48, 곡선 8점(마지막 48), oof.npz
 - E  p0 모든 후보 가짜 OOM → 탐침 멈춤 / F main 예상 본 학습 > 40시간 → 탐침 멈춤(6.1-4(a))
-사용: /home/linux/jw/venv-ntl/bin/python analysis_v15/H3_qwen8b_l24/smoke_cpu.py > analysis_v15/H3_qwen8b_l24/logs/smoke_cpu.log 2>&1
+사용: /home/linux/jw/venv-ntl/bin/python analysis_v15/H3_qwen8b_l24/smoke_cpu.py > analysis_v15/H3_qwen8b_l24/logs/smoke_cpu_h3m.log 2>&1
 끝 표시: "### H3 SMOKE 통과" / "### H3 SMOKE 실패"
 """
 import ast
@@ -180,6 +182,12 @@ def u2():
           e["stage1_steps"] == 28869 and e["stage2_runs"] == 5 and e["stage2_steps"] == 540 and e["predict_rows"] == 9735, e)
     pick, reason = gm["choose_probe_config"](R(C, [4, 4, 5, 4], [9, 9, 4.8, 9]), nb)
     check("main 4.8 s/스텝: 38.5 + 3.6 + 예측 > 40시간 -> 멈춤 (6.1-4(a))", pick is None and "6.1-4(a)" in reason, reason)
+    # H3m 10.1: 실측 비 r (h3_speed_ratio)를 곱한 40시간 점검. 3.9 s/스텝 = 31.3 + 2.9 + 0.2 = 34.4시간 -> r 1.0 통과, r 1.2 = 41.3 멈춤
+    gr = G("main")
+    pick, reason = gr["choose_probe_config"](R(C, [4, 4, 5, 4], [9, 9, 3.9, 9]), nb)
+    gr["CFG"]["h3_speed_ratio"] = 1.2
+    pick2, reason2 = gr["choose_probe_config"](R(C, [4, 4, 5, 4], [9, 9, 3.9, 9]), nb)
+    check("main h3_speed_ratio: 3.9 s/스텝 r 1.0 통과, r 1.2면 멈춤 (6.1-4(a))", pick is not None and pick2 is None and "실측 비 1.2" in reason2, f"{reason} | {reason2}")
     gf = G("main", 0.6)
     pick, reason = gf["choose_probe_config"](R(C, [4, 4, 5, 4], [9, 9, 4.8, 9]), nb)
     e6 = gf["time_estimate"](dict(name="P3", batch_size=8, grad_accum=1, s_per_step=4.8), nb)
@@ -291,7 +299,8 @@ def main():
           re.search(r"\[stage1\] T6 .*gradient checkpointing True \| 첫 갱신 LoRA B grad norm [1-9].*attention [1-9].*MLP [1-9].* -> True", txt) is not None)
     txt = run("p0", None, RUN, OUT, b24, "B_p0_resume", 0)
     check("B: 체크포인트에서 이어 하기·탐침 결과 재사용·이어 한 시각", "체크포인트에서 이어 하기" in txt and "탐침 결과를 씁니다" in txt and "이어 한 시각" in txt)
-    check("B: Stage 1 가중치 저장·체크포인트 지움·P0 DONE", (RUN / "ntl_lora_v15h3_stage1.pt").exists() and not ckp.exists() and "== H3 P0 GPU DONE ==" in txt)
+    check("B: Stage 1 가중치 저장·체크포인트 남음(H3m 10.2)·P0 DONE", (RUN / "ntl_lora_v15h3_stage1.pt").exists() and ckp.exists()
+          and "Stage 1 체크포인트를 남김" in txt and "== H3 P0 GPU DONE ==" in txt)
     check("B: T4 Stage 1 줄 True", re.search(r"^T4 Stage 1 스텝 80/80 .* -> True$", txt, re.M) is not None)
     check("B: fold 0 학습 행에 fold 0 지문 0개 (시드 두 번)",
           len(re.findall(r"\[stage2-fold0-s(?:42|1042)\] 학습 행 640개 \| fold 0 행과 겹치는 행 번호 0개 \| fold 0 지문\(md5\)과 같은 학습 지문 0개 -> True", txt)) == 2)
@@ -327,6 +336,7 @@ def main():
           and "== H3 FAIL ==" in txt)
     txt = run("main", "L24M", RUNM, OUTM, b24, "C2_main24_resume", 0)
     check("C2: 이어 하기·MAIN DONE", "체크포인트에서 이어 하기" in txt and "== H3 MAIN GPU DONE ==" in txt)
+    check("C2: Stage 1 끝난 뒤 체크포인트 남음(H3m 10.2)", (RUNM / "ntl_lora_v15h3_stage1_ckpt.pt").exists() and "Stage 1 체크포인트를 남김" in txt)
     check("C2: fold 0~4 학습 행에 그 fold 지문 0개",
           all(re.search(rf"\[stage2-fold{k}-s42\] 학습 행 640개 \| fold {k} 행과 겹치는 행 번호 0개 \| fold {k} 지문\(md5\)과 같은 학습 지문 0개 -> True", txt)
               for k in range(5)))
@@ -342,6 +352,13 @@ def main():
     gj = json.load(open(OUTM / "h3_gpu_main.json"))
     ok, d = t_all_ok(gj)
     check("C2: h3_gpu_main.json T1~T8 ok, 곡선 8점, 이어 한 시각", ok and len(gj["stage1_curve"]) == 8 and len(gj["run"].get("resumes", [])) >= 1, d)
+    # C3: 체크포인트가 남아 있어도 다시 돌리면 Stage 1 가중치 파일을 먼저 읽음 (stage1_source), Stage 1·Stage 2를 다시 돌리지 않음
+    oof_before = np.load(OUTM / "oof.npz")["oof"].copy()
+    txt = run("main", "L24M", RUNM, OUTM, b24, "C3_main24_rerun", 0)
+    check("C3: 남은 체크포인트가 있어도 저장된 Stage 1 가중치를 씀, Stage 1·탐침·Stage 2 다시 안 돎",
+          "저장된 Stage 1 가중치를 사용합니다" in txt and "체크포인트에서 이어 하기" not in txt and "[probe]" not in txt
+          and len(re.findall(r"stage2-fold\d-s42: 저장된 가중치·조각", txt)) == 5 and "== H3 MAIN GPU DONE ==" in txt)
+    check("C3: oof.npz 같음", np.array_equal(np.load(OUTM / "oof.npz")["oof"], oof_before))
     # ntl_eval 형식: 작은 모델 OOF로 도구가 읽히는지 (값은 의미 없음)
     r = subprocess.run([PY, "-I", "-W", "ignore", str(ROOT / "tools/eval/ntl_eval.py"), "--allow-mismatch", "--cand", f"SM={OUTM / 'oof.npz'}:oof",
                         "--mode", "replace", "--slot", "lora", "--no-path"], cwd=str(ROOT), capture_output=True, text=True)
