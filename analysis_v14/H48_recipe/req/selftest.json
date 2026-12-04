@@ -1,0 +1,18 @@
+{
+ "title": "v14-H48 평가 selftest (p0_eval·h48_eval·sim_h48)",
+ "requester_name": "v14 실험 H48",
+ "requester_dispatch": "ctx_c2497692f867",
+ "kind": "cpu",
+ "cmd": "bash analysis_v14/H48_recipe/run_h48.sh selftest",
+ "log": "analysis_v14/H48_recipe/logs/run_h48_selftest.log",
+ "est_mem_gb": 3,
+ "est_cores": 2,
+ "done_marker": "### H48 eval 끝",
+ "fail_marker": "### H48 eval 실패",
+ "timeout_h": 1,
+ "outputs": [
+  "out/v14/H48/sim_h48_selftest.json",
+  "out/v14/H48/h48_eval_selftest.json",
+  "out/v14/H48/p0_eval_selftest.json"
+ ]
+}

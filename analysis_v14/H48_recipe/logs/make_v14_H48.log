@@ -1,0 +1,123 @@
+원본: name_that_llm_v14_H12.ipynb md5 d63990ccd1417f76e545780fd606f26d (기대 d63990ccd1417f76e545780fd606f26d ) True
+저장: name_that_llm_v14_H48.ipynb md5 b4715b5421ab894c12d529a49483bb87
+
+== v14-H12 대비 코드 셀 diff (설계 3.3절 키와 점검 기록만 있어야 함) ==
+--- 셀 8
+--- v14_H12
++++ v14_H48
+@@ -50,0 +51,3 @@
++    lora_stage1b_mode=None,      # v14-H48: None = H12 동작 | "v9pool" = v9 Stage 1과 같은 풀·같은 함수·라벨 균형 가중치, 배치 순서 epoch 번호 1(seed 43)
++    lora_stage1b_tag=None,       # v14-H48: Stage 1b 가중치·체크포인트 파일 이름 태그. None이면 lora_file_tag
++    lora_run_folds=None,         # v14-H48: Stage 2에서 돌릴 fold 목록(예 [0]). None이면 5개 모두
+--- 셀 18
+--- v14_H12
++++ v14_H48
+@@ -179 +179,2 @@
+-def train_stage(model, tok, device, texts, labels, epochs, lr, budget_h, name, weights=None, ckpt_path=None, curve_fn=None, curve_points=0):
++def train_stage(model, tok, device, texts, labels, epochs, lr, budget_h, name, weights=None, ckpt_path=None, curve_fn=None, curve_points=0,
++                seed_offset=0):
+@@ -183 +184,3 @@
+-    "done"(끝까지) / "budget"(시간 예산) / "stop"(NTL_STOP_AT)입니다."""
++    "done"(끝까지) / "budget"(시간 예산) / "stop"(NTL_STOP_AT)입니다.
++    v14-H48: seed_offset = Stage 1 계열 배치 순서 seed에 더할 값(Stage 1b "v9pool"은 1 -> seed 43). stage1b는 200스텝마다 손실 이동 평균과
++    스텝 시간을 WORK_DIR/loss_stage1b.csv에 적습니다."""
+@@ -208,0 +212 @@
++    resumed = bool(use_ckpt and Path(ckpt_path).exists())  # v14-H48: 손실 기록의 사건 이름(start / resume)
+@@ -226,0 +231,15 @@
++    loss_log = WORK_DIR / "loss_stage1b.csv" if name == "stage1b" else None  # v14-H48
++    t_log, s_log, c_log = time.time(), step, 0.0
++
++    def log_loss(event):
++        nonlocal t_log, s_log, c_log
++        if loss_log is None:
++            return
++        sps = (time.time() - t_log - (curve_sec - c_log)) / (step - s_log) if step > s_log else float("nan")
++        new = not loss_log.exists()
++        with open(loss_log, "a") as f:
++            if new:
++                f.write("tag,event,step,n_steps,loss_ema,sec_per_step,run_min,lr\n")
++            f.write(f"{CFG['lora_file_tag']},{event},{step},{n_steps},{running:.6f},{sps:.4f},{(time.time() - start) / 60:.2f},"
++                    f"{optim.param_groups[0]['lr']:.3e}\n")
++        t_log, s_log, c_log = time.time(), step, curve_sec
+@@ -243 +262,6 @@
+-    batch_seed = CFG["seed"]
++    batch_seed = CFG["seed"] + seed_offset  # v14-H48: Stage 1b "v9pool"은 epoch 번호 1 = seed 43 (v9 Stage 1 epoch 0은 42)
++    if name == "stage1b":  # v14-H48: T3 첫 배치 순서 해시 (seed 42 순서와 달라야 함)
++        print(f"[{name}] 첫 epoch 배치 순서 해시: seed {CFG['seed']} "
++              f"{batch_order_hash(make_batches(lengths, CFG['batch_size'], True, seed=CFG['seed']))} / 실행 seed {batch_seed} "
++              f"{batch_order_hash(make_batches(lengths, CFG['batch_size'], True, seed=batch_seed))}", flush=True)
++        log_loss("resume" if resumed else "start")
+@@ -262,0 +287 @@
++                log_loss("stop")  # v14-H48
+@@ -288,0 +314,2 @@
++            if loss_log is not None and step % 200 == 0:  # v14-H48: 200스텝마다 손실 이동 평균·스텝 시간
++                log_loss("log")
+@@ -297 +324,2 @@
+-    print(f"[{name}] 완료: {step}스텝, 비정상 손실로 건너뜀 {skipped}회, {(time.time() - start) / 60:.1f}분", flush=True)
++    print(f"[{name}] 완료: {step}스텝, 비정상 손실로 건너뜀 {skipped}회, {(time.time() - start) / 60:.1f}분 | 끝 손실(이동 평균) {running:.4f}", flush=True)
++    log_loss("done")  # v14-H48
+@@ -331,3 +359,5 @@
+-STAGE1B_FILE = f"ntl_lora_{CFG['lora_file_tag']}_stage1b.pt"
+-STAGE1B_CKPT = f"ntl_lora_{CFG['lora_file_tag']}_stage1b_ckpt.pt"
+-START_FILE = STAGE1B_FILE if CFG["lora_stage1b_file"] else STAGE1_FILE
++# v14-H48: Stage 1b 파일 이름 태그(lora_stage1b_tag, 없으면 lora_file_tag), Stage 1b 사용 = lora_stage1b_file 또는 lora_stage1b_mode
++STAGE1B_FILE = f"ntl_lora_{CFG['lora_stage1b_tag'] or CFG['lora_file_tag']}_stage1b.pt"
++STAGE1B_CKPT = f"ntl_lora_{CFG['lora_stage1b_tag'] or CFG['lora_file_tag']}_stage1b_ckpt.pt"
++USE_STAGE1B = bool(CFG["lora_stage1b_file"] or CFG["lora_stage1b_mode"])
++START_FILE = STAGE1B_FILE if USE_STAGE1B else STAGE1_FILE
+@@ -356,0 +387,2 @@
++        if CFG["lora_run_folds"] is not None and k not in CFG["lora_run_folds"]:  # v14-H48: 고른 fold만 (OOF 그 행은 0)
++            continue
+@@ -448,8 +480,19 @@
+-    src = CFG["lora_stage1b_file"]
+-    path = Path(src) if os.path.isabs(src) else find_optional(src)
+-    assert path is not None and Path(path).exists(), f"Stage 1b 표본 {src}를 찾지 못했습니다."
+-    s1b = pd.read_parquet(path, columns=["text", "model"])
+-    assert set(s1b.model) <= set(LABELS), sorted(set(s1b.model) - set(LABELS))
+-    counts = s1b.model.value_counts().reindex(LABELS).fillna(0).astype(int)
+-    print(f"Stage 1b 표본 {path} md5 {hashlib.md5(Path(path).read_bytes()).hexdigest()} | {len(s1b):,}행 | 라벨별 최소 {counts.min():,} / "
+-          f"최대 {counts.max():,} (T3)", flush=True)
++    s1b_w, seed_off = None, 0
++    if CFG["lora_stage1b_mode"] == "v9pool":  # v14-H48: v9 Stage 1과 같은 풀·같은 함수·라벨 균형 가중치, 배치 순서 epoch 번호 1
++        assert CFG["lora_stage1b_file"] is None, "lora_stage1b_mode와 lora_stage1b_file은 함께 쓰지 않습니다."
++        assert CFG["lora_pool_mode"] == "full" and CFG["lora_pool_balance"] and CFG["lora_drop_train_prompt_ids"], "v9 Stage 1 풀 설정과 다릅니다."
++        assert pool is not None, "Stage 1b \"v9pool\"에는 입력에 ntl_open_pool.parquet이 있어야 합니다."
++        print(f"Stage 1b 풀 {pool_path} md5 {hashlib.md5(Path(pool_path).read_bytes()).hexdigest()} "
++              f"(기대 10d1c13b5a9f9a8c3c2cf64a1d4508b8) | 필터 뒤 {len(pool):,}행 (T3)", flush=True)
++        s1b, s1b_w = lora_stage1_pool()
++        seed_off = 1
++    else:
++        assert CFG["lora_stage1b_mode"] is None, CFG["lora_stage1b_mode"]
++        src = CFG["lora_stage1b_file"]
++        path = Path(src) if os.path.isabs(src) else find_optional(src)
++        assert path is not None and Path(path).exists(), f"Stage 1b 표본 {src}를 찾지 못했습니다."
++        s1b = pd.read_parquet(path, columns=["text", "model"])
++        assert set(s1b.model) <= set(LABELS), sorted(set(s1b.model) - set(LABELS))
++        counts = s1b.model.value_counts().reindex(LABELS).fillna(0).astype(int)
++        print(f"Stage 1b 표본 {path} md5 {hashlib.md5(Path(path).read_bytes()).hexdigest()} | {len(s1b):,}행 | 라벨별 최소 {counts.min():,} / "
++              f"최대 {counts.max():,} (T3)", flush=True)
+@@ -480,2 +523,4 @@
+-                     CFG["lora_stage1b_budget_h"], "stage1b", weights=None, ckpt_path=WORK_DIR / STAGE1B_CKPT,
+-                     curve_fn=curve, curve_points=CFG["lora_stage1b_val_points"])
++                     CFG["lora_stage1b_budget_h"], "stage1b", weights=s1b_w, ckpt_path=WORK_DIR / STAGE1B_CKPT,
++                     curve_fn=curve, curve_points=CFG["lora_stage1b_val_points"], seed_offset=seed_off)  # v14-H48: weights·seed_offset ("v9pool")
++    del s1b, s1b_w
++    gc.collect()
+--- 셀 19
+--- v14_H12
++++ v14_H48
+@@ -18 +18 @@
+-        assert stage1_saved is not None or not CFG["lora_stage1b_file"], "Stage 1b는 v9 Stage 1 가중치에서 시작합니다(Stage 1을 다시 학습하지 않음)."
++        assert stage1_saved is not None or not USE_STAGE1B, "Stage 1b는 v9 Stage 1 가중치에서 시작합니다(Stage 1을 다시 학습하지 않음)."
+@@ -36 +36 @@
+-        if CFG["lora_stage1b_file"]:  # v14-H12: v9 Stage 1 -> Stage 1b -> Stage 2(Stage 1b 가중치에서)
++        if USE_STAGE1B:  # v14-H12·H48: v9 Stage 1 -> Stage 1b -> Stage 2(Stage 1b 가중치에서)
+@@ -45,0 +46,4 @@
++    if CFG["lora_run_folds"] is not None:  # v14-H48
++        _rows = np.concatenate([cv_folds[k][1] for k in CFG["lora_run_folds"]])
++        print(f"lora_run_folds {CFG['lora_run_folds']}: 위 OOF BA는 돌리지 않은 fold(로짓 0)를 포함합니다. 돌린 fold {len(_rows)}행 BA "
++              f"{balanced_accuracy_score(y[_rows], lora_oof[_rows].argmax(1)):.4f}", flush=True)
+@@ -54,0 +59,2 @@
++    if CFG["lora_stage1b_mode"] or CFG["lora_run_folds"] is not None:  # v14-H48 끝 표시
++        print(f"== H48 TRAIN DONE {CFG['lora_file_tag']} ==", elapsed(), flush=True)
+바뀐 코드 셀: 3개 (셀 [8, 18, 19]) | 더한 줄 73, 뺀 줄 19

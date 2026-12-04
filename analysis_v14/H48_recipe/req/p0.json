@@ -1,0 +1,17 @@
+{
+ "title": "v14-H48 P0 평가 (p0_eval + sim_h48 --p0)",
+ "requester_name": "v14 실험 H48",
+ "requester_dispatch": "ctx_c2497692f867",
+ "kind": "cpu",
+ "cmd": "bash analysis_v14/H48_recipe/run_h48.sh p0",
+ "log": "analysis_v14/H48_recipe/logs/run_h48_p0.log",
+ "est_mem_gb": 3,
+ "est_cores": 2,
+ "done_marker": "### H48 eval 끝",
+ "fail_marker": "### H48 eval 실패",
+ "timeout_h": 2,
+ "outputs": [
+  "out/v14/H48/p0.json",
+  "out/v14/H48/sim_h48_p0.json"
+ ]
+}

@@ -1,0 +1,46 @@
+### H48 P0 평가 시작 2026-12-04 22:35:04 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H48/p0
+V11 fold 0 SK BA 0.6296, 단독 BA 0.5870
+
+== 군별 fold 0 (540행) 지표 (SK = fold 0 행만 바꾼 V11 블렌드 → 게이트 → Sinkhorn)
+군          단독 BA     4쌍 정확도   SK BA     고침/망침 vs V11     고침/망침 vs C0_s
+C0_42     0.5870     0.6042  0.6278              0/1                 -
+H48_42    0.6037     0.5833  0.6278            13/14             14/14
+C0_43     0.5759     0.5875  0.6204             5/10                 -
+H48_43    0.5963     0.5875  0.6148            16/24             14/17
+V11       0.5870     0.5917  0.6296 (기준, H14 s2_ref)
+
+== 목표 4쌍 쌍 안 정확도 (쌍별, 각 60행)
+  C0_42   claude-fable-5|glm-5.3 0.667 | claude-fable-5|glm-5.3-flash 0.633 | glm-5.3|glm-5.3-flash 0.550 | gemini-3.7-flash|gemini-3.8-flash 0.567
+  H48_42  claude-fable-5|glm-5.3 0.650 | claude-fable-5|glm-5.3-flash 0.600 | glm-5.3|glm-5.3-flash 0.533 | gemini-3.7-flash|gemini-3.8-flash 0.550
+  C0_43   claude-fable-5|glm-5.3 0.633 | claude-fable-5|glm-5.3-flash 0.617 | glm-5.3|glm-5.3-flash 0.567 | gemini-3.7-flash|gemini-3.8-flash 0.533
+  H48_43  claude-fable-5|glm-5.3 0.650 | claude-fable-5|glm-5.3-flash 0.617 | glm-5.3|glm-5.3-flash 0.550 | gemini-3.7-flash|gemini-3.8-flash 0.533
+
+== 입력 점검 (T9: fold·y·ids = analysis_v10·v4, fold 0 밖 행은 0)
+  C0_42   {'t9': {'fold': True, 'y': True, 'ids': True}, 'other_rows_zero': True, 'mtime': '2026-12-04 22:34:31'}
+  H48_42  {'t9': {'fold': True, 'y': True, 'ids': True}, 'other_rows_zero': True, 'mtime': '2026-12-04 22:33:54'}
+  C0_43   {'t9': {'fold': True, 'y': True, 'ids': True}, 'other_rows_zero': True, 'mtime': '2026-12-04 22:34:35'}
+  H48_43  {'t9': {'fold': True, 'y': True, 'ids': True}, 'other_rows_zero': True, 'mtime': '2026-12-04 22:34:27'}
+
+== 같은 시드 Δ (H48_s − C0_s) / H48_s − V11 (fold 0 540행; 고침·망침·f = 바뀐 예측 비율, |Δ| < 0.007이면 잡음 안)
+  seed 42 H48 − C0: 단독 BA +0.0167 (고침 33 / 망침 24, f 0.170) | SK BA +0.0000 (고침 14 / 망침 14, f 0.091) 잡음 안 | 4쌍 정확도 -0.0208
+  seed 42 H48 − V11: 단독 BA +0.0167 (고침 35 / 망침 26, f 0.180) | SK BA -0.0018 (고침 13 / 망침 14, f 0.087) 잡음 안
+  seed 43 H48 − C0: 단독 BA +0.0204 (고침 35 / 망침 24, f 0.174) | SK BA -0.0056 (고침 14 / 망침 17, f 0.098) 잡음 안 | 4쌍 정확도 +0.0000 잡음 안
+  seed 43 H48 − V11: 단독 BA +0.0093 (고침 36 / 망침 31, f 0.196) | SK BA -0.0148 (고침 16 / 망침 24, f 0.109)
+  seed 42 C0 − V11 (커널 재현 차이): SK BA -0.0018 (고침 0 / 망침 1, f 0.004) 잡음 안
+  seed 43 C0 − V11 (커널 재현 차이): SK BA -0.0092 (고침 5 / 망침 10, f 0.043)
+
+== 함께 보고 (조건 아님)
+  Stage 1b만 fold 0 BA: 곡선 0.587037, 로그 0.587 (v9 Stage 1만 0.5611)
+  T2 불러온 v9 Stage 1만 fold 0 BA (곡선 0%): 0.561111 (기대 0.5611 ± 0.003)
+  Stage 1b 끝 손실(이동 평균): 1.145282 (v9 끝 1.342) | 손실 기록 사건 {'log': 146, 'resume': 3, 'start': 1, 'done': 1}
+  T6 C0_42: 단독 BA H48 커널 0.5870 vs v14-H14 Kaggle 0.5870, 차이 +0.0000 (≤ 0.005 -> 같음) | 로짓 최대 차이 0.3221, argmax 일치 0.9907
+  T6 C0_43: 단독 BA H48 커널 0.5759 vs v14-H14 Kaggle 0.5759, 차이 +0.0000 (≤ 0.005 -> 같음) | 로짓 최대 차이 0.0655, argmax 일치 1.0000
+  G2 경로 Δ(fold 0 행만 바꾼 식): sim_h48.py --p0 로그
+
+== P0 판정 입력 (design 5장, 문턱은 실행 전 고정. 판정은 S2)
+  P0-a: +0.0185 | 기준 단독 BA Δ 두 시드 평균 > 0 -> 참
+  P0-b: -0.0028 잡음 안 | 기준 fold 0 SK BA Δ 두 시드 평균 > 0 -> 거짓
+  P0-c: -3 | 기준 SK (고침 − 망침) 두 시드 합 > 0 -> 거짓
+  P0 (P0-a·b·c 모두 참): 거짓
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H48/p0.json | fold 0 행만 바꾼 OOF: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v14/H48/p0/combined
+### H48 P0 평가 끝 (0.1분)

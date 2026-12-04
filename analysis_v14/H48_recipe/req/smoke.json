@@ -1,0 +1,16 @@
+{
+ "title": "v14-H48 smoke_cpu (작은 Qwen3, 가짜 풀 + 실제 풀 점검)",
+ "requester_name": "v14 실험 H48",
+ "requester_dispatch": "ctx_c2497692f867",
+ "kind": "cpu",
+ "cmd": "OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 HF_HUB_OFFLINE=1 out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v14/H48_recipe/smoke_cpu.py",
+ "log": "analysis_v14/H48_recipe/logs/smoke_cpu.log",
+ "est_mem_gb": 4,
+ "est_cores": 2,
+ "done_marker": "### H48 SMOKE 통과",
+ "fail_marker": "### H48 SMOKE 실패",
+ "timeout_h": 2,
+ "outputs": [
+  "out/v14/H48/smoke/work/H48/ntl_lora_v14h48_42_oof.npz"
+ ]
+}

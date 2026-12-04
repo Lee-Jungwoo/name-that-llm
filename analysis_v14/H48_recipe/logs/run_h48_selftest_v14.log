@@ -1,0 +1,50 @@
+===== expq q20261203-201054-9e45 시작 2026-12-03 20:10:56 =====
+### 2026-12-03 20:10:56 H48 selftest 시작 (commit f25ec59)
+### 2026-12-03 20:10:56 p0_eval.py --selftest -> analysis_v14/H48_recipe/logs/p0_eval_selftest.log
+  R6 V11: {'ba': 0.587, 'pair_acc': 0.5917, 'sk': 0.6296, 'fix': None, 'brk': None} | H14 s2_ref {'ba': 0.587, 'pair_acc': 0.5917, 'sk': 0.6296, 'fix': None, 'brk': None} -> 같음
+  R6 S43: {'ba': 0.5759, 'pair_acc': 0.5875, 'sk': 0.6185, 'fix': 4, 'brk': 10} | H14 s2_ref {'ba': 0.5759, 'pair_acc': 0.5875, 'sk': 0.6185, 'fix': 4, 'brk': 10} -> 같음
+  R6 S44: {'ba': 0.5704, 'pair_acc': 0.5833, 'sk': 0.6222, 'fix': 4, 'brk': 8} | H14 s2_ref {'ba': 0.5704, 'pair_acc': 0.5833, 'sk': 0.6222, 'fix': 4, 'brk': 8} -> 같음
+  R5 H48_s = C0_s = V11: 모든 Δ 0 True, 고침 = 망침 = 0 [(0, 0), (0, 0)], P0 거짓 True -> 맞음
+  R5b C0 = V11, H48_42 = S43, H48_43 = S44: 고침/망침 vs C0 [(4, 10), (4, 8)] (기대 R6 [(4, 10), (4, 8)]), Δ 단독 BA 평균 = R6 차 -> 맞음
+  selftest 통과 (R5 True, R5b True, R6 True)
+### 2026-12-03 20:11:15 h48_eval.py --selftest -> analysis_v14/H48_recipe/logs/h48_eval_selftest.log
+== 4. 재현 점검 R1 (V11, 허용 ±0.0005) / R2 (LoRA 자리 = S43·S44: SK Δ, h4_eval.log, 허용 ±0.0002)
+  R1 V11 M1: 0.6342 (기대 0.6342) 맞음
+  R1 V11 M2: 0.6420 (기대 0.642) 맞음
+  R1 V11 SK: 0.6446 (기대 0.6446) 맞음
+  R2 SK Δ(S43 − V11): -0.0015 (기대 -0.0015) 맞음
+  R2 SK Δ(S44 − V11): -0.0044 (기대 -0.0044) 맞음
+  R1 -> 맞음 | R2 -> 맞음
+  R4 V11 게이트 뒤 v12 pair_table 8쌍 합 418, 전체 오답 966 (기대 418, 966) -> 맞음
+  재현 점검: R1 맞음, R2 맞음, R4 맞음 (R3은 sim_h48.log)
+  R5 selftest: S43·S44가 없는 모든 Δ(H48_42 − C0_42·H48_42 − V11·C0_42 − V11·H48_43 − C0_42·H48_43 − V11·H48_42 − H48_43; 점 추정·fold별·bootstrap 구간), 쌍 표, 라벨 recall이 정확히 0 / 같음 -> 맞음
+### 2026-12-03 20:11:26 sim_h48.py --selftest -> analysis_v14/H48_recipe/logs/sim_h48_selftest.log
+  selftest: C0_42 = H48_42 = H48_43 = V11 LoRA 로짓 사본 (모든 Δ가 정확히 0이어야 함)
+== 3b. 재현 점검 R3: BASE(V11)의 (시나리오, seed)별 BA vs /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H3/sim_runs.csv ba_BASE [1.6분]
+  (scen, seed) 302개 (기대 302) | 최대 절대 차이 0 | v12-H3에 없는 표본 0개 (기준 ≤ 1e-9) -> R3 맞음
+  재현 점검: R3 맞음 (BASE = /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v12/H3/sim_runs.csv ba_BASE, 위 3b), 추가 점검 게이트·H6 맞음
+  selftest: 모든 (시나리오, seed)의 Δ(H48_42 − V11, H48_42 − C0_42, C0_42 − V11, H48_43 − V11, H48_42 − H48_43), 바뀐 지문 ['chg_C0_42', 'chg_H48_42', 'chg_H48_42__C0_42', 'chg_H48_42__H48_43', 'chg_H48_43', 'd_C0_42', 'd_H48_42__C0_42', 'd_H48_42__H48_43', 'd_H48_43', 'd_eff'], Δ̄ bootstrap이 정확히 0 -> 맞음
+### H48 eval 끝 (selftest, 2026-12-03 20:13:10)
+	Command being timed: "bash -c bash analysis_v14/H48_recipe/run_h48.sh selftest"
+	User time (seconds): 160.29
+	System time (seconds): 9.31
+	Percent of CPU this job got: 127%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:13.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 451524
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 22
+	Minor (reclaiming a frame) page faults: 2231107
+	Voluntary context switches: 124
+	Involuntary context switches: 16075
+	Swaps: 0
+	File system inputs: 8984
+	File system outputs: 14792
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
