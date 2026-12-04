@@ -20,6 +20,10 @@ v14에서는 가설 폴더마다 평가 스크립트를 따로 썼습니다(평�
 .venv/bin/python -I -W ignore tools/eval/ntl_eval.py --cand 이름=경로.npz:키 --mode replace --slot deb
 # 도구 점검: v13-H1 값이 그대로 나오는지 (SK 0.6479, 고침 30 / 망침 21, 구간 −0.0022 ~ +0.0089)
 .venv/bin/python -I -W ignore tools/eval/ntl_eval.py --selftest
+# 게이트 뒤 X 슬롯 재분배만 (v14-H22·H51 방식. 기대: SK Δ +0.0059, 고침 37 / 망침 21)
+.venv/bin/python -I -W ignore tools/eval/ntl_eval.py --xslot H22avg=out/v14/H22/s_avg/xenc_scores_avg.parquet
+# 한 자리 교체 + 게이트 뒤 X 슬롯 (묶음 후보를 합쳐 잴 때)
+.venv/bin/python -I -W ignore tools/eval/ntl_eval.py --cand 이름=경로.npz:키 --mode replace --slot lora --xslot H22avg=out/v14/H22/s_avg/xenc_scores_avg.parquet
 ```
 
 | 인자 | 뜻 |
@@ -29,6 +33,8 @@ v14에서는 가설 폴더마다 평가 스크립트를 따로 썼습니다(평�
 | `--w`, `--take` | add: 후보 몫(쉼표로 여럿)과 그 몫을 떼어 올 자리 |
 | `--slot` | replace: 바꿀 자리 (lora, deb, ng) |
 | `--gate-feat base` / `cand` | add: 회사 게이트의 입력에 후보를 넣을지. 기본 base(v13-H1과 같음) |
+| `--xslot 이름=점수표.parquet[:열]` | 후보 구성의 게이트 뒤에 X 슬롯 재분배(v14-H22 방식, β 0.5, nested T)를 더함. `--cand` 없이 주면 기준 + X 슬롯만. 식은 `analysis_v14/H22_pair_xenc/h22lib.py`를 불러 씀 |
+| `--xslot-missing avail` / `strict` / `error` | 짝 점수 표에 없는 짝 상대: 있는 것만 평균(기본) / 모두 있는 슬롯만 / 멈춤 |
 | `--no-path`, `--R` | 작은 묶음 경로를 빼기, 시나리오별 반복 수(기본 20) |
 | `--allow-mismatch` | 재현 점검이 어긋나도 계속. 사용자 PC처럼 다른 기계에서 그 기계의 기준 값으로 paired 비교할 때 |
 
@@ -48,6 +54,9 @@ v14에서는 가설 폴더마다 평가 스크립트를 따로 썼습니다(평�
 5. **판정 입력** 줄. 판정은 S1이 합니다. 끝 줄은 `### NTL_EVAL 끝`, 실패하면 `### NTL_EVAL 실패`.
 
 ### 알아 둘 것
+- **`--xslot`의 짝 점수 표는 V11의 게이트 뒤 G에서 필요한 순서쌍만 담고 있습니다.** 교체·추가와 함께 쓰면 X 슬롯이 달라져 표에 없는 짝이 생깁니다
+  (H12 LoRA 교체에서 544개 중 92개). 그때 값은 근사이고 출력에 "※ 표에 없는 짝" 줄이 붙습니다. 정확한 값은 교차 인코더 순전파가 필요합니다.
+  X 슬롯과 온도 T는 그 구성의 게이트 뒤 G로 다시 정합니다. 작은 묶음 경로에서는 표본마다 그 표본의 묶음에서 짝 상대를 다시 정합니다(m1은 X 슬롯 없음).
 - 기준은 v11 OOF입니다(v15는 test 추론만 달라 OOF가 같음). 기준 구성이 바뀌면 `Base`의 입력 경로와 `REF` 값을 고치고 `--selftest` 기대값도 새로 잡습니다.
 - **작은 묶음 경로는 아직 LB로 교정되지 않았습니다.** v13-H1은 이 경로가 +0.0043 [+0.0010, +0.0080]인데 LB는 −0.005(예상 SD 0.0034의 −1.5배, 띠 안)였습니다.
   경로 Δ > 0은 LB 제출의 필요 조건으로만 쓰고, LB 이득의 예측값으로 읽지 않습니다. 구간은 프롬프트 표본 잡음만 담습니다.

@@ -18,6 +18,10 @@ analysis_v11/H6_gamma_nc/sim_h6.py(시나리오 표본, G2 γ(n_c) 중심화)와
   .venv/bin/python -I -W ignore tools/eval/ntl_eval.py --cand h12=out/v14/H12/H12/oof.npz:oof --mode replace --slot lora
   # 도구 자체 점검 (v13-H1 값 재현: SK 0.6479, 고침 30 / 망침 21)
   .venv/bin/python -I -W ignore tools/eval/ntl_eval.py --selftest
+  # 게이트 뒤 X 슬롯 재분배만 (v14-H22·H51 방식, 짝 점수 표) / 교체와 함께
+  .venv/bin/python -I -W ignore tools/eval/ntl_eval.py --xslot h22avg=out/v14/H22/s_avg/xenc_scores_avg.parquet
+  .venv/bin/python -I -W ignore tools/eval/ntl_eval.py --cand h12=out/v14/H12/H12/ntl_lora_v14h12_oof.npz --mode replace --slot lora \
+      --xslot h22avg=out/v14/H22/s_avg/xenc_scores_avg.parquet
 
 후보 npz: 로짓 배열 (2699, 18). `ids`가 있으면 기준 순서로 맞춥니다. 일부 fold만 있는 P0는 그 행만 넣거나(ids 부분집합)
   없는 행을 NaN으로 두면 됩니다. 그때는 그 fold 행에서만 Δ를 재고, 게이트 학습에는 fold 밖 행의 기준 로짓을 씁니다(근사, 출력에 표시).
@@ -177,15 +181,82 @@ def load_cand(spec, base):
     return name, full, have, fs, f"{path}:{key}"
 
 
-def small_bundle_path(base, G_a, G_b, rows_ok, R):
-    """작은 묶음 경로: 프롬프트당 3·2·1개 표본(sim_h6.py의 m3·m2·m1, 같은 난수 규칙) → 묶음 G2 중심화 → (200행 이상이면) Sinkhorn.
-    기준 G_a와 후보 G_b의 BA 차이를 시나리오마다 R번 평균. 구간은 프롬프트 가중치 bootstrap(행 표본·묶음·Sinkhorn은 그대로)."""
+def train_text(base):
+    """기준 순서(base.ids)의 train 지문."""
     import pandas as pd
+    csv = next(p for p in (ROOT / "data/train.csv", ROOT / "data/name-that-llm/train.csv") if p.exists())
+    return pd.read_csv(csv).set_index("id").loc[base.ids].reset_index().text.astype(str).values
+
+
+class XSlot:
+    """게이트 뒤 X 슬롯 재분배 (v14-H22·H51 방식). 식은 analysis_v14/H22_pair_xenc/h22lib.py의 함수를 그대로 부릅니다.
+
+    게이트 뒤 G의 1·2순위가 목표 쌍(4쌍)이고 같은 묶음에 짝 상대가 있는 슬롯(X)에서, 짝 점수 표의 c(i, j) 평균 z로
+    쌍 안 log-odds만 d′ = (1 − β)·d + β·z / T_{p,k}로 바꿉니다(쌍 질량 보존, β 0.5). T_{p,k}는 그 구성의 OOF 전체 묶음에서 fold 밖으로 고릅니다.
+    짝 점수 표는 V11의 G에서 필요한 순서쌍만 담고 있습니다. G가 바뀌면(교체·추가와 함께 쓸 때) 표에 없는 짝이 생깁니다.
+      missing="avail" : 점수가 있는 짝 상대만 평균, 하나도 없는 슬롯은 건드리지 않음 (기본, 근사)
+      missing="strict": 짝 상대의 점수가 모두 있는 슬롯만 재분배
+      missing="error" : 하나라도 없으면 멈춤 (h22lib와 같은 동작)"""
+
+    def __init__(self, base, spec, missing="avail"):
+        sys.path.insert(0, str(ROOT / "analysis_v14/H22_pair_xenc"))
+        sys.path.insert(0, str(ROOT / "analysis_v11/H1_assign"))
+        import h22lib
+        from common import fast_clusters
+        self.h, self.base, self.missing = h22lib, base, missing
+        self.name, _, rest = spec.partition("=")
+        path, _, col = rest.partition(":")
+        self.src = f"{path}:{col or 's'}"
+        self.xs = h22lib.XScores.read(ROOT / path if not Path(path).is_absolute() else path, col or "s", self.name)
+        assert not self.xs.missing_rev, "짝 점수 표에 반대 순서가 없는 순서쌍이 있습니다"
+        self.cl18 = fast_clusters(train_text(base).tolist(), CLUSTER_DISTANCE)
+
+    def struct(self, Gs, cl, src):
+        """h22lib.partner_struct 뒤에 표에 없는 짝을 missing 규칙으로 걸러 냅니다. 돌려주는 값: 구조, 통계."""
+        st, _ = self.h.partner_struct(Gs, cl, src)
+        out = {}
+        stat = dict(x=0, used=0, part=0, none=0, need=0, got=0)
+        for n, (slots, srcs, ps) in st.items():
+            cp, ks, kr, kp = self.xs.c[n], [], [], []
+            for sl, si, js in zip(slots, srcs, ps):
+                have = [sj for sj in js if (si, sj) in cp]
+                stat["x"] += 1
+                stat["need"] += len(js)
+                stat["got"] += len(have)
+                if len(have) < len(js):
+                    if self.missing == "error":
+                        raise KeyError(f"짝 점수 표에 없는 순서쌍: {n} ({si}, {[j for j in js if j not in have][0]})")
+                    stat["none" if not have else "part"] += 1
+                    if not have or self.missing == "strict":
+                        continue
+                ks.append(sl)
+                kr.append(si)
+                kp.append(have)
+            stat["used"] += len(ks)
+            out[n] = (np.array(ks, dtype=int), np.array(kr, dtype=int), kp)
+        return out, stat
+
+    def fit(self, G):
+        """OOF 전체(슬롯 = 원본 행, 묶음 = train 전체 fast_clusters)에서 nested T_{p,k}와 재분배한 G′."""
+        base = self.base
+        st, stat = self.struct(G, self.cl18, np.arange(base.n))
+        zx = self.h.zvals(st, self.xs)
+        TN, _ = self.h.nested_T(zx, base.fold, base.y)
+        return TN, self.h.redistribute_slots(G, zx, TN, self.h.BETA, base.fold), stat, {n: len(v[0]) for n, v in st.items()}
+
+    def apply(self, Gs, cl, src, TN):
+        """표본 하나(슬롯 점수 Gs = G[src], 표본 묶음 cl)에 재분배. T는 fit에서 정한 nested T."""
+        st, stat = self.struct(Gs, cl, src)
+        return self.h.redistribute_slots(Gs, self.h.zvals(st, self.xs), TN, self.h.BETA, self.base.fold[src]), stat
+
+
+def small_bundle_path(base, G_a, G_b, rows_ok, R, post_b=None):
+    """작은 묶음 경로: 프롬프트당 3·2·1개 표본(sim_h6.py의 m3·m2·m1, 같은 난수 규칙) → 묶음 G2 중심화 → (200행 이상이면) Sinkhorn.
+    기준 G_a와 후보 G_b의 BA 차이를 시나리오마다 R번 평균. 구간은 프롬프트 가중치 bootstrap(행 표본·묶음·Sinkhorn은 그대로).
+    post_b(Gs, cl, rows): 후보 쪽 슬롯 점수에 표본마다 먼저 적용할 변환(X 슬롯 재분배). 그때 G_b는 재분배 전 게이트 뒤 값입니다."""
     sys.path.insert(0, str(ROOT / "analysis_v11/H1_assign"))
     from common import fast_clusters  # noqa: E402  (노트북 topic_clusters와 같은 분할을 내는 빠른 판)
-    csv = next(p for p in (ROOT / "data/train.csv", ROOT / "data/name-that-llm/train.csv") if p.exists())
-    train = pd.read_csv(csv).set_index("id").loc[base.ids].reset_index()
-    text, y = train.text.astype(str).values, base.y
+    text, y = train_text(base), base.y
     p_rows = {p: np.where((base.pid == p) & rows_ok)[0] for p in base.prompts}
     p_rows = {p: r for p, r in p_rows.items() if len(r)}
     out, store = {}, []
@@ -196,8 +267,9 @@ def small_bundle_path(base, G_a, G_b, rows_ok, R):
             rows = np.sort(np.concatenate([rng.choice(r, min(m, len(r)), replace=False) for r in p_rows.values()]))
             cl = fast_clusters(text[rows].tolist(), CLUSTER_DISTANCE) if m > 1 else np.arange(len(rows))
             preds = []
-            for G in (G_a, G_b):
-                lp = center_g2(G[rows], cl)
+            for gi, G in enumerate((G_a, G_b)):
+                Gs = post_b(G[rows], cl, rows) if gi == 1 and post_b is not None else G[rows]
+                lp = center_g2(Gs, cl)
                 if len(rows) >= SK_MIN_ROWS:
                     lp = sinkhorn_balance(lp, **SK)
                 preds.append(lp.argmax(1))
@@ -237,6 +309,10 @@ def main(argv=None):
     ap.add_argument("--take", choices=("lora", "deb", "ng"), default="lora", help="add: 몫을 떼어 올 자리")
     ap.add_argument("--gate-feat", choices=("base", "cand"), default="base",
                     help="add: 게이트 특화 LR 입력에 후보를 넣을지 (기본 base = v13-H1과 같음). replace는 항상 바꾼 분기가 들어감")
+    ap.add_argument("--xslot", help="이름=짝 점수 표 parquet[:열]. 후보 구성의 게이트 뒤에 X 슬롯 재분배(v14-H22 방식)를 더함. "
+                                    "--cand 없이 주면 기준 + X 슬롯만")
+    ap.add_argument("--xslot-missing", choices=("avail", "strict", "error"), default="avail",
+                    help="짝 점수 표에 없는 짝 상대: avail = 있는 것만 평균(기본), strict = 모두 있는 슬롯만, error = 멈춤")
     ap.add_argument("--no-path", action="store_true", help="작은 묶음 경로를 계산하지 않음")
     ap.add_argument("--R", type=int, default=20, help="작은 묶음 경로 시나리오별 반복 수")
     ap.add_argument("--allow-mismatch", action="store_true", help="재현 점검이 어긋나도 계속 (다른 기계의 paired 비교)")
@@ -263,30 +339,50 @@ def main(argv=None):
         return 3
     if not ok:
         log("  ※ 재현이 어긋났지만 --allow-mismatch라 이 기계의 기준 값으로 paired 비교합니다. 판정 보고에 이 줄을 함께 적으세요.")
-    if not a.cand:
+    if not a.cand and not a.xslot:
         log(f"### NTL_EVAL 끝 (재현 점검만) [{time.time() - T0:.0f}초]")
         return 0
+    X = XSlot(B, a.xslot, a.xslot_missing) if a.xslot else None
 
-    name, cand, have, cfolds, src = load_cand(a.cand, B)
-    rows = np.where(have)[0]
-    partial = len(cfolds) < 5
-    tc = B.best_t(cand, rows)
-    Lc = np.where(have[:, None], lsm(np.nan_to_num(cand), tc), 0.0)
-    pc = np.nan_to_num(cand, nan=-np.inf).argmax(1)
-    log(f"\n== 2. 후보 '{name}' ({src}) | 행 {len(rows)} / {B.n}, fold {cfolds}" + (" ← 일부 fold만: Δ는 그 행에서만, 게이트 학습은 fold 밖 기준 로짓(근사)" if partial else ""))
-    log(f"  단독 BA {wba(y[rows], pc[rows]):.4f} (온도 {tc}) | fold별 " + " / ".join(f"{wba(y[b], pc[b]):.4f}" for k, (_, b) in enumerate(B.folds) if k in cfolds))
-    for k in GATE_ORDER:
-        pk = B.raw[k].argmax(1)
-        log(f"  vs {k:4s}: 1순위 다름 {(pk[rows] != pc[rows]).mean():.4f} | 둘 다 틀림 {((pk[rows] != y[rows]) & (pc[rows] != y[rows])).mean():.4f} | {k} 단독 BA(같은 행) {wba(y[rows], pk[rows]):.4f}")
-    wrong = (r0["sk"] != y) & have
-    nfix = int((pc[wrong] == y[wrong]).sum())
-    log(f"  기준 SK 오답 {int(wrong.sum())}개 중 후보 단독이 맞힌 수 {nfix} (±{math.sqrt(max(nfix, 1)):.0f}, 개수 기준은 이 안의 차이면 미결)")
+    def with_xslot(r, lab):
+        """구성 r의 게이트 뒤에 X 슬롯 재분배를 더합니다(블렌드는 그대로). 재분배 전 G는 gate_lp_pre에 남깁니다(작은 묶음 경로용)."""
+        if X is None:
+            return r, lab
+        TN, G2, st, nx = X.fit(r["gate_lp"])
+        r = dict(r, gate=G2.argmax(1), sk=sinkhorn_balance(G2, **SK).argmax(1), gate_lp=G2, gate_lp_pre=r["gate_lp"], xslot_T=TN)
+        log(f"  [X 슬롯 '{X.name}' ({X.src}), 없는 짝 규칙 {X.missing}] 재분배한 슬롯 {st['used']} / X {st['x']} ("
+            + ", ".join(f"{k} {v}" for k, v in nx.items()) + f") | 필요한 순서쌍 {st['need']}개 중 표에 있는 것 {st['got']}개"
+            + f" | 짝 상대 일부만 있는 슬롯 {st['part']}, 하나도 없는 슬롯 {st['none']}"
+            + ("" if st["got"] == st["need"] else "  ※ 표에 없는 짝이 있어 근사입니다(정확한 값은 교차 인코더 순전파 필요)"))
+        log("    T_(p,k) nested: " + ", ".join(f"{k} {v}" for k, v in TN.items()))
+        return r, lab + f" + X 슬롯 {X.name}"
+
+    if not a.cand:
+        name, have, cfolds, partial, rows = X.name, np.ones(B.n, bool), [0, 1, 2, 3, 4], False, np.arange(B.n)
+        log(f"\n== 2. 후보 없음: 기준 구성의 게이트 뒤에 X 슬롯 재분배만 더합니다")
+    else:
+        name, cand, have, cfolds, src = load_cand(a.cand, B)
+        rows = np.where(have)[0]
+        partial = len(cfolds) < 5
+        tc = B.best_t(cand, rows)
+        Lc = np.where(have[:, None], lsm(np.nan_to_num(cand), tc), 0.0)
+        pc = np.nan_to_num(cand, nan=-np.inf).argmax(1)
+        log(f"\n== 2. 후보 '{name}' ({src}) | 행 {len(rows)} / {B.n}, fold {cfolds}" + (" ← 일부 fold만: Δ는 그 행에서만, 게이트 학습은 fold 밖 기준 로짓(근사)" if partial else ""))
+        log(f"  단독 BA {wba(y[rows], pc[rows]):.4f} (온도 {tc}) | fold별 " + " / ".join(f"{wba(y[b], pc[b]):.4f}" for k, (_, b) in enumerate(B.folds) if k in cfolds))
+        for k in GATE_ORDER:
+            pk = B.raw[k].argmax(1)
+            log(f"  vs {k:4s}: 1순위 다름 {(pk[rows] != pc[rows]).mean():.4f} | 둘 다 틀림 {((pk[rows] != y[rows]) & (pc[rows] != y[rows])).mean():.4f} | {k} 단독 BA(같은 행) {wba(y[rows], pk[rows]):.4f}")
+        wrong = (r0["sk"] != y) & have
+        nfix = int((pc[wrong] == y[wrong]).sum())
+        log(f"  기준 SK 오답 {int(wrong.sum())}개 중 후보 단독이 맞힌 수 {nfix} (±{math.sqrt(max(nfix, 1)):.0f}, 개수 기준은 이 안의 차이면 미결)")
 
     def config(w):
         Lx = dict(L)
+        if not a.cand:
+            return with_xslot(dict(r0), "기준")
         if a.mode == "replace":
             Lx[a.slot] = np.where(have[:, None], Lc, L[a.slot])
-            return B.run(Lx, FIXED), f"교체 {a.slot} ← {name}"
+            return with_xslot(B.run(Lx, FIXED), f"교체 {a.slot} ← {name}")
         Lx["cand"] = Lc
         wt = dict(FIXED)
         wt[a.take] = round(wt[a.take] - w, 4)
@@ -295,9 +391,9 @@ def main(argv=None):
         if partial:  # 후보가 없는 행은 기준 블렌드 그대로
             Lx["cand"] = np.where(have[:, None], Lc, L[a.take])
         gn = GATE_ORDER + ("cand",) if a.gate_feat == "cand" else GATE_ORDER
-        return B.run(Lx, wt, gn), f"추가 {name} w {w} ({a.take} {FIXED[a.take]} → {wt[a.take]}, 게이트 입력 {a.gate_feat})"
+        return with_xslot(B.run(Lx, wt, gn), f"추가 {name} w {w} ({a.take} {FIXED[a.take]} → {wt[a.take]}, 게이트 입력 {a.gate_feat})")
 
-    ws = [float(x) for x in a.w.split(",")] if a.mode == "add" else [None]
+    ws = [float(x) for x in a.w.split(",")] if a.cand and a.mode == "add" else [None]
     res, judge = {}, None
     log(f"\n== 3. 블렌드에 넣었을 때 (Δ = 후보 구성 − 기준, 프롬프트 150개 paired bootstrap 1,000회" + (f", fold {cfolds} 행만" if partial else "") + ")")
     ev = rows if partial else None
@@ -319,7 +415,7 @@ def main(argv=None):
             f"(가릴 수 있는 최소 이득 {2.49 * sd_oof:+.4f}) | LB 차이의 예상 SD {sd_lb:.4f} (Public {N_PUB}행 추정, 채택 띠 ≥ {2 * sd_lb:+.4f})")
         if judge is None or d > judge[1]:
             judge = (lab, d, lo, hi, p, fix, brk, f, sd_lb, r)
-    if a.mode == "add" and len(ws) > 1 and not partial:
+    if a.cand and a.mode == "add" and len(ws) > 1 and not partial:
         cands = [(0.0, r0)] + [(w, res[w]) for w in ws]
         nested, picks = r0["sk"].copy(), []
         for tr, te in B.folds:
@@ -335,8 +431,19 @@ def main(argv=None):
     lab, d, lo, hi, p, fix, brk, f, sd_lb, rbest = judge
     path_txt = "계산 안 함"
     if not a.no_path and rbest is not None:
-        log(f"\n== 4. 작은 묶음 경로 (프롬프트당 3·2·1개, 게이트 뒤 → G2 중심화 → Sinkhorn, 시나리오별 R = {a.R}) [{time.time() - T0:.0f}초]")
-        per, mean, plo, phi, pp = small_bundle_path(B, r0["gate_lp"], rbest["gate_lp"], have, a.R)
+        log(f"\n== 4. 작은 묶음 경로 (프롬프트당 3·2·1개, 게이트 뒤 → " + ("표본 묶음에서 X 슬롯 재분배 → " if X is not None else "")
+            + f"G2 중심화 → Sinkhorn, 시나리오별 R = {a.R}) [{time.time() - T0:.0f}초]")
+        post, pstat = None, dict(x=0, used=0, need=0, got=0)
+        if X is not None:  # 표본마다 그 표본의 묶음에서 짝 상대를 다시 정합니다(sim_h22.py와 같은 순서). T는 OOF 전체에서 정한 nested T
+            def post(Gs, cl, rws):
+                out, st = X.apply(Gs, cl, rws, rbest["xslot_T"])
+                for k in pstat:
+                    pstat[k] += st[k]
+                return out
+        per, mean, plo, phi, pp = small_bundle_path(B, r0["gate_lp"], rbest.get("gate_lp_pre", rbest["gate_lp"]), have, a.R, post)
+        if X is not None:
+            log(f"  X 슬롯(표본 {3 * a.R}개 합): 재분배한 슬롯 {pstat['used']} / X {pstat['x']} | 필요한 순서쌍 {pstat['need']}개 중 표에 있는 것 {pstat['got']}개"
+                + " | m1은 지문마다 한 묶음이라 X 슬롯이 없습니다")
         for s, (dm, fx, bk, n) in per.items():
             log(f"  {s}: 평균 Δ {dm:+.4f} | 반복 평균 고침 {fx:.1f} / 망침 {bk:.1f} | 표본 {n}행")
         log(f"  작은 묶음 경로 Δ (세 시나리오 평균) {mean:+.4f} [{plo:+.4f}, {phi:+.4f}] P(Δ>0) {pp:.3f}")
