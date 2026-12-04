@@ -1,0 +1,71 @@
+== R4 평균 표 (점수 표 3장의 행별 단순 평균, design.md 6장)
+  짝 점수 표: out/v14/H22/s42/xenc_scores_s42.parquet (14,344행)
+  짝 점수 표: out/v14/H22/s142/xenc_scores_s142.parquet (14,344행)
+  짝 점수 표: out/v15/R4/s242/xenc_scores_s242.parquet (14,344행)
+    s       표 1 − 표 2: |차이| 최대 3.87589, 평균 0.533257, 상관 0.964927 | 부호 같은 비율 0.9115
+    s       표 1 − 표 3: |차이| 최대 3.45199, 평균 0.543598, 상관 0.970354 | 부호 같은 비율 0.9128
+    s       표 2 − 표 3: |차이| 최대 3.60372, 평균 0.548627, 상관 0.969666 | 부호 같은 비율 0.9085
+    s_s1h   표 1 − 표 2: |차이| 최대 0, 평균 0, 상관 1.000000 | 부호 같은 비율 1.0000
+    s_s1h   표 1 − 표 3: |차이| 최대 0, 평균 0, 상관 1.000000 | 부호 같은 비율 1.0000
+    s_s1h   표 2 − 표 3: |차이| 최대 0, 평균 0, 상관 1.000000 | 부호 같은 비율 1.0000
+    s_gem   표 1 − 표 2: |차이| 최대 2.8304, 평균 0.429147, 상관 0.975386 | 부호 같은 비율 0.9275
+    s_gem   표 1 − 표 3: |차이| 최대 3.05225, 평균 0.484982, 상관 0.978595 | 부호 같은 비율 0.9242
+    s_gem   표 2 − 표 3: |차이| 최대 2.84134, 평균 0.506114, 상관 0.975289 | 부호 같은 비율 0.9192
+    s_glm   표 1 − 표 2: |차이| 최대 1.08549, 평균 0.19226, 상관 0.952214 | 부호 같은 비율 0.9086
+    s_glm   표 1 − 표 3: |차이| 최대 1.07977, 평균 0.191154, 상관 0.953673 | 부호 같은 비율 0.9140
+    s_glm   표 2 − 표 3: |차이| 최대 1.02357, 평균 0.176666, 상관 0.960479 | 부호 같은 비율 0.9168
+    s_fg53  표 1 − 표 2: |차이| 최대 4.03457, 평균 0.56908, 상관 0.920260 | 부호 같은 비율 0.8791
+    s_fg53  표 1 − 표 3: |차이| 최대 4.686, 평균 0.565957, 상관 0.921401 | 부호 같은 비율 0.8832
+    s_fg53  표 2 − 표 3: |차이| 최대 3.7317, 평균 0.53763, 상관 0.925070 | 부호 같은 비율 0.8837
+    s_fgfl  표 1 − 표 2: |차이| 최대 4.06812, 평균 0.598822, 상관 0.916887 | 부호 같은 비율 0.8740
+    s_fgfl  표 1 − 표 3: |차이| 최대 4.62273, 평균 0.583032, 상관 0.921919 | 부호 같은 비율 0.8784
+    s_fgfl  표 2 − 표 3: |차이| 최대 3.84908, 평균 0.558437, 상관 0.923550 | 부호 같은 비율 0.8804
+  평균한 열: ['s', 's_s1h', 's_gem', 's_glm', 's_fg53', 's_fgfl'] | 그대로 둔 열(모든 표에서 같음 확인): ['i', 'j', 'pair', 'id_i', 'id_j', 'needed', 'true_pair'] | 표 3장
+  점검: c_avg(i, j) − 시드별 c의 평균 최대 절대 차이 3.97e-07 (float32 반올림 정도면 맞음), 대칭 순서쌍 14,344개
+  저장: out/v15/R4/s_avg3/xenc_scores_avg3.parquet (14,344행, needed 13,398, 진짜 짝 1,196, 열 ['i', 'j', 'id_i', 'id_j', 'pair', 's', 's_s1h', 'needed', 'true_pair', 's_gem', 's_glm', 's_fg53', 's_fgfl'])
+  검증 짝 표: out/v14/H22/s42/val_scores_s42.parquet (1,223행)
+  검증 짝 표: out/v14/H22/s142/val_scores_s142.parquet (1,223행)
+  검증 짝 표: out/v15/R4/s242/val_scores_s242.parquet (1,223행)
+    s_ab    표 1 − 표 2: |차이| 최대 4.06636, 평균 0.498032, 상관 0.933886 | 부호 같은 비율 0.9174
+    s_ab    표 1 − 표 3: |차이| 최대 3.35142, 평균 0.477465, 상관 0.943216 | 부호 같은 비율 0.9256
+    s_ab    표 2 − 표 3: |차이| 최대 2.54685, 평균 0.453546, 상관 0.947427 | 부호 같은 비율 0.9231
+    s_ba    표 1 − 표 2: |차이| 최대 4.59457, 평균 0.498029, 상관 0.935133 | 부호 같은 비율 0.9240
+    s_ba    표 1 − 표 3: |차이| 최대 4.35514, 평균 0.47414, 상관 0.941968 | 부호 같은 비율 0.9256
+    s_ba    표 2 − 표 3: |차이| 최대 2.4032, 평균 0.445568, 상관 0.950794 | 부호 같은 비율 0.9313
+    s1h_ab  표 1 − 표 2: |차이| 최대 0, 평균 0, 상관 1.000000 | 부호 같은 비율 1.0000
+    s1h_ab  표 1 − 표 3: |차이| 최대 0, 평균 0, 상관 1.000000 | 부호 같은 비율 1.0000
+    s1h_ab  표 2 − 표 3: |차이| 최대 0, 평균 0, 상관 1.000000 | 부호 같은 비율 1.0000
+    s1h_ba  표 1 − 표 2: |차이| 최대 0, 평균 0, 상관 1.000000 | 부호 같은 비율 1.0000
+    s1h_ba  표 1 − 표 3: |차이| 최대 0, 평균 0, 상관 1.000000 | 부호 같은 비율 1.0000
+    s1h_ba  표 2 − 표 3: |차이| 최대 0, 평균 0, 상관 1.000000 | 부호 같은 비율 1.0000
+  평균한 열: ['s_ab', 's_ba', 's1h_ab', 's1h_ba'] | 그대로 둔 열(모든 표에서 같음 확인): ['pair', 'prompt_canon'] | 표 3장
+    검증 짝 대칭화 정확도 val_scores_s42.parquet: all 0.7711 | gem 0.7901, glm 0.5960, fg53 0.8340, fgfl 0.8571
+    검증 짝 대칭화 정확도 val_scores_s142.parquet: all 0.7817 | gem 0.7963, glm 0.6195, fg53 0.8378, fgfl 0.8659
+    검증 짝 대칭화 정확도 val_scores_s242.parquet: all 0.7915 | gem 0.8148, glm 0.6128, fg53 0.8533, fgfl 0.8776
+    검증 짝 대칭화 정확도 평균: all 0.7776 | gem 0.7994, glm 0.5960, fg53 0.8417, fgfl 0.8659
+  저장: out/v15/R4/s_avg3/val_scores_avg3.parquet (1,223행)
+
+### R4 평균 표 끝 [0.5초]
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v15/R4_xenc_seed3/avg3.py --tables out/v14/H22/s42/xenc_scores_s42.parquet out/v14/H22/s142/xenc_scores_s142.parquet out/v15/R4/s242/xenc_scores_s242.parquet --out out/v15/R4/s_avg3/xenc_scores_avg3.parquet --val_tables out/v14/H22/s42/val_scores_s42.parquet out/v14/H22/s142/val_scores_s142.parquet out/v15/R4/s242/val_scores_s242.parquet --val_out out/v15/R4/s_avg3/val_scores_avg3.parquet"
+	User time (seconds): 1.02
+	System time (seconds): 0.08
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 183072
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 20430
+	Voluntary context switches: 82
+	Involuntary context switches: 16
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

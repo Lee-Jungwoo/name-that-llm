@@ -1,0 +1,51 @@
+### 2026-12-05 06:41:37 R4b 평가 시작 (33fc876, pid 510693)
+3606383a20e9e607f51993439bd883c0  tools/eval/ntl_eval.py
+c9a58e61ed3534a285129e9fe6914873  analysis_v14/H22_pair_xenc/h22lib.py
+9ff4233d2d8557ab1859c991470350e7  out/v14/H22/s42/xenc_scores_s42.parquet
+36ac3970df8262bdaf67af427e815c95  out/v14/H22/s142/xenc_scores_s142.parquet
+d89e081cf349c71d62f5e9eda89862b2  out/v15/R4/s242/xenc_scores_s242.parquet
+25a3598f6656eebb0b7bcb028dcd765a  out/v15/R4/s342/xenc_scores_s342.parquet
+### 2026-12-05 06:41:37 시작: .venv/bin/python -I -W ignore analysis_v15/R4_xenc_seed3/avg3.py --tables out/v14/H22/s42/xenc_scores_s42.parquet out/v14/H22/s142/xenc_scores_s142.parquet out/v15/R4/s242/xenc_scores_s242.parquet out/v15/R4/s342/xenc_scores_s342.parquet --out out/v15/R4/s_avg4/xenc_scores_avg4.parquet --val_tables out/v14/H22/s42/val_scores_s42.parquet out/v14/H22/s142/val_scores_s142.parquet out/v15/R4/s242/val_scores_s242.parquet out/v15/R4/s342/val_scores_s342.parquet --val_out out/v15/R4/s_avg4/val_scores_avg4.parquet -> analysis_v15/R4_xenc_seed3/logs/avg4.log
+### 2026-12-05 06:41:38 끝: analysis_v15/R4_xenc_seed3/logs/avg4.log (Maximum resident set size (kbytes): 185788)
+856cf7930cfd4d234c1c37ec57da71ce  out/v15/R4/s_avg4/xenc_scores_avg4.parquet
+### 2026-12-05 06:41:38 시작: .venv/bin/python -I -W ignore tools/eval/ntl_eval.py --xslot h22avg4=out/v15/R4/s_avg4/xenc_scores_avg4.parquet --save out/v15/R4/eval/sk_5_h22avg4.npz -> analysis_v15/R4_xenc_seed3/logs/ntl_eval_5_h22avg4.log
+### 2026-12-05 06:41:48 끝: analysis_v15/R4_xenc_seed3/logs/ntl_eval_5_h22avg4.log (Maximum resident set size (kbytes): 484624)
+### 2026-12-05 06:41:48 시작: .venv/bin/python -I -W ignore tools/eval/ntl_eval.py --xslot h22s342=out/v15/R4/s342/xenc_scores_s342.parquet --save out/v15/R4/eval/sk_6_h22s342.npz -> analysis_v15/R4_xenc_seed3/logs/ntl_eval_6_h22s342.log
+### 2026-12-05 06:41:58 끝: analysis_v15/R4_xenc_seed3/logs/ntl_eval_6_h22s342.log (Maximum resident set size (kbytes): 485272)
+### 2026-12-05 06:41:58 시작: .venv/bin/python -I -W ignore tools/eval/ntl_eval.py --cand H12=out/v14/H12/H12/ntl_lora_v14h12_oof.npz:oof --mode replace --slot lora --xslot h22avg4=out/v15/R4/s_avg4/xenc_scores_avg4.parquet --save out/v15/R4/eval/sk_7_h12_h22avg4.npz -> analysis_v15/R4_xenc_seed3/logs/ntl_eval_7_h12_h22avg4.log
+### 2026-12-05 06:42:09 끝: analysis_v15/R4_xenc_seed3/logs/ntl_eval_7_h12_h22avg4.log (Maximum resident set size (kbytes): 485088)
+--- 5_h22avg4
+  [X 슬롯 'h22avg4' (out/v15/R4/s_avg4/xenc_scores_avg4.parquet:s), 없는 짝 규칙 avail] 재분배한 슬롯 393 / X 393 (gem 171, glm 114, fg53 52, fgfl 56) | 필요한 순서쌍 552개 중 표에 있는 것 552개 | 짝 상대 일부만 있는 슬롯 0, 하나도 없는 슬롯 0
+    T_(p,k) nested: gem [1, 1.5, 1.5, 1.5, 1.5], glm [8, 3, 8, 1.5, 8], fg53 [5, 3, 8, 5, 3], fgfl [1.5, 1.5, 1.5, 1.5, 1.5]
+    게이트 + Sinkhorn(SK) 0.6501 (기준 0.6446) Δ +0.0056 [+0.0004, +0.0111] P(Δ>0) 0.981 | Δ>0 fold 4/5
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: 기준 + X 슬롯 h22avg4
+  SK Δ +0.0056 [+0.0004, +0.0111] P(Δ>0) 0.981 | 고침 34 / 망침 19 | f 0.0196
+  작은 묶음 경로 Δ: +0.0002 [-0.0003, +0.0009] P 0.811
+  규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+### NTL_EVAL 끝 [9초]
+--- 6_h22s342
+  [X 슬롯 'h22s342' (out/v15/R4/s342/xenc_scores_s342.parquet:s), 없는 짝 규칙 avail] 재분배한 슬롯 393 / X 393 (gem 171, glm 114, fg53 52, fgfl 56) | 필요한 순서쌍 552개 중 표에 있는 것 552개 | 짝 상대 일부만 있는 슬롯 0, 하나도 없는 슬롯 0
+    T_(p,k) nested: gem [1, 1.5, 1.5, 1.5, 1.5], glm [8, 5, 8, 1.5, 8], fg53 [5, 3, 5, 3, 2], fgfl [1.5, 2, 2, 1.5, 2]
+    게이트 + Sinkhorn(SK) 0.6501 (기준 0.6446) Δ +0.0056 [+0.0004, +0.0112] P(Δ>0) 0.981 | Δ>0 fold 4/5
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: 기준 + X 슬롯 h22s342
+  SK Δ +0.0056 [+0.0004, +0.0112] P(Δ>0) 0.981 | 고침 36 / 망침 21 | f 0.0211
+  작은 묶음 경로 Δ: +0.0000 [-0.0005, +0.0006] P 0.574
+  규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+### NTL_EVAL 끝 [9초]
+--- 7_h12_h22avg4
+  [X 슬롯 'h22avg4' (out/v15/R4/s_avg4/xenc_scores_avg4.parquet:s), 없는 짝 규칙 avail] 재분배한 슬롯 333 / X 381 (gem 167, glm 91, fg53 34, fgfl 41) | 필요한 순서쌍 544개 중 표에 있는 것 452개 | 짝 상대 일부만 있는 슬롯 26, 하나도 없는 슬롯 48  ※ 표에 없는 짝이 있어 근사입니다(정확한 값은 교차 인코더 순전파 필요)
+    T_(p,k) nested: gem [1, 1.5, 1.5, 1.5, 1.5], glm [1, 1, 1.5, 1, 0.75], fg53 [3, 1.5, 5, 2, 3], fgfl [1.5, 2, 1.5, 1.5, 1.5]
+    게이트 + Sinkhorn(SK) 0.6520 (기준 0.6446) Δ +0.0074 [-0.0033, +0.0189] P(Δ>0) 0.914 | Δ>0 fold 4/5
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: 교체 lora ← H12 + X 슬롯 h22avg4
+  SK Δ +0.0074 [-0.0033, +0.0189] P(Δ>0) 0.914 | 고침 103 / 망침 83 | f 0.0689
+  작은 묶음 경로 Δ: +0.0020 [-0.0048, +0.0088] P 0.717
+  규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+### NTL_EVAL 끝 [10초]
+--- 네 시드 SK Δ (판정 입력 줄의 출력값)와 표본 표준편차(n − 1)
+  단독 SK Δ: s42 +0.0052, s142 +0.0078, s242 +0.0052, s342 +0.0056
+  네 시드 SK Δ 평균 +0.0059, 표본 표준편차 0.0012 (n − 1), 평균의 표준오차 0.0006
+  점수 평균 표의 SK Δ: 두 시드 +0.0059 -> 세 시드 +0.0052 -> 네 시드 +0.0056 (세 → 네 차이 +0.0004)
+### R4b 평가 끝 2026-12-05 06:42:09
