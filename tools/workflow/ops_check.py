@@ -9,7 +9,8 @@ ALARM이 하나라도 있으면 종료 코드 1입니다.
   disk     서버 디스크 사용률 (12-03 100%로 멈춤)
   expq     큐 데몬이 살아 있는지, 대기 중인 작업의 가장 긴 대기 시간, 마지막 알림 실패
   s4       requests.md에 적힌 Colab 요청이 queue.md에 올랐는지 (12-03 04:43 S4 입력창 막힘),
-           running 줄의 로그가 멈췄는지, queued만 있고 running이 없는지
+           running 줄의 로그가 멈췄는지, chain 로그가 CHAIN DONE/STOP인데 15분 넘게 running인지,
+           queued만 있고 running이 없는지
   mail     S1이 자기 dispatch로 보낸 status (오케스트레이터가 못 받음, H13 위임 사고),
            답 없이 닫힌 ask, 오케스트레이터 메일함의 안 읽은 메일
   wsl      사용자 PC GPU가 비어 있는지 (--wsl을 줄 때만 ssh로 확인)
@@ -123,6 +124,18 @@ def check_s4(a):
         mt = [os.path.getmtime(p) for p in logs if os.path.isfile(p)]
         if mt and (now - max(mt)) / 60 > a.s4_stale_min:
             say("WARN", "s4", f"running {r[1][:40]}: 로그가 {(now - max(mt)) / 60:.0f}분째 안 바뀜 ({r[6][:60]})")
+        # 체인이 끝났는데 queue.md가 running으로 남아 Colab GPU가 노는 경우 (12-04 2.5시간 빔)
+        for p in logs:
+            if os.path.isfile(p) and "chain" in os.path.basename(p):
+                try:
+                    tail = open(p, encoding="utf-8", errors="replace").read()[-4000:]
+                except OSError:
+                    continue
+                if re.search(r"== CHAIN (DONE|STOP)", tail):
+                    idle = (now - os.path.getmtime(p)) / 60
+                    if idle > a.s4_done_min:
+                        say("ALARM", "s4", f"running {r[1][:40]}: chain 로그에 CHAIN DONE/STOP이 있는데 {idle:.0f}분째 running "
+                            f"({os.path.relpath(p, ROOT)}) → S4가 끝 처리·다음 요청을 올렸는지 확인")
     if queued and not run:
         oldest = min(q[0] for q in queued)
         if (now - oldest) / 60 > a.s4_min:
@@ -197,6 +210,7 @@ def main():
     ap.add_argument("--wait-warn-min", type=float, default=60)
     ap.add_argument("--s4-min", type=float, default=20, help="요청 뒤 이 분 수가 지나도 queue.md에 없으면 경보")
     ap.add_argument("--s4-stale-min", type=float, default=45)
+    ap.add_argument("--s4-done-min", type=float, default=15, help="chain 로그 CHAIN DONE 뒤 이 분 수가 지나도 running이면 경보")
     ap.add_argument("--mail-hours", type=float, default=6)
     ap.add_argument("--unread-min", type=float, default=15)
     ap.add_argument("--mail-limit", type=int, default=400)
