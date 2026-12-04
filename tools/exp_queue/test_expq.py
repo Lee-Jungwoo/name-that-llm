@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import expq  # noqa: E402
+expq.ALLOW["own_accounts"].append("me")  # 테스트 커널 계정 me/slug를 우리 계정으로 봄
 
 
 FAKE_KAGGLE = r'''#!/usr/bin/env bash
@@ -175,6 +176,36 @@ class TestSubmitGate(Base):
         self.assertTrue(errs)
         errs, _ = expq.validate(self.req(s1_decision=True, **base), self.cfg)
         self.assertEqual(errs, [])
+
+    def kmeta(self, **kw):
+        d = self.root / "kern2"
+        d.mkdir(exist_ok=True)
+        m = {"id": "me/slug", "is_private": True, "enable_gpu": True}
+        m.update(kw)
+        (d / "kernel-metadata.json").write_text(json.dumps(m))
+        return expq.validate(self.req(kind="kaggle_kernel", kernel_dir="kern2", download_dir="o",
+                                      cmd=None, log=None, est_mem_gb=None, est_cores=None), self.cfg)[0]
+
+    def test_sources_allowlist(self):
+        # 같은 계정·대회·베이스 모델·공개 데이터 목록은 통과
+        self.assertEqual(self.kmeta(dataset_sources=["me/w", "crtproduction/name-that-llm-open-pool"],
+                                    kernel_sources=["me/k"], competition_sources=["name-that-llm"],
+                                    model_sources=["qwen-lm/qwen-3/Transformers/8b-base/1"]), [])
+        # 남이 학습한 가중치(데이터셋·커널·모델)는 거절 (사용자 결정 12-04)
+        for kw in ({"dataset_sources": ["dhruvtibarewal/nlm-l24-adapters-v5"]},
+                   {"kernel_sources": ["lucasboesen/name-that-llm-train-lora24-s7"]},
+                   {"model_sources": ["alexchilton/llama-3-1-8b-base/Transformers/default/1"]},
+                   {"model_sources": ["qwen-lm/qwen-3/Transformers/8b-base-evil/1"]},
+                   {"competition_sources": ["other-comp"]}):
+            errs = self.kmeta(**kw)
+            self.assertTrue(any("허용 목록 밖" in e for e in errs), (kw, errs))
+
+    def test_submit_other_account_refused(self):
+        base = dict(kind="kaggle_submit", competition="c", kernel_version=1, s1_decision=True,
+                    file="submission.parquet", message="m", cmd=None, log=None,
+                    est_mem_gb=None, est_cores=None)
+        errs, _ = expq.validate(self.req(kernel="lightningv08/0-730-x", **base), self.cfg)
+        self.assertTrue(any("우리 계정" in e for e in errs))
 
     def test_public_kernel_refused(self):
         kd = self.kdir(private=False)

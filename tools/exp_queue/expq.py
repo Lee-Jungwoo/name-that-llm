@@ -264,6 +264,9 @@ def validate(req, cfg):
     elif kind == "kaggle_submit":
         if r.get("s1_decision") is not True:
             errs.append("s1_decision: kaggle_submit은 S1 결정(s1_decision: true)이 있어야 합니다")
+        kn = r.get("kernel")
+        if isinstance(kn, str) and "/" in kn and kn.split("/")[0].lower() not in ALLOW["own_accounts"]:
+            errs.append(f"kernel: {kn}는 우리 계정 커널이 아닙니다(남의 노트북 출력 제출 불허, 사용자 결정 12-04)")
         for k in ("competition", "kernel", "file", "message"):
             if not isinstance(r.get(k), str) or not r.get(k, "").strip():
                 errs.append(f"{k}: 필수 문자열입니다")
@@ -285,7 +288,50 @@ def load_kernel_meta(cfg, kernel_dir):
         return None, 'kernel-metadata.json의 "is_private": true 가 아닙니다 (비공개 커널만 허용)'
     if not isinstance(meta.get("id"), str) or "/" not in meta["id"]:
         return None, 'kernel-metadata.json의 "id"가 없거나 owner/slug 형식이 아닙니다'
+    bad = check_sources(meta)
+    if bad:
+        return None, ("kernel-metadata.json 출처가 허용 목록 밖입니다(공개 가중치 불허, 사용자 결정 12-04; "
+                      "tools/exp_queue/source_allowlist.json): " + ", ".join(bad))
     return meta, None
+
+
+ALLOW_FILE = Path(__file__).resolve().parent / "source_allowlist.json"
+
+
+def load_allowlist():
+    try:
+        a = json.loads(ALLOW_FILE.read_text(encoding="utf-8"))
+    except Exception:  # noqa  목록을 못 읽으면 남의 출처는 모두 거절
+        a = {}
+    return {k: [str(x).lower().strip("/") for x in a.get(k, [])]
+            for k in ("own_accounts", "competitions", "public_data_datasets", "base_models")}
+
+
+ALLOW = load_allowlist()
+
+
+def check_sources(meta):
+    """dataset·kernel은 커널과 같은 계정 또는 공개 데이터 목록, model은 베이스 모델 목록(버전 무시), competition은 목록만."""
+    own = {meta["id"].split("/")[0].lower()} | set(ALLOW["own_accounts"])
+    bad = []
+    for k in ("dataset_sources", "kernel_sources", "model_sources", "competition_sources"):
+        v = meta.get(k) or []
+        if not isinstance(v, list):
+            bad.append(f"{k}: 목록이 아님")
+            continue
+        for src in v:
+            s = str(src).strip().strip("/").lower()
+            if not s:
+                continue
+            if k == "competition_sources":
+                ok = s in ALLOW["competitions"]
+            elif k == "model_sources":
+                ok = any(s == m or s.startswith(m + "/") for m in ALLOW["base_models"])
+            else:
+                ok = s.split("/")[0] in own or (k == "dataset_sources" and s in ALLOW["public_data_datasets"])
+            if not ok:
+                bad.append(f"{k} {src}")
+    return bad
 
 
 # ---------------------------------------------------------------- 프로세스 유틸

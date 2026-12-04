@@ -193,3 +193,11 @@ kaggle 인증 파일은 읽지도 복사하지도 않습니다. kaggle CLI가 �
 ```
 
 테스트는 임시 디렉터리만 쓰고, 가짜 kaggle, 가짜 orca, 알림 dry-run을 씁니다. 실제 Kaggle이나 Orca에는 보내지 않습니다.
+
+## Kaggle 출처 가드 (12-04, 사용자 결정: 공개 가중치 불허)
+- `kaggle_kernel`은 접수할 때와 push 직전에 `kernel-metadata.json`의 `dataset_sources`·`kernel_sources`·`model_sources`·`competition_sources`를 `source_allowlist.json`과 대조합니다. 목록 밖이 하나라도 있으면 거절합니다.
+  - dataset·kernel: 커널과 같은 계정(우리 계정) 또는 `public_data_datasets`(공개 **데이터**, 가중치 아님).
+  - model: `base_models`(베이스 사전학습 모델 공식 원본, 버전 번호는 무시).
+  - competition: `competitions`.
+- `kaggle_submit`은 `kernel`이 우리 계정(`own_accounts`) 커널일 때만 받습니다.
+- 목록에 더할 때는 S1이 "공개 데이터" 또는 "베이스 모델 공식 원본"인지 확인하고, 커밋 메시지에 근거를 적습니다. 데몬은 시작할 때 목록을 읽으므로 고친 뒤 데몬을 다시 띄웁니다.

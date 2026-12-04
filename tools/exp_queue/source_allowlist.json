@@ -1,0 +1,14 @@
+{
+  "_doc": "Kaggle 커널 출처 허용 목록 (사용자 결정 12-03·12-04: 남이 학습해 공개한 가중치·어댑터·임베딩·모델 조각 불허, 진단 재실행·제출 포함). 커널 id의 owner와 같은 계정의 dataset·kernel은 허용. 그 밖은 아래 목록만. 더할 때는 S1이 '공개 데이터(가중치 아님)' 또는 '베이스 사전학습 모델 공식 원본'인지 확인하고 커밋 메시지에 근거를 적는다.",
+  "own_accounts": ["blkbeansoymilk"],
+  "competitions": ["name-that-llm"],
+  "public_data_datasets": ["crtproduction/name-that-llm-open-pool"],
+  "base_models": [
+    "qwen-lm/qwen-3/Transformers/1.7b-base",
+    "qwen-lm/qwen-3/Transformers/4b-base",
+    "qwen-lm/qwen-3/Transformers/8b-base",
+    "qwen-lm/qwen-3/Transformers/14b-base",
+    "qwen-lm/qwen-3-embedding/Transformers/8b",
+    "metaresearch/llama-3.1/Transformers/8b"
+  ]
+}
