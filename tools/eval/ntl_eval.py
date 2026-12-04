@@ -309,10 +309,14 @@ def main(argv=None):
     ap.add_argument("--take", choices=("lora", "deb", "ng"), default="lora", help="add: 몫을 떼어 올 자리")
     ap.add_argument("--gate-feat", choices=("base", "cand"), default="base",
                     help="add: 게이트 특화 LR 입력에 후보를 넣을지 (기본 base = v13-H1과 같음). replace는 항상 바꾼 분기가 들어감")
+    ap.add_argument("--cand2", help="둘째 후보 이름=npz경로[:키]. 첫째 후보가 교체(--mode replace)일 때 그 구성에 넷째 분기로 더함(더하기만)")
+    ap.add_argument("--w2", default="0.2", help="--cand2의 몫(쉼표로 여럿). 여럿이면 0(첫째 후보만)을 포함해 nested로 고름")
+    ap.add_argument("--take2", choices=("lora", "deb", "ng"), default="lora", help="--cand2의 몫을 떼어 올 자리")
     ap.add_argument("--xslot", help="이름=짝 점수 표 parquet[:열]. 후보 구성의 게이트 뒤에 X 슬롯 재분배(v14-H22 방식)를 더함. "
                                     "--cand 없이 주면 기준 + X 슬롯만")
     ap.add_argument("--xslot-missing", choices=("avail", "strict", "error"), default="avail",
                     help="짝 점수 표에 없는 짝 상대: avail = 있는 것만 평균(기본), strict = 모두 있는 슬롯만, error = 멈춤")
+    ap.add_argument("--save", help="판정에 쓰는 구성의 SK 예측을 npz로 저장(sk, sk_base, y, ids, label). 구성끼리 paired 비교할 때 씀")
     ap.add_argument("--no-path", action="store_true", help="작은 묶음 경로를 계산하지 않음")
     ap.add_argument("--R", type=int, default=20, help="작은 묶음 경로 시나리오별 반복 수")
     ap.add_argument("--allow-mismatch", action="store_true", help="재현 점검이 어긋나도 계속 (다른 기계의 paired 비교)")
@@ -376,13 +380,31 @@ def main(argv=None):
         nfix = int((pc[wrong] == y[wrong]).sum())
         log(f"  기준 SK 오답 {int(wrong.sum())}개 중 후보 단독이 맞힌 수 {nfix} (±{math.sqrt(max(nfix, 1)):.0f}, 개수 기준은 이 안의 차이면 미결)")
 
+    if a.cand2:  # 둘째 후보: 첫째 후보(교체) 구성에 넷째 분기로 더함
+        assert a.cand and a.mode == "replace" and not partial, "--cand2는 --cand ... --mode replace (모든 fold)와 함께 씁니다"
+        name2, cand2, have2, cfolds2, src2 = load_cand(a.cand2, B)
+        assert have2.all(), "--cand2는 모든 fold의 로짓이 있어야 합니다"
+        tc2 = B.best_t(cand2)
+        Lc2, pc2 = lsm(cand2, tc2), cand2.argmax(1)
+        log(f"  둘째 후보 '{name2}' ({src2}) | 단독 BA {wba(y, pc2):.4f} (온도 {tc2}) | fold별 " + " / ".join(f"{wba(y[b], pc2[b]):.4f}" for _, b in B.folds)
+            + f" | 첫째 후보와 1순위 다름 {(pc2 != pc).mean():.4f}, 둘 다 틀림 {((pc2 != y) & (pc != y)).mean():.4f}")
+
     def config(w):
         Lx = dict(L)
         if not a.cand:
             return with_xslot(dict(r0), "기준")
         if a.mode == "replace":
             Lx[a.slot] = np.where(have[:, None], Lc, L[a.slot])
-            return with_xslot(B.run(Lx, FIXED), f"교체 {a.slot} ← {name}")
+            lab = f"교체 {a.slot} ← {name}"
+            if not a.cand2 or not w:
+                return with_xslot(B.run(Lx, FIXED), lab)
+            Lx["cand"] = Lc2
+            wt = dict(FIXED)
+            wt[a.take2] = round(wt[a.take2] - w, 4)
+            wt["cand"] = w
+            assert wt[a.take2] >= 0, f"--take2 {a.take2}의 몫 {FIXED[a.take2]}보다 큰 w"
+            gn = GATE_ORDER + ("cand",) if a.gate_feat == "cand" else GATE_ORDER
+            return with_xslot(B.run(Lx, wt, gn), lab + f" + 추가 {name2} w {w} ({a.take2} {FIXED[a.take2]} → {wt[a.take2]}, 게이트 입력 {a.gate_feat})")
         Lx["cand"] = Lc
         wt = dict(FIXED)
         wt[a.take] = round(wt[a.take] - w, 4)
@@ -394,6 +416,8 @@ def main(argv=None):
         return with_xslot(B.run(Lx, wt, gn), f"추가 {name} w {w} ({a.take} {FIXED[a.take]} → {wt[a.take]}, 게이트 입력 {a.gate_feat})")
 
     ws = [float(x) for x in a.w.split(",")] if a.cand and a.mode == "add" else [None]
+    if a.cand2:
+        ws = [0.0] + [float(x) for x in a.w2.split(",")]  # 몫 0 = 첫째 후보만
     res, judge = {}, None
     log(f"\n== 3. 블렌드에 넣었을 때 (Δ = 후보 구성 − 기준, 프롬프트 150개 paired bootstrap 1,000회" + (f", fold {cfolds} 행만" if partial else "") + ")")
     ev = rows if partial else None
@@ -415,22 +439,42 @@ def main(argv=None):
             f"(가릴 수 있는 최소 이득 {2.49 * sd_oof:+.4f}) | LB 차이의 예상 SD {sd_lb:.4f} (Public {N_PUB}행 추정, 채택 띠 ≥ {2 * sd_lb:+.4f})")
         if judge is None or d > judge[1]:
             judge = (lab, d, lo, hi, p, fix, brk, f, sd_lb, r)
-    if a.cand and a.mode == "add" and len(ws) > 1 and not partial:
-        cands = [(0.0, r0)] + [(w, res[w]) for w in ws]
-        nested, picks = r0["sk"].copy(), []
-        for tr, te in B.folds:
+    if ((a.cand and a.mode == "add") or a.cand2) and len(ws) > 1 and not partial:
+        if a.cand2:
+            cands = [(w, res[w]) for w in ws]  # 몫 0 = 첫째 후보만(교체 [+ X 슬롯])
+        elif X is not None:
+            log("  [몫 0: 기준 + X 슬롯]")
+            cands = [(0.0, with_xslot(dict(r0), "기준")[0])] + [(w, res[w]) for w in ws]
+        else:
+            cands = [(0.0, r0)] + [(w, res[w]) for w in ws]
+        gk = "gate_lp_pre" if X is not None else "gate_lp"  # 작은 묶음 경로용: fold k의 행에는 그 fold가 고른 몫의 게이트 뒤 G(X 슬롯이면 재분배 전 G와 T_{p,k})
+        nested, picks, Gn, Tn = r0["sk"].copy(), [], np.zeros_like(r0["gate_lp"]), {}
+        for k, (tr, te) in enumerate(B.folds):
             w, r = max(cands, key=lambda c: wba(y[tr], c[1]["sk"][tr]))
             nested[te] = r["sk"][te]
+            Gn[te] = r[gk][te]
+            for pn, tl in r.get("xslot_T", {}).items():
+                Tn.setdefault(pn, [None] * len(B.folds))[k] = tl[k]
             picks.append(w)
         d, lo, hi, p = B.delta(nested, r0["sk"])
-        log(f"  [nested: fold 밖 SK로 몫을 고름 (0 포함)] SK {wba(y, nested):.4f} Δ {d:+.4f} [{lo:+.4f}, {hi:+.4f}] P(Δ>0) {p:.3f} | 고른 몫 {picks}")
+        nf = sum(wba(y[b], nested[b]) > wba(y[b], r0["sk"][b]) for _, b in B.folds)
+        log(f"  [nested: fold 밖 SK로 몫을 고름 (0 포함)] SK {wba(y, nested):.4f} Δ {d:+.4f} [{lo:+.4f}, {hi:+.4f}] P(Δ>0) {p:.3f} | 고른 몫 {picks} | Δ>0 fold {nf}/{len(B.folds)}")
         log("    ※ 몫을 여럿 본 경우 판정에는 이 nested 값을 씁니다(가장 좋은 몫의 Δ는 고르기 편향이 있음).")
-        judge = ("nested 몫", d, lo, hi, p, int(((r0["sk"] != y) & (nested == y)).sum()), int(((r0["sk"] == y) & (nested != y)).sum()),
-                 float(((r0["sk"] == y) != (nested == y)).mean()), None, None)
+        res["nested"] = dict(sk=nested)
+        judge = ("nested 몫" + (f" (교체 {a.slot} ← {name} + 추가 {name2}" + (f" + X 슬롯 {X.name}" if X is not None else "") + ")" if a.cand2 else ""),
+                 d, lo, hi, p, int(((r0["sk"] != y) & (nested == y)).sum()), int(((r0["sk"] == y) & (nested != y)).sum()),
+                 float(((r0["sk"] == y) != (nested == y)).mean()), None, dict({gk: Gn, "gate_lp": Gn}, **({"xslot_T": Tn} if X is not None else {})))
 
     lab, d, lo, hi, p, fix, brk, f, sd_lb, rbest = judge
+    if a.save:
+        sk_j = res["nested"]["sk"] if "nested" in res else rbest["sk"]
+        Path(a.save).parent.mkdir(parents=True, exist_ok=True)
+        np.savez(a.save, sk=sk_j, sk_base=r0["sk"], y=y, ids=B.ids, label=lab)
+        log(f"  저장: {a.save} (판정 구성 '{lab}'의 SK 예측, 기준과 다른 지문 {int((sk_j != r0['sk']).sum())}개)")
     path_txt = "계산 안 함"
     if not a.no_path and rbest is not None:
+        if lab.startswith("nested"):
+            log("\n  (아래 작은 묶음 경로는 nested 값입니다: fold마다 그 fold가 고른 몫의 게이트 뒤 G를 씁니다.)")
         log(f"\n== 4. 작은 묶음 경로 (프롬프트당 3·2·1개, 게이트 뒤 → " + ("표본 묶음에서 X 슬롯 재분배 → " if X is not None else "")
             + f"G2 중심화 → Sinkhorn, 시나리오별 R = {a.R}) [{time.time() - T0:.0f}초]")
         post, pstat = None, dict(x=0, used=0, need=0, got=0)
