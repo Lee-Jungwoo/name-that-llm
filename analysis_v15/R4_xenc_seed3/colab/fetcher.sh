@@ -3,9 +3,9 @@
 # (밖은 건드리지 않음)
 # - 로그·json·csv·점수 parquet·부분 파일·실행된 노트북은 그대로 받습니다(작음).
 # - 교차 인코더 가중치 xenc_seed<seed>.pt(약 0.87GB)는 vm_daemon.py가 /content/dl에 만든 40MB 조각 스냅샷을 받아 md5 확인 후 이어 붙입니다.
-# 사용: REPO=<저장소> [MODE=s242] [S=<작업 폴더>] fetcher.sh   (S/STOP_FETCH 파일이 생기면 끝남. S 기본값 $REPO/out/v15/R4/work_<MODE>)
+# 사용: REPO=<저장소> [MODE=s242|s342] [S=<작업 폴더>] fetcher.sh   (S/STOP_FETCH 파일이 생기면 끝남. S 기본값 $REPO/out/v15/R4/work_<MODE>)
 C=~/.local/bin/colab; MODE=${MODE:-s242}; D=${REPO:?REPO가 필요합니다}/out/v15/R4
-case $MODE in s242) SES=${SES:-ntl-v15r4};; *) echo "MODE는 s242"; exit 1;; esac
+case $MODE in s242) SES=${SES:-ntl-v15r4};; s342) SES=${SES:-ntl-v15r4b};; *) echo "MODE는 s242 또는 s342"; exit 1;; esac
 O=$D/$MODE; WD=$D/weights; S=${S:-$D/work_$MODE}
 mkdir -p $O $O/.tmp $WD $S; cd /tmp
 dl() { timeout 150 $C download -s $SES "$1" "$2.dl" >/dev/null 2>&1 && [ -s "$2.dl" ] && mv "$2.dl" "$2"; }

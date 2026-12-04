@@ -1,5 +1,5 @@
 # colab exec로 보내는 스크립트: VM 안에서 vm_chain.py를 nohup으로 시작합니다. (v15-R4: analysis_v14/H22_pair_xenc/colab/vm_launch.py 그대로)
-# 환경 변수: VM_START(필수, VM을 잡은 유닉스 시각), MODE(s242), STOP_H(NTL_STOP_AT = VM_START + STOP_H시간, 기본 3.7).
+# 환경 변수: VM_START(필수, VM을 잡은 유닉스 시각), MODE(s242 | s342), STOP_H(NTL_STOP_AT = VM_START + STOP_H시간, 기본 3.7).
 import os, subprocess
 env = " ".join(f"{k}={os.environ[k]}" for k in ("VM_START", "MODE", "STOP_H") if os.environ.get(k))
 

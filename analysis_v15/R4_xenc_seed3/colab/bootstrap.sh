@@ -1,7 +1,7 @@
 #!/bin/bash
 # 새 VM에 입력(과 이어 할 파일)을 올리고 vm_chain.py를 시작합니다. (v15-R4: analysis_v14/H22_pair_xenc/colab/bootstrap.sh를 복사해 저장 위치·세션 이름·seed만 고침)
-# 사용: REPO=<저장소> VM_START=<VM을 잡은 유닉스 시각> [MODE=s242] [STOP_H=3.7] [S=<작업 폴더>] [RESTORE=1] bootstrap.sh [nolaunch]
-#   세션 이름 기본값 ntl-v15r4 (R3의 ntl-v15r3과 다름). S 기본값 $REPO/out/v15/R4/work_<MODE>.
+# 사용: REPO=<저장소> VM_START=<VM을 잡은 유닉스 시각> [MODE=s242|s342] [STOP_H=3.7] [S=<작업 폴더>] [RESTORE=1] bootstrap.sh [nolaunch]
+#   세션 이름 기본값: MODE=s242 -> ntl-v15r4, s342 -> ntl-v15r4b (R3의 ntl-v15r3과 다름). S 기본값 $REPO/out/v15/R4/work_<MODE>.
 #   실행 사본: $REPO/out/v15/R4/run/<MODE>.ipynb (colab/make_deb_run.py all로 만든 것).
 # 올리는 입력(모두 읽기만): 대회 파일, analysis_v4/oof_v4.npz(fold), analysis_v10/oof_v10.npz(T1 ids·y), v11 데이터셋의 ntl_deb_base(config·토크나이저),
 #   Stage 1b 가중치 out/v11/H4/ntl_deb_v11h4_stage1.pt(md5 7e8c71a2…) -> /content/data/deb-init/,
@@ -11,7 +11,7 @@
 #   /content/out으로 되돌려 놓습니다(학습·학습 전 추론을 건너뜀).
 # out/v15/R4 밖에는 쓰지 않습니다. out/v14/H22(입력 2개), out/v11/H4, data/는 읽기만 합니다.
 T=$(cd $(dirname $0) && pwd); R=${REPO:?REPO가 필요합니다}; MODE=${MODE:-s242}; D=$R/out/v15/R4; H=$R/out/v14/H22
-case $MODE in s242) SES=${SES:-ntl-v15r4};; *) echo "MODE는 s242"; exit 1;; esac
+case $MODE in s242) SES=${SES:-ntl-v15r4};; s342) SES=${SES:-ntl-v15r4b};; *) echo "MODE는 s242 또는 s342"; exit 1;; esac
 SEED=${MODE#s}
 O=$D/$MODE; S=${S:-$D/work_$MODE}; mkdir -p $S $O $D/weights
 [ -n "$VM_START" ] || { echo "VM_START(VM을 잡은 유닉스 시각)가 필요합니다"; exit 1; }

@@ -110,3 +110,30 @@ bash analysis_v15/R4_xenc_seed3/run_r4.sh
 | smoke 산출물 `out/v15/R4/smoke/`, 작업 폴더 `out/v15/R4/work_s242/`(업로드 조각·ping 로그), fetcher 임시 폴더 `out/v15/R4/s242/.tmp/` | 최종 가중치 `out/v15/R4/weights/xenc_seed242.pt`, 점수 표(s242, s_avg3), 학습 전 점수 `h22_s1h_s242.npz`, 곡선, times json, 로그(`s242.log`, `chain.log`, `gpu.log`, `fetch.log`), 실행된 노트북, 평가 로그, result.md |
 
 이 실험에는 학습 중간 체크포인트가 없습니다(1 epoch를 한 번에 돌리고 끝에 가중치를 저장). 지운 경로와 크기는 result.md "삭제함" 줄에 적습니다.
+
+## 8. 추가 (2026-12-05 00:55, S1 지시 msg_ae6e5ebdd604): 넷째 시드 seed 342
+
+seed 242 결과가 나오기 전에 적습니다(이때 R4는 Colab 큐에서 R3 뒤 대기 중이고 `out/v15/R4/s242/`는 아직 없습니다). 위 1~7장은 그대로입니다.
+
+| 항목 | 값 |
+|---|---|
+| 왜 | Colab 줄의 다음 대기를 미리 둡니다(S7 점검). 둘째 세션이 두 번 거절되어("Allocation refused (precondition failed) … too many active sessions …") Colab은 한 번에 한 세션이고, R3 → R4(seed 242) → seed 342 순서로 같은 자리에서 돕니다 |
+| 바꾸는 요소 | `h22_seed` → **342**. 나머지는 3장과 같습니다. 실행 사본 `out/v15/R4/run/s342.ipynb`(md5 `909846f2…`, `s242.ipynb`와 diff 1줄) |
+| 외부 가중치 | 없음(우리 v11 H4 DeBERTa Stage 1b, 베이스 `microsoft/deberta-v3-large`). 2장과 같습니다 |
+| 실행 | 세션 이름 `ntl-v15r4b`, `MODE=s342`, `STOP_H` 3.7, 저장 `out/v15/R4/s342/`·`weights/xenc_seed342.pt`, 작업 폴더 `out/v15/R4/work_s342/`. **GPU 4시간 안**(seed 242의 4시간과 따로). 시간 추정은 5장과 같음(VM 약 1.9시간) |
+| 점검 | 실행 사본 diff 1줄(`logs/copy_check_s342.log`). 4.1의 CPU smoke는 seed 값만 다른 같은 코드라 다시 돌리지 않습니다. GPU 실행 중 T1~T7(4.2)과 받은 뒤 확인(4.3)은 seed 342에도 그대로 합니다 |
+
+### 미리 적는 해석 (seed 342)
+
+- 평가: `run_r4b.sh` = 네 시드 평균 s_avg4 = (s42 + s142 + s242 + s342) / 4 → `ntl_eval.py --xslot h22avg4=out/v15/R4/s_avg4/xenc_scores_avg4.parquet`(V11 위), seed 342 단독, 참고로 B1 위(H12 교체 + s_avg4).
+- **끊는 조건**: seed 242 결과에서 **s_avg3 X 슬롯의 SK Δ(V11 위, 출력값)가 +0.0040보다 작으면** seed 342는 돌리지 않습니다. S4 큐에서 빼 달라고 요청하고(이미 시작했으면 세션 종료) S1에 status로 알립니다. 그때 판정에 쓰는 구성은 s_avg3이고 6장의 ①②를 그대로 읽습니다.
+- **s_avg3 ≥ +0.0040이면** seed 342까지 돌리고, **판정에 쓰는 구성은 s_avg4**(시드가 더 많은 쪽)입니다. s_avg3 값은 보고만 합니다. 결과를 보고 둘 중 하나를 고르지 않습니다.
+
+| 번호 | 미리 적는 해석 (s_avg4) |
+|---|---|
+| ①′ | s_avg4 X 슬롯(V11 위)이 셋 모두 참: (가) SK Δ ≥ +0.0070, (나) 95% 구간 아래 끝 > 0(출력값 +0.0001 이상), (다) 작은 묶음 경로 Δ > 0(출력값 +0.0001 이상) → "H22 X 슬롯(네 시드 평균)이 단독으로 문턱에 닿음". S1이 채택 후보로 세워 커널·제출을 정합니다 |
+| ②′ | 아니면 묶음 후보 목록의 H22 값을 s_avg4 값으로 바꾸도록 보고합니다. 다섯째 시드는 없습니다 |
+
+- 함께 적는 값: 네 시드 단독 SK Δ와 그 표본 표준편차(n − 1), s_avg2 → s_avg3 → s_avg4의 SK Δ 흐름, seed 342 단독의 "판정 입력" 줄.
+- seed 342가 실패하거나(“== H22 FAIL ==”) GPU 4시간 안에 못 끝나면 s_avg3으로 6장의 ①②를 읽고 그 사실을 적습니다.
+- 삭제(7장)에 더하는 것: `out/v15/R4/work_s342/`, `out/v15/R4/s342/.tmp/`. 남기는 것: `xenc_seed342.pt`, s342·s_avg4 점수 표, 로그.

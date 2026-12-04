@@ -1,7 +1,7 @@
-"""저장소 노트북(name_that_llm_v14_H22.ipynb) -> Colab용 실행 사본 out/v15/R4/run/s242.ipynb(seed 242, 재는 일 v15-R4 셋째 시드).
+"""저장소 노트북(name_that_llm_v14_H22.ipynb) -> Colab용 실행 사본 out/v15/R4/run/s242.ipynb(seed 242, 재는 일 v15-R4 셋째 시드), s342.ipynb(seed 342, 넷째 시드).
 (analysis_v14/H22_pair_xenc/colab/make_deb_run.py를 복사해 RUNS(seed 242)와 저장 위치만 바꿨습니다. 실행 사본은 out/v14/H22/run/s142.ipynb와 NTL_CFG의 h22_seed 한 줄만 다릅니다.)
 drive.mount 셀과 그림 셀만 빼고, fold는 Kaggle 커널의 분할(analysis_v4/oof_v4.npz의 fold)을 그대로 씁니다(T1 줄을 찍음).
-사용: make_deb_run.py all                                                  # out/v15/R4/run/s242.ipynb
+사용: make_deb_run.py all                                                  # out/v15/R4/run/s242.ipynb, s342.ipynb
       make_deb_run.py <repo nb> <out nb> '<NTL_CFG 추가 JSON>' [<work dir>]   (추가 JSON은 점검용 덮어쓰기 등)
       make_deb_run.py <repo nb> <out nb> '<추가 JSON>' - kaggle              (Kaggle 커널용: Colab을 못 쓸 때)"""
 import ast, json, sys
@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = {"use_lora": False, "ngram_train_weights": [12.0]}
-RUNS = {"s242": {"h22_seed": 242}}  # v15-R4 design.md 3장 (나머지는 노트북 기본값, v14-H22 s42·s142와 같음)
+RUNS = {"s242": {"h22_seed": 242}, "s342": {"h22_seed": 342}}  # v15-R4 design.md 3장·8장 (나머지는 노트북 기본값, v14-H22 s42·s142와 같음)
 
 
 def rep(s, old, new, count=1):
