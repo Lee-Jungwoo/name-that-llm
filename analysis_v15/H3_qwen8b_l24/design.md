@@ -208,4 +208,5 @@ P0-0(다운로드·탐침 GPU 약 11분) + P0는 승인 8시간 안입니다. �
 - 명령: `/home/linux/jw/venv-ntl/bin/python -I -W ignore tools/eval/ntl_eval.py --allow-mismatch --cand H3=out/v15/H3/oof.npz:oof --mode replace --slot lora` (이 PC 게이트 뒤 기준 0.6431).
 - 채택 후보: SK Δ ≥ +0.007 이고 95% 구간 아래 끝 > 0. 묶음 후보: 0 < SK Δ < +0.007(잡음 안). 기각: SK Δ ≤ 0. "문턱에서 1 SD 안" 표기는 7장 정의 그대로(s = 도구의 "OOF 차이의 SD").
 - 함께 보고: 7장 (1)~(6), 구조가 L24M이 아니라 L18A라는 것, `budget_ladder.md` 예산 B 표에 넣을 한 줄(분기 | Stage 1만 fold 0 | 단독 fold 0 | 단독 OOF | 출처).
+- **외부 가중치: Qwen/Qwen3-8B-Base(베이스 사전학습, 공식 원본, 커밋 `49e3418f…`)만.** 남이 학습해 공개한 가중치·어댑터·임베딩·모델 조각은 블렌드·초기값·진단 목적 재실행·제출 어디에도 쓰지 않습니다(사용자 결정 12-04, `out/orchestration/user_decisions.md`). 판정 기준과는 무관한 기록 줄입니다(2026-12-04 19:56 추가, 학습 진행 중·결과 전).
 - 삭제: 9장 그대로(판정 입력이 나온 뒤 `run_main/*_ckpt*.pt`·캐시를 지움). `run_p0/`(L24M P0, 미결)는 체크포인트가 이미 없고 남은 파일은 모두 남깁니다. 백본 두 개(Qwen3-8B-Base, Qwen3-4B-Base)와 다른 가설 파일은 건드리지 않습니다.
