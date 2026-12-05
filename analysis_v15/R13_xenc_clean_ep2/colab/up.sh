@@ -6,7 +6,8 @@ up() { for t in 1 2 3; do (cd /tmp && $C upload -s $SES "$1" "$2" 2>&1) | grep -
 up_big() {
   rm -rf $S/parts; mkdir -p $S/parts; (cd $S/parts && split -b 40M -d "$1" up.part.)
   for f in $S/parts/up.part.*; do up $f /content/up/$(basename $f) >/dev/null || return 1; done
-  vm=$(echo "import subprocess; print('MD5', subprocess.run('mkdir -p \$(dirname $2) && cat /content/up/up.part.* > $2 && rm /content/up/up.part.* && md5sum $2', shell=True, capture_output=True, text=True).stdout)" | (cd /tmp && timeout 200 $C exec -s $SES --timeout 190 2>&1) | grep MD5 | awk '{print $2}')
+  local tx=$(( 190 + $(stat -c %s "$1") / 16000000 ))  # v15-R13 VM 2: 이어 하기 파일 5.2GB는 VM에서 잇기·md5에 190초를 넘을 수 있어 크기에 맞춰 늘림(0.87GB 244초, 5.2GB 515초)
+  vm=$(echo "import subprocess; print('MD5', subprocess.run('mkdir -p \$(dirname $2) && cat /content/up/up.part.* > $2 && rm /content/up/up.part.* && md5sum $2', shell=True, capture_output=True, text=True).stdout)" | (cd /tmp && timeout $(( tx + 10 )) $C exec -s $SES --timeout $tx 2>&1) | grep MD5 | awk '{print $2}')
   loc=$(md5sum "$1" | cut -c1-32); rm -rf $S/parts
   if [ "$vm" = "$loc" ]; then echo "ok $(basename $1) $loc"; else echo "MD5 MISMATCH $(basename $1): vm=$vm local=$loc"; return 1; fi
 }
