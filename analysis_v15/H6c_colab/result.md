@@ -61,3 +61,10 @@ L4 Stage 1 속도는 약 2.7 s/스텝(4 x 2, 곡선 점 포함)으로 추정합�
 ## 지우기
 
 nf4 이어 하기 체크포인트는 H8(bf16, 풀 전체)에 이어 쓸 수 없어 버립니다. 근거는 H8 design.md 0장입니다. 지운 뒤 아래 "삭제함" 줄을 채웁니다.
+
+삭제함 (2026-12-06 07:0x KST, 재개용 체크포인트·smoke·작업 폴더, 사용자 12-04 결정 범위):
+- `out/v15/H6c/run_p0/ntl_lora_v15h6_stage1_ckpt.pt` (117M)
+- 서버 사본 `out/v15/H6/run_p0/ntl_lora_v15h6_stage1_ckpt.pt` (117M)
+- `out/v15/H6c/smoke/` (74M), `out/v15/H6c/work/`, `out/v15/H6c/.tmp/`
+
+PC 원본은 건드리지 않았습니다. 남긴 것: Stage 1·fold 0 최종 가중치, 로짓 npz, 로그, vmlogs.
