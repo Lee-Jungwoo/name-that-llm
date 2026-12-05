@@ -35,6 +35,9 @@ v14에서는 가설 폴더마다 평가 스크립트를 따로 썼습니다(평�
 | `--gate-feat base` / `cand` | add: 회사 게이트의 입력에 후보를 넣을지. 기본 base(v13-H1과 같음) |
 | `--xslot 이름=점수표.parquet[:열]` | 후보 구성의 게이트 뒤에 X 슬롯 재분배(v14-H22 방식, β 0.5, nested T)를 더함. `--cand` 없이 주면 기준 + X 슬롯만. 식은 `analysis_v14/H22_pair_xenc/h22lib.py`를 불러 씀 |
 | `--xslot-missing avail` / `strict` / `error` | 짝 점수 표에 없는 짝 상대: 있는 것만 평균(기본) / 모두 있는 슬롯만 / 멈춤 |
+| `--readers 이름=npz[:키],...` | **판독기 앙상블(v15-E1)**: LoRA 자리를 판독기 여럿의 log 확률(각자 OOF NLL 최소 온도, 기존 lora 자리와 같은 공간)의 가중 평균(다시 정규화)으로 교체. 0.1 격자(합 1, 0 포함) 전부 + 같은 가중(1/k)을 보고, 판정 입력은 fold 밖에서 고른 nested 값. 첫 판독기를 4B v9(`analysis_v10/oof_v10.npz:lora_logits`)로 두면 격자의 (1, 0, …)이 기준. `--cand`·`--cand2`와는 같이 안 씀, `--xslot`과는 같이 씀 |
+| `--readers-gate mix` / `first` | 회사 게이트 특화 LR 입력의 lora 자리: 섞은 값(기본) / 첫 판독기(`--mode add --gate-feat base`와 같은 식. 4B + 8B 둘이면 w_add = 0.6 · w′_8B에서 더하기와 같은 SK 예측) |
+| `--readers-w 0.5/0.5`, `--readers-step` | 가중 하나만 고정 / 격자 단위(기본 0.1) |
 | `--cand2 이름=npz[:키]`, `--w2`, `--take2` | 둘째 후보를 넷째 분기로 더함. 첫째 후보가 교체(`--mode replace`)일 때만. `--w2`가 여럿이면 몫 0(첫째 후보만)을 포함해 nested로 고름 |
 | `--save 경로.npz` | 판정에 쓰는 구성(nested면 nested)의 SK 예측을 저장(sk, sk_base, y, ids, label). 구성끼리 paired 비교할 때 씀 |
 | `--no-path`, `--R` | 작은 묶음 경로를 빼기, 시나리오별 반복 수(기본 20) |

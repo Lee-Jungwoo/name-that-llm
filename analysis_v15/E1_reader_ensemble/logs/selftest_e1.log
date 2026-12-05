@@ -1,0 +1,25 @@
+== S0 기존 출력 불변
+  plain: 같음
+  selftest: 같음
+  add_h3m: 같음
+  rep_x: 같음
+== S1 판독기 하나
+  mix: SK 예측이 기준과 다른 행 0
+     작은 묶음 경로 Δ (세 시나리오 평균) +0.0000 [+0.0000, +0.0000] P(Δ>0) 0.000
+     SK Δ +0.0000 [+0.0000, +0.0000] P(Δ>0) 0.000 | 고침 0 / 망침 0 | f 0.0000
+     작은 묶음 경로 Δ: +0.0000 [+0.0000, +0.0000] P 0.000
+  first: SK 예측이 기준과 다른 행 0
+     작은 묶음 경로 Δ (세 시나리오 평균) +0.0000 [+0.0000, +0.0000] P(Δ>0) 0.000
+     SK Δ +0.0000 [+0.0000, +0.0000] P(Δ>0) 0.000 | 고침 0 / 망침 0 | f 0.0000
+     작은 묶음 경로 Δ: +0.0000 [+0.0000, +0.0000] P 0.000
+== S2 더하기와 같은 값
+  w′ 0.5 ↔ w_add 0.3: SK 예측이 다른 행 0
+   analysis_v15/E1_reader_ensemble/logs/selftest/s2_readers.log:  SK Δ +0.0041 [-0.0026, +0.0111] P(Δ>0) 0.877 | 고침 49 / 망침 38 | f 0.0322
+   analysis_v15/E1_reader_ensemble/logs/selftest/s2_add.log:  SK Δ +0.0041 [-0.0026, +0.0111] P(Δ>0) 0.877 | 고침 49 / 망침 38 | f 0.0322
+  add.log 값(+0.0041, 49 / 38)과 같음
+  격자 nested ↔ add nested: SK 예측이 다른 행 0
+   analysis_v15/E1_reader_ensemble/logs/selftest/s2_grid.log:  SK Δ +0.0026 [-0.0059, +0.0115] P(Δ>0) 0.732 | 고침 69 / 망침 62 | f 0.0485
+   analysis_v15/E1_reader_ensemble/logs/selftest/s2_addgrid.log:  SK Δ +0.0026 [-0.0059, +0.0115] P(Δ>0) 0.732 | 고침 69 / 망침 62 | f 0.0485
+   analysis_v15/E1_reader_ensemble/logs/selftest/s2_addgrid.log:  [nested: fold 밖 SK로 몫을 고름 (0 포함)] SK 0.6472 Δ +0.0026 [-0.0059, +0.0115] P(Δ>0) 0.732 | 고른 몫 [0.48, 0.48, 0.48, 0.3, 0.48] | Δ>0 fold 3/5
+   analysis_v15/E1_reader_ensemble/logs/selftest/s2_grid.log:  고른 가중(fold 0~4): v9 0.20 / H3m 0.80 | v9 0.20 / H3m 0.80 | v9 0.20 / H3m 0.80 | v9 0.50 / H3m 0.50 | v9 0.20 / H3m 0.80
+### E1 SELFTEST 통과

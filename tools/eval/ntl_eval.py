@@ -22,6 +22,9 @@ analysis_v11/H6_gamma_nc/sim_h6.py(시나리오 표본, G2 γ(n_c) 중심화)와
   .venv/bin/python -I -W ignore tools/eval/ntl_eval.py --xslot h22avg=out/v14/H22/s_avg/xenc_scores_avg.parquet
   .venv/bin/python -I -W ignore tools/eval/ntl_eval.py --cand h12=out/v14/H12/H12/ntl_lora_v14h12_oof.npz --mode replace --slot lora \
       --xslot h22avg=out/v14/H22/s_avg/xenc_scores_avg.parquet
+  # 판독기 앙상블 (v15-E1): LoRA 자리를 판독기 여럿의 log 확률(각자 온도) 가중 평균으로 교체. 0.1 격자 nested + 같은 가중(1/k)
+  .venv/bin/python -I -W ignore tools/eval/ntl_eval.py --readers 4B=analysis_v10/oof_v10.npz:lora_logits,8B=out/v15/H3/oof.npz:oof \
+      [--readers-gate mix|first] [--readers-w 0.5/0.5] [--xslot ...]
 
 후보 npz: 로짓 배열 (2699, 18). `ids`가 있으면 기준 순서로 맞춥니다. 일부 fold만 있는 P0는 그 행만 넣거나(ids 부분집합)
   없는 행을 NaN으로 두면 됩니다. 그때는 그 fold 행에서만 Δ를 재고, 게이트 학습에는 fold 밖 행의 기준 로짓을 씁니다(근사, 출력에 표시).
@@ -292,6 +295,25 @@ def small_bundle_path(base, G_a, G_b, rows_ok, R, post_b=None):
     return out, mean, float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5)), float(np.mean(boots > 0))
 
 
+def reader_grid(k, step):
+    """합 1인 step 단위 가중 전부(0 포함). 순서: 첫 판독기 몫이 큰 것부터(nested에서 같은 값이면 앞쪽을 고름)."""
+    n = int(round(1 / step))
+    out = []
+
+    def rec(pre, left, m):
+        if m == 1:
+            out.append(tuple(pre + [left]))
+            return
+        for c in range(left, -1, -1):
+            rec(pre + [c], left - c, m - 1)
+    rec([], n, k)
+    return [tuple(round(c * step, 4) for c in g) for g in out]
+
+
+def wtxt(names, w):
+    return " / ".join(f"{nm} {x:.2f}" for nm, x in zip(names, w))
+
+
 def verdict(d, lo):
     if d >= ADOPT and lo > 0:
         return "채택 후보"
@@ -316,6 +338,12 @@ def main(argv=None):
                                     "--cand 없이 주면 기준 + X 슬롯만")
     ap.add_argument("--xslot-missing", choices=("avail", "strict", "error"), default="avail",
                     help="짝 점수 표에 없는 짝 상대: avail = 있는 것만 평균(기본), strict = 모두 있는 슬롯만, error = 멈춤")
+    ap.add_argument("--readers", help="판독기 앙상블: 이름=npz[:키],이름=npz[:키],... (하나 이상). LoRA 자리를 판독기 log 확률(각자 OOF 온도)의 "
+                                      "가중 평균(다시 정규화)으로 교체. 0.1 격자(합 1) 전부 + 같은 가중을 nested로 고름. 첫 판독기를 4B v9로 두면 격자의 (1, 0, …)이 기준")
+    ap.add_argument("--readers-gate", choices=("mix", "first"), default="mix",
+                    help="게이트 특화 LR 입력의 lora 자리: mix = 섞은 값(기본), first = 첫 판독기(--mode add --gate-feat base와 같은 식)")
+    ap.add_argument("--readers-w", help="가중 하나만 고정해서 잼, 예: 0.5/0.5 (격자 대신)")
+    ap.add_argument("--readers-step", type=float, default=0.1, help="격자 단위 (기본 0.1)")
     ap.add_argument("--save", help="판정에 쓰는 구성의 SK 예측을 npz로 저장(sk, sk_base, y, ids, label). 구성끼리 paired 비교할 때 씀")
     ap.add_argument("--no-path", action="store_true", help="작은 묶음 경로를 계산하지 않음")
     ap.add_argument("--R", type=int, default=20, help="작은 묶음 경로 시나리오별 반복 수")
@@ -343,7 +371,7 @@ def main(argv=None):
         return 3
     if not ok:
         log("  ※ 재현이 어긋났지만 --allow-mismatch라 이 기계의 기준 값으로 paired 비교합니다. 판정 보고에 이 줄을 함께 적으세요.")
-    if not a.cand and not a.xslot:
+    if not a.cand and not a.xslot and not a.readers:
         log(f"### NTL_EVAL 끝 (재현 점검만) [{time.time() - T0:.0f}초]")
         return 0
     X = XSlot(B, a.xslot, a.xslot_missing) if a.xslot else None
@@ -361,7 +389,30 @@ def main(argv=None):
         log("    T_(p,k) nested: " + ", ".join(f"{k} {v}" for k, v in TN.items()))
         return r, lab + f" + X 슬롯 {X.name}"
 
-    if not a.cand:
+    if a.readers:  # 판독기 앙상블 (v15-E1)
+        assert not a.cand and not a.cand2, "--readers는 --cand·--cand2와 같이 쓰지 않습니다"
+        RD = []
+        for s in [s for s in a.readers.split(",") if s]:
+            nm, raw, hv, _, src = load_cand(s, B)
+            assert hv.all(), f"판독기 '{nm}'는 모든 fold의 로짓이 있어야 합니다"
+            tr_ = B.best_t(raw)
+            # 기준 LoRA와 같은 로짓(4B v9)이면 기준 계산을 그대로 씀(기준은 float32로 저장돼 float64로 다시 계산하면 끝자리가 다름). 나머지는 --cand와 같은 float64
+            same = np.array_equal(raw, B.raw["lora"].astype(np.float64))
+            RD.append((nm, L["lora"] if same else lsm(raw, tr_), raw.argmax(1), T["lora"] if same else tr_, src + (" = 기준 lora" if same else "")))
+        rnames = [r[0] for r in RD]
+        name, have, cfolds, partial, rows = "+".join(rnames), np.ones(B.n, bool), [0, 1, 2, 3, 4], False, np.arange(B.n)
+        log(f"\n== 2. 판독기 앙상블 {len(RD)}개: LoRA 자리를 판독기 log 확률(각자 OOF 온도)의 가중 평균(다시 정규화)으로 교체, "
+            f"게이트 특화 LR 입력의 lora 자리 = {'섞은 값' if a.readers_gate == 'mix' else '첫 판독기 ' + rnames[0]} ({a.readers_gate})")
+        wrong = r0["sk"] != y
+        pl = B.raw["lora"].argmax(1)
+        for nm, _, pi, tr_, src in RD:
+            log(f"  판독기 '{nm}' ({src}) | 단독 BA {wba(y, pi):.4f} (온도 {tr_}) | fold별 " + " / ".join(f"{wba(y[b], pi[b]):.4f}" for _, b in B.folds)
+                + f" | vs 기준 lora 1순위 다름 {(pi != pl).mean():.4f} | 기준 SK 오답 {int(wrong.sum())}개 중 맞힌 수 {int((pi[wrong] == y[wrong]).sum())}")
+        for i in range(len(RD)):
+            for j in range(i + 1, len(RD)):
+                pi, pj = RD[i][2], RD[j][2]
+                log(f"  {RD[i][0]} vs {RD[j][0]}: 1순위 다름 {(pi != pj).mean():.4f} | 둘 다 틀림 {((pi != y) & (pj != y)).mean():.4f}")
+    elif not a.cand:
         name, have, cfolds, partial, rows = X.name, np.ones(B.n, bool), [0, 1, 2, 3, 4], False, np.arange(B.n)
         log(f"\n== 2. 후보 없음: 기준 구성의 게이트 뒤에 X 슬롯 재분배만 더합니다")
     else:
@@ -391,6 +442,15 @@ def main(argv=None):
 
     def config(w):
         Lx = dict(L)
+        if a.readers:
+            nz = [(wi, r_[1]) for wi, r_ in zip(w, RD) if wi]
+            # 판독기 하나만 몫 1이면 그 log 확률 그대로(다시 정규화하면 부동소수 차이로 작은 묶음 표본의 동점이 갈릴 수 있음)
+            Lx["lora"] = nz[0][1] if len(nz) == 1 and nz[0][0] == 1 else lsm(sum(wi * Li for wi, Li in nz))
+            lab = "판독기 " + wtxt(rnames, w)
+            if a.readers_gate == "first":
+                Lx["rgate"] = RD[0][1]
+                return with_xslot(B.run(Lx, FIXED, ("ng", "rgate", "deb")), lab + f" (게이트 입력 first {rnames[0]})")
+            return with_xslot(B.run(Lx, FIXED), lab)
         if not a.cand:
             return with_xslot(dict(r0), "기준")
         if a.mode == "replace":
@@ -418,14 +478,30 @@ def main(argv=None):
     ws = [float(x) for x in a.w.split(",")] if a.cand and a.mode == "add" else [None]
     if a.cand2:
         ws = [0.0] + [float(x) for x in a.w2.split(",")]  # 몫 0 = 첫째 후보만
+    w_eq = None
+    if a.readers:
+        if a.readers_w:
+            ws = [tuple(float(x) for x in a.readers_w.split("/"))]
+            assert len(ws[0]) == len(RD) and abs(sum(ws[0]) - 1) < 1e-6, "--readers-w는 판독기 수만큼, 합 1"
+        else:
+            ws = reader_grid(len(RD), a.readers_step)
+            w_eq = tuple([1 / len(RD)] * len(RD))
+            hit = [g for g in ws if np.allclose(g, w_eq)]
+            if hit:
+                w_eq = hit[0]
+            else:
+                ws.append(w_eq)
+            log(f"\n  가중 후보 {len(ws)}개 (단위 {a.readers_step} 격자 합 1, 0 포함" + (", 같은 가중 1/k 따로 더함" if not hit else ", 같은 가중은 격자 안") + ")")
+    compact = bool(a.readers) and len(ws) > 1
     res, judge = {}, None
     log(f"\n== 3. 블렌드에 넣었을 때 (Δ = 후보 구성 − 기준, 프롬프트 150개 paired bootstrap 1,000회" + (f", fold {cfolds} 행만" if partial else "") + ")")
     ev = rows if partial else None
     for w in ws:
         r, lab = config(w)
         res[w] = r
-        log(f"  [{lab}]")
-        for k, kl in (("blend", "블렌드"), ("gate", "게이트 뒤"), ("sk", "게이트 + Sinkhorn(SK)")):
+        if not compact:
+            log(f"  [{lab}]")
+        for k, kl in (() if compact else (("blend", "블렌드"), ("gate", "게이트 뒤"), ("sk", "게이트 + Sinkhorn(SK)"))):
             d, lo, hi, p = B.delta(r[k], r0[k], ev)
             m = have if partial else np.ones(B.n, bool)
             log(f"    {kl:18s} {wba(y[m], r[k][m]):.4f} (기준 {wba(y[m], r0[k][m]):.4f}) Δ {d:+.4f} [{lo:+.4f}, {hi:+.4f}] P(Δ>0) {p:.3f}"
@@ -435,12 +511,18 @@ def main(argv=None):
         f = (fix + brk) / len(rows)
         d, lo, hi, p = B.delta(r["sk"], r0["sk"], ev)
         sd_oof, sd_lb = math.sqrt(f / len(rows)), math.sqrt(f / N_PUB)
-        log(f"    SK 예측이 다른 지문 {int((pa != pb).sum())}개 | 고침 {fix} / 망침 {brk} | f {f:.4f} | OOF 차이의 SD {sd_oof:.4f} "
-            f"(가릴 수 있는 최소 이득 {2.49 * sd_oof:+.4f}) | LB 차이의 예상 SD {sd_lb:.4f} (Public {N_PUB}행 추정, 채택 띠 ≥ {2 * sd_lb:+.4f})")
+        if compact:
+            log(f"  [{lab}] SK {wba(y, r['sk']):.4f} Δ {d:+.4f} [{lo:+.4f}, {hi:+.4f}] P {p:.3f} | 게이트 뒤 {wba(y, r['gate']):.4f} | 고침 {fix} / 망침 {brk} | f {f:.4f}"
+                + f" | Δ>0 fold {sum(wba(y[b], r['sk'][b]) > wba(y[b], r0['sk'][b]) for _, b in B.folds)}/5")
+        else:
+            log(f"    SK 예측이 다른 지문 {int((pa != pb).sum())}개 | 고침 {fix} / 망침 {brk} | f {f:.4f} | OOF 차이의 SD {sd_oof:.4f} "
+                f"(가릴 수 있는 최소 이득 {2.49 * sd_oof:+.4f}) | LB 차이의 예상 SD {sd_lb:.4f} (Public {N_PUB}행 추정, 채택 띠 ≥ {2 * sd_lb:+.4f})")
+        if a.readers:
+            res.setdefault("_stat", {})[w] = (d, lo, hi, p, fix, brk, f, sd_lb, lab)
         if judge is None or d > judge[1]:
             judge = (lab, d, lo, hi, p, fix, brk, f, sd_lb, r)
-    if ((a.cand and a.mode == "add") or a.cand2) and len(ws) > 1 and not partial:
-        if a.cand2:
+    if ((a.cand and a.mode == "add") or a.cand2 or compact) and len(ws) > 1 and not partial:
+        if a.cand2 or compact:  # 판독기 격자는 첫 판독기 1.0(4B v9면 기준과 같은 구성)을 이미 포함
             cands = [(w, res[w]) for w in ws]  # 몫 0 = 첫째 후보만(교체 [+ X 슬롯])
         elif X is not None:
             log("  [몫 0: 기준 + X 슬롯]")
@@ -458,18 +540,40 @@ def main(argv=None):
             picks.append(w)
         d, lo, hi, p = B.delta(nested, r0["sk"])
         nf = sum(wba(y[b], nested[b]) > wba(y[b], r0["sk"][b]) for _, b in B.folds)
-        log(f"  [nested: fold 밖 SK로 몫을 고름 (0 포함)] SK {wba(y, nested):.4f} Δ {d:+.4f} [{lo:+.4f}, {hi:+.4f}] P(Δ>0) {p:.3f} | 고른 몫 {picks} | Δ>0 fold {nf}/{len(B.folds)}")
-        log("    ※ 몫을 여럿 본 경우 판정에는 이 nested 값을 씁니다(가장 좋은 몫의 Δ는 고르기 편향이 있음).")
+        if compact:
+            log(f"\n  [nested: fold 밖 SK로 판독기 가중을 고름 (격자 {len(ws)}개)] SK {wba(y, nested):.4f} Δ {d:+.4f} [{lo:+.4f}, {hi:+.4f}] P(Δ>0) {p:.3f} | Δ>0 fold {nf}/{len(B.folds)}")
+            for k, (tr, te) in enumerate(B.folds):
+                log(f"    fold {k}: 고른 가중 {wtxt(rnames, picks[k])} | fold 밖 SK {wba(y[tr], res[picks[k]]['sk'][tr]):.4f} (기준 {wba(y[tr], r0['sk'][tr]):.4f})"
+                    + f" | fold 안 SK {wba(y[te], nested[te]):.4f} (기준 {wba(y[te], r0['sk'][te]):.4f})")
+            log("    ※ 가중을 여럿 본 경우 판정에는 이 nested 값을 씁니다(가장 좋은 가중의 Δ는 고르기 편향이 있음).")
+        else:
+            log(f"  [nested: fold 밖 SK로 몫을 고름 (0 포함)] SK {wba(y, nested):.4f} Δ {d:+.4f} [{lo:+.4f}, {hi:+.4f}] P(Δ>0) {p:.3f} | 고른 몫 {picks} | Δ>0 fold {nf}/{len(B.folds)}")
+            log("    ※ 몫을 여럿 본 경우 판정에는 이 nested 값을 씁니다(가장 좋은 몫의 Δ는 고르기 편향이 있음).")
         res["nested"] = dict(sk=nested)
-        judge = ("nested 몫" + (f" (교체 {a.slot} ← {name} + 추가 {name2}" + (f" + X 슬롯 {X.name}" if X is not None else "") + ")" if a.cand2 else ""),
+        judge = (f"nested 판독기 가중 ({name}, 게이트 입력 {a.readers_gate}" + (f", X 슬롯 {X.name}" if X is not None else "") + ")" if compact else
+                 "nested 몫" + (f" (교체 {a.slot} ← {name} + 추가 {name2}" + (f" + X 슬롯 {X.name}" if X is not None else "") + ")" if a.cand2 else ""),
                  d, lo, hi, p, int(((r0["sk"] != y) & (nested == y)).sum()), int(((r0["sk"] == y) & (nested != y)).sum()),
                  float(((r0["sk"] == y) != (nested == y)).mean()), None, dict({gk: Gn, "gate_lp": Gn}, **({"xslot_T": Tn} if X is not None else {})))
 
+    eqs = None
+    if compact:  # 판독기: OOF 전체 최고 가중(고르기 편향 있음)과 같은 가중 고정
+        st = res["_stat"]
+        wb = max(ws, key=lambda w: (wba(y, res[w]["sk"]), -ws.index(w)))  # 같으면 앞쪽(첫 판독기 몫이 큰 쪽)
+        db = st[wb]
+        log(f"  [OOF 전체 SK 최고 가중 (고르기 편향 있음, 참고)] {wtxt(rnames, wb)} | SK {wba(y, res[wb]['sk']):.4f} Δ {db[0]:+.4f} [{db[1]:+.4f}, {db[2]:+.4f}] | 고침 {db[4]} / 망침 {db[5]}")
+        if w_eq is not None:
+            eqs = st[w_eq]
+            ne = sum(wba(y[b], res[w_eq]["sk"][b]) > wba(y[b], r0["sk"][b]) for _, b in B.folds)
+            log(f"  [같은 가중 고정 1/{len(RD)}] {wtxt(rnames, w_eq)} | SK {wba(y, res[w_eq]['sk']):.4f} Δ {eqs[0]:+.4f} [{eqs[1]:+.4f}, {eqs[2]:+.4f}] P(Δ>0) {eqs[3]:.3f}"
+                + f" | 고침 {eqs[4]} / 망침 {eqs[5]} | f {eqs[6]:.4f} | Δ>0 fold {ne}/5")
     lab, d, lo, hi, p, fix, brk, f, sd_lb, rbest = judge
     if a.save:
         sk_j = res["nested"]["sk"] if "nested" in res else rbest["sk"]
         Path(a.save).parent.mkdir(parents=True, exist_ok=True)
-        np.savez(a.save, sk=sk_j, sk_base=r0["sk"], y=y, ids=B.ids, label=lab)
+        if eqs is not None:
+            np.savez(a.save, sk=sk_j, sk_base=r0["sk"], y=y, ids=B.ids, label=lab, sk_eq=res[w_eq]["sk"])
+        else:
+            np.savez(a.save, sk=sk_j, sk_base=r0["sk"], y=y, ids=B.ids, label=lab)
         log(f"  저장: {a.save} (판정 구성 '{lab}'의 SK 예측, 기준과 다른 지문 {int((sk_j != r0['sk']).sum())}개)")
     path_txt = "계산 안 함"
     if not a.no_path and rbest is not None:
@@ -492,11 +596,29 @@ def main(argv=None):
             log(f"  {s}: 평균 Δ {dm:+.4f} | 반복 평균 고침 {fx:.1f} / 망침 {bk:.1f} | 표본 {n}행")
         log(f"  작은 묶음 경로 Δ (세 시나리오 평균) {mean:+.4f} [{plo:+.4f}, {phi:+.4f}] P(Δ>0) {pp:.3f}")
         path_txt = f"{mean:+.4f} [{plo:+.4f}, {phi:+.4f}] P {pp:.3f}"
+    eq_path = "계산 안 함"
+    if eqs is not None and not a.no_path:
+        req = res[w_eq]
+        log(f"\n== 4b. 작은 묶음 경로: 같은 가중 고정 {wtxt(rnames, w_eq)} [{time.time() - T0:.0f}초]")
+        post = None
+        if X is not None:
+            def post(Gs, cl, rws):
+                return X.apply(Gs, cl, rws, req["xslot_T"])[0]
+        per, mean, plo, phi, pp = small_bundle_path(B, r0["gate_lp"], req.get("gate_lp_pre", req["gate_lp"]), have, a.R, post)
+        for s, (dm, fx, bk, n) in per.items():
+            log(f"  {s}: 평균 Δ {dm:+.4f} | 반복 평균 고침 {fx:.1f} / 망침 {bk:.1f} | 표본 {n}행")
+        log(f"  작은 묶음 경로 Δ (세 시나리오 평균) {mean:+.4f} [{plo:+.4f}, {phi:+.4f}] P(Δ>0) {pp:.3f}")
+        eq_path = f"{mean:+.4f} [{plo:+.4f}, {phi:+.4f}] P {pp:.3f}"
     log("\n== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')")
     log(f"  구성: {lab}" + (f" | fold {cfolds} 행만(P0)" if partial else ""))
     log(f"  SK Δ {d:+.4f} [{lo:+.4f}, {hi:+.4f}] P(Δ>0) {p:.3f} | 고침 {fix} / 망침 {brk} | f {f:.4f}")
     log(f"  작은 묶음 경로 Δ: {path_txt}")
     log(f"  규칙 적용: {verdict(d, lo)}" + (" (일부 fold P0라 참고)" if partial else ""))
+    if compact:
+        log(f"  고른 가중(fold 0~4): " + " | ".join(wtxt(rnames, w) for w in picks))
+    if eqs is not None:
+        log(f"  같은 가중 고정 1/{len(RD)}: SK Δ {eqs[0]:+.4f} [{eqs[1]:+.4f}, {eqs[2]:+.4f}] P(Δ>0) {eqs[3]:.3f} | 고침 {eqs[4]} / 망침 {eqs[5]} | f {eqs[6]:.4f}"
+            + f" | 작은 묶음 경로 Δ: {eq_path} | 규칙 적용: {verdict(eqs[0], eqs[1])}")
 
     if a.selftest:
         r = res[0.2]
