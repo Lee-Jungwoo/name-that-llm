@@ -23,7 +23,17 @@ import numpy as np
 T0 = time.time()
 ROOT = Path(__file__).resolve().parents[2]
 RUNPY, WORK, TOKD = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve()
-assert not WORK.exists() or not any(WORK.iterdir()), f"{WORK}는 빈 새 폴더여야 합니다."
+PART2 = len(sys.argv) > 4 and sys.argv[4] == "part2"  # 1부가 시간 제한에 걸린 뒤 V·D·E·F만 (A 뒤 복사본 사용)
+if PART2:
+    assert all((WORK / f"w{t}" / "ntl_lora_v15h9_stage1_ckpt.pt").exists() for t in "VDEF"), "2부에는 1부 A 뒤 복사본 wV·wD·wE·wF가 필요합니다."
+    # 1부가 V·D를 돌다 끊겼을 수 있으므로, 1부가 손대지 않은 wF(A 직후 상태)를 wP로 두고 V·D·E·F를 모두 wP에서 다시 만듦
+    if not (WORK / "wP").exists():
+        shutil.copytree(WORK / "wF", WORK / "wP")
+    for _t in "VDEF":
+        shutil.rmtree(WORK / f"w{_t}")
+        shutil.copytree(WORK / "wP", WORK / f"w{_t}")
+else:
+    assert not WORK.exists() or not any(WORK.iterdir()), f"{WORK}는 빈 새 폴더여야 합니다."
 WORK.mkdir(parents=True, exist_ok=True)
 PY = sys.executable
 ok = True
@@ -37,14 +47,15 @@ def check(name, cond, detail=""):
 
 # 0. 가짜 저장소 뿌리(H9_ROOT), 작은 모델
 R = WORK / "root"
-for rel in ("analysis_v4/oof_v4.npz", "analysis_v10/oof_v10.npz", "data/open-pool/ntl_open_pool.parquet"):
+for rel in [] if PART2 else ("analysis_v4/oof_v4.npz", "analysis_v10/oof_v10.npz", "data/open-pool/ntl_open_pool.parquet"):
     (R / rel).parent.mkdir(parents=True, exist_ok=True)
     os.symlink(ROOT / rel, R / rel)
 RUN = R / "analysis_v15/H9_8b_2ep_bf16/train_h9_run.py"
 RUN.parent.mkdir(parents=True, exist_ok=True)
 shutil.copy(RUNPY, RUN)
 MODEL = WORK / "tiny_qwen3"
-shutil.copytree(ROOT / "out/v12/H4/cpu_check/tiny_qwen3", MODEL)
+if not PART2:
+    shutil.copytree(ROOT / "out/v12/H4/cpu_check/tiny_qwen3", MODEL)
 for n, m in {"tokenizer.json": "3f99a313c3754208a7f3acfccadc53cd", "tokenizer_config.json": "5a655ca7878bcd7dd398020de8f7df9b"}.items():
     assert hashlib.md5((TOKD / n).read_bytes()).hexdigest() == m, f"{TOKD / n} md5가 v15-H3 기록과 다릅니다."
     shutil.copy(TOKD / n, MODEL / n)
@@ -101,58 +112,59 @@ def val_steps(d):
     return [json.loads(l)["step"] for l in open(p)] if p.exists() else []
 
 
-# A
-DA = WORK / "wA"
-DA.mkdir()
-rc, txtA = run("A_first_stop6", DA, dict(h3_smoke_stop_step=6), H9_GPU_USED_H=25)
-check("A H9 설정 줄 True", re.search(r"^H9 설정 .* -> True", txtA, re.M) is not None)
-check("A T2 Linear4bit 0, LoRA 72", re.search(r"^T2 .*Linear4bit 0 / LoRA 층 72 .*-> True", txtA, re.M) is not None)
-check("A T3 230,950행", "T3 Stage 1 데이터 (full): 230,950행 (기대 230,950)" in txtA)
-check("A 탐침 6후보, 5% 안 동률 P3·P5 → P5(checkpointing 끔)", "후보 ['P1', 'P2', 'P3', 'P4', 'P5', 'P6']" in txtA
-      and re.search(r"\[probe\] 고른 설정: P5 .*\['P3', 'P5'\].*checkpointing False", txtA) is not None)
-check("A epoch 1 배치 해시 줄", re.search(r"\[stage1\] H9 epoch 1 배치 순서 해시 \w{12}$", txtA, re.M) is not None)
-check("A 시간 예상 줄 + 앞 VM 25h → BUDGET WARN", re.search(r"^H9 시간 예상 \| cpu \| Stage 1 .*초/스텝 .*남은 Stage 1 .*GPU 합 예상 .*넘음", txtA, re.M) is not None
-      and "== H9 BUDGET WARN ==" in txtA)
-ck = torch.load(DA / "ntl_lora_v15h9_stage1_ckpt.pt", map_location="cpu", weights_only=False)
-check("A 스텝 6에서 STOP(종료 코드 3), 체크포인트 스텝 6·배치 해시·n_steps 16", rc == 3 and "== H9 STOP == Stage 1 체크포인트 저장 뒤 멈춤 (6/16스텝)" in txtA
-      and ck["step"] == 6 and ck["n_steps"] == 16 and len(ck.get("h9_batch_hash", "")) == 12, (ck["step"], ck["n_steps"], ck.get("h9_batch_hash")))
-check("A 곡선 점 = 스텝 6까지 [1..6]", val_steps(DA) == [1, 2, 3, 4, 5, 6], val_steps(DA))
-for t in ("V", "D", "E", "F"):
-    shutil.copytree(DA, WORK / f"w{t}")
+if not PART2:  # 2부(part2)는 A 뒤 복사해 둔 wV·wD·wE·wF로 V·D·E·F만
+    # A
+    DA = WORK / "wA"
+    DA.mkdir()
+    rc, txtA = run("A_first_stop6", DA, dict(h3_smoke_stop_step=6), H9_GPU_USED_H=25)
+    check("A H9 설정 줄 True", re.search(r"^H9 설정 .* -> True", txtA, re.M) is not None)
+    check("A T2 Linear4bit 0, LoRA 72", re.search(r"^T2 .*Linear4bit 0 / LoRA 층 72 .*-> True", txtA, re.M) is not None)
+    check("A T3 230,950행", "T3 Stage 1 데이터 (full): 230,950행 (기대 230,950)" in txtA)
+    check("A 탐침 6후보, 5% 안 동률 P3·P5 → P5(checkpointing 끔)", "후보 ['P1', 'P2', 'P3', 'P4', 'P5', 'P6']" in txtA
+          and re.search(r"\[probe\] 고른 설정: P5 .*\['P3', 'P5'\].*checkpointing False", txtA) is not None)
+    check("A epoch 1 배치 해시 줄", re.search(r"\[stage1\] H9 epoch 1 배치 순서 해시 \w{12}$", txtA, re.M) is not None)
+    check("A 시간 예상 줄 + 앞 VM 25h → BUDGET WARN", re.search(r"^H9 시간 예상 \| cpu \| Stage 1 .*초/스텝 .*남은 Stage 1 .*GPU 합 예상 .*넘음", txtA, re.M) is not None
+          and "== H9 BUDGET WARN ==" in txtA)
+    ck = torch.load(DA / "ntl_lora_v15h9_stage1_ckpt.pt", map_location="cpu", weights_only=False)
+    check("A 스텝 6에서 STOP(종료 코드 3), 체크포인트 스텝 6·배치 해시·n_steps 16", rc == 3 and "== H9 STOP == Stage 1 체크포인트 저장 뒤 멈춤 (6/16스텝)" in txtA
+          and ck["step"] == 6 and ck["n_steps"] == 16 and len(ck.get("h9_batch_hash", "")) == 12, (ck["step"], ck["n_steps"], ck.get("h9_batch_hash")))
+    check("A 곡선 점 = 스텝 6까지 [1..6]", val_steps(DA) == [1, 2, 3, 4, 5, 6], val_steps(DA))
+    for t in ("V", "D", "E", "F"):
+        shutil.copytree(DA, WORK / f"w{t}")
 
-# B
-rc, txtB = run("B_resume_ep2", DA, None, H9_FORCE_CKPT=1, H9_CPU_STOP_FOLD=2)
-check("B 체크포인트에서 이어 하기 6/16, 배치 해시 같음", "[stage1] 체크포인트에서 이어 하기: 6/16" in txtB
-      and re.search(r"\[stage1\] H9 epoch 1 배치 순서 해시 (\w+) \(체크포인트 \1\)", txtB) is not None)
-check("B GPU 바뀜 → checkpointing 켬, T6 checkpointing True", "H9 GPU 바뀜" in txtB and re.search(r"\[stage1\] T6 .*gradient checkpointing True", txtB) is not None)
-check("B epoch 1 끝 줄(스텝 8), epoch 1 가중치 저장", re.search(r"^H9 epoch 1 끝 \| 스텝 8/16 .*R1 문턱 0.45407", txtB, re.M) is not None
-      and (DA / "ntl_lora_v15h9_stage1_ep1.pt").exists())
-r1 = "== H9 DECISION R1 ==" in txtB
-check("B R1 결정 줄이 나와도 학습 계속(epoch 2 중간 12, 끝 16)", re.search(r"^H9 epoch 2 중간 \| 스텝 12/16", txtB, re.M) is not None
-      and "[stage1] 완료: 16스텝" in txtB, f"(R1 줄 {r1}, R2 줄 {'== H9 DECISION R2 ==' in txtB})")
-check("B 곡선 16점 = 1..16", val_steps(DA) == list(range(1, 17)), val_steps(DA))
-check("B T4 16/16 (2 epoch 식)", re.search(r"^T4 Stage 1 스텝 16/16 .*-> True", txtB, re.M) is not None)
-ch = json.loads((DA / "h9_stage1_choice.json").read_text())
-check("B choice ep2, Stage 1 가중치 ≠ epoch 1 가중치", ch["use"] == "ep2" and md5(DA / "ntl_lora_v15h9_stage1.pt") != md5(DA / "ntl_lora_v15h9_stage1_ep1.pt"), ch)
-check("B fold 0·1 뒤 fold 2 앞에서 STOP(종료 코드 3)", rc == 3 and "== H9 STOP == seed 42 fold 2 시작 전" in txtB
-      and sorted(p.name for p in DA.glob("ntl_lora_v15h9_fold*_s42.pt")) == ["ntl_lora_v15h9_fold0_s42.pt", "ntl_lora_v15h9_fold1_s42.pt"])
-gj = json.load(open(DA / "h9_gpu.json"))
-check("B warmup = max(1, ⌊16/20⌋) = 1, 2 epoch", gj["run"]["stage1"]["warmup"] == 1 and gj["run"]["stage1"]["epochs"] == 2 and gj["run"]["stage1"]["n_steps"] == 16)
-w0 = md5(DA / "ntl_lora_v15h9_fold0_s42.pt")
+    # B
+    rc, txtB = run("B_resume_ep2", DA, None, H9_FORCE_CKPT=1, H9_CPU_STOP_FOLD=2)
+    check("B 체크포인트에서 이어 하기 6/16, 배치 해시 같음", "[stage1] 체크포인트에서 이어 하기: 6/16" in txtB
+          and re.search(r"\[stage1\] H9 epoch 1 배치 순서 해시 (\w+) \(체크포인트 \1\)", txtB) is not None)
+    check("B GPU 바뀜 → checkpointing 켬, T6 checkpointing True", "H9 GPU 바뀜" in txtB and re.search(r"\[stage1\] T6 .*gradient checkpointing True", txtB) is not None)
+    check("B epoch 1 끝 줄(스텝 8), epoch 1 가중치 저장", re.search(r"^H9 epoch 1 끝 \| 스텝 8/16 .*R1 문턱 0.45407", txtB, re.M) is not None
+          and (DA / "ntl_lora_v15h9_stage1_ep1.pt").exists())
+    r1 = "== H9 DECISION R1 ==" in txtB
+    check("B R1 결정 줄이 나와도 학습 계속(epoch 2 중간 12, 끝 16)", re.search(r"^H9 epoch 2 중간 \| 스텝 12/16", txtB, re.M) is not None
+          and "[stage1] 완료: 16스텝" in txtB, f"(R1 줄 {r1}, R2 줄 {'== H9 DECISION R2 ==' in txtB})")
+    check("B 곡선 16점 = 1..16", val_steps(DA) == list(range(1, 17)), val_steps(DA))
+    check("B T4 16/16 (2 epoch 식)", re.search(r"^T4 Stage 1 스텝 16/16 .*-> True", txtB, re.M) is not None)
+    ch = json.loads((DA / "h9_stage1_choice.json").read_text())
+    check("B choice ep2, Stage 1 가중치 ≠ epoch 1 가중치", ch["use"] == "ep2" and md5(DA / "ntl_lora_v15h9_stage1.pt") != md5(DA / "ntl_lora_v15h9_stage1_ep1.pt"), ch)
+    check("B fold 0·1 뒤 fold 2 앞에서 STOP(종료 코드 3)", rc == 3 and "== H9 STOP == seed 42 fold 2 시작 전" in txtB
+          and sorted(p.name for p in DA.glob("ntl_lora_v15h9_fold*_s42.pt")) == ["ntl_lora_v15h9_fold0_s42.pt", "ntl_lora_v15h9_fold1_s42.pt"])
+    gj = json.load(open(DA / "h9_gpu.json"))
+    check("B warmup = max(1, ⌊16/20⌋) = 1, 2 epoch", gj["run"]["stage1"]["warmup"] == 1 and gj["run"]["stage1"]["epochs"] == 2 and gj["run"]["stage1"]["n_steps"] == 16)
+    w0 = md5(DA / "ntl_lora_v15h9_fold0_s42.pt")
 
-# C
-rc, txtC = run("C_finish", DA, None, H9_CPU_FP16=1)
-check("C Stage 1 읽기만, fold 0·1 읽기만, 2~4 학습, 끝 표시", rc == 0 and "저장된 Stage 1 가중치를 사용합니다" in txtC and "[stage1]" not in txtC
-      and "stage2-fold0-s42: 저장된 가중치·조각" in txtC and "stage2-fold1-s42: 저장된 가중치·조각" in txtC
-      and "[stage2-fold2-s42] 학습 행" in txtC and "[stage2-fold4-s42] 학습 행" in txtC and "== H9 TRAIN DONE ==" in txtC)
-check("C fold 0 가중치 그대로", md5(DA / "ntl_lora_v15h9_fold0_s42.pt") == w0)
-z = np.load(DA / "ntl_lora_v15h9_oof.npz")
-h3 = np.load(ROOT / "out/v15/H3/oof.npz")
-check("C OOF 키·모양·ids·fold·y·labels = H3m oof.npz", sorted(z.files) == sorted(h3.files) and z["oof"].shape == (2699, 18) and np.isfinite(z["oof"]).all()
-      and all((z[k] == h3[k]).all() for k in ("ids", "fold", "y", "test_ids", "labels")))
-f16 = np.load(DA / "h9_fp16_check.npz")
-check("C T9 fp16 경로(CPU 강제): 줄 5개 + 전체 줄, npz", len(re.findall(r"^T9 fold \d: 1순위 일치", txtC, re.M)) == 5 and "T9 fp16 일치 (Kaggle T4" in txtC
-      and f16["oof16"].shape == (2699, 18), float(f16["agree"]))
+    # C
+    rc, txtC = run("C_finish", DA, None, H9_CPU_FP16=1)
+    check("C Stage 1 읽기만, fold 0·1 읽기만, 2~4 학습, 끝 표시", rc == 0 and "저장된 Stage 1 가중치를 사용합니다" in txtC and "[stage1]" not in txtC
+          and "stage2-fold0-s42: 저장된 가중치·조각" in txtC and "stage2-fold1-s42: 저장된 가중치·조각" in txtC
+          and "[stage2-fold2-s42] 학습 행" in txtC and "[stage2-fold4-s42] 학습 행" in txtC and "== H9 TRAIN DONE ==" in txtC)
+    check("C fold 0 가중치 그대로", md5(DA / "ntl_lora_v15h9_fold0_s42.pt") == w0)
+    z = np.load(DA / "ntl_lora_v15h9_oof.npz")
+    h3 = np.load(ROOT / "out/v15/H3/oof.npz")
+    check("C OOF 키·모양·ids·fold·y·labels = H3m oof.npz", sorted(z.files) == sorted(h3.files) and z["oof"].shape == (2699, 18) and np.isfinite(z["oof"]).all()
+          and all((z[k] == h3[k]).all() for k in ("ids", "fold", "y", "test_ids", "labels")))
+    f16 = np.load(DA / "h9_fp16_check.npz")
+    check("C T9 fp16 경로(CPU 강제): 줄 5개 + 전체 줄, npz", len(re.findall(r"^T9 fold \d: 1순위 일치", txtC, re.M)) == 5 and "T9 fp16 일치 (Kaggle T4" in txtC
+          and f16["oof16"].shape == (2699, 18), float(f16["agree"]))
 
 # V
 DV = WORK / "wV"
