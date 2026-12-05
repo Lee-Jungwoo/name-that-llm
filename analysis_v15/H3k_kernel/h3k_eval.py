@@ -66,8 +66,9 @@ oc = R.get("oof_check") or {}
 check("커널 안 OOF 점검: 서버 ntl_eval 교체 lora 값과 ±0.0005", oc.get("ok") is True, f"블렌드 {oc.get('blend'):.6f} / 게이트 뒤 {oc.get('gate'):.6f} / SK {oc.get('sk'):.6f} | "
       f"기대 {oc.get('expect')} | 차이 {({k: round(v, 6) for k, v in (oc.get('diff') or {}).items()})}")
 rc = R.get("recheck")
+agree_ok = bool(rc) and rc["top1_agree"] >= 0.98  # design.md 10.4: 재기를 건너뛰었으므로 이 일치율이 판정 조건(미만이면 대리 값을 판정에 쓰지 않음)
 if rc:
-    check("검증 행 다시 계산: PC OOF와 1순위 일치율 ≥ 98% (미만이면 결정 요청, 기본값 제출하지 않음)", rc["top1_agree"] >= 0.98,
+    check("검증 행 다시 계산: PC OOF와 1순위 일치율 ≥ 98% (design.md 10.4: 미만이면 대리 경로 값을 판정에 쓰지 않음)", rc["top1_agree"] >= 0.98,
           f"fold 모델 {rc['models']}개 {rc['rows']:,}행, 일치율 {rc['top1_agree']:.4f} (다른 행 {rc['n_diff']}), 로짓 최대 차이 {rc['maxdiff']:.4g}, {rc['s_per_row']:.4f}초/행")
     print("| 시드 | fold | 어댑터 읽기 초 | test 3행 초 | 대리 행 | 대리 초/행 | 검증 행 | 검증 초/행 | fold BA (T4) | fold BA (PC) | 1순위 일치율 | 로짓 최대 차이 | test 3행 1순위 같음 |\n|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|")
     for f in R["folds"]:
@@ -109,8 +110,10 @@ if pr and (KO / "h3k_proxy.npz").exists():
           + (f" | v15 경로 끝 1순위가 R7·B3k 저장값과 다른 행 {w['pred_v15_diff']}" if w.get("pred_v15_diff") is not None else " | 저장 묶음 없음(표본 B1: 커널에서 새로 묶음)"))
     if pr["set"] == "B":  # R7이 같은 표본으로 낸 v15 경로 BA 0.5719와 같은지
         r7 = np.load(ROOT / "out/v15/R7/kernel_out/r7_proxy.npz")
-        check("v15 경로 1순위 = R7 커널의 B_pred_v15 (다른 행 ≤ 0.2%)", (r7["B_ids"] == ids).all() and (r7["B_pred_v15"] != pred["v15"]).sum() <= 0.002 * n,
-              f"다른 행 {int((r7['B_pred_v15'] != pred['v15']).sum())} | v15 경로 BA {bas(y, pred['v15']):.4f} (R7 0.5719)")
+        same_ids = len(r7["B_ids"]) == n and (r7["B_ids"] == ids).all()
+        nd = int((r7["B_pred_v15"] != pred["v15"]).sum()) if same_ids else -1
+        check("v15 경로 1순위 = R7 커널의 B_pred_v15 (다른 행 ≤ 0.2%)", same_ids and nd <= 0.002 * n,
+              f"다른 행 {nd} | v15 경로 BA {bas(y, pred['v15']):.4f} (R7 0.5719)" + ("" if same_ids else f" | 행이 R7 표본 B와 다름({n}행)"))
 
     def boot(pa, pb, keep=None, g=None):
         keep = np.ones(n, dtype=bool) if keep is None else keep
@@ -144,13 +147,24 @@ if pr and (KO / "h3k_proxy.npz").exists():
     harm = m["delta"] <= -0.010 and m["p_pos"] <= 0.05
     verdict_proxy = ("해 문턱에 걸림 (ΔBA ≤ −0.010 그리고 P ≤ 0.05) → 기본값 '제출하지 않음'" if harm else "해 문턱에 걸리지 않음") if use else "판정에 쓰지 않음(배선 1순위 차이 2% 초과)"
     print(f"해 문턱(미리 적음): ΔBA {m['delta']:+.4f}, P(Δ > 0) {m['p_pos']:.3f} → **{verdict_proxy}**")
+    # design.md 10.3 (S1이 준 해석 줄, 결과 전에 적음). 10.4: 검증 행 1순위 일치율 98% 미만이면 판정에 쓰지 않음
+    if not (use and agree_ok):
+        reading = "판정에 쓰지 않음 (" + ("배선 1순위 차이 2% 초과" if not use else "검증 행 1순위 일치율 98% 미만") + ")"
+    elif m["p_pos"] >= 0.90:
+        reading = "주 분기 8B 교체는 대리로 넘어감 (P ≥ 0.90)"
+    elif m["p_pos"] <= 0.10:
+        reading = "안 넘어감 (P ≤ 0.10)"
+    else:
+        reading = "못 가림 (0.10 < P < 0.90)"
+    print(f"해석(design.md 10.3, 미리 적음): P(Δ > 0) {m['p_pos']:.3f} → **{reading}**")
+    S["reading"] = reading
     # ---- 2. 단독 대리 BA
     sa = S["cmp"]["단독: H3m fold 평균 − 4B fold 평균"]
     al = {nm: dict(h3m=bas(y[k], pred["h3m_alone"][k]), l4=bas(y[k], pred["l4"][k])) for nm, k in (("전체", np.ones(n, bool)), ("H41", part == 0), ("새 행", part == 1)) if k.any()}
     print(f"\n== 2. 단독 대리 BA (R7: 4B fold 평균 0.5294, 8B 예산 A 두 시드 평균 0.4751): " + " | ".join(f"{nm}: H3m {v['h3m']:.4f}, 4B fold 평균 {v['l4']:.4f} ({v['h3m'] - v['l4']:+.4f})" for nm, v in al.items()))
     warn = sa["delta"] < 0
     print(f"경고(S1 요청: 단독 대리 BA가 4B보다 낮으면): {'**있음** — H3m 단독 대리 BA가 4B fold 평균보다 낮음' if warn else '없음'} (Δ {sa['delta']:+.4f} [{sa['lo']:+.4f}, {sa['hi']:+.4f}] P {sa['p_pos']:.3f}; "
-          f"OOF에서는 H3m 0.6164 대 4B 0.6072 = +0.0092)")
+          f"OOF에서는 H3m {'두 시드 평균 0.6172' if len(CONF['seeds']) == 2 else '0.6164'} 대 4B 0.6072)")
     S.update(alone=al, alone_warn=bool(warn), wire=dict(w, top1_frac_max=frac, ok=bool(wire_ok), use=bool(use)))
     # ---- 3. 라벨별
     print("\n== 3. 라벨별 recall (판정 대상 경로)\n| 라벨 | 행 | v15 경로 | H3m 경로 | 차이 | 단독 4B fold 평균 | 단독 H3m | 예측 수 v15 → H3m |\n|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|")
@@ -190,6 +204,6 @@ if s8:
     check("시간 규칙: 4,000행 재실행 예상 ≤ 8.0시간 (fold 수를 줄이지 않음)", worst <= 8.0, f"{worst:.2f}시간")
 
 json.dump(S, open(OUT / "h3k_eval.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
-print(f"\n저장: {(OUT / 'h3k_eval.json').relative_to(ROOT)}")
+print(f"\n저장: {OUT / 'h3k_eval.json'}")
 print("### H3K EVAL 끝" if ok else "### H3K EVAL: 확인 실패 있음")
 sys.exit(0 if ok else 1)
