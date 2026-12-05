@@ -1,0 +1,96 @@
+### 2026-12-06 02:11:22 H6c CPU smoke 시작 (7c027eb)
+out/v15/H6c/smoke/run/train_h6c_run.py | md5 faf7c2fcccf6a8b21b4e0f50eaf618f6 | 원본 md5 7c8af11147252cca169f40826e4bffd7 | 'H6c' 줄 41개
+7c8af11147252cca169f40826e4bffd7  analysis_v15/H6c_colab/pc_h6/train_h6.py
+c0c091850dae087247e4bc3286651127  analysis_v15/H6c_colab/make_h6c_run.py
+faf7c2fcccf6a8b21b4e0f50eaf618f6  out/v15/H6c/smoke/run/train_h6c_run.py
+faf7c2fcccf6a8b21b4e0f50eaf618f6  analysis_v15/H6c_colab/train_h6c_run.py
+저장소의 train_h6c_run.py = 지금 만든 사본
+PASS 토크나이저 tokenizer.json md5 = PC 설계 2.1절 3f99a313c3754208a7f3acfccadc53cd
+PASS 토크나이저 tokenizer_config.json md5 = PC 설계 2.1절 5a655ca7878bcd7dd398020de8f7df9b
+작은 모델 hidden 32, 층 18, 헤드 2(KV 1) -> 기대 학습 파라미터 69,010
+--- A_p0_first: 종료 코드 1, 273초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/A_p0_first.log
+    [stage1] H6c 배치 순서 해시: seed 42 epoch 0, 마이크로 배치 4 x 누적 2, 행 64 -> 8efaed6d2a2b | 길이 md5 ad575846a89c
+    == H6c 시작 (Colab 실행 사본, NTL_STOP_AT None): stage p0 | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/root/out/v15/H6c/run_p0 | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/root/out
+    == H6c FAIL == LoRA 학습을 마치지 못했습니다(STAGE1 미완료 또는 탐침 멈춤). | 4.5분
+    [stage1] 체크포인트 저장: 3/8 스텝 | 1.1분
+    [stage1] 시간 예산 도달, 3/8 스텝에서 중단
+    [probe] 고른 설정: P2 (가장 빠른 4.000 s/스텝의 5% 안 후보 ['P2'] 중 P2 → P3 → P1 → P4 순서상 처음) | 마이크로 배치 4 x 누적 2, checkpointing True | 4.000 s/스텝 x 8스텝 = 예상 Stage 1 0.01시간 (stage1_frac 1.0이면 0.01시간) + Stage 2 1번 x 540스텝 0.60시간 + 예측 5,940행 0.28시간 (6.0행/초, 학습 속도 x 3 (추정)) = 전
+PASS A 종료 코드 1, FAIL 표시, 체크포인트 3/8 rc 1
+PASS A 배치 순서 해시 줄, 탐침 P2 ['8efaed6d2a2b']
+--- B_p0_mismatch: 종료 코드 4, 48초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/B_p0_mismatch.log
+    [stage1] H6c 이어 하기 점검 켬: 스텝 3부터 2스텝(마이크로 배치 4개)의 손실 평균을 띠 [100.0, 200.0]와 비교 (PC 로그 1680~2352 [2.0, 2.1]) | 되돌린 지수 이동 평균 3.936 | GPU cpu
+    [stage1] H6c 배치 순서 해시: seed 42 epoch 0, 마이크로 배치 4 x 누적 2, 행 64 -> 8efaed6d2a2b | 길이 md5 ad575846a89c
+    H6c 이어 하기 점검: 스텝 4~5 마이크로 배치 4개 손실 평균 2.5754 | 띠 [100.0, 200.0] (PC 로그 1680~2352 최소 2.0 / 최대 2.1 / 평균 2.050) | 지수 이동 평균 3.936 -> 3.830 | 건너뜀 0 -> 어긋남
+    == H6c 시작 (Colab 실행 사본, NTL_STOP_AT None): stage p0 | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/root/out/v15/H6c/run_p0 | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/root/out
+    == H6c RESUME MISMATCH == H6c 이어 하기 점검: 스텝 4~5 마이크로 배치 4개 손실 평균 2.5754 | 띠 [100.0, 200.0] (PC 로그 1680~2352 최소 2.0 / 최대 2.1 / 평균 2.050) | 지수 이동 평균 3.936 -> 3.830 | 건너뜀 0 -> 어긋남 | 체크포인트를 새로 저장하지 않고 멈춥니다(design.md 4장: 처음부터) | 0.7분
+    [stage1] 체크포인트에서 이어 하기: 3/8 스텝 (epoch 0, 마이크로 배치 6부터), loss 3.936 | 이어 한 시각 2026-12-06 02:16:21
+PASS B 종료 코드 4, RESUME MISMATCH, 체크포인트 그대로 rc 4
+--- C_p0_vmstop: 종료 코드 3, 26초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/C_p0_vmstop.log
+    [stage1] H6c 이어 하기 점검 켬: 스텝 3부터 2스텝(마이크로 배치 4개)의 손실 평균을 띠 [0.0, 100.0]와 비교 (PC 로그 1680~2352 [2.0, 2.1]) | 되돌린 지수 이동 평균 3.936 | GPU cpu
+    [stage1] H6c 배치 순서 해시: seed 42 epoch 0, 마이크로 배치 4 x 누적 2, 행 64 -> 8efaed6d2a2b | 길이 md5 ad575846a89c
+    [stage1] H6c VM 멈춤: NTL_STOP_AT까지 -0.4분 < 10분
+    == H6c 시작 (Colab 실행 사본, NTL_STOP_AT 1796491004): stage p0 | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/root/out/v15/H6c/run_p0 | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/ro
+    == H6c VM STOP == Stage 1 체크포인트 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/root/out/v15/H6c/run_p0/ntl_lora_v15h6_stage1_ckpt.pt (있음 True). 다음 VM에서 같은 MODE로 이어 합니다. | 0.4분
+    [stage1] 체크포인트에서 이어 하기: 3/8 스텝 (epoch 0, 마이크로 배치 6부터), loss 3.936 | 이어 한 시각 2026-12-06 02:17:09
+    [stage1] 체크포인트 저장: 3/8 스텝 | 1.1분
+    [stage1] 시간 예산 도달, 3/8 스텝에서 중단
+PASS C 종료 코드 3, VM STOP, 체크포인트 3/8 rc 3
+--- D_p0_resume_ok: 종료 코드 3, 150초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/D_p0_resume_ok.log
+    [stage1] H6c 이어 하기 점검 켬: 스텝 3부터 2스텝(마이크로 배치 4개)의 손실 평균을 띠 [0.0, 100.0]와 비교 (PC 로그 1680~2352 [2.0, 2.1]) | 되돌린 지수 이동 평균 3.936 | GPU cpu
+    [stage1] H6c 배치 순서 해시: seed 42 epoch 0, 마이크로 배치 4 x 누적 2, 행 64 -> 8efaed6d2a2b | 길이 md5 ad575846a89c
+    H6c 이어 하기 점검: 스텝 4~5 마이크로 배치 4개 손실 평균 2.5754 | 띠 [0.0, 100.0] (PC 로그 1680~2352 최소 2.0 / 최대 2.1 / 평균 2.050) | 지수 이동 평균 3.936 -> 3.830 | 건너뜀 0 -> 맞음
+    == H6c 시작 (Colab 실행 사본, NTL_STOP_AT 1796491331): stage p0 | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/root/out/v15/H6c/run_p0 | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/ro
+    == H6c VM STOP == seed 42 fold 0 시작 전: NTL_STOP_AT까지 3분 < 필요 1000.0분. 끝난 fold []. 다음 VM에서 같은 MODE로 이어 합니다. | 2.4분
+    [stage1] 체크포인트에서 이어 하기: 3/8 스텝 (epoch 0, 마이크로 배치 6부터), loss 3.936 | 이어 한 시각 2026-12-06 02:17:34
+PASS D 이어 하기 점검 맞음, Stage 1 완료, fold 0 앞 VM STOP(3) rc 3
+PASS D 곡선 8점 (스텝 1..8), 배치 순서 해시 A와 같음 (['8efaed6d2a2b'], ['8efaed6d2a2b'])
+--- E_p0_done: 종료 코드 0, 76초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/E_p0_done.log
+    == H6c 시작 (Colab 실행 사본, NTL_STOP_AT None): stage p0 | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/root/out/v15/H6c/run_p0 | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/root/out
+    == H6c P0 GPU DONE == | 1.2분
+    H6c seed 42 fold 0 시작: 남은 inf분 >= 필요 0.0분 | 0.1분
+PASS E P0 DONE, fold 0 로짓 (540 x 18) L_42·S1, h6_p0_L42.npz rc 0
+== H6c P0 판정 입력 (설계 5장 규칙을 기계적으로 적용, 판정은 S1)
+  Stage 2 fold 0 단독 BA (540행, 시드 42, 1순위 기준): 0.0630 (원값 0.06296296296296297) | 참고: Stage-1만 fold 0 단독 BA 0.0556
+  Stage 1 곡선 (Stage-1만 fold 0 540행 BA): 1/8 (12.5%) 0.0519 | 2/8 (25.0%) 0.0574 | 3/8 (37.5%) 0.0537 | 4/8 (50.0%) 0.0537 | 5/8 (62.5%) 0.0593 | 6/8 (75.0%) 0.0611 | 7/8 (87.5%) 0.0574 | 8/8 (100.0%) 0.0556
+  오름폭 = 100% 점 BA 0.0556 − 75% 점 BA 0.0611 = -0.0056 | (0.5630 − BA) = +0.5000
+  같은 예산 비교 (budget_ladder 예산 A fold 0): 8B 앞 18층 0.5630 대비 -0.5000 | 4B 앞 18층 0.5426 대비 -0.4796
+P0 판정 입력: fold 0 BA 0.0630 (원값 0.06296296296296297) vs 문턱 0.5630 -> False | 오름폭 -0.0056 vs (0.5630 − BA) +0.5000 | 결과 기각 제안 | 본 학습 안 함
+### H6c P0 DECISION 끝
+ 
+PASS E p0_decision_h6c.py 판정 줄 
+--- F_main: 종료 코드 0, 729초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/F_main.log
+    [stage1] H6c 배치 순서 해시: seed 42 epoch 0, 마이크로 배치 4 x 누적 2, 행 64 -> 5bfee905cb21 | 길이 md5 6e72c6d7a65d
+    == H6c 시작 (Colab 실행 사본, NTL_STOP_AT None): stage main | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/root/out/v15/H6c/run_main | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H6c/smoke/work/root
+    == H6c MAIN GPU DONE == | 12.1분
+    H6c seed 42 fold 0 시작: 남은 inf분 >= 필요 0.0분 | 6.4분
+    H6c seed 42 fold 1 시작: 남은 inf분 >= 필요 0.0분 | 7.5분
+    H6c seed 42 fold 2 시작: 남은 inf분 >= 필요 0.0분 | 8.7분
+    H6c seed 42 fold 3 시작: 남은 inf분 >= 필요 0.0분 | 9.8분
+    H6c seed 42 fold 4 시작: 남은 inf분 >= 필요 0.0분 | 11.0분
+    [probe] 고른 설정: P2 (가장 빠른 4.000 s/스텝의 5% 안 후보 ['P2'] 중 P2 → P3 → P1 → P4 순서상 처음) | 마이크로 배치 4 x 누적 2, checkpointing True | 4.000 s/스텝 x 8스텝 = 예상 Stage 1 0.01시간 (stage1_frac 1.0이면 0.01시간) + Stage 2 5번 x 540스텝 3.00시간 + 예측 9,735행 0.45시간 (6.0행/초, 학습 속도 x 3 (추정)) = 전
+PASS F MAIN DONE, T3 230,950행, oof (2699 x 18), test (3 x 18), fold = oof_v4 rc 0
+PASS F 본 학습 시간 점검 28시간·r 1.166 쓰임 
+### H6c SMOKE 통과 | 1305초
+	Command being timed: "out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v15/H6c_colab/smoke_cpu.py out/v15/H6c/smoke/run/train_h6c_run.py out/v15/H6c/smoke/work out/v15/H6c/smoke/tok14b"
+	User time (seconds): 1248.08
+	System time (seconds): 51.52
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 21:45.35
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1673936
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 23667118
+	Voluntary context switches: 19898
+	Involuntary context switches: 40419
+	Swaps: 0
+	File system inputs: 234712
+	File system outputs: 174752
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
