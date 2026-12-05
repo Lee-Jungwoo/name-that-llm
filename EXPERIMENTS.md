@@ -6708,3 +6708,38 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v15/E1_reader_ensemble/design.md), 결과 [result.md](analysis_v15/E1_reader_ensemble/result.md), 코드 `tools/eval/ntl_eval.py`(`--readers`)·`run_e1.sh`·`run_e1_r9b.sh`·`selftest_e1.sh`·`pair_diff.py`, 로그 `analysis_v15/E1_reader_ensemble/logs/`, SK 예측 `out/v15/E1/sk_*.npz`.
 - 삭제함: `out/v15/E1/smoke/`(0.2MB), `out/v15/E1/selftest/`(1.3MB), smoke 로그.
+
+## 제출 커널 15-H3s (v15-H3s, 이전 v15-H3n). H3m 제출 커널 두 판: (a) LoRA 자리 교체 + clean3 X, (b′) 4B·H3m 판독기 앙상블 + clean3 X (Kaggle GPU T4 커밋 실행 0.71 + 0.63시간, 학습 없음, (a) 제출 ref 59411119 LB 대기, (b′) 제출은 S1)
+
+> [!NOTE]
+> **요약** · 사용자 결정 U2(주 분기 강화 후보는 LB로 바로 확인)로 H3n(대리 판정 커널)을 거두고 H3m(Qwen3-8B 앞 18층 L18A, 풀 전체 Stage 1) 제출 커널 두 판을 만들었습니다.
+> (a)는 v15 LoRA 자리를 H3m seed 42 fold 5개(nf4-bf16)로 바꾸고 게이트 뒤에 clean3 교차 인코더 X 슬롯을 얹었습니다. 커널 안 OOF SK **0.6539**(v15 0.6446, Δ +0.0093)가 서버와 같고, 검증 행 1순위 일치는 0.9963입니다.
+> (b′)는 E1 (iv-ii) 구성입니다. LoRA 자리 = 4B 0.2 / H3m 두 시드 fold 10개 0.8의 판독기 앙상블(게이트 입력도), 그리고 clean3 X입니다. 커널 안 OOF SK **0.6591**(Δ +0.0145, E1 nested 채택 후보 +0.0145 [+0.0019, +0.0278]와 같은 구성)입니다.
+> T4 두 장에 fold 모델을 스레드로 나눴고, **nf4 계산 fp16이 bf16보다 약 8배 빠르면서 PC OOF와 1순위 일치 0.994 ~ 0.996**임을 (b′) 커널이 처음 쟀습니다.
+
+> [!IMPORTANT]
+> - 설계 `analysis_v15/H3s_kernel/design.md`(c3da7b9 결과 전, (b′) 8장 a43cda4 결과 전). 결과 `result.md`. 커널 `blkbeansoymilk/ntl-v15-h3s-a` v1, `ntl-v15-h3s-b2` v1(비공개). (b) 더하기 판(w 0.3)은 S1이 E1 결과로 거둬 push하지 않았습니다.
+> - 입력은 우리 계정 데이터셋(open-pool, lora-weights-v9-fullpool, deberta-v11h4, v15-h3k-weights, 새 v15-h3s-xenc = 우리가 Colab에서 학습한 clean3 교차 인코더 R8 s42·R11 s142·R12 s242)과 Qwen 공식 4b-base·8b-base뿐입니다.
+> - 커널 안 OOF SK는 가중·T를 OOF 전체로 고른 값이라 낙관적입니다. 판정 값은 E1 nested입니다. LB 한 번으로 기각하지 않습니다(U2).
+
+| 본 것 | (a) 교체 + X | (b′) 판독기 앙상블 + X |
+|---|---|---|
+| CPU smoke | 20개 PASS | 16개 PASS (2회차, 1회차는 점검 조건 하나 잘못) |
+| 커밋 실행 | 42.7분, DONE, 알림 0 | 37.6분, DONE, 알림 0 |
+| 계산 dtype | nf4-bf16 (PC 학습 설정) | nf4-fp16 (자동 고르기: 검증 행 일치 ≥ 0.98) |
+| 검증 행 1순위 일치 (PC 조각) | s42 f0 0.9963 / s42 f1 0.9963 | s42 f0 0.9944 / s1042 f0 0.9963 |
+| H3m 모델 | s42 fold 5개 | s42·s1042 fold 10개 |
+| 속도 (초/행·모델, 두 GPU 동시) | 1.03 ~ 1.04 | 0.12 ~ 0.13 |
+| 커널 안 OOF 블렌드 / 게이트 / X 뒤 / SK | 0.6461 / 0.6502 / 0.6535 / **0.6539** | 0.6520 / 0.6524 / 0.6587 / **0.6591** |
+| 서버 기대와 차이 최대 | 0.00037 | 0.00037 |
+| 숨은 test 예상 (4,000 / 6,000행) | 약 4.3 / 6.0시간 | 약 2.1 / 2.8시간 |
+| 제출 | ref 59411119 (S1, 12-06 07:38), LB 대기 | S1이 09:00 뒤 |
+
+### 배운 것
+
+- T4에서 bitsandbytes nf4 어댑터를 쓸 때는 **계산 fp16**을 기본값으로 삼을 만합니다. bf16 대비 약 8배 빠르고 PC bf16 학습 OOF와 일치가 거의 같습니다(0.994 ~ 0.996 대 0.996). 양자화 없는 fp16(H3k)은 0.878이었으므로, 일치를 만드는 것은 nf4 양자화입니다.
+- T4 두 장은 GPU마다 모델 하나·스레드 하나로 나누면 거의 두 배로 씁니다. `tokenize_all`의 캐시만 잠그면 됩니다.
+- 판독기 앙상블 커널(b′)은 계산 dtype과 구성을 커널 안에서 검증 행으로 고릅니다. 채점 재실행의 선택은 볼 수 없으므로 커밋 실행의 일치 여유(+0.014)를 함께 적습니다.
+
+파일: 설계 [design.md](analysis_v15/H3s_kernel/design.md), 결과 [result.md](analysis_v15/H3s_kernel/result.md), 생성기 `make_h3s_kernel.py`, 상수 `select_h3s.py`·`select_h3s_b2.py`, 점검 `smoke_cpu.py`.
+- 삭제함: `out/v15/H3s/smoke_a·smoke_b·smoke_b2`(197MB), `out/v15/H3s/xds`(2.5GB 하드 링크, 원본 유지), H3n `out/v15/H3n/smoke`(56MB)·`proxy_ds`(4.4MB).

@@ -77,7 +77,7 @@
 
 - S1 `logs/make_h3s_kernel.log`: v15 대비 바뀐 코드 셀 (a) [8, 10, 16, 18, 19, 22] + 새 셀 4개(X 셀 3개 = B3k 셀 29·30·31 원문), (b) [8, 10, 16, 22, 24] + 새 셀 4개. assert 통과.
 - S2 `logs/select_h3s.log`: 기준 v15 SK 0.644584 재현. (a) SK 0.653863 (Δ +0.0093), (b) SK 0.648675 (add.log w 0.3 줄과 같음).
-- S3 ~ S5 CPU 점검: (a) `logs/smoke_cpu_a.log` 20개 PASS (17.6분), (b) `logs/smoke_cpu_b.log` 16개 PASS (23.2분), FAIL 0.
+- S3 ~ S5 CPU 점검: (a) `logs/smoke_cpu_a.log` 20개 PASS (17.6분), (b) `logs/smoke_cpu_b.log` 16개 PASS (23.2분), FAIL 0. (b′) 1회차 `logs/smoke_cpu_b2_run1.log` 15 / 16 (B2-1은 점검 조건 잘못: CPU에서 빌드 이름이 둘 다 cpu라 덮어써짐. 커널은 bf16으로 다시 올렸고 s42 로짓 = A와 같음을 확인), 2회차 `logs/smoke_cpu_b2.log` 16개 모두 PASS.
   - expq는 두 작업을 "failed"로 표시했습니다. 점검 F가 일부러 GPU 1 스레드를 실패시키고, 커널이 그 스레드의 추적(Traceback)을 로그에 찍기 때문입니다. 종료 코드 0, `== SMOKE a 끝 ==`·`== SMOKE b 끝 ==`.
   - (a) D3: 채점 재실행 길(240행)에서 X 슬롯 뒤 test_lp = 따로 계산한 세 시드 평균 점수를 h22lib에 넣은 값 (최대 차이 0.0, X 7개).
   - (a) 첫 실행 `v15_h3s_smoke_a`는 점검 도구의 준비 순서 잘못(DeBERTa 정의보다 판독기 셀을 먼저 실행해야 함)으로 14초 만에 멈췄고, 고쳐서 `v15_h3s_smoke_a-2`로 다시 돌렸습니다. 커널 노트북은 바뀌지 않았습니다.
@@ -99,4 +99,58 @@
 ### (b) 더하기 판
 - S1 msg_cc253b769be4로 거둠. expq `v15_h3s_commit_b`는 시작 전 취소, Kaggle push 없음.
 
-### (b′) `blkbeansoymilk/ntl-v15-h3s-b2` 버전 1 (채움 예정)
+### (b′) `blkbeansoymilk/ntl-v15-h3s-b2` 버전 1
+- 끝: `== H3S DONE ==`, Traceback 0, 알림 0. 커밋 실행 37.6분(n-gram 28.6 + 4B·DeBERTa 4.7 + fp16 모델 읽기 1.5 + fp16 검증 1.2 + H3m 0.1 + X 0.7 + 요약 0.9). expq `v15_h3s_commit_b2` 07:31 ~ 08:11, 출력 `out/v15/H3s/kernel_out_b2/`.
+- nf4 사전 점검 두 GPU 통과(bf16). 판독기 nf4-fp16 두 장(Linear4bit 126, 학습 파라미터 8,241,170, 누락 키 0, GPU 할당 2.87GiB, 최대 5.0GiB).
+- **계산 dtype 고르기**: fp16 검증 행 540행씩(두 GPU 동시) PC 조각과 1순위 일치 GPU 0 s42 fold 0 **0.9944**(다른 행 3, BA 0.6093 = PC), GPU 1 s1042 fold 0 **0.9963**(다른 행 2, BA 0.6074 = PC), 로짓 최대 차이 0.079 → 기준 0.98 통과 → **fp16 구성 ii(두 시드 fold 10개)**. 기준과 여유 +0.014.
+- 모델 10개 모두(GPU 0 = s42 다섯, GPU 1 = s1042 다섯), 건너뜀 0. H3m OOF `ntl_lora_v15h3m_mean2_oof.npz` md5 2cc4d44e (단독 BA 0.6172).
+- LoRA 자리 = 판독기 앙상블 4B 0.2 / H3m 0.8 (온도 4B 1, H3m 1), 게이트 입력 mix.
+- **커널 안 OOF 점검**: 블렌드 0.652023 / 게이트 뒤 0.652399 (기대 0.652028) / SK(X 없이) 0.653134 / X 뒤 0.658690 (기대 0.658320) / SK **0.659055 (기대 0.659055 = E1 (iv-ii))**. 차이 최대 0.00037 → 맞음. X T = 설정 값.
+- **속도**: nf4 계산 fp16 0.12 ~ 0.13초/행·모델(두 GPU 동시) = bf16(1.04, (a) 실측)의 약 1/8. 숨은 test 예상: H3m(GPU마다 5모델) 4,000행 0.71시간 / 6,000행 1.07시간, 커널 전체 약 2.1 / 2.8시간(n-gram 0.48 + 4B 6모델 0.6 ~ 0.9 + DeBERTa·X, 추정).
+- submission.parquet (3, 2), md5 61550c3142fa8b51081b164fd5dceab0 ((a)와 같은 1순위).
+- S1에 status msg_b8c65b51367a로 알림. 제출은 S1(09:00 KST 뒤).
+- 출처 원문(`kernel_b2/kernel-metadata.json`). push 전에 result.md에 옮기지 못했고 push 뒤에 옮깁니다(내용은 생성기가 우리 계정·Qwen 공식만 assert, expq 출처 대조 통과):
+```json
+{
+  "id": "blkbeansoymilk/ntl-v15-h3s-b2",
+  "title": "ntl-v15-h3s-b2",
+  "code_file": "ntl-v15-h3s-b2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "blkbeansoymilk/ntl-open-pool-20261118",
+    "blkbeansoymilk/ntl-lora-weights-v9-fullpool",
+    "blkbeansoymilk/ntl-deberta-v11h4",
+    "blkbeansoymilk/ntl-v15-h3k-weights",
+    "blkbeansoymilk/ntl-v15-h3s-xenc"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/4b-base/1",
+    "qwen-lm/qwen-3/Transformers/8b-base/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}
+```
+
+## 4. 제출과 LB (제출은 S1)
+- (a) ref **59411119** (S1, 12-06 07:38). LB 대기 (채점 재실행 4 ~ 6시간).
+- (b′) S1이 09:00 뒤 제출 예정.
+
+## 5. 배운 것
+- **T4에서 nf4 계산 fp16이 bf16보다 약 8배 빠르고(0.12 대 1.04초/행·모델), PC bf16 학습 OOF와 1순위 일치는 0.994 ~ 0.996**입니다(bf16 0.9963과 거의 같음). T4 커널에서 nf4 어댑터를 쓸 때는 fp16 계산이 기본값이 될 만합니다. 양자화 없는 fp16(H3k)은 0.878이었으므로 일치를 만드는 것은 nf4 양자화입니다.
+- T4 두 장에 fold 모델을 스레드로 나누면(GPU마다 모델 하나) 두 GPU가 동시에 같은 속도로 돕니다((a) 1.03 / 1.04초/행). bitsandbytes 0.50.2는 cuda:1에서도 문제없었습니다.
+
+## 삭제함
+- `out/v15/H3s/smoke_a`(70MB), `smoke_b`(49MB), `smoke_b2`(78MB), `out/v15/H3s/xds`(2.5GB, 교차 인코더 하드 링크 — 원본 `out/v15/R8·R11·R12/weights/`는 남김), H3n의 `out/v15/H3n/smoke`(56MB), `out/v15/H3n/proxy_ds`(4.4MB). 커널 출력 `kernel_out_a`·`kernel_out_b2`와 로그는 남김.
