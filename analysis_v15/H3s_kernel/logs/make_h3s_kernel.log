@@ -280,5 +280,161 @@ v15 커널 메타데이터 대비 바뀐 키: ['code_file', 'dataset_sources', '
 == (b) v15 대비 바뀐 코드 셀 [8, 10, 16, 22, 24], 마크다운 [0], 새 셀 위치(새 번호) [23, 24, 25, 38]
 v15와 한 글자도 같은 셀: [18, 19, 21, 26, 30, 32, 34]
 
+######## (b2) 저장: analysis_v15/H3s_kernel/kernel_b2/ntl-v15-h3s-b2.ipynb md5 2b7c6009201e7e2ce7bc98f6cd347a79 | 셀 43개
+{
+  "id": "blkbeansoymilk/ntl-v15-h3s-b2",
+  "title": "ntl-v15-h3s-b2",
+  "code_file": "ntl-v15-h3s-b2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "blkbeansoymilk/ntl-open-pool-20261118",
+    "blkbeansoymilk/ntl-lora-weights-v9-fullpool",
+    "blkbeansoymilk/ntl-deberta-v11h4",
+    "blkbeansoymilk/ntl-v15-h3k-weights",
+    "blkbeansoymilk/ntl-v15-h3s-xenc"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/4b-base/1",
+    "qwen-lm/qwen-3/Transformers/8b-base/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}
+v15 커널 메타데이터 대비 바뀐 키: ['code_file', 'dataset_sources', 'id', 'model_sources', 'title']
+-- v15 셀 0 diff
+@@ -0,0 +1,6 @@
++> **v15-H3s(b′) · H3m 판독기 앙상블 제출 커널 (E1 (iv-ii)): v15의 LoRA 자리를 4B fold 평균(v15 셀 그대로)과 H3m(Qwen3-8B-Base 앞 18층 L18A, 우리가 PC에서 학습) 두 시드 fold 10개 평균의 log 확률 가중 평균(0.2 / 0.8, 다시 정규화, 게이트 입력도 섞은 값)으로 바꾸고, 게이트 뒤에 clean3 교차 인코더로 X 슬롯을 재분배합니다. H3m은 bitsandbytes nf4이고, 커널 첫 부분에서 계산 fp16을 검증 행으로 재서 일치 98% 이상이면 fp16 모델 10개, 아니면 bf16 seed 42 모델 5개(E1 (iv-i))로 자동 대체합니다. T4 두 장에 모델을 나눠 동시에 돌립니다. 블렌드 0.2 / 0.6 / 0.2, 회사 게이트, G2 중심화, Sinkhorn은 v15 그대로입니다.**
++>
++> 만든 스크립트: `analysis_v15/H3s_kernel/make_h3s_kernel.py`. 설계: `analysis_v15/H3s_kernel/design.md`.
++>
++> ---
++>
+-- v15 셀 8 diff
+@@ -85,0 +86,32 @@
++    # v15-H3s: H3m L18A 판독기 (analysis_v15/H3s_kernel/design.md). 구조 값은 train_h3.py STRUCTS["L18A"]·CFG와 같음 (공통 키는 v15 값과 같음)
++    struct='L18A',
++    echo_sep='\n\n',
++    lora_targets=['q_proj', 'k_proj', 'v_proj', 'o_proj'],
++    bos_id=151643,
++    pad_id=151643,
++    predict_batch_size=16,
++    h3k_trainable=8241170,
++    h3k_n_lora=72,
++    h3k_n_linear4bit=126,
++    h3k_mode="nf4-bf16",         # PC 학습과 같은 bitsandbytes nf4 double quant, 계산 bf16 (R15 Colab T4 일치 0.9963·0.9926)
++    h3k_seeds=[[42, 'ntl_lora_v15h3_fold{k}_s42.pt'], [1042, 'ntl_lora_v15h3_fold{k}_s1042.pt']],  # 실행 셀이 고른 구성으로 바꿈 (h3s_cfgs)
++    h3k_folds=[0, 1, 2, 3, 4],
++    h3k_oof_file="ntl_lora_v15h3m_s42_oof.npz",  # PC가 저장한 seed 42 OOF 로짓 (온도·게이트·OOF 점검에 씀)
++    h3k_piece="ntl_lora_v15h3_oof_fold{k}_s{seed}.npz",  # fold 조각 (커밋 실행의 검증 행 다시 계산과 비교)
++    h3k_stop_h=8.0,              # GPU마다: fold 모델 시작 전 '경과 + 그 GPU의 fold 모델 평균 시간'이 넘으면 남은 fold 모델을 건너뜀 (첫 모델은 항상)
++    h3k_recheck=True,            # 커밋 실행에서만: GPU마다 첫 fold 모델로 그 fold 검증 행을 다시 계산해 PC 조각과 비교 (기록만)
++    h3s_max_gpus=2,              # fold 모델을 나눠 돌릴 GPU 수 (T4 두 장). fold k는 GPU k % 장수
++    h3s_devices=None,            # 로컬 점검용 덮어쓰기 (예: ["cpu", "cpu"])
++    # v15-H3s(b′): LoRA 자리 = 판독기 앙상블 (E1 ntl_eval --readers, 게이트 입력 mix) + 게이트 뒤 clean3 X (B3k 셀 원문)
++    h3s_cfgs={'ii': {'seeds': [[42, 'ntl_lora_v15h3_fold{k}_s42.pt'], [1042, 'ntl_lora_v15h3_fold{k}_s1042.pt']], 'oof_file': 'ntl_lora_v15h3m_mean2_oof.npz', 'w8': 0.8, 'T_full': {'gem': 1.5, 'glm': 2.0, 'fg53': 3.0, 'fgfl': 1.5}, 'expect': {'blend': 0.652023, 'gate': 0.652028, 'sk_nox': 0.653134, 'gate_x': 0.65832, 'sk': 0.659055}, 'desc': '4B 0.2 / H3m 두 시드 fold 10개 평균 0.8 + clean3 X (E1 iv-ii)'}, 'i': {'seeds': [[42, 'ntl_lora_v15h3_fold{k}_s42.pt']], 'oof_file': 'ntl_lora_v15h3m_s42_oof.npz', 'w8': 0.8, 'T_full': {'gem': 1.5, 'glm': 2.0, 'fg53': 8.0, 'fgfl': 2.0}, 'expect': {'blend': 0.647571, 'gate': 0.647944, 'sk_nox': 0.651278, 'gate_x': 0.654604, 'sk': 0.657569}, 'desc': '4B 0.2 / H3m seed 42 fold 5개 평균 0.8 + clean3 X (E1 iv-i)'}},
++    h3s_fp16_min_agree=0.98,     # nf4 계산 fp16의 검증 행 1순위 일치(GPU마다) 기준. 못 미치면 bf16 구성 i
++    h3s_budget_h=8.0,            # 고른 구성의 예상 끝 시각(H3m 추론 끝 + 나머지)이 이 안이어야 함
++    h3s_rest_h=0.25,             # H3m 추론 뒤 남은 구간(블렌드·게이트·교차 인코더·제출) 여유
++    h3s_mix_w8=0.8,               # H3m 판독기 가중 (실행 셀이 고른 구성 값으로 다시 넣음)
++    b3_x_beta=0.5,
++    b3_x_T={'gem': 1.5, 'glm': 2.0, 'fg53': 3.0, 'fgfl': 1.5},  # 실행 셀이 고른 구성의 전체 OOF T_p로 바꿈
++    b3_x_seeds=[42, 142, 242], b3_x_file="xenc_clean_seed{seed}.pt",  # R8·R11·R12 clean 교차 인코더, 세 시드 s 평균
++    b3_x_max_len=640, h22_infer_batch=32,
++    b3_x_pair_cap=20000, b3_x_partner_cap=8,
++    b3_x_table="xenc_scores_clean_avg3.parquet",
++    h3s_expect={'blend': 0.652023, 'gate': 0.652028, 'sk_nox': 0.653134, 'gate_x': 0.65832, 'sk': 0.659055},  # 실행 셀이 고른 구성 값으로 바꿈
+@@ -87,0 +120,20 @@
++
++# v15-H3s: 기록. marks = 노트북 시작부터 구간 끝까지의 초. h3s_report.json으로 저장
++import threading
++H3 = dict(marks={}, folds=[], skipped=[], notes=[], rerun="KAGGLE_IS_COMPETITION_RERUN" in os.environ)
++H3S_LOCK = threading.Lock()
++
++
++def h3k_mark(name):
++    H3["marks"][name] = round(time.time() - T0, 1)
++    print(f"[H3S] 구간 끝 {name}: {H3['marks'][name]:.0f}초 ({(time.time() - T0) / 60:.1f}분)", flush=True)
++
++
++def h3k_save():
++    with H3S_LOCK:
++        with open(WORK_DIR / "h3s_report.json", "w", encoding="utf-8") as f:
++            json.dump(H3, f, ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
++
++
++# v15-H3s(a): B3k X 슬롯 셀(원문 그대로)이 쓰는 이름. 대리 계산은 하지 않음
++B3, b3_mark, b3_save, B3_PX_ON = H3, h3k_mark, h3k_save, False
+-- v15 셀 10 diff
+@@ -63,0 +64,36 @@
++
++
++# ---- v15-H3s: nf4 사전 점검 (n-gram 전에, GPU마다). wheel 설치 → Linear4bit(nf4, double quant, 계산 bf16) 순전파 한 번. 실패하면 멈춤
++if str(CFG["h3k_mode"]).startswith("nf4"):
++    import torch as _torch
++    if _torch.cuda.is_available() and not CFG.get("h3s_devices"):
++        try:
++            import importlib, importlib.util, subprocess, sys
++            if importlib.util.find_spec("bitsandbytes") is None:
++                _whl = sorted(glob.glob(str(INPUT_ROOT / "**/bitsandbytes-*.whl"), recursive=True))
++                assert _whl, "bitsandbytes wheel이 입력에 없습니다."
++                _pr = subprocess.run([sys.executable, "-m", "pip", "install", "--no-index", "--no-deps", "--quiet", _whl[0]], capture_output=True, text=True)
++                print(f"[H3S] pip install {Path(_whl[0]).name}: 종료 코드 {_pr.returncode} {(_pr.stdout + _pr.stderr).strip()[-300:]}", flush=True)
++                assert _pr.returncode == 0, "bitsandbytes 설치 실패"
++                importlib.invalidate_caches()
++            import bitsandbytes as _bnb
++            _dt = _torch.bfloat16 if CFG["h3k_mode"] == "nf4-bf16" else _torch.float16
++            for _g in range(min(_torch.cuda.device_count(), CFG["h3s_max_gpus"])):
++                _t = time.time()
++                with _torch.cuda.device(_g):
++                    _lin = _bnb.nn.Linear4bit(512, 256, bias=False, compute_dtype=_dt, compress_statistics=True, quant_type="nf4").to(f"cuda:{_g}")
++                    _x = _torch.randn(16, 512, device=f"cuda:{_g}", dtype=_dt)
++                    with _torch.no_grad(), _torch.autocast("cuda", dtype=_dt):
++                        _o = _lin(_x)
++                    _torch.cuda.synchronize(_g)
++                    assert tuple(_o.shape) == (16, 256) and bool(_torch.isfinite(_o.float()).all()), f"Linear4bit 출력 {tuple(_o.shape)}"
++                    _w = _bnb.functional.dequantize_4bit(_lin.weight.data, _lin.weight.quant_state).to(_dt)
++                    _md = (_o.float() - (_x @ _w.t()).float()).abs().max().item()
++                print(f"[H3S] nf4 사전 점검 통과 cuda:{_g}: bitsandbytes {_bnb.__version__}, torch {_torch.__version__}, {_torch.cuda.get_device_name(_g)} "
++                      f"capability {_torch.cuda.get_device_capability(_g)}, 계산 {_dt}, 출력 {_o.dtype}, 풀어 곱한 값과 최대 차이 {_md:.3g}, {time.time() - _t:.1f}초", flush=True)
++                del _lin, _x, _o, _w
++        except Exception as e:  # noqa: BLE001
++            print(f"== H3S FAIL == (nf4 사전 점검) {type(e).__name__}: {e}", flush=True)
++            raise
++    else:
++        print("[H3S] nf4 사전 점검: GPU가 없어 건너뜀")
+-- v15 셀 16 diff
+@@ -205,0 +206 @@
++h3k_mark("ngram")  # v15-H3s
+-- v15 셀 22 diff
+@@ -70,0 +71 @@
++h3k_mark("deberta")  # v15-H3s
+-- v15 셀 24 diff
+@@ -33,0 +34,8 @@
++    # v15-H3s(b′): LoRA 자리 = 4B·H3m 판독기 log 확률(각자 OOF 온도)의 가중 평균을 다시 정규화 (E1 ntl_eval --readers, 게이트 입력 mix)
++    T_H3M = best_temperature(h3m_oof, y)
++    _w8 = CFG["h3s_mix_w8"]
++    lora_lp = log_softmax_np((1 - _w8) * lora_lp + _w8 * log_softmax_np(h3m_oof, T_H3M))
++    lora_test_lp = log_softmax_np((1 - _w8) * lora_test_lp + _w8 * log_softmax_np(h3m_test, T_H3M))
++    oof_lps["lora"], test_lps["lora"] = lora_lp, lora_test_lp
++    H3["mix"] = dict(w8=_w8, T_4B=float(T_LORA), T_H3M=float(T_H3M))
++    print(f"LoRA 자리 = 판독기 앙상블 4B {1 - _w8:.1f} / H3m {_w8:.1f} (H3m 온도 {T_H3M}, 구성 {H3.get('pick')})")
+@@ -87,0 +96 @@
++H3["weights"] = dict(weights)  # v15-H3s
+== (b2) v15 대비 바뀐 코드 셀 [8, 10, 16, 22, 24], 마크다운 [0], 새 셀 위치(새 번호) [23, 24, 25, 30, 31, 32, 41]
+v15와 한 글자도 같은 셀: [18, 19, 21, 26, 30, 32, 34]
+X 슬롯 셀 세 개 = B3k 노트북 셀 29·30·31 원문
+
 v15 커널 노트북 md5 (바꾸지 않음): 919346cc6064e2c2268305978a2468b1 | B3k 노트북 md5: bc20f21230572c3ea04e8cfdcd52404d | train_h3.py md5 a5b905e57baf7d6596deee2fa08a9265
 make_h3s_kernel 끝

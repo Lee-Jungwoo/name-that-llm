@@ -1,0 +1,14 @@
+{
+  "title": "v15-H3s(b2) 제출 커널 CPU 점검 (작은 가짜 Qwen3·DeBERTa, 스레드 둘로 fold 나누기, 실패 이어 돌리기, 채점 재실행 길, 1코어, 판독기 앙상블·fp16 고르기·대체 길 포함, 약 30분)",
+  "requester_name": "v15-H3s",
+  "requester_dispatch": "ctx_206139ac78f0",
+  "kind": "cpu",
+  "job_id": "v15_h3s_smoke_b2",
+  "cmd": "bash analysis_v15/H3s_kernel/run_smoke.sh b2",
+  "log": "analysis_v15/H3s_kernel/logs/smoke_cpu_b2.log",
+  "done_marker": "### H3s(b2) CPU 점검 끝",
+  "fail_marker": "== SMOKE b2 실패 ==",
+  "est_mem_gb": 4,
+  "est_cores": 1,
+  "timeout_h": 1.5
+}
