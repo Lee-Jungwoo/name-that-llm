@@ -66,7 +66,8 @@ print(f"작은 모델 hidden {H}, 층 {L}, 헤드 {nq}(KV {nkv}) -> 기대 학�
 BASE_CFG = dict(force_lora=True, h3_expect=EXPECT, h3_smoke_limit=64,
                 h3_fake_probe=dict(P1=5.0, P2=6.0, P3=8.0, P4=5.0, P5=7.0, P6=9.0, P7=6.5), h3_fake_oom=["P6"],
                 h3_fake_s_per_step=dict(P1=4.8, P2=4.0, P3=4.5, P4=5.7, P5=4.1, P6=3.0, P7=4.3), h6c_infer_rows_per_s=1e9,
-                h8_curve_stop={"2": -1.0, "4": -1.0, "margin": 0.03})
+                h8_curve_stop={"2": -1.0, "4": -1.0, "margin": 0.03},
+                stage1_budget_h=10.0)  # smoke 예산(3.3085) - (Stage 2 3.0 + 0.5)이 음수라 Stage 1 시간 예산은 따로 줌 (첫 smoke 실패 원인)
 # 예산 식 (탐침 P2 4.0 s/스텝, 64행 -> Stage 1 8스텝(frac 0.7이면 6), Stage 2 5 fold x 540스텝, r 1.10):
 #   1.0: (8 + 2700) x 4 / 3600 x 1.1 = 3.30978시간, 0.7: (6 + 2700) x 4 / 3600 x 1.1 = 3.30733시간 -> 한도 3.3085면 1.0만 넘음
 BUDGET_A = 3.3085
