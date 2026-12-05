@@ -6743,3 +6743,37 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v15/H3s_kernel/design.md), 결과 [result.md](analysis_v15/H3s_kernel/result.md), 생성기 `make_h3s_kernel.py`, 상수 `select_h3s.py`·`select_h3s_b2.py`, 점검 `smoke_cpu.py`.
 - 삭제함: `out/v15/H3s/smoke_a·smoke_b·smoke_b2`(197MB), `out/v15/H3s/xds`(2.5GB 하드 링크, 원본 유지), H3n `out/v15/H3n/smoke`(56MB)·`proxy_ds`(4.4MB).
+
+## 실험 15-H6c. PC H6 P0(Qwen3-14B-Base 앞 18층 L18A, nf4, 예산 A 44,984행)를 Colab L4에서 이어 끝냄 — 참고 숫자 (Colab L4 약 3.3시간, 사용자 결정 U3으로 H8로 바뀜, 제출 없음)
+
+> [!NOTE]
+> **요약** · PC에서 멈춘 nf4 P0 Stage 1을 이어서 끝냈습니다(이어 하기 손실 1.9279, 띠 안). Stage 2 fold 0 단독 BA **0.5241** < 문턱 0.5630 → 규칙 결과는 기각 제안입니다. 같은 예산 8B 0.5630, 4B 0.5426보다 낮습니다. 참고 교체 SK Δ −0.0278 [−0.0537, −0.0032], 고침 27 / 망침 42. 본 학습은 U3(A100 bf16 풀 전체)에 따라 H8로 넘겼습니다.
+
+### 배운 것
+
+- 예산 A·nf4에서는 14B 앞 18층이 8B보다 낮았습니다(곡선 25% 0.3204). 풀 전체·bf16 결과는 따로 봐야 합니다(→ 15-H8).
+- `make_h6c_run.py`의 T6 치환이 grad_ckpt·grad_norm_pos·attn_pos 점검을 주석으로 밀어냈습니다(값은 출력상 정상). H8 사본에서 고쳤습니다.
+
+파일: 설계 [design.md](analysis_v15/H6c_colab/design.md), 결과 [result.md](analysis_v15/H6c_colab/result.md), 로그 `analysis_v15/H6c_colab/logs/`.
+- 삭제함: nf4 재개용 체크포인트 서버 사본 둘(117M씩), `out/v15/H6c/smoke`(74M)·`work`·`.tmp`. PC 원본은 그대로.
+
+## 실험 15-H8. Qwen3-14B-Base 앞 18층 bf16(양자화 없음) 풀 전체 230,950행 Stage 1 — lr 2e-4(H8)·1e-4(H8b) 둘 다 25% 곡선 점검에서 멈춤 (Colab A100 VM 1 하나 약 2.3시간, 판정 입력 없음, 제출 없음)
+
+> [!NOTE]
+> **요약** · H3m(8B L18A)과 같은 데이터·순서(행 md5 같음, 배치 해시 8b9c46e8121a)에 백본만 14B bf16으로 바꿨습니다. A100에서 4 x 2 checkpointing 끔, 0.457 s/스텝(예상 전체 4.5시간).
+> - H8 (lr 2e-4, warmup 5%): 25% Stage-1만 fold 0 BA **0.2667**. warmup 정점 직후 학습 손실이 3.24로 튐.
+> - H8b (S1 결정, lr 1e-4, warmup 10%): 12.5% 0.3593(H3m 0.2833보다 높음), 25% **0.4148**.
+> - 멈춤 기준 0.4237(H3m 0.4537 − 0.03) 둘 다 미달 → 미리 정한 대로 끝냄. OOF·ntl_eval 없음.
+
+> [!IMPORTANT]
+> - 설계 `analysis_v15/H8_14b_bf16/design.md`(ad29238 결과 전, 9장 294b77e, 10장 H8b 33d3f14는 결과 뒤 바꿈). 외부 가중치는 `Qwen/Qwen3-14B-Base` 공식 원본뿐입니다.
+> - CPU smoke(작은 Qwen3, 실제 풀): 예산 멈춤·frac 0.7·곡선 멈춤·VM 멈춤·끝까지 + fp16 점검 다섯 경로 통과(56분, expq).
+
+### 배운 것
+
+- 14B 앞 18층에 8B용 lr 2e-4는 큽니다. lr 1e-4로 25% BA가 +0.148 올랐습니다(같은 첫 갱신·순서).
+- lr 1e-4에서 14B는 초반(12.5%)엔 8B보다 빨랐지만 25%에선 8B보다 −0.039였습니다. 그 뒤 따라잡는지는 모릅니다. 25% 한 점 기준이 큰 백본에 엄했을 수 있습니다(추정).
+- A100 40GB bf16 14B 18층: 4 x 2 checkpointing 끔이 가장 빠름(26.6GiB), 8 x 1 끔은 OOM.
+
+파일: 설계 [design.md](analysis_v15/H8_14b_bf16/design.md), 결과 [result.md](analysis_v15/H8_14b_bf16/result.md), 코드 `make_h8_run.py`·`make_h8b_run.py`·`smoke_cpu.py`·`run_eval.sh`·`colab/`·`colab_h8b/`, 로그 `analysis_v15/H8_14b_bf16/logs/`.
+- 삭제함: 두 실행의 재개용 체크포인트(117M씩), `out/v15/H8/smoke`(97M)·`work`·`.tmp`.
