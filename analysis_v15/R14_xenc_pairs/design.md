@@ -53,6 +53,7 @@
 | `r14lib.py` | h22lib·커널 셀 이름 공간의 PAIRS·NAMES를 **같은 객체를 고쳐** 일곱 쌍으로(식은 그대로). 머리 순서 gem, glm, fg53, fgfl, lusol, g55k3, solte |
 | `prep_r14.py` | 새 쌍 짝 파일 `out/v15/R14/inputs/r14_pair_<쌍>.parquet`, 추론 순서쌍 `needed_pairs_r14.parquet` = S2 needed_pairs 13,398 + 새 쌍 230(OOF m18 214 ∪ ntl_eval 작은 묶음 경로 m3·m2·m1 R 20 표본에서 생기는 것), 대리 새 순서쌍 `r8_px_r14new.parquet` 406개(표본 H41·A·B × 구성 v15·B3에서 일곱 쌍으로 만든 순서쌍 중 R8 목록에 없는 것), 기대값 `r14_expect.json` |
 | `colab/make_deb_run.py` | 실행 사본 `out/v15/R14/run/pairs7.ipynb`. **R8 실행 사본 clean.ipynb 대비 바뀐 줄 4개 + 더한 줄 3개**: NTL_CFG(h22_expect·r8_expect 일곱 쌍, h22_max_s_per_step 4.7), H22_PAIRS에 새 쌍 세 줄, H22_NEEDED, 꼬리표 pairs7, 가중치 이름 `xenc_pairs7_seed42.pt` (도구가 diff 줄 수를 확인) |
+| **고침 (12-06 01:26, 결과 전)** | VM 1(01:18~01:25 KST, GPU 0.1175시간)이 Cell 1 Colab 분기 assert(`/content/data/h22/needed_pairs.parquet`)에서 5초 만에 멈춤: bootstrap은 `needed_pairs_r14.parquet`를 올림. make_deb_run.py가 그 경로도 바꿈(R8 clean.ipynb 대비 **바뀐 줄 5개 + 더한 줄 3개**, 새 md5 `f3babec782e187ea58316b3a09f87633`). smoke_cpu.py에 "Colab 분기가 읽는 /content 파일·h22_find 이름을 bootstrap.sh가 모두 올림" 점검 추가(고치기 전 사본에서는 이 점검이 그 파일을 잡음). 판정 입력·평가·학습 내용은 바뀌지 않음. GPU 합은 R14 승인 4시간 안(0.1175 + STOP_H 3.7, 하드 3.8) |
 | `colab/` 나머지 | 저장 위치 `out/v15/R14/`, 세션 `ntl-v15r14`, 파일 이름, 새 입력 5개 올리기, `STOP_H` 기본 3.7 |
 | `smoke_cpu.py`, `run_smoke.sh` | 작은 무작위 DeBERTa로 R14 사본과 R8 사본을 함께 돌려 봄(6장) |
 | `ntl_eval_r14.py`, `r14_proxy_eval.py`, `check_recv.py`, `run_eval.sh` | 결과가 온 뒤 평가(5장). 평가 식은 `tools/eval/ntl_eval.py`·`proxy_boot.py`·커널 셀 원문 그대로, 쌍 목록만 r14lib |

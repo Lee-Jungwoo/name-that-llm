@@ -99,6 +99,23 @@ def defs(cells):
 da, db = defs(ca), defs(cb)
 check(da == db, f"{CT}.ipynb의 함수·클래스 {len(db)}개 원문이 R8 clean.ipynb와 모두 같음 (학습·추론 {len(SAME_DEFS)}개 포함)")
 check(len(ca) == len(cb) and sum(x != y for x, y in zip(ca, cb)) == 2, f"셀 {len(cb)}개 중 다른 셀 {sum(x != y for x, y in zip(ca, cb))}개 (Colab 준비, 교차 인코더 정의)")
+# 0b. Colab 경로(이 CPU 점검은 /content 분기를 타지 않음): 실행 사본이 읽는 /content 파일·h22_find 이름을 bootstrap.sh가 모두 올리는가
+#     (v15-R14 VM 1 실패 01:23: Colab 분기 assert가 needed_pairs.parquet를 요구, bootstrap은 needed_pairs_r14.parquet를 올림)
+BS = (HERE / "colab/bootstrap.sh").read_text(encoding="utf-8")
+NBT = "\n".join(cb)
+
+
+def uploaded(path):
+    d, b = path.rsplit("/", 1)
+    return path in BS or (f"{d}/$f" in BS and re.search(rf"\bfor f in [^;\n]*\b{re.escape(b)}\b", BS) is not None) or (f"{d}/$(basename $f)" in BS and b.startswith("r8_px_"))
+
+
+CP = sorted(set(re.findall(r'"(/content/(?:data|run)/[^"*${}]+\.[a-z]+)"', NBT)))
+HF = sorted(set(re.findall(r'h22_find\("([^"]+)"\)', NBT)) | set(re.findall(r'"([\w.]+\.parquet)"\),?\s*(?:#[^\n]*)?\n', re.search(r"H22_PAIRS = \{.*?\n\}", NBT, re.S).group(0)))
+            | {re.search(r'H22_NEEDED = "([^"]+)"', NBT).group(1)})
+bad = [p for p in CP if not uploaded(p)] + [n for n in HF if n not in BS]
+check(CP and "/content/data/h22/needed_pairs_r14.parquet" in CP and "/content/data/h22/needed_pairs.parquet" not in NBT and not bad,
+      f"Colab 분기가 읽는 /content 파일 {len(CP)}개 {CP}와 h22_find 이름 {len(HF)}개를 bootstrap.sh가 모두 올림 (안 올리는 것 {bad})")
 CFG_NB = {}
 for k, cells in (("s142", ca), ("clean", cb)):
     CFG_NB[k] = json.loads(re.search(r"NTL_CFG='(\{.*\})'", "\n".join(cells)).group(1))

@@ -154,6 +154,8 @@ cv_folds = [(np.where(_z["fold"] != k)[0], np.where(_z["fold"] == k)[0]) for k i
         elif r8 and s.startswith("# v14-H22 실행:"):
             s = rep(s, 'PT["val"] = PT.prompt_canon.map(', R8_T4C + 'PT["val"] = PT.prompt_canon.map(')
             s = rep(s, 'print("== H22 TRAIN DONE ==", elapsed(), flush=True)', R8_PX_CALL + 'print("== H22 TRAIN DONE ==", elapsed(), flush=True)')
+        if '"/content/data/h22/needed_pairs.parquet"' in s:  # v15-R14 고침(VM 1 실패 01:23): Colab 분기 assert도 bootstrap이 올리는 이름으로
+            s = rep(s, '"/content/data/h22/needed_pairs.parquet"', '"/content/data/h22/needed_pairs_r14.parquet"')
         c["source"] = s.splitlines(keepends=True)
         cells.append(c)
     assert "== H22 TRAIN DONE ==" in "".join(cells[-1]["source"])
@@ -180,9 +182,9 @@ if __name__ == "__main__":
         plus = [l for l in d if l.startswith("+") and not l.startswith("+++")]
         print(f"\n== R8 실행 사본 clean.ipynb 대비 diff: 지운 줄 {len(minus)}개, 더한 줄 {len(plus)}개")
         print("\n".join(l[:300] for l in d))
-        # 바뀐 줄 4개(NTL_CFG, H22_NEEDED, H22_TAG, 가중치 이름) + 더한 줄 3개(새 쌍)
-        assert len(minus) == 4 and len(plus) == 7, (len(minus), len(plus))
-        print("== diff 확인: R8 clean.ipynb와 다른 줄은 NTL_CFG, H22_TAG, 가중치 이름(같은 줄), 새 쌍 세 줄, H22_NEEDED 뿐")
+        # 바뀐 줄 5개(Colab 분기 needed assert 경로, NTL_CFG, H22_NEEDED, H22_TAG, 가중치 이름) + 더한 줄 3개(새 쌍)
+        assert len(minus) == 5 and len(plus) == 8, (len(minus), len(plus))
+        print("== diff 확인: R8 clean.ipynb와 다른 줄은 Colab 분기 needed assert 경로, NTL_CFG, H22_TAG, 가중치 이름(같은 줄), 새 쌍 세 줄, H22_NEEDED 뿐")
     else:
         src, dst = sys.argv[1], sys.argv[2]
         extra = json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}
