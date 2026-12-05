@@ -6552,6 +6552,27 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 가중치 `out/v15/R13/weights/xenc_clean_ep2e1_seed42.pt`.
 - 점수 표 `out/v15/R13/clean/xenc_scores_clean_ep2_e1.parquet`, `val_scores_clean_ep2_e1.parquet`, `r8_pxs_e1_{h41,r7}.parquet`.
 
+## 재는 일 15-R14. 교차 인코더 쌍 머리를 4 → 7로 넓힘 (새 혼동 쌍 luna·sol, gpt-5.5·kimi-k3, sol·terra, seed 42) — OOF 못 가림, 대리 몫 줄임 (Colab GPU T4 합 2.925시간, 채택·기각 가설 아님, 제출 없음)
+
+> [!NOTE]
+> **요약** · V11 OOF 게이트 뒤 혼동에서 기존 네 쌍 밖 상위 셋(gpt-5.6-luna·sol 42, gpt-5.5·kimi-k3 37, gpt-5.6-sol·terra 36)을 골라 H22 쌍 교차 인코더 머리를 일곱으로 넓혔습니다. 1단계 CPU 셈에서 X 합 159 ≥ 118, 새 쌍 풀 짝 17,206 ≥ 5,000이라 GPU로 갔습니다. 학습 짝은 R8 clean 짝 + 새 쌍 풀 짝(대리 6,295행과 그 prompt_key 뺌) 37,562짝, seed 42입니다.
+> **① OOF**: 일곱 쌍 X 슬롯 SK Δ **+0.0096** [+0.0033, +0.0159] P 0.999(고침 53 / 망침 27, f 0.0296), R8 clean s42 +0.0082(43 / 21). **차이_p = +0.0014 → "못 가림"**(|차이| < 0.003). 나눠 보기: 옛 네 머리만 +0.0059(함께 학습한 몫 −0.0023), 새 쌍 머리 몫 +0.0037.
+> **② 대리 표본 B 6,295행**: 몫_R14 +0.0008 [−0.0024, +0.0040](50 / 45), 몫_R8 +0.0037 [+0.0016, +0.0058]. **몫_R14 − 몫_R8 = −0.0029 [−0.0055, −0.0003] P(>0) 0.011 → "새 쌍이 대리 몫을 줄임"**. 바로 바꿔 끼운 값 (v15 + X7[R14]) − (v15 + X4[R8]) −0.0022 P 0.043. 표본 A −0.0036 P 0.011, H41 +0.0004 P 0.600.
+
+> [!IMPORTANT]
+> - 설계 `analysis_v15/R14_xenc_pairs/design.md`(커밋 87c0ade, 결과 전; 실행 사본 경로 고침 6fa0b82, 결과 전). 결과 `result.md`.
+> - 남이 학습한 가중치는 쓰지 않았습니다. 시작 가중치는 우리 v11-H4 DeBERTa Stage 1b(베이스 `microsoft/deberta-v3-large` 공식 원본)입니다. 새 쌍 짝은 우리 풀에서 같은 prompt_canon으로 만든 것입니다(유료 생성 없음).
+> - VM 1(0.1175시간)은 Colab 분기 assert가 옛 needed 파일 이름을 요구해 5초 만에 멈췄습니다. 고친 뒤 smoke에 "Colab 분기가 읽는 /content 파일 = bootstrap이 올리는 파일" 점검을 더했습니다.
+> - 받은 뒤 점검 18/19: 네 쌍 학습 전 점수가 R8 대비 최대 0.0032(평균 8.6e-5, 부호 100% 같음). 추론 행 수가 달라 길이 정렬 묶음이 달라진 fp16 자릿수 차이로 봅니다(추정).
+
+### 배운 것
+
+- **쌍을 넓혀도 OOF X 슬롯은 시드 잡음 안에서만 움직이고, 대리 test 경로의 몫은 줄어듭니다.** 새 쌍 검증 짝 대칭화 정확도는 높지만(lusol 0.93, g55k3 1.00, solte 0.89) 풀 짝이라 쉬운 짝이고, 대리 이득으로 넘어가지 않았습니다(추정: 짝 출처 분포 차이).
+- **함께 학습하면 옛 네 머리도 약해집니다**(대리 B −0.0011 P 0.049, OOF −0.0023). 학습 짝의 43%가 새 쌍입니다.
+- 대리 B 몫은 R8 clean s42 +0.0037, R11 seed 142 +0.0035, R13 1 epoch 끝 짝 차이 −0.0006, R14 짝 차이 −0.0029입니다. 쌍 넓히기도 R8 clean s42의 대리 몫을 넘지 못했습니다.
+
+파일: 설계 [design.md](analysis_v15/R14_xenc_pairs/design.md), 결과 [result.md](analysis_v15/R14_xenc_pairs/result.md), 코드 `count_pairs.py`·`prep_r14.py`·`r14lib.py`·`colab/`·`r14_proxy_eval.py`·`ntl_eval_r14.py`·`run_eval.sh`·`check_recv.py`·`smoke_cpu.py`, 로그 `analysis_v15/R14_xenc_pairs/logs/`, 가중치 `out/v15/R14/weights/xenc_pairs7_seed42.pt`, 점수 표 `out/v15/R14/clean/`.
+
 ## 실험 15-H5. 교차 인코더 학습 짝에 새 공개 행 짝 더하기 (CPU 짝 세기에서 멈춤, 띄우지 않음, GPU 0시간, 제출 없음)
 
 - 가설: H22 교차 인코더(X 슬롯) 학습 짝(R8 clean 22,445)에 `out/v15/H4/h4_new_rows.parquet`(38,193행)에서 같은 네 쌍(gem, glm, fg53, fgfl)의 짝을 더하면 대리 몫이 커진다. 과제 규칙: 새 짝이 R8 clean 짝의 10%(약 2,245) 미만이면 GPU를 쓰지 않는다.

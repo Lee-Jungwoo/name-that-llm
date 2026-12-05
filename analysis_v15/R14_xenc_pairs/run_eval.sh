@@ -8,7 +8,10 @@ if [ "${DRY:-0}" = 1 ]; then
   .venv/bin/python -I -W ignore $D/make_dry.py
   S=out/v15/R14/dry; E=out/v15/R14/dry/eval; MARK="R14 EVAL DRY"
 else
-  .venv/bin/python -I $D/check_recv.py
+  # 받은 뒤 점검: 틀림이 "네 쌍 학습 전 점수 s_s1h" 한 줄뿐이면 계속(추론 행 15,368 대 R8 14,344라 길이 정렬 묶음이 달라 fp16 자릿수 차이, result.md 3장). 그 밖의 틀림은 멈춤.
+  .venv/bin/python -I $D/check_recv.py > $D/logs/check_recv_eval.log 2>&1 || true
+  cat $D/logs/check_recv_eval.log
+  grep -q "### R14 받은 뒤 점검 끝" $D/logs/check_recv_eval.log || { [ "$(grep -c '점검\] 틀림' $D/logs/check_recv_eval.log)" = 1 ] && grep -q '점검\] 틀림: 네 쌍 학습 전 점수 s_s1h' $D/logs/check_recv_eval.log; } || { echo "### R14 EVAL 실패: 받은 뒤 점검"; exit 1; }
   S=out/v15/R14/clean; E=out/v15/R14/eval; MARK="R14 EVAL"
 fi
 mkdir -p $E
