@@ -163,7 +163,8 @@ def check_s4(a):
         d = m.group(0) if m else ""
         # 같은 dispatch의 queue 줄이 요청 뒤에 생겼거나, 요청 전에 이미 올라 running·queued이면 맞음
         # (예: S4가 먼저 재개하고 S3가 뒤에 requests.md에 적은 '이어 하기' 요청, 12-04 H48)
-        if not any(qd == d and (qt >= t - 1 or (len(q) > 4 and q[4].startswith(("running", "queued"))))
+        # S4가 requests.md 줄보다 몇 초~몇 분 먼저 queue 줄을 쓰는 일이 있음(12-06 H8b: queue 07:39:10, 요청 07:39:12)
+        if not any(qd == d and (qt >= t - 600 or (len(q) > 4 and q[4].startswith(("running", "queued"))))
                    for qt, qd, q in qrows):
             miss += 1
             say("ALARM", "s4", f"{r[0]} 요청이 {age:.0f}분째 queue.md에 없음: {title[:60]} → S4 입력창·상태 확인")
@@ -204,8 +205,15 @@ def check_s4(a):
         if idle > a.s4_min:
             say("WARN", "s4", f"Colab 빔: running 0·queued 0, 마지막 끝 {idle:.0f}분 전 → 대기 카드 요청서 확인")
     # failed 줄: 3시간 안에 끝난 failed이고, 그 뒤 같은 dispatch의 running·done 줄이 없으면 WARN
+    # 단 registry.md에서 그 dispatch 상태가 '끝'(S1이 마감, 다시 안 함)이면 끔 (12-06 H8·H8b 곡선 멈춤)
+    closed = set()
+    reg = os.path.join(ORCH, "registry.md")
+    for line in (open(reg, encoding="utf-8") if os.path.exists(reg) else []):
+        rr = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("|") and len(rr) > 3 and rr[3].startswith("끝"):
+            closed.update(did.findall(rr[1]))
     for qt, qd, r in qrows:
-        if len(r) > 7 and r[4].startswith("failed"):
+        if len(r) > 7 and r[4].startswith("failed") and qd not in closed:
             try:
                 te = ts(r[7])
             except ValueError:
