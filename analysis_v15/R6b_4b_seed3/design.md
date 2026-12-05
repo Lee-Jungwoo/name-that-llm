@@ -67,6 +67,18 @@ T1 세션 "재는 일 v15-R6b" (dispatch ctx_d97f8c44f26a, 상위 S1 ctx_e332618
 - `train_stage`(학습 식)는 S45 사본에서 한 글자도 바꾸지 않습니다. REF43 사본에만 "정한 스텝에서 멈춤" 세 줄을 넣습니다.
 - `diff_check.py`가 (가) 같은 도구로 만든 seed 43 사본과 seed 45 사본의 차이가 seed·태그 줄뿐인지, (나) s43 Kaggle 사본과 이 도구의 사본에서 학습 함수 셀(`train_stage`, `make_batches`, `build_classifier`, `predict_logits` 등)의 차이가 위 표의 줄뿐인지 봅니다. 결과는 GPU 요청 전에 이 절 아래에 덧붙입니다(기준은 그대로).
 
+### seed만 바뀌었는지 (12-05, GPU 실행 전, `logs/diff_check.log`. 위 기준은 그대로이고 결과만 덧붙임)
+
+| 비교 | 결과 |
+|---|---|
+| (가) 같은 도구로 만든 seed 43 사본 ↔ seed 45 사본 | 다른 줄 5쌍. 군 이름·태그를 지우고 비교하면 남는 줄이 없습니다. `lora_stage2_seed`가 든 줄은 2개입니다(`_CFGX`, 시작 셀 assert) |
+| (나) v12-H4 Kaggle 사본(md5 `a91f6933…`, s43·s44를 실제로 돌린 것) ↔ S45 사본, 학습 노트북에서 온 셀 6개 | 설정·데이터·fold·표본 함수 셀: 다른 줄 0개. LoRA 함수 셀: 더한 줄 5개(fold 시작 조건, `cv_after_stage1` 안), 뺀 줄 없음. LoRA 실행 셀: 1쌍("LoRA를 건너뜁니다" 출력 → 예외) |
+| (나) 함수별 | `train_stage`, `make_batches`, `build_classifier`, `predict_logits`, `tokenize_all`, `collate`, `add_lora`, `load_lora`, `trainable_state`, `batch_order_hash`, 클래스 `LoRALinear`·`StyleClassifier`: 글자까지 같음 |
+| (나) NTL_CFG | 차이 셋: `lora_stage2_seed` 43 → 45, `lora_file_tag`, `lora_test`(없음 = 기본 "full" → "folds") |
+| (다) REF43 사본 ↔ S45 사본 | REF43은 fold 시작 조건 5줄이 없고 `train_stage`에 멈춤 4줄이 있습니다. 나머지 앞 셀은 같습니다 |
+
+실행 사본 md5: REF43 `5042428c0c31e672b5e38c4c9d3b48a5`, S45 `fc7d7ac71d889ad9aaf3cf74d366e568` (학습 노트북 md5 `b4db05ac…`).
+
 ## 5. 점검과 실행
 
 ### 5.1 CPU smoke (expq, 작은 가짜 Qwen3, 약 8분)

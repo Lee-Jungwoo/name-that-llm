@@ -1,0 +1,270 @@
+===== expq v15_r6b_smoke_cpu 시작 2026-12-05 09:46:21 =====
+### 2026-12-05 09:46:21 R6b CPU smoke 시작 (2bbecba)
+out/v15/R6b/smoke/run/v15r6b_S45.ipynb 9 cells | 군 S45 | NTL_CFG {'batch_size': 4, 'grad_accum': 2, 'ngram_train_weights': [12.0], 'use_deberta': False, 'lora_stage2_seed': 45, 'lora_file_tag': 'v15r6b_s45', 'lora_test': 'folds'}
+out/v15/R6b/smoke/run/v15r6b_REF43.ipynb 8 cells | 군 REF43 | NTL_CFG {'batch_size': 4, 'grad_accum': 2, 'ngram_train_weights': [12.0], 'use_deberta': False, 'lora_stage2_seed': 43, 'lora_file_tag': 'v15r6b_ref43', 'lora_test': 'folds'}
+b4db05ac08cdf62568cfab54968bb8d0  name_that_llm_v12_H4.ipynb
+e64f7a94a1a98168959a92092fb17189  analysis_v15/R6b_4b_seed3/make_r6b_run.py
+5042428c0c31e672b5e38c4c9d3b48a5  out/v15/R6b/smoke/run/v15r6b_REF43.ipynb
+fc7d7ac71d889ad9aaf3cf74d366e568  out/v15/R6b/smoke/run/v15r6b_S45.ipynb
+
+######## 0 준비: v15r6b_S45.ipynb | 실행 폴더 prep | 0.0분
+CPU 점검: 베이스를 받지 않고 경로를 그대로 둠 | NTL_INPUT /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/input | NTL_WORK /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/prep
+v15-R6b 군 S45 | NTL_CFG {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_stage2_seed": 45, "lora_file_tag": "v15r6b_s45", "lora_test": "folds", "force_lora": true} | NTL_STOP_AT None
+[smoke] 0 준비 셀 0 끝 | 0.0분
+[smoke] 0 준비 셀 1 끝 | 0.0분
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+[smoke] 0 준비 셀 2 끝 | 0.0분
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+[smoke] 0 준비 셀 3 끝 | 0.5분
+[smoke] 0 준비 셀 4 끝 | 0.5분
+[smoke] 0 준비 셀 5 끝 | 0.5분
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3814.51it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+
+== 0. 준비 ==
+PASS T1 fold 줄이 나옴 (값은 scikit-learn 판에 따라 다름. fold는 넣어 둔 커널 분할을 씀) StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+PASS 쓰는 fold = oof_v4.npz의 fold, fold별 검증 행 [540, 540, 540, 539, 540] 
+PASS 파일 이름: Stage 1은 v9 이름, fold·OOF는 태그 ntl_lora_v15r6b_s45_fold0.pt
+PASS NTL_CFG: seed 45, 태그, folds, 4 x 2, 예산 1.0h, CFG seed 42 
+PASS Open Pool 없음(Stage 1을 하지 않음) 
+작은 Stage 1 가중치 md5 c6b77fae42644b1a0a778f54b3a88310
+다시 계산한 해시(마이크로 배치 4): {0: {42: 'efe8513b28b4', 43: 'cf4b58a7b925', 44: '526d9f9c70e2', 45: '917ec003c0c7'}, 1: {42: 'df0c0e4e3e5d', 43: 'da28212a3f27', 44: '7cff8ada9589', 45: 'ef9b83af56fd'}, 2: {42: '402e7d8fe2bb', 43: 'ec725c379026', 44: '6cb8b54e2b18', 45: '82379ed378ca'}, 3: {42: '15490f0738f3', 43: '2ca2c6b89862', 44: '27189ec6056a', 45: '2670d8bccb0d'}, 4: {42: 'e990d6f80026', 43: '833bdcc79f15', 44: '21acc1b6bc47', 45: '6a63ff971bb3'}} | numpy 2.5.5 | aarch64
+PASS 다시 계산한 해시: fold마다 seed 42·43·44·45가 모두 다름 
+
+######## A S45 첫 실행: v15r6b_S45.ipynb | 실행 폴더 s45 | 0.7분
+CPU 점검: 베이스를 받지 않고 경로를 그대로 둠 | NTL_INPUT /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/input | NTL_WORK /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/s45
+v15-R6b 군 S45 | NTL_CFG {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_stage2_seed": 45, "lora_file_tag": "v15r6b_s45", "lora_test": "folds", "force_lora": true, "stage2_budget_h": 0.002} | NTL_STOP_AT 1796453221.0886507
+[smoke] A S45 첫 실행 셀 0 끝 | 0.7분
+[smoke] A S45 첫 실행 셀 1 끝 | 0.7분
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+[smoke] A S45 첫 실행 셀 2 끝 | 0.7분
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: 0.3145
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+[smoke] A S45 첫 실행 셀 3 끝 | 1.1분
+[smoke] A S45 첫 실행 셀 4 끝 | 1.1분
+[smoke] A S45 첫 실행 셀 5 끝 | 1.1분
+T3 Stage 1 가중치(입력): /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/input/r6b/ntl_lora_v9_stage1.pt md5 c6b77fae42644b1a0a778f54b3a88310 (기대 c6b77fae42644b1a0a778f54b3a88310)
+== R6b START == v15r6b_s45 | stage2 seed 45 | CFG seed 42 | 배치 4 x 2 | lora_test folds | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/s45 | 이미 있는 fold 가중치 [] | NTL_STOP_AT 1796453221.0886507 | 0.5분
+[smoke] A S45 첫 실행 셀 6 끝 | 1.1분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/tiny_qwen3, LoRA 실행=True
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3444.11it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+저장된 Stage 1 가중치를 사용합니다: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/input/r6b/ntl_lora_v9_stage1.pt
+stage1 fold 0 BA: 0.0574 | 0.8분
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 efe8513b28b4 / 실행 seed 45 917ec003c0c7
+[stage2-fold0] 시간 예산 도달, 7/540 스텝에서 중단
+fold 0: LoRA BA 0.0574 | 1.3분
+[stage2-fold1] 첫 epoch 배치 순서 해시: seed 42 df0c0e4e3e5d / 실행 seed 45 ef9b83af56fd
+[stage2-fold1] 시간 예산 도달, 7/540 스텝에서 중단
+fold 1: LoRA BA 0.0574 | 1.9분
+== R6b STOP == v15r6b_s45 | RuntimeError: fold 2: NTL_STOP_AT까지 -0분 < 20분. 다음 VM에서 이어 합니다. | 1.9분
+[smoke] A S45 첫 실행 예외: RuntimeError: fold 2: NTL_STOP_AT까지 -0분 < 20분. 다음 VM에서 이어 합니다.
+
+== A. S45 첫 실행 (fold 2 앞에서 멈춤) ==
+PASS A 시작 표시 
+PASS A T3 줄: Stage 1 md5 
+PASS A 저장된 Stage 1을 읽음(입력 폴더), Stage 1 학습 없음 
+PASS A LoRA 층 72개, 깊이 7개 
+PASS A stage1 fold 0 BA 줄 
+PASS A fold 0·1만 학습 ['stage2-fold0', 'stage2-fold1']
+PASS A 멈춤 표시 RuntimeError: fold 2: NTL_STOP_AT까지 -0분 < 20분. 다음 VM에서 이어 합니다.
+PASS A 파일: fold 0·1 가중치와 Stage 1 사본만 ['ntl_lora_v15r6b_s45_fold0.pt', 'ntl_lora_v15r6b_s45_fold1.pt', 'ntl_lora_v9_stage1.pt']
+
+######## B S45 이어 하기: v15r6b_S45.ipynb | 실행 폴더 s45 | 2.5분
+CPU 점검: 베이스를 받지 않고 경로를 그대로 둠 | NTL_INPUT /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/input | NTL_WORK /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/s45
+v15-R6b 군 S45 | NTL_CFG {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_stage2_seed": 45, "lora_file_tag": "v15r6b_s45", "lora_test": "folds", "force_lora": true, "stage2_budget_h": 0.002} | NTL_STOP_AT None
+[smoke] B S45 이어 하기 셀 0 끝 | 2.5분
+[smoke] B S45 이어 하기 셀 1 끝 | 2.5분
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+[smoke] B S45 이어 하기 셀 2 끝 | 2.5분
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: nan
+일반 KFold BA        : nan
+무작위 추측 BA       : 0.0556
+[smoke] B S45 이어 하기 셀 3 끝 | 2.5분
+[smoke] B S45 이어 하기 셀 4 끝 | 2.5분
+[smoke] B S45 이어 하기 셀 5 끝 | 2.5분
+T3 Stage 1 가중치(입력): /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/input/r6b/ntl_lora_v9_stage1.pt md5 c6b77fae42644b1a0a778f54b3a88310 (기대 c6b77fae42644b1a0a778f54b3a88310)
+== R6b START == v15r6b_s45 | stage2 seed 45 | CFG seed 42 | 배치 4 x 2 | lora_test folds | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/s45 | 이미 있는 fold 가중치 ['ntl_lora_v15r6b_s45_fold0.pt', 'ntl_lora_v15r6b_s45_fold1.pt'] | NTL_STOP_AT None | 0.0분
+[smoke] B S45 이어 하기 셀 6 끝 | 2.5분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/tiny_qwen3, LoRA 실행=True
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3315.11it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+저장된 Stage 1 가중치를 사용합니다: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/input/r6b/ntl_lora_v9_stage1.pt
+stage1 fold 0 BA: 0.0574 | 0.4분
+fold 0: 저장된 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/s45/ntl_lora_v15r6b_s45_fold0.pt를 사용합니다.
+fold 0: LoRA BA 0.0574 | 0.7분
+fold 1: 저장된 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/s45/ntl_lora_v15r6b_s45_fold1.pt를 사용합니다.
+fold 1: LoRA BA 0.0574 | 1.1분
+[stage2-fold2] 첫 epoch 배치 순서 해시: seed 42 402e7d8fe2bb / 실행 seed 45 82379ed378ca
+[stage2-fold2] 시간 예산 도달, 7/540 스텝에서 중단
+fold 2: LoRA BA 0.0667 | 1.6분
+[stage2-fold3] 첫 epoch 배치 순서 해시: seed 42 15490f0738f3 / 실행 seed 45 2670d8bccb0d
+[stage2-fold3] 시간 예산 도달, 7/540 스텝에서 중단
+fold 3: LoRA BA 0.0630 | 2.1분
+[stage2-fold4] 첫 epoch 배치 순서 해시: seed 42 e990d6f80026 / 실행 seed 45 6a63ff971bb3
+[stage2-fold4] 시간 예산 도달, 7/540 스텝에서 중단
+fold 4: LoRA BA 0.0648 | 2.6분
+테스트 로짓: fold 모델 5개 평균
+LoRA OOF BA: 0.0619 (fold 0: 0.0574) | 2.6분
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/s45/ntl_lora_v15r6b_s45_oof.npz
+[smoke] B S45 이어 하기 셀 7 끝 | 5.2분
+OOF 파일: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/s45/ntl_lora_v15r6b_s45_oof.npz {'oof': (2699, 18), 'test': (3, 18), 'y': (2699,), 'fold': (2699,), 'ids': (2699,), 'test_ids': (3,)}
+저장된 가중치: ['ntl_lora_v15r6b_s45_fold0.pt', 'ntl_lora_v15r6b_s45_fold1.pt', 'ntl_lora_v15r6b_s45_fold2.pt', 'ntl_lora_v15r6b_s45_fold3.pt', 'ntl_lora_v15r6b_s45_fold4.pt']
+== R6b TRAIN DONE v15r6b_s45 == 2.7분
+[smoke] B S45 이어 하기 셀 8 끝 | 5.2분
+
+== B. S45 이어 하기 ==
+PASS B 예외 없음 None
+PASS B 시작 줄에 이미 있는 fold 가중치 2개 
+PASS B fold 0·1은 저장된 가중치 사용, fold 2~4만 학습 ['stage2-fold2', 'stage2-fold3', 'stage2-fold4']
+PASS 배치 순서 해시 줄 5개(full 없음), seed 42·실행 seed 45 값이 다시 계산한 값과 같음 {0: ('efe8513b28b4', '917ec003c0c7'), 1: ('df0c0e4e3e5d', 'ef9b83af56fd'), 2: ('402e7d8fe2bb', '82379ed378ca'), 3: ('15490f0738f3', '2670d8bccb0d'), 4: ('e990d6f80026', '6a63ff971bb3')}
+PASS 실행 seed 45 해시가 seed 42·43·44 해시와 다름 (5 fold) 
+PASS fold마다 540스텝 (스케줄 길이) 
+PASS 테스트 로짓은 fold 평균(full 학습 없음) 
+PASS B 파일: fold 가중치 5, OOF, Stage 1 사본 (full 없음) ['ntl_lora_v15r6b_s45_fold0.pt', 'ntl_lora_v15r6b_s45_fold1.pt', 'ntl_lora_v15r6b_s45_fold2.pt', 'ntl_lora_v15r6b_s45_fold3.pt', 'ntl_lora_v15r6b_s45_fold4.pt', 'ntl_lora_v15r6b_s45_oof.npz', 'ntl_lora_v9_stage1.pt']
+PASS B 끝 표시 
+PASS B LoRA OOF BA 줄과 저장 줄 
+PASS OOF 키 = s43 OOF 키 ['oof', 'test', 'y', 'fold', 'ids', 'test_ids']
+PASS OOF 모양 [2,699 x 18] float32, 유한 
+PASS ids·fold·y = oof_v4·oof_v10·s43 OOF 
+PASS fold 가중치 cfg: 태그·seed 45·4 x 2·folds {'lora_file_tag': 'v15r6b_s45', 'lora_stage2_seed': 45, 'batch_size': 4, 'grad_accum': 2, 'lora_test': 'folds'}
+PASS fold 가중치 cfg와 s43 fold 가중치 cfg의 차이 = seed, 태그, lora_test + smoke 전용 둘(force_lora, stage2_budget_h) {'force_lora': (False, True), 'lora_file_tag': ('v12h4_s43', 'v15r6b_s45'), 'lora_stage2_seed': (43, 45), 'lora_test': ('full', 'folds'), 'stage2_budget_h': (1.0, 0.002)}
+PASS fold 가중치의 텐서 이름 = s43 fold 가중치의 텐서 이름 (160개) 160
+
+######## C 잘못된 Stage 1: v15r6b_S45.ipynb | 실행 폴더 s45_bad | 5.2분
+CPU 점검: 베이스를 받지 않고 경로를 그대로 둠 | NTL_INPUT /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/input | NTL_WORK /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/s45_bad
+v15-R6b 군 S45 | NTL_CFG {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_stage2_seed": 45, "lora_file_tag": "v15r6b_s45", "lora_test": "folds", "force_lora": true, "stage2_budget_h": 0.002} | NTL_STOP_AT None
+[smoke] C 잘못된 Stage 1 셀 0 끝 | 5.2분
+[smoke] C 잘못된 Stage 1 셀 1 끝 | 5.2분
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+[smoke] C 잘못된 Stage 1 셀 2 끝 | 5.2분
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: nan
+일반 KFold BA        : nan
+무작위 추측 BA       : 0.0556
+[smoke] C 잘못된 Stage 1 셀 3 끝 | 5.2분
+[smoke] C 잘못된 Stage 1 셀 4 끝 | 5.2분
+[smoke] C 잘못된 Stage 1 셀 5 끝 | 5.2분
+T3 Stage 1 가중치(입력): /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/input/r6b/ntl_lora_v9_stage1.pt md5 c6b77fae42644b1a0a778f54b3a88310 (기대 8dc7e64718c355674cf5af37126e1fa7)
+[smoke] C 잘못된 Stage 1 예외: AssertionError: Stage 1 가중치 md5가 다릅니다: c6b77fae42644b1a0a778f54b3a88310 != 8dc7e64718c355674cf5af37126e1fa7
+
+== C. 잘못된 Stage 1 ==
+PASS C Stage 1 md5가 기대값(실제 v9 Stage 1)과 다르면 시작 셀에서 멈춤 AssertionError: Stage 1 가중치 md5가 다릅니다: c6b77fae42644b1a0a778f54b3a88310 != 8dc7e64718c355674cf5af37126e1fa7
+
+######## D REF43 (원 로그 기대값): v15r6b_REF43.ipynb | 실행 폴더 ref43 | 5.2분
+CPU 점검: 베이스를 받지 않고 경로를 그대로 둠 | NTL_INPUT /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/input | NTL_WORK /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/ref43
+v15-R6b 군 REF43 | NTL_CFG {"batch_size": 4, "grad_accum": 2, "ngram_train_weights": [12.0], "use_deberta": false, "lora_stage2_seed": 43, "lora_file_tag": "v15r6b_ref43", "lora_test": "folds", "force_lora": true, "stage2_budget_h": 0.5} | NTL_STOP_AT None
+[smoke] D REF43 (원 로그 기대값) 셀 0 끝 | 5.2분
+[smoke] D REF43 (원 로그 기대값) 셀 1 끝 | 5.2분
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+[smoke] D REF43 (원 로그 기대값) 셀 2 끝 | 5.2분
+StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+프롬프트 그룹 KFold BA: nan
+일반 KFold BA        : nan
+무작위 추측 BA       : 0.0556
+[smoke] D REF43 (원 로그 기대값) 셀 3 끝 | 5.2분
+[smoke] D REF43 (원 로그 기대값) 셀 4 끝 | 5.2분
+[smoke] D REF43 (원 로그 기대값) 셀 5 끝 | 5.2분
+T3 Stage 1 가중치(입력): /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/input/r6b/ntl_lora_v9_stage1.pt md5 c6b77fae42644b1a0a778f54b3a88310 (기대 c6b77fae42644b1a0a778f54b3a88310)
+== R6b START == v15r6b_ref43 | stage2 seed 43 | CFG seed 42 | 배치 4 x 2 | lora_test folds | 실행 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/ref43 | 이미 있는 fold 가중치 [] | NTL_STOP_AT None | 0.0분
+[smoke] D REF43 (원 로그 기대값) 셀 6 끝 | 5.2분
+device=cpu, base=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R6b/smoke/work/tiny_qwen3, LoRA 실행=True
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3577.34it/s]
+LoRA 층 72개, 학습 파라미터 69,010개, 깊이 [2, 4, 6, 9, 12, 15, 18]
+stage1 fold 0 BA: 0.0574 | 0.4분 (원 로그 0.5611)
+[stage2-fold0] 첫 epoch 배치 순서 해시: seed 42 efe8513b28b4 / 실행 seed 43 cf4b58a7b925
+[stage2-fold0] 54/540 loss 2.998 | 0.9분
+[stage2-fold0] 108/540 loss 2.920 | 2.0분
+[stage2-fold0] R6b REF43: 108/540 스텝에서 멈춤(재현 점검)
+R6b REF43 비교 | 배치 순서 해시 seed 42 efe8513b28b4 / seed 43 cf4b58a7b925 (원 로그 036883cbd234 / e9879d16e55b) 다름 | 54/540 손실 2.998 (원 로그 1.405, 차이 +1.593) | 108/540 손실 2.920 (원 로그 1.258, 차이 +1.662) | 손실 차이 최대 1.662
+== R6b REF43 FAIL == RuntimeError: 원 로그와 다름: R6b REF43 비교 | 배치 순서 해시 seed 42 efe8513b28b4 / seed 43 cf4b58a7b925 (원 로그 036883cbd234 / e9879d16e55b) 다름 | 54/540 손실 2.998 (원 로그 1.405, 차이 +1.593) | 108/540 손실 2.920 (원 로그 1.258, 차이 +1.662) | 손실 차이 최대 1.662 | 2.4분
+[smoke] D REF43 (원 로그 기대값) 예외: RuntimeError: 원 로그와 다름: R6b REF43 비교 | 배치 순서 해시 seed 42 efe8513b28b4 / seed 43 cf4b58a7b925 (원 로그 036883cbd234 / e9879d16e55b) 다름 | 54/540 손실 2.998 (원 로그 1.405, 차이 +1.593) | 108/540 손실 2.920 (원 로그 1.258, 차이 +1.662) | 손실 차이 최대 1.662
+
+== D. REF43 ==
+PASS D 시작 표시 (seed 43) 
+PASS D stage1 fold 0 BA 줄 
+PASS D 108스텝에서 멈춤 
+PASS D 비교 줄이 나옴, 해시 = 다시 계산한 fold 0의 seed 42·43 해시 R6b REF43 비교 | 배치 순서 해시 seed 42 efe8513b28b4 / seed 43 cf4b58a7b925 (원 로그 036883cbd234 / e9879d16e55b) 다름 | 54/540 손실 2.998 (원 로그 1.405, 차이 +1.593) | 108/540 손실 2.920 
+PASS D 작은 모델은 원 로그와 달라 FAIL로 멈춤 (다름 → 체인 중단 경로) RuntimeError: 원 로그와 다름: R6b REF43 비교 | 배치 순서 해시 seed 42 efe8513b28b4 / seed 43 cf4b58a7b925 (원 로그 036883cbd234 / e9879d16e55b) 다름 | 54/540 손실 2.998 (원 로그 1.405, 차이 +1.593) | 108/540 손실 2.920 (원 로그 1.258, 차이 +1.662) | 손실 차이 최대 1.662
+PASS D 가중치·OOF를 저장하지 않음 []
+PASS D 비교 규칙: 기대값 = 이 실행의 값 → OK | OK
+PASS D 비교 규칙: 손실 +0.004 → OK | OK
+PASS D 비교 규칙: 손실 +0.03 → NEAR | NEAR
+PASS D 비교 규칙: 손실 +0.06 → FAIL | FAIL
+PASS D 비교 규칙: seed 43 해시 다름 → FAIL | FAIL
+PASS D 비교 규칙: seed 42 해시 다름 → FAIL | FAIL
+PASS D 비교 규칙: 원 로그 기대값(4B) → FAIL (작은 모델) | FAIL
+PASS D 비교 규칙: 로그 줄이 없으면 FAIL 
+
+== E. 체인 표시 줄 ==
+PASS E vm_chain.py의 표시 문자열이 실행 사본의 출력 줄 맨 앞에 나옴 
+
+CPU smoke 통과 | 7.6분
+### R6b SMOKE 끝
+	Command being timed: "out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v15/R6b_4b_seed3/smoke_cpu.py out/v15/R6b/smoke/run out/v15/R6b/smoke/work"
+	User time (seconds): 437.19
+	System time (seconds): 17.88
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:35.26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1219084
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 10429765
+	Voluntary context switches: 14673
+	Involuntary context switches: 6881
+	Swaps: 0
+	File system inputs: 49000
+	File system outputs: 67672
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+	Command being timed: "bash -c bash analysis_v15/R6b_4b_seed3/run_smoke.sh"
+	User time (seconds): 437.48
+	System time (seconds): 17.93
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:35.61
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1219084
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 10441609
+	Voluntary context switches: 14698
+	Involuntary context switches: 6903
+	Swaps: 0
+	File system inputs: 49000
+	File system outputs: 67912
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

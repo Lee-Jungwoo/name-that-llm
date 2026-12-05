@@ -1,0 +1,60 @@
+md5 | 학습 노트북 b4db05ac08cdf62568cfab54968bb8d0 | v12-H4 Kaggle 사본 a91f6933ab86c91065acf1c96e4d9a47 | S45 fc7d7ac71d889ad9aaf3cf74d366e568 | REF43 5042428c0c31e672b5e38c4c9d3b48a5 | (비교용) S43 faa69ddd5b7fb76bbdab97e6b97da214
+
+== (가) 같은 도구의 seed 43 사본 ↔ seed 45 사본 ==
+  -# Colab 실행 사본 전용(v15-R6b S43): 경로, 베이스 받기와 해시 확인(T0), 설정 덮어쓰기. 학습 노트북의 Colab 준비 셀 자리.
+  +# Colab 실행 사본 전용(v15-R6b S45): 경로, 베이스 받기와 해시 확인(T0), 설정 덮어쓰기. 학습 노트북의 Colab 준비 셀 자리.
+  -_CFGX = {'batch_size': 4, 'grad_accum': 2, 'ngram_train_weights': [12.0], 'use_deberta': False, 'lora_stage2_seed': 43, 'lora_file_tag': 'v15r6b_s43', 'lora_test': 'folds'}
+  +_CFGX = {'batch_size': 4, 'grad_accum': 2, 'ngram_train_weights': [12.0], 'use_deberta': False, 'lora_stage2_seed': 45, 'lora_file_tag': 'v15r6b_s45', 'lora_test': 'folds'}
+  -print("v15-R6b 군 S43 | NTL_CFG", os.environ["NTL_CFG"], "| NTL_STOP_AT", os.environ.get("NTL_STOP_AT"))
+  +print("v15-R6b 군 S45 | NTL_CFG", os.environ["NTL_CFG"], "| NTL_STOP_AT", os.environ.get("NTL_STOP_AT"))
+  -# 실행 사본 전용(v15-R6b S43): 입력 확인(T3)과 시작 표시 줄
+  +# 실행 사본 전용(v15-R6b S45): 입력 확인(T3)과 시작 표시 줄
+  -assert CFG["seed"] == 42 and CFG["lora_stage2_seed"] == 43 and CFG["lora_file_tag"] == 'v15r6b_s43' and CFG["lora_test"] == "folds", CFG
+  +assert CFG["seed"] == 42 and CFG["lora_stage2_seed"] == 45 and CFG["lora_file_tag"] == 'v15r6b_s45' and CFG["lora_test"] == "folds", CFG
+PASS (가) 셀 수 같음, 다른 줄은 seed·태그·군 이름뿐 | 다른 줄 10개(짝 5), 그 가운데 lora_stage2_seed 줄 2개
+
+== (나) v12-H4 Kaggle 사본(s43) ↔ S45 사본: 학습 노트북에서 온 셀 ==
+PASS (나) 설정(CFG) 셀: 다른 줄 0개 (기대 0개) 
+PASS (나) 데이터 셀: 다른 줄 0개 (기대 0개) 
+PASS (나) fold 셀: 다른 줄 0개 (기대 0개) 
+PASS (나) 표본 함수 셀: 다른 줄 0개 (기대 0개) 
+PASS (나) LoRA 함수 셀: 다른 줄 5개 (기대 5개) 
+  +            # 실행 사본 전용(v15-R6b): fold 하나(약 17분)가 NTL_STOP_AT 안에 끝날 때만 시작합니다. 아니면 멈추고 다음 VM에서 이어 합니다.
+  +            _left_min = (float(os.environ.get("NTL_STOP_AT", "inf")) - time.time()) / 60
+  +            _need_min = float(os.environ.get("NTL_FOLD_MIN_LEFT_MIN", "20"))
+  +            if _left_min < _need_min:
+  +                raise RuntimeError(f"fold {k}: NTL_STOP_AT까지 {_left_min:.0f}분 < {_need_min:.0f}분. 다음 VM에서 이어 합니다.")
+PASS (나) LoRA 실행 셀: 다른 줄 2개 (기대 2개) 
+  -    print("LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.")
+  +    raise RuntimeError("LoRA를 돌리지 못했습니다(GPU 또는 Qwen3 입력 없음).")  # 실행 사본 전용(v15-R6b)
+PASS (나) 함수 train_stage: 글자까지 같음 
+PASS (나) 함수 make_batches: 글자까지 같음 
+PASS (나) 함수 build_classifier: 글자까지 같음 
+PASS (나) 함수 predict_logits: 글자까지 같음 
+PASS (나) 함수 tokenize_all: 글자까지 같음 
+PASS (나) 함수 collate: 글자까지 같음 
+PASS (나) 함수 add_lora: 글자까지 같음 
+PASS (나) 함수 load_lora: 글자까지 같음 
+PASS (나) 함수 trainable_state: 글자까지 같음 
+PASS (나) 함수 batch_order_hash: 글자까지 같음 
+PASS (나) 클래스 LoRALinear·StyleClassifier: 글자까지 같음 
+PASS (나) cv_after_stage1: 더한 줄 5개뿐(fold 시작 조건), 뺀 줄 없음 
+  NTL_CFG | H4 사본: {'batch_size': 4, 'grad_accum': 2, 'ngram_train_weights': [12.0], 'use_deberta': False, 'lora_stage2_seed': 43, 'lora_file_tag': 'v12h4_s43'} 
+          | S45 사본: {'batch_size': 4, 'grad_accum': 2, 'ngram_train_weights': [12.0], 'use_deberta': False, 'lora_stage2_seed': 45, 'lora_file_tag': 'v15r6b_s45', 'lora_test': 'folds'}
+PASS (나) NTL_CFG 차이 = lora_stage2_seed, lora_file_tag, lora_test 셋 | {'lora_file_tag': ('v12h4_s43', 'v15r6b_s45'), 'lora_stage2_seed': (43, 45), 'lora_test': ("(없음: 기본 'full')", 'folds')}
+PASS (나) H4 사본의 시드 셀은 CFG.update(seed, tag)와 파일 이름 다시 계산뿐 
+
+== (다) REF43 사본 ↔ S45 사본: LoRA 함수 셀 ==
+  +            if 0 < int(os.environ.get("NTL_R6B_MAX_STEPS", "0")) <= step:  # 실행 사본 전용(v15-R6b REF43): 재현 점검은 여기서 멈춤
+  +                print(f"[{name}] R6b REF43: {step}/{n_steps} 스텝에서 멈춤(재현 점검)", flush=True)
+  +                model.eval()
+  +                return "ref_stop"
+  -            # 실행 사본 전용(v15-R6b): fold 하나(약 17분)가 NTL_STOP_AT 안에 끝날 때만 시작합니다. 아니면 멈추고 다음 VM에서 이어 합니다.
+  -            _left_min = (float(os.environ.get("NTL_STOP_AT", "inf")) - time.time()) / 60
+  -            _need_min = float(os.environ.get("NTL_FOLD_MIN_LEFT_MIN", "20"))
+  -            if _left_min < _need_min:
+  -                raise RuntimeError(f"fold {k}: NTL_STOP_AT까지 {_left_min:.0f}분 < {_need_min:.0f}분. 다음 VM에서 이어 합니다.")
+PASS (다) REF43은 fold 시작 조건 5줄이 없고 train_stage에 멈춤 4줄이 있음 
+PASS (다) REF43 사본 앞 셀 5개 가운데 LoRA 함수 말고는 S45와 같음 
+
+### R6b DIFF 끝
