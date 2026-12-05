@@ -6330,3 +6330,30 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 대리 행은 풀 출처라 대회 test와 분포가 다릅니다. 이 결과는 "대리에서 방향이 양수"까지입니다.
 
 파일: 설계 [design.md](analysis_v15/R8_xenc_clean/design.md), 결과 [result.md](analysis_v15/R8_xenc_clean/result.md), 코드 `prep_r8.py`·`make_px.py`·`r8lib.py`·`r8_proxy_eval.py`·`run_eval.sh`·`smoke_cpu.py`·`colab/`, 로그 `analysis_v15/R8_xenc_clean/logs/`, 가중치 `out/v15/R8/weights/xenc_clean_seed42.pt`, 점수 표 `out/v15/R8/clean/xenc_scores_clean.parquet`·`out/v15/R8/clean/r8_pxs_h41.parquet`·`out/v15/R8/px/r8_pxs_r7.parquet`.
+
+## 실험 15-R10. 주 분기 백본을 Qwen3-8B-Base → Qwen3-Embedding-8B로 바꿔 같은 예산 A fold 0에서 잼 (Colab GPU T4 5.27시간, 기각 띠 + 미결 표시, 제출 없음)
+
+> [!NOTE]
+> **요약** · 같은 앞 18층·깊이 풀링·LoRA·표본 44,984행·seed 42에서 백본 가중치만 `Qwen/Qwen3-Embedding-8B`(공식 원본)로 바꿨습니다. **fold 0 Stage 2 단독 BA 0.5333**으로 같은 예산 8B-Base(0.5630)보다 **−0.0297**, 8B-Base Stage 2 seed 1042(0.5519, v15-R3)보다도 −0.0186입니다. 미리 적은 띠(통과 ≥ 0.5830 / 기각 ≤ 0.5430)에서 **기각** 띠입니다.
+> Stage 1 곡선 마지막 1/4 오름폭이 +0.0343이라 **미결(예산 부족) 표시도 켜집니다**. 다만 같은 정의로 8B-Base도 +0.0324이고, 곡선은 10점 중 8점에서 Base보다 낮습니다(평균 −0.0104). 판정 제안은 **기각**(판정은 S1)입니다.
+
+> [!IMPORTANT]
+> - 설계 `analysis_v15/R10_qemb8b/design.md`(커밋 f58d024, 7절 띠·정의는 결과 전 고정), 코드·smoke 8f765fb. 결과 `result.md`.
+> - 외부 가중치는 `Qwen/Qwen3-Embedding-8B` revision 1d8ad4ca(개발사 공식 범용 임베딩 모델, 사용자 12-05 허용)만 썼습니다. VM에서 받고 safetensors 4개 sha256을 확인했습니다. LoRA·헤드는 우리 데이터로 처음부터 학습했습니다.
+> - 입력은 Base 판과 같습니다. 두 토크나이저의 토큰 id가 Stage 1 표본 44,984행과 train 2,699행 모두에서 같고(특수 토큰 없이), VM에서 T0·T2b·T3·T5·T6을 모두 통과했습니다. sentence-transformers식 last-token 풀링·왼쪽 패딩·지시문은 쓰지 않았습니다.
+> - GPU 5.2681시간(승인 6.5시간 안): VM 1 3.6172시간(Stage 1 4,280/5,623에서 정상 멈춤) + VM 2 1.6508시간(이어 하기 → Stage 2 fold 0). 건너뜀 0, 최대 VRAM 11,069 MiB.
+
+| 값 (fold 0 540행) | Embedding-8B | 8B-Base (같은 예산) | 차이 |
+|---|:-:|:-:|:-:|
+| **Stage 2 단독 BA** | **0.5333** | 0.5630 (seed 1042: 0.5519) | −0.0297 |
+| Stage 1만 BA (100% 점) | 0.5148 | 0.5259 | −0.0111 |
+| 마지막 1/4 오름폭 | +0.0343 | +0.0324 | |
+| 참고: lora 교체 SK Δ | −0.0241 (고침 27 / 망침 40, f 0.1241) | −0.0241 (29 / 42, f 0.1315) | |
+| 참고: 더하기 nested SK Δ | +0.0019 (5 / 4) | +0.0037 (12 / 10) | |
+
+- Stage 1 곡선(Embedding / Base, 10%마다): 0.2519 / 0.2759, 0.2815 / 0.2889, 0.3093 / 0.2870, 0.3759 / 0.3963, 0.4167 / 0.4111, 0.4333 / 0.4667, 0.4722 / 0.4889, 0.4889 / 0.4981, 0.5204 / 0.5296, 0.5148 / 0.5259.
+- 같은 540행에서 Embedding만 맞음 24, Base만 맞음 40.
+- 규칙에서 벗어난 점: 준비 스크립트를 최대 메모리 1.75GB로 직접 돌렸습니다(1GB 규칙 넘음). 첫 smoke 작업은 끝난 직후 제가 로그를 옮겨 expq 표에 failed로 남았습니다(실행은 48개 PASS, 고친 판 50개 PASS).
+- 삭제함: 이어 하기 체크포인트 94.5M, `out/v15/R10/smoke/` 31.3M, `work/` 0.2M, `.tmp/`. Stage 1 가중치는 미결 표시 때문에 남겼습니다.
+
+파일: 설계 [design.md](analysis_v15/R10_qemb8b/design.md), 결과 [result.md](analysis_v15/R10_qemb8b/result.md), 코드 `make_r10_run.py`·`r10lib.py`·`prep_r10.py`·`r10_verdict.py`·`run_eval.sh`·`smoke_cpu.py`·`colab/`, 로그 `logs/verdict.log`·`run_eval.log`·`eval_*.log`. 산출물 `out/v15/R10/`(커밋 안 함).
