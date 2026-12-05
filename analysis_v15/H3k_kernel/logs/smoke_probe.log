@@ -1,0 +1,40 @@
+PASS L9 판독기 정의 일곱 개가 train_h3.py 원문 그대로 셀에 있음 train_h3.py md5 a5b905e57baf7d6596deee2fa08a9265
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3548.65it/s]
+가짜 입력 만듦: 어댑터 키 160개, fold 0 540행 | 27초
+PASS L9 토큰화 = 접두 151643 + 지문(383토큰까지) + 구분 + 지문, 풀링 시작 = 두 번째 사본 구분 [271], 최대 696토큰
+PASS 어댑터 확인이 어긋난 파일을 막음 (bad_struct) 
+PASS 어댑터 확인이 어긋난 파일을 막음 (bad_labels) 
+PASS 어댑터 확인이 어긋난 파일을 막음 (bad_keys) 
+PASS 어댑터 확인이 어긋난 파일을 막음 (seed) 
+PASS 어댑터 확인이 어긋난 파일을 막음 (fold) 
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3583.70it/s]
+[H3K] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'device': 'cpu', 'base': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H3k/smoke_probe/tiny_qwen3'}
+[H3K] 입력: fold 0 검증 540행, PC fold BA 0.0574 | 어댑터 ntl_lora_v15h3_fold0_s42.pt md5 5566fef48a188ae5f9cf028559ea8945 | PC OOF md5 d58ad6c407d29c9de35423fff6291c47 | 0.0분
+[H3K] sha256 config.json: a2b2532331c58d9f939ae81d6f8e8c64f806d8a16cba2976c354365afb6fa72d 같음 (1180바이트)
+[H3K] sha256 없는파일.bin: None 다름 (None바이트)
+[H3K] 베이스 sha256 모두 같음: False (0초) | 폴더 파일 ['chat_template.jinja', 'config.json', 'model.safetensors', 'tokenizer.json', 'tokenizer_config.json'] | 0.0분
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.1초
+CPU 점검: 8B 구조 assert 끔
+[H3K] cpu 먼저 32행: 2.0초 (0.0618초/행), PC OOF와 1순위 일치 1.0000, 최대 차이 3.73e-08 | 540행 예상 33초, 남은 시간 1315초
+[H3K] 가장 긴 배치 16행 x 768토큰: OOM False | 1.692초/배치 (0.1057초/행)
+[H3K] cpu: 540행 19.6초 (0.0363초/행) | PC OOF와 1순위 일치 1.0000 (다른 행 0) | 로짓 최대 차이 0, 평균 차이 0 | fold BA 0.0574 (PC 0.0574) | test 1순위 같음 True, test 최대 차이 0.0 | 0.5분
+[tok] probe_fold: 540행 | 사본당 383토큰 넘어 잘린 지문 0개 (0.0000%) | 접두 151643이 모든 입력의 첫 토큰 True | 지문 안 151643 0개 (0행, 기록만) | echo True 구분 [271] | 최대 652토큰
+[H3K] 요약 (방식: 1순위 일치율 / 최대 로짓 차이 / 초·행 / fold BA):
+[H3K]   cpu: 1.0000 / 0 / 0.0363 / 0.0574
+[H3K] 방식끼리: {} | 합 0.5분
+== H3K PROBE DONE ==
+
+PASS P1 끝 표시 
+PASS P1 방식 cpu 끝까지 0.03628245062298245초/행
+PASS P1 가짜 PC OOF와 1순위 일치 1.0, 최대 차이 ≤ 1e-4 일치 1.0 최대 차이 0
+PASS P1 test 3행 비교 0.0
+PASS P1 sha256 대조 코드 
+PASS P1 로짓 저장 ['cpu', 'cpu_test', 'ids', 'labels', 'ref', 'ref_test', 'rows', 'y']
+PASS P1 가장 긴 배치 탐침 768토큰
+PASS P1 토큰 통계 {'max': 652, 'truncated': 0}
+노트북 실행 31초 | 합 58초 | 최대 메모리 0.79GB
+### H3k 재기 커널 CPU 점검 끝
+
+real	0m59.995s
+user	0m57.628s
+sys	0m2.366s
