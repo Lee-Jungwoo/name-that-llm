@@ -1,0 +1,27 @@
+열: ['i', 'j', 'id_i', 'id_j', 'pair', 's', 's_s1h', 'needed', 'true_pair', 's_gem', 's_glm', 's_fg53', 's_fgfl']
+행: 14344 14344
+키 열: ['i', 'j', 'id_i', 'id_j', 'pair', 'needed', 'true_pair']
+  i: 같음 True
+  j: 같음 True
+  id_i: 같음 True
+  id_j: 같음 True
+  pair: 같음 True
+  needed: 같음 True
+  true_pair: 같음 True
+  s: clean 대 원 s42 |차이| 최대 3.817667 평균 0.602098 상관 0.9620 | 유한 True
+  s_s1h: clean 대 원 s42 |차이| 최대 0.000000 평균 0.000000 상관 1.0000 | 유한 True
+  s_gem: clean 대 원 s42 |차이| 최대 3.673214 평균 0.517017 상관 0.9720 | 유한 True
+  s_glm: clean 대 원 s42 |차이| 최대 1.156913 평균 0.193793 상관 0.9482 | 유한 True
+  s_fg53: clean 대 원 s42 |차이| 최대 3.916983 평균 0.576087 상관 0.9172 | 유한 True
+  s_fgfl: clean 대 원 s42 |차이| 최대 4.009264 평균 0.622772 상관 0.9133 | 유한 True
+r8_expect.json 키: ['notebook_md5', 'cand_md5', 'cand_rows', 'scope', 'scope_rows', 'pairs', 'total', 'steps', 'hit_texts', 'ref_cand52077', 'cand_sha1_file_md5']
+T4c: {"scope_rows": 6295, "info": {"gem": {"first": 6166, "cand_a": 59, "cand_b": 92, "dropped": 103, "kept": 6063, "val": 314}, "glm": {"first": 5860, "cand_a": 0, "cand_b": 0, "dropped": 0, "kept": 5860, "val": 297}, "fg53": {"first": 4704, "cand_a": 61, "cand_b": 0, "dropped": 61, "kept": 4643, "val": 254}, "fgfl": {"first": 5940, "cand_a": 61, "cand_b": 0, "dropped": 61, "kept": 5879, "val": 338}}, "left": 0, "kept": 22445, "ok": true}
+기대: {"notebook_md5": "8688ec6b1cad69bd6b335632814817d3", "cand_md5": "a1f2289c1b12d02a8bfe8412d3201b84", "cand_rows": 52077, "scope": "proxy6295", "scope_rows": 6295, "pairs": {"gem": {"first": 6166, "cand_a": 59, "cand_b": 92, "both": 48, "dropped": 103, "kept": 6063, "val_h22": 324, "val": 314, "train_h22": 5842, "train": 5749}, "glm": {"first": 5860, "cand_a": 0, "cand_b": 0, "both": 0, "dropped": 0, "kept": 5860, "val_h22": 297, "val": 297, "train_h22": 5563, "train": 5563}, "fg53": {"first": 4704, "cand_a": 61, "cand_b": 0, "both": 0, "dropped": 61, "kept": 4643, "val_h22": 259, "val": 254, "train_h22": 4445, "train": 4389}, "fgfl": {"first": 5940, "cand_a": 61, "cand_b": 0, "both": 0, "dropped": 61, "kept": 5879, "val_h22": 343, "val": 338, "train_h22": 5597, "train": 5541}}, "total": {"first": 22670, "cand_a": 181, "cand_b": 92, "both": 48, "dropped": 225, "kept": 22445, "val_h22": 12
+학습: 21242 짝, 1328 스텝, 건너뜀 0 | 순서 일치 0.9570552147239264 | 최대 GPU 8.64 GiB
+md5 xenc_scores_clean.parquet: 서버 f8e9012c8c858db195adab4c7196ad61 = VM f8e9012c8c858db195adab4c7196ad61 → True
+md5 val_scores_clean.parquet: 서버 79573d15aadc32e35665d6113b54da94 = VM 79573d15aadc32e35665d6113b54da94 → True
+md5 가중치: 서버 48b84d847fb054709b77bc60e068be1d = VM 48b84d847fb054709b77bc60e068be1d → True
+md5 r8_pxs_h41: 서버 9f83eb60100d05991cb1878a23ef9384 = VM 9f83eb60100d05991cb1878a23ef9384 | 목록 md5 ac7869717bc7459af848ef390c544158 = 서버 ac7869717bc7459af848ef390c544158
+h22_s1h_clean.npz: {'s': (14212, 4), 'i': (14212,), 'j': (14212,), 'v_ab': (1203, 4), 'v_ba': (1203, 4)}
+끝 표시 '== H22 TRAIN DONE ==': True | '== R8 PX DONE ==': True | Traceback: False | '== H22 FAIL ==': False
+val: 1203 ['pair', 'prompt_canon', 's_ab', 's_ba', 's1h_ab', 's1h_ba']
