@@ -186,6 +186,30 @@ def check_s4(a):
         oldest = min(q[0] for q in queued)
         if (now - oldest) / 60 > a.s4_min:
             say("ALARM", "s4", f"queued {len(queued)}개인데 running이 없음 ({(now - oldest) / 60:.0f}분째) → Colab GPU가 놀고 있음")
+    # Colab 빔: running·queued가 없고 마지막 끝난 시각에서 s4_min분 넘음 (12-05 S7: R6b 뒤 빔)
+    ends = []
+    for qt, qd, r in qrows:
+        if len(r) > 7 and r[4].startswith(("done", "failed")):
+            try:
+                ends.append(ts(r[7]))
+            except ValueError:
+                pass
+    if not run and not queued and ends:
+        idle = (now - max(ends)) / 60
+        if idle > a.s4_min:
+            say("WARN", "s4", f"Colab 빔: running 0·queued 0, 마지막 끝 {idle:.0f}분 전 → 대기 카드 요청서 확인")
+    # failed 줄: 12시간 안에 끝난 failed이고, 그 뒤 같은 dispatch의 running·done 줄이 없으면 WARN
+    for qt, qd, r in qrows:
+        if len(r) > 7 and r[4].startswith("failed"):
+            try:
+                te = ts(r[7])
+            except ValueError:
+                te = qt
+            if (now - te) / 3600 > 12:
+                continue
+            if not any(q2d == qd and q2t > qt and q2[4].startswith(("running", "done", "queued"))
+                       for q2t, q2d, q2 in qrows):
+                say("WARN", "s4", f"failed {r[1][:40]}: {r[4][:60]} → 재시도 요청 확인")
     if not miss:
         say("OK", "s4", f"요청 누락 없음, running {len(run)}개, queued {len(queued)}개")
 
