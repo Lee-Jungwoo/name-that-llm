@@ -1,0 +1,301 @@
+### 2026-12-05 21:29:32 R13 CPU smoke 시작 (c780dd4)
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R13/run/clean_ep2.ipynb 10 cells {'use_lora': False, 'ngram_train_weights': [12.0], 'h22_seed': 42, 'r8_expect': {'scope': 'proxy6295', 'scope_rows': 6295, 'pairs': {'gem': {'first': 6166, 'dropped': 103, 'kept': 6063, 'val': 314}, 'glm': {'first': 5860, 'dropped': 0, 'kept': 5860, 'val': 297}, 'fg53': {'first': 4704, 'dropped': 61, 'kept': 4643, 'val': 254}, 'fgfl': {'first': 5940, 'dropped': 61, 'kept': 5879, 'val': 338}}}, 'h22_epochs': 2, 'h22_curve_points': 20} work None
+== R8 실행 사본 clean.ipynb 대비 diff: 지운 줄 53개, 더한 줄 147개
+== diff 확인: 지운 줄 53개 = 들여쓰기·자리만 바뀐 줄 44개 + 미리 정한 줄 9개 + 그 밖 0개 []
+== NTL_CFG가 R8과 다른 키: {'h22_curve_points': (None, 20), 'h22_epochs': (None, 2)}
+8688ec6b1cad69bd6b335632814817d3  name_that_llm_v14_H22.ipynb
+cd19b44db1906ab9191ad8400dd93310  out/v15/R8/run/clean.ipynb
+629bda246515ed3034908068c800c045  out/v15/R13/run/clean_ep2.ipynb
+34e1e28d6288fdf08ad746e2b2470936  out/v15/R8/clean/h22_s1h_clean.npz
+11273b5ad4f1be6fdb1da4e00c032a7f  analysis_v15/R13_xenc_clean_ep2/r8_expect.json
+11273b5ad4f1be6fdb1da4e00c032a7f  analysis_v15/R8_xenc_clean/r8_expect.json
+  clean_ep2 NTL_CFG: {'use_lora': False, 'ngram_train_weights': [12.0], 'h22_seed': 42, 'r8_expect': {'scope': 'proxy6295', 'scope_rows': 6295, 'pairs': {'gem': {'first': 6166, 'dropped': 103, 'kept': 6063, 'val': 314}, 'glm': {'first': 5860, 'dropped': 0, 'kept': 5860, 'val': 297}, 'fg53': {'first': 4704, 'dropped': 61, 'kept': 4643, 'val': 254}, 'fgfl': {'first': 5940, 'dropped': 61, 'kept': 5879, 'val': 338}}}, 'h22_epochs': 2, 'h22_curve_points': 20}
+[점검] 맞음: NTL_CFG가 R8 clean과 다른 키는 h22_epochs·h22_curve_points뿐: {'h22_epochs': (None, 2), 'h22_curve_points': (None, 20)}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+작은 가중치: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R13/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt 4133394 개
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 38/38 [00:00<00:00, 4040.45it/s]
+[점검] 맞음: 작은 Stage 1b 가중치 만듦
+
+######## FULL: NTL_WORK work_full 추가 None
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H22 seed 42 | 산출 {'scores': 'xenc_scores_clean_ep2.parquet', 'val': 'val_scores_clean_ep2.parquet', 'curve': 'curve_clean_ep2.csv', 'times': 'times_clean_ep2.json', 'weights': 'xenc_clean_ep2_seed42.pt', 'resume': 'xenc_clean_ep2resume_seed42.pt', 's1h': 'h22_s1h_clean_ep2.npz'}
+T1 fold별 행 수: [540, 540, 540, 539, 540] | oof_v10.npz와 ids 같음 True, y 같음 True
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R13/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 None) -> 맞음
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.0604 (기대 0.0 ± 1.0) -> 맞음 | 15초 | 0.3분
+T3 머리 초기값 w_p − (18칸 머리 a행 − b행) 최대 절대 차이 0 (기대 0) | 머리 (4, 32), bias 없음 True -> 맞음
+T4 gem: 짝 파일 6166개 중 남음 6166 | 3자 짝에서 더함 0 | glm-5.3 low 제외 0 | train 누수 제외 0 | 최종 6166짝 (처음 6166, 기대 6166) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+T4 glm: 짝 파일 7053개 중 남음 5830 | 3자 짝에서 더함 30 | glm-5.3 low 제외 1223 | train 누수 제외 0 | 최종 5860짝 (처음 7083, 기대 5860) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+T4 fg53: 짝 파일 4550개 중 남음 3357 | 3자 짝에서 더함 1347 | glm-5.3 low 제외 1193 | train 누수 제외 0 | 최종 4704짝 (처음 5897, 기대 4704) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+T4 fgfl: 짝 파일 4567개 중 남음 4567 | 3자 짝에서 더함 1373 | glm-5.3 low 제외 0 | train 누수 제외 0 | 최종 5940짝 (처음 5940, 기대 5940) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+T4c gem: 6166짝 중 대리 행이 든 짝 103개를 뺌 (a 지문 59, b 지문 92) -> 남은 짝 6063 (검증 짝 314) | 기대 {'first': 6166, 'dropped': 103, 'kept': 6063, 'val': 314} -> 맞음
+T4c glm: 5860짝 중 대리 행이 든 짝 0개를 뺌 (a 지문 0, b 지문 0) -> 남은 짝 5860 (검증 짝 297) | 기대 {'first': 5860, 'dropped': 0, 'kept': 5860, 'val': 297} -> 맞음
+T4c fg53: 4704짝 중 대리 행이 든 짝 61개를 뺌 (a 지문 61, b 지문 0) -> 남은 짝 4643 (검증 짝 254) | 기대 {'first': 4704, 'dropped': 61, 'kept': 4643, 'val': 254} -> 맞음
+T4c fgfl: 5940짝 중 대리 행이 든 짝 61개를 뺌 (a 지문 61, b 지문 0) -> 남은 짝 5879 (검증 짝 338) | 기대 {'first': 5940, 'dropped': 61, 'kept': 5879, 'val': 338} -> 맞음
+T4c 합: 대리 행 sha1 6,295개 (기대 6295) | 뺀 짝 225 / 22,670 -> 남은 짝 22,445 | 남은 짝 중 대리 행과 본문이 같은 지문이 든 짝 0 (기대 0) -> 맞음
+검증 짝(crc32 % 20 == 0): gem 314, glm 297, fg53 254, fgfl 338 | 합 1203 / 22445 -> 학습 짝 21242
+지문 34,244개 토크나이즈 (train 2,699 + 짝 31,545) | 59초 | 1.3분
+T5 짝 64개 × 두 순서: 구간 마스크 = 지문 토큰 수(잘린 짝 18개는 잘린 뒤), 겹치지 않음, 토크나이저(X, Y, longest_first, 640) 입력과 같음 -> 맞음 | 학습 짝 중 640토큰 넘어 잘리는 비율 0.0004, 509 넘는 비율 0.0322
+점검용: 쌍마다 학습 짝 앞 50개만 (200개)
+학습 짝 200개 (쌍별 gem 50, glm 50, fg53 50, fgfl 50) | (a, b) 순서 비율 0.5050 | 첫 8개 (쌍, 목표) [('fgfl', 0), ('fgfl', 0), ('gem', 0), ('glm', 1), ('fgfl', 0), ('fg53', 1), ('fg53', 0), ('fg53', 1)]
+T7 추론 순서쌍: needed_pairs 13,398개 (기대 13398, id_i·id_j = train id True) ∪ 진짜 짝 {'gem': 150, 'glm': 150, 'fg53': 149, 'fgfl': 149} (기대 {'gem': 150, 'glm': 150, 'fg53': 149, 'fgfl': 149}) × 두 순서 = 14,344개 (두 목록 겹침 250) | 모든 (i, j)에 (j, i)도 있음 True -> 맞음
+점검용: 추론 순서쌍 100개만
+순전파할 (i, j) 100개 | 검증 짝 40개 × 두 순서 | 1.3분
+학습 전 s 100개 + 검증 짝 | 0.0분 | 검증 짝 대칭화 정확도 all 0.4750, gem 0.4750 | 1.3분
+[H22-clean_ep2] 학습 짝 200개 | 스텝 26 (epoch 2, 마이크로 배치 50개/epoch, 짝 4개 × 누적 4) | warmup 2 | lr 본체 1e-05 / 머리 0.0002 | seed 42
+[H22-clean_ep2] 곡선 0/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7218 | gem 0.4750 (train loss 0.000) | 0.0분
+[H22-clean_ep2] epoch 1/2 시작: 스텝 0, 첫 짝 번호 [0, 1, 2, 3]
+[H22-clean_ep2] 1/26 loss 0.7039 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 2/26 loss 0.6965 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 3/26 loss 0.6985 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 4/26 loss 0.6977 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 5/26 loss 0.6977 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 6/26 loss 0.6964 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 곡선 6/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7218 | gem 0.4750 (train loss 0.696) | 0.2분
+[H22-clean_ep2] 7/26 loss 0.7009 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 8/26 loss 0.7038 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 9/26 loss 0.7090 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 10/26 loss 0.7105 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 11/26 loss 0.7195 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 시간 점검: 스텝 2~12 1.338초/스텝 -> 예상 학습 0.6분 (기준 7.5초/스텝)
+[H22-clean_ep2] 12/26 loss 0.7212 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 곡선 12/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7218 | gem 0.4750 (train loss 0.721) | 0.3분
+[H22-clean_ep2] 13/26 loss 0.7183 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 곡선 13/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7218 | gem 0.4750 (train loss 0.718) | 0.3분
+[R8-PX] h41: 순서쌍 448개 (지문 231개) 5.6초 -> r8_pxs_e1_h41.parquet | 1.9분
+[R8-PX] r7: 순서쌍 920개 (지문 376개) 10.0초 -> r8_pxs_e1_r7.parquet | 2.0분
+[H22-clean_ep2] epoch 1 끝 (스텝 13): 학습 0.3분, 이어 하기 파일 0.05GiB 0초, 1 epoch 추론·저장 0.4분 | 검증 짝 대칭화 정확도 all 0.4750, gem 0.4750 | 대리 ['h41', 'r7'] | 남은 시간 inf분, 필요 10.7분 | 2.0분
+== H22 EPOCH1 DONE == 2.0분
+[H22-clean_ep2] epoch 2/2 시작: 스텝 13, 첫 짝 번호 [103, 118, 63, 164]
+[H22-clean_ep2] 14/26 loss 0.7134 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 15/26 loss 0.7127 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 16/26 loss 0.7132 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 17/26 loss 0.7216 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 18/26 loss 0.7168 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 곡선 18/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7219 | gem 0.4750 (train loss 0.717) | 0.8분
+[H22-clean_ep2] 19/26 loss 0.7218 | 0.8분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 20/26 loss 0.7231 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 21/26 loss 0.7286 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 22/26 loss 0.7284 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 23/26 loss 0.7235 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 24/26 loss 0.7253 | 0.9분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 곡선 24/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7219 | gem 0.4750 (train loss 0.725) | 1.0분
+[H22-clean_ep2] 25/26 loss 0.7227 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 26/26 loss 0.7238 | 1.0분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 곡선 26/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7219 | gem 0.4750 (train loss 0.724) | 1.0분
+[H22-clean_ep2] 완료: 26스텝, 건너뜀 0/100 마이크로 배치, fp16 overflow 0, 1.0분 (2.362초/스텝)
+학습 후 s 100개 + 검증 짝 | 0.0분 | 검증 짝 대칭화 정확도 all 0.4750, gem 0.4750 | 2.4분
+저장: xenc_scores_clean_ep2.parquet 100행, val_scores_clean_ep2.parquet 40행 | 순서 일관성 sign(s(i, j)) = −sign(s(j, i)) 비율 1.0000 | |s| 중앙값 0.417, 99% 1.129
+T6 비정상 손실로 건너뛴 마이크로 배치 0/100 (0.0000%, 기준 < 1%) -> 맞음
+[R8-PX] h41: 순서쌍 448개 (지문 231개) 5.6초 -> r8_pxs_h41.parquet | 2.6분
+[R8-PX] r7: 순서쌍 920개 (지문 376개) 10.3초 -> r8_pxs_r7.parquet | 2.7분
+== R8 PX DONE == ['h41', 'r7'] | 2.7분
+== H22 TRAIN DONE == 2.7분
+######## FULL 끝: 종료 코드 0, 168초
+[점검] 맞음: FULL 끝 표시, epoch 1 끝 표시, 실패 표시 없음
+[점검] 맞음: FULL times json seed 42, T2~T7·T4c 맞음
+[점검] 맞음: FULL T4·T7이 R8 clean 실행 기록과 같고 T4c 쌍별 수 = r8_expect.json
+[점검] 맞음: 스텝: epoch 1 끝 13, 전체 26 / 26 (= 2 × 13), warmup 2 (전체의 10%)
+[점검] 맞음: epoch 1은 원 순서, epoch 2는 다시 섞음: [('1', '0', '[0, 1, 2, 3]'), ('2', '13', '[103, 118, 63, 164]')]
+[점검] 맞음: FULL 곡선 스텝 [0, 6, 12, 13, 18, 24, 26] (0, epoch 1 끝 13, 끝 포함)
+[점검] 맞음: OOF 순서쌍 100개(2 epoch)·100개(1 epoch)가 R8 clean 표에 있고 id·needed·true_pair가 같음, 두 표의 키·s_s1h 같음
+[점검] 맞음: 1 epoch 끝 점수와 2 epoch 끝 점수가 다름 (최대 차이 0.0014)
+[점검] 맞음: r8_pxs_h41.parquet 448행 = 목록 448행, 값 유한
+[점검] 맞음: r8_pxs_e1_h41.parquet 448행 = 목록 448행, 값 유한
+[점검] 맞음: r8_pxs_r7.parquet 920행 = 목록 920행, 값 유한
+[점검] 맞음: r8_pxs_e1_r7.parquet 920행 = 목록 920행, 값 유한
+[점검] 맞음: FULL 산출 이름 ['curve_clean_ep2.csv', 'h22_s1h_clean_ep2.npz', 'times_clean_ep2.json', 'val_scores_clean_ep2.parquet', 'val_scores_clean_ep2_e1.parquet', 'xenc_clean_ep2_seed42.pt', 'xenc_clean_ep2e1_seed42.pt', 'xenc_clean_ep2resume_seed42.pt', 'xenc_scores_clean_ep2.parquet', 'xenc_scores_clean_ep2_e1.parquet'], 가중치 안 seed 42, 시간 점검 go True
+
+######## STOP: NTL_WORK work_resume 추가 {'h22_force_epoch_stop': True}
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H22 seed 42 | 산출 {'scores': 'xenc_scores_clean_ep2.parquet', 'val': 'val_scores_clean_ep2.parquet', 'curve': 'curve_clean_ep2.csv', 'times': 'times_clean_ep2.json', 'weights': 'xenc_clean_ep2_seed42.pt', 'resume': 'xenc_clean_ep2resume_seed42.pt', 's1h': 'h22_s1h_clean_ep2.npz'}
+T1 fold별 행 수: [540, 540, 540, 539, 540] | oof_v10.npz와 ids 같음 True, y 같음 True
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R13/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 None) -> 맞음
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.0604 (기대 0.0 ± 1.0) -> 맞음 | 16초 | 0.3분
+T3 머리 초기값 w_p − (18칸 머리 a행 − b행) 최대 절대 차이 0 (기대 0) | 머리 (4, 32), bias 없음 True -> 맞음
+T4 gem: 짝 파일 6166개 중 남음 6166 | 3자 짝에서 더함 0 | glm-5.3 low 제외 0 | train 누수 제외 0 | 최종 6166짝 (처음 6166, 기대 6166) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+T4 glm: 짝 파일 7053개 중 남음 5830 | 3자 짝에서 더함 30 | glm-5.3 low 제외 1223 | train 누수 제외 0 | 최종 5860짝 (처음 7083, 기대 5860) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+T4 fg53: 짝 파일 4550개 중 남음 3357 | 3자 짝에서 더함 1347 | glm-5.3 low 제외 1193 | train 누수 제외 0 | 최종 4704짝 (처음 5897, 기대 4704) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+T4 fgfl: 짝 파일 4567개 중 남음 4567 | 3자 짝에서 더함 1373 | glm-5.3 low 제외 0 | train 누수 제외 0 | 최종 5940짝 (처음 5940, 기대 5940) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+T4c gem: 6166짝 중 대리 행이 든 짝 103개를 뺌 (a 지문 59, b 지문 92) -> 남은 짝 6063 (검증 짝 314) | 기대 {'first': 6166, 'dropped': 103, 'kept': 6063, 'val': 314} -> 맞음
+T4c glm: 5860짝 중 대리 행이 든 짝 0개를 뺌 (a 지문 0, b 지문 0) -> 남은 짝 5860 (검증 짝 297) | 기대 {'first': 5860, 'dropped': 0, 'kept': 5860, 'val': 297} -> 맞음
+T4c fg53: 4704짝 중 대리 행이 든 짝 61개를 뺌 (a 지문 61, b 지문 0) -> 남은 짝 4643 (검증 짝 254) | 기대 {'first': 4704, 'dropped': 61, 'kept': 4643, 'val': 254} -> 맞음
+T4c fgfl: 5940짝 중 대리 행이 든 짝 61개를 뺌 (a 지문 61, b 지문 0) -> 남은 짝 5879 (검증 짝 338) | 기대 {'first': 5940, 'dropped': 61, 'kept': 5879, 'val': 338} -> 맞음
+T4c 합: 대리 행 sha1 6,295개 (기대 6295) | 뺀 짝 225 / 22,670 -> 남은 짝 22,445 | 남은 짝 중 대리 행과 본문이 같은 지문이 든 짝 0 (기대 0) -> 맞음
+검증 짝(crc32 % 20 == 0): gem 314, glm 297, fg53 254, fgfl 338 | 합 1203 / 22445 -> 학습 짝 21242
+지문 34,244개 토크나이즈 (train 2,699 + 짝 31,545) | 60초 | 1.3분
+T5 짝 64개 × 두 순서: 구간 마스크 = 지문 토큰 수(잘린 짝 18개는 잘린 뒤), 겹치지 않음, 토크나이저(X, Y, longest_first, 640) 입력과 같음 -> 맞음 | 학습 짝 중 640토큰 넘어 잘리는 비율 0.0004, 509 넘는 비율 0.0322
+점검용: 쌍마다 학습 짝 앞 50개만 (200개)
+학습 짝 200개 (쌍별 gem 50, glm 50, fg53 50, fgfl 50) | (a, b) 순서 비율 0.5050 | 첫 8개 (쌍, 목표) [('fgfl', 0), ('fgfl', 0), ('gem', 0), ('glm', 1), ('fgfl', 0), ('fg53', 1), ('fg53', 0), ('fg53', 1)]
+T7 추론 순서쌍: needed_pairs 13,398개 (기대 13398, id_i·id_j = train id True) ∪ 진짜 짝 {'gem': 150, 'glm': 150, 'fg53': 149, 'fgfl': 149} (기대 {'gem': 150, 'glm': 150, 'fg53': 149, 'fgfl': 149}) × 두 순서 = 14,344개 (두 목록 겹침 250) | 모든 (i, j)에 (j, i)도 있음 True -> 맞음
+점검용: 추론 순서쌍 100개만
+순전파할 (i, j) 100개 | 검증 짝 40개 × 두 순서 | 1.3분
+학습 전 s 100개 + 검증 짝 | 0.0분 | 검증 짝 대칭화 정확도 all 0.4750, gem 0.4750 | 1.4분
+[H22-clean_ep2] 학습 짝 200개 | 스텝 26 (epoch 2, 마이크로 배치 50개/epoch, 짝 4개 × 누적 4) | warmup 2 | lr 본체 1e-05 / 머리 0.0002 | seed 42
+[H22-clean_ep2] 곡선 0/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7218 | gem 0.4750 (train loss 0.000) | 0.0분
+[H22-clean_ep2] epoch 1/2 시작: 스텝 0, 첫 짝 번호 [0, 1, 2, 3]
+[H22-clean_ep2] 1/26 loss 0.7039 | 0.0분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 2/26 loss 0.6965 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 3/26 loss 0.6985 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 4/26 loss 0.6977 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 5/26 loss 0.6977 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 6/26 loss 0.6964 | 0.1분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 곡선 6/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7218 | gem 0.4750 (train loss 0.696) | 0.2분
+[H22-clean_ep2] 7/26 loss 0.7009 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 8/26 loss 0.7038 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 9/26 loss 0.7090 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 10/26 loss 0.7105 | 0.2분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 11/26 loss 0.7195 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 시간 점검: 스텝 2~12 1.352초/스텝 -> 예상 학습 0.6분 (기준 7.5초/스텝)
+[H22-clean_ep2] 12/26 loss 0.7212 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 곡선 12/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7218 | gem 0.4750 (train loss 0.721) | 0.3분
+[H22-clean_ep2] 13/26 loss 0.7183 | 0.3분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 곡선 13/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7218 | gem 0.4750 (train loss 0.718) | 0.3분
+[R8-PX] h41: 순서쌍 448개 (지문 231개) 6.1초 -> r8_pxs_e1_h41.parquet | 1.9분
+[R8-PX] r7: 순서쌍 920개 (지문 376개) 10.2초 -> r8_pxs_e1_r7.parquet | 2.1분
+[H22-clean_ep2] epoch 1 끝 (스텝 13): 학습 0.3분, 이어 하기 파일 0.05GiB 0초, 1 epoch 추론·저장 0.4분 | 검증 짝 대칭화 정확도 all 0.4750, gem 0.4750 | 대리 ['h41', 'r7'] | 남은 시간 inf분, 필요 10.7분 | 2.1분
+== H22 FAIL == epoch 경계 멈춤: 남은 시간 inf분 < 필요 10.7분 (1 epoch 산출과 이어 하기 파일 xenc_clean_ep2resume_seed42.pt는 남음) [점검용 h22_force_epoch_stop]
+SystemExit (cell 9): epoch 경계 멈춤: 남은 시간 inf분 < 필요 10.7분 (1 epoch 산출과 이어 하기 파일 xenc_clean_ep2resume_seed42.pt는 남음) [점검용 h22_force_epoch_stop]
+######## STOP 끝: 종료 코드 3, 128초
+[점검] 맞음: STOP: epoch 경계 멈춤 실패 표시, 1 epoch 산출·이어 하기 파일은 있고 학습 끝 가중치는 없음
+[점검] 맞음: STOP의 1 epoch 점수 = FULL의 1 epoch 점수 (최대 차이 0)
+
+######## RESUME: NTL_WORK work_resume 추가 None
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: False | scikit-learn 1.9.1
+무작위 추측 BA       : 0.0556
+device=cpu, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+v14-H22 seed 42 | 산출 {'scores': 'xenc_scores_clean_ep2.parquet', 'val': 'val_scores_clean_ep2.parquet', 'curve': 'curve_clean_ep2.csv', 'times': 'times_clean_ep2.json', 'weights': 'xenc_clean_ep2_seed42.pt', 'resume': 'xenc_clean_ep2resume_seed42.pt', 's1h': 'h22_s1h_clean_ep2.npz'}
+T1 fold별 행 수: [540, 540, 540, 539, 540] | oof_v10.npz와 ids 같음 True, y 같음 True
+DeBERTa 구조 폴더: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+T2 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R13/smoke/input/deb-init/ntl_deb_v11h4_stage1.pt | md5 58ed93ec4c0fcc8271d6dcf53e7b941b (기대 None) -> 맞음
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.0604 (기대 0.0 ± 1.0) -> 맞음 | 15초 | 0.3분
+T3 머리 초기값 w_p − (18칸 머리 a행 − b행) 최대 절대 차이 0 (기대 0) | 머리 (4, 32), bias 없음 True -> 맞음
+T4 gem: 짝 파일 6166개 중 남음 6166 | 3자 짝에서 더함 0 | glm-5.3 low 제외 0 | train 누수 제외 0 | 최종 6166짝 (처음 6166, 기대 6166) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+T4 glm: 짝 파일 7053개 중 남음 5830 | 3자 짝에서 더함 30 | glm-5.3 low 제외 1223 | train 누수 제외 0 | 최종 5860짝 (처음 7083, 기대 5860) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+T4 fg53: 짝 파일 4550개 중 남음 3357 | 3자 짝에서 더함 1347 | glm-5.3 low 제외 1193 | train 누수 제외 0 | 최종 4704짝 (처음 5897, 기대 4704) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+T4 fgfl: 짝 파일 4567개 중 남음 4567 | 3자 짝에서 더함 1373 | glm-5.3 low 제외 0 | train 누수 제외 0 | 최종 5940짝 (처음 5940, 기대 5940) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+T4c gem: 6166짝 중 대리 행이 든 짝 103개를 뺌 (a 지문 59, b 지문 92) -> 남은 짝 6063 (검증 짝 314) | 기대 {'first': 6166, 'dropped': 103, 'kept': 6063, 'val': 314} -> 맞음
+T4c glm: 5860짝 중 대리 행이 든 짝 0개를 뺌 (a 지문 0, b 지문 0) -> 남은 짝 5860 (검증 짝 297) | 기대 {'first': 5860, 'dropped': 0, 'kept': 5860, 'val': 297} -> 맞음
+T4c fg53: 4704짝 중 대리 행이 든 짝 61개를 뺌 (a 지문 61, b 지문 0) -> 남은 짝 4643 (검증 짝 254) | 기대 {'first': 4704, 'dropped': 61, 'kept': 4643, 'val': 254} -> 맞음
+T4c fgfl: 5940짝 중 대리 행이 든 짝 61개를 뺌 (a 지문 61, b 지문 0) -> 남은 짝 5879 (검증 짝 338) | 기대 {'first': 5940, 'dropped': 61, 'kept': 5879, 'val': 338} -> 맞음
+T4c 합: 대리 행 sha1 6,295개 (기대 6295) | 뺀 짝 225 / 22,670 -> 남은 짝 22,445 | 남은 짝 중 대리 행과 본문이 같은 지문이 든 짝 0 (기대 0) -> 맞음
+검증 짝(crc32 % 20 == 0): gem 314, glm 297, fg53 254, fgfl 338 | 합 1203 / 22445 -> 학습 짝 21242
+지문 34,244개 토크나이즈 (train 2,699 + 짝 31,545) | 61초 | 1.3분
+T5 짝 64개 × 두 순서: 구간 마스크 = 지문 토큰 수(잘린 짝 18개는 잘린 뒤), 겹치지 않음, 토크나이저(X, Y, longest_first, 640) 입력과 같음 -> 맞음 | 학습 짝 중 640토큰 넘어 잘리는 비율 0.0004, 509 넘는 비율 0.0322
+점검용: 쌍마다 학습 짝 앞 50개만 (200개)
+학습 짝 200개 (쌍별 gem 50, glm 50, fg53 50, fgfl 50) | (a, b) 순서 비율 0.5050 | 첫 8개 (쌍, 목표) [('fgfl', 0), ('fgfl', 0), ('gem', 0), ('glm', 1), ('fgfl', 0), ('fg53', 1), ('fg53', 0), ('fg53', 1)]
+T7 추론 순서쌍: needed_pairs 13,398개 (기대 13398, id_i·id_j = train id True) ∪ 진짜 짝 {'gem': 150, 'glm': 150, 'fg53': 149, 'fgfl': 149} (기대 {'gem': 150, 'glm': 150, 'fg53': 149, 'fgfl': 149}) × 두 순서 = 14,344개 (두 목록 겹침 250) | 모든 (i, j)에 (j, i)도 있음 True -> 맞음
+점검용: 추론 순서쌍 100개만
+순전파할 (i, j) 100개 | 검증 짝 40개 × 두 순서 | 1.3분
+학습 전 s: 부분 파일 h22_s1h_clean_ep2.npz에서 읽음
+학습 전 s 100개 + 검증 짝 | 0.0분 | 검증 짝 대칭화 정확도 all 0.4750, gem 0.4750 | 1.3분
+[H22-clean_ep2] 학습 짝 200개 | 스텝 26 (epoch 2, 마이크로 배치 50개/epoch, 짝 4개 × 누적 4) | warmup 2 | lr 본체 1e-05 / 머리 0.0002 | seed 42
+[H22-clean_ep2] 이어 하기: xenc_clean_ep2resume_seed42.pt에서 epoch 1, 스텝 13/26부터 (앞 학습 0.3분, lr 5e-06)
+[H22-clean_ep2] epoch 2/2 시작: 스텝 13, 첫 짝 번호 [103, 118, 63, 164]
+[H22-clean_ep2] 14/26 loss 0.7134 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 15/26 loss 0.7127 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 16/26 loss 0.7132 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 17/26 loss 0.7216 | 0.4분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 18/26 loss 0.7168 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 곡선 18/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7219 | gem 0.4750 (train loss 0.717) | 0.5분
+[H22-clean_ep2] 19/26 loss 0.7218 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 20/26 loss 0.7231 | 0.5분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 21/26 loss 0.7286 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 22/26 loss 0.7284 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 23/26 loss 0.7235 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 24/26 loss 0.7253 | 0.6분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 곡선 24/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7219 | gem 0.4750 (train loss 0.725) | 0.7분
+[H22-clean_ep2] 25/26 loss 0.7227 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 26/26 loss 0.7238 | 0.7분 | 건너뜀 0, fp16 overflow 0
+[H22-clean_ep2] 곡선 26/26: 검증 짝 40개 대칭화 정확도 0.4750, 손실 0.7219 | gem 0.4750 (train loss 0.724) | 0.7분
+[H22-clean_ep2] 완료: 26스텝, 건너뜀 0/100 마이크로 배치, fp16 overflow 0, 0.7분 (1.638초/스텝)
+학습 후 s 100개 + 검증 짝 | 0.0분 | 검증 짝 대칭화 정확도 all 0.4750, gem 0.4750 | 1.7분
+저장: xenc_scores_clean_ep2.parquet 100행, val_scores_clean_ep2.parquet 40행 | 순서 일관성 sign(s(i, j)) = −sign(s(j, i)) 비율 1.0000 | |s| 중앙값 0.417, 99% 1.129
+T6 비정상 손실로 건너뛴 마이크로 배치 0/100 (0.0000%, 기준 < 1%) -> 맞음
+[R8-PX] h41: 순서쌍 448개 (지문 231개) 6.6초 -> r8_pxs_h41.parquet | 1.9분
+[R8-PX] r7: 순서쌍 920개 (지문 376개) 10.8초 -> r8_pxs_r7.parquet | 2.1분
+== R8 PX DONE == ['h41', 'r7'] | 2.1분
+== H22 TRAIN DONE == 2.1분
+######## RESUME 끝: 종료 코드 0, 130초
+[점검] 맞음: RESUME: 이어 하기 줄, 학습 전 점수는 파일에서 읽음, epoch 1은 다시 하지 않음, 끝 표시
+[점검] 맞음: RESUME의 학습 끝 점수 = FULL의 학습 끝 점수, 최대 차이 0.00e+00 (≤ 1e-5)
+[점검] 맞음: RESUME 곡선은 STOP 곡선(8줄)에 이어 써서 FULL과 같은 14줄, val_acc 최대 차이 0.0e+00
+[점검] 맞음: RESUME times: 스텝 26, 이어 한 곳 {'step': 13, 'epoch': 1, 'train_min_before': 0.3343842228253682}
+
+점검 21/21 맞음, 438초
+== R13 SMOKE 끝 ==
+	Command being timed: "out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v15/R13_xenc_clean_ep2/smoke_cpu.py"
+	User time (seconds): 411.69
+	System time (seconds): 24.22
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:19.01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1703180
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 445
+	Minor (reclaiming a frame) page faults: 11489549
+	Voluntary context switches: 4616
+	Involuntary context switches: 7821
+	Swaps: 0
+	File system inputs: 418344
+	File system outputs: 275872
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+### R13 CPU 점검 끝
+	Command being timed: "bash -c bash analysis_v15/R13_xenc_clean_ep2/run_smoke.sh"
+	User time (seconds): 411.79
+	System time (seconds): 24.25
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:19.13
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1703180
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 446
+	Minor (reclaiming a frame) page faults: 11494927
+	Voluntary context switches: 4676
+	Involuntary context switches: 7868
+	Swaps: 0
+	File system inputs: 418368
+	File system outputs: 276224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
