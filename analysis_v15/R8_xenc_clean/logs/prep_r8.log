@@ -1,0 +1,48 @@
+노트북 name_that_llm_v14_H22.ipynb (md5 8688ec6b1cad69bd6b335632814817d3)의 h22_pair_table 원문으로 만든 짝 표: 22,670짝
+  T4 gem: {'pair_file': 6166, 'pair_file_left': 6166, 'triples': 0, 'low': 0, 'leak': 0, 'final': 6166, 'first': 6166, 'struct_ok': True}
+  T4 glm: {'pair_file': 7053, 'pair_file_left': 5830, 'triples': 30, 'low': 1223, 'leak': 0, 'final': 5860, 'first': 7083, 'struct_ok': True}
+  T4 fg53: {'pair_file': 4550, 'pair_file_left': 3357, 'triples': 1347, 'low': 1193, 'leak': 0, 'final': 4704, 'first': 5897, 'struct_ok': True}
+  T4 fgfl: {'pair_file': 4567, 'pair_file_left': 4567, 'triples': 1373, 'low': 0, 'leak': 0, 'final': 5940, 'first': 5940, 'struct_ok': True}
+
+대리 후보 out/v15/R7/proxy/r7_candidates_ids.parquet (md5 a1f2289c1b12d02a8bfe8412d3201b84): 52,077행, sha1 52,077개 | H41 2,700행 2,700 / R7 새 행 3,595 / 짝 파일과 본문이 겹친 후보 6,621
+sha1 식 확인: 대리 행 6,295개(H41 2,700 + 새 행 3,595)의 본문으로 다시 계산한 sha1 = 후보 파일의 sha1 → True
+
+| 쌍 | H22 짝 | a 지문이 후보 | b 지문이 후보 | 둘 다 | **뺀 짝** | 비율 | **남은 짝** | 검증 짝 (H22 → R8) | 학습 짝 (H22 → R8) |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| gem | 6,166 | 2,918 | 2,356 | 2,152 | **3,122** | 0.5063 | **3,044** | 324 → 169 | 5,842 → 2,875 |
+| glm | 5,860 | 0 | 0 | 0 | **0** | 0.0000 | **5,860** | 297 → 297 | 5,563 → 5,563 |
+| fg53 | 4,704 | 1,347 | 0 | 0 | **1,347** | 0.2864 | **3,357** | 259 → 185 | 4,445 → 3,172 |
+| fgfl | 5,940 | 1,347 | 0 | 0 | **1,347** | 0.2268 | **4,593** | 343 → 269 | 5,597 → 4,324 |
+| 합 | 22,670 | 5,612 | 2,356 | 2,152 | **5,816** | 0.2566 | **16,854** | 1,223 → 920 | 21,447 → 15,934 |
+
+뺀 짝에 든 후보 지문(짝 표 지문 기준, 겹쳐 셈 없음) 6,621개: H41 2,700행에 든 것 212, R7 새 행에 든 것 0 (기대 0), 그 밖의 후보 6409
+  후보 라벨별: {'gemini-3.7-flash': 2918, 'gemini-3.8-flash': 2356, 'claude-fable-5': 1347}
+  후보 출처별: {'open_pool_20261130_new': 5274, 'claude_code_gen': 1347}
+  후보 파일의 in_xenc_pairs(짝 파일 다섯 개의 모든 행 기준) 6,621개 중 짝 표(정제 뒤 22,670짝)의 지문인 것 6,621개
+남은 짝 16,854개의 지문 24,221개 중 후보와 본문이 같은 것 0개 (기대 0)
+
+저장: out/v15/R8/inputs/r8_cand_sha1.parquet (2,039,458바이트, md5 27f5066df81298bf488105e6c116eb86), analysis_v15/R8_xenc_clean/r8_expect.json
+### R8 PREP 끝
+	Command being timed: ".venv/bin/python -I analysis_v15/R8_xenc_clean/prep_r8.py"
+	User time (seconds): 41.26
+	System time (seconds): 0.50
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:41.80
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 386328
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 150433
+	Voluntary context switches: 140
+	Involuntary context switches: 612
+	Swaps: 0
+	File system inputs: 16064
+	File system outputs: 4000
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
