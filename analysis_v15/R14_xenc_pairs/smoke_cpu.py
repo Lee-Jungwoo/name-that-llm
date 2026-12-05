@@ -177,9 +177,13 @@ for tag, ftag, wname, names in (("clean", CT, "xenc_pairs7_seed42.pt", list(X14[
     df = pd.read_parquet(W / f"xenc_scores_{ftag}.parquet")
     ref = NEED14 if tag == "clean" else REAL
     mm = df.merge(ref[KEY + ["id_i", "id_j"]], on=KEY, how="left", suffixes=("", "_ref"), indicator=True)
-    check(len(df) == 100 and (mm["_merge"] == "both").all() and (mm.id_i.values == mm.id_i_ref.values).all() and (mm.id_j.values == mm.id_j_ref.values).all()
+    inref = (mm["_merge"] == "both").values
+    tid = pd.read_csv(ROOT / "data/name-that-llm/train.csv").id.astype(str).values
+    # clean: needed 행 = needed_pairs_r14에 있는 행, 나머지는 진짜 짝(노트북 T7이 더함). id는 train 행 번호의 id
+    check(len(df) == 100 and ((inref == df.needed.values).all() if tag == "clean" else inref.all()) and (df.needed | df.true_pair).all()
+          and (df.id_i.values == tid[df.i.values]).all() and (df.id_j.values == tid[df.j.values]).all()
           and [c for c in df.columns if c.startswith("s_") and c != "s_s1h"] == [f"s_{n}" for n in names],
-          f"{tag} smoke 순서쌍 {len(df)}개가 모두 {'needed_pairs_r14' if tag == 'clean' else 'R8 표'}에 있고 id가 같음, 머리 열 {len(names)}개")
+          f"{tag} smoke 순서쌍 {len(df)}개: needed 행은 {'needed_pairs_r14' if tag == 'clean' else 'R8 표'}에 있고 나머지는 진짜 짝, id = train id, 머리 열 {len(names)}개")
     ck = __import__("torch").load(W / wname, map_location="cpu", weights_only=True)
     check(ck["seed"] == SEED and list(ck["pairs"]) == names and ck["state"]["head.weight"].shape[0] == len(names) and (W / f"val_scores_{ftag}.parquet").exists()
           and (W / f"curve_{ftag}.csv").exists() and (W / f"h22_s1h_{ftag}.npz").exists(),
