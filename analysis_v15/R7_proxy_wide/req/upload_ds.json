@@ -1,0 +1,15 @@
+{
+  "title": "v15-R7 비공개 데이터셋 올리기 (새 대리 행 parquet + H41 저장 로짓 npz, 약 6MB, 가중치 없음)",
+  "requester_name": "재는 일 v15-R7",
+  "requester_dispatch": "ctx_299ace2c2a27",
+  "kind": "cpu",
+  "job_id": "v15_r7_upload_ds",
+  "cmd": "bash analysis_v15/R7_proxy_wide/upload_ds.sh",
+  "log": "analysis_v15/R7_proxy_wide/logs/upload_ds.log",
+  "outputs": ["out/v15/R7/kds_files.txt", "out/v15/R7/kds_md5.txt"],
+  "done_marker": "### R7 데이터셋 올림",
+  "fail_marker": "== R7 DS 실패 ==",
+  "est_mem_gb": 1,
+  "est_cores": 1,
+  "timeout_h": 1
+}

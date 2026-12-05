@@ -1,0 +1,365 @@
+저장: analysis_v15/R7_proxy_wide/kernel/ntl-v15-r7-proxy.ipynb 7ebce0e674c12e1ae0928c0d9a4128ae
+B3k 커널 노트북 md5 (바꾸지 않음): bc20f21230572c3ea04e8cfdcd52404d
+메타데이터: analysis_v15/R7_proxy_wide/kernel/kernel-metadata.json
+{
+  "id": "blkbeansoymilk/ntl-v15-r7-proxy",
+  "title": "ntl-v15-r7-proxy",
+  "code_file": "ntl-v15-r7-proxy.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "blkbeansoymilk/ntl-open-pool-20261118",
+    "blkbeansoymilk/ntl-lora-weights-v9-fullpool",
+    "blkbeansoymilk/ntl-deberta-v11h4",
+    "blkbeansoymilk/ntl-h41-proxy",
+    "blkbeansoymilk/ntl-v15-b3k-weights",
+    "blkbeansoymilk/ntl-v15-r7-proxy-data"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/4b-base/1",
+    "qwen-lm/qwen-3/Transformers/8b-base/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}
+B3k 커널 메타데이터 대비 바뀐 키: ['code_file', 'dataset_sources', 'id', 'title']
+
+== B3k 커널 노트북 대비 셀 diff
+-- 셀 8
+@@ -93,2 +93,7 @@
+-    b3_commit_stop_h=3.3,        # 커밋 실행에서만: 이 값을 넘길 것 같으면 남은 대리 계산을 끔 (Kaggle GPU 사용량 묶기)
+-    b3_proxy_rows=None,          # 8B·X 슬롯 대리 계산에 쓸 대리 행 수 (고르게 고름. None이면 전부)
++    b3_commit_stop_h=3.9,        # 커밋 실행에서만: 이 값을 넘기면 남은 대리 계산을 끔 (v15-R7: 3.3 → 3.9, 마지막 장치. GPU 승인 4시간)
++    b3_proxy_rows=None,          # (v15-R7에서는 쓰지 않음. 아래 단(tier) 시간 규칙이 대신함)
++    # v15-R7 (analysis_v15/R7_proxy_wide/design.md 3.1·5장)
++    r7_rc_batches=dict(q4=4, q8=6, deb=4), r7_rc_ng_rows=100,  # H41 행 다시 계산: 원래 호출의 배치를 통째로 고르는 개수 (4B 32행, 8B 16행, DeBERTa 32행 배치)
++    r7_t_fixed4=2003.0, r7_s4=0.0988, r7_s8=0.1632,  # B3k 커밋 실행 측정값: 4B 구간 끝까지의 고정 초, 4B·8B 행당 초(fold 하나)
++    r7_tail_h=0.3, r7_plan_h=3.6,  # 8B 시작 때 예상 끝이 r7_plan_h를 넘으면 8B 대리 계산과 대리 경로를 단 1 행만으로
++    r7_force_tier1=False,        # 점검용: 시간과 무관하게 단 1만
+-- 셀 10
+@@ -33 +33 @@
+-        _h41_path = find_optional("h41_proxy.parquet")
++        _h41_path = find_optional("r7_proxy.parquet")  # v15-R7: 커널이 분기 로짓을 계산하는 대리 행 = 새 행 (H41 2,700행은 저장 로짓을 읽음)
+@@ -63,0 +64,89 @@
++
++
++# v15-R7: H41 2,700행(저장 로짓을 읽음)과 다시 계산 도우미. 제출 경로에는 쓰지 않습니다. 실패하면 "R7 PROXY FAILED"를 찍습니다.
++R7 = dict(recheck={}, recheck_rows={}, notes=[], sets={})
++R7_H41, R7_SAVED, R7_RC_ROWS, R7_RC_OUT = None, None, {}, {}
++if H41_PROXY is not None:
++    try:
++        assert "tier" in H41_PROXY.columns and H41_PROXY.id.is_unique, "r7_proxy.parquet에 tier 열이 없거나 id가 겹칩니다."
++        _p = find_optional("h41_proxy.parquet")
++        assert _p is not None, "h41_proxy.parquet이 입력에 없습니다."
++        R7_H41 = pd.read_parquet(_p)
++        R7_H41["text"] = R7_H41["text"].fillna("").astype(str)
++        _p = find_optional("r7_h41_saved.npz")
++        assert _p is not None, "r7_h41_saved.npz가 입력에 없습니다."
++        with np.load(_p, allow_pickle=False) as _z:
++            R7_SAVED = {k: _z[k] for k in _z.files}
++        _n = len(R7_H41)
++        assert (R7_SAVED["ids"] == R7_H41.id.astype(str).values).all(), "저장 로짓의 행 순서가 h41_proxy.parquet과 다릅니다."
++        assert (R7_SAVED["y"] == R7_H41.model.map(L2I).values).all() and list(R7_SAVED["labels"]) == LABELS
++        assert all(R7_SAVED[k].shape == (_n, K) for k in ("ng", "lora_full", "deb", "G3", "G4"))
++        assert all(R7_SAVED[k].shape == (CFG["n_folds"], _n, K) for k in ("lora_folds", "b8_folds_s42", "b8_folds_s1042"))
++        assert not set(R7_H41.id.astype(str)) & set(H41_PROXY.id.astype(str)), "새 행과 H41 행의 id가 겹칩니다."
++        print(f"[R7] 새 행 {len(H41_PROXY):,}개 (단 1 {int((H41_PROXY.tier <= 1).sum()):,}) | H41 {_n:,}행 저장 로짓 {sorted(R7_SAVED)}")
++    except Exception as e:  # noqa: BLE001
++        R7_H41 = R7_SAVED = None
++        R7["notes"].append(f"R7 PROXY FAILED (저장 로짓 읽기): {type(e).__name__}: {str(e)[:200]}")
++        print(R7["notes"][-1], flush=True)
++
++
++def r7_save():
++    with open(WORK_DIR / "r7_report.json", "w", encoding="utf-8") as f:
++        json.dump(R7, f, ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
++
++
++def r7_recheck(key, fam, saved_fn, pred_fn, len_fn=None, bs=None, n_batches=None):
++    """H41 2,700행 가운데 일부를 다시 계산해 저장 로짓 saved_fn()((2700, K))과 비교합니다. 기록만 하고 다른 값에 영향을 주지 않습니다.
++    len_fn이 있으면 원래 2,700행 호출과 같은 배치(make_batches(lengths, bs, False))를 n_batches개 통째로 골라 **배치 하나씩 따로** 추론합니다
++    (한 번의 추론 호출 = 원래 배치 하나의 행들이라, 같은 행끼리 같은 패딩 길이로 묶입니다. 길이가 같은 지문이 배치 경계에서 자리를 바꾸는 일도 없습니다)."""
++    if R7_H41 is None or R7_SAVED is None or H41_PROXY is None:
++        return
++    try:
++        _t = time.time()
++        if fam not in R7_RC_ROWS:
++            n = len(R7_H41)
++            if len_fn is None:
++                groups = [np.unique(np.round(np.linspace(0, n - 1, CFG["r7_rc_ng_rows"])).astype(int))]
++                info = dict(rows=len(groups[0]))
++            else:
++                lengths = np.asarray(len_fn(R7_H41.text.values))
++                batches = make_batches(lengths, bs, False)
++                pick = np.unique(np.round(np.linspace(0, len(batches) - 1, n_batches + 2)[1:-1]).astype(int))
++                groups = [np.sort(batches[i]) for i in pick]
++                info = dict(rows=int(sum(len(g) for g in groups)), bs=bs, batches=len(batches), picked=pick.tolist(), sizes=[len(g) for g in groups],
++                            pad_len=[int(lengths[g].max()) for g in groups])
++            R7_RC_ROWS[fam], R7["recheck_rows"][fam] = groups, info
++            print(f"[R7] 다시 계산할 H41 행 ({fam}): {info}", flush=True)
++        rows = np.concatenate(R7_RC_ROWS[fam])
++        out = np.concatenate([np.asarray(pred_fn(R7_H41.text.values[g]), dtype=np.float32) for g in R7_RC_ROWS[fam]])  # 배치 하나씩 따로
++        ref = np.asarray(saved_fn())[rows]
++        assert out.shape == ref.shape == (len(rows), K), (out.shape, ref.shape)
++        d = np.abs(out - ref)
++        R7["recheck"][key] = dict(fam=fam, rows=len(rows), maxdiff=float(d.max()), meandiff=float(d.mean()), p99diff=float(np.quantile(d, 0.99)),
++                                  top1_diff=int((out.argmax(1) != ref.argmax(1)).sum()), s=time.time() - _t)
++        R7_RC_OUT[key] = out
++        print(f"[R7] 다시 계산 {key}: {len(rows)}행, 저장 로짓과 최대 차이 {d.max():.2e} (평균 {d.mean():.2e}), 1순위 다른 행 {R7['recheck'][key]['top1_diff']}개 "
++              f"({time.time() - _t:.0f}초)", flush=True)
++        r7_save()
++    except Exception as e:  # noqa: BLE001
++        R7["notes"].append(f"R7 RECHECK FAILED ({key}): {type(e).__name__}: {str(e)[:200]}")
++        print(R7["notes"][-1], flush=True)
++
++
++def r7_save_logits():
++    """새 행의 분기별 로짓과 다시 계산한 H41 행 로짓을 지금까지 계산된 만큼 저장합니다(뒤 단계가 실패해도 남음)."""
++    if H41_PROXY is None:
++        return
++    try:
++        g = globals()
++        d = {k: (np.stack(v) if isinstance(v, list) else v) for k, v in H41_PX.items()}
++        d.update({f"b8_folds_{tag}": np.stack(v) for tag, v in g.get("B3_PX8", {}).items() if v})
++        if "B3_PX_IDX" in g:
++            d["b8_rows"] = g["B3_PX_IDX"]
++        d.update({f"rc_{k}": v for k, v in R7_RC_OUT.items()})
++        d.update({f"rcrows_{k}": np.concatenate(v) for k, v in R7_RC_ROWS.items()})
++        np.savez(WORK_DIR / "r7_new_logits.npz", ids=H41_PROXY.id.astype(str).values.astype("U"), y=H41_PROXY.model.map(L2I).values,
++                 tier=H41_PROXY.tier.values.astype(int), labels=np.array(LABELS), **d)
++    except Exception as e:  # noqa: BLE001
++        R7["notes"].append(f"R7 SAVE FAILED (새 행 로짓): {type(e).__name__}: {str(e)[:200]}")
++        print(R7["notes"][-1], flush=True)
+-- 셀 16
+@@ -199,0 +200,2 @@
++r7_recheck("ng", "ng", lambda: R7_SAVED["ng"], lambda t: svc_scores(ng_full_svc, vectorizer.transform(pd.Series(t)),
++                                                                    stylo_raw(pd.Series(t)) if use_stylo else None))  # v15-R7
+-- 셀 18
+@@ -315,0 +316,2 @@
++        r7_recheck(f"lora_fold{k}", "q4", lambda: R7_SAVED["lora_folds"][k], lambda t: predict_logits(model, tok, device, t),
++                   lambda t: [len(s) for s in tokenize_all(tok, t)[0]], CFG["batch_size"] * 2, CFG["r7_rc_batches"]["q4"])  # v15-R7
+-- 셀 19
+@@ -37,0 +38,3 @@
++    r7_recheck("lora_full", "q4", lambda: R7_SAVED["lora_full"], lambda t: predict_logits(model, tok, device, t),
++               lambda t: [len(s) for s in tokenize_all(tok, t)[0]], CFG["batch_size"] * 2, CFG["r7_rc_batches"]["q4"])  # v15-R7
++    r7_save_logits()  # v15-R7
+-- 셀 21
+@@ -6,2 +6,18 @@
+-if B3_PX_ON and CFG["b3_proxy_rows"] and int(CFG["b3_proxy_rows"]) < len(B3_PX_IDX):
+-    B3_PX_IDX = np.unique(np.round(np.linspace(0, len(H41_PROXY) - 1, int(CFG["b3_proxy_rows"]))).astype(int))  # 고르게
++if B3_PX_ON:  # v15-R7: 시간 규칙 (design.md 5장). 8B를 시작할 때 예상 끝이 r7_plan_h를 넘으면 8B 대리 계산과 대리 경로를 단 1 행만으로
++    try:
++        _n, _el = len(H41_PROXY), time.time() - T0
++        _rc4 = R7["recheck_rows"].get("q4", {}).get("rows", 0)
++        _rc8 = CFG["r7_rc_batches"]["q8"] * CFG["b3_pred_bs"]
++        _exp4 = CFG["r7_t_fixed4"] + 6 * (_n + _rc4) * CFG["r7_s4"]       # 이 자리까지의 예상 초 (B3k 측정값으로)
++        _proj = (_el + (19 + 10 * (_n + _rc8) * CFG["r7_s8"]) * (_el / _exp4)) / 3600 + CFG["r7_tail_h"]
++        _cut = bool(_proj > CFG["r7_plan_h"] or CFG["r7_force_tier1"])
++        if _cut:
++            B3_PX_IDX = np.where(H41_PROXY.tier.values <= 1)[0]
++        R7["time_rule"] = dict(rows_all=_n, elapsed_s=_el, expected_s=_exp4, speed_ratio=_el / _exp4, projected_h=_proj, plan_h=CFG["r7_plan_h"],
++                               forced=bool(CFG["r7_force_tier1"]), cut_to_tier1=_cut, rows_used=int(len(B3_PX_IDX)))
++        print(f"[R7] 시간 규칙: 경과 {_el / 60:.1f}분 (예상 {_exp4 / 60:.1f}분, 비 {_el / _exp4:.2f}) → 예상 끝 {_proj:.2f}시간 "
++              f"{'>' if _proj > CFG['r7_plan_h'] else '≤'} {CFG['r7_plan_h']}시간 → 8B 대리 행 {len(B3_PX_IDX):,}개"
++              f"{' (단 1만)' if _cut else ' (전부)'}", flush=True)
++    except Exception as e:  # noqa: BLE001
++        R7["notes"].append(f"R7 TIME RULE FAILED (전부 계산): {type(e).__name__}: {str(e)[:200]}")
++        print(R7["notes"][-1], flush=True)
+@@ -117,0 +134,5 @@
++            if B3_PX_ON:  # v15-R7: H41 행 일부(원래 배치 통째)를 이 fold 어댑터로 다시 계산해 저장 로짓과 비교, 새 행 로짓 저장
++                r7_recheck(f"b8_{tag}_fold{k}", "q8", lambda: R7_SAVED[f"b8_folds_{tag}"][k],
++                           lambda t: predict_logits(model, tok8, device, t, CFG["b3_pred_bs"]),
++                           lambda t: [len(s) for s in tokenize_all(tok8, t)[0]], CFG["b3_pred_bs"], CFG["r7_rc_batches"]["q8"])
++                r7_save_logits()
+-- 셀 24
+@@ -13,0 +14,3 @@
++        r7_recheck("deb", "deb", lambda: R7_SAVED["deb"], lambda t: deb_predict(model, dtok, device, t),
++                   lambda t: [len(s) for s in deb_tokenize(dtok, t)], CFG["deb_batch_size"] * 4, CFG["r7_rc_batches"]["deb"])  # v15-R7
++        r7_save_logits()  # v15-R7
+-- 셀 31
+@@ -4 +4 @@
+-B3_JOBS, B3_PXP = {}, None
++B3_JOBS, B3_PXP = {}, None  # v15-R7: B3_PXP는 쓰지 않음(None 그대로)
+@@ -19,2 +19,3 @@
+-# 대리 행 (커밋 실행에서만): 분기별 대리 로짓 → 블렌드 → 게이트 → X 슬롯 구조
+-if B3_PX_ON and H41_PROXY is not None and b3_proxy_room():
++# v15-R7 대리 표본 (커밋 실행에서만): A = 새 행, B = H41 2,700행(저장 로짓) + 새 행. 표본마다 블렌드 → 게이트 → 묶음 → X 슬롯 구조(구성 둘)
++R7_SETS = {}
++if B3_PX_ON and H41_PROXY is not None and R7_SAVED is not None and b3_proxy_room():
+@@ -22,6 +23,10 @@
+-        _n, _ix = B3_PX_N, B3_PX_IDX
+-        _lps3 = {"ng": log_softmax_np(H41_PX["ng"][_ix], T_NG), "lora": log_softmax_np(np.mean(H41_PX["lora_folds"], axis=0)[_ix], T_LORA),
+-                 "deb": log_softmax_np(H41_PX["deb"][_ix], T_DEB)}
+-        _b8 = [np.mean(v, axis=0) for v in B3_PX8.values() if v]
+-        assert _b8 and b8_oof is not None, "8B 대리 로짓이 없습니다."
+-        _lps4 = dict(_lps3, b8=log_softmax_np(np.mean(_b8, axis=0), T_B8))
++        _ix = B3_PX_IDX
++        _tags = [t for t, _ in CFG["b3_seeds"]]
++        assert b8_oof is not None and list(B3_PX8) == _tags and all(len(v) == CFG["n_folds"] for v in B3_PX8.values()), (
++            f"8B 대리 fold가 모자랍니다: {({t: len(v) for t, v in B3_PX8.items()})}")
++        _T = dict(ng=T_NG, lora=T_LORA, deb=T_DEB, b8=T_B8)
++        _new = dict(ng=H41_PX["ng"][_ix], lora=np.mean(H41_PX["lora_folds"], axis=0)[_ix], deb=H41_PX["deb"][_ix],
++                    b8=np.mean([np.mean(v, axis=0) for v in B3_PX8.values()], axis=0))
++        _old = dict(ng=R7_SAVED["ng"], lora=np.mean(R7_SAVED["lora_folds"], axis=0), deb=R7_SAVED["deb"],
++                    b8=np.mean([np.mean(R7_SAVED[f"b8_folds_{t}"], axis=0) for t in _tags], axis=0))
++        assert all(v.shape == (len(_ix), K) for v in _new.values()) and all(v.shape == (len(R7_H41), K) for v in _old.values())
+@@ -30,8 +35,28 @@
+-        B3_PXP = dict(n=_n, idx=_ix, lps3=_lps3, texts=H41_PROXY.text.values[_ix].tolist(), G3=b3_gate_path(_lps3, CFG["blend3"]), G4=b3_gate_path(_lps4, weights),
+-                      folds8={tag: len(v) for tag, v in B3_PX8.items()}, gate_fn_maxdiff=_chk)
+-        _t = time.time()
+-        B3_PXP["cl"] = topic_clusters(B3_PXP["texts"], CFG["cluster_distance"])
+-        _st, _nA, _pairs, _cap = b3_x_plan(B3_PXP["G4"], B3_PXP["cl"])
+-        B3_JOBS["proxy"] = dict(texts=B3_PXP["texts"], pairs=_pairs, strict=False, st=_st, nA=_nA, capped=_cap, G=B3_PXP["G4"], cl=B3_PXP["cl"])
+-        print(f"[B3K] X 슬롯 대리 {_n}행: 묶음 {len(np.unique(B3_PXP['cl']))}개 | A {_nA} | X {({n: len(_st[n][0]) for n in NAMES})} | "
+-              f"순서쌍 {len(_pairs):,}개 | 8B 대리 fold {B3_PXP['folds8']} | b3_gate_path 점검 최대 차이 {_chk:.2g} | 묶음 계산 {time.time() - _t:.0f}초", flush=True)
++
++        def r7_gates(lg):
++            """분기 로짓 → (v15 구성 게이트 뒤 G3, 8B 더하기 구성 게이트 뒤 G4). B3k 커널의 대리 계산과 같은 식."""
++            lps4 = {k: log_softmax_np(lg[k], _T[k]) for k in ("ng", "lora", "deb", "b8")}
++            return b3_gate_path({k: lps4[k] for k in ("ng", "lora", "deb")}, CFG["blend3"]), b3_gate_path(lps4, weights)
++
++        _g3h, _g4h = r7_gates(_old)  # 저장 로짓으로 계산한 H41 2,700행의 게이트 뒤 값이 B3k 커널이 저장한 값과 같은지
++        R7["h41_gate"] = dict(G3_maxdiff=float(np.abs(_g3h - R7_SAVED["G3"]).max()), G4_maxdiff=float(np.abs(_g4h - R7_SAVED["G4"]).max()),
++                              G3_top1_diff=int((_g3h.argmax(1) != R7_SAVED["G3"].argmax(1)).sum()),
++                              G4_top1_diff=int((_g4h.argmax(1) != R7_SAVED["G4"].argmax(1)).sum()), gate_fn_maxdiff=_chk)
++        print(f"[R7] H41 2,700행 게이트 뒤 값 재현 (저장 로짓 → 이 커널의 게이트): {R7['h41_gate']}", flush=True)
++        _yn, _yh = H41_PROXY.model.map(L2I).values[_ix], R7_H41.model.map(L2I).values
++        _tn, _idn, _idh = H41_PROXY.text.values[_ix].tolist(), H41_PROXY.id.astype(str).values[_ix], R7_H41.id.astype(str).values
++        _sets = dict(A=dict(lg=_new, texts=_tn, ids=_idn, y=_yn, part=np.ones(len(_ix), dtype=int)),
++                     B=dict(lg={k: np.concatenate([_old[k], _new[k]]) for k in _new}, texts=R7_H41.text.tolist() + _tn,
++                            ids=np.concatenate([_idh, _idn]), y=np.concatenate([_yh, _yn]),
++                            part=np.concatenate([np.zeros(len(R7_H41), dtype=int), np.ones(len(_ix), dtype=int)])))
++        for _nm, _S in _sets.items():
++            _t = time.time()
++            _S["G3"], _S["G4"] = r7_gates(_S.pop("lg"))
++            _S["cl"] = topic_clusters(_S["texts"], CFG["cluster_distance"])
++            _cl_s = time.time() - _t
++            for _c, _G in (("v15", _S["G3"]), ("b3", _S["G4"])):
++                _st, _nA, _pairs, _cap = b3_x_plan(_G, _S["cl"])
++                B3_JOBS[f"r7_{_nm}_{_c}"] = dict(texts=_S["texts"], pairs=_pairs, strict=False, st=_st, nA=_nA, capped=_cap, G=_G, cl=_S["cl"])
++                print(f"[R7] X 슬롯 표본 {_nm} ({len(_S['texts']):,}행) 구성 {_c}: 묶음 {len(np.unique(_S['cl']))}개 | A {_nA} | "
++                      f"X {({n: len(_st[n][0]) for n in NAMES})} | 순서쌍 {len(_pairs):,}개 | 묶음 계산 {_cl_s:.0f}초 | {elapsed()}", flush=True)
++            R7_SETS[_nm] = _S
+@@ -39,4 +64,5 @@
+-        B3_PXP = None
+-        B3_JOBS.pop("proxy", None)
+-        B3["notes"].append(f"B3K PROXY FAILED (X 슬롯 준비): {type(e).__name__}: {str(e)[:200]}")
+-        print(B3["notes"][-1], flush=True)
++        R7_SETS = {}
++        for _k in [k for k in B3_JOBS if k.startswith("r7_")]:
++            B3_JOBS.pop(_k)
++        R7["notes"].append(f"R7 PROXY FAILED (표본 준비): {type(e).__name__}: {str(e)[:200]}")
++        print(R7["notes"][-1], flush=True)
+@@ -44 +70,2 @@
+-    print("[B3K] 대리 행 X 슬롯: 하지 않음 (채점 재실행이거나 대리 계산이 꺼짐)")
++    print("[R7] 대리 표본: 하지 않음 (채점 재실행이거나 대리 계산이 꺼짐)")
++r7_save()
+@@ -68 +95 @@
+-if "proxy" in B3_JOBS and not B3_JOBS["proxy"].get("failed"):
++for _nm, _S in R7_SETS.items():  # v15-R7: 표본마다 구성 둘에 X 슬롯 적용 (T·β는 B3k 상수)
+@@ -70,5 +97,8 @@
+-        _job = B3_JOBS["proxy"]
+-        B3_PXP["G4x"], _ = b3_x_apply(_job["G"], _job["st"], b3_x_cdict(_job["pairs"], _job["s"]), x_T, CFG["b3_x_beta"])
+-        B3_PXP["x"] = b3_x_summary(_job["G"], B3_PXP["G4x"], _job["st"], _job["nA"], _job["pairs"], _job["capped"])
+-        B3_PXP["pairs"], B3_PXP["s_by_seed"] = _job["pairs"], np.stack(_job["by_seed"])
+-        print(f"[B3K] X 슬롯 대리 적용: X {B3_PXP['x']['x_total']}개 / {B3_PXP['n']}행 ({B3_PXP['x']['X']}), 1순위가 바뀐 지문 {B3_PXP['x']['changed']}개")
++        for _c, _g in (("v15", "G3x"), ("b3", "G4x")):
++            _job = B3_JOBS[f"r7_{_nm}_{_c}"]
++            assert not _job.get("failed"), f"교차 인코더 실패: {_job.get('failed')}"
++            _S[_g], _ = b3_x_apply(_job["G"], _job["st"], b3_x_cdict(_job["pairs"], _job["s"]), x_T, CFG["b3_x_beta"])
++            _S[f"x_{_c}"] = b3_x_summary(_job["G"], _S[_g], _job["st"], _job["nA"], _job["pairs"], _job["capped"])
++            _S[f"pairs_{_c}"], _S[f"s_{_c}"] = _job["pairs"], np.stack(_job["by_seed"])
++            print(f"[R7] X 슬롯 적용 표본 {_nm} 구성 {_c}: X {_S[f'x_{_c}']['x_total']}개 / {len(_S['y']):,}행 ({_S[f'x_{_c}']['X']}), "
++                  f"1순위가 바뀐 지문 {_S[f'x_{_c}']['changed']}개")
+@@ -76,6 +106,3 @@
+-        B3_PXP = None
+-        B3["notes"].append(f"B3K PROXY FAILED (X 슬롯 적용): {type(e).__name__}: {str(e)[:200]}")
+-        print(B3["notes"][-1], flush=True)
+-elif B3_PXP is not None:
+-    B3["notes"].append(f"B3K PROXY FAILED (교차 인코더): {B3_JOBS.get('proxy', {}).get('failed')}")
+-    B3_PXP = None
++        _S["failed"] = f"{type(e).__name__}: {str(e)[:200]}"
++        R7["notes"].append(f"R7 PROXY FAILED (X 슬롯 적용, 표본 {_nm}): {_S['failed']}")
++        print(R7["notes"][-1], flush=True)
+-- 셀 40
+@@ -34,2 +34,5 @@
+-# 2. 대리 test 경로 (커밋 실행에서만): v15 구성과 B3 구성의 전체 test 경로
+-if B3_PXP is not None and "G4x" in B3_PXP:
++# 2. v15-R7 대리 test 경로 (커밋 실행에서만): 표본 A·B에서 v15, v15 + X 슬롯, 8B 더하기만, B3의 전체 test 경로 1순위
++R7_OUT = {}
++for _nm, _S in R7_SETS.items():
++    if _S.get("failed") or "G3x" not in _S or "G4x" not in _S:
++        continue
+@@ -37,17 +40,18 @@
+-        _yp = H41_PROXY.model.map(L2I).values[B3_PXP["idx"]]
+-        _cl = B3_PXP["cl"]
+-        _preds = dict(v15=b3_final_path(B3_PXP["G3"], cl=_cl), b3_noX=b3_final_path(B3_PXP["G4"], cl=_cl), b3=b3_final_path(B3_PXP["G4x"], cl=_cl),
+-                      v15_gate=B3_PXP["G3"].argmax(1), b3_gate=B3_PXP["G4"].argmax(1), b3_gate_x=B3_PXP["G4x"].argmax(1))
+-        _ba = {k: float(balanced_accuracy_score(_yp, v)) for k, v in _preds.items()}
+-        B3["proxy"] = dict(rows=int(B3_PXP["n"]), ba=_ba, diff_v15=float((_preds["b3"] != _preds["v15"]).mean()),
+-                           fix=int(((_preds["v15"] != _yp) & (_preds["b3"] == _yp)).sum()), broke=int(((_preds["v15"] == _yp) & (_preds["b3"] != _yp)).sum()),
+-                           counts_b3=np.bincount(_preds["b3"], minlength=K).tolist(), counts_v15=np.bincount(_preds["v15"], minlength=K).tolist(),
+-                           x=B3_PXP["x"], folds8=B3_PXP["folds8"], clusters=int(len(np.unique(_cl))), gate_fn_maxdiff=B3_PXP["gate_fn_maxdiff"])
+-        np.savez(WORK_DIR / "b3k_proxy.npz", ids=H41_PROXY.id.astype(str).values[B3_PXP["idx"]].astype("U"), row=B3_PXP["idx"], y=_yp, clusters=_cl, labels=np.array(LABELS),
+-                 G3=B3_PXP["G3"], G4=B3_PXP["G4"], G4x=B3_PXP["G4x"], pair_i=np.array([p[0] for p in B3_PXP["pairs"]], dtype=int),
+-                 pair_j=np.array([p[1] for p in B3_PXP["pairs"]], dtype=int), pair_name=np.array([p[2] for p in B3_PXP["pairs"]]),
+-                 s_by_seed=B3_PXP["s_by_seed"], **{f"b8_folds_{tag}": np.stack(v) for tag, v in B3_PX8.items() if v},
+-                 **{f"pred_{k}": v for k, v in _preds.items()})
+-        print(f"[B3K] 대리 test 경로 {B3_PXP['n']}행: BA v15 {_ba['v15']:.4f} → B3 {_ba['b3']:.4f} (Δ {_ba['b3'] - _ba['v15']:+.4f}, X 슬롯 없이 {_ba['b3_noX']:.4f}) | "
+-              f"1순위 다른 비율 {B3['proxy']['diff_v15']:.4f} | 고침 {B3['proxy']['fix']} / 망침 {B3['proxy']['broke']} | "
+-              f"게이트 뒤 BA v15 {_ba['v15_gate']:.4f}, B3 {_ba['b3_gate']:.4f}, X 슬롯 뒤 {_ba['b3_gate_x']:.4f}")
++        _cl, _y = _S["cl"], _S["y"]
++        _preds = dict(v15=b3_final_path(_S["G3"], cl=_cl), v15x=b3_final_path(_S["G3x"], cl=_cl),
++                      b3_noX=b3_final_path(_S["G4"], cl=_cl), b3=b3_final_path(_S["G4x"], cl=_cl))
++        _ba = {k: float(balanced_accuracy_score(_y, v)) for k, v in _preds.items()}
++        R7["sets"][_nm] = dict(rows=int(len(_y)), rows_h41=int((_S["part"] == 0).sum()), rows_new=int((_S["part"] == 1).sum()), ba=_ba,
++                               ba_gate={k: float(balanced_accuracy_score(_y, _S[g].argmax(1))) for k, g in (("v15", "G3"), ("v15x", "G3x"), ("b3_noX", "G4"), ("b3", "G4x"))},
++                               diff_v15={k: float((v != _preds["v15"]).mean()) for k, v in _preds.items()}, x_v15=_S["x_v15"], x_b3=_S["x_b3"],
++                               clusters=int(len(np.unique(_cl))), counts={k: np.bincount(v, minlength=K).tolist() for k, v in _preds.items()})
++        _o = dict(ids=np.asarray(_S["ids"]).astype("U"), y=_y, part=_S["part"], clusters=_cl, G3=_S["G3"], G3x=_S["G3x"], G4=_S["G4"], G4x=_S["G4x"])
++        for _c in ("v15", "b3"):
++            _o[f"pair_i_{_c}"] = np.array([p[0] for p in _S[f"pairs_{_c}"]], dtype=int)
++            _o[f"pair_j_{_c}"] = np.array([p[1] for p in _S[f"pairs_{_c}"]], dtype=int)
++            _o[f"pair_name_{_c}"] = np.array([p[2] for p in _S[f"pairs_{_c}"]], dtype="U")
++            _o[f"s_by_seed_{_c}"] = _S[f"s_{_c}"]
++        _o.update({f"pred_{k}": v for k, v in _preds.items()})
++        R7_OUT.update({f"{_nm}_{k}": v for k, v in _o.items()})
++        print(f"[R7] 대리 test 경로 표본 {_nm} {len(_y):,}행: BA v15 {_ba['v15']:.4f} | v15 + X {_ba['v15x']:.4f} | 8B 더하기만 {_ba['b3_noX']:.4f} | "
++              f"B3 {_ba['b3']:.4f} | v15와 1순위 다른 비율 8B만 {R7['sets'][_nm]['diff_v15']['b3_noX']:.4f}, B3 {R7['sets'][_nm]['diff_v15']['b3']:.4f}", flush=True)
+@@ -55,2 +59,5 @@
+-        B3["notes"].append(f"B3K PROXY FAILED (대리 test 경로): {type(e).__name__}: {str(e)[:200]}")
+-        print(B3["notes"][-1], flush=True)
++        R7["sets"].pop(_nm, None)
++        R7["notes"].append(f"R7 PROXY FAILED (대리 test 경로, 표본 {_nm}): {type(e).__name__}: {str(e)[:200]}")
++        print(R7["notes"][-1], flush=True)
++if R7_OUT:
++    np.savez(WORK_DIR / "r7_proxy.npz", labels=np.array(LABELS), **R7_OUT)
+@@ -58 +65,3 @@
+-    print("[B3K] 대리 test 경로: 없음")
++    print("[R7] 대리 test 경로: 없음")
++r7_save_logits()
++r7_save()
+@@ -100 +109,8 @@
+-print("== B3K DONE ==", flush=True)
++# v15-R7: 끝 표시. 표본 A·B가 모두 있고 R7 알림이 없을 때만 DONE
++R7["marks"], R7["b8_proxy_s_per_row"], R7["notes_b3"] = B3["marks"], B3.get("b8_proxy_s_per_row"), B3["notes"]
++R7["ok"] = bool(set(R7["sets"]) == {"A", "B"} and not R7["notes"] and (WORK_DIR / "r7_proxy.npz").exists())
++r7_save()
++_rc = {k: round(v["maxdiff"], 6) for k, v in R7["recheck"].items()}
++print(f"[R7] 다시 계산 최대 차이: {_rc}")
++print(f"[R7] 알림 {len(R7['notes'])}개 {R7['notes']} | 시간 규칙 {R7.get('time_rule')}")
++print("== R7 DONE ==" if R7["ok"] else "== R7 INCOMPLETE ==", flush=True)
+== 바뀐 셀 [('markdown', 0), ('code', 8), ('code', 10), ('code', 16), ('code', 18), ('code', 19), ('code', 21), ('code', 24), ('code', 31), ('code', 40)], 바뀐 코드 줄 292개(+/- 합), 셀 수 42 -> 42
+제출 경로 셀 14·23·26·28·30·33·35·37·39와 셀 31의 test X 슬롯 적용 부분은 B3k와 같음
+make_r7_kernel 끝

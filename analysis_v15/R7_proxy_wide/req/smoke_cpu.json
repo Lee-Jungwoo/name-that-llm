@@ -1,0 +1,15 @@
+{
+  "title": "v15-R7 커널 CPU 점검 (작은 가짜 Qwen3·DeBERTa, 전체 두 번 + 8B부터 한 번, 약 17분, 다시 계산을 배치 하나씩으로 고친 뒤)",
+  "requester_name": "재는 일 v15-R7",
+  "requester_dispatch": "ctx_299ace2c2a27",
+  "kind": "cpu",
+  "job_id": "v15_r7_smoke2",
+  "cmd": "bash analysis_v15/R7_proxy_wide/run_smoke.sh",
+  "log": "analysis_v15/R7_proxy_wide/logs/smoke_cpu.log",
+  "outputs": ["out/v15/R7/smoke/run_2/r7_proxy.npz", "out/v15/R7/smoke/eval_2/r7_eval.json"],
+  "done_marker": "### R7 CPU 점검 끝",
+  "fail_marker": "== SMOKE 실패 ==",
+  "est_mem_gb": 4,
+  "est_cores": 1,
+  "timeout_h": 1.5
+}

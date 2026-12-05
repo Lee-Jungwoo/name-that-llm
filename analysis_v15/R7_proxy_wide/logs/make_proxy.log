@@ -103,3 +103,110 @@ R7 proxy 끝 [20초]
 	Signals delivered: 0
 	Page size (bytes): 4096
 	Exit status: 0
+===== expq v15_r7_proxy2 시작 2026-12-05 10:32:53 =====
+난수 seed crc32(b'h41_proxy') = 1185497330, 라벨당 최대 150행
+train 2699행, 프롬프트 150개, 단어 수 범위 36~274
+고정 풀 231,036행 | 금지 sha1 (고정 풀 ∪ train) 233,735개 | 6초
+갱신 풀 245,586행 → 고정 풀에 없는 id 14,550행
+union 296,669행 → pool_origin nlm_pool_v5·claude_code_gen 37,697행 {'nlm_pool_v5': 22584, 'claude_code_gen': 15113}
+후보 합계 52,247행 | 출처별 {'nlm_pool_v5': 22584, 'claude_code_gen': 15113, 'open_pool_20261130_new': 14550}
+  제외 18라벨 밖: 0행 {} → 남음 52,247
+  제외 source openai_codex_stage1_gap_fill_*: 0행 {} → 남음 52,247
+  제외 단어 수 36~274 밖: 170행 {'nlm_pool_v5': 141, 'claude_code_gen': 29} → 남음 52,077
+  제외 정규화 본문 sha1이 고정 풀 또는 train에 있음: 0행 {} → 남음 52,077
+  제외 prompt_group 끝·prompt_canon·v5_prompt_key가 train prompt_id와 같음: 0행 {} → 남음 52,077
+  제외 flag_train_prompt_regen 또는 flag_near_train_prompt 참: 0행 {} → 남음 52,077
+  제외 후보 안 같은 sha1 (처음 것만 남김): 0행 {} → 남음 52,077
+정제 뒤 후보 52,077행, 프롬프트 14,405개
+정제 뒤 라벨별 후보: {'gpt-5.5': 992, 'gpt-5.6-luna': 2061, 'gpt-5.6-sol': 1679, 'gpt-5.6-terra': 1642, 'gpt-6-astra': 556, 'gemini-3.1-pro-preview': 732, 'gemini-3.6-flash': 1078, 'gemini-3.7-flash': 7007, 'gemini-3.8-flash': 4719, 'claude-fable-5': 3446, 'claude-opus-4-6': 5264, 'claude-opus-4-8': 5321, 'claude-opus-5': 4878, 'claude-sonnet-5': 6108, 'qwen3.8-max': 345, 'glm-5.3': 2264, 'glm-5.3-flash': 3218, 'kimi-k3': 767}
+
+H41 대리 재현: 다시 뽑은 2,700행의 id·라벨·프롬프트·본문이 out/v14/H41/proxy/h41_proxy.parquet와 같음 (그 파일은 읽기만)
+  교차 인코더 짝 파일 pair_gemini37_38_matched_clean: 12,332행, 본문 sha1 12,332개
+  교차 인코더 짝 파일 pair_glm53_flash_matched_clean: 14,106행, 본문 sha1 14,106개
+  교차 인코더 짝 파일 pair_fable_glm53_matched_clean: 9,100행, 본문 sha1 9,100개
+  교차 인코더 짝 파일 pair_fable_glm53flash_matched_clean: 9,134행, 본문 sha1 9,134개
+  교차 인코더 짝 파일 triples_fable_glm53_flash_v14: 14,514행, 본문 sha1 14,514개
+교차 인코더 학습 짝 파일 다섯 개의 본문 sha1 합 35,243개
+후보 52,077행 가운데 H41 2,700행 | 본문이 짝 파일에 있는 행 6,621행 {'gemini-3.7-flash': 2918, 'gemini-3.8-flash': 2356, 'claude-fable-5': 1347} | H41 행 중 짝 파일에 있는 행 212행 {'gemini-3.8-flash': 92, 'claude-fable-5': 61, 'gemini-3.7-flash': 59}
+프롬프트 id가 빈 키: {'dhruvtibarewal:': 1240} (그중 H41 행 10행) → 'row:' + id로 바꿈
+새 행 후보(H41·짝 파일 겹침 제외) 42,968행, 프롬프트 13,452개
+새 행 후보 라벨별: {'gpt-5.5': 842, 'gpt-5.6-luna': 1911, 'gpt-5.6-sol': 1529, 'gpt-5.6-terra': 1492, 'gpt-6-astra': 406, 'gemini-3.1-pro-preview': 582, 'gemini-3.6-flash': 928, 'gemini-3.7-flash': 3998, 'gemini-3.8-flash': 2305, 'claude-fable-5': 2010, 'claude-opus-4-6': 5114, 'claude-opus-4-8': 5171, 'claude-opus-5': 4728, 'claude-sonnet-5': 5958, 'qwen3.8-max': 195, 'glm-5.3': 2114, 'glm-5.3-flash': 3068, 'kimi-k3': 617}
+난수 seed crc32(b'r7_proxy') = 2921027289, 라벨당 최대 200행 (단 1 = 앞 150행)
+
+== 새 대리 행: 3,595행 (단 1 2,700 / 단 2 895), 프롬프트 1,548개 → out/v15/R7/proxy/r7_proxy.parquet (1.63MB)
+라벨별 행 수 (새 행 / 그중 단 1 / H41과 합):
+  gpt-5.5                   200 /  150 /  350
+  gpt-5.6-luna              200 /  150 /  350
+  gpt-5.6-sol               200 /  150 /  350
+  gpt-5.6-terra             200 /  150 /  350
+  gpt-6-astra               200 /  150 /  350
+  gemini-3.1-pro-preview    200 /  150 /  350
+  gemini-3.6-flash          200 /  150 /  350
+  gemini-3.7-flash          200 /  150 /  350
+  gemini-3.8-flash          200 /  150 /  350
+  claude-fable-5            200 /  150 /  350
+  claude-opus-4-6           200 /  150 /  350
+  claude-opus-4-8           200 /  150 /  350
+  claude-opus-5             200 /  150 /  350
+  claude-sonnet-5           200 /  150 /  350
+  qwen3.8-max               195 /  150 /  345
+  glm-5.3                   200 /  150 /  350
+  glm-5.3-flash             200 /  150 /  350
+  kimi-k3                   200 /  150 /  350
+200행에 못 미친 라벨: {'qwen3.8-max': 195}
+출처(origin)별 행 수: {'nlm_pool_v5': 2407, 'claude_code_gen': 639, 'open_pool_20261130_new': 549}
+출처(source)별 행 수 (상위 20):
+source
+nlm_pool_v5|prvsiyan/prvsiyans-extended-name-that-llm-dataset         788
+nlm_pool_v5|maniceet/name-that-llm-openrouter-openai-generations      717
+claude_code_gen|self/claude-code-cli                                  639
+open_pool_20261130_new|tadeuhayashida/ntl-gen003-claude-panel         222
+nlm_pool_v5|ayhampar/ntl-ft-olmo-pair:pool_clean                      145
+nlm_pool_v5|local/kaggle_harvest                                      142
+open_pool_20261130_new|c0nn1e/ntl-gemini-37-38-flash-matched-pairs    131
+nlm_pool_v5|drjcfmd/ntl-generated-v2                                  128
+nlm_pool_v5|dhruvtibarewal/nlm-matched-clean:pool_v2                  111
+nlm_pool_v5|own_gen                                                    99
+open_pool_20261130_new|beroli/ntl-benchmark-c2-generated-panels        80
+open_pool_20261130_new|ankiteshtiwari/ntl-blocks-v1                    77
+nlm_pool_v5|abdelghanyrageh/ntl-extra-merged                           67
+nlm_pool_v5|willrice/name-that-llm-openrouter-harvest                  41
+open_pool_20261130_new|beroli/ntl-benchmark-c1-generated-panels        39
+nlm_pool_v5|illiadolenko/ntl-generated-corpus-v1                       28
+nlm_pool_v5|chosunghwan/ntl-gemini-new-prompts                         28
+nlm_pool_v5|michaelsemenoff/ntl-pool-v3                                24
+nlm_pool_v5|darragh1walsh/ntl-kaggle-ai-gen-run-1                      20
+nlm_pool_v5|lucasboesen/ntl-free-proxy-generations                     16
+프롬프트당 행 수 분포 (행 수: 프롬프트 수): {1: 1014, 2: 172, 3: 66, 4: 57, 5: 82, 6: 29, 7: 28, 8: 51, 9: 22, 10: 5, 11: 1, 13: 1, 14: 2, 16: 4, 17: 5, 18: 4, 19: 1, 20: 2, 21: 1, 22: 1}
+원래 키가 'dhruvtibarewal:'인 새 행 111행
+프롬프트당 행 수 평균 2.32, 중앙값 1, 최대 22 | 단어 수 최소 36 / 중앙 104 / 최대 273
+H41 행과 프롬프트를 나눠 가진 새 행: 프롬프트 75개, 새 행 373행, H41 행 148행
+합친 표본: 6,295행, 프롬프트 2,460개, 프롬프트당 행 수 평균 2.56 / 최대 23 | 라벨별 최소 345 / 최대 350
+후보 id 목록: out/v15/R7/proxy/r7_candidates_ids.parquet 52,077행 (in_h41 2,700, in_r7_new 3,595, in_xenc_pairs 6,621) | H41 겹침 표시: out/v15/R7/proxy/r7_h41_overlap.parquet 212행 / 2,700
+  md5 43828a716786879f15ba8e029136cf5c  r7_proxy.parquet
+  md5 a1f2289c1b12d02a8bfe8412d3201b84  r7_candidates_ids.parquet
+  md5 c2c2f8c2abdef3caa01d6d0f38d5cc93  r7_h41_overlap.parquet
+R7 proxy 끝 [19초]
+	Command being timed: "bash -c set -e; .venv/bin/python -I analysis_v15/R7_proxy_wide/make_proxy.py"
+	User time (seconds): 17.96
+	System time (seconds): 2.27
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:19.95
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1425076
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 684264
+	Voluntary context switches: 275
+	Involuntary context switches: 710
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 9320
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
