@@ -81,3 +81,4 @@ A100에서 도는 R9b SEEDS는 이 실험의 S4 요청서가 들어갈 때까지
 
 - 코드 커밋: `make_h9_run.py`·`smoke_cpu.py`·`run_smoke.sh`·`colab/`. CPU smoke 1회차(`logs/smoke_cpu_try1_t6.log`)는 T6 점검이 checkpointing 켬을 요구해 P5(끔)에서 멈춤 → T6을 "탐침이 고른 대로"로 고침, smoke Stage 1을 24 → 16스텝으로 줄임. 2회차 `logs/smoke_cpu.log`.
 - 2회차 smoke가 도는 동안 요청서를 보냄(S1 msg_8b31f2489dd5). 그 뒤 고친 것: `h9_stage1_choice.json` 사유 문구 한 줄("끝까지(R1·R2 안 걸림)" → "끝까지 학습(R1·R2는 결정 요청 줄만, 학습 계속)"). 실행 사본은 smoke판과 이 한 줄만 다름.
+- VM 1 (Colab L4, A100은 H8이 먼저 잡아 "Allocation refused (precondition failed)" 2회): 06:28:08 ~ 06:37:14 **0.1517시간**. H9 설정·T0·T3·T7 통과 직후 사용자 "Colab 한 세션" 제한(S1 msg_f11d701b46ea)으로 멈춤. 체크포인트 없음 → 다음 VM은 처음부터, `H9_GPU_USED_H=0.1517`. 로그 `out/v15/H9/H9_1796506088.log`. H8 다음 순서로 대기.
