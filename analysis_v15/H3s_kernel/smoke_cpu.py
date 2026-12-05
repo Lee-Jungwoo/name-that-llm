@@ -1,0 +1,377 @@
+"""v15-H3s CPU 점검 (design.md 5장 S1 ~ S5): 제출 커널 한 판(a 또는 b)을 작은 가짜 모델로 처음부터 끝까지 돌립니다.
+
+- 모델: 작은 무작위 Qwen3(out/v12/H4/cpu_check/tiny_qwen3, 18층, hidden 32)를 8B 자리(와 (b)의 4B 자리)에, 작은 무작위 DeBERTa(out/v11/H4/smoke/tiny_base)를
+  DeBERTa 분기와 교차 인코더에 씁니다. 8B 구조 assert는 NTL_H3K_CPU_CHECK=1로 이 점검에서만 끕니다. CPU라 추론 방식은 cpu(fp32)입니다.
+- 두 GPU 대신 CFG h3s_devices=["cpu", "cpu"]로 스레드 둘을 띄워 fold 나누기·잠금·합치기를 봅니다.
+- 가짜 입력: 대회 데이터(진짜 train, test 3행), 가짜 H3m seed 42 fold 어댑터 5개와 그 어댑터로 점검 쪽에서 따로 계산한 fold 조각, 진짜 PC seed 42 OOF,
+  가짜 DeBERTa 가중치와 진짜 DeBERTa OOF, (a) 가짜 교차 인코더 세 개(seed 42·142·242)와 진짜 clean3 OOF 짝 점수 표, (b) 가짜 4B fold 어댑터.
+실행:
+  W. 진짜 파일: H3m seed 42 어댑터 5개의 키·cfg·라벨·seed·fold, (a) 진짜 clean3 교차 인코더 세 개의 키·쌍·seed·최대 길이 (파일만 읽음)
+  A. 전체 셀, 커밋 실행과 같은 길(test 3행, 스레드 둘): 끝 표시, fold 나누기, 검증 행 다시 계산(스레드마다 첫 fold), fold별 로짓 = 한 스레드로 따로 계산한 값, 자리 연결, 출력 파일
+  F. 둘째 스레드가 실패하면 그 fold를 첫 스레드 모델로 이어 돌림 (제출 파일 나옴, 알림 기록)
+  C. 어댑터 하나가 없으면 "== H3S FAIL =="로 멈추고 제출 파일 없음
+  D. 채점 재실행과 같은 길(test 240행, KAGGLE_IS_COMPETITION_RERUN, 장치 하나): 끝까지 감, 다시 계산 없음, (a) X 슬롯이 test에 적용되고 따로 계산한 값과 같음
+사용: <torch가 있는 python> -I smoke_cpu.py <a|b> <작업 폴더(새 폴더)>
+"""
+import contextlib, hashlib, io, json, os, shutil, sys, threading, time, types
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+T0 = time.time()
+ROOT = Path(__file__).resolve().parents[2]
+V, WORK = sys.argv[1], Path(sys.argv[2]).resolve()
+assert V in ("a", "b")
+NB = ROOT / f"analysis_v15/H3s_kernel/kernel_{V}/ntl-v15-h3s-{V}.ipynb"
+assert not WORK.exists() or not any(WORK.iterdir()), f"{WORK}는 빈 새 폴더여야 합니다."
+WORK.mkdir(parents=True, exist_ok=True)
+os.environ["MPLBACKEND"] = "Agg"
+MODEL = WORK / "tiny_qwen3"
+shutil.copytree(ROOT / "out/v12/H4/cpu_check/tiny_qwen3", MODEL)
+DEB = ROOT / "out/v11/H4/smoke/tiny_base"
+INP = WORK / "input"
+DS = INP / "datasets/blkbeansoymilk"
+WDS = DS / "ntl-v15-h3k-weights"
+XDS = DS / "ntl-v15-h3s-xenc"
+CONF = json.loads((ROOT / "analysis_v15/H3s_kernel/h3s_config.json").read_text(encoding="utf-8"))
+ok = True
+
+
+def check(name, cond, detail=""):
+    global ok
+    ok &= bool(cond)
+    print(f"{'PASS' if cond else 'FAIL'} {name} {detail}", flush=True)
+
+
+class Tee(io.TextIOBase):
+    def __init__(self, buf):
+        self.buf = buf
+
+    def write(self, s):
+        sys.__stdout__.write(s)
+        self.buf.write(s)
+        return len(s)
+
+    def flush(self):
+        sys.__stdout__.flush()
+
+
+def rss_gb():
+    for line in open("/proc/self/status"):
+        if line.startswith("VmHWM"):
+            return int(line.split()[1]) / 2**20
+
+
+nb = json.load(open(NB, encoding="utf-8"))
+CODE = {i: "".join(c["source"]) for i, c in enumerate(nb["cells"]) if c["cell_type"] == "code"}
+IREAD = next(i for i, s in CODE.items() if s.startswith("# v15-H3s(H3k 판독기 셀"))
+IRUN = next(i for i, s in CODE.items() if s.startswith("# v15-H3s: H3m seed 42 fold 모델 test 추론"))
+ISUM = next(i for i, s in CODE.items() if s.startswith("# v15-H3s: 요약"))
+IDEB = next(i for i, s in CODE.items() if s.startswith("# v11-H4 제출: DeBERTa 가중치만 H4로"))
+ISUB = next(i for i, s in CODE.items() if s.startswith("submission = pd.DataFrame("))
+IXD = next((i for i, s in CODE.items() if s.startswith("# v15-B3k: X 슬롯 재분배 정의")), None)
+assert IRUN == IREAD + 1 and ISUB < ISUM and (IXD is not None) == (V == "a")
+assert (IREAD == 18 and IRUN < IDEB) if V == "a" else (IDEB < IREAD and CODE[18].startswith("import torch") and CODE[19].startswith("holdout_idx"))
+print(f"노트북 {NB.name}: 셀 {len(nb['cells'])}개, 판독기 {IREAD}, 실행 {IRUN}, DeBERTa {IDEB}, X {IXD}, 제출 {ISUB}, 요약 {ISUM} | md5 {hashlib.md5(NB.read_bytes()).hexdigest()}")
+
+import torch  # noqa: E402
+
+cpu = torch.device("cpu")
+
+# ================================================================ 입력 폴더
+(INP / "competitions/name-that-llm").mkdir(parents=True)
+for f in ["train.csv", "test.csv", "sample_submission.parquet"]:
+    os.symlink(ROOT / "data/name-that-llm" / f, INP / "competitions/name-that-llm" / f)
+train = pd.read_csv(ROOT / "data/name-that-llm/train.csv")
+train["text"] = train["text"].astype(str)
+test_df = pd.read_csv(ROOT / "data/name-that-llm/test.csv")
+test_ids = test_df.id.astype(str).values
+px_all = pd.read_parquet(ROOT / "out/v14/H41/proxy/h41_proxy.parquet")
+size = px_all.groupby("prompt_key").size().sort_values(ascending=False, kind="stable")
+keys_d, n = [], 0
+for kk, v in size.items():   # 지문이 많은 프롬프트부터 약 240행 = D의 가짜 test (묶음이 커서 X 슬롯이 생김)
+    if n >= 240:
+        break
+    keys_d.append(kk)
+    n += v
+dtest = px_all[px_all.prompt_key.isin(keys_d)].reset_index(drop=True)
+
+os.environ.update(NTL_CFG=json.dumps(dict(force_lora=True, h3s_devices=["cpu", "cpu"])), NTL_INPUT=str(INP), NTL_BASE_MODEL=str(MODEL), NTL_DEB_MODEL=str(DEB),
+                  NTL_H3K_CPU_CHECK="1", NTL_WORK=str(WORK / "prep"), CUDA_VISIBLE_DEVICES="")
+(WORK / "prep").mkdir()
+P = {"__name__": "__prep__"}
+with contextlib.redirect_stdout(io.StringIO()):
+    for i in [8, 18, IDEB] + ([IXD] if V == "a" else []):   # (a)의 셀 18 = H3m 판독기, (b)의 셀 18 = v15 4B 정의
+        exec(compile(CODE[i], f"<prep cell {i}>", "exec"), P)
+    if V == "b":
+        p4m, _ = P["build_classifier"](str(MODEL), cpu)
+        P8 = dict(P)
+        exec(compile(CODE[IREAD], "<prep reader>", "exec"), P8)
+    else:
+        P8 = P
+    pm, ptok, pinfo = P8["h3k_build"](str(MODEL), cpu, "cpu")
+CFGP, LABELS = P8["CFG"], P8["LABELS"]
+L2I = {l: i for i, l in enumerate(LABELS)}
+y = train.model.map(L2I).values
+
+# ================================================================ W. 진짜 파일
+print("\n== W 점검 (진짜 가중치 파일) ==")
+CFG_KEYS = ("struct", "echo_input", "echo_sep", "keep_layers", "depths", "lora_targets", "lora_r", "lora_alpha", "max_len", "bos_id", "pad_id", "lora_pool_mode")
+REAL = [ROOT / f"out/v15/H3/run_main/ntl_lora_v15h3_fold{k}_s42.pt" for k in range(5)]
+tiny_keys = frozenset(n_ for n_, p in pm.named_parameters() if p.requires_grad)
+rk, rn, rc, rl, rs = [], [], [], [], []
+for p in REAL:
+    ck = torch.load(p, map_location="cpu", weights_only=True, mmap=True)
+    rk.append(frozenset(ck["state"]))
+    rn.append(sum(v.numel() for v in ck["state"].values()))
+    rc.append({k: ck["cfg"].get(k) for k in CFG_KEYS})
+    rl.append(list(ck["labels"]))
+    rs.append((int(ck["seed"]), int(ck["fold"])))
+    del ck
+check("W1 진짜 H3m seed 42 어댑터 5개: 키 집합 같음, 학습 파라미터 8,241,170개, 키 이름 = 커널 판독기(작은 18층), cfg·라벨·seed·fold = 커널이 보는 값",
+      len(set(rk)) == 1 and set(rn) == {CFGP["h3k_trainable"]} == {8241170} and rk[0] == tiny_keys and all(c == {k: CFGP[k] for k in CFG_KEYS} for c in rc)
+      and all(l == LABELS for l in rl) and rs == [(42, k) for k in range(5)], f"키 {len(rk[0])}개")
+KDS = (ROOT / "out/v15/H3k/kds_files.txt").read_text()
+check("W2 커널이 찾는 H3m 파일 이름이 올린 데이터셋(ntl-v15-h3k-weights)에 있음", all(p.name in KDS for p in REAL) and CFGP["h3k_oof_file"] in KDS
+      and all(CFGP["h3k_piece"].format(k=k, seed=42) in KDS for k in range(5)) and "bitsandbytes-0.50.2" in KDS)
+if V == "a":
+    XF = {s: ROOT / p for s, p in ((42, "out/v15/R8/weights/xenc_clean_seed42.pt"), (142, "out/v15/R11/weights/xenc_clean_seed142.pt"), (242, "out/v15/R12/weights/xenc_clean_seed242.pt"))}
+    dk = torch.load(ROOT / "out/v11/H4/kaggle_ds/ntl_deb_v11h4_full.pt", map_location="cpu", weights_only=True, mmap=True)
+    deb_bk = {k for k in dk["state"] if k.startswith("backbone.")}
+    del dk
+    rx = []
+    for s, p in XF.items():
+        ck = torch.load(p, map_location="cpu", weights_only=True, mmap=True)
+        rx.append(ck["seed"] == s and set(ck["state"]) == deb_bk | {"head.weight"} and tuple(ck["state"]["head.weight"].shape) == (4, 1024)
+                  and ck["cfg"]["h22_max_len"] == CFGP["b3_x_max_len"] and ck["pairs"] == {n_: list(P["PAIRS"][n_]) for n_ in P["NAMES"]})
+        del ck
+    XDSF = (ROOT / "out/v15/H3s/xds_files.txt").read_text()
+    check("W3 진짜 clean3 교차 인코더 3개: seed, 백본 키 = DeBERTa 가중치 백본 키, 머리 [4, 1024], 최대 길이 640, 쌍 = 커널 PAIRS; 파일 이름이 올린 데이터셋에 있음",
+          all(rx) and [CFGP["b3_x_file"].format(seed=s) for s in CFGP["b3_x_seeds"]] == [p.name for p in XF.values()] and all(p.name in XDSF for p in XF.values())
+          and CFGP["b3_x_table"] in XDSF, str(rx))
+
+# ================================================================ 가짜 가중치
+WDS.mkdir(parents=True)
+os.symlink(ROOT / "out/v15/H3/oof.npz", WDS / CFGP["h3k_oof_file"])
+fold_pc = np.load(ROOT / "out/v15/H3/oof.npz")["fold"].astype(int)
+AD, FAKE_TEST = {}, {}
+for k in range(5):
+    g = torch.Generator().manual_seed(4200 + k)
+    state = {n_: torch.randn(p.shape, generator=g) * 0.05 for n_, p in pm.named_parameters() if p.requires_grad}
+    AD[k] = WDS / CFGP["h3k_seeds"][0][1].format(k=k)
+    torch.save({"state": state, "cfg": {k_: CFGP[k_] for k_ in CFG_KEYS}, "labels": LABELS, "seed": 42, "fold": k}, AD[k])
+    rows = np.where(fold_pc == k)[0] if k in (0, 1) else np.array([], dtype=int)   # 조각은 검증 행을 다시 계산하는 fold 0·1만 실제 값 (나머지는 쓰지 않음)
+    with contextlib.redirect_stdout(io.StringIO()):
+        P8["h3k_load_adapter"](pm, AD[k], seed=42, fold=k)
+        o = P8["predict_logits"](pm, ptok, cpu, train.text.values[rows], tag="prep") if len(rows) else np.zeros((0, 18), np.float32)
+        FAKE_TEST[k] = P8["predict_logits"](pm, ptok, cpu, test_df.text.fillna("").astype(str).values, tag="prep")
+    np.savez(WDS / CFGP["h3k_piece"].format(k=k, seed=42), oof=o, idx=rows, fold=k, seed=42, test=FAKE_TEST[k], test_ids=test_ids.astype("U"))
+D4 = DS / "ntl-deberta-v11h4"
+D4.mkdir(parents=True)
+torch.manual_seed(0)
+with contextlib.redirect_stdout(io.StringIO()):
+    dm, dtok = P["build_deberta"](str(DEB), cpu)
+with torch.no_grad():
+    dm.head.weight.normal_(0, 0.5)
+torch.save({"state": P["deb_state"](dm), "cfg": {k: v for k, v in CFGP.items() if k.startswith("deb_")}, "labels": LABELS}, D4 / P["DEB_FULL_FILE"])
+os.symlink(ROOT / "out/v11/H4/kaggle_ds/ntl_deb_v11h4_oof.npz", D4 / P["DEB_OOF_FILE"])
+XW = {}
+if V == "a":
+    XDS.mkdir(parents=True)
+    os.symlink(ROOT / "out/v15/R12/s_avg3/xenc_scores_clean_avg3.parquet", XDS / CFGP["b3_x_table"])
+    for seed in CFGP["b3_x_seeds"]:
+        torch.manual_seed(seed)
+        with contextlib.redirect_stdout(io.StringIO()):
+            xm_, _ = P["build_deberta"](str(DEB), cpu)
+        with torch.no_grad():
+            for p in xm_.backbone.parameters():
+                p.add_(torch.randn_like(p) * 0.02)
+        xe = P["H22XEnc"](xm_.backbone, torch.randn(4, xm_.backbone.config.hidden_size) * 0.5, None)
+        XW[seed] = XDS / CFGP["b3_x_file"].format(seed=seed)
+        torch.save({"state": {k: (v.half() if v.is_floating_point() else v) for k, v in xe.state_dict().items()},
+                    "cfg": dict(h22_max_len=640, h22_infer_batch=32), "pairs": {n_: list(P["PAIRS"][n_]) for n_ in P["NAMES"]}, "seed": seed}, XW[seed])
+else:
+    A4 = DS / "ntl-lora-weights-v9-fullpool"
+    A4.mkdir(parents=True)
+    for j, f in enumerate(list(P["FOLD_FILES"]) + [P["FULL_FILE"]]):
+        g = torch.Generator().manual_seed(100 + j)
+        with torch.no_grad():
+            for p in p4m.parameters():
+                if p.requires_grad:
+                    p.copy_(torch.randn(p.shape, generator=g) * 0.05)
+        torch.save({"state": P["trainable_state"](p4m), "cfg": dict(echo_input=True, lora_pool_mode="full"), "labels": LABELS}, A4 / f)
+    del p4m
+del pm, dm, P, P8
+print(f"가짜 입력 폴더: {sorted(str(p.relative_to(INP)) for p in INP.rglob('*') if p.is_file() or p.is_symlink())}")
+
+
+def run_cells(label, G, idxs, work):
+    print(f"\n######## {label}: 셀 {idxs[0]} ~ {idxs[-1]} | 실행 폴더 {work.name} | {(time.time() - T0) / 60:.1f}분", flush=True)
+    work.mkdir(parents=True, exist_ok=True)
+    os.chdir(work)
+    buf = io.StringIO()
+    err = None
+    with contextlib.redirect_stdout(Tee(buf)):
+        for i in idxs:
+            try:
+                exec(compile(CODE[i], f"<{label} cell {i}>", "exec"), G)
+            except Exception as e:  # noqa: BLE001
+                err = e
+                print(f"[smoke] {label} 셀 {i} 예외: {type(e).__name__}: {str(e)[:200]}")
+                break
+            print(f"[smoke] {label} 셀 {i} 끝 | {(time.time() - T0) / 60:.1f}분", flush=True)
+    return buf.getvalue(), err
+
+
+SLOT_TEST = "lora_test" if V == "a" else "b8_test"
+SLOT_OOF = "lora_oof" if V == "a" else "b8_oof"
+
+# ================================================================ A. 전체 (커밋 실행 길, 스레드 둘)
+wa = WORK / "run_A"
+os.environ["NTL_WORK"] = str(wa)
+G = {"__name__": "__main__"}
+txt, err = run_cells("A 전체", G, sorted(CODE), wa)
+(WORK / f"smoke_{V}_A_log.txt").write_text(txt, encoding="utf-8")
+print(f"\n== A 점검 ({V}) ==")
+check("A1 모든 셀이 순서대로 끝남, 끝 표시, 실패 표시 없음", err is None and "== H3S DONE ==" in txt and "FAIL ==" not in txt and "FAILED" not in txt)
+R = json.load(open(wa / "h3s_report.json"))
+marks = list(R["marks"])
+want_marks = (["ngram", "h3s_start", "h3m_ready", "h3m", "deberta", "gate", "xslot", "submission", "end"] if V == "a"
+              else ["ngram", "deberta", "h3s_start", "h3m_ready", "h3m", "submission", "end"])
+check("A2 구간 표시 순서", marks == want_marks and all(a <= b for a, b in zip(list(R["marks"].values()), list(R["marks"].values())[1:])), str(marks))
+fd = sorted(R["folds"], key=lambda f: f["fold"])
+check("A3 fold 나누기: 스레드 0 = fold 0·2·4, 스레드 1 = fold 1·3, 다섯 개 모두 끝냄, 건너뜀 없음", R["env"]["plan"] == {"0": [0, 2, 4], "1": [1, 3]}
+      and [f["gpu"] for f in fd] == [0, 1, 0, 1, 0] and R["folds_done"] == [0, 1, 2, 3, 4] and R["skipped"] == [] and R["env"]["commit"] is True
+      and [f["md5"] for f in fd] == [hashlib.md5(AD[k].read_bytes()).hexdigest() for k in range(5)] and R["env"]["slot"] == ("lora" if V == "a" else "b8"), str(R["env"]["plan"]))
+check("A4 검증 행 다시 계산은 스레드마다 첫 fold(0, 1)만, 가짜 조각과 1순위 일치 1.0·최대 차이 ≤ 1e-4, test도 조각과 같음",
+      [f["fold"] for f in fd if f["re_rows"] > 0] == [0, 1] and all(f["re_top1_agree"] == 1.0 and f["re_maxdiff"] <= 1e-4 and f["test_top1_same"] for f in fd if f["re_rows"] > 0)
+      and R["recheck"]["models"] == 2 and set(R["recheck"]["by_gpu"]) == {"0", "1"} and set(R.get("rerun_est_h", {})) == {"4000", "6000"},
+      f"{R['recheck']['by_gpu']} | 예상 {R.get('rerun_est_h')}")
+zt = np.load(wa / "h3s_test_logits.npz")
+check("A5 fold별 test 로짓 = 점검 쪽에서 한 스레드로 따로 계산한 값 (스레드 둘이 섞이지 않음), 자리 test = fold 평균(float64), OOF = PC seed 42 OOF",
+      zt["h3m_folds"].shape == (5, 3, 18) and all(np.abs(zt["h3m_folds"][k] - FAKE_TEST[k]).max() < 1e-4 for k in range(5))
+      and min(np.abs(FAKE_TEST[k] - FAKE_TEST[(k + 1) % 5]).max() for k in range(5)) > 1e-2
+      and np.abs(G[SLOT_TEST] - zt["h3m_folds"].mean(0)).max() < 1e-6 and G[SLOT_TEST].dtype == np.float64
+      and np.abs(G[SLOT_OOF] - np.load(ROOT / "out/v15/H3/oof.npz")["oof"]).max() == 0 and abs(R["oof"]["ba"] - 0.6164) < 5e-5,
+      f"같은 fold 최대 차이 {max(np.abs(zt['h3m_folds'][k] - FAKE_TEST[k]).max() for k in range(5)):.2e}")
+if V == "a":
+    check("A6 (a) 블렌드 가중치 v15 그대로 (lora 자리 = H3m), X 슬롯 셀이 돌고 교차 인코더 세 시드를 읽음 (test 3행이라 X 0개)",
+          G["weights"] == {"ng": 0.2, "lora": 0.6, "deb": 0.2} and R["xenc"]["seeds"] == [42, 142, 242]
+          and [Path(f).name for f in R["xenc"]["files"]] == [f"xenc_clean_seed{s}.pt" for s in (42, 142, 242)] and R["x_test"]["rows"] == 3
+          and R["x_test"]["T"] == CONF["a"]["T_full"], f"x_test {R['x_test']}")
+    oc = R.get("oof_check", {})
+    check("A7 (a) 커널 안 OOF 점검(블렌드·게이트·SK(X 없이)·X 뒤·SK)이 돌고 전체 OOF T가 기록됨 (이 환경은 n-gram이 달라 어긋남이 맞음)",
+          set(oc.get("expect", {})) == {"blend", "gate", "sk_nox", "gate_x", "sk"} and oc["ok"] is False and "oof_x" in R and set(R["oof_x"]["T_full"]) == set(CONF["a"]["T_full"]),
+          f"{ {k: round(v, 4) for k, v in oc.items() if isinstance(v, float)} } | T {R.get('oof_x', {}).get('T_full')}")
+else:
+    check("A6 (b) 블렌드 가중치 ng 0.2 / lora 0.3 / b8 0.3 / deb 0.2, 4B LoRA 자리는 v15 셀 그대로 돌고 따로 있음",
+          G["weights"] == {"ng": 0.2, "lora": 0.3, "deb": 0.2, "b8": 0.3} and R["weights"] == G["weights"] and G["lora_test"].shape == (3, 18)
+          and np.abs(G["lora_test"] - G["b8_test"]).max() > 1e-3 and "8B 온도" in txt, str(G["weights"]))
+    oc = R.get("oof_check", {})
+    check("A7 (b) 커널 안 OOF 점검(블렌드·게이트·SK)이 돌고 기대값을 씀 (이 환경은 어긋남이 맞음)", set(oc.get("expect", {})) == {"blend", "gate", "sk"} and oc["ok"] is False
+          and oc["expect"] == {k: CONF["b"]["expect"][k] for k in ("blend", "gate", "sk")}, str(oc.get("expect")))
+sub = pd.read_parquet(wa / "submission.parquet")
+check("A8 submission.parquet (3, 2) id·model, 알림 없음, 학습 가중치 파일 없음", sub.shape == (3, 2) and list(sub.columns) == ["id", "model"]
+      and (sub.id.astype(str).values == test_ids).all() and sub.model.isin(G["LABELS"]).all() and R["notes"] == [] and not list(wa.glob("*.pt")), str(sub.model.tolist()))
+check("A9 nf4 사전 점검은 CPU에서 건너뜀(로그), 판독기 device_map은 장치 번호", "[H3S] nf4 사전 점검: GPU가 없어 건너뜀" in txt
+      and 'device_map={"": device.index if device.index is not None else 0}' in CODE[IREAD] and 'device_map={"": 0}' not in CODE[IREAD])
+
+TAIL = [i for i in sorted(CODE) if i >= IRUN]
+
+
+def reset(work):
+    G.update(WORK_DIR=work)
+    G["H3"].update(folds=[], skipped=[], notes=[], marks={k: v for k, v in G["H3"]["marks"].items() if k in ("ngram", "deberta") and (V == "b" or k == "ngram")})
+    for k in ("build", "folds_done", "oof_check", "oof_x", "test", "recheck", "oof", "env", "segments_s", "submission", "rerun_est_h", "x_test", "xenc", "peak_alloc_gib", "weights"):
+        G["H3"].pop(k, None)
+
+
+# ================================================================ F. 둘째 스레드 실패 → 첫 스레드 모델로 이어 돌림
+wf = WORK / "run_F"
+reset(wf)
+real_load = G["h3k_load_adapter"]
+
+
+def load_fail_gpu1(model, path, seed=None, fold=None):
+    if threading.current_thread().name == "h3s_gpu1":
+        raise RuntimeError("점검용 가짜 실패 (GPU 1)")
+    return real_load(model, path, seed=seed, fold=fold)
+
+
+G["h3k_load_adapter"] = load_fail_gpu1
+txt, err = run_cells("F 둘째 스레드 실패", G, TAIL, wf)
+G["h3k_load_adapter"] = real_load
+print(f"\n== F 점검 ({V}) ==")
+RF = json.load(open(wf / "h3s_report.json"))
+zf = np.load(wf / "h3s_test_logits.npz")
+check("F1 스레드 1이 실패하면 fold 1·3을 스레드 0 모델로 이어 돌림: fold 다섯 개, 로짓은 A와 같음, 알림 두 개, 제출 파일 나옴, 끝 표시",
+      err is None and "== H3S DONE ==" in txt and RF["folds_done"] == [0, 1, 2, 3, 4] and sorted(f["fold"] for f in RF["folds"] if f.get("rescued_from") == 1) == [1, 3]
+      and np.abs(zf["h3m_folds"] - zt["h3m_folds"]).max() < 1e-5 and any("H3S GPU 1 스레드 실패" in s for s in RF["notes"]) and any("H3S 이어 돌림" in s for s in RF["notes"])
+      and pd.read_parquet(wf / "submission.parquet").shape == (3, 2), str(RF["notes"]))
+
+# ================================================================ C. 어댑터가 없으면 멈춤
+wc = WORK / "run_C"
+reset(wc)
+real_find = G["find_optional"]
+G["find_optional"] = lambda n_: None if n_ == AD[3].name else real_find(n_)
+txt, err = run_cells("C 어댑터 없음", G, TAIL, wc)
+G["find_optional"] = real_find
+print(f"\n== C 점검 ({V}) ==")
+check("C1 어댑터 하나가 없으면 실패 표시로 멈추고 제출 파일 없음", isinstance(err, AssertionError) and "== H3S FAIL == (H3m 추론) AssertionError: H3m fold 어댑터가 입력에 없습니다" in txt
+      and not (wc / "submission.parquet").exists() and "== H3S DONE ==" not in txt)
+del G
+
+# ================================================================ D. 채점 재실행과 같은 길: test 240행, 장치 하나(CPU 기본)
+INP_D = WORK / "input_D"
+(INP_D / "competitions/name-that-llm").mkdir(parents=True)
+os.symlink(ROOT / "data/name-that-llm/train.csv", INP_D / "competitions/name-that-llm/train.csv")
+dtest[["id", "text"]].to_csv(INP_D / "competitions/name-that-llm/test.csv", index=False)
+os.symlink(INP / "datasets", INP_D / "datasets")
+wd = WORK / "run_D"
+os.environ.update(NTL_INPUT=str(INP_D), NTL_WORK=str(wd), KAGGLE_IS_COMPETITION_RERUN="1", NTL_CFG=json.dumps(dict(force_lora=True)))
+G = {"__name__": "__main__"}
+txt, err = run_cells("D test 240행", G, sorted(CODE), wd)
+(WORK / f"smoke_{V}_D_log.txt").write_text(txt, encoding="utf-8")
+print(f"\n== D 점검 ({V}, 채점 재실행과 같은 길) ==")
+RD = json.load(open(wd / "h3s_report.json")) if (wd / "h3s_report.json").exists() else {}
+check("D1 끝까지 감, 장치 하나에 fold 다섯 개, 검증 행 다시 계산 없음", err is None and "== H3S DONE ==" in txt and "FAIL ==" not in txt and "FAILED" not in txt
+      and RD.get("rerun") is True and RD["env"]["plan"] == {"0": [0, 1, 2, 3, 4]} and RD["env"]["commit"] is False and "recheck" not in RD
+      and all(f["re_rows"] == 0 and f["test_rows"] == len(dtest) for f in RD["folds"]) and RD["folds_done"] == [0, 1, 2, 3, 4])
+if V == "a":
+    sys.path.insert(0, str(ROOT / "analysis_v14/H22_pair_xenc"))
+    import h22lib as H  # noqa: E402
+    xd = RD.get("x_test", {})
+    check("D2 X 슬롯이 test 행에 적용됨 (X 슬롯 > 0, 순서쌍 > 0)", xd.get("rows") == len(dtest) and xd.get("x_total", 0) > 0 and xd.get("pairs", 0) > 0 and not xd.get("capped"),
+          f"X {xd.get('x_total')}개 {xd.get('X')}, 순서쌍 {xd.get('pairs')}개, 1순위 바뀐 지문 {xd.get('changed')}개")
+    Gd, cl = G["test_lp_gate"], G["x_clusters"]
+    std, _ = H.partner_struct(Gd, cl, np.arange(len(dtest)))
+    need = sorted(H.need_keys(std) | {(j, i, n_) for i, j, n_ in H.need_keys(std)})
+    with contextlib.redirect_stdout(io.StringIO()):
+        um, utok = G["build_deberta"](str(DEB), cpu)
+        uxe = G["H22XEnc"](um.backbone, torch.zeros(4, um.backbone.config.hidden_size), None)
+        useq = G["H22Seqs"](G["h22_tokenize"](utok, dtest.text.tolist()), utok.cls_token_id, utok.sep_token_id, utok.pad_token_id, 640)
+        per = []
+        for seed in (42, 142, 242):
+            uxe.load_state_dict(torch.load(XW[seed], map_location="cpu", weights_only=True)["state"])
+            s4 = G["h22_score"](uxe, useq, [p[0] for p in need], [p[1] for p in need], cpu)
+            per.append(s4[np.arange(len(need)), [H.NAMES.index(p[2]) for p in need]].astype(np.float64))
+    key = {p: float(v) for p, v in zip(need, np.mean(per, axis=0))}
+    cdict = {n_: {} for n_ in H.NAMES}
+    for (i, j, n_), v in key.items():
+        cdict[n_][(i, j)] = (v - key[(j, i, n_)]) / 2
+    ref = H.redistribute_slots(Gd, H.zvals(std, types.SimpleNamespace(c=cdict)), {k: float(v) for k, v in G["CFG"]["b3_x_T"].items()}, H.BETA)
+    check("D3 커널의 X 슬롯 뒤 test_lp = 점검 쪽에서 따로 계산한 세 시드 평균 점수를 h22lib 식에 넣은 값", np.abs(ref - G["test_lp"]).max() < 1e-5
+          and int((ref.argmax(1) != G["test_lp"].argmax(1)).sum()) == 0 and np.abs(per[0] - per[2]).max() > 1e-3,
+          f"최대 차이 {np.abs(ref - G['test_lp']).max():.2e} | 순서쌍 {len(need)}개")
+check("D4 중심화·Sinkhorn이 게이트(·X) 뒤 값에서 이어짐 (200행 이상이라 Sinkhorn 켜짐)", len(dtest) >= G["CFG"]["sinkhorn_min_rows"]
+      and (G["sinkhorn_balance"](G["center_by_cluster_gamma"](G["test_lp"], G["clusters"], G["GAMMA_FNS"][G["CFG"]["center_gamma"]]), G["CFG"]["sinkhorn_rho"],
+                                 G["CFG"]["sinkhorn_iters"], G["CFG"]["sinkhorn_damping"]).argmax(1) == G["final_lp"].argmax(1)).all())
+subd = pd.read_parquet(wd / "submission.parquet")
+check("D5 submission.parquet (240행, 2) id·model", subd.shape == (len(dtest), 2) and (subd.id.astype(str).values == dtest.id.astype(str).values).all()
+      and subd.model.isin(G["LABELS"]).all() and (subd.model.map(G["L2I"]).values == G["final_lp"].argmax(1)).all(),
+      f"라벨 {subd.model.nunique()}종, 가장 많은 라벨 {subd.model.value_counts().iloc[0]}개")
+print(f"D 시간(초): {RD.get('segments_s')}")
+print(f"\n최대 메모리(RSS) {rss_gb():.2f}GB")
+print(f"== SMOKE {V} {'끝' if ok else '실패'} == {(time.time() - T0) / 60:.1f}분", flush=True)
+sys.exit(0 if ok else 1)
