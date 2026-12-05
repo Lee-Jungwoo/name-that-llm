@@ -1,0 +1,123 @@
+### 2026-12-06 01:56:07 R9b CPU smoke 시작 (b11318e)
+out/v15/R9b/smoke/run/train_r9b_run.py | md5 e70607cac2f8fbf6dfc5e366b23e2807 | 원본 md5 a5b905e57baf7d6596deee2fa08a9265 | 'R9b:' 줄 11개
+a5b905e57baf7d6596deee2fa08a9265  analysis_v15/H3_qwen8b_l24/train_h3.py
+265a2efce28b0562ba79d948e601dae0  analysis_v15/R9b_h3m_seed3/make_r9b_run.py
+e70607cac2f8fbf6dfc5e366b23e2807  out/v15/R9b/smoke/run/train_r9b_run.py
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3349.47it/s]
+작은 Stage 1: LoRA 72층, 학습 파라미터 69,010개, md5 e2bda42146db592f2f24bf20b9c3f577 | 0.1분
+--- D_ref_default: 종료 코드 1, 0.3분, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R9b/smoke/work/D_ref_default.log
+    T3b Stage 1 가중치(입력) /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R9b/smoke/work/work/ntl_lora_v15h3_stage1.pt md5 e2bda42146db592f2f24bf20b9c3f577 (기대 e2bda42146db592f2f24bf20b9c3f577) | probe.json md5 6f79b94b4a0335446f67f5d786d7ab51 (기대 6f79b9
+    == R9b REF 시작 == seed 42 fold 0, 4스텝 | 학습 행 32 | 기대 {'hash': '0738e837231b', 'grad': 4.423, 'loss': {'54': 1.431, '108': 1.356}} | 0.1분
+    [stage2-fold0-s42] 첫 epoch 배치 순서 해시: seed 42 bcf70122aad9 / 실행 seed 42 bcf70122aad9
+    [stage2-fold0-s42] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 1.608e+01 (> 0; attention 1.608e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    [stage2-fold0-s42] R9b REF: 4/8 스텝에서 멈춤(재현 점검) | 0.1분
+    R9b REF 비교 | 로그 줄을 찾지 못함 (해시 True, grad norm True, 손실 스텝 [1, 2, 3, 4])
+    R9b 시간 예상 | 1.759초/스텝 -> fold 하나 약 18.8분(필요 분 50.0) | 남은 fold [0, 1, 2, 3, 4] | 이 VM에서 약 5개 | VM 2 필요 False | VM 1 경과 0.00시간 | 예상 GPU 합 약 1.57시간 (승인 4.0시간 안)
+    == R9b REF FAIL == R9b REF 비교 | 로그 줄을 찾지 못함 (해시 True, grad norm True, 손실 스텝 [1, 2, 3, 4]) | 0.2분
+PASS D REF 기본 기대값 → FAIL, 종료 코드 1 
+PASS D seed 2042는 돌지 않음 
+PASS D T3b 통과 (작은 Stage 1 md5, 실제 probe.json md5) 
+PASS D 탐침 설정 8 x 1, checkpointing True 
+PASS D 해시 두 값 같음(seed 42), grad norm·손실 줄 ({'1': '3.033', '2': '3.029', '3': '3.038', '4': '3.041'},)
+--- A_ref_ok_stop: 종료 코드 3, 2.1분, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R9b/smoke/work/A_ref_ok_stop.log
+    T3b Stage 1 가중치(입력) /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R9b/smoke/work/work/ntl_lora_v15h3_stage1.pt md5 e2bda42146db592f2f24bf20b9c3f577 (기대 e2bda42146db592f2f24bf20b9c3f577) | probe.json md5 6f79b94b4a0335446f67f5d786d7ab51 (기대 6f79b9
+    == R9b REF 시작 == seed 42 fold 0, 4스텝 | 학습 행 32 | 기대 {'hash': 'bcf70122aad9', 'grad': 16.08, 'loss': {'2': 3.029, '4': 3.041}} | 0.1분
+    [stage2-fold0-s42] 첫 epoch 배치 순서 해시: seed 42 bcf70122aad9 / 실행 seed 42 bcf70122aad9
+    [stage2-fold0-s42] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 1.608e+01 (> 0; attention 1.608e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    [stage2-fold0-s42] R9b REF: 4/8 스텝에서 멈춤(재현 점검) | 0.1분
+    R9b REF 비교 | 배치 순서 해시 bcf70122aad9 (PC 로그 bcf70122aad9) 같음 | 첫 갱신 grad norm 1.608e+01 (PC 로그 1.608e+01, 차이 0.00%) | 2스텝 손실 3.029 (PC 로그 3.029, 차이 +0.000) | 4스텝 손실 3.041 (PC 로그 3.041, 차이 +0.000) | 손실 차이 최대 0.000
+    R9b 시간 예상 | 1.734초/스텝 -> fold 하나 약 18.6분(필요 분 50.0) | 남은 fold [0, 1, 2, 3, 4] | 이 VM에서 약 5개 | VM 2 필요 False | VM 1 경과 0.01시간 | 예상 GPU 합 약 1.56시간 (승인 4.0시간 안)
+    == R9b REF OK == 같음(grad norm 차이 <= 1%, 손실 차이 <= 0.005) | 0.2분
+    R9b fold 0 시작: 남은 inf분 >= 필요 50.0분 | 0.2분
+    [stage2-fold0-s2042] 첫 epoch 배치 순서 해시: seed 42 bcf70122aad9 / 실행 seed 2042 b4a4aa31a897
+    [stage2-fold0-s2042] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 1.964e+01 (> 0; attention 1.964e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    stage2-fold0-s2042: fold 0 단독 BA 0.0667 (epoch 2) | 예측 0.32분 | 조각 ntl_lora_v15h3_oof_fold0_s2042.npz | 1.1분
+    R9b fold 1 시작: 남은 inf분 >= 필요 50.0분 | 1.1분
+    [stage2-fold1-s2042] 첫 epoch 배치 순서 해시: seed 42 1808bfc6fa4c / 실행 seed 2042 0a367f64c708
+    [stage2-fold1-s2042] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 1.690e+01 (> 0; attention 1.690e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    stage2-fold1-s2042: fold 1 단독 BA 0.0593 (epoch 2) | 예측 0.34분 | 조각 ntl_lora_v15h3_oof_fold1_s2042.npz | 2.1분
+    == R9b STOP == fold 2 시작 전: NTL_STOP_AT까지 inf분 < 필요 50.0분. 끝난 fold [0, 1]. 다음 VM에서 CHAIN=S2042로 이어 합니다. | 2.1분
+PASS A REF 같음(같은 CPU 실행) 
+PASS A 시간 예상 줄 
+PASS A REF는 가중치를 저장하지 않음 
+PASS A fold 0·1 학습 뒤 fold 2 앞에서 STOP, 종료 코드 3 
+PASS A seed 2042 해시가 seed 42 해시와 다름 ('bcf70122aad9', 'b4a4aa31a897')
+PASS A T6 CPU 경로 통과(amp_ok·scaler_ok) 
+PASS A fold 0 학습 행에 fold 0 지문 0개 
+PASS A epoch 1 BA 줄(중간 점검) 
+--- B_resume: 종료 코드 0, 3.0분, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R9b/smoke/work/B_resume.log
+    T3b Stage 1 가중치(입력) /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R9b/smoke/work/work/ntl_lora_v15h3_stage1.pt md5 e2bda42146db592f2f24bf20b9c3f577 (기대 e2bda42146db592f2f24bf20b9c3f577) | probe.json md5 6f79b94b4a0335446f67f5d786d7ab51 (기대 6f79b9
+    R9b REF: 이 실행에서는 하지 않음(R9B_REF != 1, 이어 하기 VM)
+    stage2-fold0-s2042: 저장된 가중치·조각 ntl_lora_v15h3_oof_fold0_s2042.npz를 씁니다. fold 0 단독 BA 0.0667
+    stage2-fold1-s2042: 저장된 가중치·조각 ntl_lora_v15h3_oof_fold1_s2042.npz를 씁니다. fold 1 단독 BA 0.0593
+    R9b fold 2 시작: 남은 inf분 >= 필요 50.0분 | 0.1분
+    [stage2-fold2-s2042] 첫 epoch 배치 순서 해시: seed 42 474a5a4cbfe2 / 실행 seed 2042 12182e2b8587
+    [stage2-fold2-s2042] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 1.709e+01 (> 0; attention 1.709e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    stage2-fold2-s2042: fold 2 단독 BA 0.0611 (epoch 2) | 예측 0.35분 | 조각 ntl_lora_v15h3_oof_fold2_s2042.npz | 1.1분
+    R9b fold 3 시작: 남은 inf분 >= 필요 50.0분 | 1.1분
+    [stage2-fold3-s2042] 첫 epoch 배치 순서 해시: seed 42 04d3b818452c / 실행 seed 2042 fadae9a1001d
+    [stage2-fold3-s2042] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 1.581e+01 (> 0; attention 1.581e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    stage2-fold3-s2042: fold 3 단독 BA 0.0538 (epoch 2) | 예측 0.34분 | 조각 ntl_lora_v15h3_oof_fold3_s2042.npz | 2.0분
+    R9b fold 4 시작: 남은 inf분 >= 필요 50.0분 | 2.0분
+    [stage2-fold4-s2042] 첫 epoch 배치 순서 해시: seed 42 bcb4a5d9914d / 실행 seed 2042 c2481abcbfd3
+    [stage2-fold4-s2042] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 1.874e+01 (> 0; attention 1.874e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    stage2-fold4-s2042: fold 4 단독 BA 0.0370 (epoch 2) | 예측 0.36분 | 조각 ntl_lora_v15h3_oof_fold4_s2042.npz | 2.9분
+    합친 OOF BA 0.0556 | fold별 0.0667 0.0593 0.0611 0.0538 0.0370 | 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R9b/smoke/work/work/ntl_lora_v15r9b_s2042_oof.npz md5 e3c485a0e13b721cfeed17549665303c
+    == R9b TRAIN DONE == | 2.9분
+PASS B 이어 하기: REF 안 함, fold 0·1 읽기만, 2~4 학습, 끝 표시 
+PASS B fold 0 가중치 그대로 
+PASS B 합친 OOF 키·모양 (['fold', 'ids', 'labels', 'oof', 'test', 'test_ids', 'y'], (2699, 18))
+PASS B ids·fold·y·test_ids·labels = H3m oof.npz, fold = oof_v4, ids·y = oof_v10 
+PASS B r9b_gpu.json에 REF 기록과 T3b 
+--- C_bad_s1: 종료 코드 1, 0.2분, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R9b/smoke/work/C_bad_s1.log
+    T3b Stage 1 가중치(입력) /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R9b/smoke/work/work/ntl_lora_v15h3_stage1.pt md5 e2bda42146db592f2f24bf20b9c3f577 (기대 9087ff0e8b1426e67f1b6b1ba90b0a82) | probe.json md5 6f79b94b4a0335446f67f5d786d7ab51 (기대 6f79b9
+    Traceback (most recent call last):
+    AssertionError: R9b T3b 실패: Stage 1 가중치 또는 probe.json md5가 기록과 다릅니다.
+    == R9b FAIL == AssertionError: R9b T3b 실패: Stage 1 가중치 또는 probe.json md5가 기록과 다릅니다.
+PASS C 다른 Stage 1 md5 → T3b에서 멈춤 
+PASS R 비교 규칙 같음 → OK (OK) R9b REF 비교 | 배치 순서 해시 bcf70122aad9 (PC 로그 bcf70122aad9) 같음 | 첫 갱신 grad norm 1.608e+01 (PC 로그 1.608e+01, 차이 0.00%) | 2스텝 손실 3.029 (PC 로그 3.029, 차이 +0.0
+PASS R 비교 규칙 grad +0.5%, 손실 +0.004 → OK (OK) R9b REF 비교 | 배치 순서 해시 bcf70122aad9 (PC 로그 bcf70122aad9) 같음 | 첫 갱신 grad norm 1.608e+01 (PC 로그 1.616e+01, 차이 0.50%) | 2스텝 손실 3.029 (PC 로그 3.033, 차이 -0.0
+PASS R 비교 규칙 grad +5% → NEAR (NEAR) R9b REF 비교 | 배치 순서 해시 bcf70122aad9 (PC 로그 bcf70122aad9) 같음 | 첫 갱신 grad norm 1.608e+01 (PC 로그 1.688e+01, 차이 4.76%) | 2스텝 손실 3.029 (PC 로그 3.029, 차이 +0.0
+PASS R 비교 규칙 손실 +0.03 → NEAR (NEAR) R9b REF 비교 | 배치 순서 해시 bcf70122aad9 (PC 로그 bcf70122aad9) 같음 | 첫 갱신 grad norm 1.608e+01 (PC 로그 1.608e+01, 차이 0.00%) | 2스텝 손실 3.029 (PC 로그 3.059, 차이 -0.0
+PASS R 비교 규칙 grad +12% → FAIL (FAIL) R9b REF 비교 | 배치 순서 해시 bcf70122aad9 (PC 로그 bcf70122aad9) 같음 | 첫 갱신 grad norm 1.608e+01 (PC 로그 1.801e+01, 차이 10.71%) | 2스텝 손실 3.029 (PC 로그 3.029, 차이 +0.
+PASS R 비교 규칙 손실 +0.08 → FAIL (FAIL) R9b REF 비교 | 배치 순서 해시 bcf70122aad9 (PC 로그 bcf70122aad9) 같음 | 첫 갱신 grad norm 1.608e+01 (PC 로그 1.608e+01, 차이 0.00%) | 2스텝 손실 3.029 (PC 로그 3.109, 차이 -0.0
+PASS R 비교 규칙 해시 다름 → FAIL (FAIL) R9b REF 비교 | 배치 순서 해시 bcf70122aad9 (PC 로그 000000000000) 다름 | 첫 갱신 grad norm 1.608e+01 (PC 로그 1.608e+01, 차이 0.00%) | 2스텝 손실 3.029 (PC 로그 3.029, 차이 +0.0
+    입력 s42: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R9b/smoke/work/work/ntl_lora_v15r9b_s2042_oof.npz md5 e3c485a0e13b721cfeed17549665303c
+    입력 s1042: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R9b/smoke/work/work/ntl_lora_v15r9b_s2042_oof.npz md5 e3c485a0e13b721cfeed17549665303c
+    입력 s2042: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R9b/smoke/work/work/ntl_lora_v15r9b_s2042_oof.npz md5 e3c485a0e13b721cfeed17549665303c
+    단독 OOF BA: s42 0.0556 | s1042 0.0556 | s2042 0.0556 | mean3 0.0556 | mean2 0.0556 (mean2 = 42 + 1042 로짓 합의 argmax)
+      fold별 단독 BA s42: 0.0667 0.0593 0.0611 0.0538 0.0370
+      fold별 단독 BA s1042: 0.0667 0.0593 0.0611 0.0538 0.0370
+      fold별 단독 BA s2042: 0.0667 0.0593 0.0611 0.0538 0.0370
+      fold별 단독 BA mean3: 0.0667 0.0593 0.0611 0.0538 0.0370
+    1순위 불일치율 s42 vs s1042: 0.0000
+    1순위 불일치율 s42 vs s2042: 0.0000
+    1순위 불일치율 s1042 vs s2042: 0.0000
+    저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R9b/smoke/work/mean3_same.npz md5 e3c485a0e13b721cfeed17549665303c
+    == R9B MEAN3 DONE == 
+PASS M 같은 OOF 셋의 평균 = 그 OOF 
+### R9b SMOKE 통과 | 5.7분
+### R9b SMOKE 끝
+	Command being timed: "out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v15/R9b_h3m_seed3/smoke_cpu.py out/v15/R9b/smoke/run/train_r9b_run.py out/v15/R9b/smoke/work out/v15/R9b/smoke/tok8b"
+	User time (seconds): 322.48
+	System time (seconds): 15.45
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:40.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 764496
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 15
+	Minor (reclaiming a frame) page faults: 7665779
+	Voluntary context switches: 16621
+	Involuntary context switches: 13203
+	Swaps: 0
+	File system inputs: 16432
+	File system outputs: 82248
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

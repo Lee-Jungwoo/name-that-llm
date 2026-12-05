@@ -1,0 +1,15 @@
+{
+  "title": "v15-R9b 실행 사본 CPU 점검 (작은 가짜 Qwen3, 두 시드, 1코어, 약 10분)",
+  "requester_name": "재는 일 v15-R9b",
+  "requester_dispatch": "ctx_feb888ad0288",
+  "kind": "cpu",
+  "job_id": "v15_r9b_smoke_cpu",
+  "cmd": "bash analysis_v15/R9b_h3m_seed3/run_smoke.sh",
+  "log": "analysis_v15/R9b_h3m_seed3/logs/smoke_cpu.log",
+  "outputs": ["out/v15/R9b/smoke/work/work/ntl_lora_v15r9b_s3042_oof.npz"],
+  "done_marker": "### R9b SMOKE 끝",
+  "fail_marker": "### R9b SMOKE 실패",
+  "est_mem_gb": 1.2,
+  "est_cores": 1,
+  "timeout_h": 0.5
+}
