@@ -1,0 +1,15 @@
+{
+  "title": "v15-H10 평가 도구 점검(DRY): 가짜 커널 출력으로 특징·LR·쌍 AUC·ntl_eval 더하기·E1 위 더하기·대리 B 경로 끝까지 (1코어, 약 15분)",
+  "requester_name": "v15-H10",
+  "requester_dispatch": "ctx_3964b9baaaff",
+  "kind": "cpu",
+  "job_id": "v15_h10_eval_dry",
+  "cmd": "DRY=1 bash analysis_v15/H10_family_lm/run_eval.sh",
+  "log": "analysis_v15/H10_family_lm/logs/eval_dry.log",
+  "est_mem_gb": 2.0,
+  "est_cores": 1,
+  "outputs": ["out/v15/H10/dry/eval/h10_proxy_FAM.json"],
+  "done_marker": "### H10 평가 끝",
+  "fail_marker": "확인 실패 있음",
+  "timeout_h": 1.0
+}
