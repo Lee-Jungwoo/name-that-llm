@@ -6680,3 +6680,31 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - A100은 H3m nf4 Stage 2를 0.465초/스텝(fold 약 4.5분)에 돌렸습니다(L4 1.613, PC 3060 약 2.5).
 
 파일: 설계 [design.md](analysis_v15/R9b_h3m_seed3/design.md), 결과 [result.md](analysis_v15/R9b_h3m_seed3/result.md), 코드 `make_r9b_run.py`·`mean_seeds.py`·`run_eval.sh`·`smoke_cpu.py`·`colab/`, 로그 `analysis_v15/R9b_h3m_seed3/logs/`, 산출 `out/v15/R9b/`.
+
+## 실험 15-E1. 판독기 앙상블 모드(`ntl_eval.py --readers`)와 4B + 8B(H3m) LoRA 자리 섞기 (서버 CPU 1.6시간, GPU 0, 제출 없음)
+
+> [!NOTE]
+> **요약** · LoRA 자리를 판독기 여럿의 log 확률(각자 온도) 가중 평균으로 바꾸는 모드를 공용 도구에 더했습니다. 0.1 격자 nested + 같은 가중을 내고, `--xslot`과 함께 씁니다. 기존 출력은 그대로이고 selftest S0~S2를 통과했습니다(4B + H3m first 0.5/0.5 = add w 0.3, 2,699행 같음).
+> 4B + H3m 판은 OOF가 고르는 8B 몫이 늘 0.7~0.8입니다. X 없이는 모두 묶음 후보입니다(SK +0.001~+0.009, 경로 +0.010~+0.013).
+> **clean3 X를 얹으면 규칙 줄로 채택 후보**입니다.
+> - 4B + H3m 두 시드 평균: SK **+0.0145 [+0.0019, +0.0278]**, 경로 +0.0130, 고침 142 / 망침 103
+> - 셋(s42·s1042 따로): +0.0141 [+0.0019, +0.0278]
+> - 4B + H3m mean5(R9b): +0.0130 [+0.0011, +0.0259], 경로 +0.0138
+>
+> s42 하나만 쓰면 +0.0119 [−0.0007, +0.0248]로 묶음 후보입니다. mean5 − s42는 X 없이 +0.0078 [+0.0019, +0.0141], X와 함께 +0.0011입니다.
+> 게이트 LR 입력에도 섞은 값(mix)을 넣는 쪽이 add 식(first)보다 +0.006~+0.008 높습니다.
+> H3s (b) 더하기 판의 w는 이렇습니다. 미리 적은 규칙(두 시드 판)으로는 0.36(X 없음)·0.42(X 있음)입니다. 커널이 s42만 쓰면 0.48(둘 다)입니다.
+
+> [!IMPORTANT]
+> - 설계 `analysis_v15/E1_reader_ensemble/design.md`(4eb5483, 결과 전), 도구·selftest 26c0ad5.
+> - expq `v15_e1_now`(1시간 12분)·`v15_e1_r9b`(24분), RSS 0.48GB. 외부 가중치는 없습니다.
+> - 모든 값은 OOF 2,699행 값입니다. 경로 > 0은 제출의 필요 조건으로만 봅니다. LB 전이는 아직 모릅니다(8B 예산 A 더하기는 OOF +0.006이 B3 LB 띠 안).
+
+### 배운 것
+
+- 공개 상위처럼 같은 가중으로 섞으면 8B 몫을 덜 씁니다. 같은 가중은 OOF 전체 최고 가중보다 0.002~0.006 낮습니다. 교체 100%(H3m만)도 nested가 고르지 않았습니다. 4B를 0.2~0.3 남기는 것이 R12의 "H3m2 교체 + X"(+0.0085)와의 차이입니다.
+- 시드 평균의 이득(X 없이 +0.008)은 X 슬롯과 겹쳐 X가 있으면 거의 남지 않습니다(추정).
+- 다시 돌리기: `H8=<npz:키> [H9=… H7=…] bash analysis_v15/E1_reader_ensemble/run_e1.sh next`.
+
+파일: 설계 [design.md](analysis_v15/E1_reader_ensemble/design.md), 결과 [result.md](analysis_v15/E1_reader_ensemble/result.md), 코드 `tools/eval/ntl_eval.py`(`--readers`)·`run_e1.sh`·`run_e1_r9b.sh`·`selftest_e1.sh`·`pair_diff.py`, 로그 `analysis_v15/E1_reader_ensemble/logs/`, SK 예측 `out/v15/E1/sk_*.npz`.
+- 삭제함: `out/v15/E1/smoke/`(0.2MB), `out/v15/E1/selftest/`(1.3MB), smoke 로그.

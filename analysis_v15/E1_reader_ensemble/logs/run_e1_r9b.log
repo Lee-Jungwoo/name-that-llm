@@ -1,0 +1,77 @@
+===== expq v15_e1_r9b 시작 2026-12-06 06:28:16 =====
+b274f039b35b8b527e5076551a4aadb6  tools/eval/ntl_eval.py
+--- v (06:28:16) readers=4B=analysis_v10/oof_v10.npz:lora_logits,H3m5=out/v15/R9b/ntl_lora_v15r9b_mean5_oof.npz:oof gate=mix 
+  [nested: fold 밖 SK로 판독기 가중을 고름 (격자 11개)] SK 0.6535 Δ +0.0089 [-0.0018, +0.0200] P(Δ>0) 0.949 | Δ>0 fold 4/5
+  [OOF 전체 SK 최고 가중 (고르기 편향 있음, 참고)] 4B 0.30 / H3m5 0.70 | SK 0.6535 Δ +0.0089 [-0.0018, +0.0200] | 고침 106 / 망침 82
+  [같은 가중 고정 1/2] 4B 0.50 / H3m5 0.50 | SK 0.6498 Δ +0.0052 [-0.0033, +0.0138] P(Δ>0) 0.869 | 고침 75 / 망침 61 | f 0.0504 | Δ>0 fold 3/5
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: nested 판독기 가중 (4B+H3m5, 게이트 입력 mix)
+  SK Δ +0.0089 [-0.0018, +0.0200] P(Δ>0) 0.949 | 고침 106 / 망침 82 | f 0.0697
+  작은 묶음 경로 Δ: +0.0132 [+0.0059, +0.0202] P 0.999
+  규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+  고른 가중(fold 0~4): 4B 0.30 / H3m5 0.70 | 4B 0.30 / H3m5 0.70 | 4B 0.30 / H3m5 0.70 | 4B 0.30 / H3m5 0.70 | 4B 0.30 / H3m5 0.70
+  같은 가중 고정 1/2: SK Δ +0.0052 [-0.0033, +0.0138] P(Δ>0) 0.869 | 고침 75 / 망침 61 | f 0.0504 | 작은 묶음 경로 Δ: +0.0087 [+0.0029, +0.0145] P 1.000 | 규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+### NTL_EVAL 끝 [371초]
+b274f039b35b8b527e5076551a4aadb6  tools/eval/ntl_eval.py
+--- vi (06:34:27) readers=4B=analysis_v10/oof_v10.npz:lora_logits,H3m5=out/v15/R9b/ntl_lora_v15r9b_mean5_oof.npz:oof gate=mix --xslot c3=out/v15/R12/s_avg3/xenc_scores_clean_avg3.parquet
+  [nested: fold 밖 SK로 판독기 가중을 고름 (격자 11개)] SK 0.6576 Δ +0.0130 [+0.0011, +0.0259] P(Δ>0) 0.983 | Δ>0 fold 3/5
+  [OOF 전체 SK 최고 가중 (고르기 편향 있음, 참고)] 4B 0.30 / H3m5 0.70 | SK 0.6579 Δ +0.0134 [+0.0011, +0.0264] | 고침 131 / 망침 95
+  [같은 가중 고정 1/2] 4B 0.50 / H3m5 0.50 | SK 0.6539 Δ +0.0093 [-0.0004, +0.0197] P(Δ>0) 0.968 | 고침 99 / 망침 74 | f 0.0641 | Δ>0 fold 3/5
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: nested 판독기 가중 (4B+H3m5, 게이트 입력 mix, X 슬롯 c3)
+  SK Δ +0.0130 [+0.0011, +0.0259] P(Δ>0) 0.983 | 고침 131 / 망침 96 | f 0.0841
+  작은 묶음 경로 Δ: +0.0138 [+0.0062, +0.0209] P 0.999
+  규칙 적용: 채택 후보
+  고른 가중(fold 0~4): 4B 0.30 / H3m5 0.70 | 4B 0.20 / H3m5 0.80 | 4B 0.30 / H3m5 0.70 | 4B 0.30 / H3m5 0.70 | 4B 0.30 / H3m5 0.70
+  같은 가중 고정 1/2: SK Δ +0.0093 [-0.0004, +0.0197] P(Δ>0) 0.968 | 고침 99 / 망침 74 | f 0.0641 | 작은 묶음 경로 Δ: +0.0089 [+0.0031, +0.0147] P 1.000 | 규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+### NTL_EVAL 끝 [359초]
+b274f039b35b8b527e5076551a4aadb6  tools/eval/ntl_eval.py
+--- v_first (06:40:28) readers=4B=analysis_v10/oof_v10.npz:lora_logits,H3m5=out/v15/R9b/ntl_lora_v15r9b_mean5_oof.npz:oof gate=first 
+  [nested: fold 밖 SK로 판독기 가중을 고름 (격자 11개)] SK 0.6491 Δ +0.0045 [-0.0044, +0.0133] P(Δ>0) 0.862 | Δ>0 fold 4/5
+  [OOF 전체 SK 최고 가중 (고르기 편향 있음, 참고)] 4B 0.10 / H3m5 0.90 | SK 0.6505 Δ +0.0060 [-0.0040, +0.0149] | 고침 88 / 망침 72
+  [같은 가중 고정 1/2] 4B 0.50 / H3m5 0.50 | SK 0.6494 Δ +0.0048 [-0.0015, +0.0112] P(Δ>0) 0.929 | 고침 50 / 망침 37 | f 0.0322 | Δ>0 fold 4/5
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: nested 판독기 가중 (4B+H3m5, 게이트 입력 first)
+  SK Δ +0.0045 [-0.0044, +0.0133] P(Δ>0) 0.862 | 고침 78 / 망침 66 | f 0.0534
+  작은 묶음 경로 Δ: +0.0125 [+0.0067, +0.0188] P 1.000
+  규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+  고른 가중(fold 0~4): 4B 0.10 / H3m5 0.90 | 4B 0.10 / H3m5 0.90 | 4B 0.10 / H3m5 0.90 | 4B 0.50 / H3m5 0.50 | 4B 0.10 / H3m5 0.90
+  같은 가중 고정 1/2: SK Δ +0.0048 [-0.0015, +0.0112] P(Δ>0) 0.929 | 고침 50 / 망침 37 | f 0.0322 | 작은 묶음 경로 Δ: +0.0094 [+0.0049, +0.0143] P 1.000 | 규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+### NTL_EVAL 끝 [359초]
+b274f039b35b8b527e5076551a4aadb6  tools/eval/ntl_eval.py
+--- vi_first (06:46:28) readers=4B=analysis_v10/oof_v10.npz:lora_logits,H3m5=out/v15/R9b/ntl_lora_v15r9b_mean5_oof.npz:oof gate=first --xslot c3=out/v15/R12/s_avg3/xenc_scores_clean_avg3.parquet
+  [nested: fold 밖 SK로 판독기 가중을 고름 (격자 11개)] SK 0.6516 Δ +0.0070 [-0.0030, +0.0174] P(Δ>0) 0.922 | Δ>0 fold 4/5
+  [OOF 전체 SK 최고 가중 (고르기 편향 있음, 참고)] 4B 0.10 / H3m5 0.90 | SK 0.6554 Δ +0.0108 [+0.0004, +0.0220] | 고침 113 / 망침 84
+  [같은 가중 고정 1/2] 4B 0.50 / H3m5 0.50 | SK 0.6546 Δ +0.0100 [+0.0019, +0.0186] P(Δ>0) 0.991 | 고침 83 / 망침 56 | f 0.0515 | Δ>0 fold 4/5
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: nested 판독기 가중 (4B+H3m5, 게이트 입력 first, X 슬롯 c3)
+  SK Δ +0.0070 [-0.0030, +0.0174] P(Δ>0) 0.922 | 고침 88 / 망침 69 | f 0.0582
+  작은 묶음 경로 Δ: +0.0103 [+0.0047, +0.0157] P 0.999
+  규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+  고른 가중(fold 0~4): 4B 0.10 / H3m5 0.90 | 4B 0.30 / H3m5 0.70 | 4B 0.50 / H3m5 0.50 | 4B 0.70 / H3m5 0.30 | 4B 0.10 / H3m5 0.90
+  같은 가중 고정 1/2: SK Δ +0.0100 [+0.0019, +0.0186] P(Δ>0) 0.991 | 고침 83 / 망침 56 | f 0.0515 | 작은 묶음 경로 Δ: +0.0098 [+0.0051, +0.0147] P 1.000 | 규칙 적용: 채택 후보
+### NTL_EVAL 끝 [358초]
+### E1R9B 끝 2026-12-06 06:52:27
+	Command being timed: "bash -c bash analysis_v15/E1_reader_ensemble/run_e1_r9b.sh"
+	User time (seconds): 1975.49
+	System time (seconds): 6.01
+	Percent of CPU this job got: 136%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:11.54
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 491324
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 351185
+	Voluntary context switches: 547
+	Involuntary context switches: 829720
+	Swaps: 0
+	File system inputs: 752
+	File system outputs: 2080
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
