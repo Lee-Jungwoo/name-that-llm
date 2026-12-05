@@ -1,0 +1,177 @@
+[{"stream_name":"stderr","time":5.9725924070000005,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.972657364,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.738592457,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.738613297,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.738616747,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.738619215,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.26658739,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.26661516,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.266621321,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.266628063,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":26.601390163,"data":"train (2699, 4), 프롬프트 150개, test (3, 2)\n"}
+,{"stream_name":"stdout","time":26.601424672,"data":"Open Pool: 231,036개 지문\n"}
+,{"stream_name":"stdout","time":26.601428215,"data":"프롬프트당 지문 수: {18: 149, 17: 1}\n"}
+,{"stream_name":"stdout","time":26.601430657,"data":"단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}\n"}
+,{"stream_name":"stdout","time":27.250085634,"data":"H41 대리: /kaggle/input/datasets/blkbeansoymilk/ntl-v15-r7-proxy-data/r7_proxy.parquet, 3,595행, 라벨 18개\n"}
+,{"stream_name":"stdout","time":28.292235545,"data":"[R7] 새 행 3,595개 (단 1 2,700) | H41 2,700행 저장 로짓 ['G3', 'G4', 'b8_folds_s1042', 'b8_folds_s42', 'deb', 'ids', 'labels', 'lora_folds', 'lora_full', 'ng', 'y']\n"}
+,{"stream_name":"stdout","time":40.13058754,"data":"프롬프트 그룹 KFold BA: 0.3145\n"}
+,{"stream_name":"stdout","time":50.778266985,"data":"일반 KFold BA        : 0.1530\n"}
+,{"stream_name":"stdout","time":50.778310286,"data":"무작위 추측 BA       : 0.0556\n"}
+,{"stream_name":"stdout","time":251.767510244,"data":"특성 수: 493279 | 4.0분\n"}
+,{"stream_name":"stdout","time":297.730902986,"data":"문체 피처 27개, alpha=0.2 | 4.8분\n"}
+,{"stream_name":"stdout","time":297.730946232,"data":"풀 표본 88,107행 (라벨당 최대 5,000개) | 라벨별 [5000, 5000, 5000, 5000, 5000, 5000, 5000, 3541, 5000, 5000, 5000, 5000, 5000, 5000, 4566, 5000, 5000, 5000]\n"}
+,{"stream_name":"stdout","time":297.730955072,"data":"  5,000개에 못 미치는 라벨: {'gemini-3.7-flash': 3541, 'qwen3.8-max': 4566}\n"}
+,{"stream_name":"stdout","time":297.730962532,"data":"풀 행 가중치 (라벨 균형 켬): 최소 0.9790 / 최대 1.3823 / 평균 1.0000 | 라벨별 가중치 합 최소 4,894.8 / 최대 4,894.8\n"}
+,{"stream_name":"stdout","time":1410.587268443,"data":"train 가중치 12.0: OOF BA 0.5016 (fold별 [0.48, 0.533, 0.515, 0.5, 0.48]) | 23.3분\n"}
+,{"stream_name":"stdout","time":1410.587340852,"data":"선택한 train 가중치: 12.0 -\u003e n-gram OOF BA: 0.5016\n"}
+,{"stream_name":"stdout","time":1646.221420874,"data":"H41 대리 ng: (3595, 18) (10초)\n"}
+,{"stream_name":"stdout","time":1646.221470299,"data":"[R7] 다시 계산할 H41 행 (ng): {'rows': 100}\n"}
+,{"stream_name":"stdout","time":1646.511719957,"data":"[R7] 다시 계산 ng: 100행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (0초)\n"}
+,{"stream_name":"stdout","time":1646.605327036,"data":"n-gram 구간까지 프로세스 최대 메모리(RSS): 7.8GB | 27.3분\n"}
+,{"stream_name":"stdout","time":1652.826337314,"data":"device=cuda:0, base=/kaggle/input/models/qwen-lm/qwen-3/transformers/4b-base/1, LoRA 실행=True\n"}
+,{"stream_name":"stdout","time":1681.29551719,"data":"LoRA 층 72개, 학습 파라미터 6,256,658개, 깊이 [2, 4, 6, 9, 12, 15, 18]\n"}
+,{"stream_name":"stdout","time":1682.476888199,"data":"저장된 fold 가중치를 사용합니다: ['/kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_fold0.pt', '/kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_fold1.pt', '/kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_fold2.pt', '/kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_fold3.pt', '/kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_fold4.pt']\n"}
+,{"stream_name":"stdout","time":1984.368303036,"data":"H41 대리 lora_folds: (3595, 18) (263초)\n"}
+,{"stream_name":"stdout","time":1984.714792928,"data":"[R7] 다시 계산할 H41 행 (q4): {'rows': 128, 'bs': 32, 'batches': 85, 'picked': [17, 34, 50, 67], 'sizes': [32, 32, 32, 32], 'pad_len': [167, 237, 323, 447]}\n"}
+,{"stream_name":"stdout","time":1994.288144361,"data":"[R7] 다시 계산 lora_fold0: 128행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (10초)\n"}
+,{"stream_name":"stdout","time":2315.479635876,"data":"H41 대리 lora_folds: (3595, 18) (276초)\n"}
+,{"stream_name":"stdout","time":2324.854768849,"data":"[R7] 다시 계산 lora_fold1: 128행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (10초)\n"}
+,{"stream_name":"stdout","time":2647.362041008,"data":"H41 대리 lora_folds: (3595, 18) (276초)\n"}
+,{"stream_name":"stdout","time":2656.757105175,"data":"[R7] 다시 계산 lora_fold2: 128행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (10초)\n"}
+,{"stream_name":"stdout","time":2976.476938493,"data":"H41 대리 lora_folds: (3595, 18) (276초)\n"}
+,{"stream_name":"stdout","time":2985.911305295,"data":"[R7] 다시 계산 lora_fold3: 128행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (10초)\n"}
+,{"stream_name":"stdout","time":3309.140579896,"data":"H41 대리 lora_folds: (3595, 18) (276초)\n"}
+,{"stream_name":"stdout","time":3318.560063968,"data":"[R7] 다시 계산 lora_fold4: 128행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (10초)\n"}
+,{"stream_name":"stdout","time":3319.333697384,"data":"저장된 전체 학습 가중치를 사용합니다: /kaggle/input/datasets/blkbeansoymilk/ntl-lora-weights-v9-fullpool/ntl_lora_v9_full.pt\n"}
+,{"stream_name":"stdout","time":3596.210523606,"data":"H41 대리 lora_full: (3595, 18) (276초)\n"}
+,{"stream_name":"stdout","time":3605.581744105,"data":"[R7] 다시 계산 lora_full: 128행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (10초)\n"}
+,{"stream_name":"stdout","time":3605.875197446,"data":"테스트 로짓: fold 모델 5개 평균\n"}
+,{"stream_name":"stdout","time":3605.875231894,"data":"H41 저장: h41_test_logits.npz lora_folds (5, 3, 18) | 제출 LoRA test − fold 평균 최대 차이 0, − full 최대 차이 0.399\n"}
+,{"stream_name":"stdout","time":3605.875238115,"data":"LoRA OOF BA: 0.6072 (fold 0: 0.5870) | 59.9분\n"}
+,{"stream_name":"stdout","time":3605.875261539,"data":"저장: ntl_lora_v9_oof.npz\n"}
+,{"stream_name":"stdout","time":3606.10008344,"data":"[B3K] 구간 끝 lora4: 3595초 (59.9분)\n"}
+,{"stream_name":"stdout","time":3606.103461019,"data":"[R7] 시간 규칙: 경과 59.9분 (예상 70.2분, 비 0.85) → 예상 끝 2.73시간 ≤ 3.6시간 → 8B 대리 행 3,595개 (전부)\n"}
+,{"stream_name":"stdout","time":3624.821637783,"data":"LoRA 층 72개, 학습 파라미터 8,241,170개, 깊이 [2, 4, 6, 9, 12, 15, 18]\n"}
+,{"stream_name":"stdout","time":3624.82167649,"data":"[B3K] 8B 모델 올리기 16.0초 | hidden 4096, 원래 36층, 학습 파라미터 8,241,170 | /kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1 | 60.2분\n"}
+,{"stream_name":"stdout","time":4085.630412809,"data":"[R7] 다시 계산할 H41 행 (q8): {'rows': 96, 'bs': 16, 'batches': 169, 'picked': [24, 48, 72, 96, 120, 144], 'sizes': [16, 16, 16, 16, 16, 16], 'pad_len': [149, 195, 245, 313, 379, 487]}\n"}
+,{"stream_name":"stdout","time":4097.565945796,"data":"[R7] 다시 계산 b8_s42_fold0: 96행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (13초)\n"}
+,{"stream_name":"stdout","time":4097.575524938,"data":"[B3K] 8B s42 fold 0: 어댑터 ntl_lora_v12h6_8b_fold0.pt md5 1551affe48d81efc820ae0feda9f05de 읽기 0.1초 | test 3행 0.5초 (0.1763초/행) | 대리 3595행 458.8초 (0.1276초/행) | fold 합 471.9초 | 68.1분\n"}
+,{"stream_name":"stdout","time":4568.32521306,"data":"[R7] 다시 계산 b8_s42_fold1: 96행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (12초)\n"}
+,{"stream_name":"stdout","time":4568.326573061,"data":"[B3K] 8B s42 fold 1: 어댑터 ntl_lora_v12h6_8b_fold1.pt md5 b9579c40d773c56c1ffc8e8981b7b52b 읽기 0.1초 | test 3행 0.5초 (0.1679초/행) | 대리 3595행 457.6초 (0.1273초/행) | fold 합 470.2초 | 76.0분\n"}
+,{"stream_name":"stdout","time":5039.492641284,"data":"[R7] 다시 계산 b8_s42_fold2: 96행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (12초)\n"}
+,{"stream_name":"stdout","time":5039.494285603,"data":"[B3K] 8B s42 fold 2: 어댑터 ntl_lora_v12h6_8b_fold2.pt md5 28bd218240d5b1d304bb1c4032890e67 읽기 0.0초 | test 3행 0.5초 (0.1669초/행) | 대리 3595행 458.1초 (0.1274초/행) | fold 합 470.7초 | 83.8분\n"}
+,{"stream_name":"stdout","time":5510.249180698,"data":"[R7] 다시 계산 b8_s42_fold3: 96행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (12초)\n"}
+,{"stream_name":"stdout","time":5510.250620578,"data":"[B3K] 8B s42 fold 3: 어댑터 ntl_lora_v12h6_8b_fold3.pt md5 f6844788c41746afedb3eb469f7b0d07 읽기 0.0초 | test 3행 0.5초 (0.1660초/행) | 대리 3595행 457.7초 (0.1273초/행) | fold 합 470.3초 | 91.7분\n"}
+,{"stream_name":"stdout","time":5981.023065403,"data":"[R7] 다시 계산 b8_s42_fold4: 96행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (12초)\n"}
+,{"stream_name":"stdout","time":5981.024481865,"data":"[B3K] 8B s42 fold 4: 어댑터 ntl_lora_v12h6_8b_fold4.pt md5 9b3d2bdeadfe5a0f03f09357a0c60534 읽기 0.0초 | test 3행 0.5초 (0.1659초/행) | 대리 3595행 457.8초 (0.1273초/행) | fold 합 470.3초 | 99.5분\n"}
+,{"stream_name":"stdout","time":6451.903331082,"data":"[R7] 다시 계산 b8_s1042_fold0: 96행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (12초)\n"}
+,{"stream_name":"stdout","time":6451.904644486,"data":"[B3K] 8B s1042 fold 0: 어댑터 ntl_lora_v15r3_s1042_fold0.pt md5 8ae4617b77b63bf15c01e83a5dd57b74 읽기 0.0초 | test 3행 0.5초 (0.1658초/행) | 대리 3595행 457.8초 (0.1274초/행) | fold 합 470.4초 | 107.4분\n"}
+,{"stream_name":"stdout","time":6923.248146845,"data":"[R7] 다시 계산 b8_s1042_fold1: 96행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (12초)\n"}
+,{"stream_name":"stdout","time":6923.249454528,"data":"[B3K] 8B s1042 fold 1: 어댑터 ntl_lora_v15r3_s1042_fold1.pt md5 39c35c181ff7523c4755bfb1dfe2ef93 읽기 0.1초 | test 3행 0.5초 (0.1679초/행) | 대리 3595행 458.3초 (0.1275초/행) | fold 합 470.9초 | 115.2분\n"}
+,{"stream_name":"stdout","time":7394.143913747,"data":"[R7] 다시 계산 b8_s1042_fold2: 96행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (12초)\n"}
+,{"stream_name":"stdout","time":7394.145100671,"data":"[B3K] 8B s1042 fold 2: 어댑터 ntl_lora_v15r3_s1042_fold2.pt md5 9a47b5d9157049f83ded62321c287dc9 읽기 0.0초 | test 3행 0.5초 (0.1648초/행) | 대리 3595행 457.8초 (0.1273초/행) | fold 합 470.4초 | 123.1분\n"}
+,{"stream_name":"stdout","time":7865.379896331,"data":"[R7] 다시 계산 b8_s1042_fold3: 96행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (12초)\n"}
+,{"stream_name":"stdout","time":7865.383745082,"data":"[B3K] 8B s1042 fold 3: 어댑터 ntl_lora_v15r3_s1042_fold3.pt md5 cdf650c67416a72f64afa39db891a012 읽기 0.0초 | test 3행 0.5초 (0.1662초/행) | 대리 3595행 458.1초 (0.1274초/행) | fold 합 470.7초 | 130.9분\n"}
+,{"stream_name":"stdout","time":8335.985820603,"data":"[R7] 다시 계산 b8_s1042_fold4: 96행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (12초)\n"}
+,{"stream_name":"stdout","time":8335.99075589,"data":"[B3K] 8B s1042 fold 4: 어댑터 ntl_lora_v15r3_s1042_fold4.pt md5 aab3eb0985e40c029f80f0db942b848a 읽기 0.1초 | test 3행 0.5초 (0.1670초/행) | 대리 3595행 457.3초 (0.1272초/행) | fold 합 469.9초 | 138.8분\n"}
+,{"stream_name":"stdout","time":8336.278156879,"data":"[B3K] 8B 추론 구간 GPU 메모리 최대 할당 10.05GiB / 예약 14.28GiB\n"}
+,{"stream_name":"stdout","time":8336.463693944,"data":"[B3K] 8B test 로짓: 시드 2개 평균, 끝낸 fold {'s42': 5, 's1042': 5}, 건너뜀 0개 | 8B OOF BA 0.5805 (ntl_lora_v15r3_savg_oof.npz) | NaN 0 | 138.8분\n"}
+,{"stream_name":"stdout","time":8336.463722708,"data":"[B3K] 구간 끝 b8: 8326초 (138.8분)\n"}
+,{"stream_name":"stdout","time":8336.66313341,"data":"DeBERTa 폴더=/kaggle/input/datasets/blkbeansoymilk/ntl-deberta-v11h4/ntl_deb_base, 실행=True\n"}
+,{"stream_name":"stdout","time":8362.317591659,"data":"DeBERTa: /kaggle/input/datasets/blkbeansoymilk/ntl-deberta-v11h4/ntl_deb_base | 파라미터 434,030,610개 (전부 학습) | 연산 정밀도 torch.float16 | 풀링 mean\n"}
+,{"stream_name":"stdout","time":8369.008571549,"data":"저장된 DeBERTa 결과를 사용합니다: /kaggle/input/datasets/blkbeansoymilk/ntl-deberta-v11h4/ntl_deb_v11h4_oof.npz ['/kaggle/input/datasets/blkbeansoymilk/ntl-deberta-v11h4/ntl_deb_v11h4_full.pt']\n"}
+,{"stream_name":"stdout","time":8410.947121809,"data":"H41 대리 deb: (3595, 18) (42초)\n"}
+,{"stream_name":"stdout","time":8411.369367975,"data":"[R7] 다시 계산할 H41 행 (deb): {'rows': 128, 'bs': 32, 'batches': 85, 'picked': [17, 34, 50, 67], 'sizes': [32, 32, 32, 32], 'pad_len': [81, 114, 157, 213]}\n"}
+,{"stream_name":"stdout","time":8412.756382517,"data":"[R7] 다시 계산 deb: 128행, 저장 로짓과 최대 차이 0.00e+00 (평균 0.00e+00), 1순위 다른 행 0개 (2초)\n"}
+,{"stream_name":"stdout","time":8413.039510314,"data":"테스트 로짓: train 전체로 학습한 모델 1개\n"}
+,{"stream_name":"stdout","time":8413.03954383,"data":"DeBERTa OOF BA: 0.5972 (fold 0: 0.6019) | 140.0분\n"}
+,{"stream_name":"stdout","time":8413.039549466,"data":"DeBERTa 구간 GPU 메모리 최대 사용량: 3.8GB\n"}
+,{"stream_name":"stdout","time":8413.200630062,"data":"H41 대리 저장: h41_proxy_logits.npz | 3,595행, lora_folds (5, 3595, 18) | 140.0분\n"}
+,{"stream_name":"stdout","time":8413.402624709,"data":"n-gram 온도: 0.2\n"}
+,{"stream_name":"stdout","time":8413.402651953,"data":"LoRA 온도: 1\n"}
+,{"stream_name":"stdout","time":8413.402654993,"data":"DeBERTa 온도: 1\n"}
+,{"stream_name":"stdout","time":8413.402657311,"data":"8B 온도: 1\n"}
+,{"stream_name":"stdout","time":8413.402659647,"data":"   ng 단독 OOF BA 0.5016 (fold 0: 0.4796)\n"}
+,{"stream_name":"stdout","time":8413.402662411,"data":" lora 단독 OOF BA 0.6072 (fold 0: 0.5870)\n"}
+,{"stream_name":"stdout","time":8413.40267593,"data":"  deb 단독 OOF BA 0.5972 (fold 0: 0.6019)\n"}
+,{"stream_name":"stdout","time":8413.402679786,"data":"   b8 단독 OOF BA 0.5805 (fold 0: 0.5611)\n"}
+,{"stream_name":"stdout","time":8413.402683863,"data":"LoRA와 DeBERTa의 1순위가 다른 지문 34.6% | 정확도: LoRA 60.7%, DeBERTa 59.7%, 둘 중 하나라도 맞힘 72.0%\n"}
+,{"stream_name":"stdout","time":8413.620804239,"data":"  OOF BA 0.6468 | lora=0.3, deb=0.2, b8=0.3, ng=0.2\n"}
+,{"stream_name":"stdout","time":8413.62083038,"data":"  OOF BA 0.6450 | lora=0.2, deb=0.3, b8=0.3, ng=0.2\n"}
+,{"stream_name":"stdout","time":8413.620835123,"data":"  OOF BA 0.6427 | lora=0.1, deb=0.3, b8=0.4, ng=0.2\n"}
+,{"stream_name":"stdout","time":8413.620839306,"data":"  OOF BA 0.6427 | lora=0.1, deb=0.3, b8=0.3, ng=0.3\n"}
+,{"stream_name":"stdout","time":8413.620842963,"data":"  OOF BA 0.6424 | lora=0.4, deb=0.2, b8=0.2, ng=0.2\n"}
+,{"stream_name":"stdout","time":8413.620846828,"data":"  (v6 가중치 lora=0.6, deb=0.0, ng=0.4: OOF BA 0.6105)\n"}
+,{"stream_name":"stdout","time":8413.620850877,"data":"고정한 가중치: ng=0.2, lora=0.2, deb=0.2, b8=0.4\n"}
+,{"stream_name":"stdout","time":8413.620854258,"data":"최종 검증 BA (OOF, n=2699): 0.6412 | fold 0만 (v3과 비교용): 0.6037\n"}
+,{"stream_name":"stdout","time":8413.817997635,"data":"게이트 입력 분기: n-gram, LoRA, DeBERTa\n"}
+,{"stream_name":"stdout","time":8414.464698866,"data":"[gpt] 회사 안 정확도 블렌드 0.709, 특화 분류기 0.697 | alpha 0.75 사용, alpha별 OOF BA {0: 0.6412, 0.25: 0.6409, 0.5: 0.6416, 0.75: 0.6409, 1.0: 0.6379}\n"}
+,{"stream_name":"stdout","time":8414.83313044,"data":"[gemini] 회사 안 정확도 블렌드 0.688, 특화 분류기 0.680 | alpha 0.25 사용, alpha별 OOF BA {0: 0.6409, 0.25: 0.6438, 0.5: 0.6431, 0.75: 0.6398, 1.0: 0.6398}\n"}
+,{"stream_name":"stdout","time":8415.374386726,"data":"[claude] 회사 안 정확도 블렌드 0.776, 특화 분류기 0.778 | alpha 0.5 사용, alpha별 OOF BA {0: 0.6438, 0.25: 0.6461, 0.5: 0.6476, 0.75: 0.6453, 1.0: 0.6446}\n"}
+,{"stream_name":"stdout","time":8415.374469887,"data":"[glm] 회사 안 정확도 블렌드 0.590, 특화 분류기 0.580 | alpha 1.0 사용, alpha별 OOF BA {0: 0.6476, 0.25: 0.6483, 0.5: 0.6479, 0.75: 0.6494, 1.0: 0.6476}\n"}
+,{"stream_name":"stdout","time":8415.374477692,"data":"OOF BA: 블렌드 0.6412 -\u003e 게이트 0.6476 | OOF에서 바뀐 지문 270개, 테스트에서 바뀐 지문 0개 / 3개\n"}
+,{"stream_name":"stdout","time":8415.561009346,"data":"[B3K] 구간 끝 gate: 8405초 (140.1분)\n"}
+,{"stream_name":"stdout","time":8415.617422809,"data":"[B3K] X 슬롯 test: 묶음 3개 | A {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | X {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | 순서쌍 0개 | 묶음 계산 0초 | 140.1분\n"}
+,{"stream_name":"stdout","time":8416.454163497,"data":"[R7] H41 2,700행 게이트 뒤 값 재현 (저장 로짓 → 이 커널의 게이트): {'G3_maxdiff': 0.0, 'G4_maxdiff': 0.0, 'G3_top1_diff': 0, 'G4_top1_diff': 0, 'gate_fn_maxdiff': 0.0}\n"}
+,{"stream_name":"stdout","time":8543.583457152,"data":"[R7] X 슬롯 표본 A (3,595행) 구성 v15: 묶음 980개 | A {'gem': 190, 'glm': 210, 'fg53': 159, 'fgfl': 103} | X {'gem': 41, 'glm': 120, 'fg53': 70, 'fgfl': 40} | 순서쌍 578개 | 묶음 계산 127초 | 142.2분\n"}
+,{"stream_name":"stdout","time":8543.584460001,"data":"[R7] X 슬롯 표본 A (3,595행) 구성 b3: 묶음 980개 | A {'gem': 191, 'glm': 175, 'fg53': 178, 'fgfl': 98} | X {'gem': 47, 'glm': 88, 'fg53': 77, 'fgfl': 41} | 순서쌍 580개 | 묶음 계산 127초 | 142.2분\n"}
+,{"stream_name":"stdout","time":9035.444314896,"data":"[R7] X 슬롯 표본 B (6,295행) 구성 v15: 묶음 1405개 | A {'gem': 340, 'glm': 350, 'fg53': 277, 'fgfl': 173} | X {'gem': 113, 'glm': 190, 'fg53': 128, 'fgfl': 66} | 순서쌍 1,000개 | 묶음 계산 492초 | 150.4분\n"}
+,{"stream_name":"stdout","time":9035.445545337,"data":"[R7] X 슬롯 표본 B (6,295행) 구성 b3: 묶음 1405개 | A {'gem': 334, 'glm': 305, 'fg53': 289, 'fgfl': 168} | X {'gem': 118, 'glm': 160, 'fg53': 136, 'fgfl': 67} | 순서쌍 994개 | 묶음 계산 492초 | 150.4분\n"}
+,{"stream_name":"stdout","time":9060.81977306,"data":"DeBERTa: /kaggle/input/datasets/blkbeansoymilk/ntl-deberta-v11h4/ntl_deb_base | 파라미터 434,030,610개 (전부 학습) | 연산 정밀도 torch.float16 | 풀링 mean\n"}
+,{"stream_name":"stdout","time":9078.311650861,"data":"[B3K] 교차 인코더 seed 42 / test: 순서쌍 0개 0.0초 | 151.1분\n"}
+,{"stream_name":"stdout","time":9096.03872741,"data":"[B3K] 교차 인코더 seed 42 / r7_A_v15: 순서쌍 578개 17.7초 | 151.4분\n"}
+,{"stream_name":"stdout","time":9112.137061315,"data":"[B3K] 교차 인코더 seed 42 / r7_A_b3: 순서쌍 580개 16.1초 | 151.7분\n"}
+,{"stream_name":"stdout","time":9140.273803555,"data":"[B3K] 교차 인코더 seed 42 / r7_B_v15: 순서쌍 1,000개 28.2초 | 152.2분\n"}
+,{"stream_name":"stdout","time":9167.329124457,"data":"[B3K] 교차 인코더 seed 42 / r7_B_b3: 순서쌍 994개 27.0초 | 152.6분\n"}
+,{"stream_name":"stdout","time":9173.899019828,"data":"[B3K] 교차 인코더 seed 142 / test: 순서쌍 0개 0.0초 | 152.7분\n"}
+,{"stream_name":"stdout","time":9190.629264481,"data":"[B3K] 교차 인코더 seed 142 / r7_A_v15: 순서쌍 578개 16.7초 | 153.0분\n"}
+,{"stream_name":"stdout","time":9206.853553842,"data":"[B3K] 교차 인코더 seed 142 / r7_A_b3: 순서쌍 580개 16.2초 | 153.3분\n"}
+,{"stream_name":"stdout","time":9235.395275193,"data":"[B3K] 교차 인코더 seed 142 / r7_B_v15: 순서쌍 1,000개 28.6초 | 153.7분\n"}
+,{"stream_name":"stdout","time":9262.457277488,"data":"[B3K] 교차 인코더 seed 142 / r7_B_b3: 순서쌍 994개 27.0초 | 154.2분\n"}
+,{"stream_name":"stdout","time":9262.921763695,"data":"[B3K] X 슬롯 test 적용: X 0개 / 3행 ({'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0}), 짝 상대 최대 0개, 1순위가 바뀐 지문 0개 | T {'gem': 1.5, 'glm': 1.0, 'fg53': 3.0, 'fgfl': 2.0}, β 0.5 | 교차 인코더 227초 | 154.2분\n"}
+,{"stream_name":"stdout","time":9262.942968695,"data":"[R7] X 슬롯 적용 표본 A 구성 v15: X 271개 / 3,595행 ({'gem': 41, 'glm': 120, 'fg53': 70, 'fgfl': 40}), 1순위가 바뀐 지문 66개\n"}
+,{"stream_name":"stdout","time":9262.942999204,"data":"[R7] X 슬롯 적용 표본 A 구성 b3: X 253개 / 3,595행 ({'gem': 47, 'glm': 88, 'fg53': 77, 'fgfl': 41}), 1순위가 바뀐 지문 61개\n"}
+,{"stream_name":"stdout","time":9262.943020402,"data":"[R7] X 슬롯 적용 표본 B 구성 v15: X 497개 / 6,295행 ({'gem': 113, 'glm': 190, 'fg53': 128, 'fgfl': 66}), 1순위가 바뀐 지문 119개\n"}
+,{"stream_name":"stdout","time":9262.943025916,"data":"[R7] X 슬롯 적용 표본 B 구성 b3: X 481개 / 6,295행 ({'gem': 118, 'glm': 160, 'fg53': 136, 'fgfl': 67}), 1순위가 바뀐 지문 113개\n"}
+,{"stream_name":"stdout","time":9262.943031785,"data":"[B3K] 구간 끝 xslot: 9252초 (154.2분)\n"}
+,{"stream_name":"stdout","time":9263.412769095,"data":"오답 중 같은 연구소 모델로 틀린 비율: 59.6%\n"}
+,{"stream_name":"stdout","time":9263.466286519,"data":"테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2\n"}
+,{"stream_name":"stdout","time":9263.57474231,"data":"[블렌드 OOF] n=2699, 균등이면 클래스당 150개\n"}
+,{"stream_name":"stdout","time":9263.57476715,"data":"  rho=0.0 : BA 0.6476 | 클래스별 예측 수 최소 95 / 최대 172\n"}
+,{"stream_name":"stdout","time":9263.574772145,"data":"  rho=0.35: BA 0.6494 | 클래스별 예측 수 최소 99 / 최대 171  \u003c- 사용\n"}
+,{"stream_name":"stdout","time":9263.574776569,"data":"  rho=0.7 : BA 0.6494 | 클래스별 예측 수 최소 109 / 최대 167\n"}
+,{"stream_name":"stdout","time":9263.574780427,"data":"  rho=1.0 : BA 0.6483 | 클래스별 예측 수 최소 109 / 최대 170\n"}
+,{"stream_name":"stdout","time":9263.574784244,"data":"[n-gram OOF] n=2699, 균등이면 클래스당 150개\n"}
+,{"stream_name":"stdout","time":9263.574787953,"data":"  rho=0.0 : BA 0.5016 | 클래스별 예측 수 최소 90 / 최대 229\n"}
+,{"stream_name":"stdout","time":9263.574791749,"data":"  rho=0.35: BA 0.5034 | 클래스별 예측 수 최소 99 / 최대 212  \u003c- 사용\n"}
+,{"stream_name":"stdout","time":9263.574795514,"data":"  rho=0.7 : BA 0.5060 | 클래스별 예측 수 최소 107 / 최대 187\n"}
+,{"stream_name":"stdout","time":9263.574800055,"data":"  rho=1.0 : BA 0.5053 | 클래스별 예측 수 최소 112 / 최대 171\n"}
+,{"stream_name":"stdout","time":9263.574804708,"data":"테스트 지문 3개 \u003c 200개라 테스트에는 적용하지 않습니다.\n"}
+,{"stream_name":"stdout","time":9263.645419066,"data":"model\n"}
+,{"stream_name":"stdout","time":9263.64544084,"data":"claude-sonnet-5           1\n"}
+,{"stream_name":"stdout","time":9263.645444968,"data":"gpt-5.5                   1\n"}
+,{"stream_name":"stdout","time":9263.645448361,"data":"gemini-3.1-pro-preview    1\n"}
+,{"stream_name":"stdout","time":9263.645461284,"data":"submission.parquet 저장 완료: (3, 2) | 총 154.2분\n"}
+,{"stream_name":"stdout","time":9263.696275452,"data":"[B3K] 구간 끝 submission: 9253초 (154.2분)\n"}
+,{"stream_name":"stdout","time":9264.119441044,"data":"[B3K] 공개 test 3행: B3 경로와 v15 경로의 1순위가 다른 행 0개, X 슬롯만 뺀 경로와 다른 행 0개 | B3 ['claude-sonnet-5', 'gpt-5.5', 'gemini-3.1-pro-preview'] | v15 ['claude-sonnet-5', 'gpt-5.5', 'gemini-3.1-pro-preview']\n"}
+,{"stream_name":"stdout","time":9264.119467741,"data":"[R7] 대리 test 경로 표본 A 3,595행: BA v15 0.5758 | v15 + X 0.5770 | 8B 더하기만 0.5627 | B3 0.5650 | v15와 1순위 다른 비율 8B만 0.0949, B3 0.1021\n"}
+,{"stream_name":"stdout","time":9264.320460508,"data":"[R7] 대리 test 경로 표본 B 6,295행: BA v15 0.5719 | v15 + X 0.5752 | 8B 더하기만 0.5671 | B3 0.5708 | v15와 1순위 다른 비율 8B만 0.0955, B3 0.1050\n"}
+,{"stream_name":"stdout","time":9318.142192154,"data":"[B3K] OOF 점검: 블렌드 0.6412 / 게이트 뒤 0.6476 / X 슬롯 뒤 0.6550 / SK 0.6564 | 서버 기대 0.6412 / 0.6476 / 0.6550 / 0.6564 | 차이 최대 0.0000 (맞음, 허용 0.0005) | 전체 OOF T {'gem': 1.5, 'glm': 1.0, 'fg53': 3.0, 'fgfl': 2.0} (상수와 같음) | X 336 / 368, 순서쌍 442 / 518\n"}
+,{"stream_name":"stdout","time":9318.142233988,"data":"[B3K] 구간 끝 end: 9308초 (155.1분)\n"}
+,{"stream_name":"stdout","time":9318.143198899,"data":"[B3K] 시간(분): n-gram + 4B LoRA 자리 59.9 + 8B 분기 78.8 + DeBERTa·블렌드·게이트 1.3 + X 슬롯 14.1 + 중심화·Sinkhorn·제출 0.0 + 요약 0.9 = 155.1\n"}
+,{"stream_name":"stdout","time":9318.143229273,"data":"[B3K] 8B fold 10개 끝냄 / 0개 건너뜀 | 어댑터 읽기 평균 0.1초 | test 행당 0.1674605131149292초 | 대리 행당 0.12737849623503705초 | 블렌드 가중치 {'ng': 0.2, 'lora': 0.2, 'deb': 0.2, 'b8': 0.4} | 알림 0개\n"}
+,{"stream_name":"stdout","time":9318.143247674,"data":"[R7] 다시 계산 최대 차이: {'ng': 0.0, 'lora_fold0': 0.0, 'lora_fold1': 0.0, 'lora_fold2': 0.0, 'lora_fold3': 0.0, 'lora_fold4': 0.0, 'lora_full': 0.0, 'b8_s42_fold0': 0.0, 'b8_s42_fold1': 0.0, 'b8_s42_fold2': 0.0, 'b8_s42_fold3': 0.0, 'b8_s42_fold4': 0.0, 'b8_s1042_fold0': 0.0, 'b8_s1042_fold1': 0.0, 'b8_s1042_fold2': 0.0, 'b8_s1042_fold3': 0.0, 'b8_s1042_fold4': 0.0, 'deb': 0.0}\n"}
+,{"stream_name":"stdout","time":9318.143253803,"data":"[R7] 알림 0개 [] | 시간 규칙 {'rows_all': 3595, 'elapsed_s': 3595.448415994644, 'expected_s': 4209.9944, 'speed_ratio': 0.8540268880154911, 'projected_h': 2.73224637236903, 'plan_h': 3.6, 'forced': False, 'cut_to_tier1': False, 'rows_used': 3595}\n"}
+,{"stream_name":"stdout","time":9318.143258346,"data":"== R7 DONE ==\n"}
+,{"stream_name":"stderr","time":9323.555992142,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9323.556025502,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9323.698729364,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9323.698752478,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9324.463885885,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":9324.576041674,"data":"[NbConvertApp] Writing 516869 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":9327.070931219,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9328.286524774,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":9328.28655773,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":9328.286969599,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":9328.287267456,"data":"[NbConvertApp] Writing 1188200 bytes to __results__.html\n"}
+]

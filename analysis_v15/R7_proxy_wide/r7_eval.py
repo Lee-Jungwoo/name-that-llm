@@ -150,7 +150,9 @@ if not a.smoke:
     r2 = paired_group_boot(b["y"], b["pred_v15"], b["pred_b3"], h41.prompt_key.values, K)
     print(f"\n== 3. 참고: B3k 커널의 H41 2,700행(그 표본만으로 계산한 경로): 8B 더하기만 − v15 {r['delta']:+.4f} [{r['lo']:+.4f}, {r['hi']:+.4f}] P {r['p_pos']:.3f} "
           f"고침 {r['fix']} / 망침 {r['broke']} | B3 − v15 {r2['delta']:+.4f} [{r2['lo']:+.4f}, {r2['hi']:+.4f}] P {r2['p_pos']:.3f} (B3k result.md: −0.0048 [−0.0136, +0.0042] 0.152, +0.0007 [−0.0088, +0.0102] 0.557)")
-    assert abs(r["delta"] + 0.0048) < 5e-5 and abs(r["p_pos"] - 0.152) < 5e-4 and abs(r2["delta"] - 0.0007) < 5e-5, "B3k 값이 재현되지 않습니다."
+    # B3k result.md에 적힌 값(소수 넷째·셋째 자리로 반올림한 값)과 같은 자리까지 비교합니다.
+    got = (f"{r['delta']:+.4f}", f"{r['p_pos']:.3f}", f"{r2['delta']:+.4f}", f"{r2['p_pos']:.3f}")
+    assert got == ("-0.0048", "0.152", "+0.0007", "0.557"), f"B3k 값이 재현되지 않습니다: {got}"
     summary["b3k_h41_only"] = {k: {kk: vv for kk, vv in rr.items() if kk != "deltas"} for k, rr in (("8b_only", r), ("b3", r2))}
 
 # ---------------------------------------------------------------- 4. 라벨별: ① recall 차이와 새 행의 출처
