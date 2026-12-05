@@ -93,6 +93,9 @@ EXTW = re.compile(r"외부 가중치\s*[:：]")
 EXTW_SINCE = "2026-12-04 20:00:00"  # 이 규칙(expq 출처 가드 d8cf3ee) 뒤의 요청서만 봄
 
 
+CANCEL_RE = re.compile(r"취소|멈춤 요청|거둠|거두|cancel")
+
+
 def check_extw_req(req, now, hours=48):
     """Colab 요청서(requests.md 줄의 '본문 <경로>')에 '외부 가중치:' 줄이 없으면 WARN (S7 12-05, 사용자 결정 12-03/04).
     expq kaggle_kernel은 출처 가드가 있지만 Colab 요청서·WSL 위임은 기계 가드가 없음."""
@@ -103,6 +106,8 @@ def check_extw_req(req, now, hours=48):
         except ValueError:
             continue
         if (now - t) / 3600 > hours or t < ts(EXTW_SINCE):
+            continue
+        if len(r) > 2 and CANCEL_RE.search(r[2]):  # 거둠·취소 줄은 새 요청서가 아님 (12-06 05:52 거짓 경보)
             continue
         text = " ".join(r[1:])
         m = re.search(r"본문\s+`?([\w./-]+\.md)", text)
@@ -152,7 +157,7 @@ def check_s4(a):
             continue
         age = (now - t) / 60
         title = r[2] if len(r) > 2 else ""
-        if age < a.s4_min or age > 48 * 60 or re.search(r"취소|멈춤 요청", title):
+        if age < a.s4_min or age > 48 * 60 or CANCEL_RE.search(title):
             continue
         m = did.search(r[1])
         d = m.group(0) if m else ""
