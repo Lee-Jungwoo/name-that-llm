@@ -1,0 +1,12 @@
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+device cuda:0 | torch 2.14.1+cu130 | transformers 5.24.0 | GPU Tesla T4
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+DeBERTa: /content/data/ntl_deb_base | 파라미터 434,030,610개 (전부 학습) | 연산 정밀도 torch.float16 | 풀링 mean
+가중치 /content/data/r8w/xenc_clean_seed42.pt | md5 48b84d847fb054709b77bc60e068be1d | seed 42
+[R8-PX] h41: 순서쌍 448개 (지문 231개) 12.9초 -> r8_pxs_h41.parquet | 0.7분
+[R8-PX] r7: 순서쌍 920개 (지문 376개) 23.8초 -> r8_pxs_r7.parquet | 1.1분
+== R8 PX DONE == ['h41', 'r7'] 1.1분

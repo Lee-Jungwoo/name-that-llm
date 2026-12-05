@@ -16,7 +16,7 @@
     SK 예측이 다른 지문 74개 | 고침 31 / 망침 17 | f 0.0178 | OOF 차이의 SD 0.0026 (가릴 수 있는 최소 이득 +0.0064) | LB 차이의 예상 SD 0.0033 (Public 1600행 추정, 채택 띠 ≥ +0.0067)
   저장: out/v15/R8/eval/sk_h22s42.npz (판정 구성 '기준 + X 슬롯 h22s42'의 SK 예측, 기준과 다른 지문 74개)
 
-== 4. 작은 묶음 경로 (프롬프트당 3·2·1개, 게이트 뒤 → 표본 묶음에서 X 슬롯 재분배 → G2 중심화 → Sinkhorn, 시나리오별 R = 20) [4초]
+== 4. 작은 묶음 경로 (프롬프트당 3·2·1개, 게이트 뒤 → 표본 묶음에서 X 슬롯 재분배 → G2 중심화 → Sinkhorn, 시나리오별 R = 20) [5초]
   X 슬롯(표본 60개 합): 재분배한 슬롯 313 / X 313 | 필요한 순서쌍 322개 중 표에 있는 것 322개 | m1은 지문마다 한 묶음이라 X 슬롯이 없습니다
   m3: 평균 Δ +0.0005 | 반복 평균 고침 0.9 / 망침 0.7 | 표본 450행
   m2: 평균 Δ -0.0002 | 반복 평균 고침 0.2 / 망침 0.3 | 표본 300행
@@ -30,20 +30,20 @@
   규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
 ### NTL_EVAL 끝 [10초]
 	Command being timed: ".venv/bin/python -I -W ignore tools/eval/ntl_eval.py --xslot h22s42=out/v14/H22/s42/xenc_scores_s42.parquet --save out/v15/R8/eval/sk_h22s42.npz"
-	User time (seconds): 9.75
-	System time (seconds): 0.36
+	User time (seconds): 9.50
+	System time (seconds): 1.38
 	Percent of CPU this job got: 99%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.13
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.91
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 481020
+	Maximum resident set size (kbytes): 472140
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 66219
+	Minor (reclaiming a frame) page faults: 170098
 	Voluntary context switches: 23
-	Involuntary context switches: 239
+	Involuntary context switches: 312
 	Swaps: 0
 	File system inputs: 0
 	File system outputs: 392
