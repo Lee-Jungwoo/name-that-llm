@@ -76,3 +76,8 @@ H3m Stage 1 가중치는 쓰지 않습니다(처음부터).
 ## 8. R9b 정리 (S1 같은 지시)
 
 A100에서 도는 R9b SEEDS는 이 실험의 S4 요청서가 들어갈 때까지 둡니다. 끝난 시드의 OOF(`out/v15/R9b/ntl_lora_v15r9b_s*_oof.npz`)만 남겨 보고하고 **판정(평가)은 하지 않습니다**(`analysis_v15/R9b_h3m_seed3/result.md`).
+
+## 8.1 실행 기록 (결과 아님)
+
+- 코드 커밋: `make_h9_run.py`·`smoke_cpu.py`·`run_smoke.sh`·`colab/`. CPU smoke 1회차(`logs/smoke_cpu_try1_t6.log`)는 T6 점검이 checkpointing 켬을 요구해 P5(끔)에서 멈춤 → T6을 "탐침이 고른 대로"로 고침, smoke Stage 1을 24 → 16스텝으로 줄임. 2회차 `logs/smoke_cpu.log`.
+- 2회차 smoke가 도는 동안 요청서를 보냄(S1 msg_8b31f2489dd5). 그 뒤 고친 것: `h9_stage1_choice.json` 사유 문구 한 줄("끝까지(R1·R2 안 걸림)" → "끝까지 학습(R1·R2는 결정 요청 줄만, 학습 계속)"). 실행 사본은 smoke판과 이 한 줄만 다름.

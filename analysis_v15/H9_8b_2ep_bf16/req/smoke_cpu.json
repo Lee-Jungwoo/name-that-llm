@@ -1,0 +1,15 @@
+{
+  "title": "v15-H9 실행 사본 CPU 점검 (작은 무작위 Qwen3, 2 epoch Stage 1·멈춤·이어 하기·T9 경로, 1코어, 약 40분)",
+  "requester_name": "재는 일 v15-R9b (v15-H9)",
+  "requester_dispatch": "ctx_feb888ad0288",
+  "kind": "cpu",
+  "job_id": "v15_h9_smoke_cpu2",
+  "cmd": "bash analysis_v15/H9_8b_2ep_bf16/run_smoke.sh",
+  "log": "analysis_v15/H9_8b_2ep_bf16/logs/smoke_cpu.log",
+  "outputs": ["out/v15/H9/smoke/work/wA/ntl_lora_v15h9_oof.npz"],
+  "done_marker": "### H9 SMOKE 끝",
+  "fail_marker": "### H9 SMOKE 실패",
+  "est_mem_gb": 2.0,
+  "est_cores": 1,
+  "timeout_h": 1.5
+}

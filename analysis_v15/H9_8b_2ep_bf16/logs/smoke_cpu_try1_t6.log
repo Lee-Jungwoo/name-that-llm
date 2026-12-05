@@ -1,0 +1,89 @@
+===== expq v15_h9_smoke_cpu 시작 2026-12-06 05:34:01 =====
+### 2026-12-06 05:34:01 H9 CPU smoke 시작 (7f76d95)
+out/v15/H9/smoke/run/train_h9_run.py | md5 a44afd3f6d14e926ae5f98071b8e4e09 | 원본 md5 a5b905e57baf7d6596deee2fa08a9265 | 'H9:' 줄 18개
+a5b905e57baf7d6596deee2fa08a9265  analysis_v15/H3_qwen8b_l24/train_h3.py
+6a4813aa3538fa8f05871762c458f3ee  analysis_v15/H9_8b_2ep_bf16/make_h9_run.py
+a44afd3f6d14e926ae5f98071b8e4e09  out/v15/H9/smoke/run/train_h9_run.py
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 4440.77it/s]
+--- A_first_stop10: 종료 코드 1, 9.8분, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H9/smoke/work/A_first_stop10.log
+    T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540,
+    T2 백본 config: 몸통 Qwen3Model / layer_types 18개 / model_type qwen3 / hidden 32 / 원래 층 18 / 남긴 층 18 / Linear4bit 0 / LoRA 층 72 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (예 []) | 어텐션 sdpa | 임베딩 torch.float32 cpu | 기대 {'model_type': 'qwen3', 'hidden_size': 32, '
+    T5 train 2,699행: 사본당 383토큰 넘어 잘린 지문 0개 | 첫 토큰 151643 True | 풀링 마스크에 접두·패딩 없음, 두 번째 사본만 True | 지문 안 151643 0개 (0행, 기록만) -> True
+    H9 설정 {'stage1_epochs': 2, 'points': 16, 'quant': False, 'cap': None, 'lr1': 0.0002, 'lr2': 5e-05, 'head': 5, 'seeds': [42], 'folds': [0, 1, 2, 3, 4], 'pool': 'full', 'tag': 'v15h9', 'keep': 18, 'echo': True, 'frac': 1.0, 'test': 'folds', 'ep2': 2} -
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-
+    T5 Stage 1 데이터 96행: 잘린 지문 0개 (기록만) | 첫 토큰 151643 True | 지문 안 151643 0개 (기록만)
+    [probe] 고른 설정: P5 (가장 빠른 1.000 s/스텝의 5% 안 후보 ['P3', 'P5'] 중 P2 → P3 → P1 → P4 순서상 처음) | 마이크로 배치 8 x 누적 1, checkpointing False | 1.030 s/스텝 x 24스텝 = 예상 Stage 1 0.01시간 (stage1_frac 1.0이면 0.01시간) + Stage 2 5번 x 540스텝 0.77시간 + 예측 16,754행 0.20시간 (23.3행/초,
+    [stage1] H9 epoch 1 배치 순서 해시 f8739c825052
+    [stage1] T6 autocast None | GradScaler False | gradient checkpointing False | 첫 갱신 LoRA B grad norm 1.611e+01 (> 0; attention 1.611e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> False
+    Traceback (most recent call last):
+    AssertionError: T6 실패: {'bf16_autocast': True, 'no_scaler': True, 'grad_ckpt': False, 'grad_norm_pos': True, 'attn_pos': True, 'mlp_pos': True}
+    == H9 FAIL == AssertionError: T6 실패: {'bf16_autocast': True, 'no_scaler': True, 'grad_ckpt': False, 'grad_norm_pos': True, 'attn_pos': True, 'mlp_pos': True}
+PASS A H9 설정 줄 True 
+PASS A T2 Linear4bit 0, LoRA 72 
+PASS A T3 230,950행 
+PASS A 탐침 6후보, 5% 안 동률 P3·P5 → P5(checkpointing 끔) 
+PASS A epoch 1 배치 해시 줄 
+FAIL A 시간 예상 줄 + 앞 VM 25h → BUDGET WARN 
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v15/H9_8b_2ep_bf16/smoke_cpu.py", line 116, in <module>
+    ck = torch.load(DA / "ntl_lora_v15h9_stage1_ckpt.pt", map_location="cpu", weights_only=False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/torch/serialization.py", line 1566, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/torch/serialization.py", line 796, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/torch/serialization.py", line 777, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H9/smoke/work/wA/ntl_lora_v15h9_stage1_ckpt.pt'
+Command exited with non-zero status 1
+	Command being timed: "out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v15/H9_8b_2ep_bf16/smoke_cpu.py out/v15/H9/smoke/run/train_h9_run.py out/v15/H9/smoke/work out/v15/H9/smoke/tok8b"
+	User time (seconds): 265.68
+	System time (seconds): 14.67
+	Percent of CPU this job got: 46%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:58.01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1849200
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 248
+	Minor (reclaiming a frame) page faults: 5432784
+	Voluntary context switches: 983
+	Involuntary context switches: 126375
+	Swaps: 0
+	File system inputs: 256312
+	File system outputs: 137064
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+### H9 SMOKE 실패 (종료 코드 1)
+Command exited with non-zero status 1
+	Command being timed: "bash -c bash analysis_v15/H9_8b_2ep_bf16/run_smoke.sh"
+	User time (seconds): 265.77
+	System time (seconds): 14.71
+	Percent of CPU this job got: 46%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:58.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1849200
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 248
+	Minor (reclaiming a frame) page faults: 5439980
+	Voluntary context switches: 1003
+	Involuntary context switches: 127180
+	Swaps: 0
+	File system inputs: 256312
+	File system outputs: 137272
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
