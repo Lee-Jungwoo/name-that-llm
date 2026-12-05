@@ -21,6 +21,7 @@ GPU 한도: **이 실행 GPU 최대 0.6시간, 넘으면 멈춤** (R8 합계 3�
   4. VM 안(자동): vm_px.py가 가중치를 읽고 r8_px_<이름>.parquet마다 순전파 -> r8_pxs_<이름>.parquet 저장 -> "== R8 PX DONE ==" (5분 안).
   5. 끝나면: out/v15/R8/px/chain.log에 "== CHAIN DONE: PX DONE ==" 또는 "== CHAIN STOP" 줄, fetch.log에 "got r8_pxs_r7.parquet"와 "got times_px.json" 줄을 확인한 뒤
      `touch out/v15/R8/work_px/STOP_FETCH out/v15/R8/work_px/STOP_PING`, ntl-v15r8p 세션 종료. 종료 확인과 VM 시작·종료 시각(GPU 시간)을 저에게 알려 주세요.
+순서쌍 목록: out/v15/R8/inputs/r8_px_r7.parquet 920행 (md5 5709478ee8c6e591c87c4d88b51cbadd, R7 커널 출력의 표본 A·B 순서쌍 1,358개 중 H41 목록에 없는 것), r8_px_h41.parquet 448행 (md5 ac7869717bc7459af848ef390c544158, 첫 실행과 같은 값이 나오는지 보는 대조)
 예상: GPU 시간 약 0.35시간(올리기 10분 + 모델 읽기·순전파 5분 + 받기), VRAM 약 3GB (추론 배치 32, fp16)
 산출물: out/v15/R8/px/ (r8_pxs_r7.parquet, r8_pxs_h41.parquet, times_px.json, px.log, chain.log, gpu.log, fetch.log) 합계 1MB 아래
 로그: out/v15/R8/px/px.log, out/v15/R8/px/chain.log
