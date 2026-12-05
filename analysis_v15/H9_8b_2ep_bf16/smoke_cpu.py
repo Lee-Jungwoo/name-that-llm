@@ -23,7 +23,8 @@ import numpy as np
 T0 = time.time()
 ROOT = Path(__file__).resolve().parents[2]
 RUNPY, WORK, TOKD = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve()
-PART2 = len(sys.argv) > 4 and sys.argv[4] == "part2"  # 1부가 시간 제한에 걸린 뒤 V·D·E·F만 (A 뒤 복사본 사용)
+PART2 = len(sys.argv) > 4 and sys.argv[4] == "part2"  # 1부가 시간 제한에 걸린 뒤 C2·V·D·E·F만 (A 뒤 복사본 사용)
+DA = WORK / "wA"
 if PART2:
     assert all((WORK / f"w{t}" / "ntl_lora_v15h9_stage1_ckpt.pt").exists() for t in "VDEF"), "2부에는 1부 A 뒤 복사본 wV·wD·wE·wF가 필요합니다."
     # 1부가 V·D를 돌다 끊겼을 수 있으므로, 1부가 손대지 않은 wF(A 직후 상태)를 wP로 두고 V·D·E·F를 모두 wP에서 다시 만듦
@@ -165,6 +166,21 @@ if not PART2:  # 2부(part2)는 A 뒤 복사해 둔 wV·wD·wE·wF로 V·D·E·F
     f16 = np.load(DA / "h9_fp16_check.npz")
     check("C T9 fp16 경로(CPU 강제): 줄 5개 + 전체 줄, npz", len(re.findall(r"^T9 fold \d: 1순위 일치", txtC, re.M)) == 5 and "T9 fp16 일치 (Kaggle T4" in txtC
           and f16["oof16"].shape == (2699, 18), float(f16["agree"]))
+
+# C2 (2부만): 1부 C가 T9 fold 4에서 시간 제한에 끊김 → 모든 fold를 읽기만 하고 OOF 다시 합치기·T9(CPU는 fold마다 앞 24행)·끝 표시
+if PART2:
+    rc, txtC2 = run("C2_finish_t9", DA, None, H9_CPU_FP16=1, H9_CPU_FP16_ROWS=24)
+    check("C2 Stage 1·fold 0~4 모두 읽기만, 끝 표시", rc == 0 and "저장된 Stage 1 가중치를 사용합니다" in txtC2 and "[stage1]" not in txtC2
+          and all(f"stage2-fold{k}-s42: 저장된 가중치·조각" in txtC2 for k in range(5)) and "학습 행" not in txtC2 and "== H9 TRAIN DONE ==" in txtC2)
+    z = np.load(DA / "ntl_lora_v15h9_oof.npz")
+    h3 = np.load(ROOT / "out/v15/H3/oof.npz")
+    check("C2 OOF 키·모양·ids·fold·y·labels = H3m oof.npz", sorted(z.files) == sorted(h3.files) and z["oof"].shape == (2699, 18) and np.isfinite(z["oof"]).all()
+          and all((z[k] == h3[k]).all() for k in ("ids", "fold", "y", "test_ids", "labels")))
+    f16 = np.load(DA / "h9_fp16_check.npz")
+    gj = json.load(open(DA / "h9_gpu.json"))
+    check("C2 T9 fp16 경로: fold 줄 5개 + 전체 줄, npz(fold마다 24행), CHECKS T9", len(re.findall(r"^T9 fold \d: 1순위 일치", txtC2, re.M)) == 5
+          and "T9 fp16 일치 (Kaggle T4" in txtC2 and f16["oof16"].shape == (2699, 18) and int((~np.isnan(f16["oof16"]).any(1)).sum()) == 120
+          and "T9" in gj["checks"], float(f16["agree"]))
 
 # V
 DV = WORK / "wV"

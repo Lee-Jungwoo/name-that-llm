@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# v15-H9 CPU smoke 2부: 1부(run_smoke.sh)가 expq 시간 제한에 걸려 V·D·E·F를 못 돌았을 때, 1부 A 뒤 복사본(wV·wD·wE·wF)으로 그것만 돌립니다.
+# v15-H9 CPU smoke 2부: 1부(run_smoke.sh)가 expq 시간 제한에 걸려 C 끝(T9 fold 4·끝 표시)과 V·D·E·F를 못 돌았을 때, 1부 A 뒤 복사본(wP → wV·wD·wE·wF)과 wA로 C2·V·D·E·F만 돌립니다.
 # 실행 사본은 지금 make_h9_run.py로 다시 만듭니다(커밋판). 1부 폴더는 지우지 않습니다.
 # 사용: bash analysis_v15/H9_8b_2ep_bf16/run_smoke2.sh > analysis_v15/H9_8b_2ep_bf16/logs/smoke_cpu_part2.log 2>&1
 set -euo pipefail

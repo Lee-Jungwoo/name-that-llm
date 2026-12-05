@@ -1,0 +1,81 @@
+===== expq v15_h9_smoke_cpu2 시작 2026-12-06 05:58:26 =====
+### 2026-12-06 05:58:26 H9 CPU smoke 시작 (b8e442e)
+out/v15/H9/smoke/run/train_h9_run.py | md5 c22687bdbc2ec13ea27a256f55f12a4d | 원본 md5 a5b905e57baf7d6596deee2fa08a9265 | 'H9:' 줄 18개
+a5b905e57baf7d6596deee2fa08a9265  analysis_v15/H3_qwen8b_l24/train_h3.py
+f5873031e37b2f60291c86e05f3a3368  analysis_v15/H9_8b_2ep_bf16/make_h9_run.py
+c22687bdbc2ec13ea27a256f55f12a4d  out/v15/H9/smoke/run/train_h9_run.py
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 5188.92it/s]
+--- A_first_stop6: 종료 코드 3, 13.8분, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H9/smoke/work/A_first_stop6.log
+    T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540,
+    T2 백본 config: 몸통 Qwen3Model / layer_types 18개 / model_type qwen3 / hidden 32 / 원래 층 18 / 남긴 층 18 / Linear4bit 0 / LoRA 층 72 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (예 []) | 어텐션 sdpa | 임베딩 torch.float32 cpu | 기대 {'model_type': 'qwen3', 'hidden_size': 32, '
+    T5 train 2,699행: 사본당 383토큰 넘어 잘린 지문 0개 | 첫 토큰 151643 True | 풀링 마스크에 접두·패딩 없음, 두 번째 사본만 True | 지문 안 151643 0개 (0행, 기록만) -> True
+    H9 설정 {'stage1_epochs': 2, 'points': 16, 'quant': False, 'cap': None, 'lr1': 0.0002, 'lr2': 5e-05, 'head': 5, 'seeds': [42], 'folds': [0, 1, 2, 3, 4], 'pool': 'full', 'tag': 'v15h9', 'keep': 18, 'echo': True, 'frac': 1.0, 'test': 'folds', 'ep2': 2} -
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-
+    T5 Stage 1 데이터 64행: 잘린 지문 0개 (기록만) | 첫 토큰 151643 True | 지문 안 151643 0개 (기록만)
+    [probe] 고른 설정: P5 (가장 빠른 1.000 s/스텝의 5% 안 후보 ['P3', 'P5'] 중 P5 → P3 → P6 → P2 → P1 → P4 순서상 처음) | 마이크로 배치 8 x 누적 1, checkpointing False | 1.030 s/스텝 x 16스텝 = 예상 Stage 1 0.00시간 (stage1_frac 1.0이면 0.00시간) + Stage 2 5번 x 540스텝 0.77시간 + 예측 16,754행 0.20시간
+    [stage1] H9 epoch 1 배치 순서 해시 0918b11c8eb4
+    [stage1] T6 autocast None | GradScaler False | gradient checkpointing False | 첫 갱신 LoRA B grad norm 2.313e+01 (> 0; attention 2.313e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    [stage1-val] 1/16 (6%) | fold 0 검증 손실 2.9973 | BA 0.0537 | 0.7분 걸림 | 10.5분
+    H9 시간 예상 | cpu | Stage 1 1.785초/스텝 (이 실행 0->2) | 남은 Stage 1 14스텝 0.01h + Stage 2 1.59h + 곡선·T9 0.25h = 1.85h | 이 VM 남은 infh | 새 VM 0개(VM마다 준비 0.3h) | 앞 VM 합 25.00h + 이 VM 0.18h | GPU 합 예상 27.02h (예산 20.0h 넘음)
+    == H9 BUDGET WARN == GPU 합 예상 27.02h > 20.0h (기본값: epoch 1 체크포인트로 Stage 2, H9_STOP_AFTER_EP1=1) | 10.6분
+    [stage1-val] 2/16 (12%) | fold 0 검증 손실 3.0263 | BA 0.0519 | 0.6분 걸림 | 11.1분
+    [stage1-val] 3/16 (19%) | fold 0 검증 손실 3.0431 | BA 0.0500 | 0.6분 걸림 | 11.8분
+    [stage1-val] 4/16 (25%) | fold 0 검증 손실 3.0428 | BA 0.0519 | 0.6분 걸림 | 12.4분
+    [stage1-val] 5/16 (31%) | fold 0 검증 손실 3.0303 | BA 0.0556 | 0.6분 걸림 | 13.1분
+    [stage1-val] 6/16 (38%) | fold 0 검증 손실 3.0183 | BA 0.0574 | 0.6분 걸림 | 13.7분
+    [stage1] 시간 예산 도달, 6/16 스텝에서 중단
+    [stage1] 체크포인트 저장: 6/16 스텝 | 3.9분
+    == H9 STOP == Stage 1 체크포인트 저장 뒤 멈춤 (6/16스텝). 다음 VM에서 이어 합니다. | 13.7분
+PASS A H9 설정 줄 True 
+PASS A T2 Linear4bit 0, LoRA 72 
+PASS A T3 230,950행 
+PASS A 탐침 6후보, 5% 안 동률 P3·P5 → P5(checkpointing 끔) 
+PASS A epoch 1 배치 해시 줄 
+PASS A 시간 예상 줄 + 앞 VM 25h → BUDGET WARN 
+PASS A 스텝 6에서 STOP(종료 코드 3), 체크포인트 스텝 6·배치 해시·n_steps 16 (6, 16, '0918b11c8eb4')
+PASS A 곡선 점 = 스텝 6까지 [1..6] [1, 2, 3, 4, 5, 6]
+--- B_resume_ep2: 종료 코드 3, 10.7분, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H9/smoke/work/B_resume_ep2.log
+    T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540,
+    T2 백본 config: 몸통 Qwen3Model / layer_types 18개 / model_type qwen3 / hidden 32 / 원래 층 18 / 남긴 층 18 / Linear4bit 0 / LoRA 층 72 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (예 []) | 어텐션 sdpa | 임베딩 torch.float32 cpu | 기대 {'model_type': 'qwen3', 'hidden_size': 32, '
+    T5 train 2,699행: 사본당 383토큰 넘어 잘린 지문 0개 | 첫 토큰 151643 True | 풀링 마스크에 접두·패딩 없음, 두 번째 사본만 True | 지문 안 151643 0개 (0행, 기록만) -> True
+    H9 설정 {'stage1_epochs': 2, 'points': 16, 'quant': False, 'cap': None, 'lr1': 0.0002, 'lr2': 5e-05, 'head': 5, 'seeds': [42], 'folds': [0, 1, 2, 3, 4], 'pool': 'full', 'tag': 'v15h9', 'keep': 18, 'echo': True, 'frac': 1.0, 'test': 'folds', 'ep2': 2} -
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-
+    T5 Stage 1 데이터 64행: 잘린 지문 0개 (기록만) | 첫 토큰 151643 True | 지문 안 151643 0개 (기록만)
+    H9 GPU 바뀜: 탐침 GPU cpu의 고른 설정 최대 1.0GiB > 이 GPU 상한 10.0GiB -> checkpointing 켬 (마이크로 배치 8 x 누적 1 그대로)
+    [stage1] 체크포인트에서 이어 하기: 6/16 스텝 (epoch 0, 마이크로 배치 6부터), loss 3.251 | 이어 한 시각 2026-12-06 06:13:07
+    [stage1] H9 epoch 1 배치 순서 해시 0918b11c8eb4 (체크포인트 0918b11c8eb4)
+    [stage1] T6 autocast None | GradScaler False | gradient checkpointing True | 첫 갱신 LoRA B grad norm 1.133e+01 (> 0; attention 1.133e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    [stage1-val] 7/16 (44%) | fold 0 검증 손실 3.0069 | BA 0.0519 | 0.5분 걸림 | 1.1분
+    H9 시간 예상 | cpu | Stage 1 1.053초/스텝 (이 실행 6->8) | 남은 Stage 1 8스텝 0.00h + Stage 2 1.04h + 곡선·T9 0.25h = 1.29h | 이 VM 남은 infh | 새 VM 0개(VM마다 준비 0.3h) | 앞 VM 합 0.00h + 이 VM 0.02h | GPU 합 예상 1.31h (예산 20.0h 안)
+    [stage1-val] 8/16 (50%) | fold 0 검증 손실 2.9962 | BA 0.0519 | 0.7분 걸림 | 1.8분
+    H9 epoch 1 끝 | 스텝 8/16 | fold 0 검증 손실 2.9962 (H3m 50% 점 1.3625) | BA 0.0519 (H3m 50% 점 0.47407, R1 문턱 0.45407; H3m 끝 0.5630) | R1 걸림 | H9_STOP_AFTER_EP1 False | 저장 ntl_lora_v15h9_stage1_ep1.pt md5 8c518d92b0648f61e61b59738387b49d | 1.8분
+    == H9 DECISION R1 == epoch 1 끝 BA 0.0519 < 0.45407 (H3m 50% 점 0.47407 − 0.02). 학습은 계속(기본값: epoch 2 계속) | 1.8분
+    [stage1] H9 epoch 2 배치 순서 해시 27b8a51393cd
+    [stage1-val] 9/16 (56%) | fold 0 검증 손실 2.9927 | BA 0.0537 | 0.6분 걸림 | 2.5분
+    [stage1-val] 10/16 (62%) | fold 0 검증 손실 2.9934 | BA 0.0519 | 0.6분 걸림 | 3.1분
+    [stage1-val] 11/16 (69%) | fold 0 검증 손실 2.9933 | BA 0.0519 | 0.5분 걸림 | 3.7분
+    [stage1-val] 12/16 (75%) | fold 0 검증 손실 2.9926 | BA 0.0519 | 0.6분 걸림 | 4.3분
+    H9 epoch 2 중간 | 스텝 12/16 | fold 0 검증 손실 2.9926 (epoch 1 끝 2.9962) | BA 0.0519 (epoch 1 끝 0.0519) | R2 안 걸림 | 4.3분
+    [stage1-val] 13/16 (81%) | fold 0 검증 손실 2.9921 | BA 0.0481 | 0.6분 걸림 | 4.9분
+    [stage1-val] 14/16 (88%) | fold 0 검증 손실 2.9916 | BA 0.0481 | 0.5분 걸림 | 5.5분
+    [stage1-val] 15/16 (94%) | fold 0 검증 손실 2.9914 | BA 0.0481 | 0.6분 걸림 | 6.1분
+    [stage1-val] 16/16 (100%) | fold 0 검증 손실 2.9914 | BA 0.0481 | 0.4분 걸림 | 6.6분
+    [stage1] 완료: 16스텝, 비정상 손실로 건너뜀 0회, 9.9분
+    T4 Stage 1 스텝 16/16 (식 ⌈⌈64/8⌉/1⌉ = 16, ⌈64/8⌉ = 8) | warmup 1 | 비정상 손실로 건너뜀 0/16 (0.0000%, 기준 < 1%) | 예산 미완료 없음 | GPU 최대 NoneGiB -> True
+    H9 Stage 2가 쓸 Stage 1 가중치: ep2 (끝까지(R1·R2 안 걸림)) | h9_stage1_choice.json
+    H9 seed 42 fold 0 시작: 남은 inf분 >= 필요 30.0분 | 6.6분
+    T4 stage2-fold0-s42: 행 64 | 스텝 16/16 (식 16) | warmup 1 | 건너뜀 0 | 1.34분, 2.8314초/스텝 | GPU 최대 NoneGiB -> True
+    stage2-fold0-s42: fold 0 단독 BA 0.0444 (epoch 2) | 예측 0.56분 | 조각 ntl_lora_v15h9_oof_fold0_s42.npz | 8.5분
+    H9 seed 42 fold 1 시작: 남은 inf분 >= 필요 30.0분 | 8.5분
+    T4 stage2-fold1-s42: 행 64 | 스텝 16/16 (식 16) | warmup 1 | 건너뜀 0 | 1.41분, 2.9566초/스텝 | GPU 최대 NoneGiB -> True
+    stage2-fold1-s42: fold 1 단독 BA 0.0426 (epoch 2) | 예측 0.68분 | 조각 ntl_lora_v15h9_oof_fold1_s42.npz | 10.6분
+    == H9 STOP == seed 42 fold 2 시작 전: NTL_STOP_AT까지 inf분 < 필요 30.0분. 끝난 fold [0, 1]. 다음 VM에서 이어 합니다. | 10.6분
+PASS B 체크포인트에서 이어 하기 6/16, 배치 해시 같음 
+PASS B GPU 바뀜 → checkpointing 켬, T6 checkpointing True 
+PASS B epoch 1 끝 줄(스텝 8), epoch 1 가중치 저장 
+PASS B R1 결정 줄이 나와도 학습 계속(epoch 2 중간 12, 끝 16) (R1 줄 True, R2 줄 False)
+PASS B 곡선 16점 = 1..16 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+PASS B T4 16/16 (2 epoch 식) 
+PASS B choice ep2, Stage 1 가중치 ≠ epoch 1 가중치 {'use': 'ep2', 'why': '끝까지(R1·R2 안 걸림)', 'step': 16, 'val_loss': None, 'val_ba': None, 'time': '2026-12-06 06:19:07'}
+PASS B fold 0·1 뒤 fold 2 앞에서 STOP(종료 코드 3) 
+PASS B warmup = max(1, ⌊16/20⌋) = 1, 2 epoch 

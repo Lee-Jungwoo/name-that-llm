@@ -298,9 +298,11 @@ def h9_fp16_check(model, tok, device, seed):
     per = {}
     for k in CFG["lora_fold_subset"]:
         _, b = cv_folds[k]
+        nb = len(b) if device.type == "cuda" else int(os.environ.get("H9_CPU_FP16_ROWS", len(b)))  # CPU 점검 전용: fp16 CPU가 느려 앞 행만
+        b = b[:nb]
         load_lora(model, WORK_DIR / fold_file(k, seed))
         lg = predict_logits(model, tok, device, train.text.values[b], tag=f"fp16_fold{k}")
-        ref = np.load(WORK_DIR / piece_file(k, seed))["oof"]
+        ref = np.load(WORK_DIR / piece_file(k, seed))["oof"][:nb]
         oof16[b] = lg
         per[k] = dict(agree=float((lg.argmax(1) == ref.argmax(1)).mean()), max_abs=float(np.abs(lg - ref).max()),
                       ba_bf16=balanced_accuracy_score(y[b], ref.argmax(1)), ba_fp16=balanced_accuracy_score(y[b], lg.argmax(1)),
