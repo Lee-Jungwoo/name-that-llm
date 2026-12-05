@@ -2,7 +2,8 @@
 
 비교: (구성 + X 슬롯[점수]) − 구성. 구성 = v15(G3) 또는 8B 더하기(G4, B3k 정의의 X 슬롯). 두 경로 모두 서버에서 커널 함수 원문으로 계산합니다(r8lib).
 bootstrap은 tools/eval/proxy_boot.py의 paired_group_boot만 씁니다. T(전체 OOF)는 tools/eval/ntl_eval.py의 XSlot과 h22lib.nested_T가 돌려주는 값입니다.
-- 주 값(미리 적은 해석 ②): R7 표본 B, v15 구성, clean 점수, clean 표로 고른 전체 OOF T, 모든 행. P ≥ 0.90 "X 슬롯 test 전이 있음" / ≤ 0.60 "안 넘어감(추정)" / 그 사이 "못 가림".
+- 주 값(미리 적은 해석 ②, 설계 6.3 · S1 msg_61c016f160a7): **점수가 더한 몫 = (v15 + X[clean]) − (v15 + X[점수 0])**, R7 표본 B, clean 표로 고른 전체 OOF T, 모든 행.
+  P ≥ 0.90 "X 슬롯 test 전이 있음" / ≤ 0.60 "안 넘어감(추정)" / 그 사이 "못 가림". 원 ②((v15 + X[clean]) − v15)와 점수 0 대조, 8B 더하기 구성의 같은 몫은 보고만 합니다.
 - 대조(설계 6.4, 결과 전에 더함): 점수를 모두 0으로 둔 X 슬롯(c = 0, 두 후보 라벨의 차이를 (1 − β)배로 줄이기만 함). (구성 + X[0]) − 구성과
   (구성 + X[clean]) − (구성 + X[0])를 같은 bootstrap으로 함께 냅니다. 뒤의 것이 "교차 인코더 점수가 더한 몫"입니다.
 - R7 표본이 없으면 H41 2,700행(B3k 커널의 묶음·G3)으로 읽습니다.
@@ -193,17 +194,17 @@ if main is None or not okall:
     line = f"판정 입력: 없음 (재현 점검 {'실패' if not okall else '통과'}, 주 표본 {main}). 위 FAIL 줄을 보세요."
     reading = "없음"
 else:
-    r = summary["cmp"][main]["clean · clean 전체 OOF T [모든 행]"]
-    rb = summary["cmp"][main]["clean · B3k 상수 T [모든 행]"]
-    rz = summary["cmp"][main]["대조: 점수 0 [모든 행]"]
-    rd = summary["cmp"][main]["clean · clean 전체 OOF T − 점수 0 [모든 행]"]
-    reading = "X 슬롯 test 전이 있음" if r["p_pos"] >= 0.90 else "X 슬롯 OOF 이득이 test로 안 넘어감(추정)" if r["p_pos"] <= 0.60 else "못 가림"
+    C = summary["cmp"][main]
+    rd, ro, rz = C["clean · clean 전체 OOF T − 점수 0 [모든 행]"], C["clean · clean 전체 OOF T [모든 행]"], C["대조: 점수 0 [모든 행]"]
+    rdb, rdn = C["clean · B3k 상수 T − 점수 0 [모든 행]"], C.get("clean · clean 전체 OOF T − 점수 0 [겹친 행 뺌]")
+    reading = "X 슬롯 test 전이 있음" if rd["p_pos"] >= 0.90 else "X 슬롯 OOF 이득이 test로 안 넘어감(추정)" if rd["p_pos"] <= 0.60 else "못 가림"
     note = "" if main == "B·v15" else " (표본이 H41 2,700행: R7 표본 B 없음)"
-    line = (f"판정 입력: ② (v15 + X 슬롯[clean]) − v15, 표본 {main}{note} {r['n']:,}행 ΔBA {r['delta']:+.4f} [{r['lo']:+.4f}, {r['hi']:+.4f}] P(Δ > 0) {r['p_pos']:.3f} "
-            f"고침 {r['fix']} / 망침 {r['broke']} f {r['f']:.4f} | X 슬롯 {ROWS[main]['nx']}개, 순서쌍 {ROWS[main]['npairs']}개 | T {T_CLEAN} → 미리 적은 해석 \"{reading}\" | "
-            f"민감도(B3k 상수 T) {rb['delta']:+.4f} [{rb['lo']:+.4f}, {rb['hi']:+.4f}] P {rb['p_pos']:.3f} | "
-            f"대조(점수 0) − v15 {rz['delta']:+.4f} [{rz['lo']:+.4f}, {rz['hi']:+.4f}] P {rz['p_pos']:.3f} 고침 {rz['fix']} / 망침 {rz['broke']} | "
-            f"점수가 더한 몫 (X[clean]) − (X[점수 0]) {rd['delta']:+.4f} [{rd['lo']:+.4f}, {rd['hi']:+.4f}] P {rd['p_pos']:.3f} 고침 {rd['fix']} / 망침 {rd['broke']}")
+    sh = lambda r: f"{r['delta']:+.4f} [{r['lo']:+.4f}, {r['hi']:+.4f}] P {r['p_pos']:.3f} 고침 {r['fix']} / 망침 {r['broke']}"
+    b3 = summary["cmp"].get(main.replace("v15", "b3"), {}).get("clean · clean 전체 OOF T − 점수 0 [모든 행]")
+    line = (f"판정 입력: ② 점수가 더한 몫 (v15 + X[clean]) − (v15 + X[점수 0]), 표본 {main}{note} {rd['n']:,}행 ΔBA {rd['delta']:+.4f} [{rd['lo']:+.4f}, {rd['hi']:+.4f}] "
+            f"P(Δ > 0) {rd['p_pos']:.3f} 고침 {rd['fix']} / 망침 {rd['broke']} f {rd['f']:.4f} | X 슬롯 {ROWS[main]['nx']}개, 순서쌍 {ROWS[main]['npairs']}개 | T {T_CLEAN} "
+            f"→ 미리 적은 해석 \"{reading}\" | 보고만: 겹친 행 뺌 {sh(rdn) if rdn else '없음'} | B3k 상수 T {sh(rdb)} | 원 ② (v15 + X[clean]) − v15 {sh(ro)} | "
+            f"대조 (v15 + X[점수 0]) − v15 {sh(rz)} | 8B 더하기 구성의 같은 몫 {sh(b3) if b3 else '없음'}")
 print(line)
 summary["verdict_input"] = dict(main=main, reading=reading, line=line, checks_ok=bool(okall))
 with open(OUT / "r8_proxy_eval.json", "w", encoding="utf-8") as f:
