@@ -357,7 +357,7 @@ check("C2 어댑터가 없으면 실패 표시로 멈춤 (학습하지 않음, �
       and not (wc2 / "submission.parquet").exists() and not list(wc2.glob("*.pt")))
 wc3 = WORK / "run_C3"
 reset(wc3)
-G["find_optional"] = lambda n_: None if n_ == CONF["oof_file"] else real_find(n_)
+G["find_optional"] = lambda n_: None if n_ == ONE["h3k_oof_file"] else real_find(n_)
 txt, err = run_cells("C3 PC OOF가 없음", G, TAIL, wc3)
 check("C3 PC OOF 파일이 없으면 실패 표시로 멈춤 (제출 파일 없음)", isinstance(err, AssertionError) and "== H3K FAIL == (lora 자리) AssertionError" in txt
       and "가 입력에 없습니다" in txt and not (wc3 / "submission.parquet").exists())
