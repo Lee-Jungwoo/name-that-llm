@@ -188,3 +188,31 @@ H3m의 실행 CFG(`out/v15/H3/h3_gpu_main.log`의 CFG 줄)와 H6c CFG를 비교�
   - VM 2가 L4이면 L4 속도(추정 A100의 1/2.5~1/3)로 남은 몫이 늘어도 약 8시간 안입니다(추정).
 - 배치 순서 해시: seed 42 epoch 0, 4 x 2, 230,950행 → 8b9c46e8121a. 이어 하는 VM도 이 값이어야 합니다.
 - T6: bf16 autocast, GradScaler 없음, checkpointing False(고른 설정과 같음), 첫 갱신 LoRA B grad norm 6.018e-01 → True
+
+## 10. 결과 뒤 바꿈: H8b (S1 msg_6a47aa903c86, 2026-12-06 07:4x)
+
+- **H8 결과:** VM 1 A100, lr 2e-4, Stage 1 25% 점 BA 0.2667 < 0.4237에서 곡선 멈춤(`result.md`).
+- **S1 결정:** 기본값(끝냄) 대신 **H8b**로 처음부터 다시 합니다.
+- **근거:** warmup 정점(2e-4) 직후 손실이 튀었습니다. 공개 레시피 표(`analysis_v14/H48_recipe/p00.md` 8행)는 Stage 1 lr 1e-4, warmup 10%입니다.
+
+H8b에서 바꾸는 것(`make_h8b_run.py`가 `train_h8_run.py`(md5 f2a4da41…)에서 `train_h8b_run.py`(md5 76c7cdf2…)를 만듦):
+
+| 항목 | H8 | H8b |
+|---|---|---|
+| Stage 1 lr | 2e-4 | **1e-4** |
+| Stage 1 warmup | 5% (1,443스텝) | **10%** (2,886스텝) |
+| Stage 2 lr·warmup | 5e-5, 5% | 그대로 |
+| 이름·경로 | tag v15h8, `out/v15/H8/` | tag **v15h8b**, `out/v15/H8b/`, `h8b_gpu_main.json` |
+
+- **그대로인 것:**
+  - 데이터·순서(배치 순서 해시 8b9c46e8121a 기대)
+  - 탐침 규칙(처음부터라 다시 탐침, A100이면 P5 4 x 2 checkpointing 끔 예상)
+  - 곡선 멈춤 기준(25% < 0.4237, 50% < 0.4441)
+  - 예산 규칙과 fp16 점검
+  - 표시 줄 `== H8 ... ==`
+- **이번에도 곡선 멈춤이 걸리면 끝냅니다**(기본값).
+- **도구:** `colab_h8b/`(colab/ 복사, 경로·tag만 바꿈). 세션 이름 `ntl-v15h8`는 그대로 써서 살아 있는 VM 1(남은 약 150분)에서 바로 시작합니다.
+- **GPU 합:** H8 약 1.2시간 + H8b. 20시간 한도 안입니다.
+- **CPU 점검:** H8 smoke(통과)와 경로가 같습니다. H8b 치환은 상수 세 개와 이름뿐이고 Stage 1 warmup 식만 바뀝니다. 그래서 따로 smoke를 돌리지 않았습니다.
+  - 재생성 일치(make_h6c → make_h8 → make_h8b, cmp 같음)와 warmup 식 값(Stage 1 2,886, Stage 2 27)만 확인했습니다.
+- **H8 lr 2e-4 체크포인트:** S1 지시로 지웁니다.
