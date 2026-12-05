@@ -1,0 +1,15 @@
+{
+  "title": "v15-H3k 대리 저장 로짓 비공개 데이터셋 올리기 (우리 커널 R7·B3k·H41 출력 npz 하나, 약 4MB, 가중치 없음, 약 2분)",
+  "requester_name": "v15-H3k",
+  "requester_dispatch": "ctx_9f6d80ddf5be",
+  "kind": "cpu",
+  "job_id": "v15_h3k_upload_proxy_ds",
+  "cmd": "bash analysis_v15/H3k_kernel/upload_proxy_ds.sh",
+  "log": "analysis_v15/H3k_kernel/logs/upload_proxy_ds.log",
+  "outputs": ["out/v15/H3k/kds_proxy_files.txt"],
+  "done_marker": "### H3k 대리 데이터셋 올림",
+  "fail_marker": "== H3K DS 실패 ==",
+  "est_mem_gb": 1,
+  "est_cores": 1,
+  "timeout_h": 1.0
+}

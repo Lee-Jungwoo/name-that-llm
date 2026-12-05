@@ -1,0 +1,25 @@
+{
+ "mode": "fp16",
+ "seeds": [
+  [
+   42,
+   "ntl_lora_v15h3_fold{k}_s42.pt"
+  ]
+ ],
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "oof_file": "ntl_lora_v15h3m_s42_oof.npz",
+ "cand": "H3m=out/v15/H3/oof.npz:oof",
+ "proxy_set": "B",
+ "commit_stop_h": 2.6,
+ "expect": {
+  "blend": 0.646092,
+  "gate": 0.649796,
+  "sk": 0.649796
+ }
+}
