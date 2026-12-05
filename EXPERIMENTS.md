@@ -6413,3 +6413,18 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 두 시드 평균 표의 OOF 값은 단독 값의 평균과 다릅니다(clean avg2 +0.0078, 단독 평균 +0.0065). 평균 표가 "채택 후보" 줄을 찍은 것은 높은 시드 하나의 몫이 큽니다(추정).
 
 파일: 설계 [design.md](analysis_v15/R11_xenc_clean_s142/design.md), 결과 [result.md](analysis_v15/R11_xenc_clean_s142/result.md), 코드 `colab/`·`r8lib.py`·`r11_proxy_eval.py`·`run_eval.sh`·`check_recv.py`·`smoke_cpu.py`, 로그 `analysis_v15/R11_xenc_clean_s142/logs/`, 가중치 `out/v15/R11/weights/xenc_clean_seed142.pt`, 점수 표 `out/v15/R11/clean/xenc_scores_clean_s142.parquet`·`out/v15/R11/clean/r8_pxs_{h41,r7}.parquet`·`out/v15/R11/s_avg2/xenc_scores_clean_avg2.parquet`.
+
+## 실험 15-H5. 교차 인코더 학습 짝에 새 공개 행 짝 더하기 (CPU 짝 세기에서 멈춤, 띄우지 않음, GPU 0시간, 제출 없음)
+
+- 가설: H22 교차 인코더(X 슬롯) 학습 짝(R8 clean 22,445)에 `out/v15/H4/h4_new_rows.parquet`(38,193행)에서 같은 네 쌍(gem, glm, fg53, fgfl)의 짝을 더하면 대리 몫이 커진다. 과제 규칙: 새 짝이 R8 clean 짝의 10%(약 2,245) 미만이면 GPU를 쓰지 않는다.
+- 짝 세기(`s2_ref.py` 4장 규칙: 같은 프롬프트 키에 a·b 텍스트 각 1개, 'row:' 키 제외, glm-5.3 low·train 누수·기존 짝 파일 텍스트·키 겹침 제외): **gem 142, glm 627, fg53 6, fgfl 2, 합 777 = 3.5%**. 모든 조합으로 느슨하게 세도 2,081(9.3%).
+- gem 규칙 짝 3,262개 중 2,891개는 텍스트가 이미 H22 짝 파일에 있습니다. fable 쪽 두 쌍은 두 라벨이 다 있는 키가 9개뿐입니다.
+- mde.py `--f 0.022 --expect 0.0015`: OOF 최소 가릴 이득 +0.0071, 기대 +0.0015가 참일 때 OOF 유의 확률 0.13 → "OOF로 못 가림".
+- 판정 제안: **띄우지 않음.** 판정은 S1.
+
+### 배운 것
+
+- 새 공개 행(H4)의 gem 짝은 대부분 H4 겹침 점검 밖이던 H22 짝 파일과 같은 텍스트입니다. 새 출처 데이터를 짝 학습에 쓰기 전에는 짝 파일과의 겹침도 세야 합니다.
+- 같은 네 쌍의 짝을 늘리려면 glm-5.3·flash·fable를 같은 프롬프트로 새로 모아야 합니다(추정).
+
+파일: 결과 [result.md](analysis_v15/H5_xenc_newpairs/result.md), 코드 `analysis_v15/H5_xenc_newpairs/count_newpairs.py`, 로그 `analysis_v15/H5_xenc_newpairs/logs/count_newpairs.log`·`mde.log`.
