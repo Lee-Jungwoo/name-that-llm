@@ -1,0 +1,15 @@
+{
+  "title": "v15-R12 실행 사본 CPU 점검 (작은 무작위 DeBERTa: clean_s242 실행 사본 + R4 s242 사본 + 추론만 실행, 1코어, 약 6분)",
+  "requester_name": "재는 일 v15-R12",
+  "requester_dispatch": "ctx_604e64972c53",
+  "kind": "cpu",
+  "job_id": "v15_r12_smoke_cpu",
+  "cmd": "bash analysis_v15/R12_xenc_clean_s242/run_smoke.sh",
+  "log": "analysis_v15/R12_xenc_clean_s242/logs/smoke_cpu.log",
+  "outputs": ["out/v15/R12/smoke/work_clean/xenc_scores_clean_s242.parquet", "out/v15/R12/smoke/work_clean/r8_pxs_again.parquet"],
+  "done_marker": "### R12 CPU 점검 끝",
+  "fail_marker": "### R12 CPU 점검 실패",
+  "est_mem_gb": 2,
+  "est_cores": 1,
+  "timeout_h": 0.5
+}
