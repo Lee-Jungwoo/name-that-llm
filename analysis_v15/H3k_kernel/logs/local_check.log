@@ -1,12 +1,12 @@
 PASS L1 ntl_eval 기준 재현 블렌드 0.6342 게이트 뒤 0.6420 SK 0.6446
-ntl_eval 교체 lora ← H3m (out/v15/H3/oof.npz:oof): 단독 BA 0.6164 (온도 1) | 블렌드 0.646092 게이트 뒤 0.649796 SK 0.649796 | 4초
-커널 셀 출력(일부): ['n-gram 온도: 0.2', 'LoRA 온도: 1', 'DeBERTa 온도: 1', '고정한 가중치: ng=0.2, lora=0.6, deb=0.2', 'OOF BA: 블렌드 0.6461 -> 게이트 0.6498 | OOF에서 바뀐 지문 176개, 테스트에서 바뀐 지문 0개 / 3개']
-PASS 커널 설정 = h3k_config.json 방식 fp16 | 시드 [[42, 'ntl_lora_v15h3_fold{k}_s42.pt']] | fold [0, 1, 2, 3, 4] | 가중치 {'ng': 0.2, 'lora': 0.6, 'deb': 0.2} | 표본 B
+ntl_eval 교체 lora ← H3m2 (out/v15/H3/s1042/oof_mean2.npz:oof): 단독 BA 0.6172 (온도 1) | 블렌드 0.644243 게이트 뒤 0.647947 SK 0.648688 | 4초
+커널 셀 출력(일부): ['n-gram 온도: 0.2', 'LoRA 온도: 1', 'DeBERTa 온도: 1', '고정한 가중치: ng=0.2, lora=0.6, deb=0.2', 'OOF BA: 블렌드 0.6442 -> 게이트 0.6479 | OOF에서 바뀐 지문 175개, 테스트에서 바뀐 지문 0개 / 3개']
+PASS 커널 설정 = h3k_config.json 방식 fp16 | 시드 [[42, 'ntl_lora_v15h3_fold{k}_s42.pt'], [1042, 'ntl_lora_v15h3_fold{k}_s1042.pt']] | fold [0, 1, 2, 3, 4] | 가중치 {'ng': 0.2, 'lora': 0.6, 'deb': 0.2} | 표본 B
 PASS 커널 분기 온도 = ntl_eval (0.2, 1, 1)
-PASS L2 커널 경로 OOF SK = ntl_eval 교체 lora SK (±0.0005) 커널 0.649796 / ntl_eval 0.649796 / 차이 +0.000000 | SK 1순위 다른 지문 0개
-PASS L2 단계별 (블렌드, 게이트 뒤) ±0.0005 blend 0.646092 (+0.000000) gate 0.649796 (+0.000000)
-PASS L2 h3k_config.json expect = ntl_eval 값 (소수 6자리) {'blend': 0.646092, 'gate': 0.649796, 'sk': 0.649796}
-PASS L2 서버 재평가 로그 값(replace.log: 0.6461 / 0.6498 / 0.6498)과 같음 
+PASS L2 커널 경로 OOF SK = ntl_eval 교체 lora SK (±0.0005) 커널 0.648688 / ntl_eval 0.648688 / 차이 +0.000000 | SK 1순위 다른 지문 0개
+PASS L2 단계별 (블렌드, 게이트 뒤) ±0.0005 blend 0.644243 (+0.000000) gate 0.647947 (+0.000000)
+PASS L2 h3k_config.json expect = ntl_eval 값 (소수 6자리) {'blend': 0.644243, 'gate': 0.647947, 'sk': 0.648688}
+두 시드 평균 교체: SK 0.6487 − 기준 0.6446 = Δ +0.0041 [-0.0089, +0.0160] P 0.771 (PC 판정 기록 +0.0045 [−0.0085, +0.0163] P 0.789, S1 알림 서버 +0.0041)
 PASS L2 게이트 뒤 log 확률 최대 차이 < 1e-9 (같은 dtype) 3.55e-15 | 게이트 뒤 1순위 다른 지문 0개
 PASS h3k_gate_path = 게이트 셀의 test 게이트 뒤 값 최대 차이 0.00e+00
 PASS h3k_final_path = 중심화·Sinkhorn 셀의 test 1순위 (3행) 

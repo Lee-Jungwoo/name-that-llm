@@ -1,4 +1,4 @@
-저장: analysis_v15/H3k_kernel/kernel/ntl-v15-h3k.ipynb 7865325271fd5f1628951f1962100675 | 설정 {"mode": "fp16", "seeds": [[42, "ntl_lora_v15h3_fold{k}_s42.pt"]], "folds": [0, 1, 2, 3, 4], "oof_file": "ntl_lora_v15h3m_s42_oof.npz", "cand": "H3m=out/v15/H3/oof.npz:oof", "proxy_set": "B", "commit_stop_h": 2.6, "expect": {"blend": 0.646092, "gate": 0.649796, "sk": 0.649796}}
+저장: analysis_v15/H3k_kernel/kernel/ntl-v15-h3k.ipynb 53f1a0a967b0f459935b6a1204aa7d9d | 설정 {"mode": "fp16", "seeds": [[42, "ntl_lora_v15h3_fold{k}_s42.pt"], [1042, "ntl_lora_v15h3_fold{k}_s1042.pt"]], "folds": [0, 1, 2, 3, 4], "oof_file": "ntl_lora_v15h3m_mean2_oof.npz", "cand": "H3m2=out/v15/H3/s1042/oof_mean2.npz:oof", "proxy_set": "B", "commit_stop_h": 4.0, "expect": {"blend": 0.644243, "gate": 0.647947, "sk": 0.648688}, "commit_cap_h": 4.0}
 v15 커널 노트북 md5 (바꾸지 않음): 919346cc6064e2c2268305978a2468b1 | B3k 노트북 md5 (바꾸지 않음): bc20f21230572c3ea04e8cfdcd52404d | train_h3.py md5 a5b905e57baf7d6596deee2fa08a9265
 메타데이터: analysis_v15/H3k_kernel/kernel/kernel-metadata.json
 {
@@ -51,16 +51,16 @@ v15 커널 메타데이터 대비 바뀐 키: ['code_file', 'dataset_sources', '
 +    h3k_n_lora=72,
 +    h3k_n_linear4bit=126,
 +    h3k_mode='fp16',          # 추론 방식 (design.md 3장 규칙으로 고름): fp16 / nf4-fp16 / nf4-bf16
-+    h3k_seeds=[[42, 'ntl_lora_v15h3_fold{k}_s42.pt']],  # [Stage 2 시드, fold 어댑터 파일 이름]
++    h3k_seeds=[[42, 'ntl_lora_v15h3_fold{k}_s42.pt'], [1042, 'ntl_lora_v15h3_fold{k}_s1042.pt']],  # [Stage 2 시드, fold 어댑터 파일 이름]
 +    h3k_folds=[0, 1, 2, 3, 4],  # 시드마다 쓰는 fold (시간 규칙으로 줄일 때만 바뀜)
-+    h3k_oof_file='ntl_lora_v15h3m_s42_oof.npz',  # PC가 저장한 OOF 로짓 (온도·게이트·OOF 점검에 씀. 커널에서 다시 계산하지 않음)
++    h3k_oof_file='ntl_lora_v15h3m_mean2_oof.npz',  # PC가 저장한 OOF 로짓 (온도·게이트·OOF 점검에 씀. 커널에서 다시 계산하지 않음)
 +    h3k_piece="ntl_lora_v15h3_oof_fold{k}_s{seed}.npz",  # 시드별 fold 조각 (커밋 실행의 검증 행 다시 계산과 비교)
 +    h3k_stop_h=8.0,              # fold 모델 시작 전 '경과 + fold 모델 평균 시간'이 이 값을 넘으면 남은 fold 모델을 건너뜀 (첫 모델은 항상 돌림)
-+    h3k_commit_stop_h=2.6,       # 커밋 실행에서만: 넘길 것 같으면 남은 대리 계산과 검증 행 다시 계산을 끔 (Kaggle GPU 사용량 묶기)
++    h3k_commit_stop_h=4.0,       # 커밋 실행에서만: 넘길 것 같으면 남은 대리 계산과 검증 행 다시 계산을 끔 (Kaggle GPU 사용량 묶기)
 +    h3k_proxy_set='B',           # 대리 표본: B = H41 2,700행 + R7 새 행 전부, B1 = H41 + 새 행 단 1, H41 = H41 2,700행
 +    h3k_px_saved="h3k_proxy_saved.npz",  # 대리 행의 v15 분기 저장 로짓 (우리 커널 R7·B3k 출력)
 +    h3k_recheck=True,            # 커밋 실행에서만: fold k 모델로 fold k 검증 행을 다시 계산해 PC OOF와 비교 (기록만)
-+    h3k_expect={'blend': 0.646092, 'gate': 0.649796, 'sk': 0.649796},  # 서버 OOF 기대값 (ntl_eval.py 교체 lora, local_check.py)
++    h3k_expect={'blend': 0.644243, 'gate': 0.647947, 'sk': 0.648688},  # 서버 OOF 기대값 (ntl_eval.py 교체 lora, local_check.py)
 @@ -87,0 +109,13 @@
 +
 +# v15-H3k: 기록. marks = 노트북 시작부터 구간 끝까지의 초. h3k_report.json으로 저장
