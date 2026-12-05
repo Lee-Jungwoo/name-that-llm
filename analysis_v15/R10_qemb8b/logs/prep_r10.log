@@ -1,0 +1,36 @@
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 231,036개 지문
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+Stage 1: 출처의 프롬프트 id가 train prompt_id와 같은 풀 행 16개를 뺍니다.
+Stage 1 행 가중치(라벨 균형): 최소 1.000 / 최대 1.001 / 평균 1.000 | 라벨별 가중치 합 2,499.1 ~ 2,499.1
+Stage 1 데이터 (sample): 44,984행 | 라벨별 최소 2,496 / 최대 2,500 | gpt-5.5 2,500, gpt-5.6-luna 2,496, gpt-5.6-sol 2,500, gpt-5.6-terra 2,496, gpt-6-astra 2,500, gemini-3.1-pro-preview 2,500, gemini-3.6-flash 2,500, gemini-3.7-flash 2,500, gemini-3.8-flash 2,499, claude-fable-5 2,497, claude-opus-4-6 2,500, claude-opus-4-8 2,500, claude-opus-5 2,500, claude-sonnet-5 2,496, qwen3.8-max 2,500, glm-5.3 2,500, glm-5.3-flash 2,500, kimi-k3 2,500
+Stage 1 표본 44,984행 | v12-H6 K1 stage1_rows.npz(44,984행)와 지문 md5·라벨이 같은가: True
+pad 토큰: base <|endoftext|> 151643 | emb <|endoftext|> 151643 | eos: base 151643 | emb 151645
+stage1: 44,984행 | 토큰 id가 같은 행 44,984 | 풀링 시작 같음 True | 해시 base b9f8cf0d7a68b02d7e2cb07614050161 / emb b9f8cf0d7a68b02d7e2cb07614050161 | echo 뒤 토큰 수 합 13,049,288, 최대 769, 가장 큰 id 150645
+train: 2,699행 | 토큰 id가 같은 행 2,699 | 풀링 시작 같음 True | 해시 base df92b14a6e207be4daa24beccca1eb2f / emb df92b14a6e207be4daa24beccca1eb2f | echo 뒤 토큰 수 합 795,129, 최대 763, 가장 큰 id 147604
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v15/R10_qemb8b/r10_expect.json {"made": "2026-12-05 13:04:23", "pool_md5": "10d1c13b5a9f9a8c3c2cf64a1d4508b8", "n_rows": 44984, "rows_md5": "2641cee4a21dfb5094a5f24c784e6b87", "label_min": 2496, "label_max": 2500, "pad_token_id": {"base": 151643, "emb": 151643}, "tok_hash_stage1": "b9f8cf0d7a68b02d7e2cb07614050161", "max_len_echo_stage1": 769, "n_tokens_echo_stage1": 13049288, "tok_hash_train": "df92b14a6e207be4daa24beccca1eb2f", "max_len_echo_train": 763, "n_tokens_echo_train": 795129, "fold0_hash_this_server": "5a192ea77327", "machine": "aarch64"}
+### R10 PREP 끝 | 1.1분
+	Command being timed: "out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v15/R10_qemb8b/prep_r10.py"
+	User time (seconds): 66.55
+	System time (seconds): 2.09
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:08.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1753636
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 567559
+	Voluntary context switches: 28
+	Involuntary context switches: 1062
+	Swaps: 0
+	File system inputs: 11952
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

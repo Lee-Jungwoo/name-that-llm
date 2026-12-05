@@ -1,0 +1,15 @@
+{
+  "title": "v15-R10 실행 사본 CPU 점검 (작은 가짜 Qwen3 + 실제 토크나이저, 1코어, 약 12분)",
+  "requester_name": "실험 v15-R10",
+  "requester_dispatch": "ctx_1b6cecf75e58",
+  "kind": "cpu",
+  "job_id": "v15_r10_smoke_cpu",
+  "cmd": "bash analysis_v15/R10_qemb8b/run_smoke.sh",
+  "log": "analysis_v15/R10_qemb8b/logs/smoke_cpu.log",
+  "outputs": ["out/v15/R10/smoke/work/run/ntl_lora_v15r10_qemb8b_oof_fold0.npz"],
+  "done_marker": "### R10 SMOKE 끝",
+  "fail_marker": "### R10 SMOKE 실패",
+  "est_mem_gb": 2.5,
+  "est_cores": 1,
+  "timeout_h": 0.6
+}
