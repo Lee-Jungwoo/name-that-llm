@@ -1,0 +1,36 @@
+### 2026-12-05 21:08:06 R11 평가 h3m 시작 (80ee22f)
+3606383a20e9e607f51993439bd883c0  tools/eval/ntl_eval.py
+0947ec79b67ec2b56c35ce7cef529406  tools/eval/proxy_boot.py
+c9a58e61ed3534a285129e9fe6914873  analysis_v14/H22_pair_xenc/h22lib.py
+03571ea0c7d8d13b24b0178c1d4ec746  analysis_v15/R4_xenc_seed3/avg3.py
+02b96aa937877dfb271b000ffeb4a776  analysis_v15/R11_xenc_clean_s142/r8lib.py
+02b96aa937877dfb271b000ffeb4a776  analysis_v15/R8_xenc_clean/r8lib.py
+9bc5470b395419b2960265291d698758  out/v15/R11/clean/xenc_scores_clean_s142.parquet
+f8e9012c8c858db195adab4c7196ad61  out/v15/R8/clean/xenc_scores_clean.parquet
+36ac3970df8262bdaf67af427e815c95  out/v14/H22/s142/xenc_scores_s142.parquet
+99279c037698ce0c39326bcaf2186294  out/v14/H22/s_avg/xenc_scores_avg.parquet
+e39e490fb23003f211fb0d1db4218b66  out/v15/H3/oof.npz
+8f71a02d0cc8dfc487566549f6bc7610  out/v15/R11/s_avg2/xenc_scores_clean_avg2.parquet
+--- h3m_clean_avg2
+  [X 슬롯 'clean_avg2' (out/v15/R11/s_avg2/xenc_scores_clean_avg2.parquet:s), 없는 짝 규칙 avail] 재분배한 슬롯 321 / X 392 (gem 164, glm 99, fg53 21, fgfl 37) | 필요한 순서쌍 580개 중 표에 있는 것 424개 | 짝 상대 일부만 있는 슬롯 47, 하나도 없는 슬롯 71  ※ 표에 없는 짝이 있어 근사입니다(정확한 값은 교차 인코더 순전파 필요)
+    T_(p,k) nested: gem [1, 1.5, 1.5, 1, 1.5], glm [2, 3, 8, 2, 5], fg53 [8, 3, 8, 8, 8], fgfl [3, 3, 3, 2, 5]
+    게이트 + Sinkhorn(SK) 0.6542 (기준 0.6446) Δ +0.0096 [-0.0042, +0.0231] P(Δ>0) 0.923 | Δ>0 fold 3/5
+    SK 예측이 다른 지문 429개 | 고침 156 / 망침 130 | f 0.1060 | OOF 차이의 SD 0.0063 (가릴 수 있는 최소 이득 +0.0156) | LB 차이의 예상 SD 0.0081 (Public 1600행 추정, 채택 띠 ≥ +0.0163)
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: 교체 lora ← H3m + X 슬롯 clean_avg2
+  SK Δ +0.0096 [-0.0042, +0.0231] P(Δ>0) 0.923 | 고침 156 / 망침 130 | f 0.1060
+  작은 묶음 경로 Δ: +0.0121 [+0.0017, +0.0216] P 0.989
+  규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+### NTL_EVAL 끝 [10초]
+--- h3m_h22avg2
+  [X 슬롯 'h22avg2' (out/v14/H22/s_avg/xenc_scores_avg.parquet:s), 없는 짝 규칙 avail] 재분배한 슬롯 321 / X 392 (gem 164, glm 99, fg53 21, fgfl 37) | 필요한 순서쌍 580개 중 표에 있는 것 424개 | 짝 상대 일부만 있는 슬롯 47, 하나도 없는 슬롯 71  ※ 표에 없는 짝이 있어 근사입니다(정확한 값은 교차 인코더 순전파 필요)
+    T_(p,k) nested: gem [1, 1.5, 1.5, 1, 1.5], glm [1.5, 3, 8, 2, 5], fg53 [8, 8, 8, 8, 8], fgfl [2, 3, 3, 2, 3]
+    게이트 + Sinkhorn(SK) 0.6550 (기준 0.6446) Δ +0.0104 [-0.0030, +0.0237] P(Δ>0) 0.939 | Δ>0 fold 3/5
+    SK 예측이 다른 지문 422개 | 고침 154 / 망침 126 | f 0.1037 | OOF 차이의 SD 0.0062 (가릴 수 있는 최소 이득 +0.0154) | LB 차이의 예상 SD 0.0081 (Public 1600행 추정, 채택 띠 ≥ +0.0161)
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: 교체 lora ← H3m + X 슬롯 h22avg2
+  SK Δ +0.0104 [-0.0030, +0.0237] P(Δ>0) 0.939 | 고침 154 / 망침 126 | f 0.1037
+  작은 묶음 경로 Δ: +0.0122 [+0.0017, +0.0216] P 0.989
+  규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+### NTL_EVAL 끝 [11초]
+### R11 EVAL h3m 끝 2026-12-05 21:08:28

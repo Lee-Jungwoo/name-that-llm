@@ -1,0 +1,220 @@
+Input Notebook:  clean_s142.ipynb
+Output Notebook: /content/out/clean_s142_executed.ipynb
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+v14-H22: 짝 파일: ['glm53_low_texts_pool.parquet', 'pair_fable_glm53_matched_clean.parquet', 'pair_fable_glm53flash_matched_clean.parquet', 'pair_gemini37_38_matched_clean.parquet', 'pair_glm53_flash_matched_clean.parquet', 'triples_fable_glm53_flash_v14.parquet']
+v14-H22: /content/out에 있는 파일(있으면 건너뛰거나 이어 함): 없음
+
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+T1 StratifiedGroupKFold가 Kaggle 커널 분할과 같은가: True | scikit-learn 1.6.1
+무작위 추측 BA       : 0.0556
+
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+device=cuda:0, base=None, LoRA 실행=False
+LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.
+
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+Ending Cell 9------------------------------------------
+Executing Cell 10--------------------------------------
+GPU: Tesla T4 | capability (7, 5) | torch 2.14.1+cu130 | transformers 5.24.0 | deb_amp auto | grad_ckpt True
+v14-H22 seed 142 | 산출 {'scores': 'xenc_scores_clean_s142.parquet', 'val': 'val_scores_clean_s142.parquet', 'curve': 'curve_clean_s142.csv', 'times': 'times_clean_s142.json', 'weights': 'xenc_clean_seed142.pt', 's1h': 'h22_s1h_clean_s142.npz'}
+
+T1 fold별 행 수: [540, 540, 540, 539, 540] | oof_v10.npz와 ids 같음 True, y 같음 True
+
+DeBERTa 구조 폴더: /content/data/ntl_deb_base
+
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+
+DeBERTa: /content/data/ntl_deb_base | 파라미터 434,030,610개 (전부 학습) | 연산 정밀도 torch.float16 | 풀링 mean
+
+T2 가중치 /content/data/deb-init/ntl_deb_v11h4_stage1.pt | md5 7e8c71a25a23d3d0ec04957bab563d6c (기대 7e8c71a25a23d3d0ec04957bab563d6c) -> 맞음
+
+T2 strict 로드 성공 | train 2,699행 18칸 머리 BA 0.5698 (기대 0.5706 ± 0.003) -> 맞음 | 50초 | 0.9분
+
+T3 머리 초기값 w_p − (18칸 머리 a행 − b행) 최대 절대 차이 0 (기대 0) | 머리 (4, 1024), bias 없음 True -> 맞음
+
+T4 gem: 짝 파일 6166개 중 남음 6166 | 3자 짝에서 더함 0 | glm-5.3 low 제외 0 | train 누수 제외 0 | 최종 6166짝 (처음 6166, 기대 6166) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+
+T4 glm: 짝 파일 7053개 중 남음 5830 | 3자 짝에서 더함 30 | glm-5.3 low 제외 1223 | train 누수 제외 0 | 최종 5860짝 (처음 7083, 기대 5860) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+
+T4 fg53: 짝 파일 4550개 중 남음 3357 | 3자 짝에서 더함 1347 | glm-5.3 low 제외 1193 | train 누수 제외 0 | 최종 4704짝 (처음 5897, 기대 4704) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+
+T4 fgfl: 짝 파일 4567개 중 남음 4567 | 3자 짝에서 더함 1373 | glm-5.3 low 제외 0 | train 누수 제외 0 | 최종 5940짝 (처음 5940, 기대 5940) | 짝마다 같은 prompt_canon의 a·b 지문 True -> 맞음
+
+T4c gem: 6166짝 중 대리 행이 든 짝 103개를 뺌 (a 지문 59, b 지문 92) -> 남은 짝 6063 (검증 짝 314) | 기대 {'first': 6166, 'dropped': 103, 'kept': 6063, 'val': 314} -> 맞음
+
+T4c glm: 5860짝 중 대리 행이 든 짝 0개를 뺌 (a 지문 0, b 지문 0) -> 남은 짝 5860 (검증 짝 297) | 기대 {'first': 5860, 'dropped': 0, 'kept': 5860, 'val': 297} -> 맞음
+
+T4c fg53: 4704짝 중 대리 행이 든 짝 61개를 뺌 (a 지문 61, b 지문 0) -> 남은 짝 4643 (검증 짝 254) | 기대 {'first': 4704, 'dropped': 61, 'kept': 4643, 'val': 254} -> 맞음
+
+T4c fgfl: 5940짝 중 대리 행이 든 짝 61개를 뺌 (a 지문 61, b 지문 0) -> 남은 짝 5879 (검증 짝 338) | 기대 {'first': 5940, 'dropped': 61, 'kept': 5879, 'val': 338} -> 맞음
+
+T4c 합: 대리 행 sha1 6,295개 (기대 6295) | 뺀 짝 225 / 22,670 -> 남은 짝 22,445 | 남은 짝 중 대리 행과 본문이 같은 지문이 든 짝 0 (기대 0) -> 맞음
+
+검증 짝(crc32 % 20 == 0): gem 314, glm 297, fg53 254, fgfl 338 | 합 1203 / 22445 -> 학습 짝 21242
+
+지문 34,244개 토크나이즈 (train 2,699 + 짝 31,545) | 34초 | 1.5분
+
+T5 짝 64개 × 두 순서: 구간 마스크 = 지문 토큰 수(잘린 짝 18개는 잘린 뒤), 겹치지 않음, 토크나이저(X, Y, longest_first, 640) 입력과 같음 -> 맞음 | 학습 짝 중 640토큰 넘어 잘리는 비율 0.0004, 509 넘는 비율 0.0322
+
+학습 짝 21,242개 (쌍별 gem 5749, glm 5563, fg53 4389, fgfl 5541) | (a, b) 순서 비율 0.5031 | 첫 8개 (쌍, 목표) [('fg53', 0), ('glm', 1), ('glm', 1), ('gem', 1), ('fgfl', 1), ('glm', 1), ('glm', 1), ('fgfl', 0)]
+
+T7 추론 순서쌍: needed_pairs 13,398개 (기대 13398, id_i·id_j = train id True) ∪ 진짜 짝 {'gem': 150, 'glm': 150, 'fg53': 149, 'fgfl': 149} (기대 {'gem': 150, 'glm': 150, 'fg53': 149, 'fgfl': 149}) × 두 순서 = 14,344개 (두 목록 겹침 250) | 모든 (i, j)에 (j, i)도 있음 True -> 맞음
+
+순전파할 (i, j) 14,212개 | 검증 짝 1,203개 × 두 순서 | 1.5분
+
+/tmp/ipykernel_1935/3901687178.py:180: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  INF["needed"] = INF.needed.fillna(False).astype(bool)
+/tmp/ipykernel_1935/3901687178.py:181: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  INF["true_pair"] = INF.true_pair.fillna(False).astype(bool)
+
+학습 전 s 14,212개 + 검증 짝 | 8.8분 | 검증 짝 대칭화 정확도 all 0.6334, gem 0.7134, glm 0.5286, fg53 0.6732, fgfl 0.6213 | 10.3분
+
+[H22-clean_s142] 학습 짝 21,242개 | 스텝 1328 (epoch 1, 마이크로 배치 5311개/epoch, 짝 4개 × 누적 4) | warmup 132 | lr 본체 1e-05 / 머리 0.0002 | seed 142
+
+[H22-clean_s142] 곡선 0/1328: 검증 짝 1203개 대칭화 정확도 0.6334, 손실 0.6435 | gem 0.7134, glm 0.5286, fg53 0.6732, fgfl 0.6213 (train loss 0.000) | 1.3분
+
+[H22-clean_s142] 33/1328 loss 0.6602 | 3.3분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[H22-clean_s142] 시간 점검: 스텝 5~55 3.452초/스텝 -> 예상 학습 76.4분 (기준 7.5초/스텝)
+
+[H22-clean_s142] 66/1328 loss 0.6043 | 5.1분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[H22-clean_s142] 99/1328 loss 0.5660 | 6.9분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[H22-clean_s142] 132/1328 loss 0.5880 | 8.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[H22-clean_s142] 곡선 132/1328: 검증 짝 1203개 대칭화 정확도 0.7531, 손실 0.4988 | gem 0.7229, glm 0.6128, fg53 0.8346, fgfl 0.8432 (train loss 0.588) | 10.2분
+
+[H22-clean_s142] 165/1328 loss 0.5389 | 11.9분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[H22-clean_s142] 198/1328 loss 0.5226 | 13.8분 | 건너뜀 0, fp16 overflow 0, scale 65536
+
+[H22-clean_s142] 231/1328 loss 0.5440 | 15.7분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 264/1328 loss 0.5375 | 17.6분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 곡선 264/1328: 검증 짝 1203개 대칭화 정확도 0.7406, 손실 0.4882 | gem 0.7197, glm 0.5926, fg53 0.7953, fgfl 0.8491 (train loss 0.537) | 18.9분
+
+[H22-clean_s142] 297/1328 loss 0.5275 | 20.7분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 330/1328 loss 0.5241 | 22.6분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 363/1328 loss 0.5204 | 24.5분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 396/1328 loss 0.5281 | 26.3분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 곡선 396/1328: 검증 짝 1203개 대칭화 정확도 0.7689, 손실 0.4805 | gem 0.7357, glm 0.6330, fg53 0.8425, fgfl 0.8639 (train loss 0.528) | 27.6분
+
+[H22-clean_s142] 429/1328 loss 0.4961 | 29.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 462/1328 loss 0.5003 | 31.3분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 495/1328 loss 0.4909 | 33.3분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 528/1328 loss 0.5028 | 35.2분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 곡선 528/1328: 검증 짝 1203개 대칭화 정확도 0.7614, 손실 0.4680 | gem 0.7516, glm 0.5791, fg53 0.8425, fgfl 0.8698 (train loss 0.503) | 36.5분
+
+[H22-clean_s142] 561/1328 loss 0.5192 | 38.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 594/1328 loss 0.4993 | 40.2분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 627/1328 loss 0.4912 | 42.0분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 660/1328 loss 0.4792 | 43.9분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 곡선 660/1328: 검증 짝 1203개 대칭화 정확도 0.7681, 손실 0.4481 | gem 0.7739, glm 0.5892, fg53 0.8543, fgfl 0.8550 (train loss 0.479) | 45.2분
+
+[H22-clean_s142] 693/1328 loss 0.4912 | 47.1분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 726/1328 loss 0.4723 | 48.9분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 759/1328 loss 0.4689 | 50.8분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 792/1328 loss 0.4536 | 52.7분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 곡선 792/1328: 검증 짝 1203개 대칭화 정확도 0.7805, 손실 0.4414 | gem 0.7834, glm 0.6162, fg53 0.8465, fgfl 0.8728 (train loss 0.454) | 54.0분
+
+[H22-clean_s142] 825/1328 loss 0.4793 | 55.9분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 858/1328 loss 0.4840 | 57.8분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 891/1328 loss 0.4571 | 59.7분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 924/1328 loss 0.4701 | 61.5분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 곡선 924/1328: 검증 짝 1203개 대칭화 정확도 0.7756, 손실 0.4393 | gem 0.7771, glm 0.6061, fg53 0.8386, fgfl 0.8757 (train loss 0.470) | 62.8분
+
+[H22-clean_s142] 957/1328 loss 0.4216 | 64.7분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 990/1328 loss 0.4972 | 66.6분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 1023/1328 loss 0.4735 | 68.4분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 1056/1328 loss 0.4322 | 70.3분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 곡선 1056/1328: 검증 짝 1203개 대칭화 정확도 0.7797, 손실 0.4374 | gem 0.7962, glm 0.6094, fg53 0.8465, fgfl 0.8639 (train loss 0.432) | 71.6분
+
+[H22-clean_s142] 1089/1328 loss 0.4730 | 73.5분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 1122/1328 loss 0.4690 | 75.3분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 1155/1328 loss 0.4576 | 77.2분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 1188/1328 loss 0.4442 | 78.9분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 곡선 1188/1328: 검증 짝 1203개 대칭화 정확도 0.7814, 손실 0.4351 | gem 0.7994, glm 0.6162, fg53 0.8386, fgfl 0.8669 (train loss 0.444) | 80.2분
+
+[H22-clean_s142] 1221/1328 loss 0.4374 | 82.1분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 1254/1328 loss 0.4586 | 84.0분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 1287/1328 loss 0.4890 | 85.8분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 1320/1328 loss 0.4830 | 87.7분 | 건너뜀 0, fp16 overflow 1, scale 32768
+
+[H22-clean_s142] 곡선 1320/1328: 검증 짝 1203개 대칭화 정확도 0.7822, 손실 0.4349 | gem 0.7994, glm 0.6162, fg53 0.8425, fgfl 0.8669 (train loss 0.483) | 89.1분
+
+[H22-clean_s142] 곡선 1328/1328: 검증 짝 1203개 대칭화 정확도 0.7814, 손실 0.4349 | gem 0.7994, glm 0.6162, fg53 0.8425, fgfl 0.8639 (train loss 0.476) | 90.8분
+
+[H22-clean_s142] 완료: 1328스텝, 건너뜀 0/5311 마이크로 배치, fp16 overflow 1, 90.8분 (4.102초/스텝)
+
+학습 GPU 메모리 최대 8.64GiB
+
+학습 후 s 14,212개 + 검증 짝 | 8.9분 | 검증 짝 대칭화 정확도 all 0.7822, gem 0.7994, glm 0.6162, fg53 0.8425, fgfl 0.8669 | 110.1분
+
+저장: xenc_scores_clean_s142.parquet 14,344행, val_scores_clean_s142.parquet 1,203행 | 순서 일관성 sign(s(i, j)) = −sign(s(j, i)) 비율 0.9448 | |s| 중앙값 1.370, 99% 8.040
+
+T6 비정상 손실로 건너뛴 마이크로 배치 0/5311 (0.0000%, 기준 < 1%) -> 맞음
+
+[R8-PX] h41: 순서쌍 448개 (지문 231개) 16.8초 -> r8_pxs_h41.parquet | 110.4분
+
+[R8-PX] r7: 순서쌍 920개 (지문 376개) 32.6초 -> r8_pxs_r7.parquet | 111.0분
+
+== R8 PX DONE == ['h41', 'r7'] | 111.0분
+
+== H22 TRAIN DONE == 111.0분
+
+Ending Cell 10-----------------------------------------

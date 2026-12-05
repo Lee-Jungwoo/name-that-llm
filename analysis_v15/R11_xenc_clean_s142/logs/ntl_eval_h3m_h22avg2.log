@@ -1,0 +1,59 @@
+== 1. 기준 재현 점검 (v11 로컬 값, 허용 ±0.0005)
+  단독 OOF BA: ng 0.5016 (온도 0.2), lora 0.6072 (온도 1), deb 0.5972 (온도 1)
+  블렌드: 0.6342 (기대 0.6342) 맞음
+  게이트 뒤: 0.6420 (기대 0.642) 맞음
+  게이트 + Sinkhorn(SK): 0.6446 (기대 0.6446) 맞음
+
+== 2. 후보 'H3m' (out/v15/H3/oof.npz:oof) | 행 2699 / 2699, fold [0, 1, 2, 3, 4]
+  단독 BA 0.6164 (온도 1) | fold별 0.6093 / 0.6148 / 0.6407 / 0.6117 / 0.6056
+  vs ng  : 1순위 다름 0.4720 | 둘 다 틀림 0.2886 | ng 단독 BA(같은 행) 0.5016
+  vs lora: 1순위 다름 0.2538 | 둘 다 틀림 0.3042 | lora 단독 BA(같은 행) 0.6072
+  vs deb : 1순위 다름 0.3346 | 둘 다 틀림 0.2757 | deb 단독 BA(같은 행) 0.5972
+  기준 SK 오답 959개 중 후보 단독이 맞힌 수 188 (±14, 개수 기준은 이 안의 차이면 미결)
+
+== 3. 블렌드에 넣었을 때 (Δ = 후보 구성 − 기준, 프롬프트 150개 paired bootstrap 1,000회)
+  [X 슬롯 'h22avg2' (out/v14/H22/s_avg/xenc_scores_avg.parquet:s), 없는 짝 규칙 avail] 재분배한 슬롯 321 / X 392 (gem 164, glm 99, fg53 21, fgfl 37) | 필요한 순서쌍 580개 중 표에 있는 것 424개 | 짝 상대 일부만 있는 슬롯 47, 하나도 없는 슬롯 71  ※ 표에 없는 짝이 있어 근사입니다(정확한 값은 교차 인코더 순전파 필요)
+    T_(p,k) nested: gem [1, 1.5, 1.5, 1, 1.5], glm [1.5, 3, 8, 2, 5], fg53 [8, 8, 8, 8, 8], fgfl [2, 3, 3, 2, 3]
+  [교체 lora ← H3m + X 슬롯 h22avg2]
+    블렌드                0.6461 (기준 0.6342) Δ +0.0119 [+0.0008, +0.0230] P(Δ>0) 0.984
+    게이트 뒤              0.6535 (기준 0.6420) Δ +0.0115 [-0.0007, +0.0245] P(Δ>0) 0.962
+    게이트 + Sinkhorn(SK) 0.6550 (기준 0.6446) Δ +0.0104 [-0.0030, +0.0237] P(Δ>0) 0.939 | Δ>0 fold 3/5
+    SK 예측이 다른 지문 422개 | 고침 154 / 망침 126 | f 0.1037 | OOF 차이의 SD 0.0062 (가릴 수 있는 최소 이득 +0.0154) | LB 차이의 예상 SD 0.0081 (Public 1600행 추정, 채택 띠 ≥ +0.0161)
+  저장: out/v15/R11/eval/sk_h3m_h22avg2.npz (판정 구성 '교체 lora ← H3m + X 슬롯 h22avg2'의 SK 예측, 기준과 다른 지문 422개)
+
+== 4. 작은 묶음 경로 (프롬프트당 3·2·1개, 게이트 뒤 → 표본 묶음에서 X 슬롯 재분배 → G2 중심화 → Sinkhorn, 시나리오별 R = 20) [5초]
+  X 슬롯(표본 60개 합): 재분배한 슬롯 238 / X 323 | 필요한 순서쌍 332개 중 표에 있는 것 244개 | m1은 지문마다 한 묶음이라 X 슬롯이 없습니다
+  m3: 평균 Δ +0.0107 | 반복 평균 고침 23.2 / 망침 19.4 | 표본 450행
+  m2: 평균 Δ +0.0089 | 반복 평균 고침 16.9 / 망침 14.2 | 표본 300행
+  m1: 평균 Δ +0.0169 | 반복 평균 고침 7.8 / 망침 5.7 | 표본 150행
+  작은 묶음 경로 Δ (세 시나리오 평균) +0.0122 [+0.0017, +0.0216] P(Δ>0) 0.989
+
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: 교체 lora ← H3m + X 슬롯 h22avg2
+  SK Δ +0.0104 [-0.0030, +0.0237] P(Δ>0) 0.939 | 고침 154 / 망침 126 | f 0.1037
+  작은 묶음 경로 Δ: +0.0122 [+0.0017, +0.0216] P 0.989
+  규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+### NTL_EVAL 끝 [11초]
+	Command being timed: ".venv/bin/python -I -W ignore tools/eval/ntl_eval.py --cand H3m=out/v15/H3/oof.npz --mode replace --slot lora --xslot h22avg2=out/v14/H22/s_avg/xenc_scores_avg.parquet --save out/v15/R11/eval/sk_h3m_h22avg2.npz"
+	User time (seconds): 10.60
+	System time (seconds): 0.33
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.98
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 485116
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 66045
+	Voluntary context switches: 21
+	Involuntary context switches: 408
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 392
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

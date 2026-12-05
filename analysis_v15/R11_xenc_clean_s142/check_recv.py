@@ -53,7 +53,11 @@ X = json.loads((HERE / "r8_expect.json").read_text(encoding="utf-8"))
 T8 = json.load(open(ROOT / "out/v15/R8/clean/times_clean.json"))
 T142 = json.load(open(ROOT / "out/v14/H22/s142/times_s142.json"))
 print(f"라이브러리: R11 torch {T['torch']} / transformers {T['transformers']} | R8 clean {T8['torch']} / {T8['transformers']} | 원 s142 {T142['torch']} / {T142['transformers']} | GPU {T.get('gpu')}")
-check(T["seed"] == 142 and all(T["checks"][k]["ok"] for k in ("T1", "T2", "T3", "T4", "T4c", "T5", "T6", "T7")), f"times json seed {T['seed']}, T1~T7·T4c 맞음 ({ {k: v['ok'] for k, v in T['checks'].items()} })")
+# T1에는 ok 키가 없음(노트북이 fold_rows·ids_same·y_same만 적음): ids_same·y_same으로 봄
+t1 = T["checks"]["T1"]
+t1ok = bool(t1.get("ids_same")) and bool(t1.get("y_same"))
+check(T["seed"] == 142 and t1ok and all(T["checks"][k]["ok"] for k in ("T2", "T3", "T4", "T4c", "T5", "T6", "T7")),
+      f"times json seed {T['seed']}, T1(ids_same·y_same {t1ok}, fold {t1.get('fold_rows')})·T2~T7·T4c 맞음 ({ {k: v.get('ok') for k, v in T['checks'].items()} })")
 c4 = T["checks"]["T4c"]
 check(c4["scope_rows"] == 6295 and c4["left"] == 0 and c4["kept"] == X["total"]["kept"]
       and all(c4["info"][n][k] == X["pairs"][n][k] for n in X["pairs"] for k in ("first", "cand_a", "cand_b", "dropped", "kept", "val"))
