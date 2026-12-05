@@ -49,6 +49,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 VM_START = float(os.environ.get("R15_VM_START", T0))
 STOP_AT = float(os.environ.get("R15_STOP_AT", VM_START + 2.9 * 3600))
 PICK_CAP_H = float(os.environ.get("R15_PICK_CAP_H", "2.80"))
+# VM 2 고침(12-06, S1 승인): 이어 하는 VM은 STOP_H가 2.9보다 작으므로 표본 상한을 STOP_H − 0.1로 낮춤 (STOP_H 2.9이면 2.80 그대로)
+PICK_CAP_H = min(PICK_CAP_H, (STOP_AT - VM_START) / 3600 - 0.1)
 CPU_CHECK = os.environ.get("R15_CPU_CHECK") == "1"
 SEEDS, FOLDS = (42, 1042), (0, 1, 2, 3, 4)
 ORDER = [(s, k) for k in FOLDS for s in SEEDS]  # fold 0(시드 42, 1042) -> fold 1 -> ... (H3k와 같음)

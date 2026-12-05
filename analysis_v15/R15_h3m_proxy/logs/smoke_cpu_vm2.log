@@ -1,0 +1,57 @@
+### 2026-12-06 05:04:41 R15 CPU 점검 시작 (1e25522)
+a5b905e57baf7d6596deee2fa08a9265  analysis_v15/H3_qwen8b_l24/train_h3.py
+830604c29a742f92c530776fcba9c000  analysis_v15/R15_h3m_proxy/r15_infer.py
+dee22491a0bafc2391e7f12c4dbca4d0  out/v15/R15/inputs/r15_inputs.parquet
+aad2fea0b0c40f27eab58a70e279ab13  out/v15/R15/inputs/r15_pc_ref.npz
+PASS P pick_proxy = design.md 3.3 식 (경과 0.3시간, 읽기 15초) {0.05: 'B', 0.13: 'B', 0.14: 'B1', 0.15: 'B1', 0.2: 'H41', 0.27: 'H41', 0.3: None, 1.0: None}
+입력: 검증 150행 (fold별 [30, 30, 30, 30, 30]), 대리 110행 (H41 60, B1 90)
+작은 판독기 기대값(h3_expect): {'model_type': 'qwen3', 'hidden_size': 32, 'num_hidden_layers': 18, 'keep': 18, 'n_linear4bit': 0, 'n_lora': 72, 'n_trainable': 69010, 'missing': 0, 'unexpected': 0}
+가짜 어댑터 10개, 학습 파라미터 160개 텐서 | 검증 기준 로짓 = 같은 원문 정의로 직접 계산 | 29초
+--- 실행 A: 종료 코드 0, 70초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R15/smoke/run_A.log
+[R15 05:05:14 | VM 0.00h] train_h3.py md5 a5b905e57baf7d6596deee2fa08a9265 | 원문 exec: 대입 7개 + CFG.update 3줄 + 정의 12개 | 치환 1줄(build_classifier bf16 GPU assert) | struct L18A keep 18 depths [2, 4, 6, 9, 12, 15, 18] echo True max_len 384 predict_batch 16 quant_4bit True lora_pool_mode full grad_ckpt True
+[R15 05:05:14 | VM 0.00h] 입력: 검증 행 150 (fold별 [30, 30, 30, 30, 30]), 대리 행 110 (표본 크기 {'B': 110, 'B1': 90, 'H41': 60}) | PC OOF 시드 [42, 1042]
+[R15 05:05:21 | VM 0.00h] 대리 표본 정하기: 0.0001초/행, 경과 0.00시간, 예상 B 110행 0.00시간, B1 90행 0.00시간, H41 60행 0.00시간 (상한 2.8시간) -> B
+[R15 05:06:19 | VM 0.02h] 요약: fold 모델 10개 검증 300행, 1순위 일치 1.0000 (최소 1.0000, 다른 행 0), 모두 ≥ 0.98 True | 대리 B fold 모델 10개 | GPU 최대 nanGiB
+PASS A 끝 표시·종료 코드 0·실패 표시 없음 
+PASS A 원문 exec 줄과 치환 1줄 
+PASS A fold 모델 파일 10개, 표본 B 110행 B
+PASS A 검증 로짓 = 직접 계산(일치율 1.0, 최대 차이 < 1e-4) 최소 일치 1.0, 최대 차이 0.00e+00
+PASS A 대리 로짓이 유한하고 fold 모델마다 다름 
+PASS A r15_run.json 요약 {'models': 10, 'rows': 300, 'agree': 1.0, 'min_agree': 1.0, 'n_diff': 0, 'all_ge_98': True, 'px_models': 10, 'px_set': 'B'}
+--- 실행 B: 종료 코드 0, 27초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R15/smoke/run_B.log
+[R15 05:06:24 | VM 0.00h] train_h3.py md5 a5b905e57baf7d6596deee2fa08a9265 | 원문 exec: 대입 7개 + CFG.update 3줄 + 정의 12개 | 치환 1줄(build_classifier bf16 GPU assert) | struct L18A keep 18 depths [2, 4, 6, 9, 12, 15, 18] echo True max_len 384 predict_batch 16 quant_4bit True lora_pool_mode full grad_ckpt True
+[R15 05:06:24 | VM 0.00h] 입력: 검증 행 150 (fold별 [30, 30, 30, 30, 30]), 대리 행 110 (표본 크기 {'B': 110, 'B1': 90, 'H41': 60}) | PC OOF 시드 [42, 1042]
+[R15 05:06:28 | VM 0.00h] s42 fold 0: 저장된 r15_s42_f0.npz를 씀 (일치 1.0000, 대리 110행)
+[R15 05:06:28 | VM 0.00h] s1042 fold 0: 저장된 r15_s1042_f0.npz를 씀 (일치 1.0000, 대리 110행)
+[R15 05:06:28 | VM 0.00h] s42 fold 1: 저장된 r15_s42_f1.npz를 씀 (일치 1.0000, 대리 110행)
+[R15 05:06:28 | VM 0.00h] s1042 fold 1: 저장된 r15_s1042_f1.npz를 씀 (일치 1.0000, 대리 110행)
+[R15 05:06:34 | VM 0.00h] s1042 fold 2: 저장된 r15_s1042_f2.npz를 씀 (일치 1.0000, 대리 110행)
+[R15 05:06:40 | VM 0.00h] s1042 fold 3: 저장된 r15_s1042_f3.npz를 씀 (일치 1.0000, 대리 110행)
+[R15 05:06:46 | VM 0.01h] s1042 fold 4: 저장된 r15_s1042_f4.npz를 씀 (일치 1.0000, 대리 110행)
+[R15 05:06:46 | VM 0.01h] 요약: fold 모델 10개 검증 300행, 1순위 일치 1.0000 (최소 1.0000, 다른 행 0), 모두 ≥ 0.98 True | 대리 B fold 모델 10개 | GPU 최대 nanGiB
+PASS B 이어 하기: 저장된 7개 건너뜀, 3개 새로, 값이 A와 같음, 표본 B 유지 
+--- 실행 C: 종료 코드 0, 30초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R15/smoke/run_C.log
+[R15 05:06:51 | VM 0.00h] train_h3.py md5 a5b905e57baf7d6596deee2fa08a9265 | 원문 exec: 대입 7개 + CFG.update 3줄 + 정의 12개 | 치환 1줄(build_classifier bf16 GPU assert) | struct L18A keep 18 depths [2, 4, 6, 9, 12, 15, 18] echo True max_len 384 predict_batch 16 quant_4bit True lora_pool_mode full grad_ckpt True
+[R15 05:06:51 | VM 0.00h] 입력: 검증 행 150 (fold별 [30, 30, 30, 30, 30]), 대리 행 110 (표본 크기 {'B': 110, 'B1': 90, 'H41': 60}) | PC OOF 시드 [42, 1042]
+[R15 05:06:58 | VM 0.00h] 대리 표본 정하기: 1000.0000초/행, 경과 0.00시간, 예상 B 110행 380.56시간, B1 90행 325.00시간, H41 60행 241.67시간 (상한 2.8시간) -> 대리 끔
+[R15 05:07:17 | VM 0.01h] 요약: fold 모델 10개 검증 300행, 1순위 일치 1.0000 (최소 1.0000, 다른 행 0), 모두 ≥ 0.98 True | 대리 None fold 모델 0개 | GPU 최대 nanGiB
+PASS C 대리 끔: 파일 10개 모두 대리 0행, 검증 행은 있음, 끝 표시 
+--- 실행 D: 종료 코드 3, 11초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R15/smoke/run_D.log
+[R15 05:07:21 | VM 0.00h] train_h3.py md5 a5b905e57baf7d6596deee2fa08a9265 | 원문 exec: 대입 7개 + CFG.update 3줄 + 정의 12개 | 치환 1줄(build_classifier bf16 GPU assert) | struct L18A keep 18 depths [2, 4, 6, 9, 12, 15, 18] echo True max_len 384 predict_batch 16 quant_4bit True lora_pool_mode full grad_ckpt True
+[R15 05:07:21 | VM 0.00h] 입력: 검증 행 150 (fold별 [30, 30, 30, 30, 30]), 대리 행 110 (표본 크기 {'B': 110, 'B1': 90, 'H41': 60}) | PC OOF 시드 [42, 1042]
+[R15 05:07:28 | VM 0.00h] 대리 표본 정하기: 0.0001초/행, 경과 0.00시간, 예상 B 110행 0.00시간, B1 90행 0.00시간, H41 60행 0.00시간 (상한 -0.10057391908433702시간) -> 대리 끔
+[R15 05:07:28 | VM 0.00h] 멈춤: 지금 + fold 모델 평균 0.0분 > STOP_AT (05:07:18)
+PASS D 멈춤: 종료 코드 3, '== R15 STOP ==', 파일 1개 
+--- 실행 E: 종료 코드 0, 37초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/R15/smoke/run_E.log
+[R15 05:07:32 | VM 0.00h] train_h3.py md5 a5b905e57baf7d6596deee2fa08a9265 | 원문 exec: 대입 7개 + CFG.update 3줄 + 정의 12개 | 치환 1줄(build_classifier bf16 GPU assert) | struct L18A keep 18 depths [2, 4, 6, 9, 12, 15, 18] echo True max_len 384 predict_batch 16 quant_4bit True lora_pool_mode full grad_ckpt True
+[R15 05:07:32 | VM 0.00h] 입력: 검증 행 150 (fold별 [30, 30, 30, 30, 30]), 대리 행 110 (표본 크기 {'B': 110, 'B1': 90, 'H41': 60}) | PC OOF 시드 [42, 1042]
+[R15 05:07:39 | VM 0.00h] 대리 표본 정하기: 0.0001초/행, 경과 0.00시간, 예상 B 110행 0.00시간, B1 90행 0.00시간, H41 60행 0.00시간 (상한 2.8시간) -> B
+[R15 05:07:50 | VM 0.01h] R15 RECHECK LOW: s42 fold 1 일치 0.0000 < 0.98 -> 이 뒤 fold 모델은 대리를 끄고 검증 행만 (design.md 3.4)
+[R15 05:08:05 | VM 0.01h] 요약: fold 모델 10개 검증 300행, 1순위 일치 0.9000 (최소 0.0000, 다른 행 30), 모두 ≥ 0.98 False | 대리 B fold 모델 2개 | GPU 최대 nanGiB
+PASS E RECHECK LOW: s42 fold 1부터 대리 0행, 앞 두 모델은 대리 110행, 끝 표시 [110, 110, 0, 0, 0, 0, 0, 0, 0, 0]
+
+== R15 CPU 점검 통과 == 205초
+### R15 SMOKE 끝
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:26.81
+	Maximum resident set size (kbytes): 851356
+	Exit status: 0
