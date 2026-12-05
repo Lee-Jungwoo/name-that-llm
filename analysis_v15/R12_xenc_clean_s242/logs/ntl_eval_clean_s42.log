@@ -1,0 +1,54 @@
+== 1. 기준 재현 점검 (v11 로컬 값, 허용 ±0.0005)
+  단독 OOF BA: ng 0.5016 (온도 0.2), lora 0.6072 (온도 1), deb 0.5972 (온도 1)
+  블렌드: 0.6342 (기대 0.6342) 맞음
+  게이트 뒤: 0.6420 (기대 0.642) 맞음
+  게이트 + Sinkhorn(SK): 0.6446 (기대 0.6446) 맞음
+
+== 2. 후보 없음: 기준 구성의 게이트 뒤에 X 슬롯 재분배만 더합니다
+
+== 3. 블렌드에 넣었을 때 (Δ = 후보 구성 − 기준, 프롬프트 150개 paired bootstrap 1,000회)
+  [X 슬롯 'clean' (out/v15/R8/clean/xenc_scores_clean.parquet:s), 없는 짝 규칙 avail] 재분배한 슬롯 393 / X 393 (gem 171, glm 114, fg53 52, fgfl 56) | 필요한 순서쌍 552개 중 표에 있는 것 552개 | 짝 상대 일부만 있는 슬롯 0, 하나도 없는 슬롯 0
+    T_(p,k) nested: gem [1, 1.5, 1.5, 1, 1.5], glm [3, 3, 8, 1, 5], fg53 [8, 2, 8, 5, 3], fgfl [1.5, 1.5, 2, 1.5, 2]
+  [기준 + X 슬롯 clean]
+    블렌드                0.6342 (기준 0.6342) Δ +0.0000 [+0.0000, +0.0000] P(Δ>0) 0.000
+    게이트 뒤              0.6513 (기준 0.6420) Δ +0.0093 [+0.0041, +0.0152] P(Δ>0) 0.999
+    게이트 + Sinkhorn(SK) 0.6527 (기준 0.6446) Δ +0.0082 [+0.0022, +0.0141] P(Δ>0) 0.996 | Δ>0 fold 4/5
+    SK 예측이 다른 지문 90개 | 고침 43 / 망침 21 | f 0.0237 | OOF 차이의 SD 0.0030 (가릴 수 있는 최소 이득 +0.0074) | LB 차이의 예상 SD 0.0038 (Public 1600행 추정, 채택 띠 ≥ +0.0077)
+  저장: out/v15/R12/eval/sk_clean_s42.npz (판정 구성 '기준 + X 슬롯 clean'의 SK 예측, 기준과 다른 지문 90개)
+
+== 4. 작은 묶음 경로 (프롬프트당 3·2·1개, 게이트 뒤 → 표본 묶음에서 X 슬롯 재분배 → G2 중심화 → Sinkhorn, 시나리오별 R = 20) [4초]
+  X 슬롯(표본 60개 합): 재분배한 슬롯 313 / X 313 | 필요한 순서쌍 322개 중 표에 있는 것 322개 | m1은 지문마다 한 묶음이라 X 슬롯이 없습니다
+  m3: 평균 Δ +0.0009 | 반복 평균 고침 1.1 / 망침 0.6 | 표본 450행
+  m2: 평균 Δ -0.0001 | 반복 평균 고침 0.2 / 망침 0.2 | 표본 300행
+  m1: 평균 Δ +0.0000 | 반복 평균 고침 0.0 / 망침 0.0 | 표본 150행
+  작은 묶음 경로 Δ (세 시나리오 평균) +0.0003 [-0.0003, +0.0009] P(Δ>0) 0.816
+
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: 기준 + X 슬롯 clean
+  SK Δ +0.0082 [+0.0022, +0.0141] P(Δ>0) 0.996 | 고침 43 / 망침 21 | f 0.0237
+  작은 묶음 경로 Δ: +0.0003 [-0.0003, +0.0009] P 0.816
+  규칙 적용: 채택 후보
+### NTL_EVAL 끝 [9초]
+	Command being timed: ".venv/bin/python -I -W ignore tools/eval/ntl_eval.py --xslot clean=out/v15/R8/clean/xenc_scores_clean.parquet --save out/v15/R12/eval/sk_clean_s42.npz"
+	User time (seconds): 9.18
+	System time (seconds): 0.34
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.54
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 482904
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 66656
+	Voluntary context switches: 22
+	Involuntary context switches: 229
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 392
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
