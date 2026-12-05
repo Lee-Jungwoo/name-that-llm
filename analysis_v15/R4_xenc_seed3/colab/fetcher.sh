@@ -16,13 +16,14 @@ while :; do
   for f in $(timeout 60 $C ls -s $SES /content/out 2>/dev/null | awk '{print $1}' | grep -E "^(xenc_scores_$MODE\.parquet|val_scores_$MODE\.parquet|curve_$MODE\.csv|times_$MODE\.json|h22_s1h_$MODE\.npz)$"); do
     dl /content/out/$f $O/$f
   done
+  # (v15-R13 고침: GNU split -d의 조각 이름은 part.00 ~ part.89 다음 part.9000 ~ part.9099로 길어짐. 90조각(약 3.6GB) 넘는 파일을 받으려면 그 이름을 그대로 만들어야 함)
   for snap in $(timeout 60 $C ls -s $SES /content/dl 2>/dev/null | awk '{print $1}' | grep "^xenc_seed.*\.pt\.[0-9]*/\?$" | tr -d '/'); do
     name=${snap%.*}
     [ -f $O/.tmp/$snap.fetched ] && continue
     timeout 60 $C ls -s $SES /content/dl/$snap 2>/dev/null | grep -q "^DONE" || continue
     T=${O:?}/.tmp/${snap:?}; mkdir -p $T
     dl /content/dl/$snap/nparts $T/nparts && dl /content/dl/$snap/md5 $T/md5 || continue
-    ok=1; for i in $(seq 0 $(( $(cat $T/nparts) - 1 ))); do p=$(printf "part.%02d" $i); [ -s $T/$p ] || dl /content/dl/$snap/$p $T/$p || { ok=0; break; }; done
+    ok=1; for i in $(seq 0 $(( $(cat $T/nparts) - 1 ))); do p=$( [ $i -lt 90 ] && printf "part.%02d" $i || printf "part.9%03d" $(( i - 90 )) ); [ -s $T/$p ] || dl /content/dl/$snap/$p $T/$p || { ok=0; break; }; done
     [ $ok = 1 ] || { rm -rf -- "${T:?}"; continue; }
     cat $T/part.* > $O/.tmp/$name.assembled
     if [ "$(md5sum $O/.tmp/$name.assembled | cut -d' ' -f1)" = "$(cat $T/md5)" ]; then

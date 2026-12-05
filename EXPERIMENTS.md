@@ -6501,6 +6501,57 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
   - `out/v15/R12/clean/xenc_scores_clean_s242.parquet`, `out/v15/R12/clean/r8_pxs_{h41,r7}.parquet`.
   - `out/v15/R12/s_avg3/xenc_scores_clean_avg3.parquet`, `out/v15/R12/s_avg2/xenc_scores_clean_avg2.parquet`.
 
+## 재는 일 15-R13. R8 clean 교차 인코더를 2 epoch로 (seed 42) — 2 epoch 못 채움(VM 2 소멸), 미결 (Colab GPU T4 합 2.47시간, 채택·기각 가설 아님, 제출 없음)
+
+> [!NOTE]
+> **요약** · R8 clean과 같은 짝(22,445짝)·seed 42로 epoch 1 → 2만 바꿔 학습하려 했습니다. cosine은 2,656스텝 전체에 맞췄습니다.
+> - VM 1은 epoch 1 끝에서 시간 점검으로 스스로 멈췄습니다(남은 113.9분 < 필요 114.9분). 1 epoch 산출과 이어 하기 파일 5.2GB는 받았습니다.
+> - VM 2는 이어 하기 파일을 올리는 중 Colab 세션이 사라졌습니다(0.30시간). S1 결정으로 VM 3은 띄우지 않았습니다.
+> - **S1 판정 문장: "2 epoch 못 채움(VM 2 소멸) → 미결, 다시 하지 않음".** 미리 적은 ①·②의 판정 입력은 없습니다.
+> **1 epoch 끝 값 (보고만)**:
+> - ① OOF X 슬롯 SK Δ +0.0041 [−0.0015, +0.0096] P 0.923(33 / 22). R8 clean s42는 +0.0082로, 차이는 −0.0041입니다.
+> - ② 대리 표본 B 6,295행 (v15 + X[1 epoch 끝]) − (v15 + X[R8 s42]): ΔBA −0.0006 [−0.0020, +0.0006] P 0.185(6 / 10). 문턱이었다면 "못 가림" 띠입니다. 점수 0 대비 몫은 +0.0030(R8 s42 +0.0037)입니다.
+> - 1 epoch 끝은 LR이 최고값의 약 0.59배인 채 멈춘 상태여서 R8 끝과 같은 학습이 아닙니다.
+
+> [!IMPORTANT]
+> - 설계 `analysis_v15/R13_xenc_clean_ep2/design.md`(커밋 c780dd4, 결과 전). 결과 `result.md`.
+> - 남이 학습한 가중치는 쓰지 않았습니다. 시작 가중치는 우리 v11-H4 DeBERTa Stage 1b(베이스 `microsoft/deberta-v3-large` 공식 원본)입니다.
+> - **원 H22 노트북의 `h22_epochs`는 cosine 길이만 바꾸고 학습 고리는 한 번만 돕니다.** R13 실행 사본에 epoch 고리와 epoch 경계 이어 하기를 넣었습니다. CPU smoke에서 이어 한 결과 = 끊김 없는 실행(차이 0)입니다.
+
+### 보고만 하는 값
+
+| 1 epoch 끝 (스텝 1,328 / 2,656) | R13 | R8 clean s42 (끝) |
+|---|:-:|:-:|
+| OOF X SK Δ | +0.0041 [−0.0015, +0.0096] P 0.923 | +0.0082 [+0.0022, +0.0141] P 0.996 |
+| 대리 B 점수 0 대비 몫 | +0.0030 [+0.0009, +0.0052] P 0.999 | +0.0037 [+0.0016, +0.0058] P 1.000 |
+| 대리 B 짝 차이 (R13 − R8) | −0.0006 [−0.0020, +0.0006] P 0.185 | |
+| 검증 짝 대칭화 정확도 | 0.7980 | 0.7814 |
+| 진짜 짝 정확도 (598개) / X ∩ S z 단독 (291행) | 0.7074 / 0.6838 | 0.6890 / 0.6460 |
+
+- 학습 90.4분(4.08초/스텝, R8 3.596). 1 epoch 끝 저장·추론 9.9분. 전체 OOF T는 R8과 같습니다.
+- 실행: Colab T4 VM 1 **2.1647시간**(23:06:49 ~ 01:16:42 KST), VM 2 0.30 ~ 0.31시간(01:26:49 ~ 01:45:03). 합 2.47시간으로 S1 승인 4.5시간 안입니다.
+- 받은 것: 1 epoch 가중치·표 4개 모두 서버 md5 = VM md5. 키가 R8 표와 같고 `s_s1h` 차이는 0입니다.
+- 고친 것:
+  - `fetcher.sh` 조각 이름 버그를 R13 사본과 R4·R8 원본에서 고쳤습니다. GNU `split -d`는 part.89 다음이 part.9000이라 90조각 넘는 파일을 받지 못했습니다. 다른 세션의 사본은 그대로입니다.
+  - `up.sh`가 VM에서 조각을 잇는 제한 시간을 크기에 맞췄습니다.
+- 삭제함: 합 약 11.4GB. 1 epoch 가중치 `out/v15/R13/weights/xenc_clean_ep2e1_seed42.pt`(868,171,240B), 점수 표, 로그는 남겼습니다.
+  - 이어 하기 파일 `out/v15/R13/weights/xenc_clean_ep2resume_seed42.pt`(5,208,739,433B).
+  - `out/v15/R13/work_clean/parts/`(약 4.9GiB), `out/v15/R13/clean/.tmp/` 부분 조각(약 841MB).
+  - `out/v15/R13/smoke/`(약 135MB), `out/v15/R13/dry/`, `out/v15/R13/work_clean/`, `out/v15/R13/s_avg/`.
+
+### 배운 것
+
+- **H22의 epoch 수를 바꾸려면 학습 고리를 바꿔야 합니다.** `h22_epochs=2`만 바꾸면 1 epoch에 cosine 절반이 됩니다.
+- **2 epoch(약 3.4 ~ 3.6시간)는 Colab VM 하나의 3.7시간에 빠듯합니다.** VM마다 3.6 ~ 4.1초/스텝으로 흔들려, 시간 점검이 1.0분 차이로 멈췄습니다.
+- **5.2GB 이어 하기 파일은 Colab CLI로 옮기기에 약합니다.** 받기는 조각 이름 버그로, 올리기는 유휴 끊김으로 막혔습니다. VM 둘로 나눌 학습은 이어 하기 파일을 줄이거나(Adam 모멘트 bf16) VM 하나에 맞춰야 합니다.
+- **짝 정확도와 X 슬롯 이득이 다시 엇갈렸습니다.** 1 epoch 끝은 검증 짝·진짜 짝 정확도가 R8 끝보다 높았지만, OOF X 이득은 낮고 대리 몫은 비슷했습니다(R11과 같은 모양).
+
+파일:
+- 설계 [design.md](analysis_v15/R13_xenc_clean_ep2/design.md), 결과 [result.md](analysis_v15/R13_xenc_clean_ep2/result.md).
+- 코드 `colab/`(`make_deb_run.py`, `bootstrap.sh`, `fetcher.sh`, `up.sh`), `r8lib.py`, `r13_proxy_eval.py`, `run_eval.sh`, `check_recv.py`, `smoke_cpu.py`. 로그 `analysis_v15/R13_xenc_clean_ep2/logs/`.
+- 가중치 `out/v15/R13/weights/xenc_clean_ep2e1_seed42.pt`.
+- 점수 표 `out/v15/R13/clean/xenc_scores_clean_ep2_e1.parquet`, `val_scores_clean_ep2_e1.parquet`, `r8_pxs_e1_{h41,r7}.parquet`.
+
 ## 실험 15-H5. 교차 인코더 학습 짝에 새 공개 행 짝 더하기 (CPU 짝 세기에서 멈춤, 띄우지 않음, GPU 0시간, 제출 없음)
 
 - 가설: H22 교차 인코더(X 슬롯) 학습 짝(R8 clean 22,445)에 `out/v15/H4/h4_new_rows.parquet`(38,193행)에서 같은 네 쌍(gem, glm, fg53, fgfl)의 짝을 더하면 대리 몫이 커진다. 과제 규칙: 새 짝이 R8 clean 짝의 10%(약 2,245) 미만이면 GPU를 쓰지 않는다.
