@@ -198,14 +198,14 @@ def check_s4(a):
         idle = (now - max(ends)) / 60
         if idle > a.s4_min:
             say("WARN", "s4", f"Colab 빔: running 0·queued 0, 마지막 끝 {idle:.0f}분 전 → 대기 카드 요청서 확인")
-    # failed 줄: 12시간 안에 끝난 failed이고, 그 뒤 같은 dispatch의 running·done 줄이 없으면 WARN
+    # failed 줄: 3시간 안에 끝난 failed이고, 그 뒤 같은 dispatch의 running·done 줄이 없으면 WARN
     for qt, qd, r in qrows:
         if len(r) > 7 and r[4].startswith("failed"):
             try:
                 te = ts(r[7])
             except ValueError:
                 te = qt
-            if (now - te) / 3600 > 12:
+            if (now - te) / 3600 > 3:  # 3시간 넘은 failed는 S1이 이미 정리했다고 봄(R13처럼 다시 안 하는 것 포함)
                 continue
             if not any(q2d == qd and q2t > qt and q2[4].startswith(("running", "done", "queued"))
                        for q2t, q2d, q2 in qrows):
