@@ -6633,3 +6633,23 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 > - H3m을 내려면 nf4 판으로 일치율 ≥ 98%를 먼저 재야 합니다. 재기 커널 v2는 12-05 23:55에도 Kaggle에서 QUEUED입니다.
 
 파일: 설계 [design.md](analysis_v15/H3k_kernel/design.md)(10.3 ~ 10.5), 결과 [result.md](analysis_v15/H3k_kernel/result.md), 평가 `h3k_eval.py`·`logs/h3k_eval.log`, 커널 `analysis_v15/H3k_kernel/kernel/`. 산출물 `out/v15/H3k/kernel_out/`, `out/v15/H3k/eval/h3k_eval.json`(git 제외). 삭제함: 점검·올리기용 사본 447M(`result.md` 10장).
+
+## 재는 일 15-R15. H3m(Qwen3-8B-Base L18A) nf4-bf16을 Colab에서 다시 돌려 PC 재현과 넓힌 대리 ΔBA 재기 — 재현 2/10 확인, 대리 재지 않음 (Colab T4 0.4475시간, 사용자 결정 U2로 마감, 제출 없음)
+
+> [!NOTE]
+> **요약** · H3m fold 모델 10개(시드 42·1042 × fold 5)를 train_h3.py 원문 정의 그대로 nf4-bf16으로 Colab에서 돌려 PC OOF 재현(≥ 98%)을 확인하고, 대리 6,295행에서 "H3m 경로 − v15 경로" ΔBA를 재려 했습니다.
+> A100·L4가 안 잡혀 T4가 잡혔고, T4는 bf16 0.93초/행이라 미리 정한 사다리로 대리가 꺼졌습니다. 재현은 **s42 fold 0 0.9963, s1042 fold 0 0.9926**(H3k fp16 0.8783과 달리 PC와 거의 같음).
+> S1이 둘째 VM(L4/A100)을 승인했으나 사용자 결정 U2(H3m은 대리 판정 없이 바로 제출)로 거두고 마감했습니다. **판정 입력 없음.**
+
+> [!IMPORTANT]
+> - 설계 `analysis_v15/R15_h3m_proxy/design.md`(커밋 60f4550, 결과 전), 코드 016a559(점검 C1~C4 통과: C2 서버 경로가 H3k +0.0022·274/260 재현, C3 일치 1.0), VM 2 준비 05d30c6.
+> - 외부 가중치는 Qwen/Qwen3-8B-Base 공식 원본(revision 49e3418f, sha256)과 우리 H3m 어댑터뿐입니다.
+> - 설계 4.1 조건(10개 모두 ≥ 0.98)은 2개만 확인했습니다.
+
+### 배운 것
+
+- Colab T4는 nf4-bf16 8B 판독기 추론이 0.93초/행(PC 3060의 약 9배)이라 대리 재기에 못 씁니다. bf16이 필요한 일은 요청서 GPU 목록에서 T4를 빼야 합니다.
+- nf4-bf16은 bnb 0.50.2, torch 2.14/transformers 5.24.0에서도 PC 값을 재현합니다(로짓 최대 차이 0.07). 재현 실패는 fp16 쪽 문제였습니다(H3k).
+
+파일: 설계 [design.md](analysis_v15/R15_h3m_proxy/design.md), 결과 [result.md](analysis_v15/R15_h3m_proxy/result.md), 코드 `r15_infer.py`·`colab/`·`r15_eval.py`·`r15_xeval.py`·`make_inputs.py`·`smoke_cpu.py`, 로그 `analysis_v15/R15_h3m_proxy/logs/`, VM 1 산출 `out/v15/R15/vm1_t4/`.
+- 삭제함: `out/v15/R15/smoke/` 38M, `out/v15/R15/smoke_c2/` 13M, `out/v15/R15/proxy_ds/` 4.4M.
