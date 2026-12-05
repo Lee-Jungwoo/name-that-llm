@@ -6550,3 +6550,14 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 삭제함: 이어 하기 체크포인트 `run_main/ntl_lora_v15h4_stage1_ckpt.pt` 95M, `out/v15/H4/smoke/` 89M. 최종 가중치·OOF·로그·곡선은 남겼습니다.
 
 파일: 설계 [design.md](analysis_v15/H4_newrows/design.md), 결과 [result.md](analysis_v15/H4_newrows/result.md), 코드 `train_h4.py`·`run_h4_gpu.sh`·`smoke_cpu_h4.py`, 로그 `analysis_v15/H4_newrows/logs/`. 산출물 `out/v15/H4/oof.npz`(md5 0236629ef052fa2694089086a75cd3fc), `run_main/` Stage 1b·fold 가중치 6개(git 제외).
+
+## 실험 15-H3k. H3m(Qwen3-8B-Base 앞 18층 L18A) 두 시드 10 fold 커널 커밋 실행과 넓힌 대리 재기 (Kaggle T4 fp16 3.3시간, 제출 없음, 판정에 쓰지 않음)
+
+> **요약** · v15 커널의 lora 자리에 H3m 두 시드(42·1042) × fold 5 = fold 모델 10개를 넣었습니다. Kaggle T4에서 커밋 실행을 한 번 했고(198.3분, 모두 끝남), 대리 표본 B 6,295행(H41 2,700 + R7 새 행 3,595)에서 H3m 경로와 v15 경로를 비교했습니다.
+> 추론 방식 재기 커널이 Kaggle GPU를 배정받지 못해(13:54 ~ 20:30 QUEUED, CPU 커널은 바로 돎) S1 승인으로 fp16으로 바로 냈습니다. 커널 안 검증 행 다시 계산의 PC OOF와 1순위 일치율이 **0.8783**(< 98%)이라, 미리 적은 규칙대로 **대리 값을 판정에 쓰지 않습니다**. T4 fp16 fold BA 평균은 0.6046으로 PC(nf4 몸통, 계산 bf16) 0.6164보다 낮습니다. **이 fp16 판은 H3m을 재현하지 못합니다.**
+> - 참고값: H3m 경로 − v15 경로 ΔBA **+0.0022** [−0.0055, +0.0098] P 0.706 (고침 274 / 망침 260). 이 값만으로도 "못 가림"이고, 해 문턱에는 걸리지 않습니다. H41 부분은 +0.0056 P 0.847, 새 행 부분은 −0.0003 P 0.482입니다.
+> - 단독 대리 BA: H3m 0.5387 대 4B fold 평균 0.5294 (+0.0092 [−0.0008, +0.0184] P 0.965), 8B 예산 A 0.4751. 경고 없음.
+> - 커널 안 OOF 점검: 블렌드 서버와 같음, 게이트 뒤 +0.00037, SK +0.00074(허용 0.0005 넘음). Kaggle 환경의 특화 분류기 학습 차이로 봅니다(4B 기준선도 Kaggle에서 0.6427/0.6409 대 서버 0.6420).
+> - H3m을 내려면 nf4 판으로 일치율 ≥ 98%를 먼저 재야 합니다. 재기 커널 v2는 12-05 23:55에도 Kaggle에서 QUEUED입니다.
+
+파일: 설계 [design.md](analysis_v15/H3k_kernel/design.md)(10.3 ~ 10.5), 결과 [result.md](analysis_v15/H3k_kernel/result.md), 평가 `h3k_eval.py`·`logs/h3k_eval.log`, 커널 `analysis_v15/H3k_kernel/kernel/`. 산출물 `out/v15/H3k/kernel_out/`, `out/v15/H3k/eval/h3k_eval.json`(git 제외). 삭제함: 점검·올리기용 사본 447M(`result.md` 10장).
