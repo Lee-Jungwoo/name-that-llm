@@ -6653,3 +6653,13 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v15/R15_h3m_proxy/design.md), 결과 [result.md](analysis_v15/R15_h3m_proxy/result.md), 코드 `r15_infer.py`·`colab/`·`r15_eval.py`·`r15_xeval.py`·`make_inputs.py`·`smoke_cpu.py`, 로그 `analysis_v15/R15_h3m_proxy/logs/`, VM 1 산출 `out/v15/R15/vm1_t4/`.
 - 삭제함: `out/v15/R15/smoke/` 38M, `out/v15/R15/smoke_c2/` 13M, `out/v15/R15/proxy_ds/` 4.4M.
+
+## 재는 일 15-G1. 공식 GLM-5.3·Flash 원본을 우리가 양자화해 우도 특징을 내는 길의 실현성 (CPU·종이 계산만, GPU 0, 받기 0, 제출 없음)
+
+> [!NOTE]
+> **요약** · **된다. 다만 숫자 하나가 막는다.** 공식 `zai-org/GLM-5.3`(753.3 B, 활성 약 40 B, FP8 755.7 GB, GLM-5.3 License = 재배포 허용)과 `zai-org/GLM-5.3-Flash`(321.3 B, 활성 18 B, FP8 328.4 GB, MIT)는 공개 노트북이 쓴 모델과 같다고 봅니다(조각 크기, DSA `index_topk 2048`, 채팅 접두가 맞음).
+> 길 (a): PC에서 층 조각 단위로 흘려 받아 IQ3_XXS 층 조각 GGUF로 우리가 양자화합니다. 결과 약 402 GB(추정), PC 디스크 최대 약 520 GB입니다. Kaggle T4×2 test 4,000행 두 모델 다 읽기는 6.40시간(공개 실측 계수 0.011·0.020초/토큰 행, 고정 23·30분), v15 커널을 더하면 약 7.4시간 < 9시간입니다.
+> **막는 숫자: Kaggle 비공개 저장 한도 100~200 GB(2차 출처) < 402 GB.** 공개 데이터셋으로 올려야 하고, 이것은 사용자 결정입니다. bnb nf4(b)는 안 됩니다(약 390 GB를 GPU에 올려야 함). Flash만(약 120 GB)은 Δ 근거가 없습니다(공개: GLM-5.3 단독 +0.004, 쌍 +0.035). test 우도는 커널 재실행 안에서만 계산할 수 있고, 미리 계산할 수 있는 것은 train 특징(약 4.6 GPU시간)뿐입니다.
+> 다음 카드 비용(추정): 벽시계 3~4일, Kaggle GPU 약 12시간, PC CPU 10~20시간. 기대 LB +0.007 ~ +0.015(추정).
+
+파일: [result.md](analysis_v15/G1_glm_feas/result.md), HF API 원값 `analysis_v15/G1_glm_feas/hf_meta.tsv`. 삭제함: 없음.
