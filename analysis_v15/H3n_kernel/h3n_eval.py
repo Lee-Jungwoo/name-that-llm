@@ -1,4 +1,8 @@
-"""v15-H3k 커밋 실행 출력 확인과 대리 test 경로 평가 (design.md 6장, 8장).
+"""v15-H3n 평가 (analysis_v15/H3k_kernel/h3k_eval.py 사본, design.md 7장). 바꾼 것: 기본 경로 out/v15/H3n, "H3N 대리 표본" 알림은 기록만,
+해석 줄은 design.md 7.2(H3m 교체가 대리로 넘어감 / 안 넘어감 / 못 가림), 5절 nf4 대 fp16(H3k) 비교를 더함. X 구성(7.3)은 h3n_xeval.py.
+아래는 H3k 설명 그대로.
+
+v15-H3k 커밋 실행 출력 확인과 대리 test 경로 평가 (design.md 6장, 8장).
 
 bootstrap은 tools/eval/proxy_boot.py의 paired_group_boot만 씁니다(새로 쓰지 않음). 묶음 단위는 R7과 같은 고친 프롬프트 키입니다
 (H41 행 = out/v15/R7/proxy/r7_h41_overlap.parquet의 prompt_key, 새 행 = out/v15/R7/proxy/r7_proxy.parquet의 prompt_key).
@@ -24,8 +28,8 @@ sys.path.insert(0, str(ROOT / "tools/eval"))
 from proxy_boot import bas, paired_group_boot  # noqa: E402
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--kernel-out", default=str(ROOT / "out/v15/H3k/kernel_out"))
-ap.add_argument("--out", default=str(ROOT / "out/v15/H3k/eval"))
+ap.add_argument("--kernel-out", default=str(ROOT / "out/v15/H3n/kernel_out"))
+ap.add_argument("--out", default=str(ROOT / "out/v15/H3n/eval"))
 a = ap.parse_args()
 KO, OUT = Path(a.kernel_out), Path(a.out)
 OUT.mkdir(parents=True, exist_ok=True)
@@ -47,8 +51,11 @@ print("== 0. 커널 출력 확인")
 logs = sorted(KO.glob("*.log"))
 txt = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in logs)
 check("끝 표시 있음, 실패 표시 없음", "== H3K DONE ==" in txt and "== H3K FAIL ==" not in txt, f"로그 {[p.name for p in logs]}")
-soft = [s for s in R["notes"]]
-check("알림(H3K PROXY FAILED / H3K CHECK FAILED / 대리 끔) 없음", not soft and "FAILED" not in txt, str(soft))
+soft = [s for s in R["notes"] if not s.startswith("H3N 대리 표본")]  # v15-H3n: 표본 줄임·끔은 미리 적은 규칙(design.md 4장)이라 기록만
+print(f"대리 표본 정하기(design.md 4장): {R.get('proxy_pick')} | 알림 {[s for s in R['notes'] if s.startswith('H3N')]}")
+check("알림(H3K PROXY FAILED / H3K CHECK FAILED / 커밋 멈춤의 대리 끔) 없음", not soft and "FAILED" not in txt, str(soft))
+check("nf4 사전 점검 통과, 판독기 nf4-bf16·Linear4bit 126", "[H3N] nf4 사전 점검 통과" in txt and R["build"]["mode"] == "nf4-bf16" and R["build"]["n_linear4bit"] == 126,
+      next((l for l in txt.splitlines() if "nf4 사전 점검" in l), "")[:300])
 print(f"환경: {R['env']}")
 print(f"판독기: {({k: R['build'][k] for k in ('mode', 'model_class', 'hidden_size', 'layers_orig', 'keep', 'n_lora', 'n_linear4bit', 'trainable', 'missing', 'unexpected_kept_layers', 'attn', 'emb_dtype', 'amp', 'bitsandbytes', 'read_s')})}")
 want = [(s, k) for k in CONF["folds"] for s, _ in CONF["seeds"]]
@@ -66,9 +73,9 @@ oc = R.get("oof_check") or {}
 check("커널 안 OOF 점검: 서버 ntl_eval 교체 lora 값과 ±0.0005", oc.get("ok") is True, f"블렌드 {oc.get('blend'):.6f} / 게이트 뒤 {oc.get('gate'):.6f} / SK {oc.get('sk'):.6f} | "
       f"기대 {oc.get('expect')} | 차이 {({k: round(v, 6) for k, v in (oc.get('diff') or {}).items()})}")
 rc = R.get("recheck")
-agree_ok = bool(rc) and rc["top1_agree"] >= 0.98  # design.md 10.4: 재기를 건너뛰었으므로 이 일치율이 판정 조건(미만이면 대리 값을 판정에 쓰지 않음)
+agree_ok = bool(rc) and rc["top1_agree"] >= 0.98  # design.md 7.1: 이 일치율이 판정 조건(미만이면 대리 값은 참고만)
 if rc:
-    check("검증 행 다시 계산: PC OOF와 1순위 일치율 ≥ 98% (design.md 10.4: 미만이면 대리 경로 값을 판정에 쓰지 않음)", rc["top1_agree"] >= 0.98,
+    check("검증 행 다시 계산: PC OOF와 1순위 일치율 ≥ 98% (design.md 7.1: 미만이면 대리 값은 참고만)", rc["top1_agree"] >= 0.98,
           f"fold 모델 {rc['models']}개 {rc['rows']:,}행, 일치율 {rc['top1_agree']:.4f} (다른 행 {rc['n_diff']}), 로짓 최대 차이 {rc['maxdiff']:.4g}, {rc['s_per_row']:.4f}초/행")
     print("| 시드 | fold | 어댑터 읽기 초 | test 3행 초 | 대리 행 | 대리 초/행 | 검증 행 | 검증 초/행 | fold BA (T4) | fold BA (PC) | 1순위 일치율 | 로짓 최대 차이 | test 3행 1순위 같음 |\n|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|")
     for f in R["folds"]:
@@ -151,13 +158,24 @@ if pr and (KO / "h3k_proxy.npz").exists():
     if not (use and agree_ok):
         reading = "판정에 쓰지 않음 (" + ("배선 1순위 차이 2% 초과" if not use else "검증 행 1순위 일치율 98% 미만") + ")"
     elif m["p_pos"] >= 0.90:
-        reading = "주 분기 8B 교체는 대리로 넘어감 (P ≥ 0.90)"
+        reading = "H3m 교체가 대리로 넘어감 (P ≥ 0.90)"
     elif m["p_pos"] <= 0.10:
         reading = "안 넘어감 (P ≤ 0.10)"
     else:
         reading = "못 가림 (0.10 < P < 0.90)"
-    print(f"해석(design.md 10.3, 미리 적음): P(Δ > 0) {m['p_pos']:.3f} → **{reading}**")
+    print(f"해석(design.md 7.2, 미리 적음, 표본 {pr['set']} {n:,}행): P(Δ > 0) {m['p_pos']:.3f} → **{reading}**")
     S["reading"] = reading
+    # ---- (v15-H3n) nf4 대 fp16(H3k 커널) H3m 대리 로짓
+    try:
+        zk = np.load(ROOT / "out/v15/H3k/kernel_out/h3k_proxy.npz")
+        pk = dict(zip(zk["ids"].astype(str), zk["h3m_px"].argmax(1)))
+        f16 = np.array([pk[i] for i in ids])
+        pk2 = dict(zip(zk["ids"].astype(str), zk["pred_h3m"]))
+        S["nf4_vs_fp16"] = dict(alone_top1_agree=float((f16 == z["h3m_px"].argmax(1)).mean()), alone_ba_fp16=bas(y, f16), alone_ba_nf4=bas(y, z["h3m_px"].argmax(1)),
+                                path_top1_agree=float((np.array([pk2[i] for i in ids]) == pred["h3m"]).mean()), path_ba_fp16=bas(y, np.array([pk2[i] for i in ids])))
+        print(f"\n== nf4 대 fp16(H3k) H3m 대리 로짓 (같은 행 {n:,}): {S['nf4_vs_fp16']}")
+    except Exception as e:  # noqa: BLE001
+        print(f"nf4 대 fp16 비교 못 함: {type(e).__name__}: {e}")
     # ---- 2. 단독 대리 BA
     sa = S["cmp"]["단독: H3m fold 평균 − 4B fold 평균"]
     al = {nm: dict(h3m=bas(y[k], pred["h3m_alone"][k]), l4=bas(y[k], pred["l4"][k])) for nm, k in (("전체", np.ones(n, bool)), ("H41", part == 0), ("새 행", part == 1)) if k.any()}
@@ -177,6 +195,23 @@ if pr and (KO / "h3k_proxy.npz").exists():
 else:
     print(f"\n== 1. 대리 test 경로: 없음 (알림 {R['notes']})")
 S["verdict_proxy"] = verdict_proxy
+if not pr:
+    S["reading"] = "대리 값 없음 (" + ("검증 행 일치율 98% 미만이라 어차피 참고값" if not agree_ok else "대리 계산이 꺼짐") + ")"
+    print(f"해석(design.md 7.2): {S['reading']}")
+# ---- (v15-H3n) 검증 행 다시 계산: nf4 대 fp16(H3k) fold 모델별
+try:
+    RK = json.load(open(ROOT / "out/v15/H3k/kernel_out/h3k_report.json", encoding="utf-8"))
+    fk = {(f["seed"], f["fold"]): f for f in RK["folds"]}
+    print("\n| 시드 | fold | 일치율 nf4 | 일치율 fp16(H3k) | fold BA nf4 | fold BA fp16 | fold BA PC |\n|:-:|:-:|:-:|:-:|:-:|:-:|:-:|")
+    for f in R["folds"]:
+        if "re_top1_agree" in f:
+            g_ = fk.get((f["seed"], f["fold"]), {})
+            print(f"| {f['seed']} | {f['fold']} | {f['re_top1_agree']:.4f} | {g_.get('re_top1_agree', float('nan')):.4f} | {f['re_ba']:.4f} | {g_.get('re_ba', float('nan')):.4f} | {f['re_ba_pc']:.4f} |")
+    if rc:
+        print(f"전체: nf4 {rc['top1_agree']:.4f} (fold BA 평균 {np.mean([f['re_ba'] for f in R['folds'] if 're_ba' in f]):.4f}) | fp16 {RK['recheck']['top1_agree']:.4f} | "
+              f"PC fold BA 평균 {np.mean([f['re_ba_pc'] for f in R['folds'] if 're_ba_pc' in f]):.4f}")
+except Exception as e:  # noqa: BLE001
+    print(f"H3k 비교 못 함: {type(e).__name__}: {e}")
 
 # ---------------------------------------------------------------- 4. 시간
 print("\n== 4. 시간")
