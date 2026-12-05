@@ -3,7 +3,7 @@
 제목: v15 R13 실행 요청: DeBERTa 쌍 교차 인코더 학습 **2 epoch**(seed 42), R8과 같은 clean 짝 22,445개로 (R8 clean 실행과 epoch 수 한 가지만 다름. Stage 1b에서 학습 짝 21,242개 2 epoch 2,656스텝 + 1 epoch 끝 추론 + 학습 끝 추론(순서쌍 14,344개) + 대리 순서쌍 448 + 920개 두 번, colab T4, 약 3.1 ~ 3.6시간, STOP_H 3.7)
 순서: **R12(`ntl-v15r12`)가 다 끝난 뒤**에 시작해 주세요(S1 지시: R12 뒤 순차, 약 23:50 예상). 돌고 있는 R12 VM을 멈추지 마세요. R12와 겹쳐 시작하지 마세요. `pgv4-*`와 다른 실험 세션은 건드리지 마세요. 세션 이름 `ntl-v15r13`, 작업 폴더 `out/v15/R13/work_clean/`.
 외부 가중치: 없음(우리 v11 H4 DeBERTa Stage 1b, 베이스 microsoft/deberta-v3-large 공식 원본). 올리는 가중치는 그 파일 하나이고 H22·R4·R8·R11·R12와 같습니다. 사전학습 가중치는 받지 않습니다.
-실행물: out/v15/R13/run/clean_ep2.ipynb (실행 사본 md5 629bda246515ed3034908068c800c045, 원본 노트북 name_that_llm_v14_H22.ipynb. CPU smoke 점검 점검 21/21 맞음(이어 하기 = 끊김 없는 실행, 차이 0). R8 실행 사본 out/v15/R8/run/clean.ipynb 대비: NTL_CFG의 h22_epochs 2·h22_curve_points 20, 꼬리표 clean_ep2, 학습 고리를 epoch 고리로, epoch 1 끝에 1 epoch 산출·이어 하기 파일 저장.)
+실행물: out/v15/R13/run/clean_ep2.ipynb (실행 사본 md5 629bda246515ed3034908068c800c045, 원본 노트북 name_that_llm_v14_H22.ipynb. CPU smoke 점검 21/21 맞음(이어 하기 = 끊김 없는 실행, 차이 0). R8 실행 사본 out/v15/R8/run/clean.ipynb 대비: NTL_CFG의 h22_epochs 2·h22_curve_points 20, 꼬리표 clean_ep2, 학습 고리를 epoch 고리로, epoch 1 끝에 1 epoch 산출·이어 하기 파일 저장.)
   도구: **analysis_v15/R13_xenc_clean_ep2/colab/** (R11 도구의 사본. 세션 이름 ntl-v15r13, 저장 위치 out/v15/R13/clean/, STOP_H 3.7. R8·R11·R12 폴더의 도구는 쓰지 마세요: 다른 폴더에 씁니다)
 GPU 한도: **VM 1개, GPU 최대 3.7시간, 넘으면 멈춤** (S1 승인: VM 1 3.7시간 안. 나누면 합계 4.5시간 안). VM 안 NTL_STOP_AT = VM_START + 3.7시간(vm_chain.py가 넣음). 3.8시간이 되면 끝나지 않았어도 세션을 종료해 주세요(그 전에 아래 5의 이어 하기 파일이 받아졌는지 봐 주세요).
   bootstrap이 두 번 실패해 새 VM이 필요하면 쓴 시간을 알려 주시고, 새 VM에서 같은 명령을 STOP_H 3.7로 한 번만 다시 해 주세요(VM이 4시간에 사라지므로 STOP_H는 줄이지 않습니다).
