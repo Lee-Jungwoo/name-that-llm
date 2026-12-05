@@ -1,0 +1,112 @@
+===== expq v15_h8_smoke_cpu_r2 시작 2026-12-06 06:02:03 =====
+### 2026-12-06 06:02:03 H8 CPU smoke 시작 (001b27c)
+out/v15/H8/smoke/run/train_h6c_run.py | md5 faf7c2fcccf6a8b21b4e0f50eaf618f6 | 원본 md5 7c8af11147252cca169f40826e4bffd7 | 'H6c' 줄 41개
+out/v15/H8/smoke/run/train_h8_run.py 저장: md5 f2a4da4177f2e144846d6b16df537617 | 'H8' 들어간 줄 60개 | 원본 md5 faf7c2fcccf6a8b21b4e0f50eaf618f6
+faf7c2fcccf6a8b21b4e0f50eaf618f6  out/v15/H8/smoke/run/train_h6c_run.py
+f40fc88b35b5a9e57d16b62e70908dd0  analysis_v15/H8_14b_bf16/make_h8_run.py
+f2a4da4177f2e144846d6b16df537617  out/v15/H8/smoke/run/train_h8_run.py
+f2a4da4177f2e144846d6b16df537617  analysis_v15/H8_14b_bf16/train_h8_run.py
+저장소의 train_h8_run.py = 지금 만든 사본
+PASS 토크나이저 tokenizer.json md5 = H6 PC 설계 2.1절 3f99a313c3754208a7f3acfccadc53cd
+PASS 토크나이저 tokenizer_config.json md5 = H6 PC 설계 2.1절 5a655ca7878bcd7dd398020de8f7df9b
+작은 모델 hidden 32, 층 18, 헤드 2(KV 1) -> 기대 학습 파라미터 69,010
+--- E_budget_stop: 종료 코드 5, 541초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/E_budget_stop.log
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 | 행 md5 = H3m 58d29eed… True -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10,513, gemin
+    == H8 시작 (Colab 실행 사본, 백본 bf16, NTL_STOP_AT None): stage main | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/e_work | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/e_out | 백본 /home/ubuntu/develop/jungwoo/cau/26_2/name-tha
+    == H8 BUDGET FRAC 0.7 == P2: stage1_frac 1.0 예상 3.01시간 x r 1.1 = 3.31시간 > 0.1시간 -> stage1_frac 0.7: 3.01시간 x r = 3.31시간 (그래도 넘음) (design.md 4장)
+    == H8 BUDGET STOP == stage1_frac 0.7에서도 예상이 0.1시간을 넘어 시작하지 않습니다 ({'full_total_h': 3.009, 'full_x_r': 3.31, 'frac': 0.7, 'total_h': 3.007, 'x_r': 3.307, 'budget_h': 0.1, 'fits': False}). | 8.9분
+    P6
+    멈춤
+PASS E 종료 코드 5, BUDGET FRAC 0.7 줄(그래도 넘음), BUDGET STOP, 체크포인트 없음 rc 5
+PASS E T3 230,950행, 행 md5 = H3m True 
+PASS E P6 가짜 OOM 처리 
+--- A_first_frac07: 종료 코드 1, 549초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/A_first_frac07.log
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 | 행 md5 = H3m 58d29eed… True -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10,513, gemin
+    [stage1] H6c 배치 순서 해시: seed 42 epoch 0, 마이크로 배치 4 x 누적 2, 행 64 -> 5bfee905cb21 | 길이 md5 6e72c6d7a65d
+    == H8 시작 (Colab 실행 사본, 백본 bf16, NTL_STOP_AT None): stage main | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/root/out/v15/H8/run_main | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/root/out/v15/H8 | 백본 /home/ubuntu/devel
+    == H8 BUDGET FRAC 0.7 == P2: stage1_frac 1.0 예상 3.01시간 x r 1.1 = 3.31시간 > 3.3085시간 -> stage1_frac 0.7: 3.01시간 x r = 3.31시간 (맞음, 이 값으로 시작) (design.md 4장)
+    == H8 FAIL == LoRA 학습을 마치지 못했습니다(STAGE1 미완료 또는 탐침 멈춤). | 9.0분
+    [stage1] 체크포인트 저장: 2/6 스텝 | 1.2분
+    [stage1] 시간 예산 도달, 2/6 스텝에서 중단
+    P6
+    고른 설정
+PASS A BUDGET FRAC 0.7(맞음), 탐침 P2, 종료 코드 1, 체크포인트 2/6 frac 0.7 rc 1 (2, 6, 0.7)
+PASS A probe.json stage1_frac 0.7, h8_frac_auto 기록, 후보 7개 {'full_total_h': 3.009, 'full_x_r': 3.31, 'frac': 0.7, 'total_h': 3.007, 'x_r': 3.307, 'budget_h': 3.3085, 'fits': True}
+PASS A T6 점검 되살림(grad_ckpt·grad_norm_pos·attn_pos) 
+--- B_curve_stop: 종료 코드 6, 85초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/B_curve_stop.log
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 | 행 md5 = H3m 58d29eed… True -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10,513, gemin
+    [stage1] H6c 배치 순서 해시: seed 42 epoch 0, 마이크로 배치 4 x 누적 2, 행 64 -> 5bfee905cb21 | 길이 md5 6e72c6d7a65d
+    == H8 시작 (Colab 실행 사본, 백본 bf16, NTL_STOP_AT None): stage main | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/root/out/v15/H8/run_main | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/root/out/v15/H8 | 백본 /home/ubuntu/devel
+    == H8 CURVE STOP == 점 4 BA 0.0352 < 1.9700 (H3m 2.0000 - 0.03). 이어 하지 않습니다(design.md 5장). | 1.3분
+    H8 곡선 점검 점 4/8 (3/6, 50%): BA 0.0352 vs H3m 2.0000 - 0.03 = 1.9700 -> 멈춤
+    [stage1] 체크포인트에서 이어 하기: 2/6 스텝 (epoch 0, 마이크로 배치 4부터), loss 4.763 | 이어 한 시각 2026-12-06 06:21:00
+PASS B probe.json frac 0.7 읽음, 이어 하기 2/6, 곡선 점 4에서 CURVE STOP(6) rc 6
+--- C_vmstop_before_fold0: 종료 코드 3, 203초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/C_vmstop_before_fold0.log
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 | 행 md5 = H3m 58d29eed… True -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10,513, gemin
+    [stage1] H6c 배치 순서 해시: seed 42 epoch 0, 마이크로 배치 4 x 누적 2, 행 64 -> 5bfee905cb21 | 길이 md5 6e72c6d7a65d
+    == H8 시작 (Colab 실행 사본, 백본 bf16, NTL_STOP_AT 1796506002): stage main | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/root/out/v15/H8/run_main | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/root/out/v15/H8 | 백본 /home/ubuntu
+    == H8 VM STOP == seed 42 fold 0 시작 전: NTL_STOP_AT까지 2분 < 필요 1000.0분. 끝난 fold []. 다음 VM에서 같은 MODE로 이어 합니다. | 3.3분
+    H8 곡선 점검 점 4/8 (3/6, 50%): BA 0.0352 vs H3m -1.0000 - 0.03 = -1.0300 -> 계속
+    [stage1] 체크포인트에서 이어 하기: 2/6 스텝 (epoch 0, 마이크로 배치 4부터), loss 4.763 | 이어 한 시각 2026-12-06 06:22:25
+PASS C 곡선 점검 계속, Stage 1 완료(6스텝, 앞 70%), fold 0 앞 VM STOP(3) rc 3
+PASS C 곡선 점 스텝 {1..6}, 배치 순서 해시 A·B·C 같음 (['5bfee905cb21'], ['5bfee905cb21'], ['5bfee905cb21'])
+--- D_main_done: 종료 코드 0, 1974초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/D_main_done.log
+    == H8 시작 (Colab 실행 사본, 백본 bf16, NTL_STOP_AT None): stage main | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/root/out/v15/H8/run_main | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/root/out/v15/H8 | 백본 /home/ubuntu/devel
+    == H8 MAIN GPU DONE == | 32.8분
+    H8 fp16 추론 점검 (fold 0 540행, 얼린 백본 텐서 199개 -> fp16 0.01GiB, autocast fp16, 배치 16): argmax 일치 1.0000 | BA fp16 0.0519 / bf16 0.0519 | 로짓 최대 |차| 0.0018 | NaN·inf 행 0 | GPU 최대 - | 0.5행/초 -> 참고 기준(일치 >= 0.98, NaN·inf 0) True | 저장 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/r
+    H6c seed 42 fold 0 시작: 남은 inf분 >= 필요 0.0분 | 0.2분
+    H6c seed 42 fold 1 시작: 남은 inf분 >= 필요 0.0분 | 2.2분
+    H6c seed 42 fold 2 시작: 남은 inf분 >= 필요 0.0분 | 4.8분
+    H6c seed 42 fold 3 시작: 남은 inf분 >= 필요 0.0분 | 8.3분
+    H6c seed 42 fold 4 시작: 남은 inf분 >= 필요 0.0분 | 11.5분
+    합친 OOF BA 0.0456 | fold별 0.0519 0.0389 0.0500 0.0519 0.0352 | 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H8/smoke/work/root/out/v15/H8/oof.npz md5 ff7d80d88cacfc8cc9b1da326d5bb4ed
+PASS D MAIN DONE, oof (2699 x 18), test (3 x 18), fold = oof_v4, fold 어댑터 5개 rc 0
+PASS D fp16 추론 점검 줄·npz·기록(오류 없음) {'done': True, 'rows': 540, 'n_cast': 199, 'agree': 1.0, 'ba_fp16': 0.05185185185185184, 'ba_bf16': 0.05185185185185184, 'max_abs_diff': 0.001754462718963623, 'nonfinite_rows': 0, 'peak_gib': None, 'frozen_fp16_gib': 0.009, 'rows_per_s': 0.49, 'batch': 16, 'gpu': 'cpu', 'guide_ok': True}
+PASS D r 1.10, tag v15h8, 곡선 기록 점 4, stage1_frac 0.7 (0.7, {'4': {'step': 3, 'n_steps': 6, 'ba': 0.03518518518518518, 'loss': 3.014556407928467, 'h3m': -1.0, 'thr': -1.03, 'ok': True}})
+### H8 SMOKE 통과 | 3355초
+	Command being timed: "out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v15/H8_14b_bf16/smoke_cpu.py out/v15/H8/smoke/run/train_h8_run.py out/v15/H8/smoke/work out/v15/H8/smoke/tok14b"
+	User time (seconds): 1583.29
+	System time (seconds): 56.16
+	Percent of CPU this job got: 48%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 55:56.15
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1592884
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 118
+	Minor (reclaiming a frame) page faults: 25626828
+	Voluntary context switches: 6711
+	Involuntary context switches: 606754
+	Swaps: 0
+	File system inputs: 145392
+	File system outputs: 307152
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+	Command being timed: "bash -c bash analysis_v15/H8_14b_bf16/run_smoke.sh"
+	User time (seconds): 1583.47
+	System time (seconds): 56.22
+	Percent of CPU this job got: 48%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 55:56.76
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1592884
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 120
+	Minor (reclaiming a frame) page faults: 25639265
+	Voluntary context switches: 6737
+	Involuntary context switches: 607567
+	Swaps: 0
+	File system inputs: 146848
+	File system outputs: 307552
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
