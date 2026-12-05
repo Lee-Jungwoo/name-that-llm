@@ -1,0 +1,15 @@
+{
+  "title": "v15-H3s 비공개 데이터셋 올리기 (우리가 학습한 clean3 교차 인코더 R8 s42·R11 s142·R12 s242 + OOF 짝 점수 표, 약 2.6GB)",
+  "requester_name": "v15-H3s",
+  "requester_dispatch": "ctx_206139ac78f0",
+  "kind": "cpu",
+  "job_id": "v15_h3s_upload_xenc",
+  "cmd": "bash analysis_v15/H3s_kernel/upload_xenc_ds.sh",
+  "log": "analysis_v15/H3s_kernel/logs/upload_xenc_ds.log",
+  "outputs": ["out/v15/H3s/xds_files.txt", "out/v15/H3s/xds_md5.txt"],
+  "done_marker": "### H3s 데이터셋 올림",
+  "fail_marker": "== H3S DS 실패 ==",
+  "est_mem_gb": 1,
+  "est_cores": 1,
+  "timeout_h": 1.5
+}
