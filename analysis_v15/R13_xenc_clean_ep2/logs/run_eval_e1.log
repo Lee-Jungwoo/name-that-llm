@@ -1,0 +1,72 @@
+### 2026-12-06 01:15:52 R13 평가 e1 시작 (b00b0f1)
+3606383a20e9e607f51993439bd883c0  tools/eval/ntl_eval.py
+0947ec79b67ec2b56c35ce7cef529406  tools/eval/proxy_boot.py
+c9a58e61ed3534a285129e9fe6914873  analysis_v14/H22_pair_xenc/h22lib.py
+03571ea0c7d8d13b24b0178c1d4ec746  analysis_v15/R4_xenc_seed3/avg3.py
+02b96aa937877dfb271b000ffeb4a776  analysis_v15/R13_xenc_clean_ep2/r8lib.py
+02b96aa937877dfb271b000ffeb4a776  analysis_v15/R8_xenc_clean/r8lib.py
+5063bfdf4bd2e0f0a2fe989a295f579a  out/v15/R13/clean/xenc_scores_clean_ep2_e1.parquet
+f8e9012c8c858db195adab4c7196ad61  out/v15/R8/clean/xenc_scores_clean.parquet
+--- clean_ep2_e1
+  [X 슬롯 'clean_ep2_e1' (out/v15/R13/clean/xenc_scores_clean_ep2_e1.parquet:s), 없는 짝 규칙 avail] 재분배한 슬롯 393 / X 393 (gem 171, glm 114, fg53 52, fgfl 56) | 필요한 순서쌍 552개 중 표에 있는 것 552개 | 짝 상대 일부만 있는 슬롯 0, 하나도 없는 슬롯 0
+    T_(p,k) nested: gem [1, 1.5, 1.5, 1, 1.5], glm [8, 8, 5, 1, 8], fg53 [8, 3, 8, 3, 2], fgfl [1.5, 2, 2, 2, 2]
+    게이트 + Sinkhorn(SK) 0.6487 (기준 0.6446) Δ +0.0041 [-0.0015, +0.0096] P(Δ>0) 0.923 | Δ>0 fold 5/5
+    SK 예측이 다른 지문 82개 | 고침 33 / 망침 22 | f 0.0204 | OOF 차이의 SD 0.0027 (가릴 수 있는 최소 이득 +0.0068) | LB 차이의 예상 SD 0.0036 (Public 1600행 추정, 채택 띠 ≥ +0.0071)
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: 기준 + X 슬롯 clean_ep2_e1
+  SK Δ +0.0041 [-0.0015, +0.0096] P(Δ>0) 0.923 | 고침 33 / 망침 22 | f 0.0204
+  작은 묶음 경로 Δ: +0.0001 [-0.0005, +0.0007] P 0.620
+  규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+### NTL_EVAL 끝 [26초]
+--- clean_s42
+  [X 슬롯 'clean' (out/v15/R8/clean/xenc_scores_clean.parquet:s), 없는 짝 규칙 avail] 재분배한 슬롯 393 / X 393 (gem 171, glm 114, fg53 52, fgfl 56) | 필요한 순서쌍 552개 중 표에 있는 것 552개 | 짝 상대 일부만 있는 슬롯 0, 하나도 없는 슬롯 0
+    T_(p,k) nested: gem [1, 1.5, 1.5, 1, 1.5], glm [3, 3, 8, 1, 5], fg53 [8, 2, 8, 5, 3], fgfl [1.5, 1.5, 2, 1.5, 2]
+    게이트 + Sinkhorn(SK) 0.6527 (기준 0.6446) Δ +0.0082 [+0.0022, +0.0141] P(Δ>0) 0.996 | Δ>0 fold 4/5
+    SK 예측이 다른 지문 90개 | 고침 43 / 망침 21 | f 0.0237 | OOF 차이의 SD 0.0030 (가릴 수 있는 최소 이득 +0.0074) | LB 차이의 예상 SD 0.0038 (Public 1600행 추정, 채택 띠 ≥ +0.0077)
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: 기준 + X 슬롯 clean
+  SK Δ +0.0082 [+0.0022, +0.0141] P(Δ>0) 0.996 | 고침 43 / 망침 21 | f 0.0237
+  작은 묶음 경로 Δ: +0.0003 [-0.0003, +0.0009] P 0.816
+  규칙 적용: 채택 후보
+### NTL_EVAL 끝 [10초]
+--- p0 ep2_e1
+  4쌍 합 X ∩ S 291행 (기대 291) | z 단독 0.6838 (199행) | 섞은 d′ 0.6460 (188) | V11 0.5979 (174) | D4P 0.6151 (179) | S1H-X z 단독 0.5911 (172), 섞은 0.6564
+  진짜 짝 합 598개 (기대 598) | 교차 인코더 0.7074, V11 0.6973
+  검증 짝(풀, crc32 % 20 == 0) 1203개 대칭화 정확도 학습 후 / 학습 전: 전체 0.7980 / 0.6334 | gem 0.8376 / 0.7134 (314개), glm 0.6599 / 0.5286 (297개), fg53 0.8307 / 0.6732 (254개), fgfl 0.8580 / 0.6213 (338개)
+보고 ① (1 epoch 끝, 판정 아님): +0.0041 − (+0.0082) = -0.0041 (R8 clean s42 기록 +0.0082)
+9f83eb60100d05991cb1878a23ef9384  out/v15/R8/clean/r8_pxs_h41.parquet
+ac19242fe7d9fa9aa9d5dec40f9b515d  out/v15/R8/px/r8_pxs_r7.parquet
+cae0009f41d6331d8ad7f41c30f4683a  out/v15/R13/clean/r8_pxs_e1_h41.parquet
+ba85c6c70ef20d05c04a002193e0374f  out/v15/R13/clean/r8_pxs_e1_r7.parquet
+보고 입력[B·v15]: ③ 점수가 더한 몫 (v15 + X[clean ep2 1 epoch 끝]) − (v15 + X[점수 0]), 표본 B·v15 6,295행 ΔBA +0.0030 [+0.0009, +0.0052] P(Δ > 0) 0.999 고침 33 / 망침 14 f 0.0116 | X 슬롯 497개, 순서쌍 1000개 | T {'gem': 1.5, 'glm': 3.0, 'fg53': 5.0, 'fgfl': 2.0} | 겹친 행 뺌 +0.0025 [+0.0004, +0.0045] P 0.991 고침 26 / 망침 12 | B3k 상수 T +0.0030 [+0.0006, +0.0056] P 0.995 고침 39 / 망침 20 | 원 값 (v15 + X[clean ep2 1 epoch 끝]) − v15 +0.0029 [+0.0006, +0.0053] P 0.999 고침 35 / 망침 17 | 대조 (v15 + X[점수 0]) − v15 -0.0002 [-0.0015, +0.0012] P 0.417 고침 11 / 망침 12 | 8B 더하기 구성의 같은 몫 +0.0027 [+0.0005, +0.0050] P 0.990 고침 36 / 망침 19
+보고 입력[B·v15] 짝 차이: (v15 + X[clean ep2 1 epoch 끝]) − (v15 + X[R8 clean s42]) 표본 B·v15 6,295행 ΔBA -0.0006 [-0.0020, +0.0006] P(Δ > 0) 0.185 고침 6 / 망침 10 f 0.0052 | 겹친 행 뺌 -0.0006 [-0.0019, +0.0006] P 0.165 고침 4 / 망침 8 | 견줄 점수가 더한 몫 (v15 + X[R8 clean s42]) − (v15 + X[점수 0]) +0.0037 [+0.0016, +0.0058] P 1.000 고침 34 / 망침 11
+보고 입력[A·v15]: ③ 점수가 더한 몫 (v15 + X[clean ep2 1 epoch 끝]) − (v15 + X[점수 0]), 표본 A·v15 3,595행 ΔBA +0.0000 [-0.0024, +0.0024] P(Δ > 0) 0.504 고침 10 / 망침 10 f 0.0106 | X 슬롯 271개, 순서쌍 578개 | T {'gem': 1.5, 'glm': 3.0, 'fg53': 5.0, 'fgfl': 2.0} | 겹친 행 뺌 없음 | B3k 상수 T +0.0008 [-0.0019, +0.0038] P 0.708 고침 15 / 망침 12 | 원 값 (v15 + X[clean ep2 1 epoch 끝]) − v15 +0.0003 [-0.0022, +0.0028] P 0.580 고침 12 / 망침 11 | 대조 (v15 + X[점수 0]) − v15 +0.0003 [-0.0014, +0.0019] P 0.638 고침 7 / 망침 6 | 8B 더하기 구성의 같은 몫 +0.0022 [-0.0008, +0.0052] P 0.930 고침 17 / 망침 9
+보고 입력[A·v15] 짝 차이: (v15 + X[clean ep2 1 epoch 끝]) − (v15 + X[R8 clean s42]) 표본 A·v15 3,595행 ΔBA -0.0008 [-0.0021, +0.0003] P(Δ > 0) 0.085 고침 1 / 망침 4 f 0.0039 | 겹친 행 뺌 없음 | 견줄 점수가 더한 몫 (v15 + X[R8 clean s42]) − (v15 + X[점수 0]) +0.0008 [-0.0014, +0.0032] P 0.754 고침 11 / 망침 8
+보고 입력[H41·v15]: ③ 점수가 더한 몫 (v15 + X[clean ep2 1 epoch 끝]) − (v15 + X[점수 0]), 표본 H41·v15 2,700행 ΔBA +0.0026 [-0.0009, +0.0063] P(Δ > 0) 0.921 고침 14 / 망침 7 f 0.0107 | X 슬롯 191개, 순서쌍 344개 | T {'gem': 1.5, 'glm': 3.0, 'fg53': 5.0, 'fgfl': 2.0} | 겹친 행 뺌 +0.0012 [-0.0015, +0.0041] P 0.811 고침 6 / 망침 4 | B3k 상수 T +0.0033 [-0.0006, +0.0071] P 0.957 고침 17 / 망침 8 | 원 값 (v15 + X[clean ep2 1 epoch 끝]) − v15 +0.0041 [+0.0003, +0.0081] P 0.984 고침 18 / 망침 7 | 대조 (v15 + X[점수 0]) − v15 +0.0015 [-0.0011, +0.0042] P 0.859 고침 8 / 망침 4 | 8B 더하기 구성의 같은 몫 +0.0019 [-0.0015, +0.0057] P 0.849 고침 13 / 망침 8
+보고 입력[H41·v15] 짝 차이: (v15 + X[clean ep2 1 epoch 끝]) − (v15 + X[R8 clean s42]) 표본 H41·v15 2,700행 ΔBA -0.0007 [-0.0028, +0.0012] P(Δ > 0) 0.234 고침 3 / 망침 5 f 0.0048 | 겹친 행 뺌 -0.0008 [-0.0036, +0.0013] P 0.251 고침 2 / 망침 2 | 견줄 점수가 더한 몫 (v15 + X[R8 clean s42]) − (v15 + X[점수 0]) +0.0033 [-0.0002, +0.0073] P 0.970 고침 16 / 망침 7
+판정 입력 ② (보고만, 판정 입력 아님): 표본 B (v15 + X[clean ep2 1 epoch 끝]) − (v15 + X[R8 clean s42]) ΔBA -0.0006 [-0.0020, +0.0006] P(Δ > 0) 0.185 (문턱 ≥ 0.90 / ≤ 0.10) → 미리 적은 해석 "못 가림"
+### R13 PROXY EVAL 끝
+### R13 EVAL e1 끝 2026-12-06 01:19:54
+	Command being timed: "bash -c bash analysis_v15/R13_xenc_clean_ep2/run_eval.sh e1"
+	User time (seconds): 221.18
+	System time (seconds): 2.97
+	Percent of CPU this job got: 92%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:01.80
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 491580
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 248
+	Minor (reclaiming a frame) page faults: 400555
+	Voluntary context switches: 2267
+	Involuntary context switches: 5308
+	Swaps: 0
+	File system inputs: 232952
+	File system outputs: 1160
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
