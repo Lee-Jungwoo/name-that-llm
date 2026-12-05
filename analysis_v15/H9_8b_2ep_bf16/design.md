@@ -27,19 +27,21 @@ H3m Stage 1 가중치는 쓰지 않습니다(처음부터).
 - `NTL_STOP_AT`(VM 시작 + STOP_H) 5분 전이 되면 Stage 1은 가중치 갱신 경계에서 체크포인트를 저장하고 `== H9 STOP ==`(종료 코드 3). Stage 2는 R9b처럼 fold 시작 전 남은 분 < 필요 분이면 `== H9 STOP ==`. 다음 VM이 이어 합니다.
 - 이어 하기 VM의 GPU가 탐침한 GPU보다 작아(예: A100 → L4) 고른 설정의 최대 메모리가 이 GPU의 상한을 넘으면 **checkpointing만 켭니다**(마이크로 배치·누적은 체크포인트와 같아야 함, 계산 결과는 같음).
 - "H9 시간 예상" 줄: 각 실행의 첫 Stage 1 로그 줄에서 잰 초/스텝으로, 남은 Stage 1 + Stage 2 5 fold + 예측 + 새 VM 준비(VM마다 0.3시간) + 앞 VM GPU 합(`H9_GPU_USED_H`, S4가 넘김)을 더해 20시간과 비교. 넘으면 `== H9 BUDGET WARN ==` 줄.
-- `H9_STOP_AFTER_EP1=1`(예산 결정 기본값용): epoch 1 끝에서 멈추고 epoch 1 가중치로 Stage 2. 이미 epoch 1을 지났으면 시작하자마자 epoch 1 가중치로 Stage 2.
+- `H9_STOP_AFTER_EP1=1`(예산 결정 기본값, 또는 R1·R2 결정 요청에 S1이 "epoch 1로"를 고를 때): epoch 1 끝에서 멈추고 epoch 1 가중치로 Stage 2. 이미 epoch 1을 지났으면 시작하자마자 epoch 1 가중치로 Stage 2.
 - T9(새, 기록만): 끝에 몸통의 고정 가중치만 fp16으로 바꾸고(LoRA·머리는 fp32 그대로, Kaggle T4 커널이 할 방식) fp16 autocast로 fold k 어댑터의 fold k 행을 다시 예측 → bf16 OOF와 1순위 일치율·로짓 최대 차·BA·NaN 수(`h9_fp16_check.npz`). Kaggle T4 fp16 추론과 맞는지 미리 재 두는 것입니다(A100의 fp16 커널이라 T4와 같지는 않음, 한계).
 
-## 3. 멈춤 규칙 (S1 msg_9d16fa4e4392, 결과 전 고정)
+## 3. 멈춤 규칙 (S1 msg_9d16fa4e4392, **결과 전 S1 msg_af1aa8526980으로 바꿈**)
 
 | # | 언제 | 조건 | 하는 일 |
 |---|---|---|---|
-| R1 | epoch 1 끝 (점 8, 스텝 28,869) | Stage-1만 fold 0(540행) BA **< 0.5430** (= H3m Stage-1만 0.5630 − 0.02) | Stage 1을 여기서 멈추고 **epoch 1 끝 가중치로 Stage 2** |
-| R2 | epoch 2 중간 (점 12, 스텝 43,304) | fold 0 검증 손실 **> epoch 1 끝 검증 손실** | 멈추고 **epoch 1 끝 가중치로 Stage 2** |
-| — | 끝 (점 16, 스텝 57,738) | 위 둘 다 아님 | 끝 가중치로 Stage 2 |
+| R1 | epoch 1 끝 (점 8, 스텝 28,869) | Stage-1만 fold 0(540행) BA가 **H3m 곡선 50% 지점보다 0.02 넘게 낮음**: BA < **0.4541** (H3m 50% 점 = 37.5% 점 0.4444와 50.0% 점 0.4741(14,435/28,869) 사이 선형 보간 0.47407, − 0.02 = 0.45407. 같은 cosine 가운데라 lr이 비슷) | 학습은 **계속**하고 `== H9 DECISION R1 ==` 줄 → 요청자가 S1에 status "결정 요청"(**기본값: epoch 2를 계속**, 덜 식은 epoch 1 가중치로 Stage 2를 하지 않음) |
+| R2 | epoch 2 중간 (점 12, 스텝 43,304) | fold 0 검증 손실 **> epoch 1 끝 검증 손실** | 학습은 **계속**하고 `== H9 DECISION R2 ==` 줄 → status "결정 요청"(**기본값: 계속**) |
+| — | 끝 (점 16, 스텝 57,738) | — | 끝 가중치로 Stage 2 |
 
-- epoch 1 끝 가중치 `ntl_lora_v15h9_stage1_ep1.pt`(검증 손실·BA를 함께 적음)는 어느 경우에도 남깁니다(삭제 안 함). 고른 것은 `h9_stage1_choice.json`(ep1 | ep2, 사유, 점 값).
-- **설계자 메모(규칙은 바꾸지 않음)**: epoch 1 끝은 cosine의 가운데(lr 약 1.0e-4)라, 끝까지 식힌 H3m 0.5630과 같은 조건이 아닙니다. 덜 식은 탓으로 R1이 걸릴 수 있습니다(추정). S1에게 따로 알립니다.
+- S1이 "epoch 1로"를 고르면: 다음 VM(또는 지금 VM을 다시 시작)에서 `H9_STOP_AFTER_EP1=1` → 이미 epoch 1을 지났으면 시작하자마자 epoch 1 끝 가중치로 Stage 2, 아직이면 epoch 1 끝에서 멈추고 Stage 2.
+- epoch 1 끝 가중치 `ntl_lora_v15h9_stage1_ep1.pt`(검증 손실·BA를 함께 적음)는 어느 경우에도 남깁니다(삭제 안 함). Stage 2가 쓴 것은 `h9_stage1_choice.json`(ep1 | ep2, 사유, 점 값).
+- 참고(기록만): H3m Stage 1 끝(100%) 0.5630, 50% 점 손실 1.3625. 이 비교값의 출처 `out/v15/H3/run_main/ntl_lora_v15h3_stage1_val.jsonl`(md5 2df2e5f6…).
+- 처음 규칙(epoch 1 끝 BA < 0.5430이면 멈춤, R2면 epoch 1로)은 epoch 1 끝이 cosine 가운데라 H3m 끝 값과 조건이 달라 바꿨습니다(설계자 지적, S1 승인).
 
 ## 4. 자원·예산
 
@@ -52,7 +54,7 @@ H3m Stage 1 가중치는 쓰지 않습니다(처음부터).
 
 - T0 베이스 sha256(R9b와 같음), T1 fold, **T2 Linear4bit 0·LoRA 72·학습 파라미터 8,241,170·몸통 bf16**, T3 230,950행, T5 토큰, **T4 Stage 1 스텝 = 2 × 28,869 = 57,738**(R1·R2로 멈추면 멈춘 스텝을 기록), T6 bf16 autocast·GradScaler 없음, T7 탐침(상한 = GPU × 0.85), T8 로짓 NaN/inf 0, T9 fp16 일치(기록만).
 - "H9 설정" 줄: Stage 1 2 epoch, 곡선 16점, 양자화 끔, lr 2e-4 / 5e-5, 시드 42, fold 0~4, 상한 없음 — 다르면 멈춤.
-- CPU smoke(작은 무작위 Qwen3, 실제 토크나이저, Stage 1 행을 줄임): (a) 2 epoch Stage 1 곡선 16점·한 번의 cosine, (b) VM 시간 멈춤 → 이어 하기에서 배치 해시 같음·스텝 이어짐, (c) 배치 해시가 다르면 멈춤, (d) R1이 걸리는 경우·R2가 걸리는 경우·안 걸리는 경우에 Stage 2가 쓰는 가중치, (e) `H9_STOP_AFTER_EP1`, (f) Stage 2 fold 멈춤·이어 하기, OOF 키·모양, (g) T9 경로, (h) 탐침 6후보 규칙(가짜 값).
+- CPU smoke(작은 무작위 Qwen3, 실제 토크나이저, Stage 1 행을 줄임): (a) 2 epoch Stage 1 곡선 16점·한 번의 cosine, (b) VM 시간 멈춤 → 이어 하기에서 배치 해시 같음·스텝 이어짐, (c) 배치 해시가 다르면 멈춤, (d) R1·R2 결정 줄이 나와도 학습이 이어지고 끝 가중치를 씀, 안 나오는 경우, (e) `H9_STOP_AFTER_EP1`, (f) Stage 2 fold 멈춤·이어 하기, OOF 키·모양, (g) T9 경로, (h) 탐침 6후보 규칙(가짜 값).
 
 ## 6. 판정 (결과 전 고정, 판정은 S1)
 
