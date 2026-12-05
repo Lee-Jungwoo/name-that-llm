@@ -90,7 +90,7 @@ v14에서 넘어온 진행·대기 가설(v14 번호로 끝냄): H39(사용자 �
 | 줄 | 진행 | 대기 |
 |---|---|---|
 | WSL 3060 (긴 학습) | **멈춤(사용자 지시 12-06 새벽)**: v15-H6(14B) P0를 하던 데까지 저장하고 GPU 내림(inbox `H6_pause.md`, 오케스트레이터 전달). 사용자가 다시 쓰라고 할 때까지 새 GPU 위임 없음 | 다시 쓰게 되면: H6 P0 이어 하기(저장 지점부터) |
-| Colab T4 (1세션 순차) | R12 끝(clean3 묶음 후보). **재는 일 v15-R13** 진행(ctx_65325a5613b3, clean 교차 인코더 2 epoch) | **R14**: 교차 인코더를 다음 혼동 쌍으로 넓히기(CPU로 X 행 ≥ 118·짝 ≥ 5,000일 때만 Colab, 3.7h 안), T1 ctx_3449767ed58e. 외부 가중치: `microsoft/deberta-v3-large`(공식) + 우리 v11-H4 Stage 1b. R14 CPU 조건 참(새 쌍 gpt-5.6 luna·sol, gpt-5.5·kimi-k3, gpt-5.6 sol·terra; X 159행, 짝 17,206) → Colab 감. **R14 다음 Colab**: R9b = H3m Stage 2 셋째 시드 2042(세 시드 평균 교체·+ clean3 X가 문턱에 닿는지, 4h 안, `spec_T1_v15_R9b.md` 준비, S1이 바로 띄움). 외부 가중치: `Qwen/Qwen3-8B-Base`(공식) + 우리 H3m Stage 1 |
+| Colab T4 (1세션 순차) | R13 마감(VM 2가 5.2GB 이어 하기 올리다 소멸, VM 3 없이 epoch 1 값으로 "미결, 다시 안 함"). **재는 일 v15-R14** 진행(ctx_3449767ed58e, 교차 인코더 일곱 쌍, Cell 1 이름 고친 재실행) | **R9b**: H3m Stage 2 셋째 시드 2042(4h 안), T1 ctx_feb888ad0288 준비. 외부 가중치: `Qwen/Qwen3-8B-Base`(공식) + 우리 H3m Stage 1 |
 | Kaggle | H3k 끝(fp16 판은 H3m 재현 못 함: 일치 0.878). **v15-H3n** 진행(ctx_206139ac78f0): nf4 추론 커널(bitsandbytes wheel 우리 데이터셋), 일치 ≥ 98%면 넓힌 대리 경로를 판정 입력으로(제출 없음) | H3n 결과로 정함("H3m 교체가 대리로 넘어감"이면 "H3m + X" 예외 제출 결정 요청) |
 | CPU | 빔 (R1 (다) 끝) | 각 재는 일의 CPU smoke |
 
