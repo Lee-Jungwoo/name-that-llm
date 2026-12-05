@@ -1,4 +1,4 @@
-저장: analysis_v15/H3k_kernel/kernel/ntl-v15-h3k.ipynb 53f1a0a967b0f459935b6a1204aa7d9d | 설정 {"mode": "fp16", "seeds": [[42, "ntl_lora_v15h3_fold{k}_s42.pt"], [1042, "ntl_lora_v15h3_fold{k}_s1042.pt"]], "folds": [0, 1, 2, 3, 4], "oof_file": "ntl_lora_v15h3m_mean2_oof.npz", "cand": "H3m2=out/v15/H3/s1042/oof_mean2.npz:oof", "proxy_set": "B", "commit_stop_h": 4.0, "expect": {"blend": 0.644243, "gate": 0.647947, "sk": 0.648688}, "commit_cap_h": 4.0}
+저장: analysis_v15/H3k_kernel/kernel/ntl-v15-h3k.ipynb 3f41e96675bc093a148eb33ff9f7a313 | 설정 {"mode": "fp16", "seeds": [[42, "ntl_lora_v15h3_fold{k}_s42.pt"], [1042, "ntl_lora_v15h3_fold{k}_s1042.pt"]], "folds": [0, 1, 2, 3, 4], "oof_file": "ntl_lora_v15h3m_mean2_oof.npz", "cand": "H3m2=out/v15/H3/s1042/oof_mean2.npz:oof", "proxy_set": "B", "commit_stop_h": 4.0, "expect": {"blend": 0.644243, "gate": 0.647947, "sk": 0.648688}, "commit_cap_h": 4.0}
 v15 커널 노트북 md5 (바꾸지 않음): 919346cc6064e2c2268305978a2468b1 | B3k 노트북 md5 (바꾸지 않음): bc20f21230572c3ea04e8cfdcd52404d | train_h3.py md5 a5b905e57baf7d6596deee2fa08a9265
 메타데이터: analysis_v15/H3k_kernel/kernel/kernel-metadata.json
 {
@@ -109,7 +109,7 @@ v15 커널 메타데이터 대비 바뀐 키: ['code_file', 'dataset_sources', '
 -- 셀 16
 @@ -205,0 +206 @@
 +h3k_mark("ngram")  # v15-H3k
--- 셀 18 (통째로, +/- 508줄)
+-- 셀 18 (통째로, +/- 522줄)
 -- 셀 19 (통째로, +/- 184줄)
 -- 셀 22
 @@ -62 +62 @@
@@ -132,6 +132,6 @@ v15 커널 메타데이터 대비 바뀐 키: ['code_file', 'dataset_sources', '
 +        H3["notes"].append(f"H3K PROXY FAILED (저장): {type(e).__name__}: {e}")
 +        print(H3["notes"][-1])
 +h3k_mark("deberta")  # v15-H3k
-== 바뀐 코드 셀 [8, 10, 16, 18, 19, 22], 코드에서 바뀐 줄 772개(+/- 합), 바뀐 마크다운 셀 [0], 셀 수 36 -> 37 (새 셀 35 = 끝 요약)
+== 바뀐 코드 셀 [8, 10, 16, 18, 19, 22], 코드에서 바뀐 줄 786개(+/- 합), 바뀐 마크다운 셀 [0], 셀 수 36 -> 37 (새 셀 35 = 끝 요약)
 블렌드(24)·게이트(26)·중심화(30)·Sinkhorn(32)·제출(34) 셀은 v15와 같음
 make_h3k_kernel 끝

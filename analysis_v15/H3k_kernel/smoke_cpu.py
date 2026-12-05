@@ -300,6 +300,34 @@ def reset(work):
     G["CFG"].update(h3k_stop_h=8.0, h3k_commit_stop_h=CONF["commit_stop_h"], h3k_recheck=True, **ONE)
 
 
+# ---- F: OOM이면 배치 8로 내려 다시 함 (design.md 3.3 규칙 6, 함수 단위 점검)
+real_pl, n_notes, seen = G["predict_logits"], len(G["H3"]["notes"]), []
+
+
+def fake_pl(model, tok, device, texts, tag="predict"):
+    seen.append(G["CFG"]["predict_batch_size"])
+    if G["CFG"]["predict_batch_size"] > 8:
+        raise torch.OutOfMemoryError("CUDA out of memory (점검용 가짜)")
+    return np.zeros((len(texts), 18), dtype=np.float32)
+
+
+G["predict_logits"] = fake_pl
+o1, _ = G["h3k_timed_predict"](None, None, torch.device("cpu"), ["a", "b"], "test_oomcheck")
+o2, _ = G["h3k_timed_predict"](None, None, torch.device("cpu"), ["a"], "test_oomcheck2")
+check("F1 OOM이면 배치 16 → 8로 내려 그 호출을 다시 하고, 다음 호출도 8, 알림 1개 기록", seen == [16, 8, 8] and o1.shape == (2, 18) and o2.shape == (1, 18)
+      and len(G["H3"]["notes"]) == n_notes + 1 and "H3K OOM (test_oomcheck)" in G["H3"]["notes"][-1], G["H3"]["notes"][-1][:120])
+try:
+    G["CFG"]["predict_batch_size"] = 8
+    G["predict_logits"] = lambda *a_, **k_: (_ for _ in ()).throw(torch.OutOfMemoryError("가짜"))
+    G["h3k_timed_predict"](None, None, torch.device("cpu"), ["a"], "x")
+    f2 = False
+except torch.OutOfMemoryError:
+    f2 = True
+check("F2 배치 8에서도 OOM이면 그대로 실패(더 내리지 않음)", f2)
+G["predict_logits"] = real_pl
+G["CFG"]["predict_batch_size"] = 16
+del G["H3"]["notes"][n_notes:]
+
 wb1 = WORK / "run_B1"
 reset(wb1)
 real_tp, calls = G["h3k_timed_predict"], []

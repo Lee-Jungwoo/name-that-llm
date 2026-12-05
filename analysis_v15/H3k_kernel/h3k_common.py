@@ -189,10 +189,24 @@ def h3k_load_adapter(model, path, seed=None, fold=None):
 
 
 def h3k_timed_predict(model, tok, device, texts, tag):
-    """predict_logits와 걸린 초(토큰화 포함, GPU 동기화 뒤)."""
+    """predict_logits와 걸린 초(토큰화 포함, GPU 동기화 뒤).
+
+    design.md 3.3 규칙 6: GPU 메모리가 모자라면(OOM) 배치를 8로 내려 그 호출부터 다시 합니다(그 뒤 호출도 8). 알림을 H3["notes"]에 남깁니다."""
     h3k_sync(device)
     t = time.time()
-    out = predict_logits(model, tok, device, texts, tag=tag)
+    try:
+        out = predict_logits(model, tok, device, texts, tag=tag)
+    except torch.OutOfMemoryError as e:
+        if CFG["predict_batch_size"] <= 8:
+            raise
+        msg = f"H3K OOM ({tag}): 배치 {CFG['predict_batch_size']} → 8로 내려 다시 함 | {str(e).splitlines()[0][:160]}"
+        del e
+        CFG["predict_batch_size"] = 8
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+        print(f"[H3K] {msg}", flush=True)
+        globals().setdefault("H3", {}).setdefault("notes", []).append(msg)
+        out = predict_logits(model, tok, device, texts, tag=tag)
     h3k_sync(device)
     return out, time.time() - t
 
