@@ -1,0 +1,58 @@
+[  0.0분] config {'architectures': ['Qwen3ForCausalLM'], 'model_type': 'qwen3', 'hidden_size': 5120, 'num_hidden_layers': 40, 'num_attention_heads': 40, 'num_key_value_heads': 8, 'intermediate_size': 17408, 'vocab_size': 151936, 'rope_theta': 1000000, 'max_position_embeddings': 32768, 'bos_token_id': 151643, 'eos_token_id': 151643, 'torch_dtype': 'bfloat16', 'dtype': None, 'tie_word_embeddings': False, 'use_sliding_window': False, 'max_window_layers': 40}
+[  0.0분] A model-00001-of-00008.safetensors: 3,841,788,544B sha256 fd1c6d2cf56f0a67d4d1491e8fee36cc6e5bfd6a114ab4e61667a63763662b3a = HF LFS True
+[  0.1분] A model-00002-of-00008.safetensors: 3,963,750,816B sha256 92dbde5d38ecb4fb25b405d1c4d46907481317be6646e8492a22463b48fd09a5 = HF LFS True
+[  0.1분] A model-00003-of-00008.safetensors: 3,963,750,880B sha256 60945918edc6fb2eca950ca2d6d350020f31b805d02b7cac53cd1fac96c1a804 = HF LFS True
+[  0.2분] A model-00004-of-00008.safetensors: 3,963,750,880B sha256 dc3757a85266e177e57719b334052137d881f4d5a586a4a239c5844c00f9fbb5 = HF LFS True
+[  0.2분] A model-00005-of-00008.safetensors: 3,963,750,880B sha256 10d1be9a383fd3371f00916d26484a263c08649bfc59ba94a7afe78ae86285ce = HF LFS True
+[  0.3분] A model-00006-of-00008.safetensors: 3,963,750,880B sha256 c046e2c218ad550b8a535ce001b258913c5d956e243d01c2a67acc8c4bca8294 = HF LFS True
+[  0.3분] A model-00007-of-00008.safetensors: 3,963,750,880B sha256 27a80e8c324120762187ae76b8cb4983e332b6843645d79137cefe964b19ed2a = HF LFS True
+[  0.3분] A model-00008-of-00008.safetensors: 1,912,371,880B sha256 73bcc7f129c1884540a8ea079cd5e8b3ec07f4cd66bf1b5a71d3d2c276af160f = HF LFS True
+[  0.3분] A config.json md5 9a3272cf83c518f1cc588455979ec570
+[  0.3분] A tokenizer.json md5 3f99a313c3754208a7f3acfccadc53cd
+[  0.3분] A tokenizer_config.json md5 5a655ca7878bcd7dd398020de8f7df9b
+[  0.3분] A model.safetensors.index.json md5 00e27550cbdb95dee362d8c12e3d333a
+[  0.3분] A generation_config.json md5 d3b11cefdd85a496a54132d731e81e40
+[  0.3분] A revision 0b0bd3732e2c374d483664439ea334928b65f304 (기대 0b0bd3732e2c374d483664439ea334928b65f304) -> True, safetensors 모두 일치 True
+[  0.3분] RAM 단계 B_tokenize 시작: 지금 RSS 0.63GiB, MemAvailable 20.80GiB
+[  0.3분] tokenizer bos None eos 151643 (<|endoftext|>) pad 151643 (<|endoftext|>) vocab 151669 | 접두 151643 = <|endoftext|>
+[  0.3분] B Open Pool md5 10d1c13b5a9f9a8c3c2cf64a1d4508b8 = 고정판 True
+[  0.4분] B 풀 원본 231,036행 -> 18라벨·train 지문 제외 231,036행 -> train 프롬프트 id 행 86개 제외 = 예산 B Stage 1 230,950행 | 라벨별 최소 3,541 (gemini-3.7-flash) 최대 23,537 (gemini-3.8-flash)
+[  0.4분] B 예산 A 표본 44,984행 (H6·H46 표본과 지문 md5 같음 True)
+[  1.3분] B 토크나이즈 49초
+[  1.3분] B train 2,699행 토큰 수(접두 없이): 평균 146.8 중앙 130 99% 316 최대 381 | 접두 포함 384 넘어 잘림 0개 (0.0000%) | 256 넘어 0.1097
+[  1.3분] B stage1_A 44,984행 토큰 수(접두 없이): 평균 144.5 중앙 128 99% 319 최대 392 | 접두 포함 384 넘어 잘림 3개 (0.0067%) | 256 넘어 0.1043
+[  1.3분] B stage1_B_full 230,950행 토큰 수(접두 없이): 평균 145.7 중앙 130 99% 321 최대 538 | 접두 포함 384 넘어 잘림 39개 (0.0169%) | 256 넘어 0.1013
+[  1.3분] RAM 단계 C_imports 시작: 지금 RSS 2.33GiB, MemAvailable 19.00GiB
+[  1.3분] versions {'torch': '2.15.0+cu132', 'transformers': '5.24.1', 'bitsandbytes': '0.50.2', 'accelerate': '1.16.0'}
+[  1.3분] GPU NVIDIA GeForce RTX 3060 빈 10.98 / 전체 12.00GiB, 상한 10.5GiB
+[  1.3분] RAM 단계 C_load_L18A 시작: 지금 RSS 2.52GiB, MemAvailable 18.92GiB
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:   0%|          | 1/200 [00:00<01:26,  2.30it/s]Loading weights:   4%|▍         | 8/200 [00:00<00:10, 18.97it/s]Loading weights:  10%|█         | 20/200 [00:00<00:03, 45.08it/s]Loading weights:  14%|█▍        | 28/200 [00:00<00:03, 47.90it/s]Loading weights:  18%|█▊        | 37/200 [00:00<00:02, 54.76it/s]Loading weights:  24%|██▎       | 47/200 [00:01<00:02, 64.71it/s]Loading weights:  28%|██▊       | 55/200 [00:01<00:02, 65.98it/s]Loading weights:  32%|███▏      | 63/200 [00:01<00:02, 64.37it/s]Loading weights:  36%|███▌      | 71/200 [00:01<00:01, 64.87it/s]Loading weights:  46%|████▌     | 91/200 [00:01<00:01, 94.80it/s]Loading weights:  50%|█████     | 101/200 [00:01<00:01, 90.95it/s]Loading weights:  56%|█████▌    | 111/200 [00:01<00:01, 78.22it/s]Loading weights:  60%|██████    | 120/200 [00:01<00:01, 68.39it/s]Loading weights:  64%|██████▍   | 128/200 [00:02<00:01, 69.89it/s]Loading weights:  68%|██████▊   | 136/200 [00:02<00:00, 69.85it/s]Loading weights:  73%|███████▎  | 146/200 [00:02<00:00, 74.24it/s]Loading weights:  77%|███████▋  | 154/200 [00:02<00:00, 73.90it/s]Loading weights:  81%|████████  | 162/200 [00:02<00:00, 55.95it/s]Loading weights:  84%|████████▍ | 169/200 [00:02<00:00, 56.59it/s]Loading weights:  90%|████████▉ | 179/200 [00:02<00:00, 62.95it/s]Loading weights:  93%|█████████▎| 186/200 [00:03<00:00, 63.02it/s]Loading weights:  96%|█████████▋| 193/200 [00:03<00:00, 55.26it/s]Loading weights: 100%|██████████| 200/200 [00:03<00:00, 61.65it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /home/linux/jw/models/Qwen3-14B-Base
+Key                                                    | Status     |  | 
+-------------------------------------------------------+------------+--+-
+model.layers.{18...39}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{18...39}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{18...39}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{18...39}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{18...39}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{18...39}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{18...39}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{18...39}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{18...39}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{18...39}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{18...39}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+lm_head.weight                                         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[  1.3분] C 몸통 Qwen3Model 읽기 4초 | 원래 층 40 남긴 층 18 | 누락 키 0 [] | 남는 키 243 예 ['lm_head.weight', 'model.layers.18.input_layernorm.weight', 'model.layers.18.mlp.down_proj.weight']
+[  1.3분] RAM 단계 C_train_L18A 시작: 지금 RSS 2.57GiB, MemAvailable 18.98GiB
+[  1.3분] C [L18A] LoRA 층 72, Linear4bit 126, 학습 파라미터 10,154,002, GPU 할당 4.34GiB, 임베딩 torch.bfloat16
+[  2.4분] C [L18A] 탐침 {'name': 'P1', 'bs': 2, 'accum': 4, 'ckpt': True, 'peak_longest_gib': 5.38, 'longest_tokens': 768, 's_per_step': 4.4964, 'peak_gib': 5.38, 'oom': False}
+[  3.6분] C [L18A] 탐침 {'name': 'P2', 'bs': 4, 'accum': 2, 'ckpt': True, 'peak_longest_gib': 6.268, 'longest_tokens': 768, 's_per_step': 4.3552, 'peak_gib': 6.268, 'oom': False}
+[  5.0분] C [L18A] 탐침 {'name': 'P3', 'bs': 8, 'accum': 1, 'ckpt': True, 'peak_longest_gib': 7.989, 'longest_tokens': 768, 's_per_step': 4.8376, 'peak_gib': 7.989, 'oom': False}
+[  6.3분] C [L18A] 탐침 {'name': 'P4', 'bs': 1, 'accum': 8, 'ckpt': True, 'peak_longest_gib': 5.049, 'longest_tokens': 768, 's_per_step': 6.0896, 'peak_gib': 5.049, 'oom': False}
+[ 10.2분] C [L18A] 추론 행/초 (배치 16, train 길이): 가장 긴 480행 3.28 / 무작위 480행 5.7
+[ 10.2분] RAM 단계 end 시작: 지금 RSS 3.09GiB, MemAvailable 18.54GiB
+[ 10.2분] RAM 단계별 RSS 최대 {'start': 0.637, 'B_tokenize': 2.385, 'C_imports': 2.52, 'C_load_L18A': 12.96, 'C_train_L18A': 3.086, 'end': 3.086} | MemAvailable 최소 {'start': 20.729, 'B_tokenize': 18.989, 'C_imports': 18.921, 'C_load_L18A': 18.905, 'C_train_L18A': 18.511, 'end': 18.535} | ru_maxrss 13.004GiB
+[ 10.2분] == S2 FEAS DONE == /home/linux/jw/name-that-llm/out/v15/H6/s2_feas.json
