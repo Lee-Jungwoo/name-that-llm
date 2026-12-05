@@ -90,7 +90,7 @@ v14에서 넘어온 진행·대기 가설(v14 번호로 끝냄): H39(사용자 �
 | 줄 | 진행 | 대기 |
 |---|---|---|
 | WSL 3060 (긴 학습) | H4 끝(기각). **v15-H6** 진행: 주 분기 백본 Qwen3-14B-Base L18A nf4 — P0 예산 A(fold 0 ≥ 0.5630이면 통과, 12h 안) → 풀 전체 Stage 1 + 5 fold(45h 안). inbox `H6_14b.md`. 외부 가중치: `Qwen/Qwen3-14B-Base`(공식 범용) | H6 P0 결과로 정함(멈추면 주 분기 Stage 2 쪽 카드) |
-| Colab T4 (1세션 순차) | R12 끝(clean3 묶음 후보). **재는 일 v15-R13** 진행(ctx_65325a5613b3, clean 교차 인코더 2 epoch) | **R14**: 교차 인코더를 다음 혼동 쌍으로 넓히기(CPU로 X 행 ≥ 118·짝 ≥ 5,000일 때만 Colab, 3.7h 안), T1 ctx_3449767ed58e. 외부 가중치: `microsoft/deberta-v3-large`(공식) + 우리 v11-H4 Stage 1b |
+| Colab T4 (1세션 순차) | R12 끝(clean3 묶음 후보). **재는 일 v15-R13** 진행(ctx_65325a5613b3, clean 교차 인코더 2 epoch) | **R14**: 교차 인코더를 다음 혼동 쌍으로 넓히기(CPU로 X 행 ≥ 118·짝 ≥ 5,000일 때만 Colab, 3.7h 안), T1 ctx_3449767ed58e. 외부 가중치: `microsoft/deberta-v3-large`(공식) + 우리 v11-H4 Stage 1b. **R14가 GPU로 안 가면**: R9b = H3m Stage 2 셋째 시드 2042(세 시드 평균 교체·+ clean3 X가 문턱에 닿는지, 4h 안, `spec_T1_v15_R9b.md` 준비, S1이 바로 띄움). 외부 가중치: `Qwen/Qwen3-8B-Base`(공식) + 우리 H3m Stage 1 |
 | Kaggle | **v15-H3k** 진행(ctx_9f6d80ddf5be): H3m 두 시드 판 커널 커밋 실행, 넓힌 대리로 H3m − v15 경로(제출 없음, 재기 커널이 Kaggle 대기열에서 늦음) | H4 끝나면 같은 틀로 H4 대리 경로(같은 워커에 이어 줌) |
 | CPU | 빔 (R1 (다) 끝) | 각 재는 일의 CPU smoke |
 
