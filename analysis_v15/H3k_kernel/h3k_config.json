@@ -4,6 +4,10 @@
   [
    42,
    "ntl_lora_v15h3_fold{k}_s42.pt"
+  ],
+  [
+   1042,
+   "ntl_lora_v15h3_fold{k}_s1042.pt"
   ]
  ],
  "folds": [
@@ -13,13 +17,14 @@
   3,
   4
  ],
- "oof_file": "ntl_lora_v15h3m_s42_oof.npz",
- "cand": "H3m=out/v15/H3/oof.npz:oof",
+ "oof_file": "ntl_lora_v15h3m_mean2_oof.npz",
+ "cand": "H3m2=out/v15/H3/s1042/oof_mean2.npz:oof",
  "proxy_set": "B",
- "commit_stop_h": 2.6,
+ "commit_stop_h": 4.0,
  "expect": {
   "blend": 0.646092,
   "gate": 0.649796,
   "sk": 0.649796
- }
+ },
+ "commit_cap_h": 4.0
 }

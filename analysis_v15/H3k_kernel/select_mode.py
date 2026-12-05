@@ -96,8 +96,9 @@ print(f"fold 수 규칙: 지금 구성 fold 모델 {n_models}개 → 4,000행 �
 # 커밋 실행 예상: 고정 + 대리 행 n × (k × s8 + 행당 n-gram·DeBERTa) + 검증 행 다시 계산 2,699 × s8 × (시드 수)
 commit = lambda n: (FIXED_MIN * 60 + n * (k_use * s8 + ROW_OTHER) + 2699 * s8 * len(CONF["seeds"])) / 3600
 sets = [("B", 6295), ("B1", 5400), ("H41", 2700)]
-print("커밋 실행 예상 (대리 표본별): " + ", ".join(f"{nm} {n:,}행 {commit(n):.2f}시간" for nm, n in sets) + " | 규칙: 2.4시간 넘으면 다음 표본으로")
-pset = next((nm for nm, n in sets if commit(n) <= 2.4), "H41")
+CAP = CONF.get("commit_cap_h", 2.4)  # 설계 5장은 2.4시간. 10 fold 한 번으로 바뀐 뒤 4.0시간(design.md 10.3)
+print("커밋 실행 예상 (대리 표본별): " + ", ".join(f"{nm} {n:,}행 {commit(n):.2f}시간" for nm, n in sets) + f" | 규칙: {CAP}시간 넘으면 다음 표본으로")
+pset = next((nm for nm, n in sets if commit(n) <= CAP), "H41")
 print(f"대리 표본: **{pset}** (예상 {commit(dict(sets)[pset]):.2f}시간)")
 out = dict(mode=pick, top1_agree=r["top1_agree"], s_per_row=r["s_per_row"], ratio=ratio, s8=s8, folds=list(range(5))[: max(1, k_use // len(CONF["seeds"]))] if k_use < n_models else CONF["folds"],
            proxy_set=pset, T4000=T(4000, k_use), T6000=T(6000, k_use), n_at_8h=n_at(k_use), commit_est_h=commit(dict(sets)[pset]))

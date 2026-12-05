@@ -1,0 +1,15 @@
+{
+  "title": "v15-H3k 비공개 데이터셋 올리기 (새 버전: 우리가 학습한 H3m fold 어댑터 10개(시드 42·1042) + PC OOF 3개·조각 10개 + PyPI 공식 bitsandbytes wheel, 약 370MB, 약 5분)",
+  "requester_name": "v15-H3k",
+  "requester_dispatch": "ctx_9f6d80ddf5be",
+  "kind": "cpu",
+  "job_id": "v15_h3k_upload_ds2",
+  "cmd": "bash analysis_v15/H3k_kernel/upload_ds.sh",
+  "log": "analysis_v15/H3k_kernel/logs/upload_ds.log",
+  "outputs": ["out/v15/H3k/kds_files.txt", "out/v15/H3k/kds_md5.txt"],
+  "done_marker": "### H3k 데이터셋 올림",
+  "fail_marker": "== H3K DS 실패 ==",
+  "est_mem_gb": 1,
+  "est_cores": 1,
+  "timeout_h": 1.0
+}

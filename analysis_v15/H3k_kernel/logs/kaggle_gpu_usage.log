@@ -1,0 +1,28 @@
+| 접수 (KST) | 끝 (KST) | 시간(위쪽 어림) | 상태 | 커널 | 일 |
+|---|---|:-:|---|---|---|
+| 11-29 19:54 | 11-29 20:29 | 0.59 | failed (산출물이 실행 전 파일입니다 (mtime이 시작보다 이전): out/v1) | blkbeansoymilk/name-that-llm-v11-h1 v1 | v11 H1 V3 커널 (추론만) / v11 실험 H1 (ctx_e50e5a1314 |
+| 11-30 00:33 | 11-30 02:33 | 2.00 | failed (timeout_h=2 초과 (Kaggle 커널은 웹에서 직접 중단해야 합) | blkbeansoymilk/name-that-llm-v11-h6 v1 | v11 H6 G2 커널 (추론만, S1 결정) / 실험 설계 H6 (S2) (ctx |
+| 11-30 05:40 | 11-30 06:40 | 1.01 | done | blkbeansoymilk/name-that-llm-v11-h4 v1 | v11 H4 커널 (v10 + DeBERTa만 H4, 추론만, S1 결정 LB 탐색 |
+| 11-30 08:30 | 11-30 09:05 | 0.59 | done | blkbeansoymilk/name-that-llm-v11 v1 | v11 최종 커널 (v10 + H4 DeBERTa + H6 G2, 추론만) / S2 |
+| 11-30 14:38 | 11-30 18:45 | 4.12 | done | blkbeansoymilk/ntl-v12h4-lora-seeds v1 | v12 H4 LoRA Stage 2 시드 43·44 학습 (Kaggle T4 GPU |
+| 11-30 18:45 | 12-01 00:22 | 5.61 | done | blkbeansoymilk/ntl-v12h6-8b-stage1 v1 | v12 H6 K1 Stage 1 (Qwen3-8B-Base LoRA, 탐침 + St |
+| 12-01 00:23 | 12-01 04:44 | 4.36 | done | blkbeansoymilk/ntl-v12h6-8b-stage2 v1 | v12 H6 K2 Stage 2 (Qwen3-8B-Base LoRA, fold 5개 |
+| 12-02 02:32 | 12-02 03:12 | 0.67 | done | blkbeansoymilk/name-that-llm-v13-h1 v1 | v13 H1 커널 (v11 + v4 4B LoRA 네 번째 분기 0.2, 추론만,  |
+| 12-03 09:06 | 12-03 09:47 | 0.68 | done | blkbeansoymilk/ntl-v14h16-p0 v1 | v14 H16 P0 커널 (Kaggle GPU T4: 묶음 G seed 0, Qwe |
+| 12-03 09:53 | 12-03 11:49 | 1.94 | done | blkbeansoymilk/ntl-v14h14-p0 v1 | v14 H14 P0 (Kaggle T4, fold 0: C0_42·H14_42·C0 |
+| 12-03 14:16 | 12-03 14:51 | 0.59 | done | blkbeansoymilk/name-that-llm-v14-h29 v1 | v14 H29 커널 (v11 + 작은 묶음 밀어내기 k9 a3) / v14 실험 H |
+| 12-03 15:21 | 12-03 15:27 | 0.09 | done | blkbeansoymilk/ntl-v14h32-smoke v1 | v14 H32 smoke 커널 (T4×2, 군마다 20스텝, 시간 추정) / v14 |
+| 12-03 15:27 | 12-03 18:23 | 2.94 | done | blkbeansoymilk/ntl-v14h32-p0 v1 | v14 H32 P0 커널 (T4×2, fold 0 군 6개: C0·H32 두 시드  |
+| 12-03 16:59 | 12-03 21:29 | 4.51 | done | blkbeansoymilk/ntl-v14-h39-rerun v1 | v14-H39 공개 0.730 노트북 재실행 (R1 lightningv08 v34, |
+| 12-03 17:38 | 12-03 22:30 | 4.87 | done | blkbeansoymilk/name-that-llm-v14-h41 v1 | v14-H41 커널 (LoRA test = fold 평균 + 대리 로짓) / v14 |
+| 12-04 20:20 | 12-04 21:45 | 1.42 | failed (실패 문자열 발견: ,{"stream_name":"stdout","tim) | blkbeansoymilk/ntl-v15r1-ladder90k v1 | v15-R1 예산 사다리 90,000행 점 (4B LoRA Stage 1 + Sta |
+| 12-04 22:03 | 12-05 03:40 | 5.61 | done | blkbeansoymilk/ntl-v15r1-ladder90k-b v1 | v15-R1 예산 사다리 90,000행 점 이어 하기 (커널 v1의 2,087스텝  |
+| 12-05 03:38 | 12-05 04:50 | 1.20 | done | blkbeansoymilk/ntl-v15r5-8b-time v1 | v15-R5 8B test 추론 시간 재기 커널 (v15 커널 복사본, LoRA 자 |
+| 12-05 04:52 | 12-05 07:13 | 2.35 | done | blkbeansoymilk/ntl-v15-b3k v1 | v15-B3k 묶음 B3 제출 커널 커밋 실행 (v15 + 8B 예산 A 넷째 분기 |
+| 12-05 11:15 | 12-05 13:51 | 2.60 | done | blkbeansoymilk/ntl-v15-r7-proxy v1 | v15-R7 대리 넓히기 커널 커밋 실행 (B3k 커널 복사, 새 대리 3,595행 |
+| 12-05 13:53 | 12-05 15:24 | 1.51 | failed (시작 전 대기, GPU 미사용) | blkbeansoymilk/ntl-v15-h3k-probe v1 | v15-H3k 추론 방식 재기 커널 (H3m fold 0 어댑터, fold 0 검증 |
+
+| 주 (토 09:00 KST 시작) | 커널 실행 수 | 시간 합(위쪽 어림) |
+|---|:-:|:-:|
+| 2026-11-28 | 19 | 45.1시간 |
+| 2026-12-05 | 2 | 2.6시간 |

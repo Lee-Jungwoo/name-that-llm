@@ -108,7 +108,11 @@ check("L2 커널 경로 OOF SK = ntl_eval 교체 lora SK (±0.0005)", abs(d["sk"
       f"커널 {rk['sk']:.6f} / ntl_eval {ref['sk']:.6f} / 차이 {d['sk']:+.6f} | SK 1순위 다른 지문 {ndiff}개")
 check("L2 단계별 (블렌드, 게이트 뒤) ±0.0005", max(abs(d[k]) for k in ("blend", "gate")) <= 0.0005, " ".join(f"{k} {rk[k]:.6f} ({d[k]:+.6f})" for k in ("blend", "gate")))
 check("L2 h3k_config.json expect = ntl_eval 값 (소수 6자리)", all(abs(CONF["expect"][k] - ref[k]) < 1e-6 for k in ref), str(CONF["expect"]))
-check("L2 서버 재평가 로그 값(replace.log: 0.6461 / 0.6498 / 0.6498)과 같음", (round(rk["blend"], 4), round(rk["gate"], 4), round(rk["sk"], 4)) == (0.6461, 0.6498, 0.6498))
+if len(CONF["seeds"]) == 1:
+    check("L2 서버 재평가 로그 값(replace.log: 0.6461 / 0.6498 / 0.6498)과 같음", (round(rk["blend"], 4), round(rk["gate"], 4), round(rk["sk"], 4)) == (0.6461, 0.6498, 0.6498))
+else:
+    dl = B.delta(rr["sk"], r0["sk"])
+    print(f"두 시드 평균 교체: SK {ref['sk']:.4f} − 기준 {got['sk']:.4f} = Δ {dl[0]:+.4f} [{dl[1]:+.4f}, {dl[2]:+.4f}] P {dl[3]:.3f} (PC 판정 기록 +0.0045 [−0.0085, +0.0163] P 0.789, S1 알림 서버 +0.0041)")
 # 커널은 lora 자리 OOF를 ntl_eval처럼 float64로 둡니다. float32로 두면 log-softmax가 1e-6쯤 달라지고 게이트 특화 분류기(LR, lbfgs)가 그 차이에
 # 흔들려 게이트 뒤 log 확률이 최대 0.08, 게이트 뒤 BA가 0.0004 달라졌습니다(SK는 같음). logs/local_check_float32.log
 gd = float(np.abs(G["eval_lp"] - rr["gate_lp"]).max())

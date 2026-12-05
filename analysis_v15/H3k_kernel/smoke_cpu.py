@@ -108,7 +108,8 @@ px_ids = np.r_[px_h.id.astype(str).values, px_n.id.astype(str).values]
 rows_sv = np.array([pos[i] for i in px_ids])
 print(f"대리 행 {len(px_ids)}개 (H41 {len(px_h)} + 새 행 {len(px_n)}: 단 1 {int((px_n.tier == 1).sum())}, 단 2 {int((px_n.tier == 2).sum())}) | D의 가짜 test {len(dtest)}행")
 
-os.environ.update(NTL_CFG=json.dumps(dict(force_lora=True)), NTL_INPUT=str(INP), NTL_BASE_MODEL=str(MODEL), NTL_DEB_MODEL=str(DEB),
+ONE = dict(h3k_seeds=[[42, "ntl_lora_v15h3_fold{k}_s42.pt"]], h3k_oof_file="ntl_lora_v15h3m_s42_oof.npz")  # A ~ D는 한 시드 판, E는 설정 그대로(두 시드)
+os.environ.update(NTL_CFG=json.dumps(dict(force_lora=True, **ONE)), NTL_INPUT=str(INP), NTL_BASE_MODEL=str(MODEL), NTL_DEB_MODEL=str(DEB),
                   NTL_H3K_CPU_CHECK="1", NTL_WORK=str(WORK / "prep"), CUDA_VISIBLE_DEVICES="")
 (WORK / "prep").mkdir()
 
@@ -132,7 +133,7 @@ np.savez(DS / "ntl-v15-h3k-proxy/h3k_proxy_saved.npz", labels=sv["labels"], lora
 
 # ================================================================ W. 진짜 H3m 어댑터 파일 (모델은 만들지 않음)
 print("\n== W 점검 (진짜 H3m 가중치 파일) ==")
-REAL = [ROOT / f"out/v15/H3/run_main/ntl_lora_v15h3_fold{k}_s42.pt" for k in range(5)]
+REAL = [ROOT / f"out/v15/H3/run_main/ntl_lora_v15h3_fold{k}_s42.pt" for k in range(5)] + [ROOT / f"out/v15/H3/s1042/ntl_lora_v15h3_fold{k}_s1042.pt" for k in range(5)]
 CFG_KEYS = ("struct", "echo_input", "echo_sep", "keep_layers", "depths", "lora_targets", "lora_r", "lora_alpha", "max_len", "bos_id", "pad_id", "lora_pool_mode")
 tiny_keys = frozenset(n_ for n_, p in pm.named_parameters() if p.requires_grad)
 rk, rn, rc, rl, rs = [], [], [], [], []
@@ -144,20 +145,22 @@ for p in REAL:
     rl.append(list(ck["labels"]))
     rs.append((int(ck["seed"]), int(ck["fold"])))
     del ck
-check("W1 진짜 H3m 어댑터 5개: 키 집합이 서로 같고 학습 파라미터 8,241,170개 (커널 assert 값)", len(set(rk)) == 1 and set(rn) == {CFGP["h3k_trainable"]} == {8241170},
+check("W1 진짜 H3m 어댑터 10개(두 시드): 키 집합이 서로 같고 학습 파라미터 8,241,170개 (커널 assert 값)", len(set(rk)) == 1 and set(rn) == {CFGP["h3k_trainable"]} == {8241170},
       f"키 {len(rk[0])}개")
 check("W2 진짜 어댑터의 키 이름 = 커널 판독기의 학습 파라미터 이름 (작은 18층 모델로 확인)", rk[0] == tiny_keys, f"{len(tiny_keys)}개, LoRA 층 {pinfo['n_lora']}")
-check("W3 커널이 보는 cfg 값·라벨 순서·seed·fold = 진짜 어댑터 5개", all(c == {k: CFGP[k] for k in CFG_KEYS} for c in rc) and all(l == LABELS for l in rl)
-      and rs == [(42, k) for k in range(5)], str(rc[0]))
-check("W4 커널 파일 이름 = 진짜 파일 이름 = 올린 데이터셋의 파일 이름", [CFGP["h3k_seeds"][0][1].format(k=k) for k in range(5)] == [p.name for p in REAL]
-      and all(p.name in (ROOT / "out/v15/H3k/kds_files.txt").read_text() for p in REAL) and CFGP["h3k_oof_file"] in (ROOT / "out/v15/H3k/kds_files.txt").read_text())
+check("W3 커널이 보는 cfg 값·라벨 순서·seed·fold = 진짜 어댑터 10개", all(c == {k: CFGP[k] for k in CFG_KEYS} for c in rc) and all(l == LABELS for l in rl)
+      and rs == [(42, k) for k in range(5)] + [(1042, k) for k in range(5)], str(rc[0]))
+KDS = (ROOT / "out/v15/H3k/kds_files.txt").read_text()
+check("W4 설정(h3k_config.json)의 파일 이름 = 진짜 파일 이름 = 올린 데이터셋의 파일 이름", [pat.format(k=k) for _, pat in CONF["seeds"] for k in range(5)] == [p.name for p in REAL]
+      and all(p.name in KDS for p in REAL) and CONF["oof_file"] in KDS and all(f"ntl_lora_v15h3_oof_fold{k}_s{s}.npz" in KDS for s, _ in CONF["seeds"] for k in range(5))
+      and f"h3k_seeds={CONF['seeds']!r}" in CODE[8] and f"h3k_oof_file={CONF['oof_file']!r}" in CODE[8], f"{CONF['oof_file']}")
 pc = np.load(ROOT / "out/v15/H3/oof.npz")
 fold_pc = pc["fold"].astype(int)
 
 # ================================================================ 가짜 가중치
 WDS.mkdir(parents=True)
-os.symlink(ROOT / "out/v15/H3/oof.npz", WDS / CFGP["h3k_oof_file"])
-os.symlink(ROOT / "out/v15/H3/oof.npz", WDS / "ntl_lora_v15h3m_mean2_oof.npz")  # E(10 fold 판)용 자리(진짜 두 시드 평균 OOF는 H3m2가 끝나야 있음)
+os.symlink(ROOT / "out/v15/H3/oof.npz", WDS / "ntl_lora_v15h3m_s42_oof.npz")
+os.symlink(ROOT / "out/v15/H3/s1042/oof_mean2.npz", WDS / "ntl_lora_v15h3m_mean2_oof.npz")  # 진짜 두 시드 평균 OOF
 AD = {}
 ad_cfg = dict({k: CFGP[k] for k in CFG_KEYS}, lora_stage2_seed=42)
 t = time.time()
@@ -167,7 +170,7 @@ for seed in (42, 1042):
         state = {n_: torch.randn(p.shape, generator=g) * 0.05 for n_, p in pm.named_parameters() if p.requires_grad}
         AD[(seed, k)] = WDS / f"ntl_lora_v15h3_fold{k}_s{seed}.pt"
         torch.save({"state": state, "cfg": ad_cfg, "labels": LABELS, "seed": seed, "fold": k}, AD[(seed, k)])
-        if seed == 42:  # 가짜 fold 조각: 점검 쪽에서 따로 계산한 검증 행·test 로짓
+        if True:  # 가짜 fold 조각(두 시드 모두): 점검 쪽에서 따로 계산한 검증 행·test 로짓
             rows = np.where(fold_pc == k)[0]
             with contextlib.redirect_stdout(io.StringIO()):
                 P["h3k_load_adapter"](pm, AD[(seed, k)], seed=seed, fold=k)
@@ -175,7 +178,7 @@ for seed in (42, 1042):
                 tt = P["predict_logits"](pm, ptok, cpu, pd.read_csv(ROOT / "data/name-that-llm/test.csv").text.fillna("").astype(str).values, tag="prep")
             np.savez(WDS / f"ntl_lora_v15h3_oof_fold{k}_s{seed}.npz", oof=o, idx=rows, fold=k, y=y[rows], ids=train.id.astype(str).values[rows].astype("U"),
                      seed=seed, test=tt, test_ids=test_ids.astype("U"))
-print(f"가짜 H3m 어댑터 10개, fold 조각 5개 ({time.time() - t:.0f}초)")
+print(f"가짜 H3m 어댑터 10개, fold 조각 10개 ({time.time() - t:.0f}초)")
 del pm
 D4 = DS / "ntl-deberta-v11h4"
 D4.mkdir(parents=True)
@@ -294,7 +297,7 @@ def reset(work):
     G["H3"].update(folds=[], skipped=[], notes=[], marks={k: v for k, v in G["H3"]["marks"].items() if k == "ngram"})
     for k in ("build", "folds_done", "proxy", "oof_check", "test", "recheck", "oof", "env", "segments_s", "submission"):
         G["H3"].pop(k, None)
-    G["CFG"].update(h3k_stop_h=8.0, h3k_commit_stop_h=CONF["commit_stop_h"], h3k_recheck=True, h3k_seeds=[list(s) for s in CONF["seeds"]], h3k_oof_file=CONF["oof_file"])
+    G["CFG"].update(h3k_stop_h=8.0, h3k_commit_stop_h=CONF["commit_stop_h"], h3k_recheck=True, **ONE)
 
 
 wb1 = WORK / "run_B1"
@@ -363,7 +366,7 @@ G["find_optional"] = real_find
 # ================================================================ E. 10 fold 판 (두 시드)
 we = WORK / "run_E"
 reset(we)
-G["CFG"].update(h3k_seeds=[[42, "ntl_lora_v15h3_fold{k}_s42.pt"], [1042, "ntl_lora_v15h3_fold{k}_s1042.pt"]], h3k_oof_file="ntl_lora_v15h3m_mean2_oof.npz", h3k_recheck=False)
+G["CFG"].update(h3k_seeds=[list(s) for s in CONF["seeds"]], h3k_oof_file=CONF["oof_file"])  # 설정 그대로 = 커밋 실행의 구성(두 시드, 두 시드 평균 OOF, 다시 계산 켬)
 txt, err = run_cells("E 10 fold 판", G, TAIL, we)
 print("\n== E 점검 (10 fold 판) ==")
 RE = json.load(open(we / "h3k_report.json"))
@@ -372,6 +375,10 @@ want = [(s, k) for k in range(5) for s in (42, 1042)]
 m42, m1042 = zte["lora_folds"][zte["fold_seed"] == 42].mean(0), zte["lora_folds"][zte["fold_seed"] == 1042].mean(0)
 check("E1 fold 모델 10개를 fold 0(s42, s1042) → fold 1 … 순서로, 끝까지 감", err is None and "== H3K DONE ==" in txt and [(f["seed"], f["fold"]) for f in RE["folds"]] == want
       and [f["file"] for f in RE["folds"]] == [str(AD[w_]) for w_ in want] and RE["folds_done"] == {"42": [0, 1, 2, 3, 4], "1042": [0, 1, 2, 3, 4]})
+pm2 = np.load(ROOT / "out/v15/H3/s1042/oof_mean2.npz")
+check("E3 lora 자리 OOF = 진짜 두 시드 평균 OOF, 검증 행 다시 계산은 모델 10개 모두 그 시드의 가짜 조각과 같음", np.abs(G["lora_oof"] - pm2["oof"]).max() == 0
+      and RE["oof"]["file"] == CONF["oof_file"] and RE["recheck"]["models"] == 10 and RE["recheck"]["rows"] == 2 * 2699 and RE["recheck"]["top1_agree"] == 1.0
+      and all(f["re_top1_agree"] == 1.0 and f["re_maxdiff"] <= 1e-4 for f in RE["folds"]), f"단독 OOF BA {RE['oof']['ba']:.4f} (PC 기록 0.6172)")
 check("E2 lora 자리 test 로짓 = 시드별 fold 평균의 평균, seed 42 쪽은 A와 같음, 대리 경로도 10개로", np.abs(zte["lora_test"] - (m42 + m1042) / 2).max() < 1e-6
       and np.abs(m42 - zt["lora_folds"].mean(0)).max() < 1e-5 and np.abs(m42 - m1042).max() > 1e-2 and RE["proxy"]["folds"] == 10
       and np.load(we / "h3k_proxy_logits.npz")["h3m_folds"].shape == (10, len(px_ids), 18) and pd.read_parquet(we / "submission.parquet").shape == (3, 2))
