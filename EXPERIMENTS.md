@@ -6663,3 +6663,20 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 > 다음 카드 비용(추정): 벽시계 3~4일, Kaggle GPU 약 12시간, PC CPU 10~20시간. 기대 LB +0.007 ~ +0.015(추정).
 
 파일: [result.md](analysis_v15/G1_glm_feas/result.md), HF API 원값 `analysis_v15/G1_glm_feas/hf_meta.tsv`. 삭제함: 없음.
+
+## 재는 일 15-R9b. H3m Stage 2 셋째·넷째·다섯째 시드(2042·3042·4042)를 Colab A100에서 — OOF만 남김, 판정 안 함 (Colab L4 0.1461 + A100 1.2169 = 1.3630시간, 제출 없음)
+
+> [!NOTE]
+> **요약** · H3m 같은 Stage 1에서 Stage 2만 시드 2042·3042·4042로(각 fold 0~4) 돌렸습니다. 단독 OOF BA 0.6187 / 0.6176 / 0.6175(H3m 0.6164, H3m2 0.6164), **다섯 시드 로짓 평균 0.6190**. 새 시드 사이 1순위 불일치 0.066 ~ 0.071.
+> **S1 지시(사용자 결정 U3, 반성 3.6 "시드 반복 그만")로 이 일을 v15-H9로 바꾸어 E1~E5 판정 평가는 하지 않았습니다.** OOF 파일만 남겼습니다(`out/v15/R9b/ntl_lora_v15r9b_s*_oof.npz`, `…_mean5_oof.npz`).
+
+> [!IMPORTANT]
+> - 설계 `analysis_v15/R9b_h3m_seed3/design.md`(b11318e, 8장 9ac61fb, 9장 bf84886은 결과 뒤 예외), 결과 `result.md`. 외부 가중치는 `Qwen/Qwen3-8B-Base` 공식 원본과 우리 H3m Stage 1뿐입니다.
+> - VM 1(L4) 재현 점검: **배치 순서 해시만 다름**(6b1cc8e8b94b 대 PC 0738e837231b), grad norm 차이 3.46%, 손실 차이 ≤ 0.005 → 미리 적은 규칙으로 멈춤. S1이 "가까움"으로 보고 VM 2에서 REF 없이 이어 감.
+
+### 배운 것
+
+- **`make_batches`의 길이 정렬(`np.argsort`, 안정 정렬 아님) 때문에 같은 시드여도 기계마다 배치 순서가 다릅니다**(numpy 2.4.6 대 2.5.5, 추정). 같은 시드 번호를 PC와 Colab에서 맞추려면 안정 정렬이 필요하고, VM을 바꿔 이어 하는 학습에서는 지문 빼먹기를 만들 수 있습니다 → v15-H9에서 안정 정렬 + 이어 하기 배치 해시 확인으로 고침.
+- A100은 H3m nf4 Stage 2를 0.465초/스텝(fold 약 4.5분)에 돌렸습니다(L4 1.613, PC 3060 약 2.5).
+
+파일: 설계 [design.md](analysis_v15/R9b_h3m_seed3/design.md), 결과 [result.md](analysis_v15/R9b_h3m_seed3/result.md), 코드 `make_r9b_run.py`·`mean_seeds.py`·`run_eval.sh`·`smoke_cpu.py`·`colab/`, 로그 `analysis_v15/R9b_h3m_seed3/logs/`, 산출 `out/v15/R9b/`.
