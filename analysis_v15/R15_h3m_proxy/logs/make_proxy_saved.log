@@ -1,0 +1,11 @@
+입력 r7: out/v15/R7/kernel_out/r7_proxy.npz md5 9cbe01e0a6c52afd307213f1ce5d9e78
+입력 new: out/v15/R7/kernel_out/r7_new_logits.npz md5 859f99843acca9e5b8b6895ccab2ec47
+입력 h41: out/v15/R7/proxy/r7_h41_saved.npz md5 e8fe31f8015b42cc99bf23b32046fd89
+입력 b3k: out/v15/B3k/kernel_out/b3k_proxy.npz md5 9f25f02e3058e5bee4e1cd5531a98e7c
+입력 oof: out/v15/R7/kernel_out/ntl_lora_v9_oof.npz md5 6f204e39276bfee879b37ddbb1aee3df
+입력 oof_h41: out/v14/H41/kernel_out/ntl_lora_v9_oof.npz md5 6f204e39276bfee879b37ddbb1aee3df
+입력 rep: out/v15/R7/kernel_out/r7_report.json md5 b9e37ecbaa239076cc721be9545daf7a
+R7 커널: ok True, 알림 [], 저장 로짓 다시 계산 최대 차이 0.00e+00 (18개 분기), H41 게이트 재현 {'G3_maxdiff': 0.0, 'G4_maxdiff': 0.0, 'G3_top1_diff': 0, 'G4_top1_diff': 0, 'gate_fn_maxdiff': 0.0}
+저장: out/v15/R15/proxy_ds/h3k_proxy_saved.npz md5 4bd31110686fd30757191426c977b2fc | ids (6295,), y (6295,), part (6295,), tier (6295,), labels (18,), ng (6295, 18), deb (6295, 18), lora4_folds (5, 6295, 18), G3 (6295, 18), clusters_B (6295,), pred_v15_B (6295,), clusters_H41 (2700,), pred_v15_H41 (2700,), lora4_oof (2699, 18), oof_ids (2699,)
+표본 B 6,295행 (H41 2,700 + 새 행 3,595; 단 [2700, 2700, 895]) | B1(H41 + 단 1) 5,400행 | v15 경로 BA: B 0.5719, H41 0.5711 | 4B fold 평균 단독 BA(B) 0.5294
+make_proxy_saved 끝
