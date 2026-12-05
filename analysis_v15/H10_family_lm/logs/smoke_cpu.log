@@ -1,0 +1,75 @@
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  3.61it/s]Fetching 4 files:  75%|███████▌  | 3/4 [00:00<00:00,  7.90it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00,  8.21it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00,  7.33it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.24it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.23it/s]
+작은 qwen3_8b: Qwen3ForCausalLM 어휘 151669 파라미터 9.7M | 토크나이저 Qwen2Tokenizer
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  3.85it/s]Fetching 4 files: 100%|██████████| 4/4 [00:03<00:00,  1.04it/s]Fetching 4 files: 100%|██████████| 4/4 [00:03<00:00,  1.09it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.16it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.15it/s]
+작은 glm4_9b: Glm4ForCausalLM 어휘 151343 파라미터 9.7M | 토크나이저 TokenizersBackend
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  4.25it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.39it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.46it/s]
+[transformers] The explicitly set RoPE scaling factor (config.rope_parameters['factor'] = 32.0) does not match the ratio implicitly set by other parameters (implicit factor = post-yarn context length / pre-yarn context length = config.max_position_embeddings / config.rope_parameters['original_max_position_embeddings'] = 0.25). Using the explicit factor (32.0) in YaRN. This may cause unexpected behaviour in model usage, please correct the 'original_max_position_embeddings' fields in the model config.
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  9.92it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  9.30it/s]
+작은 gptoss_20b: GptOssForCausalLM 어휘 200019 파라미터 12.9M | 토크나이저 TokenizersBackend
+[   0.0분] 환경 {'torch': '2.15.0+cpu', 'cuda': False, 'gpus': [], 'python': '3.12.3', 'transformers': '5.24.1'}
+[   0.0분] HF 목록 4개 모델: [('zai-org/GLM-4-9B-0414', '645b8482'), ('openai/gpt-oss-20b', '6cee5e81'), ('Qwen/Qwen3-8B-Base', '49e3418f'), ('google/gemma-3-12b-pt', '295efb63')]
+[   0.0분] 입력: train out/v15/H10/smoke/input/competitions/name-that-llm/train.csv | H41 out/v15/H10/smoke/input/datasets/h41/h41_proxy.parquet | R7 out/v15/H10/smoke/input/datasets/r7/r7_proxy.parquet
+[   0.0분] 행 22 (OOF 12 먼저) {'train': 12, 'h41': 5, 'r7': 5}
+[   0.0분] [qwen3_8b] 토크나이저 Qwen2Tokenizer | 앞 토큰 [151643] (<|endoftext|>, '<|endoftext|>') | 패딩 151643 | 행 22 | 텍스트 토큰 합 2755 평균 125.2 최소 61 | 잘림 1
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|██████████| 25/25 [00:00<00:00, 7178.59it/s]
+[   0.0분] [qwen3_8b] 올림 0초 dtype fp32 | {'cls': 'Qwen3ForCausalLM', 'model_type': 'qwen3', 'layers': 2, 'vocab': 151669, 'params_b': 0.01, 'devices': ['cpu'], 'quant': None, 'mxfp4_modules': [], 'param_dtypes': ['torch.float32'], 'transformers': '5.24.1', 'hf_device_map': []}
+[   0.2분] [qwen3_8b] R2 4개: 배치(패딩 섞임) mean lp vs 지문 하나씩 순전파, 최대 차이 1.991e-06 (기준 ≤ 0.002) | 유한값 True
+[   0.3분] [qwen3_8b] 부분 0 배치 1/3 (지문 8, 길이 107) 경과 0.01시간
+[   0.4분] [qwen3_8b] 부분 0 배치 2/3 (지문 3, 길이 230) 경과 0.01시간
+[   0.4분] [qwen3_8b] 부분 0 배치 3/3 (지문 1, 길이 257) 경과 0.01시간
+[   0.6분] [qwen3_8b] 부분 1 배치 1/2 (지문 7, 길이 137) 경과 0.01시간
+[   0.7분] [qwen3_8b] 부분 1 배치 2/2 (지문 3, 길이 175) 경과 0.01시간
+[   0.7분] [qwen3_8b] 계산 25초 | 끝낸 행 22/22 | 1.1333초/행 | 시간 규칙으로 멈춤 False
+[   0.7분] [qwen3_8b] 저장 out/v15/H10/smoke/work/famlm_qwen3_8b.npz (0.0MB) | 유한값 {'lp': True, 'H': True, 'V': True, 'r': True, 'm': True} | lp 평균 -11.94039249420166 | top-1 0.0003629764065335753
+[   0.7분] [glm4_9b] 토크나이저 TokenizersBackend | 앞 토큰 [151329] (<|endoftext|>, '<|endoftext|>') | 패딩 151329 | 행 22 | 텍스트 토큰 합 2749 평균 125.0 최소 61 | 잘림 1
+Loading weights:   0%|          | 0/29 [00:00<?, ?it/s]Loading weights: 100%|██████████| 29/29 [00:00<00:00, 12825.27it/s]
+[   0.7분] [glm4_9b] 올림 0초 dtype fp32 | {'cls': 'Glm4ForCausalLM', 'model_type': 'glm4', 'layers': 2, 'vocab': 151343, 'params_b': 0.01, 'devices': ['cpu'], 'quant': None, 'mxfp4_modules': [], 'param_dtypes': ['torch.float32'], 'transformers': '5.24.1', 'hf_device_map': []}
+[   0.9분] [glm4_9b] R2 4개: 배치(패딩 섞임) mean lp vs 지문 하나씩 순전파, 최대 차이 1.001e-06 (기준 ≤ 0.002) | 유한값 True
+[   1.0분] [glm4_9b] 부분 0 배치 1/3 (지문 8, 길이 107) 경과 0.02시간
+[   1.0분] [glm4_9b] 부분 0 배치 2/3 (지문 3, 길이 230) 경과 0.02시간
+[   1.1분] [glm4_9b] 부분 0 배치 3/3 (지문 1, 길이 257) 경과 0.02시간
+[   1.2분] [glm4_9b] 부분 1 배치 1/2 (지문 7, 길이 137) 경과 0.02시간
+[   1.2분] [glm4_9b] 부분 1 배치 2/2 (지문 3, 길이 172) 경과 0.02시간
+[   1.2분] [glm4_9b] 계산 20초 | 끝낸 행 22/22 | 0.9203초/행 | 시간 규칙으로 멈춤 False
+[   1.2분] [glm4_9b] 저장 out/v15/H10/smoke/work/famlm_glm4_9b.npz (0.0MB) | 유한값 {'lp': True, 'H': True, 'V': True, 'r': True, 'm': True} | lp 평균 -11.927298545837402 | top-1 0.008002910149145144
+[   1.3분] [gptoss_20b] 토크나이저 TokenizersBackend | 앞 토큰 [199998] (bos <|startoftext|>, '<|startoftext|>') | 패딩 199999 | 행 22 | 텍스트 토큰 합 2743 평균 124.7 최소 61 | 잘림 1
+Loading weights:   0%|          | 0/37 [00:00<?, ?it/s]Loading weights: 100%|██████████| 37/37 [00:00<00:00, 4522.23it/s]
+[   1.3분] [gptoss_20b] 올림 0초 dtype fp32 | {'cls': 'GptOssForCausalLM', 'model_type': 'gpt_oss', 'layers': 2, 'vocab': 200019, 'params_b': 0.013, 'devices': ['cpu'], 'quant': None, 'mxfp4_modules': [], 'param_dtypes': ['torch.float32'], 'transformers': '5.24.1', 'hf_device_map': []}
+[   1.6분] [gptoss_20b] R2 4개: 배치(패딩 섞임) mean lp vs 지문 하나씩 순전파, 최대 차이 1.662e-06 (기준 ≤ 0.002) | 유한값 True
+[   1.7분] [gptoss_20b] 부분 0 배치 1/3 (지문 8, 길이 106) 경과 0.03시간
+[   1.8분] [gptoss_20b] 부분 0 배치 2/3 (지문 3, 길이 231) 경과 0.03시간
+[   1.9분] [gptoss_20b] 부분 0 배치 3/3 (지문 1, 길이 257) 경과 0.03시간
+[   2.0분] [gptoss_20b] 부분 1 배치 1/2 (지문 7, 길이 134) 경과 0.03시간
+[   2.1분] [gptoss_20b] 부분 1 배치 2/2 (지문 3, 길이 173) 경과 0.03시간
+[   2.1분] [gptoss_20b] 계산 30초 | 끝낸 행 22/22 | 1.3699초/행 | 시간 규칙으로 멈춤 False
+[   2.1분] [gptoss_20b] 저장 out/v15/H10/smoke/work/famlm_gptoss_20b.npz (0.0MB) | 유한값 {'lp': True, 'H': True, 'V': True, 'r': True, 'm': True} | lp 평균 -12.213250160217285 | top-1 0.0
+[   2.1분] 요약: qwen3_8b: 22/22행 1.1333초/행 dtype fp32 R2 2.0e-06 | glm4_9b: 22/22행 0.9203초/행 dtype fp32 R2 1.0e-06 | gptoss_20b: 22/22행 1.3699초/행 dtype fp32 R2 1.7e-06 | 끝 0.03시간
+== H10 DONE ==
+PASS S1 세 모델 모두 계산, npz 셋 {'qwen3_8b': (None, 22, '<|endoftext|>', '<|endoftext|>'), 'glm4_9b': (None, 22, '<|endoftext|>', '<|endoftext|>'), 'gptoss_20b': (None, 22, 'bos <|startoftext|>', '<|startoftext|>')}
+PASS S1 행 순서 train → H41 → R7 
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|██████████| 25/25 [00:00<00:00, 12214.05it/s]
+PASS S2 qwen3_8b 저장 lp = 지문 하나씩 텍스트 토큰 lp (앞 토큰 1개) 최대 차이 0.00e+00
+Loading weights:   0%|          | 0/29 [00:00<?, ?it/s]Loading weights: 100%|██████████| 29/29 [00:00<00:00, 6666.75it/s]
+PASS S2 glm4_9b 저장 lp = 지문 하나씩 텍스트 토큰 lp (앞 토큰 1개) 최대 차이 0.00e+00
+Loading weights:   0%|          | 0/37 [00:00<?, ?it/s]Loading weights: 100%|██████████| 37/37 [00:00<00:00, 6188.76it/s]
+PASS S2 gptoss_20b 저장 lp = 지문 하나씩 텍스트 토큰 lp (앞 토큰 1개) 최대 차이 9.54e-07
+PASS S3 qwen3_8b 특징 (22, 26) NaN 행 0
+PASS S3 glm4_9b 특징 (22, 26) NaN 행 0
+PASS S3 gptoss_20b 특징 (22, 26) NaN 행 0
+[   2.4분] 환경 {'torch': '2.15.0+cpu', 'cuda': False, 'gpus': [], 'python': '3.12.3', 'transformers': '5.24.1'}
+[   2.4분] HF 목록 4개 모델: [('zai-org/GLM-4-9B-0414', '645b8482'), ('openai/gpt-oss-20b', '6cee5e81'), ('Qwen/Qwen3-8B-Base', '49e3418f'), ('google/gemma-3-12b-pt', '295efb63')]
+[   2.4분] 입력: train out/v15/H10/smoke/input/competitions/name-that-llm/train.csv | H41 out/v15/H10/smoke/input/datasets/h41/h41_proxy.parquet | R7 out/v15/H10/smoke/input/datasets/r7/r7_proxy.parquet
+[   2.4분] 행 22 (OOF 12 먼저) {'train': 12, 'h41': 5, 'r7': 5}
+[   2.4분] [qwen3_8b] 토크나이저 Qwen2Tokenizer | 앞 토큰 [151643] (<|endoftext|>, '<|endoftext|>') | 패딩 151643 | 행 22 | 텍스트 토큰 합 2755 평균 125.2 최소 61 | 잘림 1
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|██████████| 25/25 [00:00<00:00, 12468.20it/s]
+[   2.4분] [qwen3_8b] 올림 0초 dtype fp32 | {'cls': 'Qwen3ForCausalLM', 'model_type': 'qwen3', 'layers': 2, 'vocab': 151669, 'params_b': 0.01, 'devices': ['cpu'], 'quant': None, 'mxfp4_modules': [], 'param_dtypes': ['torch.float32'], 'transformers': '5.24.1', 'hf_device_map': []}
+[   2.6분] [qwen3_8b] R2 4개: 배치(패딩 섞임) mean lp vs 지문 하나씩 순전파, 최대 차이 1.991e-06 (기준 ≤ 0.002) | 유한값 True
+[   2.6분] [qwen3_8b] 계산 0초 | 끝낸 행 0/22 | 0.0001초/행 | 시간 규칙으로 멈춤 True
+[   2.6분] [qwen3_8b] 저장 out/v15/H10/smoke/work_stop/famlm_qwen3_8b.npz (0.0MB) | 유한값 {'lp': True, 'H': True, 'V': True, 'r': True, 'm': True} | lp 평균 None | top-1 None
+[   2.6분] 요약: qwen3_8b: 0/22행 0.0001초/행 dtype fp32 R2 2.0e-06 | glm4_9b: 건너뜀 (smoke에 없음) | gptoss_20b: 건너뜀 (smoke에 없음) | 끝 0.04시간
+== H10 FAIL ==
+PASS S4 멈춤: 행 0개로 저장, stopped 참 {'stopped': True, 'rows_done': 0}
+### H10 SMOKE 끝
