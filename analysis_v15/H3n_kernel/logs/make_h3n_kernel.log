@@ -1,0 +1,362 @@
+저장: analysis_v15/H3n_kernel/kernel/ntl-v15-h3n.ipynb 32d255d0c451cfc7cca18ec2bc731ab5 | 설정 {"mode": "nf4-bf16", "seeds": [[42, "ntl_lora_v15h3_fold{k}_s42.pt"], [1042, "ntl_lora_v15h3_fold{k}_s1042.pt"]], "folds": [0, 1, 2, 3, 4], "oof_file": "ntl_lora_v15h3m_mean2_oof.npz", "cand": "H3m2=out/v15/H3/s1042/oof_mean2.npz:oof", "proxy_set": "B", "commit_stop_h": 4.0, "expect": {"blend": 0.644243, "gate": 0.647947, "sk": 0.648688}, "commit_cap_h": 4.0, "proxy_ladder": ["B", "B1", "H41"]}
+v15 커널 노트북 md5 (바꾸지 않음): 919346cc6064e2c2268305978a2468b1 | B3k 노트북 md5 (바꾸지 않음): bc20f21230572c3ea04e8cfdcd52404d | train_h3.py md5 a5b905e57baf7d6596deee2fa08a9265
+메타데이터: analysis_v15/H3n_kernel/kernel/kernel-metadata.json
+{
+  "id": "blkbeansoymilk/ntl-v15-h3n",
+  "title": "ntl-v15-h3n",
+  "code_file": "ntl-v15-h3n.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "blkbeansoymilk/ntl-open-pool-20261118",
+    "blkbeansoymilk/ntl-deberta-v11h4",
+    "blkbeansoymilk/ntl-h41-proxy",
+    "blkbeansoymilk/ntl-v15-r7-proxy-data",
+    "blkbeansoymilk/ntl-v15-h3k-weights",
+    "blkbeansoymilk/ntl-v15-h3k-proxy"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/8b-base/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}
+v15 커널 메타데이터 대비 바뀐 키: ['code_file', 'dataset_sources', 'id', 'model_sources', 'title']
+
+== v15 커널 노트북 대비 코드 셀 diff (셀 18·19는 통째로 바뀌어 줄 수만)
+-- 셀 8
+@@ -30 +30 @@
+-    base_preference=["4b-base", "8b-base", "1.7b-base", "0.6b-base"],
++    base_preference=["8b-base"],  # v15-H3k: Qwen3-8B-Base만
+@@ -85,0 +86,23 @@
++    # v15-H3k: lora 자리 = H3m L18A (analysis_v15/H3k_kernel/design.md). 구조 값은 train_h3.py STRUCTS["L18A"]·CFG와 같음
++    struct='L18A',
++    echo_sep='\n\n',
++    lora_targets=['q_proj', 'k_proj', 'v_proj', 'o_proj'],
++    bos_id=151643,
++    pad_id=151643,
++    predict_batch_size=16,
++    h3k_trainable=8241170,
++    h3k_n_lora=72,
++    h3k_n_linear4bit=126,
++    h3k_mode='nf4-bf16',          # 추론 방식 (design.md 3장 규칙으로 고름): fp16 / nf4-fp16 / nf4-bf16
++    h3k_seeds=[[42, 'ntl_lora_v15h3_fold{k}_s42.pt'], [1042, 'ntl_lora_v15h3_fold{k}_s1042.pt']],  # [Stage 2 시드, fold 어댑터 파일 이름]
++    h3k_folds=[0, 1, 2, 3, 4],  # 시드마다 쓰는 fold (시간 규칙으로 줄일 때만 바뀜)
++    h3k_oof_file='ntl_lora_v15h3m_mean2_oof.npz',  # PC가 저장한 OOF 로짓 (온도·게이트·OOF 점검에 씀. 커널에서 다시 계산하지 않음)
++    h3k_piece="ntl_lora_v15h3_oof_fold{k}_s{seed}.npz",  # 시드별 fold 조각 (커밋 실행의 검증 행 다시 계산과 비교)
++    h3k_stop_h=8.0,              # fold 모델 시작 전 '경과 + fold 모델 평균 시간'이 이 값을 넘으면 남은 fold 모델을 건너뜀 (첫 모델은 항상 돌림)
++    h3k_commit_stop_h=4.0,       # 커밋 실행에서만: 넘길 것 같으면 남은 대리 계산과 검증 행 다시 계산을 끔 (Kaggle GPU 사용량 묶기)
++    h3k_proxy_set='B',           # 대리 표본: B = H41 2,700행 + R7 새 행 전부, B1 = H41 + 새 행 단 1, H41 = H41 2,700행
++    h3k_px_saved="h3k_proxy_saved.npz",  # 대리 행의 v15 분기 저장 로짓 (우리 커널 R7·B3k 출력)
++    h3k_recheck=True,            # 커밋 실행에서만: fold k 모델로 fold k 검증 행을 다시 계산해 PC OOF와 비교 (기록만)
++    h3k_expect={'blend': 0.644243, 'gate': 0.647947, 'sk': 0.648688},  # 서버 OOF 기대값 (ntl_eval.py 교체 lora, local_check.py)
++    h3n_proxy_ladder=['B', 'B1', 'H41'],  # v15-H3n: 첫 fold 모델 뒤 커밋 멈춤 안에 드는 첫 대리 표본 (design.md 4장). 셋 다 넘으면 대리를 끔
++    h3n_proxy_reserve_h=0.10,    # v15-H3n: 대리 표본 예상에 더하는 여유 (DeBERTa 대리·요약)
+@@ -87,0 +111,13 @@
++
++# v15-H3k: 기록. marks = 노트북 시작부터 구간 끝까지의 초. h3k_report.json으로 저장
++H3 = dict(marks={}, folds=[], skipped=[], notes=[], rerun="KAGGLE_IS_COMPETITION_RERUN" in os.environ)
++
++
++def h3k_mark(name):
++    H3["marks"][name] = round(time.time() - T0, 1)
++    print(f"[H3K] 구간 끝 {name}: {H3['marks'][name]:.0f}초 ({(time.time() - T0) / 60:.1f}분)", flush=True)
++
++
++def h3k_save():
++    with open(WORK_DIR / "h3k_report.json", "w", encoding="utf-8") as f:
++        json.dump(H3, f, ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
+-- 셀 10
+@@ -29,0 +30 @@
++H3K_SAVED = None  # v15-H3k: 대리 행의 저장 로짓
+@@ -33,3 +34,5 @@
+-        _h41_path = find_optional("h41_proxy.parquet")
+-        if _h41_path is None:
+-            print("H41 대리: 입력에 h41_proxy.parquet이 없어 대리 계산을 건너뜁니다.")
++        # v15-H3k: 대리 표본 = 저장 로짓 파일(h3k_proxy_saved.npz)의 행 가운데 h3k_proxy_set이 고른 것. 본문은 h41_proxy.parquet + r7_proxy.parquet에서 id로 찾음
++        _sv_path = find_optional(CFG["h3k_px_saved"])
++        _h41_path, _r7_path = find_optional("h41_proxy.parquet"), find_optional("r7_proxy.parquet")
++        if _sv_path is None or _h41_path is None:
++            print("H3K 대리: 입력에 저장 로짓 또는 h41_proxy.parquet이 없어 대리 계산을 건너뜁니다.")
+@@ -37 +40,7 @@
+-            H41_PROXY = pd.read_parquet(_h41_path)
++            _sv = np.load(_sv_path)
++            _keep = dict(B=np.ones(len(_sv["ids"]), dtype=bool), B1=(_sv["part"] == 0) | (_sv["tier"] == 1), H41=_sv["part"] == 0)[CFG["h3k_proxy_set"]]
++            _frames = [pd.read_parquet(_h41_path)[["id", "text", "model"]]] + ([pd.read_parquet(_r7_path)[["id", "text", "model"]]] if _r7_path is not None else [])
++            _all = pd.concat(_frames, ignore_index=True)
++            _all["id"] = _all["id"].astype(str)
++            assert _all.id.is_unique, "대리 행 id가 겹칩니다."
++            H41_PROXY = _all.set_index("id").loc[_sv["ids"][_keep]].reset_index()
+@@ -39 +48,8 @@
+-            print(f"H41 대리: {_h41_path}, {len(H41_PROXY):,}행, 라벨 {H41_PROXY.model.nunique()}개")
++            assert (H41_PROXY.model.map(L2I).values == _sv["y"][_keep]).all(), "대리 행 라벨이 저장 로짓 파일과 다릅니다."
++            H3K_SAVED = {k: (_sv[k][:, _keep] if k == "lora4_folds" else _sv[k][_keep]) for k in ("ids", "y", "part", "tier", "ng", "deb", "lora4_folds", "G3")}
++            H3K_SAVED.update(lora4_oof=_sv["lora4_oof"], oof_ids=_sv["oof_ids"], set=CFG["h3k_proxy_set"], rows_all=int(len(_keep)))
++            for _k in ("clusters", "pred_v15"):  # 표본 전체(B) 또는 H41 행만일 때는 R7·B3k 커널이 저장한 묶음과 v15 경로 1순위를 그대로 씀
++                _name = {"B": f"{_k}_B", "H41": f"{_k}_H41"}.get(CFG["h3k_proxy_set"])
++                H3K_SAVED[_k] = _sv[_name] if _name in _sv.files else None
++            print(f"H3K 대리: {_sv_path.name} {len(_keep):,}행 중 표본 {CFG['h3k_proxy_set']} {len(H41_PROXY):,}행 (H41 {int((H3K_SAVED['part'] == 0).sum()):,} + 새 행 "
++                  f"{int((H3K_SAVED['part'] == 1).sum()):,}), 라벨 {H41_PROXY.model.nunique()}개 | 저장 묶음 {'있음' if H3K_SAVED['clusters'] is not None else '없음'}")
+@@ -63,0 +80,72 @@
++
++
++# ---- v15-H3n: 대리 표본 고르기 도우미 (design.md 4장. 셀 19의 첫 fold 모델 뒤에 씀)
++def h3n_pick_proxy(el_h, r, n_left, re_rows, sizes, cap_h, reserve_h, n_models):
++    """sizes = [(표본 이름, 행 수), ...] 사다리 순서. 예상 = 경과 + [남은 fold 모델 × (검증 행 × r + 20초) + fold 모델 수 × 행 수 × r] / 3600 + 여유.
++    cap_h 안에 드는 첫 표본과 표본별 예상(시간)을 돌려줍니다. 셋 다 넘으면 (None, 예상)."""
++    est = {nm: el_h + (n_left * (re_rows * r + 20.0) + n_models * n * r) / 3600 + reserve_h for nm, n in sizes}
++    for nm, n in sizes:
++        if est[nm] <= cap_h:
++            return nm, est
++    return None, est
++
++
++def h3n_shrink_proxy(new):
++    """대리 표본을 new(B1 또는 H41)로 줄입니다: 대리 행, 저장 로짓(H3K_SAVED), 이미 계산한 대리 로짓(H41_PX: n-gram 등)을 같은 행으로 자름."""
++    global H41_PROXY, H3K_SAVED
++    S = H3K_SAVED
++    m = dict(B=np.ones(len(S["ids"]), dtype=bool), B1=(S["part"] == 0) | (S["tier"] == 1), H41=S["part"] == 0)[new]
++    n0 = len(m)
++    H41_PROXY = H41_PROXY.iloc[np.where(m)[0]].reset_index(drop=True)
++    for k in list(H41_PX):
++        if isinstance(H41_PX[k], np.ndarray) and H41_PX[k].shape[:1] == (n0,):
++            H41_PX[k] = H41_PX[k][m]
++    for k in ("ids", "y", "part", "tier", "ng", "deb", "G3"):
++        S[k] = S[k][m]
++    S["lora4_folds"] = S["lora4_folds"][:, m]
++    _sv2 = np.load(find_optional(CFG["h3k_px_saved"]))
++    for _k in ("clusters", "pred_v15"):
++        _name = {"B": f"{_k}_B", "H41": f"{_k}_H41"}.get(new)
++        S[_k] = _sv2[_name] if _name in _sv2.files else None
++    S["set"] = new
++    CFG["h3k_proxy_set"] = new
++    assert (H41_PROXY.id.astype(str).values == S["ids"]).all() and (H41_PROXY.model.map(L2I).values == S["y"]).all(), "줄인 대리 행이 저장 로짓과 다릅니다."
++    return n0, len(H41_PROXY)
++
++
++# ---- v15-H3n: nf4 사전 점검 (n-gram 전에, GPU에서만). wheel 설치 → Linear4bit(nf4, double quant, 계산 dtype) 순전파 한 번. 실패하면 멈춤
++if str(CFG["h3k_mode"]).startswith("nf4"):
++    import torch as _torch
++    if _torch.cuda.is_available():
++        try:
++            import importlib, importlib.util, subprocess, sys
++            if importlib.util.find_spec("bitsandbytes") is None:
++                _whl = sorted(glob.glob(str(INPUT_ROOT / "**/bitsandbytes-*.whl"), recursive=True))
++                assert _whl, "bitsandbytes wheel이 입력에 없습니다."
++                _pr = subprocess.run([sys.executable, "-m", "pip", "install", "--no-index", "--no-deps", "--quiet", _whl[0]], capture_output=True, text=True)
++                print(f"[H3N] pip install {Path(_whl[0]).name}: 종료 코드 {_pr.returncode} {(_pr.stdout + _pr.stderr).strip()[-300:]}", flush=True)
++                assert _pr.returncode == 0, "bitsandbytes 설치 실패"
++                importlib.invalidate_caches()
++            import bitsandbytes as _bnb
++            _dt = _torch.bfloat16 if CFG["h3k_mode"] == "nf4-bf16" else _torch.float16
++            _t = time.time()
++            _lin = _bnb.nn.Linear4bit(512, 256, bias=False, compute_dtype=_dt, compress_statistics=True, quant_type="nf4").to("cuda")
++            _x = _torch.randn(16, 512, device="cuda", dtype=_dt)
++            with _torch.no_grad(), _torch.autocast("cuda", dtype=_dt):
++                _o = _lin(_x)
++            _torch.cuda.synchronize()
++            assert tuple(_o.shape) == (16, 256) and bool(_torch.isfinite(_o.float()).all()), f"Linear4bit 출력 {tuple(_o.shape)}"
++            _msg = ""
++            try:  # 기록만: 풀어 낸 가중치로 곱한 값과의 차이
++                _w = _bnb.functional.dequantize_4bit(_lin.weight.data, _lin.weight.quant_state).to(_dt)
++                _msg = f", 풀어 곱한 값과 최대 차이 {(_o.float() - (_x @ _w.t()).float()).abs().max().item():.3g}"
++            except Exception as _e:  # noqa: BLE001
++                _msg = f", 풀어 곱하기 비교 못 함 ({type(_e).__name__})"
++            print(f"[H3N] nf4 사전 점검 통과: bitsandbytes {_bnb.__version__}, torch {_torch.__version__}, {_torch.cuda.get_device_name(0)} "
++                  f"capability {_torch.cuda.get_device_capability(0)}, 계산 {_dt}, 출력 {_o.dtype}{_msg}, {time.time() - _t:.1f}초", flush=True)
++            del _lin, _x, _o
++        except Exception as e:  # noqa: BLE001
++            print(f"== H3K FAIL == (nf4 사전 점검) {type(e).__name__}: {e}", flush=True)
++            raise
++    else:
++        print("[H3N] nf4 사전 점검: GPU가 없어 건너뜀")
+-- 셀 16
+@@ -205,0 +206 @@
++h3k_mark("ngram")  # v15-H3k
+-- 셀 18 (통째로, +/- 522줄)
+-- 셀 19 (통째로, +/- 205줄)
+-- 셀 22
+@@ -62 +62 @@
+-# v14-H41: 대리 행 로짓 저장 (커밋 실행에서만)
++# v15-H3k: 대리 행 로짓 저장 (커밋 실행에서만). h3m_folds는 끝낸 (시드, fold) 순서
+@@ -65,4 +65,7 @@
+-        np.savez(WORK_DIR / "h41_proxy_logits.npz", ng=H41_PX["ng"], lora_full=H41_PX["lora_full"],
+-                 lora_folds=np.stack(H41_PX["lora_folds"]), deb=H41_PX["deb"], ids=H41_PROXY.id.astype(str).values.astype("U"))
+-        print(f"H41 대리 저장: {WORK_DIR / 'h41_proxy_logits.npz'} | {len(H41_PROXY):,}행, lora_folds "
+-              f"{np.stack(H41_PX['lora_folds']).shape} | {elapsed()}")
++        _px = {k: v for k, v in H41_PX.items() if k in ("ng", "deb")}
++        if H3K_PX:
++            _px.update(h3m_folds=np.stack(list(H3K_PX.values())), h3m_seed=np.array([s for s, _ in H3K_PX]), h3m_k=np.array([k for _, k in H3K_PX]))
++        np.savez(WORK_DIR / "h3k_proxy_logits.npz", ids=H41_PROXY.id.astype(str).values.astype("U"), y=H41_PROXY.model.map(L2I).values,
++                 labels=np.array(LABELS), **_px)
++        print(f"H3K 대리 저장: {WORK_DIR / 'h3k_proxy_logits.npz'} | {len(H41_PROXY):,}행, "
++              + ", ".join(f"{k} {v.shape}" for k, v in _px.items()) + f" | {elapsed()}")
+@@ -70 +73,3 @@
+-        print(f"H41 PROXY FAILED (저장): {type(e).__name__}: {e}")
++        H3["notes"].append(f"H3K PROXY FAILED (저장): {type(e).__name__}: {e}")
++        print(H3["notes"][-1])
++h3k_mark("deberta")  # v15-H3k
+== 바뀐 코드 셀 [8, 10, 16, 18, 19, 22], 코드에서 바뀐 줄 881개(+/- 합), 바뀐 마크다운 셀 [0], 셀 수 36 -> 37 (새 셀 35 = 끝 요약)
+블렌드(24)·게이트(26)·중심화(30)·Sinkhorn(32)·제출(34) 셀은 v15와 같음
+
+== H3k 커널 노트북 대비 diff (N2)
+-- 셀 0 (markdown)
+@@ -1 +1 @@
+-> **v15-H3k · H3m 제출 커널: v15의 lora 자리(Qwen3-4B fold 평균)를 Qwen3-8B-Base 앞 18층 L18A(H3m, 풀 전체 Stage 1, 우리가 PC에서 학습) fold 평균으로 바꿉니다. 추론 방식 `fp16`, 시드 [42, 1042]. 블렌드 0.2 / 0.6 / 0.2, 회사 게이트, G2 중심화, Sinkhorn은 v15 그대로입니다.**
++> **v15-H3n · H3m nf4 추론 커널 (H3k 커널에서 추론 몸통만 fp16 → bitsandbytes nf4, 계산 bf16 = PC 학습 설정). 대리 표본은 첫 fold 모델 속도로 정함.**
+@@ -3 +3,3 @@
+-> 만든 스크립트: `analysis_v15/H3k_kernel/make_h3k_kernel.py`. 설계: `analysis_v15/H3k_kernel/design.md`.
++> **v15-H3k · H3m 제출 커널: v15의 lora 자리(Qwen3-4B fold 평균)를 Qwen3-8B-Base 앞 18층 L18A(H3m, 풀 전체 Stage 1, 우리가 PC에서 학습) fold 평균으로 바꿉니다. 추론 방식 `nf4-bf16`, 시드 [42, 1042]. 블렌드 0.2 / 0.6 / 0.2, 회사 게이트, G2 중심화, Sinkhorn은 v15 그대로입니다.**
++>
++> 만든 스크립트: `analysis_v15/H3n_kernel/make_h3n_kernel.py`. 설계: `analysis_v15/H3n_kernel/design.md`.
+-- 셀 8 (code)
+@@ -96 +96 @@
+-    h3k_mode='fp16',          # 추론 방식 (design.md 3장 규칙으로 고름): fp16 / nf4-fp16 / nf4-bf16
++    h3k_mode='nf4-bf16',          # 추론 방식 (design.md 3장 규칙으로 고름): fp16 / nf4-fp16 / nf4-bf16
+@@ -106,0 +107,2 @@
++    h3n_proxy_ladder=['B', 'B1', 'H41'],  # v15-H3n: 첫 fold 모델 뒤 커밋 멈춤 안에 드는 첫 대리 표본 (design.md 4장). 셋 다 넘으면 대리를 끔
++    h3n_proxy_reserve_h=0.10,    # v15-H3n: 대리 표본 예상에 더하는 여유 (DeBERTa 대리·요약)
+-- 셀 10 (code)
+@@ -79,0 +80,72 @@
++
++
++# ---- v15-H3n: 대리 표본 고르기 도우미 (design.md 4장. 셀 19의 첫 fold 모델 뒤에 씀)
++def h3n_pick_proxy(el_h, r, n_left, re_rows, sizes, cap_h, reserve_h, n_models):
++    """sizes = [(표본 이름, 행 수), ...] 사다리 순서. 예상 = 경과 + [남은 fold 모델 × (검증 행 × r + 20초) + fold 모델 수 × 행 수 × r] / 3600 + 여유.
++    cap_h 안에 드는 첫 표본과 표본별 예상(시간)을 돌려줍니다. 셋 다 넘으면 (None, 예상)."""
++    est = {nm: el_h + (n_left * (re_rows * r + 20.0) + n_models * n * r) / 3600 + reserve_h for nm, n in sizes}
++    for nm, n in sizes:
++        if est[nm] <= cap_h:
++            return nm, est
++    return None, est
++
++
++def h3n_shrink_proxy(new):
++    """대리 표본을 new(B1 또는 H41)로 줄입니다: 대리 행, 저장 로짓(H3K_SAVED), 이미 계산한 대리 로짓(H41_PX: n-gram 등)을 같은 행으로 자름."""
++    global H41_PROXY, H3K_SAVED
++    S = H3K_SAVED
++    m = dict(B=np.ones(len(S["ids"]), dtype=bool), B1=(S["part"] == 0) | (S["tier"] == 1), H41=S["part"] == 0)[new]
++    n0 = len(m)
++    H41_PROXY = H41_PROXY.iloc[np.where(m)[0]].reset_index(drop=True)
++    for k in list(H41_PX):
++        if isinstance(H41_PX[k], np.ndarray) and H41_PX[k].shape[:1] == (n0,):
++            H41_PX[k] = H41_PX[k][m]
++    for k in ("ids", "y", "part", "tier", "ng", "deb", "G3"):
++        S[k] = S[k][m]
++    S["lora4_folds"] = S["lora4_folds"][:, m]
++    _sv2 = np.load(find_optional(CFG["h3k_px_saved"]))
++    for _k in ("clusters", "pred_v15"):
++        _name = {"B": f"{_k}_B", "H41": f"{_k}_H41"}.get(new)
++        S[_k] = _sv2[_name] if _name in _sv2.files else None
++    S["set"] = new
++    CFG["h3k_proxy_set"] = new
++    assert (H41_PROXY.id.astype(str).values == S["ids"]).all() and (H41_PROXY.model.map(L2I).values == S["y"]).all(), "줄인 대리 행이 저장 로짓과 다릅니다."
++    return n0, len(H41_PROXY)
++
++
++# ---- v15-H3n: nf4 사전 점검 (n-gram 전에, GPU에서만). wheel 설치 → Linear4bit(nf4, double quant, 계산 dtype) 순전파 한 번. 실패하면 멈춤
++if str(CFG["h3k_mode"]).startswith("nf4"):
++    import torch as _torch
++    if _torch.cuda.is_available():
++        try:
++            import importlib, importlib.util, subprocess, sys
++            if importlib.util.find_spec("bitsandbytes") is None:
++                _whl = sorted(glob.glob(str(INPUT_ROOT / "**/bitsandbytes-*.whl"), recursive=True))
++                assert _whl, "bitsandbytes wheel이 입력에 없습니다."
++                _pr = subprocess.run([sys.executable, "-m", "pip", "install", "--no-index", "--no-deps", "--quiet", _whl[0]], capture_output=True, text=True)
++                print(f"[H3N] pip install {Path(_whl[0]).name}: 종료 코드 {_pr.returncode} {(_pr.stdout + _pr.stderr).strip()[-300:]}", flush=True)
++                assert _pr.returncode == 0, "bitsandbytes 설치 실패"
++                importlib.invalidate_caches()
++            import bitsandbytes as _bnb
++            _dt = _torch.bfloat16 if CFG["h3k_mode"] == "nf4-bf16" else _torch.float16
++            _t = time.time()
++            _lin = _bnb.nn.Linear4bit(512, 256, bias=False, compute_dtype=_dt, compress_statistics=True, quant_type="nf4").to("cuda")
++            _x = _torch.randn(16, 512, device="cuda", dtype=_dt)
++            with _torch.no_grad(), _torch.autocast("cuda", dtype=_dt):
++                _o = _lin(_x)
++            _torch.cuda.synchronize()
++            assert tuple(_o.shape) == (16, 256) and bool(_torch.isfinite(_o.float()).all()), f"Linear4bit 출력 {tuple(_o.shape)}"
++            _msg = ""
++            try:  # 기록만: 풀어 낸 가중치로 곱한 값과의 차이
++                _w = _bnb.functional.dequantize_4bit(_lin.weight.data, _lin.weight.quant_state).to(_dt)
++                _msg = f", 풀어 곱한 값과 최대 차이 {(_o.float() - (_x @ _w.t()).float()).abs().max().item():.3g}"
++            except Exception as _e:  # noqa: BLE001
++                _msg = f", 풀어 곱하기 비교 못 함 ({type(_e).__name__})"
++            print(f"[H3N] nf4 사전 점검 통과: bitsandbytes {_bnb.__version__}, torch {_torch.__version__}, {_torch.cuda.get_device_name(0)} "
++                  f"capability {_torch.cuda.get_device_capability(0)}, 계산 {_dt}, 출력 {_o.dtype}{_msg}, {time.time() - _t:.1f}초", flush=True)
++            del _lin, _x, _o
++        except Exception as e:  # noqa: BLE001
++            print(f"== H3K FAIL == (nf4 사전 점검) {type(e).__name__}: {e}", flush=True)
++            raise
++    else:
++        print("[H3N] nf4 사전 점검: GPU가 없어 건너뜀")
+-- 셀 19 (code)
+@@ -73,16 +72,0 @@
+-        # 대리 행 (커밋 실행에서만, 실패해도 제출 경로는 그대로)
+-        _px_est = max([f["proxy_s"] for f in H3["folds"] if f["proxy_s"]], default=0.0)
+-        if H3K_PX_ON and (time.time() - T0 + _px_est) / 3600 > CFG["h3k_commit_stop_h"]:
+-            H3K_PX_ON = False
+-            H3["notes"].append(f"대리 계산 끔: H3m s{seed} fold {k}에서 커밋 멈춤 {CFG['h3k_commit_stop_h']}시간을 넘길 것 같음")
+-            print(f"[H3K] {H3['notes'][-1]}", flush=True)
+-        if H3K_PX_ON:
+-            try:
+-                _px, rec["proxy_s"] = h3k_timed_predict(model, tok, device, H41_PROXY.text.values, f"proxy_s{seed}_fold{k}")
+-                assert _px.shape == (len(H41_PROXY), K)
+-                H3K_PX[(seed, k)] = _px
+-                rec["proxy_rows"] = len(H41_PROXY)
+-            except Exception as e:  # noqa: BLE001
+-                H3K_PX_ON = False
+-                H3["notes"].append(f"H3K PROXY FAILED (H3m s{seed} fold {k}): {type(e).__name__}: {str(e)[:200]}")
+-                print(H3["notes"][-1], flush=True)
+@@ -105,0 +90,37 @@
++                print(H3["notes"][-1], flush=True)
++        # v15-H3n: 첫 fold 모델 뒤 대리 표본 크기 정하기 (design.md 4장): 검증 행 속도 r로 커밋 멈춤 안에 드는 첫 표본, 셋 다 넘으면 대리를 끔
++        if _i == 0 and H3K_PX_ON and rec["re_s"] is not None and rec["re_rows"] > 0:
++            _r_row = rec["re_s"] / rec["re_rows"]
++            _lad = CFG["h3n_proxy_ladder"][CFG["h3n_proxy_ladder"].index(CFG["h3k_proxy_set"]):]
++            _sz = dict(B=len(H3K_SAVED["ids"]), B1=int(((H3K_SAVED["part"] == 0) | (H3K_SAVED["tier"] == 1)).sum()), H41=int((H3K_SAVED["part"] == 0).sum()))
++            _el = (time.time() - T0) / 3600
++            _pick, _est = h3n_pick_proxy(_el, _r_row, len(_order) - 1, rec["re_rows"], [(nm, _sz[nm]) for nm in _lad], CFG["h3k_commit_stop_h"],
++                                         CFG["h3n_proxy_reserve_h"], len(_order))
++            H3["proxy_pick"] = dict(r=_r_row, elapsed_h=_el, est_h=_est, sizes={nm: _sz[nm] for nm in _lad}, pick=_pick, cap_h=CFG["h3k_commit_stop_h"])
++            print(f"[H3N] 대리 표본 정하기: 검증 행 {_r_row:.4f}초/행·fold 모델, 경과 {_el:.2f}시간, 예상 "
++                  + ", ".join(f"{nm} {_sz[nm]:,}행 {_est[nm]:.2f}시간" for nm in _lad) + f" (상한 {CFG['h3k_commit_stop_h']}시간) → {_pick or '대리 끔'}", flush=True)
++            if _pick is None:
++                H3K_PX_ON = False
++                H3["notes"].append(f"H3N 대리 표본: 대리 계산 끔 (검증 행 {_r_row:.4f}초/행, 가장 작은 표본 예상 {_est[_lad[-1]]:.2f}시간 > {CFG['h3k_commit_stop_h']}시간)")
++                print(f"[H3N] {H3['notes'][-1]}", flush=True)
++            elif _pick != CFG["h3k_proxy_set"]:
++                _old = CFG["h3k_proxy_set"]
++                _n0, _n1 = h3n_shrink_proxy(_pick)
++                H3["notes"].append(f"H3N 대리 표본 줄임: {_old} {_n0:,}행 → {_pick} {_n1:,}행 (검증 행 {_r_row:.4f}초/행, 예상 {_est[_pick]:.2f}시간)")
++                print(f"[H3N] {H3['notes'][-1]}", flush=True)
++                H3["env"]["proxy_rows"] = _n1
++        # 대리 행 (커밋 실행에서만, 실패해도 제출 경로는 그대로)
++        _px_est = max([f["proxy_s"] for f in H3["folds"] if f["proxy_s"]], default=0.0)
++        if H3K_PX_ON and (time.time() - T0 + _px_est) / 3600 > CFG["h3k_commit_stop_h"]:
++            H3K_PX_ON = False
++            H3["notes"].append(f"대리 계산 끔: H3m s{seed} fold {k}에서 커밋 멈춤 {CFG['h3k_commit_stop_h']}시간을 넘길 것 같음")
++            print(f"[H3K] {H3['notes'][-1]}", flush=True)
++        if H3K_PX_ON:
++            try:
++                _px, rec["proxy_s"] = h3k_timed_predict(model, tok, device, H41_PROXY.text.values, f"proxy_s{seed}_fold{k}")
++                assert _px.shape == (len(H41_PROXY), K)
++                H3K_PX[(seed, k)] = _px
++                rec["proxy_rows"] = len(H41_PROXY)
++            except Exception as e:  # noqa: BLE001
++                H3K_PX_ON = False
++                H3["notes"].append(f"H3K PROXY FAILED (H3m s{seed} fold {k}): {type(e).__name__}: {str(e)[:200]}")
+== H3k 대비 바뀐 코드 셀 [8, 10, 19], 마크다운 셀 [0]
+H3k 커널 노트북 md5 (바꾸지 않음): 3f41e96675bc093a148eb33ff9f7a313 | 판독기 셀 18은 H3k와 같음
+make_h3n_kernel 끝

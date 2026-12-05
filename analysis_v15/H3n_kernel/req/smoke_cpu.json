@@ -1,0 +1,14 @@
+{
+  "title": "v15-H3n 커널 CPU 점검 (H3k 점검 A ~ F 그대로 + G 대리 표본 고르기, 작은 가짜 Qwen3·DeBERTa, 1코어, 약 20분)",
+  "requester_name": "v15-H3n",
+  "requester_dispatch": "ctx_206139ac78f0",
+  "kind": "cpu",
+  "job_id": "v15_h3n_smoke_cpu",
+  "cmd": "bash analysis_v15/H3n_kernel/run_smoke.sh",
+  "log": "analysis_v15/H3n_kernel/logs/smoke_cpu.log",
+  "done_marker": "### H3n CPU 점검 끝",
+  "fail_marker": "== SMOKE 실패 ==",
+  "est_mem_gb": 4,
+  "est_cores": 1,
+  "timeout_h": 1.5
+}
