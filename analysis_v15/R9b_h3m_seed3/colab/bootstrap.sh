@@ -6,7 +6,7 @@
 #   Stage 1 곡선(ntl_lora_v15h3_stage1_val.jsonl) -> /content/out/R9b/. 베이스 Qwen/Qwen3-8B-Base는 VM이 Hugging Face로 받습니다(vm_get_base.py).
 # - 이어 하기(RESTORE=1, 기본): out/v15/R9b/에 받아 둔 fold 가중치(.pt)와 그 조각(.npz)을 VM의 /content/out/R9b/로 되돌려 놓음(끝난 fold는 다시 학습하지 않음).
 # - out/v15/H3/, data/에는 아무것도 쓰지 않습니다.
-# 사용: REPO=<저장소> S=<작업 폴더(out/v15/R9b/work)> VM_START=<GPU를 잡은 유닉스 시각> [STOP_H=3.7] bootstrap.sh <CHAIN> [nolaunch]
+# 사용: REPO=<저장소> S=<작업 폴더(out/v15/R9b/work)> VM_START=<GPU를 잡은 유닉스 시각> [STOP_H=3.7] [R9B_FOLD_MIN=50] bootstrap.sh <CHAIN> [nolaunch]
 #   CHAIN: REF,SEEDS (VM 1), SEEDS (이어 하기)
 set -o pipefail
 T=$(cd $(dirname $0) && pwd); R=$REPO; C=~/.local/bin/colab; SES=${SES:-ntl-v15r9b}; CHAIN=$1; D=$R/out/v15/R9b; H=$R/out/v15/H3/run_main
@@ -43,5 +43,5 @@ if [ "${RESTORE:-1}" = 1 ]; then
   done; done
 fi
 echo "import subprocess; subprocess.Popen('cd /content/run && nohup python vm_daemon.py > /content/out/daemon.log 2>&1 &', shell=True, start_new_session=True); print('daemon started')" | timeout 60 $C exec -s $SES --timeout 40 2>&1 | q | tail -1
-[ "$2" = nolaunch ] || timeout 200 $C exec -s $SES -f $T/vm_launch.py --env VM_START=$VM_START --env CHAIN=$CHAIN --env STOP_H=${STOP_H:-3.7} --timeout 180 2>&1 | q | tail -2
-echo "VM_START $VM_START ($(date -d @$VM_START '+%F %T')), CHAIN $CHAIN, STOP_H ${STOP_H:-3.7}"; date
+[ "$2" = nolaunch ] || timeout 200 $C exec -s $SES -f $T/vm_launch.py --env VM_START=$VM_START --env CHAIN=$CHAIN --env STOP_H=${STOP_H:-3.7} --env R9B_FOLD_MIN=${R9B_FOLD_MIN:-50} --timeout 180 2>&1 | q | tail -2
+echo "VM_START $VM_START ($(date -d @$VM_START "+%F %T")), CHAIN $CHAIN, STOP_H ${STOP_H:-3.7}, R9B_FOLD_MIN ${R9B_FOLD_MIN:-50}"; date
