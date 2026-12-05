@@ -1,0 +1,25 @@
+쌍 (머리 순서): ['gem', 'glm', 'fg53', 'fgfl', 'lusol', 'g55k3', 'solte'] | 새 쌍 {'lusol': ('gpt-5.6-luna', 'gpt-5.6-sol'), 'g55k3': ('gpt-5.5', 'kimi-k3'), 'solte': ('gpt-5.6-sol', 'gpt-5.6-terra')}
+  lusol (gpt-5.6-luna · gpt-5.6-sol): 짝 7,343개 (검증 377, 학습 6,966) -> r14_pair_lusol.parquet md5 1411cddc746c3c41a0f9201ab9de9a6a
+  g55k3 (gpt-5.5 · kimi-k3): 짝 2,039개 (검증 102, 학습 1,937) -> r14_pair_g55k3.parquet md5 daa769ba728b950b443d35e8a787fb35
+  solte (gpt-5.6-sol · gpt-5.6-terra): 짝 7,824개 (검증 407, 학습 7,417) -> r14_pair_solte.parquet md5 ed3bde892ad87119833cfe5661f4d06c
+
+== 2. 추론 순서쌍 (ntl_eval 기준 V11 게이트 뒤 G) [52초]
+  OOF m18: A gem 226, glm 168, fg53 88, fgfl 97, lusol 124, g55k3 109, solte 115 | X gem 171, glm 114, fg53 52, fgfl 56, lusol 50, g55k3 46, solte 63 | 새 쌍 순서쌍 214
+  참고: OOF m18의 네 쌍 순서쌍 중 기존 needed_pairs에 없는 것 0개 (R8과 같게 두므로 더하지 않음; 진짜 짝 목록이 노트북에서 더해짐)
+  작은 묶음 경로(m3·m2·m1 × R 20, 표본 60개): 새 쌍 X 슬롯 합 149 | 새 쌍 순서쌍 104개 (OOF 목록에 없는 것 16)
+  저장 needed_pairs_r14.parquet: 13,628개 (기존 13,398 + 새 쌍 230: lusol 68, g55k3 58, solte 104)
+  진짜 짝(쌍마다 프롬프트 수): {'gem': 150, 'glm': 150, 'fg53': 149, 'fgfl': 149, 'lusol': 150, 'g55k3': 150, 'solte': 150}
+  순전파할 (i, j) 대략 15,212개 (R8 14,212)
+
+== 3. 기대값: 짝 {'gem': 6166, 'glm': 5860, 'fg53': 4704, 'fgfl': 5940, 'lusol': 7343, 'g55k3': 2039, 'solte': 7824} | 합 처음 39,876, 남은 짝 39,651, 검증 2,089, 학습 37,562
+
+== 4. 대리 순서쌍 (커널 셀 원문, 일곱 쌍) [63초]
+  H41·v15: 2,700행 | X gem 53, glm 64, fg53 52, fgfl 22, lusol 66, g55k3 7, solte 12 | 순서쌍 538 (새 쌍 194, 줄임 False) | (i, j) 중 R8 목록에 없는 것 194
+  H41·b3: 2,700행 | X gem 51, glm 58, fg53 51, fgfl 23, lusol 69, g55k3 10, solte 10 | 순서쌍 522 (새 쌍 200, 줄임 False) | (i, j) 중 R8 목록에 없는 것 200
+  A·v15: 3,595행 | X gem 41, glm 120, fg53 70, fgfl 40, lusol 76, g55k3 18, solte 10 | 순서쌍 714 (새 쌍 136, 줄임 False) | (i, j) 중 R8 목록에 없는 것 136
+  A·b3: 3,595행 | X gem 47, glm 88, fg53 77, fgfl 41, lusol 76, g55k3 25, solte 10 | 순서쌍 732 (새 쌍 152, 줄임 False) | (i, j) 중 R8 목록에 없는 것 152
+  B·v15: 6,295행 | X gem 113, glm 190, fg53 128, fgfl 66, lusol 147, g55k3 33, solte 26 | 순서쌍 1358 (새 쌍 358, 줄임 False) | (i, j) 중 R8 목록에 없는 것 358
+  B·b3: 6,295행 | X gem 118, glm 160, fg53 136, fgfl 67, lusol 145, g55k3 43, solte 24 | 순서쌍 1366 (새 쌍 372, 줄임 False) | (i, j) 중 R8 목록에 없는 것 372
+  저장 r8_px_r14new.parquet: (i, j) 406개 (두 순서 모두, 본문은 r8_px_texts.parquet에 있음)
+저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v15/R14_xenc_pairs/r14_expect.json | 63초
+### R14 PREP 끝

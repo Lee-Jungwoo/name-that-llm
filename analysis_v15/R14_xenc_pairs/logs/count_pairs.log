@@ -1,0 +1,49 @@
+V11 게이트 뒤 BA 0.6420 | SK BA 0.6446 [0.6분]
+
+== 1. V11 게이트 뒤 argmax 혼동 수 (라벨 쌍별 양방향 합, 2,699행)
+                         a                 b  a→b  b→a   합  H22 네 쌍
+0         gemini-3.7-flash  gemini-3.8-flash   45   41  86     True
+1                  glm-5.3     glm-5.3-flash   43   27  70     True
+2           claude-fable-5           glm-5.3   22   36  58     True
+3           claude-fable-5     glm-5.3-flash   30   27  57     True
+4             gpt-5.6-luna       gpt-5.6-sol   18   24  42    False
+5                  gpt-5.5           kimi-k3   15   22  37    False
+6              gpt-5.6-sol     gpt-5.6-terra   21   15  36    False
+7         gemini-3.6-flash  gemini-3.7-flash    9   23  32    False
+8                  gpt-5.5     gpt-5.6-terra   14   16  30    False
+9             gpt-5.6-luna     gpt-5.6-terra   15   14  29    False
+10         claude-opus-4-8   claude-sonnet-5   15   12  27    False
+11        gemini-3.6-flash  gemini-3.8-flash    6   17  23    False
+12          claude-fable-5   claude-opus-4-8   10   11  21    False
+13  gemini-3.1-pro-preview  gemini-3.6-flash   11    9  20    False
+14                 gpt-5.5       qwen3.8-max    6   13  19    False
+  전체 오답 966행, H22 네 쌍 혼동 합 271
+  고른 3쌍 (네 쌍 밖 상위 3): n1 = gpt-5.6-luna · gpt-5.6-sol (42), n2 = gpt-5.5 · kimi-k3 (37), n3 = gpt-5.6-sol · gpt-5.6-terra (36)
+
+== 2. OOF m18 A·S·X (fast_clusters 0.9: 197묶음) [0.6분]
+  gem (gemini-3.7-flash · gemini-3.8-flash): A 226 | S 215 | X 171 | X ∩ S 160 | X ∩ S V11 쌍 안 정확도 0.6500 | 쌍 안 오답 86, 그중 X ∩ S 56 | fold별 X 35/29/38/31/38
+  glm (glm-5.3 · glm-5.3-flash): A 168 | S 118 | X 114 | X ∩ S 76 | X ∩ S V11 쌍 안 정확도 0.5132 | 쌍 안 오답 70, 그중 X ∩ S 37 | fold별 X 28/21/14/25/26
+  fg53 (claude-fable-5 · glm-5.3): A 88 | S 52 | X 52 | X ∩ S 26 | X ∩ S V11 쌍 안 정확도 0.4615 | 쌍 안 오답 58, 그중 X ∩ S 14 | fold별 X 5/12/15/11/9
+  fgfl (claude-fable-5 · glm-5.3-flash): A 97 | S 56 | X 56 | X ∩ S 29 | X ∩ S V11 쌍 안 정확도 0.6552 | 쌍 안 오답 57, 그중 X ∩ S 10 | fold별 X 7/12/4/13/20
+  H22 네 쌍 X 합 393 (H22 설계 2.2절 393, 과제 카드 392)
+  n1 (gpt-5.6-luna · gpt-5.6-sol): A 124 | S 107 | X 50 | X ∩ S 39 | X ∩ S V11 쌍 안 정확도 0.7436 | 쌍 안 오답 42, 그중 X ∩ S 10 | fold별 X 18/8/11/8/5
+  n2 (gpt-5.5 · kimi-k3): A 109 | S 101 | X 46 | X ∩ S 40 | X ∩ S V11 쌍 안 정확도 0.7250 | 쌍 안 오답 37, 그중 X ∩ S 11 | fold별 X 4/6/7/15/14
+  n3 (gpt-5.6-sol · gpt-5.6-terra): A 115 | S 88 | X 63 | X ∩ S 43 | X ∩ S V11 쌍 안 정확도 0.7674 | 쌍 안 오답 36, 그중 X ∩ S 10 | fold별 X 3/12/9/21/18
+  새 3쌍 X 합 159 (겹침 없는 행 수 159; 네 쌍과 겹친 행 0) | 일곱 쌍 X 합집합 552행
+
+== 3. 풀 학습 짝 (s2_ref.py 4장 규칙 + 대리 6,295행 sha1·prompt_key 빼기) [0.6분]
+  풀 74,164행 (고른 쌍 라벨 ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'kimi-k3']), prompt_canon 있음 74,164
+  대리 6,295행: sha1 6,295개, prompt_key 2,451개 | 풀 prompt_canon과 겹친 키 334
+
+| 쌍 | a 행 / b 행 (키 있음) | 두 라벨 다 있는 키 | 규칙 짝(1·1) | 모든 조합(상한) | glm-5.3 low 제외 | train 누수 제외 | 대리 본문 제외 | 대리 키 제외 | **최종** | 검증(crc32 % 20) | 학습 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| n1 gpt-5.6-luna · gpt-5.6-sol | 18,894 / 14,720 | 9,714 | 7,636 | 196,027 | 0 | 0 | 0 | 293 | **7,343** | 377 | 6,966 |
+| n2 gpt-5.5 · kimi-k3 | 14,315 / 10,516 | 3,682 | 2,109 | 628,090 | 0 | 0 | 0 | 70 | **2,039** | 102 | 1,937 |
+| n3 gpt-5.6-sol · gpt-5.6-terra | 14,720 / 15,719 | 9,718 | 8,119 | 95,372 | 0 | 0 | 0 | 295 | **7,824** | 407 | 7,417 |
+| 합 | | | | 919,489 | | | | | **17,206** | | 16,320 |
+  참고 기존 짝 파일 pair_gpt55_kimi_v14_clean.parquet: n2 규칙 짝(1·1, 정제 전) 1,173개, 풀 키와 겹친 키 1,173
+
+== 4. GPU 조건 [1.7분]
+  X 합 159 ≥ 118 (네 쌍 392의 30%): True | 학습 짝 합 17,206 ≥ 5,000: True (검증 뺀 학습 짝 16,320; R8 clean 짝 22,445 대비 76.7%)
+  판단: GPU로 감
+### R14 count 끝
