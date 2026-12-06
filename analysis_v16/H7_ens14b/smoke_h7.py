@@ -250,7 +250,14 @@ def run_cells(label, G, idxs, work):
     with contextlib.redirect_stdout(Tee(buf)):
         for i in idxs:
             try:
-                exec(compile(CODE[i], f"<{label} cell {i}>", "exec"), G)
+                if i == IH14 and PATCH14:
+                    # 4회차: h14_timed_predict·_h14_fwd는 14B 셀 안에서 정의되므로, 셀의 정의 부분을 돌린 뒤 바꿔 끼우고 실행 부분을 돌림
+                    a_, b_ = CODE[i].split("\nh14_use = False\n", 1)
+                    exec(compile(a_, f"<{label} cell {i} 정의>", "exec"), G)
+                    G.update(PATCH14)
+                    exec(compile("h14_use = False\n" + b_, f"<{label} cell {i} 실행>", "exec"), G)
+                else:
+                    exec(compile(CODE[i], f"<{label} cell {i}>", "exec"), G)
             except Exception as e:  # noqa: BLE001
                 err = e
                 print(f"[smoke] {label} 셀 {i} 예외: {type(e).__name__}: {str(e)[:200]}")
@@ -260,6 +267,8 @@ def run_cells(label, G, idxs, work):
 
 
 C3 = CFGP["h3s_cfgs"]
+PATCH14 = {}
+assert CODE[IH14].count("\nh14_use = False\n") == 1
 
 
 def lsm(x, t=1.0):
@@ -349,7 +358,9 @@ def run_split(label, work, before_h14=None, patch=None):
         G["CFG"].update(before_h14)
     olds = {k: G[k] for k in (patch or {})}
     G.update(patch or {})
+    PATCH14.update(patch or {})
     t2, e2 = (run_cells(label + " (14B ~ 끝)", G, REST, work) if e1 is None else ("", None))
+    PATCH14.clear()
     G.update(olds)
     G["_cfg_end"] = dict(G["CFG"])
     G["CFG"].clear()
