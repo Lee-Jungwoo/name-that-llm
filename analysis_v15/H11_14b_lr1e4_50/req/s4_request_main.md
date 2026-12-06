@@ -1,3 +1,4 @@
+**12-06 19:1x 바꿈 (S1 msg_078e1868a621, 결과 전): H11 GPU 한도 10h → 12h(코드 한도 11.0h). VM 2부터 bootstrap에 `NTL_CFG='{"main_budget_h": 11.0, "stage1_budget_h": 9.852}'`를 줍니다**(코드·md5 그대로, NTL_CFG가 CFG를 마지막에 덮음). 까닭: 실측 0.882초/스텝이면 Stage 1만 약 7.1h인데 VM 1 탐침이 probe.json에 적은 Stage 1 시간 예산이 7.852h(= 9.0 − Stage 2·예측 1.148)라 여유가 작음. 9.852 = 11.0 − 1.148. 시작 줄 "예산 11.0시간"과 main.log `NTL_CFG: {"main_budget_h": 11.0, "stage1_budget_h": 9.852}` 확인.
 **12-06 10:5x 바뀐 판(design.md 10장, S1 msg_97f99375b325): 14B 앞 27층, 곡선은 기록만·발산 멈춤, GPU 합 10시간. 09:58 요청(18층 판)을 이 판으로 바꿈. 같은 세션 이름·같은 순서(H9 다음).**
 **12-06 16:3x 덧붙임 (S1 msg_8bb7f55aed82, S8 반성 3회 R7): H9 A100 VM에서 바로 잇기.**
 - H9 VM 4가 **A100**이면 H9가 끝난 뒤(`== H9 TRAIN DONE ==` + H9 README 7번 받기 확인, H9 fetcher·pinger 끔) **세션을 놓지 말고 같은 VM에서 H11 VM 1을 시작**합니다. **L4면 H11은 올리지 않고** 나중에 A100 VM을 따로 잡습니다(아래 본래 1~3).
@@ -17,13 +18,13 @@
 실행물: analysis_v15/H11_14b_lr1e4_50/train_h11_run.py (python 스크립트, md5 2f914f626364e74131de4b05ae36c894, design 10장 커밋 5a826dc). 도구 analysis_v15/H11_14b_lr1e4_50/colab/ (get_gpu.sh, bootstrap.sh main, fetcher.sh, pinger.sh), 절차 analysis_v15/H11_14b_lr1e4_50/colab/README.md
 GPU: **모든 VM A100만**(`GPUS="A100 A100"`). L4·T4는 쓰지 않음(design.md 4·10.4장: 27층 bf16 가중치만 약 18GiB, S1 승인 msg_4ac5482666b8). 둘 다 거절이면 10~15분 뒤 다시 시도(S1 msg_4ac5482666b8). 세 번 연속 거절이면 요청자에게 알림. 잡을 때 출력(거절 문구 포함)을 out/v15/H11/vmlogs/get_gpu_main_vm<n>.log에 그대로.
 STOP_H: 3.7 (VM마다). VM 이어 하기(`== H8 VM STOP ==`이면 README 5대로 새 A100 VM에서 같은 명령).
-GPU 합: **10시간 안**(추정 A100 VM 3개 약 8시간). VM마다 GPU 종류와 GPU 시간(VM_START ~ 세션 종료)을 요청자에게. 합 10시간에 닿을 VM은 잡기 전에 요청자에게 먼저.
+GPU 합: **12시간 안**(S1 msg_078e1868a621로 10 → 12, 추정 약 9시간). VM마다 GPU 종류와 GPU 시간(VM_START ~ 세션 종료)을 요청자에게. 합 12시간에 닿을 VM은 잡기 전에 요청자에게 먼저.
 세션 이름: ntl-v15h11
 명령 (저장소 루트, R=$PWD, S=$R/out/v15/H11/work):
   1) mkdir -p $S out/v15/H11/vmlogs; GPUS="A100 A100" bash analysis_v15/H11_14b_lr1e4_50/colab/get_gpu.sh 2>&1 | tee -a out/v15/H11/vmlogs/get_gpu_main_vm<n>.log ; VM_START=$(date +%s)
   2) REPO=$R MODE=main S=$S nohup bash analysis_v15/H11_14b_lr1e4_50/colab/fetcher.sh > $S/fetcher_main.out 2>&1 &
      S=$S nohup bash analysis_v15/H11_14b_lr1e4_50/colab/pinger.sh > /dev/null 2>&1 &
-  3) REPO=$R S=$S VM_START=$VM_START bash analysis_v15/H11_14b_lr1e4_50/colab/bootstrap.sh main      (STOP_H 기본 3.7, NTL_CFG 없음)
+  3) REPO=$R S=$S VM_START=$VM_START NTL_CFG='{"main_budget_h": 11.0, "stage1_budget_h": 9.852}' bash analysis_v15/H11_14b_lr1e4_50/colab/bootstrap.sh main      (STOP_H 기본 3.7; VM 2부터 이 NTL_CFG를 앞에 붙임)
 하는 일: Qwen/Qwen3-14B-Base(공식 원본, revision 0b0bd373)를 VM에서 받고 sha256 확인 → **앞 27층** bf16(LoRA q·k·v·o 108개, 학습 파라미터 14,974,994) → 첫 VM 탐침(checkpointing 켬/끔) → 풀 전체 230,950행 Stage 1 1 epoch(lr 1e-4, warmup 10%, H8b와 같음) → Stage 2 fold 0~4 시드 42 → fold 0 fp16 추론 점검. 30분 체크포인트.
 외부 가중치: Qwen/Qwen3-14B-Base 공식 원본(범용 사전학습 모델)뿐. 처음부터 우리 데이터로 LoRA 학습. 남이 학습한 가중치·어댑터 없음, H8·H8b 체크포인트도 안 씀.
 산출물: out/v15/H11/ (run_main/ 체크포인트·Stage 1·fold 0~4 가중치·조각·곡선·probe.json, oof.npz, h11_gpu_main.json, h8_fp16_check.npz), 로그: out/v15/H11/main.log, out/v15/H11/vmlogs/chain.log, base.log, fetch.log

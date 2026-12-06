@@ -31,7 +31,7 @@ GPU: **모든 VM A100만** (`GPUS="A100 A100"`). L4는 쓰지 않습니다(desig
    - `S=$S nohup bash analysis_v15/H11_14b_lr1e4_50/colab/pinger.sh > /dev/null 2>&1 &`
 3. 올리고 시작:
    - `REPO=$R S=$S VM_START=$VM_START bash analysis_v15/H11_14b_lr1e4_50/colab/bootstrap.sh main`
-   - STOP_H 기본값은 3.7입니다. NTL_CFG는 주지 않습니다.
+   - STOP_H 기본값은 3.7입니다. **VM 2부터 `NTL_CFG='{"main_budget_h": 11.0, "stage1_budget_h": 9.852}'`를 명령 앞에 붙입니다**(S1 msg_078e1868a621: GPU 한도 12h, 코드 한도 11.0h, Stage 1 시간 예산 9.852h).
    - 정상 출력:
      - `train_h11_run.py` md5
      - vm_setup의 GPU 이름·torch·transformers 판
