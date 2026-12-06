@@ -43,4 +43,5 @@ VM이 약 4시간마다 끊기므로 VM 2~3개(A100)를 이어 합니다.
 6. 산출물 (fetcher가 받음, `out/v15/H9/`): `ntl_lora_v15h9_oof.npz`, `ntl_lora_v15h9_fold<k>_s42.pt`(5개), `ntl_lora_v15h9_stage1.pt`, `ntl_lora_v15h9_stage1_ep1.pt`,
    `ntl_lora_v15h9_stage1_ckpt.pt`(이어 하기용), `ntl_lora_v15h9_stage1_val.jsonl`, `h9_stage1_choice.json`, `h9_gpu.json`, `h9_fp16_check.npz`, `H9_<VM_START>.log`, `vmlogs/`, `fetch.log`.
 7. 끝나면 fetch.log에 fold 어댑터 5개가 있는지, `ntl_lora_v15h9_oof.npz`·`h9_fp16_check.npz`가 받아졌는지 확인하고 `touch $S/run/STOP_FETCH $S/run/STOP_PING` 뒤 세션 종료.
+   **단, A100 VM이면 세션을 닫지 말고 같은 VM에서 H11을 바로 시작(S1 msg_c71a476c77d7). H9 GPU 시간은 VM_START ~ H9 받기 확인 시각까지. L4 VM이면 위대로 세션 종료(H11은 L4에 올리지 않음).**
    VM별 GPU 종류와 GPU 시간(VM_START ~ 세션 종료)을 알려 주세요.
