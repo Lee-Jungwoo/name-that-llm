@@ -1,0 +1,15 @@
+{
+  "title": "v16-H3 실행 사본 CPU 점검 (작은 무작위 Qwen3 36층, 24층 구조·풀링·lr 일정·발산 멈춤·Stage 2·T9 경로, 1코어, 약 60분)",
+  "requester_name": "실험 v16-H3",
+  "requester_dispatch": "ctx_51f887ce6fd0",
+  "kind": "cpu",
+  "job_id": "v16_h3_smoke_cpu",
+  "cmd": "bash analysis_v16/H3_8b_l24_pub/run_smoke.sh",
+  "log": "analysis_v16/H3_8b_l24_pub/logs/smoke_cpu.log",
+  "outputs": ["out/v16/H3/smoke/work/wA/ntl_lora_v16h3_oof.npz"],
+  "done_marker": "### V16H3 SMOKE 끝",
+  "fail_marker": "### V16H3 SMOKE 실패",
+  "est_mem_gb": 2.5,
+  "est_cores": 1,
+  "timeout_h": 2.5
+}
