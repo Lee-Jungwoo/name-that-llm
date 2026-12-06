@@ -21,6 +21,8 @@ GPU: **모든 VM A100만** (`GPUS="A100 A100"`). L4는 쓰지 않습니다(desig
 
 ## 순서 (저장소 루트에서, `R=$PWD`, `S=$R/out/v15/H11/work`)
 
+0. (H9 A100 VM에서 바로 잇는 경우만, S1 msg_8bb7f55aed82) H9가 끝나고 받기를 확인한 뒤 같은 세션에서 `colab exec -s <H9 세션> -f analysis_v15/H11_14b_lr1e4_50/colab/vm_handover.py`
+   (H9의 /content/out·run·dl을 *_h9로 옮김, 지우지 않음). 그다음 1을 건너뛰고 2·3을 `SES=<H9 세션>`, `VM_START=<H9 VM_START>`로. H11 GPU 시간은 넘긴 시각부터. 자세한 것은 req/s4_request_main.md 맨 위.
 1. GPU 잡기 (n = VM 번호, 1부터):
    `mkdir -p $S out/v15/H11/vmlogs; GPUS="A100 A100" bash analysis_v15/H11_14b_lr1e4_50/colab/get_gpu.sh 2>&1 | tee -a out/v15/H11/vmlogs/get_gpu_main_vm<n>.log`
    - 잡힌 시각을 `VM_START=$(date +%s)`로 적어 둡니다. queue.md에도 GPU 종류와 함께 적습니다.

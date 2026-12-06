@@ -1,4 +1,16 @@
 **12-06 10:5x 바뀐 판(design.md 10장, S1 msg_97f99375b325): 14B 앞 27층, 곡선은 기록만·발산 멈춤, GPU 합 10시간. 09:58 요청(18층 판)을 이 판으로 바꿈. 같은 세션 이름·같은 순서(H9 다음).**
+**12-06 16:3x 덧붙임 (S1 msg_8bb7f55aed82, S8 반성 3회 R7): H9 A100 VM에서 바로 잇기.**
+- H9 VM 4가 **A100**이면 H9가 끝난 뒤(`== H9 TRAIN DONE ==` + H9 README 7번 받기 확인, H9 fetcher·pinger 끔) **세션을 놓지 말고 같은 VM에서 H11 VM 1을 시작**합니다. **L4면 H11은 올리지 않고** 나중에 A100 VM을 따로 잡습니다(아래 본래 1~3).
+- 잇기 조건: 그 VM의 남은 시간(H9 VM_START + 3.7시간 − 지금) **≥ 1.0시간**. 모자라면 세션을 끝내고 H11은 새 A100 VM에서 본래 1~3으로(기본값).
+- 같은 VM에서 잇는 명령 (저장소 루트, R=$PWD, S=$R/out/v15/H11/work, H9S=H9 세션 이름(ntl-v15h9), H9VS=H9 VM 4의 VM_START):
+  0) mkdir -p $S out/v15/H11/vmlogs; H11_START=$(date +%s); timeout 200 ~/.local/bin/colab exec -s $H9S -f analysis_v15/H11_14b_lr1e4_50/colab/vm_handover.py --timeout 180 2>&1 | tee out/v15/H11/vmlogs/handover_vm1.log
+     → "HANDOVER OK"와 GPU 메모리 거의 0 확인. (H9의 /content/out·run·dl을 *_h9로 옮기기만 하고 지우지 않음. 두 실험이 /content/out/chain.log·base.log, /content/run/vm_*.py를 같은 이름으로 써서, 안 옮기면 H11 fetcher가 H9의 CHAIN DONE을 받아 옴)
+  2) SES=$H9S REPO=$R MODE=main S=$S nohup bash analysis_v15/H11_14b_lr1e4_50/colab/fetcher.sh > $S/fetcher_main.out 2>&1 &
+     SES=$H9S S=$S nohup bash analysis_v15/H11_14b_lr1e4_50/colab/pinger.sh > /dev/null 2>&1 &
+  3) SES=$H9S REPO=$R S=$S VM_START=$H9VS bash analysis_v15/H11_14b_lr1e4_50/colab/bootstrap.sh main      (14B 받기·sha256 점검·탐침부터 그대로, STOP_H 3.7)
+  - **VM_START는 H9 VM 4의 값**을 줍니다(VM 수명 기준으로 STOP_AT = H9 VM_START + 3.7h에서 체크포인트 받고 멈춤). 1)의 get_gpu는 건너뜀.
+  - **H11 GPU 시간 = H11_START ~ 세션 종료**(H9 몫은 H9 VM_START ~ H11_START). VM 2부터는 본래대로 새 A100 VM(세션 ntl-v15h11)에서 1~3, 이어 하기.
+
 요청자: 실험 v15-H11 (dispatch:ctx_7691d3040f35, 상위 S1 ctx_e33261833b1a)
 종류: colab
 순서: **v15-H9 다음**(Colab 동시 1세션, 사용자 12-06). H9 VM이 끝나 자리가 비고 H9가 다음 VM을 바로 잡지 않을 때만 시작. H9를 멈추지 않음.
