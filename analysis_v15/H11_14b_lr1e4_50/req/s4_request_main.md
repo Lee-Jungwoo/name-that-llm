@@ -2,7 +2,7 @@
 종류: colab
 순서: **v15-H9 다음**(Colab 동시 1세션, 사용자 12-06). H9 VM이 끝나 자리가 비고 H9가 다음 VM을 바로 잡지 않을 때만 시작. H9를 멈추지 않음.
 실행물: analysis_v15/H11_14b_lr1e4_50/train_h11_run.py (python 스크립트, md5 65ee31af05377c07a75b0d3b1683404b, design 커밋 68f9ba1). 도구 analysis_v15/H11_14b_lr1e4_50/colab/ (get_gpu.sh, bootstrap.sh main, fetcher.sh, pinger.sh), 절차 analysis_v15/H11_14b_lr1e4_50/colab/README.md
-GPU: **모든 VM A100만**(`GPUS="A100 A100"`). L4·T4는 쓰지 않음(design.md 4장: A100 탐침의 P5는 26.6GiB라 이어 하는 L4에서 OOM, 첫 VM이 L4면 예산 넘어 BUDGET STOP). 둘 다 거절이면 그 차례는 넘기고 다음에 다시. 잡을 때 출력(거절 문구 포함)을 out/v15/H11/vmlogs/get_gpu_main_vm<n>.log에 그대로.
+GPU: **모든 VM A100만**(`GPUS="A100 A100"`). L4·T4는 쓰지 않음(design.md 4장: A100 탐침의 P5는 26.6GiB라 이어 하는 L4에서 OOM, 첫 VM이 L4면 예산 넘어 BUDGET STOP). 둘 다 거절이면 10~15분 뒤 다시 시도(S1 msg_4ac5482666b8). 세 번 연속 거절이면 요청자에게 알림. 잡을 때 출력(거절 문구 포함)을 out/v15/H11/vmlogs/get_gpu_main_vm<n>.log에 그대로.
 STOP_H: 3.7 (VM마다). VM 이어 하기(`== H8 VM STOP ==`이면 README 5대로 새 A100 VM에서 같은 명령).
 GPU 합: **8시간 안**(추정 A100 VM 2개 약 5시간). VM마다 GPU 종류와 GPU 시간(VM_START ~ 세션 종료)을 요청자에게. 합 8시간에 닿을 VM은 잡기 전에 요청자에게 먼저.
 세션 이름: ntl-v15h11
