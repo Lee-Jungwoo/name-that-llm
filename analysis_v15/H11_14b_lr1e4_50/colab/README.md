@@ -5,15 +5,15 @@ H8b colab_h8b 도구를 복사해 경로·이름만 고친 것입니다(학습 �
 - 쓰지 않는 곳: `out/v15/H6c/`, `out/v15/H6/`, `out/v15/H3/`, `data/`는 읽기만 합니다.
 - 건드리지 않는 것: `pgv4-*` 세션.
 - 요청자: 실험 v15-H11 (dispatch ctx_7691d3040f35). 설계 `analysis_v15/H11_14b_lr1e4_50/design.md`.
-- H8b와 다른 점: 25% 곡선 점은 기록만(`기준 아래, 기록만 하고 계속`이 나와도 정상), 50% 점에서만 CURVE STOP. 예산 한도 7.0시간(GPU 합 8시간), 넘으면 0.7로 줄이지 않고 BUDGET STOP.
+- H8b와 다른 점(design.md 10장): **14B 앞 27층**(LoRA 108개, 학습 파라미터 14,974,994, 남는 키 144). 곡선 H3m 비교는 25%·50% 모두 기록만(`기준 아래, 기록만 하고 계속`이 나와도 정상). 발산일 때만 CURVE STOP(`H11 발산 점검 … -> 멈춤`). 예산 한도 9.0시간(GPU 합 10시간), 넘으면 0.7로 줄이지 않고 BUDGET STOP.
 
 ## 하는 일
 
 | MODE | 하는 일 | 예상 (추정) |
 |---|---|---|
-| `main` | 베이스 받기·확인 → 탐침 → 풀 전체 Stage 1 → Stage 2 fold 0~4 → fp16 점검<br>- 베이스: `Qwen/Qwen3-14B-Base` 공식 원본, revision 0b0bd373, 29.5GB. VM에서 받고 sha256 확인<br>- 탐침: 첫 VM에서만. 배치 설정과 stage1_frac을 `probe.json`에 정함<br>- Stage 1: 230,950행, bf16, 메모리 상한 없음<br>- Stage 2: fold 0~4 시드 42<br>- fp16 추론 점검: fold 0 | A100 VM 2개, 합 약 5시간(추정)<br>GPU 합 한도 **8시간** |
+| `main` | 베이스 받기·확인 → 탐침 → 풀 전체 Stage 1 → Stage 2 fold 0~4 → fp16 점검<br>- 베이스: `Qwen/Qwen3-14B-Base` 공식 원본, revision 0b0bd373, 29.5GB. VM에서 받고 sha256 확인<br>- 탐침: 첫 VM에서만. 배치 설정과 stage1_frac을 `probe.json`에 정함<br>- Stage 1: 230,950행, bf16, 메모리 상한 없음<br>- Stage 2: fold 0~4 시드 42<br>- fp16 추론 점검: fold 0 | A100 VM 3개, 합 약 8시간(추정)<br>GPU 합 한도 **10시간** |
 
-GPU: **모든 VM A100만** (`GPUS="A100 A100"`). L4는 쓰지 않습니다(design.md 4장: A100 탐침이 고르는 P5는 최대 26.6GiB라 이어 하는 L4 VM에서 OOM, 첫 VM이 L4면 예산 7.0시간을 넘어 BUDGET STOP).
+GPU: **모든 VM A100만** (`GPUS="A100 A100"`). L4는 쓰지 않습니다(design.md 4장: 27층 bf16 가중치만 약 18GiB라 L4에서 활성값까지 안 들어감, 첫 VM이 L4면 예산 7.0시간을 넘어 BUDGET STOP).
 - **T4는 쓰지 않습니다.** bf16 연산 장치가 없고 메모리가 16GB뿐입니다.
 - 넷 다 거절되면 그 차례는 넘기고 다음에 다시 시도해 주세요.
 - 잡을 때의 출력은 거절 문구까지 그대로 남깁니다.
@@ -40,7 +40,7 @@ GPU: **모든 VM A100만** (`GPUS="A100 A100"`). L4는 쓰지 않습니다(desig
    - `T0 베이스 Qwen/Qwen3-14B-Base revision 0b0bd373…: safetensors 8개 sha256 … 같음`
    - `H6c 정밀도: GPU NVIDIA A100… -> autocast torch.bfloat16, GradScaler False, 백본 가중치 torch.bfloat16 (H8: 양자화 없음)`
    - `T7 … 메모리 상한 없음(H8), 탐침 한도 …GiB`
-   - `T2 … Linear4bit 0 / LoRA 층 72 / 학습 파라미터 10,154,002 … -> True`
+   - `T2 … Linear4bit 0 / LoRA 층 108 / 학습 파라미터 14,974,994 … -> True`
    - `H8 백본 가중치 dtype … ['torch.bfloat16']`
    - `T3 Stage 1 데이터 (full): 230,950행 … 행 md5 = H3m 58d29eed… True -> True`
    - (VM 1) `[probe] P1~P7 …`, `[probe] 고른 설정: …`
@@ -48,7 +48,8 @@ GPU: **모든 VM A100만** (`GPUS="A100 A100"`). L4는 쓰지 않습니다(desig
    - 112스텝 안팎마다 `[stage1] <k>/<n> loss …`
    - 12.5%마다 `[stage1-val] …`
      - 25% 점: `H8 곡선 점검 점 2/8 … -> 계속` 또는 `… 기준 아래, 기록만 하고 계속 (H11: …)` (둘 다 정상, 요청자에게 알림)
-     - 50% 점: `H8 곡선 점검 점 4/8 … -> 계속` (아니면 CURVE STOP)
+     - 50% 점: `H8 곡선 점검 점 4/8 …` (기록만)
+     - 점마다 `H11 발산 점검 점 j/8 … -> 계속` (아니면 CURVE STOP)
    - 30분마다 `[stage1] 체크포인트 저장: …`
    - 끝: `[stage1] 완료` → `H6c seed 42 fold <k> 시작` / `stage2-fold<k>-s42: fold <k> 단독 BA …` × 5 → `합친 OOF BA …` → `H8 fp16 추론 점검 …` → `== H8 MAIN GPU DONE ==` → chain.log `== CHAIN DONE: {'main': 'DONE'} ==`
    - **멈추고 요청자에게 알릴 것**:
@@ -64,7 +65,7 @@ GPU: **모든 VM A100만** (`GPUS="A100 A100"`). L4는 쓰지 않습니다(desig
      - STOP으로 멈췄으면 `main.log`의 마지막 `[stage1] 체크포인트 저장: <k>/…`의 k와 같아야 합니다. 다르면 1~2분 더 기다려 fetcher가 받게 합니다.
    - `touch $S/run/STOP_FETCH $S/run/STOP_PING`, 세션 종료(종료 시각을 적어 VM GPU 시간 계산), `rm -f $S/run/STOP_FETCH $S/run/STOP_PING`.
    - 새 VM에서 1~3을 다시 합니다. bootstrap이 앞 VM의 로그를 `vmlogs/*_vm<n>.*`로 옮기고, 체크포인트·곡선·probe·fold 파일을 되돌려 놓습니다.
-   - **VM마다 GPU 시간(VM_START ~ 세션 종료)을 요청자에게 알려 주세요.** 합 8시간이 한도이고, 요청자가 셉니다.
+   - **VM마다 GPU 시간(VM_START ~ 세션 종료)을 요청자에게 알려 주세요.** 합 10시간이 한도이고, 요청자가 셉니다.
 6. 산출물 (fetcher가 받음, `out/v15/H11/`):
    - `run_main/` 아래:
      - `ntl_lora_v15h11_stage1_ckpt.pt`(약 122MB), `…_stage1.pt`, `…_stage1_val.jsonl`, `…_stage1_rows.npz`

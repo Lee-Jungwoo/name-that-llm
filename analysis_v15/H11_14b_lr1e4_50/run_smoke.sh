@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 실험 v15-H11 CPU smoke (design.md 6장). 저장소 루트에서 실행. 작은 가짜 Qwen3, 1코어, 약 10~15분·최대 약 1.7GB(추정, H8 smoke 실측 기준) -> expq.
+# 실험 v15-H11 CPU smoke (design.md 10장 판: 27층·발산 멈춤). 저장소 루트에서 실행. 작은 40층 Qwen3, 1코어, 약 30분·최대 약 1.7GB(추정) -> expq.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 D=analysis_v15/H11_14b_lr1e4_50

@@ -1,4 +1,4 @@
-# H11: make_h11_run.py가 H8b 실행 사본(md5 76c7cdf22010314fbd25359c717de80f)에서 만듦. 25% 점 기록만·50% 점에서만 멈춤 판단, 예산 7.0시간. 직접 고치지 마세요.
+# H11: make_h11_run.py가 H8b 실행 사본(md5 76c7cdf22010314fbd25359c717de80f)에서 만듦. 14B 앞 27층(L27A), 곡선은 기록만·발산 멈춤, 예산 9.0시간. 직접 고치지 마세요.
 # H8b: make_h8b_run.py가 H8 실행 사본(md5 f2a4da4177f2e144846d6b16df537617)에서 만듦. Stage 1 lr 1e-4·warmup 10%. 직접 고치지 마세요.
 # H8: 실험 v15-H8 Colab 실행 사본(Qwen3-14B-Base 앞 18층 bf16, 풀 전체). analysis_v15/H8_14b_bf16/make_h8_run.py가 H6c 실행 사본(md5 faf7c2fcccf6a8b21b4e0f50eaf618f6)에서 만듦. 직접 고치지 마세요.
 # H6c: 실험 v15-H6c Colab 실행 사본. analysis_v15/H6c_colab/make_h6c_run.py가 pc_h6/train_h6.py(md5 7c8af11147252cca169f40826e4bffd7)에서 만듦. 직접 고치지 마세요.
@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--stage", choices=["p0", "main"], required=True)
-ap.add_argument("--struct", choices=["L18A"], default="L18A")  # H6: 구조는 L18A 하나 (P0·본 학습 같음)
+ap.add_argument("--struct", choices=["L18A", "L27A"], default="L27A")  # H11: 기본 L27A  # H6: 구조는 L18A 하나 (P0·본 학습 같음)
 ARGS = ap.parse_args()
 assert ARGS.stage == "main", "H8은 --stage main만 씁니다(P0 없음, design.md 0장)."  # H8
 DONE_MARK = "== H8 MAIN GPU DONE =="  # H8
@@ -58,6 +58,12 @@ STRUCTS = {
                  lora_targets=["q_proj", "k_proj", "v_proj", "o_proj"],
                  h3_expect=dict(model_type="qwen3", hidden_size=5120, num_hidden_layers=40, keep=18, n_linear4bit=0, n_lora=72,  # H8: 양자화 없음
                                 n_trainable=10154002, missing=0, unexpected=22 * 11 + 1)),
+    # H11 (design.md 10장): 층당 LoRA 524,288 x 27층 + LayerNorm 10,240 x 깊이 8 + 머리 5,120 x 8 x 18 + 18
+    #     = 14,155,776 + 81,920 + 737,298 = 14,974,994, 남는 키 (40 - 27) x 11 + 1 = 144
+    "L27A": dict(keep_layers=27, depths=[2, 4, 6, 8, 12, 16, 20, 27], echo_input=True,
+                 lora_targets=["q_proj", "k_proj", "v_proj", "o_proj"],
+                 h3_expect=dict(model_type="qwen3", hidden_size=5120, num_hidden_layers=40, keep=27, n_linear4bit=0, n_lora=108,
+                                n_trainable=14974994, missing=0, unexpected=13 * 11 + 1)),
 }
 # 단계별 기본값 (NTL_CFG가 있으면 그 뒤에 덮어씀)
 STAGE_CFG = {  # H6: P0는 예산 A 표본·fold 0 시드 42 하나, main은 풀 전체·fold 0~4 시드 42·test = fold 5개 평균
@@ -111,7 +117,7 @@ CFG = dict(
     h8b_stage1_warmup_frac=0.10,  # H8b: Stage 1 warmup 5% -> 10% (Stage 2는 5% 그대로)
     stage1_budget_h=10.5,        # H6: p0 10.5시간. main은 None이면 45 - (탐침 기준 Stage 2·예측 추정 + 0.5)시간 (H6 설계 6.1-4(b))
     stage1_frac=1.0,             # H3: 6.1-4(a) 기본값용. 배치 순서(seed 42)의 앞 이 비율 갱신에서 Stage 1을 끝냄(cosine은 줄인 스텝 수로 다시 잡음)
-    main_budget_h=7.0,           # H11: GPU 합 8시간 - VM 준비 몫 1.0시간 (H11 design.md 4장). H8: GPU 합 20시간 - VM 준비 몫 1.5시간 (design.md 4장)
+    main_budget_h=9.0,           # H11: GPU 합 10시간 - VM 준비 몫 1.0시간 (H11 design.md 10장). H8: GPU 합 20시간 - VM 준비 몫 1.5시간 (design.md 4장)
     h3_speed_ratio=1.10,         # H8: r 1.10 (H3m 1.0946, H6 PC 1.088에서 큰 쪽 올림, design.md 4장). 원래 주석: H3m(설계 10.1): main 40시간 점검에서 탐침 예상 합계에 곱하는 실측 비 r (P0 실측 ÷ P0 탐침). Stage 1 시간 예산(6.1-4(b))에는 안 씀
     probe_max_stage1_h=9.0,      # H6: p0 탐침 예상 Stage 1 > 9.0시간이면 멈춤. main은 None(대신 main_budget_h로 전체 예상을 봄)
     stage1_ckpt_min=30,          # 30분마다 체크포인트
@@ -135,7 +141,10 @@ CFG = dict(
     h6c_resume_check=None,       # H8: 처음부터 학습 (PC 체크포인트 안 씀)
     h8_frac_fallback=None,       # H11: 0.7로 줄이지 않음(학습 설정을 H8b와 같게), 넘으면 BUDGET STOP. H8: 예상이 main_budget_h를 넘으면 stage1_frac을 이 값으로 (design.md 4장, S1 기본값)
     h8_curve_stop={'2': 0.4537, '4': 0.4741, 'margin': 0.03},  # H8: 곡선 점 j의 H3m BA, 그보다 margin 넘게 낮으면 멈춤 (design.md 5장)
-    h11_curve_record_only=['2'],  # H11: 이 점(25%)은 기준 아래여도 기록만 하고 멈추지 않음. 50% 점(4)에서만 판단 (H11 design.md 5장)
+    h11_curve_record_only=['2', '4'],  # H11: H3m 대비 BA는 기록만 (멈추지 않음, design.md 10장 R1)
+    h11_div_stop=True,           # H11: 발산 멈춤(검증 손실 NaN·inf, 두 점 연속 오름, 50% 손실 > 25% 손실)
+    h11_smoke_fake_nan_j=None,   # CPU smoke 전용: 이 곡선 점을 NaN처럼 다룸
+    h11_smoke_fake_val_loss=None,  # CPU smoke 전용: {점 j: 검증 손실} 덮어쓰기(발산 규칙 경로 점검)
     h8_rows_md5='58d29eeda2a767fca6fe003c90a3df50',  # H8: T3 Stage 1 행 md5 = H3m
     h8_probe_mem_frac=0.90,      # H8: 탐침 한도 = GPU 전체 메모리 x 이 값
     h8_fp16_check=True,          # H8: 끝에 fold 0 fp16 추론 점검 (design.md 6장)
@@ -152,7 +161,7 @@ CFG.update(STAGE_CFG)
 CFG.update(json.loads(os.environ.get("NTL_CFG", "{}")))  # 로컬 점검용 덮어쓰기
 H8 = dict(frac_auto=None, budget_stop=False)  # H8: 예산 자동 frac·멈춤 기록
 np.random.seed(CFG["seed"])
-print(f"== H8 시작 (H11: 곡선 멈춤은 50% 점만, 예산 {CFG['main_budget_h']}시간) (H8b: Stage 1 lr {CFG['stage1_lr']}, warmup {CFG['h8b_stage1_warmup_frac']:.0%}) (Colab 실행 사본, 백본 bf16, NTL_STOP_AT {os.environ.get('NTL_STOP_AT')}): stage {ARGS.stage} | 구조 {ARGS.struct} | 작업 폴더 {WORK_DIR} | 산출 폴더 {OUT_DIR} | 백본 {os.environ['NTL_BASE_MODEL']} | "
+print(f"== H8 시작 (H11: 14B 앞 {CFG['keep_layers']}층 깊이 {CFG['depths']}, 곡선은 기록만·발산 멈춤, 예산 {CFG['main_budget_h']}시간) (H8b: Stage 1 lr {CFG['stage1_lr']}, warmup {CFG['h8b_stage1_warmup_frac']:.0%}) (Colab 실행 사본, 백본 bf16, NTL_STOP_AT {os.environ.get('NTL_STOP_AT')}): stage {ARGS.stage} | 구조 {ARGS.struct} | 작업 폴더 {WORK_DIR} | 산출 폴더 {OUT_DIR} | 백본 {os.environ['NTL_BASE_MODEL']} | "
       f"tag {CFG['lora_file_tag']} | Stage 1 {CFG['lora_pool_mode']} (stage1_frac {CFG['stage1_frac']}) | Stage 2 시드 {CFG['lora_stage2_seeds']} | "
       f"fold {CFG['lora_fold_subset']} | lora_test {CFG['lora_test']} | {time.strftime('%F %T')}", flush=True)
 print("CFG", json.dumps({k: v for k, v in CFG.items()}, ensure_ascii=False, default=str), flush=True)
@@ -1237,6 +1246,9 @@ def run_stage1(model, tok, device, lora_pool, lora_w):
             PEAKS.append(peak)
         logits = predict_logits(model, tok, device, train.text.values[val_idx], tag="stage1_val")
         loss = F.cross_entropy(torch.from_numpy(logits).float(), torch.from_numpy(y[val_idx]).long()).item()
+        _fv = CFG.get("h11_smoke_fake_val_loss")  # H11: CPU smoke 전용(발산 규칙 경로 점검), 본 실행은 None
+        if _fv and str(round(step / n_steps * CFG["lora_stage1_eval_points"])) in _fv:
+            loss = float(_fv[str(round(step / n_steps * CFG["lora_stage1_eval_points"]))])
         ba = balanced_accuracy_score(y[val_idx], logits.argmax(1))
         print(f"[stage1-val] {step}/{n_steps} ({step / n_steps:.0%}) | fold 0 검증 손실 {loss:.4f} | BA {ba:.4f} | "
               f"{(time.time() - t) / 60:.1f}분 걸림 | {elapsed()}", flush=True)
@@ -1257,6 +1269,28 @@ def run_stage1(model, tok, device, lora_pool, lora_w):
             if not _ok and not _rec:  # H11: 기록만 하는 점에서는 멈추지 않음
                 save_gpu_json()
                 print(f"== H8 CURVE STOP == 점 {_j} BA {ba:.4f} < {_thr:.4f} (H3m {_cs[str(_j)]:.4f} - {_cs['margin']}). 이어 하지 않습니다(design.md 5장). | {elapsed()}", flush=True)
+                sys.exit(6)
+        if CFG.get("h11_div_stop"):  # H11: 발산 멈춤 (design.md 10장). 곡선 파일(이어 하는 VM은 bootstrap이 되돌려 놓음)의 점을 스텝별 마지막 값으로
+            _pts = {}
+            for _l in open(WORK_DIR / STAGE1_VAL_FILE):
+                _d = json.loads(_l)
+                if _d.get("n_steps") == n_steps:
+                    _pts[_d["step"]] = _d
+            _hist = [_pts[k_]["val_loss"] for k_ in sorted(_pts)]
+            _byj = {round(k_ / n_steps * CFG["lora_stage1_eval_points"]): _pts[k_]["val_loss"] for k_ in _pts}
+            _why = []
+            if not math.isfinite(loss) or BAD_LOGITS.get("stage1_val", 0) > 0 or CFG.get("h11_smoke_fake_nan_j") == _j:  # 비정상 로짓은 predict_logits가 0으로 바꾸므로 개수로 봄
+                _why.append(f"검증 손실 {loss} 또는 비정상 로짓 {BAD_LOGITS.get('stage1_val', 0)}행 (NaN·inf)")
+            if len(_hist) >= 3 and _hist[-1] > _hist[-2] > _hist[-3]:
+                _why.append(f"검증 손실 두 점 연속 오름 {_hist[-3]:.4f} -> {_hist[-2]:.4f} -> {_hist[-1]:.4f}")
+            if _j == 4 and 2 in _byj and loss > _byj[2]:
+                _why.append(f"50% 점 검증 손실 {loss:.4f} > 25% 점 {_byj[2]:.4f}")
+            CHECKS.setdefault("H11_div", {})[str(_j)] = dict(step=step, loss=float(loss), hist=[float(x) for x in _hist], why=_why, ok=not _why)
+            print(f"H11 발산 점검 점 {_j}/{CFG['lora_stage1_eval_points']} ({step}/{n_steps}): 검증 손실 {[round(x, 4) for x in _hist]} -> "
+                  f"{'계속' if not _why else '멈춤: ' + '; '.join(_why)}", flush=True)
+            if _why:
+                save_gpu_json()
+                print(f"== H8 CURVE STOP == H11 발산 점 {_j}: {'; '.join(_why)}. 이어 하지 않습니다(H11 design.md 10장). | {elapsed()}", flush=True)
                 sys.exit(6)
 
     done = train_stage(model, tok, device, texts, labels, CFG["stage1_epochs"], CFG["stage1_lr"], CFG["stage1_budget_h"], "stage1",
