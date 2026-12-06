@@ -17,6 +17,8 @@ VM이 약 4시간마다 끊기므로 A100 VM 2~3개를 이어 합니다(합 약 
 
 ## 순서 (저장소 루트에서, `R=$PWD`, `S=$R/out/v16/H6/work`)
 
+0. (12-07 덧붙임, design.md 10장) **H11 A100 VM에서 바로 잇기(R7)**: H11 CHAIN DONE·받기 확인·H11 fetcher·pinger 끔·STOP_AT까지 남은 ≥ 1.0h이면 `colab exec -s <H11 세션> -f analysis_v16/H6_family2/colab/vm_handover.py`(`HANDOVER OK`, `DISK LOW`면 멈춤) 뒤 1을 건너뛰고 2·3을 `SES=<H11 세션>`, `VM_START=<H11 VM_START>`, `STOP_H=3.7`, `H9_GPU_USED_H=-(넘긴 시각 − VM_START)/3600`로. **A100 가뭄 6h 넘으면(R15)** L4 VM 하나 `GPUS="L4"`, `STOP_H=min(2.0, 10 − T − 0.1)`로 같은 절차, 끝나면 다시 A100.
+
 1. GPU 잡기: `S=$S GPUS="A100 A100" bash analysis_v16/H6_family2/colab/get_gpu.sh` — 거절이면 10~15분 뒤 한 번 더(R7). 그래도 없으면 **L4로 내려가지 말고** 기다리고 요청자에게 알려 주세요.
    잡힌 시각을 `VM_START=$(date +%s)`로 적어 둠(queue.md에도, GPU 종류도).
 2. 받기·깨우기(VM마다 새로, 시작 전에 `rm -f $S/run/STOP_FETCH $S/run/STOP_PING`):

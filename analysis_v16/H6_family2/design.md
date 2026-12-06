@@ -152,3 +152,57 @@ T1 세션 "실험 v16-H6"(task_a188909eda6c, 상위 S1 ctx_e33261833b1a)이 씁�
 - `out/v16/H6/`: `ntl_lora_v16h6_oof.npz`(oof, test, y, fold, ids, test_ids, labels), fold 어댑터 `ntl_lora_v16h6_fold{0..4}_s42.pt`, `ntl_lora_v16h6_stage1.pt`, `ntl_lora_v16h6_stage1_val.jsonl`(곡선 + 학습 EMA), `v16h6_stage1_choice.json`, `probe.json`, `v16h6_gpu.json`, `v16h6_fp16_check.npz`, `V16H6_<VM_START>.log`, `vmlogs/`.
 - 보고: 준비가 끝나면 S1에 status(고른 모델·라이선스·시간). 그 뒤 worker_done(이번 범위는 준비까지). result.md "준비만, GPU는 조건 뒤".
 - 삭제(판정 입력 뒤): smoke 폴더 `out/v16/H6/smoke/`(작업 폴더), VM 작업 폴더 `out/v16/H6/work/`, Stage 1 이어 하기 체크포인트 `ntl_lora_v16h6_stage1_ckpt.pt`. 미결이면 체크포인트는 남깁니다. result.md "삭제함" 줄에 경로·크기를 적습니다. 토크나이저 사본 `out/v16/H6/tok_mistral/`(가중치 없음, 2.7MB)은 Kaggle 커널 점검에 다시 쓰므로 남깁니다.
+
+## 10. 띄우기 덧붙임 (12-07 04:4x, 결과 전, 새 T1 task_bd096ccc3e0b): R7 같은 VM 잇기, R15 L4 밀기
+
+S8 반성 5회(`out/orchestration/reflection_20261207-0420.md` ②·3.2·R7·R15·R17)를 따라 운영 규칙만 더합니다. 학습 설정·멈춤·판정(3·5·8장)은 그대로입니다. 곡선 점은 아직 하나도 없습니다(GPU 0시간).
+
+### 10.1 순서와 R7 (같은 A100 VM에서 H11 뒤 바로)
+
+- S4 Colab 줄에서 **v15-H11 다음**입니다(v16-H4는 R13 보류).
+- H11 VM이 A100이고, H11이 `== CHAIN DONE`(받기 확인: fold 어댑터 5개·oof npz·fp16 점검)으로 끝났고, 그 VM의 STOP_AT까지 **남은 시간 ≥ 1.0h**이면 세션을 놓지 않습니다.
+  1. H11 fetcher·pinger를 끕니다.
+  2. `colab exec -s <H11 세션> -f analysis_v16/H6_family2/colab/vm_handover.py`를 돌립니다. H11의 /content/out·run·dl을 *_h11로 옮깁니다(지우지 않음, 같은 이름 파일 충돌 막기). `HANDOVER OK`를 확인하고, `DISK LOW`가 찍히면 멈춥니다.
+  3. H6 fetcher·pinger·bootstrap을 `SES=<H11 세션>`, `VM_START=<H11 VM_START>`, `STOP_H=3.7`로 돌립니다.
+- STOP_AT은 H11 VM_START + 3.7h 그대로라 VM이 사라지기 전에 멈춥니다.
+- **H6 GPU 시간 = 넘긴 시각 ~ 세션 종료**입니다. 시간 예상 줄이 H11 몫을 세지 않게 `H9_GPU_USED_H = −(넘긴 시각 − VM_START)/3600`을 넘깁니다(코드는 `앞 VM 합 + (지금 − VM_START)`로 셈).
+- 남은 시간 < 1.0h이거나 L4이면 세션을 닫고 새 A100 VM에서 처음부터 합니다(10~15분 뒤 재시도, R7).
+
+### 10.2 R15: A100 가뭄이 연속 6시간을 넘으면 L4 VM 하나(STOP_H 2h)로 밀기
+
+- **조건**: S4가 적는 A100 가뭄(연속 거절) 경과가 6시간을 넘고, Colab 줄에서 다음 카드가 H6입니다.
+  - 지금 가뭄은 12-07 01:46부터라 **07:46**이 기준입니다.
+  - H11이 아직 A100을 못 받았어도 S8 3.2대로 L4로 H6을 2h 밉니다. H11은 L4에 안 들어갑니다(약 22.5GiB).
+- **할 일**:
+  - `GPUS="L4"`로 잡고 `STOP_H = min(2.0, 10 − T − 0.1)`로 돌립니다(T = H6 앞 VM들의 GPU 합).
+  - 끝나면(`== V16H6 STOP ==`, check_resume `RESUME OK`) 세션을 닫고 A100을 다시 시도합니다(H11이 먼저).
+  - L4 VM 뒤에도 가뭄이 이어지면, 다시 6시간이 지나야 다음 L4를 씁니다. 연달아 L4로만 돌리지 않습니다.
+- **L4에서 이어 하기 메모리·배치(셈, 추정)**:
+
+| 항목 | 값 | 근거 |
+|---|---|---|
+| L4 전체 / 탐침 상한 | 22.03GiB / **18.73GiB**(× 0.85) | H9 VM 3 로그 `T7 GPU NVIDIA L4 전체 22.03GiB … 탐침 상한 18.73GiB` |
+| 설정 | **P3**(마이크로 배치 8 × 누적 1, checkpointing 켬). 배치는 바꾸지 않음 | 배치 순서 해시가 같아야 이어 하기가 됨. A100 탐침도 P3을 고를 것(4장: P5 약 48GiB > 33.57) |
+| A100에서 P5를 골랐다면 | 코드의 `H9 GPU 바뀜` 줄이 checkpointing만 켬(8 × 1 그대로) | H9 VM 3 실측: A100 P5 29.14GiB > L4 상한 18.73 → 켬, 3.64h 정상 |
+| P3 최대 메모리 | **약 13 ~ 15GiB < 18.73GiB** | H9 P3 실측 10.43GiB(8B 18층: 가중치 약 7.6GiB + 나머지 약 2.8GiB). Mistral 24층: 가중치 약 10.0GiB + 나머지 약 2.8 × 1.4 ≈ 3.9GiB |
+| 첫 VM이 L4이면 | 탐침이 L4에서 돎: P5는 OOM이나 상한 초과 → **P3**. 그 probe.json을 A100 VM이 이어 씀 | 탐침 코드(상한 = 전체 × 0.85) |
+| L4 속도 | 약 2.7초/스텝 | H9 L4 1.587초/스텝 × 계산량 1.71 |
+| L4 VM 하나 STOP_H 2h | 준비 약 0.3h(베이스 14.5GB 받기 포함) 뒤 약 1.7h → **약 2,100 ~ 2,300스텝**(Stage 1의 7 ~ 8%) | A100 약 0.4 ~ 0.5h 몫 |
+| 곡선 점·체크포인트 | 그대로(30분마다, STOP_AT에 저장). 받기도 같음 | — |
+
+- **예산**: L4 시간도 GPU 합 10h에 그대로 셉니다. 예상은 A100 6.3 ~ 7.6h + L4 2h(VM 하나) ≈ 8.3 ~ 9.6h입니다(추정).
+  - `== V16H6 BUDGET WARN ==`가 나오면 S1에 "결정 요청"을 보냅니다. 기본값은 4장 그대로입니다(다음 VM은 A100만, 합 10h에 닿으면 체크포인트를 남기고 미결).
+- **판정 영향**: 없습니다. GPU가 섞이면 bf16 누적 순서만 달라집니다(H9도 A100·L4를 섞음, 기록만). 판정 기준(8장)은 바꾸지 않습니다.
+
+### 10.3 곡선 (R17)
+
+- 50% 전 곡선 점(한 fold 540행)은 기록만 합니다. 멈춤은 5장의 발산(학습 EMA 같이 오름)과 R1′ 곡선 출구뿐입니다.
+- 보고: 시작·50%(곡선 점 4)·끝에 S1에 status를 보냅니다.
+
+### 10.4 학습 뒤
+
+- `req/eval.json`(E1 next, M에 H11·H9 포함)을 expq에 냅니다. H11 OOF가 없으면 M = {4B, H3m2, H9}로 냅니다(8장).
+- Kaggle 추론용 비공개 데이터셋을 우리 계정에 올립니다. 이름은 `ntl-mistral-7b-v03-base`입니다.
+  - 넣는 것: 공식 safetensors 3개, config·토크나이저·index, generation_config, LICENSE(Apache-2.0).
+  - 올리기 전 서버에서 sha256을 2.1 표와 대조합니다.
+- 어댑터 데이터셋은 T2(커널) 일입니다.
