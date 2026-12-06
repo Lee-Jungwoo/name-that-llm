@@ -36,18 +36,25 @@ MD = """**v16-H2 재는 일**: Qwen3-14B-Base(Kaggle Models 공식) 앞 27층 L2
 fp16 두 장 나누기(F)와 nf4-fp16 한 장에 하나(N)의 장별 최대 메모리, 초/행·fold 모델, 은닉 상태 28개의 NaN·inf와 최대 |h|.
 학습·제출 없음. 입력은 Qwen 공식 베이스, 대회 데이터, 우리 계정 데이터셋(bitsandbytes wheel)뿐이고 남이 학습한 가중치는 없습니다. 설계: `analysis_v16/H2_14b_infer_t4/design.md`."""
 
+SCRIPT = "--script" in sys.argv  # 스크립트 커널: 노트북 H2만 QUEUED에 머물고 같은 메타 스크립트 탐침은 즉시 RUNNING (12-07 00시)
+if SCRIPT:
+    SLUG += "-s"
 out = Path(sys.argv[1])
 nb = {"cells": [{"cell_type": "markdown", "metadata": {}, "source": MD.splitlines(True)},
                 {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": CELL.splitlines(True)}],
       "metadata": {"kernelspec": {"display_name": "Python 3 (ipykernel)", "language": "python", "name": "python3"}},  # b3 노트북 틀 (S1 msg_5a2de2369966)
       "nbformat": 4, "nbformat_minor": 4}
-meta = {"id": f"{OWNER}/{SLUG}", "title": SLUG, "code_file": f"{SLUG}.ipynb", "language": "python", "kernel_type": "notebook",
+meta = {"id": f"{OWNER}/{SLUG}", "title": SLUG, "code_file": f"{SLUG}.py" if SCRIPT else f"{SLUG}.ipynb", "language": "python",
+        "kernel_type": "script" if SCRIPT else "notebook",
         "is_private": True, "enable_gpu": True, "enable_tpu": False, "enable_internet": False, "keywords": ["gpu"],
         "dataset_sources": DATASETS, "kernel_sources": [], "competition_sources": ["name-that-llm"], "model_sources": MODELS,
         # docker_image 고정 뺌: 고정한 de153e6d… 이미지는 12-06 저녁부터 Kaggle에서 QUEUED에 머묾(S1 R14 탐침, msg_ef6053304a87).
         # 최신 기본 이미지에서 bitsandbytes wheel 설치가 실패하면 커널이 그 오류를 적고 N을 안 잼(F는 그대로 잼).
         "machine_shape": "NvidiaTeslaT4"}
 out.mkdir(parents=True, exist_ok=True)
-json.dump(nb, open(out / f"{SLUG}.ipynb", "w"), ensure_ascii=False, indent=1)
+if SCRIPT:
+    (out / f"{SLUG}.py").write_text(CELL)
+else:
+    json.dump(nb, open(out / f"{SLUG}.ipynb", "w"), ensure_ascii=False, indent=1)
 json.dump(meta, open(out / "kernel-metadata.json", "w"), ensure_ascii=False, indent=2)
 print(f"만듦: {out} ({SLUG}), 행 fold 0 {len(f0)} + 다른 fold {len(other)}, h2_measure.py md5 {hashlib.md5(src.encode()).hexdigest()}")
