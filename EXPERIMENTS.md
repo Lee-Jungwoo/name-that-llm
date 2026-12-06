@@ -6797,3 +6797,21 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v15/H10_family_lm/design.md), 결과 [result.md](analysis_v15/H10_family_lm/result.md), 코드 `famlm.py`·`make_h10_kernel.py`·`h10_feats.py`·`e1mix.py`·`e1_delta.py`·`run_eval.sh`, 로그 `analysis_v15/H10_family_lm/logs/eval.log`.
 - 삭제함: `out/v15/H10/smoke`(237M), `out/v15/H10/dry`(73M).
+
+## 실험 15-H9. Qwen3-8B-Base 앞 18층 bf16(양자화 없음) 풀 전체 230,950행 Stage 1 2 epoch + Stage 2 fold 0~4 — E1 교체 묶음 후보, H3m2 위 이득 없음 (Colab A100 2 + L4 2, 8.66시간, 제출 없음)
+
+- 가설: 공개에서 잰 레시피 이득(Stage 1 2 epoch, 8B 단독 +0.011)이 우리 8B L18A(H3m 구조)에도 있다. H3m Stage 1 곡선은 끝까지 오르고 있었다.
+- 실행: 4 VM(L4 0.15 → A100 3.65 → L4 3.64 → A100 1.21시간), 이어 하기 3번 모두 배치 해시 같음. Stage 1 끝 검증 BA 0.5815(H3m 끝 0.5630), 마지막 3점은 평평. R1·R2 안 걸림.
+- 단독 OOF BA **0.6227**(H3m 시드 42 0.6164, +0.0063 [−0.0079, +0.0200]). T9 fp16 1순위 일치 0.9915.
+- **E1 교체 SK Δ +0.0015 [−0.0096, +0.0133] P 0.596 → 묶음 후보.** 같은 명령 H3m 교체는 +0.0052, 짝 차이 H9 − H3m −0.0037 [−0.0148, +0.0078].
+- 판독기 앙상블: 4B + H3m2 + H9 + clean3 X nested +0.0104. 결과 뒤 짝 비교로는 4B + H3m2 + X(+0.0145)보다 −0.0041 [−0.0141, +0.0063], X 없이도 +0.0011.
+- 판정 제안: 묶음 후보, 실질 이득 없음. 판정은 S1.
+
+### 배운 것
+
+- 2 epoch은 Stage 1 검증 BA를 올리지만(+0.019), Stage 2 뒤 단독 BA는 시드 흔들림 크기(+0.006)만 남고 블렌드(SK)에서는 사라집니다. 같은 8B L18A의 학습량을 늘리는 쪽보다 다른 신호가 필요합니다.
+- A100에서 1 epoch(28,869스텝)은 약 2.4시간(0.30초/스텝)이고, L4는 checkpointing을 켜야 해서 5.2배 느립니다. A100을 먼저 잡고 한 VM에서 이어 붙이는 규칙(H9 → H11)이 시간을 아낍니다.
+- 남의 smoke 산출물(토크나이저 사본)을 다른 세션이 읽고 있을 수 있습니다. 지우기 전에 `grep -r <경로> analysis_*`로 확인합니다.
+
+파일: 설계 [design.md](analysis_v15/H9_8b_2ep_bf16/design.md), 결과 [result.md](analysis_v15/H9_8b_2ep_bf16/result.md), 코드 `make_h9_run.py`·`smoke_cpu.py`·`colab/`·`run_eval.sh`, 로그 `analysis_v15/H9_8b_2ep_bf16/logs/run_eval.log`·`pair_vs_e1.log`.
+- 삭제함: `out/v15/H9/ntl_lora_v15h9_stage1_ckpt.pt`(95M), `out/v15/H9/smoke/work`·`smoke/run`(218M), `out/v15/H9/work`(300K), `out/v15/H9/.tmp`. `smoke/tok8b`는 다른 smoke가 읽어 남김.
