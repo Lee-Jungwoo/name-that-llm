@@ -1,0 +1,219 @@
+===== expq v16_h3_smoke_cpu 시작 2026-12-06 19:29:38 =====
+### 2026-12-06 19:29:38 V16H3 CPU smoke 시작 (77748ad)
+out/v16/H3/smoke/run/train_v16h3_run.py | md5 79a484165b97fb94754a4b8bf5b40501 | H9 사본 md5 1822e114db1ecfffc1281555787a752b | 'V16H3' 줄 42개
+a5b905e57baf7d6596deee2fa08a9265  analysis_v15/H3_qwen8b_l24/train_h3.py
+4c8bd25b62001e6d6fe65b2f44cc0d56  analysis_v15/H9_8b_2ep_bf16/make_h9_run.py
+56da42a790c21e963c353a4bb9e13da1  analysis_v16/H3_8b_l24_pub/make_v16h3_run.py
+79a484165b97fb94754a4b8bf5b40501  out/v16/H3/smoke/run/train_v16h3_run.py
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 37.11it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 4181.18it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H3/smoke/work/tiny_qwen3_36
+Key                                              | Status     |  | 
+-------------------------------------------------+------------+--+-
+layers.{24...35}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{24...35}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{24...35}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{24...35}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{24...35}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{24...35}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{24...35}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{24...35}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{24...35}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+layers.{24...35}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{24...35}.mlp.up_proj.weight              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+작은 모델: 남긴 층 24 / LoRA 96 / 학습 파라미터 91,154 / 남는 키 132
+--- A_first_stop9: 종료 코드 3, 3.7분, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H3/smoke/work/A_first_stop9.log
+    T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540, 540, 540,
+    LoRA 층 96개 (종류별 {'q_proj': 24, 'k_proj': 24, 'v_proj': 24, 'o_proj': 24}), 학습 파라미터 91,154개, 깊이 [2, 4, 6, 8, 12, 16, 20, 24] | 몸통 Qwen3Model | layer_types 24개 ['full_attention']
+    T2 백본 config: 몸통 Qwen3Model / layer_types 24개 / model_type qwen3 / hidden 32 / 원래 층 36 / 남긴 층 24 / Linear4bit 0 / LoRA 층 96 / 학습 파라미터 91,154 / 누락 키 0 / 남는 키 132 (예 ['layers.24.input_layernorm.weight', 'layers.24.mlp.down_proj.weight']) | 어텐션 sdpa | 임베딩 torch.f
+    T5 train 2,699행: 사본당 383토큰 넘어 잘린 지문 0개 | 첫 토큰 151643 True | 풀링 마스크에 접두·패딩 없음, 두 번째 사본만 True | 지문 안 151643 0개 (0행, 기록만) -> True
+    V16H3 설정 {'stage1_epochs': 1, 'points': 8, 'quant': False, 'cap': None, 'lr1': 0.0001, 'lr2': 5e-05, 'head': 5, 'seeds': [42], 'folds': [0, 1, 2, 3, 4], 'pool': 'full', 'tag': 'v16h3', 'keep': 24, 'echo': True, 'frac': 1.0, 'test': 'folds', 'ep2': 2, 'depths':
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10
+    T5 Stage 1 데이터 160행: 잘린 지문 0개 (기록만) | 첫 토큰 151643 True | 지문 안 151643 0개 (기록만)
+    [probe] Stage 1 데이터 160행, 최대 696토큰(BOS 포함). 후보 ['P3', 'P5']
+    [probe] 고른 설정: P5 (가장 빠른 1.000 s/스텝의 5% 안 후보 ['P3', 'P5'] 중 P5 → P3 순서상 처음) | 마이크로 배치 8 x 누적 1, checkpointing False | 1.030 s/스텝 x 20스텝 = 예상 Stage 1 0.01시간 (stage1_frac 1.0이면 0.01시간) + Stage 2 5번 x 540스텝 0.77시간 + 예측 16,754행 0.20시간 (23.3행/초, 학습 속도 x 3 (추정)) = 전
+    [stage1] H9 epoch 1 배치 순서 해시 b054f0a43adf
+    [stage1] T6 autocast None | GradScaler False | gradient checkpointing False | 첫 갱신 LoRA B grad norm 2.638e+01 (> 0; attention 2.638e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    [stage1] V16H3 lr 갱신 1/20: 몸통 5.0000e-05 / 머리 2.5000e-04 (lr 0.0001, warmup 2스텝 = 10.0%)
+    [stage1] V16H3 lr 갱신 2/20: 몸통 9.9384e-05 / 머리 4.9692e-04 (lr 0.0001, warmup 2스텝 = 10.0%)
+    H9 시간 예상 | cpu | Stage 1 0.947초/스텝 (이 실행 0->2) | 남은 Stage 1 18스텝 0.00h + Stage 2 0.96h + 곡선·T9 0.25h = 1.21h | 이 VM 남은 infh | 새 VM 0개(VM마다 준비 0.3h) | 앞 VM 합 0.00h + 이 VM 0.04h | GPU 합 예상 1.25h (예산 8.0h 안)
+    [stage1] V16H3 lr 갱신 3/20: 몸통 9.7553e-05 / 머리 4.8776e-04 (lr 0.0001, warmup 2스텝 = 10.0%)
+    [stage1-val] 3/20 (15%) | fold 0 검증 손실 2.0000 | BA 0.0407 | 0.5분 걸림 | 2.6분
+    V16H3 곡선 점 1/8 (3/20) | 검증 손실 2.0000 BA 0.0407 (참고 H3m 같은 지점 손실 2.0426 BA 0.2833, 기록만) | 손실 기록 [2.0] -> 계속 | 2.6분
+    [stage1-val] 5/20 (25%) | fold 0 검증 손실 1.9000 | BA 0.0426 | 0.5분 걸림 | 3.1분
+    V16H3 곡선 점 2/8 (5/20) | 검증 손실 1.9000 BA 0.0426 (참고 H3m 같은 지점 손실 1.5186 BA 0.4537, 기록만) | 손실 기록 [2.0, 1.9] -> 계속 | 3.1분
+    [stage1-val] 8/20 (40%) | fold 0 검증 손실 1.8000 | BA 0.0481 | 0.4분 걸림 | 3.7분
+    V16H3 곡선 점 3/8 (8/20) | 검증 손실 1.8000 BA 0.0481 (참고 H3m 같은 지점 손실 1.5505 BA 0.4444, 기록만) | 손실 기록 [2.0, 1.9, 1.8] -> 계속 | 3.7분
+    [stage1] 시간 예산 도달, 9/20 스텝에서 중단
+    [stage1] 체크포인트 저장: 9/20 스텝 | 1.6분
+    == V16H3 STOP == Stage 1 체크포인트 저장 뒤 멈춤 (9/20스텝). 다음 VM에서 이어 합니다. | 3.7분
+PASS A V16H3 설정 줄 True (24층·깊이 8개·lr 1e-4·warmup 0.1·1 epoch·8점·P3/P5·예산 8h) 
+PASS A T2 Linear4bit 0, LoRA 96, 학습 파라미터 = 작은 모델 식 
+PASS A LoRA 층 96개, 깊이 8개 
+PASS A T3 230,950행 
+PASS A 탐침 후보 P3·P5만, 5% 안 동률 → P5 
+PASS A epoch 1 배치 해시 줄 
+PASS A lr 일정: 갱신 1 = 1e-4 x (1/2) = 5e-5, 머리 x5, 갱신 2 = 1e-4 x cos 일정 (warmup 2 = 10%) (('5.0000e-05', '2.5000e-04'), '9.9384e-05', '9.9384e-05')
+PASS A 스텝 9에서 STOP(종료 코드 3), 체크포인트 스텝 9·배치 해시·n_steps 20 (9, 20, 'b054f0a43adf')
+PASS A 곡선 점 = 스텝 3·5·8, 점마다 '계속' [3, 5, 8]
+--- B_resume_finish: 종료 코드 0, 15.9분, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H3/smoke/work/B_resume_finish.log
+    T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540, 540, 540,
+    LoRA 층 96개 (종류별 {'q_proj': 24, 'k_proj': 24, 'v_proj': 24, 'o_proj': 24}), 학습 파라미터 91,154개, 깊이 [2, 4, 6, 8, 12, 16, 20, 24] | 몸통 Qwen3Model | layer_types 24개 ['full_attention']
+    T2 백본 config: 몸통 Qwen3Model / layer_types 24개 / model_type qwen3 / hidden 32 / 원래 층 36 / 남긴 층 24 / Linear4bit 0 / LoRA 층 96 / 학습 파라미터 91,154 / 누락 키 0 / 남는 키 132 (예 ['layers.24.input_layernorm.weight', 'layers.24.mlp.down_proj.weight']) | 어텐션 sdpa | 임베딩 torch.f
+    T5 train 2,699행: 사본당 383토큰 넘어 잘린 지문 0개 | 첫 토큰 151643 True | 풀링 마스크에 접두·패딩 없음, 두 번째 사본만 True | 지문 안 151643 0개 (0행, 기록만) -> True
+    V16H3 설정 {'stage1_epochs': 1, 'points': 8, 'quant': False, 'cap': None, 'lr1': 0.0001, 'lr2': 5e-05, 'head': 5, 'seeds': [42], 'folds': [0, 1, 2, 3, 4], 'pool': 'full', 'tag': 'v16h3', 'keep': 24, 'echo': True, 'frac': 1.0, 'test': 'folds', 'ep2': 2, 'depths':
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10
+    T5 Stage 1 데이터 160행: 잘린 지문 0개 (기록만) | 첫 토큰 151643 True | 지문 안 151643 0개 (기록만)
+    [stage1] 체크포인트에서 이어 하기: 9/20 스텝 (epoch 0, 마이크로 배치 9부터), loss 2.970 | 이어 한 시각 2026-12-06 19:33:56
+    [stage1] H9 epoch 1 배치 순서 해시 b054f0a43adf (체크포인트 b054f0a43adf)
+    [stage1] T6 autocast None | GradScaler False | gradient checkpointing False | 첫 갱신 LoRA B grad norm 1.467e+01 (> 0; attention 1.467e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    [stage1-val] 10/20 (50%) | fold 0 검증 손실 1.8500 | BA 0.0500 | 0.4분 걸림 | 0.9분
+    V16H3 곡선 점 4/8 (10/20) | 검증 손실 1.8500 BA 0.0500 (참고 H3m 같은 지점 손실 1.3625 BA 0.4741, 기록만) | 손실 기록 [2.0, 1.9, 1.8, 1.85] -> 계속 | 0.9분
+    [stage1] V16H3 lr 갱신 11/20: 몸통 5.0000e-05 / 머리 2.5000e-04 (lr 0.0001, warmup 2스텝 = 10.0%)
+    H9 시간 예상 | cpu | Stage 1 3.323초/스텝 (이 실행 9->11) | 남은 Stage 1 9스텝 0.01h + Stage 2 2.74h + 곡선·T9 0.25h = 3.00h | 이 VM 남은 infh | 새 VM 0개(VM마다 준비 0.3h) | 앞 VM 합 0.00h + 이 VM 0.02h | GPU 합 예상 3.02h (예산 8.0h 안)
+    [stage1-val] 13/20 (65%) | fold 0 검증 손실 1.7000 | BA 0.0556 | 0.4분 걸림 | 1.4분
+    V16H3 곡선 점 5/8 (13/20) | 검증 손실 1.7000 BA 0.0556 (참고 H3m 같은 지점 손실 1.3381 BA 0.4815, 기록만) | 손실 기록 [2.0, 1.9, 1.8, 1.85, 1.7] -> 계속 | 1.4분
+    [stage1-val] 15/20 (75%) | fold 0 검증 손실 1.6000 | BA 0.0574 | 0.4분 걸림 | 1.9분
+    V16H3 곡선 점 6/8 (15/20) | 검증 손실 1.6000 BA 0.0574 (참고 H3m 같은 지점 손실 1.2325 BA 0.5333, 기록만) | 손실 기록 [2.0, 1.9, 1.8, 1.85, 1.7, 1.6] -> 계속 | 1.9분
+    [stage1-val] 18/20 (90%) | fold 0 검증 손실 1.5000 | BA 0.0593 | 0.4분 걸림 | 2.4분
+    V16H3 곡선 점 7/8 (18/20) | 검증 손실 1.5000 BA 0.0593 (참고 H3m 같은 지점 손실 1.1847 BA 0.5426, 기록만) | 손실 기록 [2.0, 1.9, 1.8, 1.85, 1.7, 1.6, 1.5] -> 계속 | 2.4분
+    [stage1] V16H3 lr 갱신 20/20: 몸통 6.1558e-07 / 머리 3.0779e-06 (lr 0.0001, warmup 2스텝 = 10.0%)
+    [stage1-val] 20/20 (100%) | fold 0 검증 손실 1.4000 | BA 0.0593 | 0.4분 걸림 | 2.9분
+    V16H3 곡선 점 8/8 (20/20) | 검증 손실 1.4000 BA 0.0593 (참고 H3m 같은 지점 손실 1.1614 BA 0.5630, 기록만) | 손실 기록 [2.0, 1.9, 1.8, 1.85, 1.7, 1.6, 1.5, 1.4] -> 계속 | 2.9분
+    [stage1] 완료: 20스텝, 비정상 손실로 건너뜀 0회, 4.1분
+    T4 Stage 1 스텝 20/20 (식 ⌈⌈160/8⌉/1⌉ = 20, ⌈160/8⌉ = 20) | warmup 2 | 비정상 손실로 건너뜀 0/20 (0.0000%, 기준 < 1%) | 예산 미완료 없음 | GPU 최대 NoneGiB -> True
+    H9 Stage 2가 쓸 Stage 1 가중치: end (1 epoch 끝까지 학습(곡선 기록만, 발산 멈춤 없음)) | v16h3_stage1_choice.json
+    H9 seed 42 fold 0 시작: 남은 inf분 >= 필요 30.0분 | 2.9분
+    T4 stage2-fold0-s42: 행 160 | 스텝 40/40 (식 40) | warmup 2 | 건너뜀 0 | 1.34분, 1.349초/스텝 | GPU 최대 NoneGiB -> True
+    stage2-fold0-s42: fold 0 단독 BA 0.0574 (epoch 2) | 예측 0.45분 | 조각 ntl_lora_v16h3_oof_fold0_s42.npz | 4.7분
+    H9 seed 42 fold 1 시작: 남은 inf분 >= 필요 30.0분 | 4.7분
+    T4 stage2-fold1-s42: 행 160 | 스텝 40/40 (식 40) | warmup 2 | 건너뜀 0 | 1.37분, 1.3565초/스텝 | GPU 최대 NoneGiB -> True
+    stage2-fold1-s42: fold 1 단독 BA 0.0519 (epoch 2) | 예측 0.46분 | 조각 ntl_lora_v16h3_oof_fold1_s42.npz | 6.5분
+    H9 seed 42 fold 2 시작: 남은 inf분 >= 필요 30.0분 | 6.5분
+    T4 stage2-fold2-s42: 행 160 | 스텝 40/40 (식 40) | warmup 2 | 건너뜀 0 | 1.4분, 1.3697초/스텝 | GPU 최대 NoneGiB -> True
+    stage2-fold2-s42: fold 2 단독 BA 0.0519 (epoch 2) | 예측 0.48분 | 조각 ntl_lora_v16h3_oof_fold2_s42.npz | 8.4분
+    H9 seed 42 fold 3 시작: 남은 inf분 >= 필요 30.0분 | 8.4분
+    T4 stage2-fold3-s42: 행 160 | 스텝 40/40 (식 40) | warmup 2 | 건너뜀 0 | 1.38분, 1.3976초/스텝 | GPU 최대 NoneGiB -> True
+    stage2-fold3-s42: fold 3 단독 BA 0.0630 (epoch 2) | 예측 0.45분 | 조각 ntl_lora_v16h3_oof_fold3_s42.npz | 10.2분
+    H9 seed 42 fold 4 시작: 남은 inf분 >= 필요 30.0분 | 10.2분
+    T4 stage2-fold4-s42: 행 160 | 스텝 40/40 (식 40) | warmup 2 | 건너뜀 0 | 1.35분, 1.2993초/스텝 | GPU 최대 NoneGiB -> True
+    stage2-fold4-s42: fold 4 단독 BA 0.0537 (epoch 2) | 예측 0.49분 | 조각 ntl_lora_v16h3_oof_fold4_s42.npz | 12.1분
+    T8 로짓 NaN/inf 개수 {'oof': 0, 'test': 0} | 예측 중 0으로 바꾼 행 {'epoch_stage2-fold0-s42': 0, 'L42_fold0': 0, 'test42_fold0': 0, 'epoch_stage2-fold1-s42': 0, 'L42_fold1': 0, 'test42_fold1': 0, 'epoch_stage2-fold2-s42': 0, 'L42_fold2': 0, 'test42_fold2': 0, 'epoch_stage
+    합친 OOF BA 0.0556 | fold별 0.0574 0.0519 0.0519 0.0630 0.0537 | 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H3/smoke/work/wA/ntl_lora_v16h3_oof.npz md5 dd05fe92de724bd28c316a943580d558
+    T9 fold 0: 1순위 일치 1.0000 | 로짓 최대 차 0.0017 | BA bf16 0.0238 / fp16 0.0238 | NaN/inf 행 0
+    T9 fold 1: 1순위 일치 1.0000 | 로짓 최대 차 0.0013 | BA bf16 0.0238 / fp16 0.0238 | NaN/inf 행 0
+    T9 fold 2: 1순위 일치 1.0000 | 로짓 최대 차 0.0012 | BA bf16 0.0694 / fp16 0.0694 | NaN/inf 행 0
+    T9 fold 3: 1순위 일치 1.0000 | 로짓 최대 차 0.0011 | BA bf16 0.0357 / fp16 0.0357 | NaN/inf 행 0
+    T9 fold 4: 1순위 일치 1.0000 | 로짓 최대 차 0.0011 | BA bf16 0.0312 / fp16 0.0312 | NaN/inf 행 0
+    T9 fp16 일치 (Kaggle T4 fp16 추론 대리, 기록만) | 몸통 고정 가중치 265개 fp16 | 전체 1순위 일치 1.0000 (120행) | BA bf16 0.0436 / fp16 0.0436 | 98% 이상 | 3.7분
+    == V16H3 TRAIN DONE == | 15.8분
+PASS B 체크포인트에서 이어 하기 9/20, 배치 해시 같음 
+PASS B 곡선 점 4(한 번 오름)·5~8 모두 '계속', 곡선 8점 = 3,5,8,10,13,15,18,20 [3, 5, 8, 10, 13, 15, 18, 20]
+PASS B H3m 참고 값 줄(점 4 = 1.3625 / 0.4741) 
+PASS B T4 Stage 1 20/20 
+PASS B choice end, epoch 1 가중치 파일 없음 {'use': 'end', 'why': '1 epoch 끝까지 학습(곡선 기록만, 발산 멈춤 없음)', 'step': 20, 'val_loss': None, 'val_ba': None, 'time': '2026-12-06 19:36:25'}
+PASS B Stage 2 fold 0~4 학습, 끝 표시 
+PASS B warmup: Stage 1 2 = int(20 x 0.10), Stage 2 = max(1, ⌊n/20⌋), 1 epoch, lr 기록 (2, 2, 40)
+PASS B 발산 점검 기록 8점 모두 ok 
+PASS B OOF 키·모양·ids·fold·y·labels = H3m oof.npz 
+PASS B T9 fp16 경로(CPU 강제): fold 줄 5개 + 전체 줄, npz(fold마다 24행) 1.0
+--- D1_diverge: 종료 코드 6, 1.4분, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H3/smoke/work/D1_diverge.log
+    T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540, 540, 540,
+    LoRA 층 96개 (종류별 {'q_proj': 24, 'k_proj': 24, 'v_proj': 24, 'o_proj': 24}), 학습 파라미터 91,154개, 깊이 [2, 4, 6, 8, 12, 16, 20, 24] | 몸통 Qwen3Model | layer_types 24개 ['full_attention']
+    T2 백본 config: 몸통 Qwen3Model / layer_types 24개 / model_type qwen3 / hidden 32 / 원래 층 36 / 남긴 층 24 / Linear4bit 0 / LoRA 층 96 / 학습 파라미터 91,154 / 누락 키 0 / 남는 키 132 (예 ['layers.24.input_layernorm.weight', 'layers.24.mlp.down_proj.weight']) | 어텐션 sdpa | 임베딩 torch.f
+    T5 train 2,699행: 사본당 383토큰 넘어 잘린 지문 0개 | 첫 토큰 151643 True | 풀링 마스크에 접두·패딩 없음, 두 번째 사본만 True | 지문 안 151643 0개 (0행, 기록만) -> True
+    V16H3 설정 {'stage1_epochs': 1, 'points': 8, 'quant': False, 'cap': None, 'lr1': 0.0001, 'lr2': 5e-05, 'head': 5, 'seeds': [42], 'folds': [0, 1, 2, 3, 4], 'pool': 'full', 'tag': 'v16h3', 'keep': 24, 'echo': True, 'frac': 1.0, 'test': 'folds', 'ep2': 2, 'depths':
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10
+    T5 Stage 1 데이터 160행: 잘린 지문 0개 (기록만) | 첫 토큰 151643 True | 지문 안 151643 0개 (기록만)
+    [stage1] 체크포인트에서 이어 하기: 9/20 스텝 (epoch 0, 마이크로 배치 9부터), loss 2.970 | 이어 한 시각 2026-12-06 19:49:47
+    [stage1] H9 epoch 1 배치 순서 해시 b054f0a43adf (체크포인트 b054f0a43adf)
+    [stage1] T6 autocast None | GradScaler False | gradient checkpointing False | 첫 갱신 LoRA B grad norm 1.467e+01 (> 0; attention 1.467e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    [stage1-val] 10/20 (50%) | fold 0 검증 손실 1.8500 | BA 0.0500 | 0.4분 걸림 | 0.9분
+    V16H3 곡선 점 4/8 (10/20) | 검증 손실 1.8500 BA 0.0500 (참고 H3m 같은 지점 손실 1.3625 BA 0.4741, 기록만) | 손실 기록 [2.0, 1.9, 1.8, 1.85] -> 계속 | 0.9분
+    [stage1] V16H3 lr 갱신 11/20: 몸통 5.0000e-05 / 머리 2.5000e-04 (lr 0.0001, warmup 2스텝 = 10.0%)
+    H9 시간 예상 | cpu | Stage 1 3.197초/스텝 (이 실행 9->11) | 남은 Stage 1 9스텝 0.01h + Stage 2 2.65h + 곡선·T9 0.25h = 2.91h | 이 VM 남은 infh | 새 VM 0개(VM마다 준비 0.3h) | 앞 VM 합 0.00h + 이 VM 0.02h | GPU 합 예상 2.92h (예산 8.0h 안)
+    [stage1-val] 13/20 (65%) | fold 0 검증 손실 1.9000 | BA 0.0556 | 0.4분 걸림 | 1.4분
+    V16H3 곡선 점 5/8 (13/20) | 검증 손실 1.9000 BA 0.0556 (참고 H3m 같은 지점 손실 1.3381 BA 0.4815, 기록만) | 손실 기록 [2.0, 1.9, 1.8, 1.85, 1.9] -> 발산: 검증 손실 두 점 연속 오름 1.8000 -> 1.8500 -> 1.9000 | 1.4분
+    == V16H3 DIVERGE STOP == 곡선 점 5: 검증 손실 두 점 연속 오름 1.8000 -> 1.8500 -> 1.9000. 이어 하지 않습니다(design.md 3장). | 1.4분
+PASS D1 점 5에서 발산 멈춤(두 점 연속 오름), 종료 코드 6, 이어 하기 표시 없음 
+--- D2_diverge: 종료 코드 6, 1.0분, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H3/smoke/work/D2_diverge.log
+    T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540, 540, 540,
+    LoRA 층 96개 (종류별 {'q_proj': 24, 'k_proj': 24, 'v_proj': 24, 'o_proj': 24}), 학습 파라미터 91,154개, 깊이 [2, 4, 6, 8, 12, 16, 20, 24] | 몸통 Qwen3Model | layer_types 24개 ['full_attention']
+    T2 백본 config: 몸통 Qwen3Model / layer_types 24개 / model_type qwen3 / hidden 32 / 원래 층 36 / 남긴 층 24 / Linear4bit 0 / LoRA 층 96 / 학습 파라미터 91,154 / 누락 키 0 / 남는 키 132 (예 ['layers.24.input_layernorm.weight', 'layers.24.mlp.down_proj.weight']) | 어텐션 sdpa | 임베딩 torch.f
+    T5 train 2,699행: 사본당 383토큰 넘어 잘린 지문 0개 | 첫 토큰 151643 True | 풀링 마스크에 접두·패딩 없음, 두 번째 사본만 True | 지문 안 151643 0개 (0행, 기록만) -> True
+    V16H3 설정 {'stage1_epochs': 1, 'points': 8, 'quant': False, 'cap': None, 'lr1': 0.0001, 'lr2': 5e-05, 'head': 5, 'seeds': [42], 'folds': [0, 1, 2, 3, 4], 'pool': 'full', 'tag': 'v16h3', 'keep': 24, 'echo': True, 'frac': 1.0, 'test': 'folds', 'ep2': 2, 'depths':
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10
+    T5 Stage 1 데이터 160행: 잘린 지문 0개 (기록만) | 첫 토큰 151643 True | 지문 안 151643 0개 (기록만)
+    [stage1] 체크포인트에서 이어 하기: 9/20 스텝 (epoch 0, 마이크로 배치 9부터), loss 2.970 | 이어 한 시각 2026-12-06 19:51:13
+    [stage1] H9 epoch 1 배치 순서 해시 b054f0a43adf (체크포인트 b054f0a43adf)
+    [stage1] T6 autocast None | GradScaler False | gradient checkpointing False | 첫 갱신 LoRA B grad norm 1.467e+01 (> 0; attention 1.467e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    [stage1-val] 10/20 (50%) | fold 0 검증 손실 1.9500 | BA 0.0500 | 0.4분 걸림 | 0.9분
+    V16H3 곡선 점 4/8 (10/20) | 검증 손실 1.9500 BA 0.0500 (참고 H3m 같은 지점 손실 1.3625 BA 0.4741, 기록만) | 손실 기록 [2.0, 1.9, 1.8, 1.95] -> 발산: 50% 점 검증 손실 1.9500 > 25% 점 1.9000 | 0.9분
+    == V16H3 DIVERGE STOP == 곡선 점 4: 50% 점 검증 손실 1.9500 > 25% 점 1.9000. 이어 하지 않습니다(design.md 3장). | 0.9분
+PASS D2 점 4에서 발산 멈춤(50% 점 검증 손실 1.9500 > 25% 점 1.9000), 종료 코드 6, 이어 하기 표시 없음 
+--- D3_diverge: 종료 코드 6, 1.0분, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H3/smoke/work/D3_diverge.log
+    T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540, 540, 540,
+    LoRA 층 96개 (종류별 {'q_proj': 24, 'k_proj': 24, 'v_proj': 24, 'o_proj': 24}), 학습 파라미터 91,154개, 깊이 [2, 4, 6, 8, 12, 16, 20, 24] | 몸통 Qwen3Model | layer_types 24개 ['full_attention']
+    T2 백본 config: 몸통 Qwen3Model / layer_types 24개 / model_type qwen3 / hidden 32 / 원래 층 36 / 남긴 층 24 / Linear4bit 0 / LoRA 층 96 / 학습 파라미터 91,154 / 누락 키 0 / 남는 키 132 (예 ['layers.24.input_layernorm.weight', 'layers.24.mlp.down_proj.weight']) | 어텐션 sdpa | 임베딩 torch.f
+    T5 train 2,699행: 사본당 383토큰 넘어 잘린 지문 0개 | 첫 토큰 151643 True | 풀링 마스크에 접두·패딩 없음, 두 번째 사본만 True | 지문 안 151643 0개 (0행, 기록만) -> True
+    V16H3 설정 {'stage1_epochs': 1, 'points': 8, 'quant': False, 'cap': None, 'lr1': 0.0001, 'lr2': 5e-05, 'head': 5, 'seeds': [42], 'folds': [0, 1, 2, 3, 4], 'pool': 'full', 'tag': 'v16h3', 'keep': 24, 'echo': True, 'frac': 1.0, 'test': 'folds', 'ep2': 2, 'depths':
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10
+    T5 Stage 1 데이터 160행: 잘린 지문 0개 (기록만) | 첫 토큰 151643 True | 지문 안 151643 0개 (기록만)
+    [stage1] 체크포인트에서 이어 하기: 9/20 스텝 (epoch 0, 마이크로 배치 9부터), loss 2.970 | 이어 한 시각 2026-12-06 19:52:10
+    [stage1] H9 epoch 1 배치 순서 해시 b054f0a43adf (체크포인트 b054f0a43adf)
+    [stage1] T6 autocast None | GradScaler False | gradient checkpointing False | 첫 갱신 LoRA B grad norm 1.467e+01 (> 0; attention 1.467e+01, MLP 없음) | 마이크로 배치 8 x 누적 1 | 어텐션 sdpa | 패딩 id 151643 -> True
+    [stage1-val] 10/20 (50%) | fold 0 검증 손실 nan | BA 0.0500 | 0.5분 걸림 | 0.9분
+    V16H3 곡선 점 4/8 (10/20) | 검증 손실 nan BA 0.0500 (참고 H3m 같은 지점 손실 1.3625 BA 0.4741, 기록만) | 손실 기록 [2.0, 1.9, 1.8, nan] -> 발산: 검증 손실 nan 또는 비정상 로짓 0행 (NaN·inf) | 0.9분
+    == V16H3 DIVERGE STOP == 곡선 점 4: 검증 손실 nan 또는 비정상 로짓 0행 (NaN·inf). 이어 하지 않습니다(design.md 3장). | 0.9분
+PASS D3 점 4에서 발산 멈춤(NaN·inf), 종료 코드 6, 이어 하기 표시 없음 
+### V16H3 SMOKE 통과 | 23.1분
+### V16H3 SMOKE 끝
+	Command being timed: "out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v16/H3_8b_l24_pub/smoke_cpu.py out/v16/H3/smoke/run/train_v16h3_run.py out/v16/H3/smoke/work out/v16/H3/smoke/tok8b"
+	User time (seconds): 1287.16
+	System time (seconds): 83.50
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:07.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2110616
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 53
+	Minor (reclaiming a frame) page faults: 42635498
+	Voluntary context switches: 18268
+	Involuntary context switches: 70592
+	Swaps: 0
+	File system inputs: 532912
+	File system outputs: 564528
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+	Command being timed: "bash -c bash analysis_v16/H3_8b_l24_pub/run_smoke.sh"
+	User time (seconds): 1287.34
+	System time (seconds): 83.57
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:07.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2110616
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 53
+	Minor (reclaiming a frame) page faults: 42648663
+	Voluntary context switches: 18299
+	Involuntary context switches: 71434
+	Swaps: 0
+	File system inputs: 533080
+	File system outputs: 564952
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

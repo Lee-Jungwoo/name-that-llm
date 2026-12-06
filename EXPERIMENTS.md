@@ -6831,3 +6831,19 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v16/H1_8b_l27_kaggle/design.md), 결과 [result.md](analysis_v16/H1_8b_l27_kaggle/result.md), 코드 `make_h1_train.py`·`train_h1.py`·`smoke_cpu.py`·`make_h1_kernel.py`, 로그 `analysis_v16/H1_8b_l27_kaggle/logs/`.
 - 삭제함: `out/v16/H1/kgen_test`.
+
+## 실험 16-H3. Qwen3-8B-Base 앞 24층 + 공개 설정 묶음(lr 1e-4·warmup 10%) bf16 풀 전체 1 epoch — 준비만, 문턱 미달로 안 띄움 (서버 CPU smoke만, GPU 0, 제출 없음)
+
+- 가설: 공개 상위 8B 판독기의 설정 묶음(앞 24층, 깊이 [2,4,6,8,12,16,20,24], lr 1e-4, warmup 10%)을 한 요소로 옮기면(R2) 같은 계열 판독기 하나를 더하는 몫(+0.0026) 이상을 얻는다. H9 대비 이 묶음과 1 epoch만 바꿈(데이터·배치 해시·Stage 2 같음).
+- 기대 +0.002 ~ +0.006(추정), `mde.py --f 0.08 --expect 0.004`: 최소 가릴 이득 +0.0135, 가릴 확률 0.18 → **오케스트레이터 답(12-04 결정): 띄우지 않음.**
+- CPU smoke(36층 작은 Qwen3에서 24층): 22개 점검 통과(24층 구조·LoRA 96·깊이 8개, lr 갱신 1 = 5e-5 = 1e-4 x 1/warmup 2, 이어 하기 배치 해시, 곡선 기록만, 발산 멈춤 세 가지, Stage 2·T9 경로), 23.1분.
+- 시간(추정): A100 약 5 ~ 6시간(VM 2개, 탐침이 P3을 고를 것). **L4는 Stage 1만 약 17시간이라 GPU 합 8시간 안에 안 됨** → 요청서는 A100만.
+- S4 요청서 `req/s4_request.md`는 커밋만, 보내지 않음.
+
+### 배운 것
+
+- 8B 앞 24층 bf16을 checkpointing 끄고(8x1) 돌리면 약 38GiB(18층 29.1GiB에서 셈, 추정)라 A100 40GB의 탐침 상한 34GiB를 넘습니다. 24층부터는 checkpointing 켬(P3)이 기본이고, 속도는 18층 P5의 약 1.6 ~ 1.9배 느립니다(추정).
+- 같은 배치 해시를 지키려면 탐침 후보를 마이크로 배치 8(P3·P5)로 묶어야 합니다. 4x2(P6)가 골라지면 배치 구성이 달라집니다.
+
+파일: 설계 [design.md](analysis_v16/H3_8b_l24_pub/design.md), 결과 [result.md](analysis_v16/H3_8b_l24_pub/result.md), 코드 `make_v16h3_run.py`·`smoke_cpu.py`·`run_eval.sh`·`colab/`, 로그 `analysis_v16/H3_8b_l24_pub/logs/`.
+- 삭제함: `out/v16/H3/smoke/work` 156M, `out/v16/H3/smoke/run` 112K.
