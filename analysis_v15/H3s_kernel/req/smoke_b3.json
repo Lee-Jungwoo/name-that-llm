@@ -1,0 +1,14 @@
+{
+  "title": "v15-H3s(b″) 제출 커널 CPU 점검 (실제 커널: 같은 가중 1/3 + clean3 X, 실제 H9 어댑터 키·cfg 대조 W4, 작은 가짜 Qwen3·DeBERTa, 스레드 둘, H9 대체 길·H9 스레드 실패 이어 돌리기·채점 재실행 길, 1코어, 약 30~70분)",
+  "requester_name": "v15-H3s",
+  "requester_dispatch": "ctx_206139ac78f0",
+  "kind": "cpu",
+  "job_id": "v15_h3s_smoke_b3",
+  "cmd": "bash analysis_v15/H3s_kernel/run_smoke.sh b3",
+  "log": "analysis_v15/H3s_kernel/logs/smoke_cpu_b3.log",
+  "done_marker": "### H3s(b3) CPU 점검 끝",
+  "fail_marker": "== SMOKE b3 실패 ==",
+  "est_mem_gb": 4,
+  "est_cores": 1,
+  "timeout_h": 2.0
+}

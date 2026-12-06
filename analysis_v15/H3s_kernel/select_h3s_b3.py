@@ -29,7 +29,7 @@ import ntl_eval as E  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--h9", required=True, help="H9 OOF 로짓 npz[:키]")
-ap.add_argument("--w", help="가중 4B/H3m2/H9 덮어쓰기, 예 0.2/0.5/0.3 (주면 E1 로그의 nested 대신 씀)")
+ap.add_argument("--w", help="가중 4B/H3m2/H9 덮어쓰기, 예 0.2/0.5/0.3 (주면 E1 로그의 nested 대신 씀). S1 msg_ad5f6b3e12bf: 같은 가중 1/3 고정")
 ap.add_argument("--e1-log", default="analysis_v15/E1_reader_ensemble/logs/e1_next_4B_H3m2_H9_x.log")
 ap.add_argument("--standin", action="store_true", help="틀 점검: 가짜 H9, E1 로그 대조 없음, 다른 파일 이름으로 저장")
 a = ap.parse_args()
@@ -66,6 +66,11 @@ if not a.standin:
 if a.w:
     W = tuple(float(v) for v in a.w.split("/"))
     pick["source"] = "--w"
+    if not a.standin:   # E1 로그의 같은 가중 줄(소수 둘째 자리로 찍힘)과 대조
+        hit = [s for w, s in line_sk.items() if np.allclose(w, W, atol=0.006)]
+        assert len(hit) == 1, f"E1 로그에 --w {a.w}와 같은 가중 줄이 {len(hit)}개"
+        pick["e1_sk_of_pick"] = hit[0]
+        print(f"--w {wkey(W)} 사용 (E1 로그의 같은 가중 줄 SK {hit[0]})")
 assert len(W) == 3 and abs(sum(W) - 1) < 1e-6, W
 pick["w"] = list(W)
 

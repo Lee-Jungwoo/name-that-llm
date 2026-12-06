@@ -1,0 +1,43 @@
+===== expq v15_h3s_pair_b3 시작 2026-12-06 18:12:11 =====
+### 2026-12-06 18:12:11 H3s b3 짝 차이 시작 (ba32888)
+b274f039b35b8b527e5076551a4aadb6  tools/eval/ntl_eval.py
+0d628b5419fea7b498a7fe268d83c254  analysis_v15/R6_8b_seed3/pair2.py
+2ca89c6c0307495e208251133595ed1a  analysis_v10/oof_v10.npz
+2cc4d44eb7eb6cb7dc39270141a82377  out/v15/H3/s1042/oof_mean2.npz
+4475e068c1a13ede65f566b83f7c58fd  out/v15/H9/ntl_lora_v15h9_oof.npz
+a5e2fd1e7c060f1b91122be6de866e53  out/v15/R12/s_avg3/xenc_scores_clean_avg3.parquet
+--- b3_eq3
+  게이트 + Sinkhorn(SK): 0.6446 (기대 0.6446) 맞음
+  [판독기 4B 0.33 / H3m2 0.33 / H9 0.33 + X 슬롯 c3]
+--- b2_ii
+  게이트 + Sinkhorn(SK): 0.6446 (기대 0.6446) 맞음
+  [판독기 4B 0.20 / H3m2 0.80 + X 슬롯 c3]
+--- 짝 차이 (b″) − (b′), (b″) − V11, (b′) − V11
+b3 - b2: +0.0026 [-0.0067, +0.0119] P 0.701 fold 4/5 fix 63/brk 56 | 다른 지문 176
+b3 - V11: +0.0171 [+0.0056, +0.0285] P 0.997 fold 4/5 fix 133/brk 87 | 다른 지문 319
+b2 - V11: +0.0145 [+0.0019, +0.0278] P 0.989 fold 3/5 fix 142/brk 103 | 다른 지문 369
+### R6 PAIR 끝
+### H3S PAIR B3 끝
+	Command being timed: "bash -c bash analysis_v15/H3s_kernel/run_pair_b3.sh"
+	User time (seconds): 11.46
+	System time (seconds): 1.79
+	Percent of CPU this job got: 83%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:15.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 475812
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 287382
+	Voluntary context switches: 69
+	Involuntary context switches: 2317
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 784
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,109 @@
+===== expq v15_h3s_upload_h9 시작 2026-12-06 17:57:37 =====
+### 2026-12-06 17:57:37 H3s H9 데이터셋 올리기 시작 (d5c4926) 원본 out/v15/H9
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+Command exited with non-zero status 1
+	Command being timed: "bash -c bash analysis_v15/H3s_kernel/upload_h9_ds.sh"
+	User time (seconds): 0.20
+	System time (seconds): 0.02
+	Percent of CPU this job got: 70%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 25604
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4460
+	Voluntary context switches: 17
+	Involuntary context switches: 117
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+===== expq v15_h3s_upload_h9-2 시작 2026-12-06 18:12:43 =====
+### 2026-12-06 18:12:43 H3s H9 데이터셋 올리기 시작 (ba32888) 원본 out/v15/H9
+H9 fold 0: 키 160개, 파라미터 8,241,170, dtype ['torch.float32'], seed 42 fold 0 -> True
+H9 fold 1: 키 160개, 파라미터 8,241,170, dtype ['torch.float32'], seed 42 fold 1 -> True
+H9 fold 2: 키 160개, 파라미터 8,241,170, dtype ['torch.float32'], seed 42 fold 2 -> True
+H9 fold 3: 키 160개, 파라미터 8,241,170, dtype ['torch.float32'], seed 42 fold 3 -> True
+H9 fold 4: 키 160개, 파라미터 8,241,170, dtype ['torch.float32'], seed 42 fold 4 -> True
+H9 OOF 키 ['oof', 'test', 'y', 'fold', 'ids', 'test_ids', 'labels'] 모양 (2699, 18)
+H9 점검 통과
+isPrivate true: blkbeansoymilk/ntl-v15-h9-weights
+total 161616
+drwxrwxr-x 2 ubuntu ubuntu     4096 12월  6 18:12 .
+drwxrwxr-x 6 ubuntu ubuntu     4096 12월  6 18:12 ..
+-rw-rw-r-- 1 ubuntu ubuntu      133 12월  6 18:12 dataset-metadata.json
+-rw-rw-r-- 2 ubuntu ubuntu 33021125 12월  6 17:36 ntl_lora_v15h9_fold0_s42.pt
+-rw-rw-r-- 2 ubuntu ubuntu 33021125 12월  6 17:39 ntl_lora_v15h9_fold1_s42.pt
+-rw-rw-r-- 2 ubuntu ubuntu 33021125 12월  6 17:42 ntl_lora_v15h9_fold2_s42.pt
+-rw-rw-r-- 2 ubuntu ubuntu 33021125 12월  6 17:45 ntl_lora_v15h9_fold3_s42.pt
+-rw-rw-r-- 2 ubuntu ubuntu 33021125 12월  6 17:48 ntl_lora_v15h9_fold4_s42.pt
+-rw-rw-r-- 2 ubuntu ubuntu   370712 12월  6 17:50 ntl_lora_v15h9_oof.npz
+7f47df6b2c6cb3009bb5acc07819a4f3  ntl_lora_v15h9_fold0_s42.pt
+897ece20bdc7022d65506e23ace52864  ntl_lora_v15h9_fold1_s42.pt
+01615cfbae12c5ff1172ea9464e4c94b  ntl_lora_v15h9_fold2_s42.pt
+5cf1ca61a2478485e5d7a6708d3a75b8  ntl_lora_v15h9_fold3_s42.pt
+908089c46af6bb7df988991edb86605b  ntl_lora_v15h9_fold4_s42.pt
+4475e068c1a13ede65f566b83f7c58fd  ntl_lora_v15h9_oof.npz
+158M	out/v15/H3s/h9ds
+Starting upload for file ntl_lora_v15h9_oof.npz
+  0%|          | 0.00/362k [00:00<?, ?B/s]  4%|▍         | 16.0k/362k [00:00<00:02, 137kB/s] 80%|███████▉  | 288k/362k [00:00<00:00, 1.56MB/s]100%|██████████| 362k/362k [00:01<00:00, 302kB/s] 
+Upload successful: ntl_lora_v15h9_oof.npz (362KB)
+Starting upload for file ntl_lora_v15h9_fold3_s42.pt
+  0%|          | 0.00/31.5M [00:00<?, ?B/s]  0%|          | 16.0k/31.5M [00:00<04:14, 130kB/s]  1%|          | 288k/31.5M [00:00<00:23, 1.42MB/s]  5%|▌         | 1.62M/31.5M [00:00<00:12, 2.54MB/s]  7%|▋         | 2.23M/31.5M [00:00<00:11, 2.58MB/s]  9%|▉         | 2.86M/31.5M [00:01<00:09, 3.18MB/s] 11%|█         | 3.41M/31.5M [00:01<00:08, 3.58MB/s] 13%|█▎        | 4.02M/31.5M [00:01<00:07, 4.05MB/s] 15%|█▍        | 4.62M/31.5M [00:01<00:06, 4.44MB/s] 17%|█▋        | 5.31M/31.5M [00:01<00:05, 4.93MB/s] 19%|█▉        | 5.92M/31.5M [00:01<00:05, 5.11MB/s] 21%|██        | 6.59M/31.5M [00:01<00:04, 5.41MB/s] 23%|██▎       | 7.27M/31.5M [00:01<00:04, 5.61MB/s] 25%|██▌       | 7.94M/31.5M [00:02<00:04, 5.78MB/s] 27%|██▋       | 8.62M/31.5M [00:02<00:04, 5.94MB/s] 30%|██▉       | 9.30M/31.5M [00:02<00:03, 6.02MB/s] 32%|███▏      | 9.97M/31.5M [00:02<00:03, 6.06MB/s] 34%|███▍      | 10.7M/31.5M [00:02<00:03, 6.25MB/s] 36%|███▋      | 11.4M/31.5M [00:02<00:03, 6.39MB/s] 38%|███▊      | 12.1M/31.5M [00:02<00:03, 6.32MB/s] 41%|████      | 12.8M/31.5M [00:02<00:03, 6.45MB/s] 43%|████▎     | 13.6M/31.5M [00:02<00:02, 6.57MB/s] 45%|████▌     | 14.3M/31.5M [00:03<00:02, 6.61MB/s] 48%|████▊     | 15.1M/31.5M [00:03<00:02, 6.65MB/s] 52%|█████▏    | 16.3M/31.5M [00:03<00:02, 6.80MB/s] 56%|█████▌    | 17.6M/31.5M [00:03<00:02, 6.80MB/s] 58%|█████▊    | 18.4M/31.5M [00:03<00:01, 6.92MB/s] 62%|██████▏   | 19.6M/31.5M [00:03<00:01, 6.88MB/s] 66%|██████▌   | 20.8M/31.5M [00:03<00:01, 7.15MB/s] 68%|██████▊   | 21.5M/31.5M [00:04<00:01, 6.98MB/s] 72%|███████▏  | 22.7M/31.5M [00:04<00:01, 6.97MB/s] 76%|███████▋  | 24.0M/31.5M [00:04<00:01, 7.03MB/s] 80%|████████  | 25.3M/31.5M [00:04<00:00, 7.03MB/s] 84%|████████▍ | 26.6M/31.5M [00:04<00:00, 7.06MB/s] 89%|████████▊ | 27.9M/31.5M [00:05<00:00, 7.15MB/s] 93%|█████████▎| 29.2M/31.5M [00:05<00:00, 7.11MB/s] 97%|█████████▋| 30.6M/31.5M [00:05<00:00, 7.20MB/s]100%|█████████▉| 31.4M/31.5M [00:05<00:00, 7.21MB/s]100%|██████████| 31.5M/31.5M [00:06<00:00, 5.21MB/s]
+Upload successful: ntl_lora_v15h9_fold3_s42.pt (31MB)
+Starting upload for file ntl_lora_v15h9_fold0_s42.pt
+  0%|          | 0.00/31.5M [00:00<?, ?B/s]  0%|          | 160k/31.5M [00:00<00:31, 1.05MB/s]  5%|▌         | 1.64M/31.5M [00:00<00:11, 2.68MB/s]  7%|▋         | 2.27M/31.5M [00:00<00:09, 3.16MB/s] 18%|█▊        | 5.81M/31.5M [00:00<00:02, 9.54MB/s] 23%|██▎       | 7.30M/31.5M [00:01<00:02, 9.58MB/s] 31%|███       | 9.62M/31.5M [00:01<00:01, 12.3MB/s] 56%|█████▌    | 17.7M/31.5M [00:01<00:00, 27.0MB/s] 71%|███████   | 22.3M/31.5M [00:01<00:00, 31.4MB/s] 86%|████████▋ | 27.2M/31.5M [00:01<00:00, 34.4MB/s]100%|██████████| 31.5M/31.5M [00:02<00:00, 14.1MB/s]
+Upload successful: ntl_lora_v15h9_fold0_s42.pt (31MB)
+Starting upload for file ntl_lora_v15h9_fold2_s42.pt
+  0%|          | 0.00/31.5M [00:00<?, ?B/s]  0%|          | 16.0k/31.5M [00:00<03:27, 159kB/s]  1%|          | 288k/31.5M [00:00<00:20, 1.61MB/s]  5%|▍         | 1.56M/31.5M [00:00<00:11, 2.85MB/s]  7%|▋         | 2.19M/31.5M [00:00<00:12, 2.43MB/s] 18%|█▊        | 5.67M/31.5M [00:01<00:03, 7.56MB/s] 23%|██▎       | 7.20M/31.5M [00:01<00:03, 7.32MB/s] 31%|███▏      | 9.91M/31.5M [00:01<00:02, 9.28MB/s] 50%|█████     | 15.8M/31.5M [00:01<00:00, 18.0MB/s] 64%|██████▍   | 20.2M/31.5M [00:01<00:00, 21.9MB/s] 78%|███████▊  | 24.6M/31.5M [00:01<00:00, 24.7MB/s] 90%|█████████ | 28.3M/31.5M [00:02<00:00, 27.9MB/s]100%|██████████| 31.5M/31.5M [00:02<00:00, 11.2MB/s]
+Upload successful: ntl_lora_v15h9_fold2_s42.pt (31MB)
+Starting upload for file ntl_lora_v15h9_fold1_s42.pt
+  0%|          | 0.00/31.5M [00:00<?, ?B/s]  0%|          | 32.0k/31.5M [00:00<01:40, 328kB/s]  1%|          | 288k/31.5M [00:00<00:19, 1.66MB/s]  5%|▌         | 1.69M/31.5M [00:00<00:10, 2.92MB/s] 15%|█▌        | 4.88M/31.5M [00:00<00:03, 8.99MB/s] 27%|██▋       | 8.44M/31.5M [00:01<00:02, 10.8MB/s] 36%|███▌      | 11.2M/31.5M [00:01<00:01, 14.2MB/s] 43%|████▎     | 13.7M/31.5M [00:01<00:01, 15.8MB/s] 57%|█████▋    | 17.9M/31.5M [00:01<00:00, 21.8MB/s] 71%|███████   | 22.2M/31.5M [00:01<00:00, 27.0MB/s] 88%|████████▊ | 27.7M/31.5M [00:01<00:00, 31.4MB/s]100%|██████████| 31.5M/31.5M [00:02<00:00, 13.4MB/s]
+Upload successful: ntl_lora_v15h9_fold1_s42.pt (31MB)
+Starting upload for file ntl_lora_v15h9_fold4_s42.pt
+  0%|          | 0.00/31.5M [00:00<?, ?B/s]  0%|          | 16.0k/31.5M [00:00<07:53, 69.6kB/s]  1%|          | 288k/31.5M [00:00<00:30, 1.07MB/s]   5%|▍         | 1.50M/31.5M [00:00<00:15, 2.00MB/s]  7%|▋         | 2.12M/31.5M [00:01<00:21, 1.41MB/s]  9%|▊         | 2.73M/31.5M [00:01<00:19, 1.53MB/s] 20%|█▉        | 6.17M/31.5M [00:02<00:05, 5.18MB/s] 30%|███       | 9.48M/31.5M [00:02<00:02, 8.53MB/s] 35%|███▌      | 11.1M/31.5M [00:02<00:04, 5.03MB/s] 40%|███▉      | 12.5M/31.5M [00:03<00:05, 3.53MB/s] 44%|████▍     | 13.9M/31.5M [00:04<00:05, 3.19MB/s] 48%|████▊     | 15.2M/31.5M [00:05<00:07, 2.38MB/s] 53%|█████▎    | 16.8M/31.5M [00:06<00:07, 2.16MB/s] 58%|█████▊    | 18.3M/31.5M [00:06<00:06, 2.14MB/s] 63%|██████▎   | 19.7M/31.5M [00:07<00:06, 1.93MB/s] 68%|██████▊   | 21.3M/31.5M [00:08<00:05, 1.95MB/s] 73%|███████▎  | 22.9M/31.5M [00:09<00:04, 1.86MB/s] 77%|███████▋  | 24.3M/31.5M [00:10<00:04, 1.72MB/s] 87%|████████▋ | 27.5M/31.5M [00:10<00:01, 3.14MB/s] 92%|█████████▏| 28.9M/31.5M [00:11<00:00, 3.66MB/s] 96%|█████████▌| 30.2M/31.5M [00:11<00:00, 2.98MB/s]100%|██████████| 31.5M/31.5M [00:19<00:00, 1.68MB/s]
+Upload successful: ntl_lora_v15h9_fold4_s42.pt (31MB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/blkbeansoymilk/ntl-v15-h9-weights
+[18:13:33] status   https://www.kaggle.com/competitions/<competition>/rules
+[18:13:54] status ready
+name                             size  creationDate                
+---------------------------  --------  --------------------------  
+ntl_lora_v15h9_fold0_s42.pt  33021125  2026-12-06 09:13:34.108000  
+ntl_lora_v15h9_fold1_s42.pt  33021125  2026-12-06 09:13:33.518000  
+ntl_lora_v15h9_fold2_s42.pt  33021125  2026-12-06 09:13:33.894000  
+ntl_lora_v15h9_fold3_s42.pt  33021125  2026-12-06 09:13:34.047000  
+ntl_lora_v15h9_fold4_s42.pt  33021125  2026-12-06 09:13:33.706000  
+ntl_lora_v15h9_oof.npz         370712  2026-12-06 09:13:33.179000  
+### H3s H9 데이터셋 올림: blkbeansoymilk/ntl-v15-h9-weights (6개 파일)
+	Command being timed: "bash -c bash analysis_v15/H3s_kernel/upload_h9_ds.sh"
+	User time (seconds): 8.93
+	System time (seconds): 0.93
+	Percent of CPU this job got: 10%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:31.77
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 274228
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 97486
+	Voluntary context switches: 12081
+	Involuntary context switches: 2381
+	Swaps: 0
+	File system inputs: 536
+	File system outputs: 160
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

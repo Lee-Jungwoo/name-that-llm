@@ -161,9 +161,79 @@
 - 판정은 S1이 합니다. LB 한 번으로 기각하지 않습니다(U2).
 - (b′)를 (b″)(+ H9, design.md 9장)의 바탕으로 씁니다.
 
+## 4b. (b″) 4B + H3m2 + H9 같은 가중 1/3 + clean3 X (S1 msg_ad5f6b3e12bf)
+### 가중을 고른 방식
+- E1 next(`e1_next_4B_H3m2_H9_x.log`)의 nested 가중 + X는 SK 0.6550(+0.0104)이었습니다. 이 값은 (b′) 0.659055보다 낮습니다.
+- 고르기가 없는 같은 가중 1/3 + X는 SK **0.6616**(+0.0171 [+0.0056, +0.0285] P 0.997, 작은 묶음 경로 +0.0176)이었습니다.
+- S1이 같은 가중 1/3 판으로 정했습니다.
+- `select_h3s_b3.py --w 1/3`(로그 `logs/select_h3s_b3.log`)으로 E1 같은 가중 줄 SK 0.6616과 같은 값을 다시 얻었습니다. 대체 구성 i_h9(H3m seed 42)는 0.6594입니다.
+
+### 짝 차이 (`run_pair_b3.sh`, 두 구성 모두 `--readers-w` 고정, 프롬프트 150개 paired bootstrap)
+| 비교 | Δ SK [95%] | P | fold | 고침 / 망침 |
+|---|---|---|---|---|
+| (b″) − (b′) | +0.0026 [−0.0067, +0.0119] | 0.701 | 4/5 | 63 / 56 (다른 지문 176) |
+| (b″) − V11 | +0.0171 [+0.0056, +0.0285] | 0.997 | 4/5 | 133 / 87 |
+| (b′) − V11 | +0.0145 [+0.0019, +0.0278] | 0.989 | 3/5 | 142 / 103 |
+
+### H9 데이터셋 `blkbeansoymilk/ntl-v15-h9-weights` (비공개, 우리가 Colab에서 학습한 H9)
+- 어댑터 5개 모두 키 160개, 파라미터 8,241,170, seed 42, fold가 맞았습니다. OOF는 ids·y·fold·labels를 대조했습니다(`logs/upload_h9_ds.log`).
+- 처음 한 번은 `.venv`에 torch가 없어 0초에 실패했습니다. 점검 단계를 `out/v11/H4/smoke/venv`로 바꿔 다시 올렸습니다.
+
+```
+7f47df6b2c6cb3009bb5acc07819a4f3  ntl_lora_v15h9_fold0_s42.pt
+897ece20bdc7022d65506e23ace52864  ntl_lora_v15h9_fold1_s42.pt
+01615cfbae12c5ff1172ea9464e4c94b  ntl_lora_v15h9_fold2_s42.pt
+5cf1ca61a2478485e5d7a6708d3a75b8  ntl_lora_v15h9_fold3_s42.pt
+908089c46af6bb7df988991edb86605b  ntl_lora_v15h9_fold4_s42.pt
+4475e068c1a13ede65f566b83f7c58fd  ntl_lora_v15h9_oof.npz
+```
+
+### push 전 출처 `kernel_b3/kernel-metadata.json` (원문)
+```json
+{
+  "id": "blkbeansoymilk/ntl-v15-h3s-b3",
+  "title": "ntl-v15-h3s-b3",
+  "code_file": "ntl-v15-h3s-b3.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "blkbeansoymilk/ntl-open-pool-20261118",
+    "blkbeansoymilk/ntl-lora-weights-v9-fullpool",
+    "blkbeansoymilk/ntl-deberta-v11h4",
+    "blkbeansoymilk/ntl-v15-h3k-weights",
+    "blkbeansoymilk/ntl-v15-h3s-xenc",
+    "blkbeansoymilk/ntl-v15-h9-weights"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/4b-base/1",
+    "qwen-lm/qwen-3/Transformers/8b-base/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}
+```
+- dataset_sources는 모두 우리 계정(blkbeansoymilk)입니다. model_sources는 Kaggle 공식 Qwen3 4B·8B Base뿐이고, kernel_sources는 없습니다.
+
+### push 전 CPU 점검 (`logs/smoke_cpu_b3.log`, expq `v15_h3s_smoke_b3`, 24분 52초)
+- W1~W4, A1~A6, H9-1~H9-5, F9, D1~D2 모두 PASS했습니다. W4는 진짜 H9 어댑터 5개를 커널이 보는 키·cfg·seed·fold와 대조했습니다.
+- H9을 못 쓰는 다섯 길(일치 미달, 시간 초과, 어댑터 없음, H3m bf16 대체 뒤 i_h9, 몸통 올리기 실패)과 H9 GPU 1 스레드 실패 뒤 이어 돌리기도 확인했습니다.
+- 커널 md5는 fd956e59b28c134e5afde9fd6f6fa12c입니다(`logs/make_h3s_b3.log`).
+
 ## 5. 배운 것
 - **T4에서 nf4 계산 fp16이 bf16보다 약 8배 빠르고(0.12 대 1.04초/행·모델), PC bf16 학습 OOF와 1순위 일치는 0.994 ~ 0.996**입니다(bf16 0.9963과 거의 같음). T4 커널에서 nf4 어댑터를 쓸 때는 fp16 계산이 기본값이 될 만합니다. 양자화 없는 fp16(H3k)은 0.878이었으므로 일치를 만드는 것은 nf4 양자화입니다.
 - T4 두 장에 fold 모델을 스레드로 나누면(GPU마다 모델 하나) 두 GPU가 동시에 같은 속도로 돕니다((a) 1.03 / 1.04초/행). bitsandbytes 0.50.2는 cuda:1에서도 문제없었습니다.
 
 ## 삭제함
 - `out/v15/H3s/smoke_a`(70MB), `smoke_b`(49MB), `smoke_b2`(78MB), `out/v15/H3s/xds`(2.5GB, 교차 인코더 하드 링크 — 원본 `out/v15/R8·R11·R12/weights/`는 남김), H3n의 `out/v15/H3n/smoke`(56MB), `out/v15/H3n/proxy_ds`(4.4MB). 커널 출력 `kernel_out_a`·`kernel_out_b2`와 로그는 남김.
+- (b″): `out/v15/H3s/smoke_b3`(86MB, 점검 통과 뒤), `out/v15/H3s/h9ds`(158MB, H9 데이터셋 하드 링크 — 데이터셋 ready 확인 뒤, 원본 `out/v15/H9/`는 남김).

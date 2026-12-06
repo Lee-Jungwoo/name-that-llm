@@ -38,9 +38,10 @@ H9_FILE, H9_OOF = "ntl_lora_v15h9_fold{k}_s42.pt", "ntl_lora_v15h9_oof.npz"
 P42, P1042 = "ntl_lora_v15h3_fold{k}_s42.pt", "ntl_lora_v15h3_fold{k}_s1042.pt"
 W = CONF["w"]
 wtxt = " / ".join(f"{n} {x:.2f}" for n, x in zip(("4B", "H3m", "H9"), W))
+WSRC = "E1 next nested 가중" if CONF["pick"]["source"] == "e1_nested_mode" else ("같은 가중 1/3 고정, S1 msg_ad5f6b3e12bf" if all(abs(x - 1 / 3) < 1e-6 for x in W) else "가중 --w 고정")
 SEEDS = dict(ii=[[42, P42], [1042, P1042]], i=[[42, P42]])
 OOFF = dict(ii="ntl_lora_v15h3m_mean2_oof.npz", i="ntl_lora_v15h3m_s42_oof.npz")
-DESC = dict(ii_h9=f"4B / H3m 두 시드 fold 10개 평균 / H9 fold 5개 평균 = {wtxt} + clean3 X (E1 next nested 가중)",
+DESC = dict(ii_h9=f"4B / H3m 두 시드 fold 10개 평균 / H9 fold 5개 평균 = {wtxt} + clean3 X ({WSRC})",
             i_h9=f"4B / H3m seed 42 fold 5개 평균 / H9 fold 5개 평균 = {wtxt} + clean3 X (H3m fp16 검증 미달 대체)",
             ii="4B 0.2 / H3m 두 시드 fold 10개 평균 0.8 + clean3 X (E1 iv-ii, H9 없이 = (b′))",
             i="4B 0.2 / H3m seed 42 fold 5개 평균 0.8 + clean3 X (E1 iv-i, H9 없이 = (b′) 대체)")
@@ -85,7 +86,7 @@ src_cells = [dict(c) for c in json.loads(b2_bytes)["cells"]]
 head_old = get(0).split("\n>\n", 1)[0] + "\n>\n"
 put(0, ("> **v15-H3s(b″) · 4B + H3m + H9 판독기 앙상블 제출 커널: v15의 LoRA 자리를 4B fold 평균(v15 셀 그대로), H3m(Qwen3-8B-Base 앞 18층 L18A, PC nf4 학습) "
         "두 시드 fold 10개 평균, H9(같은 구조, Colab bf16 2 epoch 학습) fold 5개 평균의 log 확률 가중 평균"
-        f"({wtxt}, E1 nested 가중, 다시 정규화, 게이트 입력도 섞은 값)으로 바꾸고, 게이트 뒤에 clean3 교차 인코더로 X 슬롯을 재분배합니다. "
+        f"({wtxt}, {WSRC}, 다시 정규화, 게이트 입력도 섞은 값)으로 바꾸고, 게이트 뒤에 clean3 교차 인코더로 X 슬롯을 재분배합니다. "
         "H3m은 bitsandbytes nf4(계산 fp16, 검증 행 일치 98% 미만이면 bf16 seed 42 5개), H9은 양자화 없는 fp16 몸통이고 GPU마다 첫 fold의 검증 행으로 bf16 OOF와 일치를 잽니다. "
         "H9 일치가 98% 미만이거나 시간이 모자라거나 H9 단계가 실패하면 H9 없이 (b′)(4B 0.2 / H3m 0.8) 그대로 냅니다. "
         "T4 두 장에 모델을 나눠 동시에 돌립니다. 블렌드 0.2 / 0.6 / 0.2, 회사 게이트, G2 중심화, Sinkhorn은 v15 그대로입니다.**\n>\n"

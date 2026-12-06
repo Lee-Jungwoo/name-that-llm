@@ -10,7 +10,7 @@ DIR=out/v15/H3s/h9ds
 ID=blkbeansoymilk/ntl-v15-h9-weights
 K=.venv/bin/kaggle
 echo "### $(date '+%F %T') H3s H9 데이터셋 올리기 시작 ($(git rev-parse --short HEAD)) 원본 $SRC"
-.venv/bin/python -I - "$SRC" <<'PY'
+out/v11/H4/smoke/venv/bin/python -I - "$SRC" <<'PY'
 import sys, numpy as np, torch
 src = sys.argv[1]
 ref = torch.load("out/v15/H3/run_main/ntl_lora_v15h3_fold0_s42.pt", map_location="cpu", weights_only=True, mmap=True)

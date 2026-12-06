@@ -1,0 +1,15 @@
+{
+  "title": "v15-H3s(b″) 짝 차이: 4B·H3m2·H9 같은 가중 1/3 + clean3 X 대 (b′) 4B 0.2 / H3m2 0.8 + clean3 X (ntl_eval 2번 --no-path --save + pair2, 1코어, 약 10분)",
+  "requester_name": "v15-H3s",
+  "requester_dispatch": "ctx_206139ac78f0",
+  "kind": "cpu",
+  "job_id": "v15_h3s_pair_b3",
+  "cmd": "bash analysis_v15/H3s_kernel/run_pair_b3.sh",
+  "log": "analysis_v15/H3s_kernel/logs/run_pair_b3.log",
+  "outputs": ["out/v15/H3s/pair_b3/sk_b3_eq3.npz", "out/v15/H3s/pair_b3/sk_b2_ii.npz"],
+  "done_marker": "### H3S PAIR B3 끝",
+  "fail_marker": "== H3S PAIR B3 실패 ==",
+  "est_mem_gb": 1,
+  "est_cores": 1,
+  "timeout_h": 1.0
+}
