@@ -1,6 +1,6 @@
 """실험 v15-H11 CPU smoke (design.md 10장 판: 14B 앞 27층 L27A, 곡선은 기록만·발산 멈춤): H8b에서 바뀐 경로만 봅니다(1코어, 숫자는 의미 없음).
 나머지 경로(이어 하기, VM STOP, Stage 2 5 fold, fp16 점검)는 H8 smoke(analysis_v15/H8_14b_bf16/logs/smoke_cpu.log, 통과)와 같은 코드입니다.
-- 작은 모델: 14B처럼 40층인 무작위 Qwen3Model(hidden 32, 이 smoke가 seed 0으로 만듦, 외부 가중치 없음) -> 앞 27층, LoRA 108개, 깊이 8개, 남는 키 144 (T2)
+- 작은 모델: 14B처럼 40층인 무작위 Qwen3Model(hidden 32, 이 smoke가 seed 0으로 만듦, 외부 가중치 없음) -> 앞 27층, LoRA 108개, 깊이 8개, 남는 키 13 x 11 = 143 (T2; lm_head가 없어 실제 14B의 144보다 1 적음)
 - Stage 1은 실제 풀 전체로 T3(230,950행, 행 md5 = H3m)를 본 뒤 64행으로 자름 -> 4 x 2(가짜 탐침 P2)로 8스텝, 곡선 점 j = 스텝.
 - 발산 규칙 경로는 검증 손실을 h11_smoke_fake_val_loss로 덮어써 봄(본 실행은 None). 곡선 BA 기준(H3m 0.4537·0.4741 - 0.03)은 본 값 그대로 -> 작은 모델 BA는 늘 아래 -> 기록만.
 순서 (모두 --stage main, 실행마다 따로 만든 작업 폴더):
@@ -59,8 +59,8 @@ hd, H, nq, nkv, L = c["head_dim"], c["hidden_size"], c["num_attention_heads"], c
 r = 16
 per_layer = r * (H + nq * hd) + 2 * r * (H + nkv * hd) + r * (nq * hd + H)
 n_tr = per_layer * 27 + 2 * H * 8 + H * 8 * 18 + 18
-EXPECT = dict(model_type="qwen3", hidden_size=H, num_hidden_layers=L, keep=27, n_linear4bit=0, n_lora=108, n_trainable=n_tr, missing=0, unexpected=13 * 11 + 1)
-print(f"작은 모델 hidden {H}, 층 {L} -> 앞 27층, 기대 학습 파라미터 {n_tr:,}, 남는 키 144", flush=True)
+EXPECT = dict(model_type="qwen3", hidden_size=H, num_hidden_layers=L, keep=27, n_linear4bit=0, n_lora=108, n_trainable=n_tr, missing=0, unexpected=13 * 11)  # 작은 모델은 lm_head가 없어 +1 없음(실제 14B는 13 x 11 + lm_head 1 = 144)
+print(f"작은 모델 hidden {H}, 층 {L} -> 앞 27층, 기대 학습 파라미터 {n_tr:,}, 남는 키 143(lm_head 없음)", flush=True)
 
 BASE_CFG = dict(force_lora=True, h3_expect=EXPECT, h3_smoke_limit=64,
                 h3_fake_probe=dict(P1=5.0, P2=6.0, P3=8.0, P4=5.0, P5=7.0, P6=9.0, P7=6.5), h3_fake_oom=["P6"],
@@ -92,7 +92,7 @@ check("E 종료 코드 5, BUDGET STOP, BUDGET FRAC 줄 없음, 체크포인트 �
 check("E T3 230,950행, 행 md5 = H3m True", "230,950행 (기대 230,950)" in E and "행 md5 = H3m 58d29eed… True" in E)
 check("E 시작 줄 H11 (예산 7.0 기본값을 0.1로 덮음)", "H11: 곡선 멈춤은 50% 점만, 예산 0.1시간" in E)
 
-check("E T2 앞 27층·LoRA 108·학습 파라미터·남는 키 144 -> True, 깊이 8개", re.search(r"^T2 .*-> True", E, re.M) is not None
+check("E T2 앞 27층·LoRA 108·학습 파라미터·남는 키 143 -> True, 깊이 8개", re.search(r"^T2 .*-> True", E, re.M) is not None
       and "깊이 [2, 4, 6, 8, 12, 16, 20, 27]" in E, re.findall(r"^T2 .*", E, re.M)[:1])
 
 
