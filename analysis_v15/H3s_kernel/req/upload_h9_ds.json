@@ -1,0 +1,15 @@
+{
+  "title": "v15-H3s(b″) 비공개 데이터셋 올리기 (우리가 학습한 H9 fold 어댑터 5개 + OOF npz, 약 170MB, 올리기 전 키·cfg·OOF 점검)",
+  "requester_name": "v15-H3s",
+  "requester_dispatch": "ctx_206139ac78f0",
+  "kind": "cpu",
+  "job_id": "v15_h3s_upload_h9",
+  "cmd": "bash analysis_v15/H3s_kernel/upload_h9_ds.sh",
+  "log": "analysis_v15/H3s_kernel/logs/upload_h9_ds.log",
+  "outputs": ["out/v15/H3s/h9ds_files.txt", "out/v15/H3s/h9ds_md5.txt"],
+  "done_marker": "### H3s H9 데이터셋 올림",
+  "fail_marker": "== H3S DS 실패 ==",
+  "est_mem_gb": 1,
+  "est_cores": 1,
+  "timeout_h": 1.0
+}

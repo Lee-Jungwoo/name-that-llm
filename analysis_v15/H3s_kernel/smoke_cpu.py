@@ -23,8 +23,10 @@ import pandas as pd
 T0 = time.time()
 ROOT = Path(__file__).resolve().parents[2]
 V, WORK = sys.argv[1], Path(sys.argv[2]).resolve()
-assert V in ("a", "b", "b2")
+assert V in ("a", "b", "b2", "b3")
 NB = ROOT / f"analysis_v15/H3s_kernel/kernel_{V}/ntl-v15-h3s-{V}.ipynb"
+if V == "b3" and os.environ.get("H3S_B3_STANDIN") == "1":   # (b″) 틀(가짜 H9 상수)로 점검
+    NB = ROOT / "analysis_v15/H3s_kernel/kernel_b3_standin/ntl-v15-h3s-b3.ipynb"
 assert not WORK.exists() or not any(WORK.iterdir()), f"{WORK}는 빈 새 폴더여야 합니다."
 WORK.mkdir(parents=True, exist_ok=True)
 os.environ["MPLBACKEND"] = "Agg"
@@ -72,7 +74,8 @@ ISUM = next(i for i, s in CODE.items() if s.startswith("# v15-H3s: 요약"))
 IDEB = next(i for i, s in CODE.items() if s.startswith("# v11-H4 제출: DeBERTa 가중치만 H4로"))
 ISUB = next(i for i, s in CODE.items() if s.startswith("submission = pd.DataFrame("))
 IXD = next((i for i, s in CODE.items() if s.startswith("# v15-B3k: X 슬롯 재분배 정의")), None)
-assert IRUN == IREAD + 1 and ISUB < ISUM and (IXD is not None) == (V in ("a", "b2"))
+IH9 = next((i for i, s in CODE.items() if s.startswith("# v15-H3s(b″): H9 판독기 test 추론")), None)
+assert IRUN == IREAD + 1 and ISUB < ISUM and (IXD is not None) == (V in ("a", "b2", "b3")) and (IH9 is not None) == (V == "b3") and (IH9 is None or IH9 == IRUN + 2)
 assert (IREAD == 18 and IRUN < IDEB) if V == "a" else (IDEB < IREAD and CODE[18].startswith("import torch") and CODE[19].startswith("holdout_idx"))
 print(f"노트북 {NB.name}: 셀 {len(nb['cells'])}개, 판독기 {IREAD}, 실행 {IRUN}, DeBERTa {IDEB}, X {IXD}, 제출 {ISUB}, 요약 {ISUM} | md5 {hashlib.md5(NB.read_bytes()).hexdigest()}")
 
@@ -103,9 +106,9 @@ os.environ.update(NTL_CFG=json.dumps(dict(force_lora=True, h3s_devices=["cpu", "
 (WORK / "prep").mkdir()
 P = {"__name__": "__prep__"}
 with contextlib.redirect_stdout(io.StringIO()):
-    for i in [8, 18, IDEB] + ([IXD] if V in ("a", "b2") else []):   # (a)의 셀 18 = H3m 판독기, (b)의 셀 18 = v15 4B 정의
+    for i in [8, 18, IDEB] + ([IXD] if V in ("a", "b2", "b3") else []):   # (a)의 셀 18 = H3m 판독기, (b)의 셀 18 = v15 4B 정의
         exec(compile(CODE[i], f"<prep cell {i}>", "exec"), P)
-    if V in ("b", "b2"):
+    if V in ("b", "b2", "b3"):
         p4m, _ = P["build_classifier"](str(MODEL), cpu)
         P8 = dict(P)
         exec(compile(CODE[IREAD], "<prep reader>", "exec"), P8)
@@ -136,7 +139,7 @@ check("W1 진짜 H3m seed 42 어댑터 5개: 키 집합 같음, 학습 파라미
 KDS = (ROOT / "out/v15/H3k/kds_files.txt").read_text()
 check("W2 커널이 찾는 H3m 파일 이름이 올린 데이터셋(ntl-v15-h3k-weights)에 있음", all(p.name in KDS for p in REAL) and CFGP["h3k_oof_file"] in KDS
       and all(CFGP["h3k_piece"].format(k=k, seed=42) in KDS for k in range(5)) and "bitsandbytes-0.50.2" in KDS)
-if V in ("a", "b2"):
+if V in ("a", "b2", "b3"):
     XF = {s: ROOT / p for s, p in ((42, "out/v15/R8/weights/xenc_clean_seed42.pt"), (142, "out/v15/R11/weights/xenc_clean_seed142.pt"), (242, "out/v15/R12/weights/xenc_clean_seed242.pt"))}
     dk = torch.load(ROOT / "out/v11/H4/kaggle_ds/ntl_deb_v11h4_full.pt", map_location="cpu", weights_only=True, mmap=True)
     deb_bk = {k for k in dk["state"] if k.startswith("backbone.")}
@@ -158,7 +161,7 @@ os.symlink(ROOT / "out/v15/H3/oof.npz", WDS / "ntl_lora_v15h3m_s42_oof.npz")
 os.symlink(ROOT / "out/v15/H3/s1042/oof_mean2.npz", WDS / "ntl_lora_v15h3m_mean2_oof.npz")
 fold_pc = np.load(ROOT / "out/v15/H3/oof.npz")["fold"].astype(int)
 AD, FAKE_TEST = {}, {}
-for seed in ((42, 1042) if V == "b2" else (42,)):
+for seed in ((42, 1042) if V in ("b2", "b3") else (42,)):
     for k in range(5):
         g = torch.Generator().manual_seed(seed * 100 + k)
         state = {n_: torch.randn(p.shape, generator=g) * 0.05 for n_, p in pm.named_parameters() if p.requires_grad}
@@ -170,7 +173,37 @@ for seed in ((42, 1042) if V == "b2" else (42,)):
             o = P8["predict_logits"](pm, ptok, cpu, train.text.values[rows], tag="prep") if len(rows) else np.zeros((0, 18), np.float32)
             FAKE_TEST[(seed, k)] = P8["predict_logits"](pm, ptok, cpu, test_df.text.fillna("").astype(str).values, tag="prep")
         np.savez(WDS / CFGP["h3k_piece"].format(k=k, seed=seed), oof=o, idx=rows, fold=k, seed=seed, test=FAKE_TEST[(seed, k)], test_ids=test_ids.astype("U"))
-if V != "b2":
+AD9, FAKE_TEST9 = {}, {}
+if V == "b3":   # (b″): 가짜 H9 fold 어댑터 5개(데이터셋 ntl-v15-h9-weights 자리)와 가짜 H9 OOF(바탕은 진짜 H3m s1042 OOF, fold 0·1 행만 그 어댑터로 계산한 값)
+    H9DS = DS / "ntl-v15-h9-weights"
+    H9DS.mkdir(parents=True)
+    C9 = CFGP["h3s_h9"]
+    zb = np.load(ROOT / "out/v15/H3/s1042/oof.npz")
+    oof9 = zb["oof"].astype(np.float32).copy()
+    for k in range(5):
+        g = torch.Generator().manual_seed(9000 + k)
+        state = {n_: torch.randn(p.shape, generator=g) * 0.05 for n_, p in pm.named_parameters() if p.requires_grad}
+        AD9[k] = H9DS / C9["file"].format(k=k)
+        torch.save({"state": state, "cfg": {k_: CFGP[k_] for k_ in CFG_KEYS}, "labels": LABELS, "seed": 42, "fold": k}, AD9[k])
+        with contextlib.redirect_stdout(io.StringIO()):
+            P8["h3k_load_adapter"](pm, AD9[k], seed=42, fold=k)
+            if k in (0, 1):
+                oof9[fold_pc == k] = P8["predict_logits"](pm, ptok, cpu, train.text.values[fold_pc == k], tag="prep")
+            FAKE_TEST9[k] = P8["predict_logits"](pm, ptok, cpu, test_df.text.fillna("").astype(str).values, tag="prep")
+    np.savez(H9DS / C9["oof_file"], oof=oof9, y=zb["y"], fold=zb["fold"], ids=zb["ids"], labels=zb["labels"])
+    H9_OOF = oof9.astype(np.float64)
+    REAL9 = [ROOT / f"out/v15/H9/ntl_lora_v15h9_fold{k}_s42.pt" for k in range(5)]
+    if all(p.exists() for p in REAL9):   # 진짜 H9 어댑터가 오면: 키·cfg·라벨·seed·fold가 커널이 보는 값 (H3m과 같은 구조)
+        r9 = []
+        for p in REAL9:
+            ck = torch.load(p, map_location="cpu", weights_only=True, mmap=True)
+            r9.append(frozenset(ck["state"]) == tiny_keys and sum(v.numel() for v in ck["state"].values()) == 8241170 and {k_: ck["cfg"].get(k_) for k_ in CFG_KEYS} == {k_: CFGP[k_] for k_ in CFG_KEYS}
+                      and list(ck["labels"]) == LABELS and (int(ck["seed"]), int(ck["fold"])) == (42, REAL9.index(p)))
+            del ck
+        check("W4 진짜 H9 어댑터 5개: 키 = 커널 판독기, 학습 파라미터 8,241,170, cfg·라벨·seed 42·fold = 커널이 보는 값", all(r9), str(r9))
+    else:
+        print("W4 진짜 H9 어댑터 아직 없음 (틀 점검): 건너뜀")
+if V not in ("b2", "b3"):
     AD = {k: AD[(42, k)] for k in range(5)}
     FAKE_TEST = {k: FAKE_TEST[(42, k)] for k in range(5)}
 D4 = DS / "ntl-deberta-v11h4"
@@ -183,7 +216,7 @@ with torch.no_grad():
 torch.save({"state": P["deb_state"](dm), "cfg": {k: v for k, v in CFGP.items() if k.startswith("deb_")}, "labels": LABELS}, D4 / P["DEB_FULL_FILE"])
 os.symlink(ROOT / "out/v11/H4/kaggle_ds/ntl_deb_v11h4_oof.npz", D4 / P["DEB_OOF_FILE"])
 XW = {}
-if V in ("a", "b2"):
+if V in ("a", "b2", "b3"):
     XDS.mkdir(parents=True)
     os.symlink(ROOT / "out/v15/R12/s_avg3/xenc_scores_clean_avg3.parquet", XDS / CFGP["b3_x_table"])
     for seed in CFGP["b3_x_seeds"]:
@@ -197,7 +230,7 @@ if V in ("a", "b2"):
         XW[seed] = XDS / CFGP["b3_x_file"].format(seed=seed)
         torch.save({"state": {k: (v.half() if v.is_floating_point() else v) for k, v in xe.state_dict().items()},
                     "cfg": dict(h22_max_len=640, h22_infer_batch=32), "pairs": {n_: list(P["PAIRS"][n_]) for n_ in P["NAMES"]}, "seed": seed}, XW[seed])
-if V in ("b", "b2"):
+if V in ("b", "b2", "b3"):
     A4 = DS / "ntl-lora-weights-v9-fullpool"
     A4.mkdir(parents=True)
     for j, f in enumerate(list(P["FOLD_FILES"]) + [P["FULL_FILE"]]):
@@ -228,6 +261,180 @@ def run_cells(label, G, idxs, work):
                 break
             print(f"[smoke] {label} 셀 {i} 끝 | {(time.time() - T0) / 60:.1f}분", flush=True)
     return buf.getvalue(), err
+
+
+# ================================================================ (b″) 4B + H3m + H9 판: A·H9 대체 넷·F9·D (design.md 9.4)
+if V == "b3":
+    C3 = CFGP["h3s_cfgs"]
+
+    def lsm(x, t=1.0):
+        x = x / t
+        x = x - x.max(1, keepdims=True)
+        return x - np.log(np.exp(x).sum(1, keepdims=True))
+
+    def ref_test(seeds):
+        return np.mean([np.mean([FAKE_TEST[(s_, k)] for k in range(5)], axis=0) for s_ in seeds], axis=0)
+
+    REF9 = np.mean([FAKE_TEST9[k] for k in range(5)], axis=0)
+    M2 = np.load(ROOT / "out/v15/H3/s1042/oof_mean2.npz")["oof"]
+    M1 = np.load(ROOT / "out/v15/H3/oof.npz")["oof"]
+    MARKS = ["ngram", "deberta", "h3s_start", "h3m_ready_fp16", "h3m_ready", "h3m", "h9_start", "h9_ready", "h9", "gate", "xslot", "submission", "end"]
+
+    def mix_ok(G, w, with9):
+        """LoRA 자리 = lsm(Σ w · lsm(판독기, 각자 OOF 온도)) (ntl_eval --readers config()), 몫 0은 뺌. 블렌드·게이트 입력이 이 값."""
+        rd = [(w["4B"], lsm(G["lora_oof"], G["T_LORA"]), lsm(G["lora_test"], G["T_LORA"])), (w["H3m"], lsm(G["h3m_oof"], G["T_H3M"]), lsm(G["h3m_test"], G["T_H3M"]))]
+        if with9:
+            rd.append((w["H9"], lsm(G["h9_oof"], G["T_H9"]), lsm(G["h9_test"], G["T_H9"])))
+        nz = [r_ for r_ in rd if r_[0]]
+        eo, et = lsm(sum(a_ * b_ for a_, b_, _ in nz)), lsm(sum(a_ * c_ for a_, _, c_ in nz))
+        return (np.abs(G["lora_lp"] - eo).max() < 1e-9 and np.abs(G["lora_test_lp"] - et).max() < 1e-9 and G["oof_lps"]["lora"] is G["lora_lp"]
+                and G["gate_oof_lps"][1] is G["lora_lp"] and G["gate_test_lps"][1] is G["lora_test_lp"] and G["weights"] == {"ng": 0.2, "lora": 0.6, "deb": 0.2})
+
+    def cfg_ok(cfg, R, tag):
+        """실행이 끝났을 때의 CFG(run_split은 되돌리기 전 사본)에 고른 구성 값이 들어갔는지."""
+        c = C3[tag]
+        return (R["pick"]["cfg"] == tag and cfg["h3s_mix"] == c["mix"] and cfg["b3_x_T"] == c["T_full"] and cfg["h3s_expect"] == c["expect"]
+                and R["x_test"]["T"] == c["T_full"] and R["oof_check"]["expect"]["sk"] == c["expect"]["sk"])
+
+    wa = WORK / "run_A"
+    os.environ["NTL_WORK"] = str(wa)
+    G = {"__name__": "__main__"}
+    txt, err = run_cells("A 전체", G, sorted(CODE), wa)
+    (WORK / "smoke_b3_A_log.txt").write_text(txt, encoding="utf-8")
+    print("\n== A 점검 (b3) ==")
+    check("A1 모든 셀이 순서대로 끝남, 끝 표시, 실패 표시 없음", err is None and "== H3S DONE ==" in txt and "FAIL ==" not in txt and "FAILED" not in txt)
+    R = json.load(open(wa / "h3s_report.json"))
+    check("A2 구간 표시 순서 (H3m 단계 → H9 단계 → 게이트)", list(R["marks"]) == MARKS, str(list(R["marks"])))
+    h9 = R["h9"]
+    check("A3 H3m fp16 구성 ii(모델 10개) 뒤 H9: GPU 0 fold 0·GPU 1 fold 1 검증 일치 1.0 → H9 씀, 나누기 GPU 0 = 0·2·4, GPU 1 = 1·3, fold 5개, 구성 ii_h9",
+          R["pick"]["mode"] == "nf4-fp16" and R["pick"]["cfg"] == "ii_h9" and R["folds_done"] == {"42": [0, 1, 2, 3, 4], "1042": [0, 1, 2, 3, 4]}
+          and h9["used"] is True and h9["plan"] == {"0": [0, 2, 4], "1": [1, 3]} and h9["folds_done"] == [0, 1, 2, 3, 4] and h9["skipped"] == []
+          and [(h9["check"][g]["fold"], h9["check"][g]["re_top1_agree"], h9["check"][g]["re_zero_rows"]) for g in ("0", "1")] == [(0, 1.0, 0), (1, 1.0, 0)]
+          and sum(1 for k_ in R["build"] if "_h9_" in k_) == 2 and txt.count("판독기 올림") == 4, f"{R['pick']} | H9 예상 {h9.get('est_h')}")
+    zt9 = np.load(wa / "h3s_h9_test_logits.npz")
+    check("A4 H9 fold별 test 로짓 = 점검 쪽에서 따로 계산한 값, H9 test = fold 평균, H9 OOF = 가짜 H9 OOF, H3m test·OOF = (b′)와 같음",
+          [int(k) for k in zt9["fold_k"]] == [0, 1, 2, 3, 4] and all(np.abs(zt9["h9_folds"][k] - FAKE_TEST9[k]).max() < 1e-4 for k in range(5))
+          and np.abs(G["h9_test"] - REF9).max() < 1e-5 and np.abs(G["h9_oof"] - H9_OOF).max() == 0
+          and np.abs(G["h3m_test"] - ref_test([42, 1042])).max() < 1e-5 and np.abs(G["h3m_oof"] - M2).max() == 0)
+    check("A5 LoRA 자리 = lsm(w4 · 4B + w8 · H3m + w9 · H9) (각자 OOF 온도, ntl_eval --readers 식), 게이트 입력이 이 값, 블렌드 가중 v15 그대로",
+          mix_ok(G, C3["ii_h9"]["mix"], True) and R["mix"]["w"] == C3["ii_h9"]["mix"] and G["T_H9"] is not None, f"가중 {R['mix']}")
+    check("A6 구성 ii_h9의 가중·X T·OOF 기대값이 CFG에 들어감, X 세 시드, 커널 안 OOF 점검(X 포함) 돎, 제출 파일 (3, 2), 알림 없음",
+          cfg_ok(G["CFG"], R, "ii_h9") and R["xenc"]["seeds"] == [42, 142, 242] and set(R["oof_check"]["expect"]) == {"blend", "gate", "sk_nox", "gate_x", "sk"}
+          and pd.read_parquet(wa / "submission.parquet").shape == (3, 2) and R["notes"] == [], f"OOF 점검 {R['oof_check'].get('ok')} (가짜 H9 OOF라 기대값과 다를 수 있음)")
+    TAIL = [i for i in sorted(CODE) if i >= IRUN]
+    T_H3M_CELL, T_REST = [IRUN], [i for i in TAIL if i > IRUN]
+
+    def reset(work):
+        G.update(WORK_DIR=work)
+        G["H3"].update(folds=[], skipped=[], notes=[], marks={k: v for k, v in G["H3"]["marks"].items() if k in ("ngram", "deberta")})
+        for k in ("build", "folds_done", "oof_check", "oof_x", "test", "recheck", "oof", "env", "segments_s", "submission", "rerun_est_h", "x_test", "xenc",
+                  "peak_alloc_gib", "peak_alloc_gib_h9", "weights", "dtype_check", "pick", "est_h", "mix", "h9"):
+            G["H3"].pop(k, None)
+        for k in ("h9_oof", "h9_test", "T_H9"):
+            G.pop(k, None)
+
+    def run_split(label, work, before_h3m=None, before_h9=None, after=None):
+        """H3m 실행 셀 → (설정 바꾸기) → 나머지 셀. 설정은 끝나고 되돌림."""
+        reset(work)
+        save = dict(G["CFG"])
+        G["CFG"].update(before_h3m or {})
+        t1, e1 = run_cells(label + " (H3m)", G, T_H3M_CELL, work)
+        G["CFG"].update(before_h9 or {})
+        t2, e2 = (run_cells(label + " (H9 ~ 끝)", G, T_REST, work) if e1 is None else ("", None))
+        G["_cfg_end"] = dict(G["CFG"])
+        G["CFG"].clear()
+        G["CFG"].update(save)
+        R_ = json.load(open(work / "h3s_report.json"))
+        return t1 + t2, e1 or e2, R_
+
+    def fallback_ok(txt, err, R_, w_, tag, h3m_seeds, oof_ref, note=None):
+        return (err is None and "== H3S DONE ==" in txt and "FAIL ==" not in txt and R_["h9"]["used"] is False and cfg_ok(G["_cfg_end"], R_, tag)
+                and G["h9_oof"] is None and G["T_H9"] is None and mix_ok(G, C3[tag]["mix"], False) and np.abs(G["h3m_oof"] - oof_ref).max() == 0
+                and np.abs(G["h3m_test"] - ref_test(h3m_seeds)).max() < 1e-5 and pd.read_parquet(w_ / "submission.parquet").shape == (3, 2)
+                and (note is None or any(note in s_ for s_ in R_["notes"])))
+
+    # ---- H9-1: H9 검증 일치 기준 미달 → H9 없이 (b′) 구성 ii
+    w1 = WORK / "run_H9_1"
+    txt, err, R1 = run_split("H9-1 H9 일치 미달", w1, before_h9=dict(h3s_fp16_min_agree=1.01))
+    print("\n== H9 대체 점검 ==")
+    check("H9-1 H9 검증 일치가 기준 미만이면 H9 fold test 추론 없이 구성 ii(= (b′): 4B 0.2 / H3m 0.8, (b′) X T·기대값), 끝까지 감",
+          fallback_ok(txt, err, R1, w1, "ii", [42, 1042], M2) and R1["h9"]["folds"] == [] and "H9 일치 기준 1.01 → 못 미침" in txt, f"{R1['pick']}")
+    # ---- H9-2: 시간 예산을 넘기면 H9 없이
+    w2 = WORK / "run_H9_2"
+    txt, err, R2 = run_split("H9-2 예산 넘김", w2, before_h9=dict(h3s_budget_h=0.0))
+    check("H9-2 H9 시간 예상이 예산을 넘으면 H9 없이 구성 ii, 끝까지 감", fallback_ok(txt, err, R2, w2, "ii", [42, 1042], M2) and R2["h9"]["folds"] == []
+          and "→ H9 안 씀" in txt, f"H9 예상 {R2['h9'].get('est_h')}")
+    # ---- H9-3: H9 어댑터 하나 없음 → H9 없이 (멈추지 않음, 알림)
+    w3 = WORK / "run_H9_3"
+    real_find = G["find_optional"]
+    G["find_optional"] = lambda n_: None if n_ == AD9[3].name else real_find(n_)
+    txt, err, R3 = run_split("H9-3 H9 어댑터 없음", w3)
+    G["find_optional"] = real_find
+    check("H9-3 H9 어댑터 하나(fold 3)가 없으면 H9 몸통을 올리지 않고 구성 ii로 끝까지 감, 알림 'H3S H9 쓰지 못함'",
+          fallback_ok(txt, err, R3, w3, "ii", [42, 1042], M2, note="H3S H9 쓰지 못함") and not any("_h9_" in k_ for k_ in R3["build"]), str(R3["notes"]))
+    # ---- H9-4: H3m fp16 미달(bf16 s42 5개) + H9 씀 → 구성 i_h9
+    w4 = WORK / "run_H9_4"
+    txt, err, R4 = run_split("H9-4 H3m bf16 + H9", w4, before_h3m=dict(h3s_fp16_min_agree=1.01), before_h9=dict(h3s_fp16_min_agree=0.98))
+    check("H9-4 H3m fp16 기준 미달 → bf16 s42 5개, 그 뒤 H9 씀 → 구성 i_h9(가중·X T·기대값), LoRA 자리 식, 끝까지 감",
+          err is None and "== H3S DONE ==" in txt and R4["pick"]["mode"] == "nf4-bf16" and R4["h9"]["used"] is True and cfg_ok(G["_cfg_end"], R4, "i_h9")
+          and mix_ok(G, C3["i_h9"]["mix"], True) and np.abs(G["h3m_oof"] - M1).max() == 0 and np.abs(G["h9_test"] - REF9).max() < 1e-5
+          and pd.read_parquet(w4 / "submission.parquet").shape == (3, 2), f"{R4['pick']}")
+    # ---- H9-5: H9 단계 안에서 예외(몸통 올리기 실패) → H9 없이
+    w5 = WORK / "run_H9_5"
+    real_build = G["h3k_build"]
+    calls = []
+
+    def build_fail_h9(base_dir, dev, mode):
+        calls.append(mode)
+        if G["H3"]["marks"].get("h9_start") is not None:
+            raise RuntimeError("점검용 가짜 실패 (H9 몸통 올리기)")
+        return real_build(base_dir, dev, mode)
+
+    G["h3k_build"] = build_fail_h9
+    txt, err, R5 = run_split("H9-5 H9 몸통 실패", w5)
+    G["h3k_build"] = real_build
+    check("H9-5 H9 몸통 올리기가 실패하면 H9 없이 구성 ii로 끝까지 감, 알림", fallback_ok(txt, err, R5, w5, "ii", [42, 1042], M2, note="H3S H9 쓰지 못함"), str(R5["notes"]))
+    # ---- F9: H9 둘째 스레드 실패 → GPU 0에서 이어 돌림
+    wf = WORK / "run_F9"
+    real_load = G["h3k_load_adapter"]
+
+    def load_fail_h9gpu1(model, path, seed=None, fold=None):
+        if threading.current_thread().name == "h9_gpu1":
+            raise RuntimeError("점검용 가짜 실패 (H9 GPU 1)")
+        return real_load(model, path, seed=seed, fold=fold)
+
+    G["h3k_load_adapter"] = load_fail_h9gpu1
+    txt, err, RF = run_split("F9 H9 둘째 스레드 실패", wf)
+    G["h3k_load_adapter"] = real_load
+    check("F9 H9 검증은 통과, H9 GPU 1 스레드가 실패하면 fold 1·3을 GPU 0에서 이어 돌림, H9 test = 따로 계산한 값, 구성 ii_h9, 제출 파일",
+          err is None and "== H3S DONE ==" in txt and RF["h9"]["used"] is True and RF["pick"]["cfg"] == "ii_h9" and RF["h9"]["folds_done"] == [0, 1, 2, 3, 4]
+          and sorted(f["fold"] for f in RF["h9"]["folds"] if f.get("rescued_from") == 1) == [1, 3] and np.abs(G["h9_test"] - REF9).max() < 1e-5
+          and any("H3S H9 이어 돌림" in s_ for s_ in RF["notes"]) and pd.read_parquet(wf / "submission.parquet").shape == (3, 2), str(RF["notes"]))
+    del G
+    # ---- D: 채점 재실행 길 (test 240행, 장치 하나)
+    INP_D = WORK / "input_D"
+    (INP_D / "competitions/name-that-llm").mkdir(parents=True)
+    os.symlink(ROOT / "data/name-that-llm/train.csv", INP_D / "competitions/name-that-llm/train.csv")
+    dtest[["id", "text"]].to_csv(INP_D / "competitions/name-that-llm/test.csv", index=False)
+    os.symlink(INP / "datasets", INP_D / "datasets")
+    wd = WORK / "run_D"
+    os.environ.update(NTL_INPUT=str(INP_D), NTL_WORK=str(wd), KAGGLE_IS_COMPETITION_RERUN="1", NTL_CFG=json.dumps(dict(force_lora=True)))
+    G = {"__name__": "__main__"}
+    txt, err = run_cells("D test 240행", G, sorted(CODE), wd)
+    (WORK / "smoke_b3_D_log.txt").write_text(txt, encoding="utf-8")
+    RD = json.load(open(wd / "h3s_report.json")) if (wd / "h3s_report.json").exists() else {}
+    check("D1 끝까지 감, 장치 하나: H3m 모델 10개 → H9 검증(fold 0) → H9 fold 5개 모두 장치 0, 구성 ii_h9, test 240행",
+          err is None and "== H3S DONE ==" in txt and "FAIL ==" not in txt and "FAILED" not in txt and RD.get("rerun") is True and RD["pick"]["cfg"] == "ii_h9"
+          and RD["h9"]["plan"] == {"0": [0, 1, 2, 3, 4]} and list(RD["h9"]["check"]) == ["0"] and all(f["test_rows"] == len(dtest) for f in RD["h9"]["folds"])
+          and len(RD["folds"]) == 10 and RD["h9"]["folds_done"] == [0, 1, 2, 3, 4])
+    subd = pd.read_parquet(wd / "submission.parquet")
+    check("D2 LoRA 자리 식(구성 ii_h9) · X 슬롯 적용 · 중심화·Sinkhorn이 이어지고 submission.parquet (240행, 2)",
+          mix_ok(G, C3["ii_h9"]["mix"], True) and RD["x_test"]["x_total"] > 0 and subd.shape == (len(dtest), 2) and (subd.model.map(G["L2I"]).values == G["final_lp"].argmax(1)).all(),
+          f"X {RD['x_test'].get('x_total')}개, 라벨 {subd.model.nunique()}종")
+    print(f"D 시간(초): {RD.get('segments_s')}")
+    print(f"\n최대 메모리(RSS) {rss_gb():.2f}GB")
+    print(f"== SMOKE {V} {'끝' if ok else '실패'} == {(time.time() - T0) / 60:.1f}분", flush=True)
+    sys.exit(0 if ok else 1)
 
 
 # ================================================================ (b′) 판독기 앙상블 판: A·B2·F·C·D (이 블록 뒤는 a·b 판 점검)

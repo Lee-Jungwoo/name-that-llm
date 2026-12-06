@@ -104,4 +104,23 @@
 - 시간(추정, 6,000행): n-gram 0.47 + 4B 6모델 약 0.9 + DeBERTa 약 0.2 + fp16 검증 약 0.1 + H3m fp16 10개(GPU마다 5개, fp16 속도 모름) + X 약 0.2. fp16이 bf16보다 느리지 않다면 GPU마다 5 × 6,000 × 0.93초 = 7.75시간이 상한이고, 그때는 예산 규칙이 구성 i로 내립니다. 커밋 실행이 fp16 속도를 처음 잽니다.
 - 점검: CPU 점검 b2(A 전체 fp16 ii 길, B2-1 일치 미달 → bf16 i, B2-2 예산 초과 → fp16 i, F 스레드 실패 이어 돌림, C 어댑터 없음 FAIL, D 채점 재실행 X 값 다시 계산). 통과하면 push.
 
+## 9. (b″) 4B + H3m2 + H9 판독기 앙상블 틀 (10:3x 추가, S1 msg_16fd72555ab0·msg_fc8064c827d6, H9 결과 전)
+
+- 목적: H9(8B L18A bf16 2 epoch, Colab, ctx_feb888ad0288)가 끝나면(약 15:30) 그날 '4B + H3m2 + H9' 판독기 앙상블을 제출. 지금은 틀만 만들고, H9 어댑터가 서버에 오면 데이터셋을 올려 커밋 실행합니다(제출은 S1).
+- 바탕: push·제출한 (b′) 노트북 `kernel_b2/ntl-v15-h3s-b2.ipynb`(md5 2b7c6009…, 읽기만). 생성기 `make_h3s_b3.py`가 문자열 치환 1번씩으로 `kernel_b3/ntl-v15-h3s-b3.ipynb`를 만들고, (b′) 대비 바뀐 셀이 [0, 8, 25, 27, 41]뿐이고 새 셀이 둘(H9 마크다운·실행, 셀 25 뒤)임을 assert합니다.
+  - 셀 8: 구성 넷 `ii_h9`(기본) / `i_h9` / `ii` / `i`(뒤 둘 = (b′) 상수 그대로), 판독기 가중 dict `h3s_mix`, H9 자리 `h3s_h9`(fold 어댑터 `ntl_lora_v15h9_fold{k}_s42.pt`, OOF `ntl_lora_v15h9_oof.npz`, 몸통 `fp16`), H3m 단계 여유 `h3s_rest_h` 0.25 → 1.0(H9 단계 포함).
+  - 셀 25(H3m 실행): `CFG.update`의 `h3s_mix_w8=cc["w8"]` → `h3s_mix=cc["mix"]` 한 곳.
+  - 새 H9 실행 셀: H3m 모델을 내린 뒤 같은 GPU들에 H9 몸통(양자화 없는 fp16, `h3k_build` 모드 `fp16`, R15·H3k 판독기 셀 그대로)을 올림 → GPU마다 첫 fold(GPU 0: fold 0, GPU 1: fold 1)로 그 fold 검증 행을 계산해 **H9 bf16 OOF와 1순위 일치**를 잼 → 모두 ≥ 0.98, 0으로 바꾼 행 0, 끝 예상(경과 + 검증 행 속도 × 그 GPU의 fold 수 × test 행 + 0.25시간) ≤ 8.0시간이면 fold 5개 test 추론(GPU 0 = 0·2·4, GPU 1 = 1·3, GPU마다 멈춤 규칙 8.0시간, 실패한 GPU의 fold는 다른 GPU에서 이어 돌림) → 구성 `<H3m 구성>_h9`. 아니면, 또는 이 단계의 어떤 오류든 **H9 없이 (b′) 구성 그대로**(멈추지 않음, `notes`에 기록). 커밋 실행에서 H9을 못 쓰면 S1에 알리고 push한 판을 고칩니다.
+  - 셀 27: LoRA 자리 = `lsm(Σ w_i · lsm(판독기_i, T_i))`, 판독기 = 4B fold 평균 / H3m 시드별 fold 평균의 평균 / H9 fold 평균, T_i = 각자 OOF NLL 최소 온도, 몫 0은 뺌, 몫 1 하나면 그 값 그대로 = `tools/eval/ntl_eval.py` config()와 같은 식. 게이트 입력도 이 값(mix). 블렌드 0.2 / 0.6 / 0.2, 게이트, X, 중심화, Sinkhorn 그대로.
+  - 메타데이터: (b′) 입력 + 우리 데이터셋 `blkbeansoymilk/ntl-v15-h9-weights`(H9 fold 어댑터 5개 + OOF npz). 생성기가 우리 계정·Qwen 공식만 assert. push 전에 원문을 result.md에 옮깁니다.
+- **가중** (`select_h3s_b3.py`, S1 지시): `H9=out/v15/H9/ntl_lora_v15h9_oof.npz:oof bash analysis_v15/E1_reader_ensemble/run_e1.sh next`의 X 판 로그(`e1_next_4B_H3m2_H9_x.log`)에서 fold 5개가 고른 nested 가중 가운데 가장 많이 나온 것(같은 수면 OOF 전체 SK가 높은 것). OOF 전체 최고와 다르면 로그에 적고 S1 status에 씁니다. `i_h9`는 같은 가중. 스크립트가 같은 가중의 E1 로그 SK를 재현하는지 assert하고, 구성마다 전체 OOF X T_p와 커널 안 OOF 점검 기대값을 냅니다.
+  - 틀 점검(가짜 H9 = H3m s1042 OOF, 가중 0.2/0.5/0.3): `i_h9` SK 0.660534 = E1 (iv-iii) 같은 가중 줄 0.6605(같은 판독기 셋) → 식 재현 확인.
+- **메모리** (T4 15GiB, GPU마다 모델 하나씩 차례로): H3m nf4 몸통 2.87GiB(b′ 커밋 실측, 최대 할당 4.95GiB) → 내린 뒤 H9 fp16 몸통 = 18층 × 192.9M + 임베딩 622.3M = 4.09B 파라미터 × 2바이트 = **7.63GiB** + LoRA·머리 fp32 0.03GiB + 배치 16 활성값(추정 1 ~ 2GiB) → 최대 약 9 ~ 10GiB(추정). 호스트 RAM: fp16 몸통을 CPU로 읽어 GPU로 옮기므로 올리는 동안 약 8GB(두 GPU 차례로), Kaggle 29GB 안.
+- **시간** (8B 모델 15개 = H3m 10 + H9 5, 4B 6개; 숨은 test 4,000 / 6,000행, 추정):
+  - (b′) 실측 바탕: n-gram 0.47시간, 4B 6모델 약 0.6 ~ 0.9, DeBERTa·X 약 0.3, H3m nf4-fp16 0.121 ~ 0.128초/행 × GPU마다 5모델 → 0.71 / 1.07시간. (b′) 전체 약 2.1 / 2.8시간.
+  - H9: 몸통 올리기 GPU마다 1 ~ 3분(디스크 읽기 8GB, b′ nf4 첫 판 80초) + 검증 540행(약 1분) + test: GPU 0이 fold 셋 × N × r. r은 아직 모름(양자화 풀기가 없어 nf4-fp16 0.12 ~ 0.13초/행보다 빠르거나 같다고 봄, 0.08 ~ 0.13) → 4,000행 0.27 ~ 0.43시간, 6,000행 0.40 ~ 0.65시간, 단계 합 약 0.35 ~ 0.75시간.
+  - **커널 전체 약 2.5 ~ 2.9 / 3.2 ~ 3.6시간** < 9시간. 커밋 실행이 r을 처음 잽니다(`rerun_est_h`).
+- 점검(push 전): CPU 점검 b3 — A 전체(구성 ii_h9, 검증 일치 1.0, fold 나누기, H9 로짓 = 따로 계산한 값, 섞기 식), H9-1 일치 미달 / H9-2 예산 초과 / H9-3 어댑터 없음 / H9-5 몸통 실패 → H9 없이 (b′) 구성 ii로 끝까지, H9-4 H3m bf16 + H9 → i_h9, F9 H9 스레드 실패 이어 돌림, D 채점 재실행 240행 장치 하나. 틀은 가짜 H9 상수(`h3s_b3_config_standin.json`, `kernel_b3_standin/`, push 안 함)로, 진짜 H9이 오면 진짜 상수로 다시 만들어 같은 점검(+ W4 진짜 H9 어댑터 키·cfg) 뒤 push.
+- H9이 오면 할 일 차례: (1) H9 산출물 확인(어댑터 5개·OOF 키 `oof`·`fold`·`ids`·`y`·`labels`, 이 커널의 fold와 같음) (2) E1 next(S1 지시 명령, expq) (3) `select_h3s_b3.py --h9 …` (4) `make_h3s_b3.py` (5) 데이터셋 `ntl-v15-h9-weights` 올리기 (6) CPU 점검 b3 (7) metadata 원문 result.md → push → 커밋 실행(expq) → S1 status(시간·H9 일치·커널 안 OOF).
+
 ## 7. 결과 칸 (결과가 나오면 채움)

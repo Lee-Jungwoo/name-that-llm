@@ -1,0 +1,100 @@
+######## (b″) 저장: analysis_v15/H3s_kernel/kernel_b3_standin/ntl-v15-h3s-b3.ipynb md5 662d5acee8a719d1129231d8a0141afe | 셀 45개 | 설정 h3s_b3_config_standin.json (가짜 H9 True) | 가중 4B 0.20 / H3m 0.50 / H9 0.30 (--w)
+-- (b′) 셀 0 diff
+@@ -1 +1,3 @@
+-> **v15-H3s(b′) · H3m 판독기 앙상블 제출 커널 (E1 (iv-ii)): v15의 LoRA 자리를 4B fold 평균(v15 셀 그대로)과 H3m(Qwen3-8B-Base 앞 18층 L18A, 우리가 PC에서 학습) 두 시드 fold 10개 평균의 log 확률 가중 평균(0.2 / 0.8, 다시 정규화, 게이트 입력도 섞은 값)으로 바꾸고, 게이트 뒤에 clean3 교차 인코더로 X 슬롯을 재분배합니다. H3m은 bitsandbytes nf4이고, 커널 첫 부분에서 계산 fp16을 검증 행으로 재서 일치 98% 이상이면 fp16 모델 10개, 아니면 bf16 seed 42 모델 5개(E1 (iv-i))로 자동 대체합니다. T4 두 장에 모델을 나눠 동시에 돌립니다. 블렌드 0.2 / 0.6 / 0.2, 회사 게이트, G2 중심화, Sinkhorn은 v15 그대로입니다.**
++> **v15-H3s(b″) · 4B + H3m + H9 판독기 앙상블 제출 커널: v15의 LoRA 자리를 4B fold 평균(v15 셀 그대로), H3m(Qwen3-8B-Base 앞 18층 L18A, PC nf4 학습) 두 시드 fold 10개 평균, H9(같은 구조, Colab bf16 2 epoch 학습) fold 5개 평균의 log 확률 가중 평균(4B 0.20 / H3m 0.50 / H9 0.30, E1 nested 가중, 다시 정규화, 게이트 입력도 섞은 값)으로 바꾸고, 게이트 뒤에 clean3 교차 인코더로 X 슬롯을 재분배합니다. H3m은 bitsandbytes nf4(계산 fp16, 검증 행 일치 98% 미만이면 bf16 seed 42 5개), H9은 양자화 없는 fp16 몸통이고 GPU마다 첫 fold의 검증 행으로 bf16 OOF와 일치를 잽니다. H9 일치가 98% 미만이거나 시간이 모자라거나 H9 단계가 실패하면 H9 없이 (b′)(4B 0.2 / H3m 0.8) 그대로 냅니다. T4 두 장에 모델을 나눠 동시에 돌립니다. 블렌드 0.2 / 0.6 / 0.2, 회사 게이트, G2 중심화, Sinkhorn은 v15 그대로입니다.**
++>
++> (b′) 판(`kernel_b2`)에서 만든 스크립트: `analysis_v15/H3s_kernel/make_h3s_b3.py`. 설계: `analysis_v15/H3s_kernel/design.md` 9장.
+-- (b′) 셀 25 diff
+@@ -193 +193 @@
+-    CFG.update(h3k_mode=mode, h3k_seeds=cc["seeds"], h3k_oof_file=cc["oof_file"], h3s_mix_w8=cc["w8"], b3_x_T=cc["T_full"], h3s_expect=cc["expect"])
++    CFG.update(h3k_mode=mode, h3k_seeds=cc["seeds"], h3k_oof_file=cc["oof_file"], h3s_mix=cc["mix"], b3_x_T=cc["T_full"], h3s_expect=cc["expect"])  # v15-H3s(b″): 가중 dict
+-- (b′) 셀 27 diff
+@@ -34 +34,3 @@
+-    # v15-H3s(b′): LoRA 자리 = 4B·H3m 판독기 log 확률(각자 OOF 온도)의 가중 평균을 다시 정규화 (E1 ntl_eval --readers, 게이트 입력 mix)
++    # v15-H3s(b″): LoRA 자리 = 4B·H3m·H9 판독기 log 확률(각자 OOF 온도)의 가중 평균을 다시 정규화 (E1 ntl_eval --readers config(), 게이트 입력 mix).
++    # 몫 0인 판독기는 빼고(H9을 못 쓴 구성은 H9 몫 0), 몫 1 하나면 그 log 확률 그대로
++    _mw = CFG["h3s_mix"]
+@@ -36,3 +38,12 @@
+-    _w8 = CFG["h3s_mix_w8"]
+-    lora_lp = log_softmax_np((1 - _w8) * lora_lp + _w8 * log_softmax_np(h3m_oof, T_H3M))
+-    lora_test_lp = log_softmax_np((1 - _w8) * lora_test_lp + _w8 * log_softmax_np(h3m_test, T_H3M))
++    _rd = [(_mw["4B"], lora_lp, lora_test_lp), (_mw["H3m"], log_softmax_np(h3m_oof, T_H3M), log_softmax_np(h3m_test, T_H3M))]
++    T_H9 = None
++    if _mw.get("H9", 0):
++        assert h9_oof is not None and h9_test is not None, "H9 몫이 있는데 H9 로짓이 없습니다."
++        T_H9 = best_temperature(h9_oof, y)
++        _rd.append((_mw["H9"], log_softmax_np(h9_oof, T_H9), log_softmax_np(h9_test, T_H9)))
++    _nz = [r_ for r_ in _rd if r_[0]]
++    if len(_nz) == 1 and _nz[0][0] == 1:
++        lora_lp, lora_test_lp = _nz[0][1], _nz[0][2]
++    else:
++        lora_lp = log_softmax_np(sum(w_ * a_ for w_, a_, _ in _nz))
++        lora_test_lp = log_softmax_np(sum(w_ * b_ for w_, _, b_ in _nz))
+@@ -40,2 +51,2 @@
+-    H3["mix"] = dict(w8=_w8, T_4B=float(T_LORA), T_H3M=float(T_H3M))
+-    print(f"LoRA 자리 = 판독기 앙상블 4B {1 - _w8:.1f} / H3m {_w8:.1f} (H3m 온도 {T_H3M}, 구성 {H3.get('pick')})")
++    H3["mix"] = dict(w=dict(_mw), T_4B=float(T_LORA), T_H3M=float(T_H3M), T_H9=None if T_H9 is None else float(T_H9))
++    print(f"LoRA 자리 = 판독기 앙상블 " + " / ".join(f"{n_} {w_:.2f}" for n_, w_ in _mw.items()) + f" (H3m 온도 {T_H3M}, H9 온도 {T_H9}, 구성 {H3.get('pick')})")
+-- (b′) 셀 41 diff
+@@ -84,0 +85,7 @@
++try:   # v15-H3s(b″): H9 기록
++    _h9 = H3.get("h9", {})
++    print(f"[H3S] H9: 씀 {_h9.get('used')} | 구성 {H3.get('pick')} | 검증 " + str({g: (v.get("re_top1_agree"), v.get("re_s", 0) / max(v.get("re_rows", 1), 1)) for g, v in _h9.get("check", {}).items()})
++          + f" | fold {_h9.get('folds_done')} 건너뜀 {len(_h9.get('skipped', []))} | 숨은 test H9 추론 예상 {_h9.get('rerun_est_h')} | GPU 최대 할당 {H3.get('peak_alloc_gib_h9')}")
++except Exception as e:  # noqa: BLE001
++    H3["notes"].append(f"H3S CHECK FAILED (H9 기록): {type(e).__name__}: {str(e)[:200]}")
++    print(H3["notes"][-1], flush=True)
+-- (b′) 셀 8 diff (h3s_cfgs 줄은 길어서 앞 300자)
+@@ -106 +106,2 @@
+-    h3s_cfgs={'ii': {'seeds': [[42, 'ntl_lora_v15h3_fold{k}_s42.pt'], [1042, 'ntl_lora_v15h3_fold{k}_s1042.pt']], 'oof_file': 'ntl_lora_v15h3m_mean2_oof.npz', 'w8': 0.8, 'T_full': {'gem': 1.5, 'glm': 2.0, 'fg53': 3.0, 'fgfl': 1.5}, 'expect': {'blend': 0.652023, 'gate': 0.652028, 'sk_nox': 0.653134,
++    h3s_cfgs={'ii': {'seeds': [[42, 'ntl_lora_v15h3_fold{k}_s42.pt'], [1042, 'ntl_lora_v15h3_fold{k}_s1042.pt']], 'oof_file': 'ntl_lora_v15h3m_mean2_oof.npz', 'mix': {'4B': 0.2, 'H3m': 0.8, 'H9': 0.0}, 'h9': False, 'T_full': {'gem': 1.5, 'glm': 2.0, 'fg53': 3.0, 'fgfl': 1.5}, 'expect': {'blend': 0.
++    # v15-H3s(b″): 구성 넷. H3m 실행 셀이 ii/i(계산 dtype)를 고르고, H9 실행 셀이 H9을 쓰면 <그 구성>_h9로 바꿈. mix = 판독기 가중 (몫 0은 뺌)
+@@ -109,2 +110,4 @@
+-    h3s_rest_h=0.25,             # H3m 추론 뒤 남은 구간(블렌드·게이트·교차 인코더·제출) 여유
+-    h3s_mix_w8=0.8,               # H3m 판독기 가중 (실행 셀이 고른 구성 값으로 다시 넣음)
++    h3s_rest_h=1.0,              # v15-H3s(b″): H3m 추론 뒤 남은 구간 여유 = H9 단계(몸통 올리기 + fold 5개, 추정 0.4 ~ 0.7시간) + 블렌드·게이트·교차 인코더·제출
++    h3s_mix={'4B': 0.2, 'H3m': 0.5, 'H9': 0.3},  # 판독기 가중 (H3m·H9 실행 셀이 고른 구성 값으로 다시 넣음)
++    h3s_h9=dict(file="ntl_lora_v15h9_fold{k}_s42.pt", seed=42, oof_file="ntl_lora_v15h9_oof.npz", mode="fp16"),  # v15-H3s(b″): H9 fold 어댑터·OOF(bf16 Colab 계산)·몸통 방식
++    h3s_h9_rest_h=0.25,          # H9 추론 뒤 남은 구간 여유 (H9 시간 예상에 더함, 예산은 h3s_budget_h)
+@@ -112 +115 @@
+-    b3_x_T={'gem': 1.5, 'glm': 2.0, 'fg53': 3.0, 'fgfl': 1.5},  # 실행 셀이 고른 구성의 전체 OOF T_p로 바꿈
++    b3_x_T={'gem': 1.5, 'glm': 1.5, 'fg53': 3.0, 'fgfl': 1.5},  # 실행 셀이 고른 구성의 전체 OOF T_p로 바꿈
+@@ -117 +120 @@
+-    h3s_expect={'blend': 0.652023, 'gate': 0.652028, 'sk_nox': 0.653134, 'gate_x': 0.65832, 'sk': 0.659055},  # 실행 셀이 고른 구성 값으로 바꿈
++    h3s_expect={'blend': 0.653137, 'gate': 0.652396, 'sk_nox': 0.652764, 'gate_x': 0.659058, 'sk': 0.658315},  # 실행 셀이 고른 구성 값으로 바꿈
+== (b″) (b′) 대비 바뀐 셀 [0, 8, 25, 27, 41], 새 셀 위치(새 번호) [26, 27]
+{
+  "id": "blkbeansoymilk/ntl-v15-h3s-b3",
+  "title": "ntl-v15-h3s-b3",
+  "code_file": "ntl-v15-h3s-b3.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "blkbeansoymilk/ntl-open-pool-20261118",
+    "blkbeansoymilk/ntl-lora-weights-v9-fullpool",
+    "blkbeansoymilk/ntl-deberta-v11h4",
+    "blkbeansoymilk/ntl-v15-h3k-weights",
+    "blkbeansoymilk/ntl-v15-h3s-xenc",
+    "blkbeansoymilk/ntl-v15-h9-weights"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/4b-base/1",
+    "qwen-lm/qwen-3/Transformers/8b-base/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}
+(b′) 노트북 md5 (바꾸지 않음): 2b7c6009201e7e2ce7bc98f6cd347a79
+make_h3s_b3 끝
