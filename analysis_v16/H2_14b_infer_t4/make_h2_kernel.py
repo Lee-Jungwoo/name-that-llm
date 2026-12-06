@@ -14,7 +14,7 @@ sys.path.insert(0, str(HERE))
 from h2_rows import pick_rows  # noqa: E402
 
 OWNER = "blkbeansoymilk"
-SLUG = "ntl-v16h2-14b-infer"
+SLUG = "ntl-v16h2-14b-t4"  # 옛 슬러그 ntl-v16h2-14b-infer는 지우고 다시 만들어도 QUEUED에 머묾(같은 메타 탐침은 즉시 RUNNING) → 새 슬러그
 DATASETS = [f"{OWNER}/ntl-v15-h3k-weights"]  # bitsandbytes 0.50.2 PyPI wheel만 씀
 MODELS = ["qwen-lm/qwen-3/Transformers/14b-base/1"]
 for src in DATASETS:
@@ -39,7 +39,7 @@ fp16 두 장 나누기(F)와 nf4-fp16 한 장에 하나(N)의 장별 최대 메�
 out = Path(sys.argv[1])
 nb = {"cells": [{"cell_type": "markdown", "metadata": {}, "source": MD.splitlines(True)},
                 {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": CELL.splitlines(True)}],
-      "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}},
+      "metadata": {"kernelspec": {"display_name": "Python 3 (ipykernel)", "language": "python", "name": "python3"}},  # b3 노트북 틀 (S1 msg_5a2de2369966)
       "nbformat": 4, "nbformat_minor": 4}
 meta = {"id": f"{OWNER}/{SLUG}", "title": SLUG, "code_file": f"{SLUG}.ipynb", "language": "python", "kernel_type": "notebook",
         "is_private": True, "enable_gpu": True, "enable_tpu": False, "enable_internet": False, "keywords": ["gpu"],
