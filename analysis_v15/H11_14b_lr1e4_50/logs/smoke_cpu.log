@@ -1,0 +1,93 @@
+===== expq v15_h11_smoke_cpu 시작 2026-12-06 09:58:40 =====
+### 2026-12-06 09:58:40 H11 CPU smoke 시작 (68f9ba1)
+out/v15/H11/smoke/run/train_h6c_run.py | md5 faf7c2fcccf6a8b21b4e0f50eaf618f6 | 원본 md5 7c8af11147252cca169f40826e4bffd7 | 'H6c' 줄 41개
+out/v15/H11/smoke/run/train_h8_run.py 저장: md5 f2a4da4177f2e144846d6b16df537617 | 'H8' 들어간 줄 60개 | 원본 md5 faf7c2fcccf6a8b21b4e0f50eaf618f6
+out/v15/H11/smoke/run/train_h8b_run.py 저장: md5 76c7cdf22010314fbd25359c717de80f | 원본 md5 f2a4da4177f2e144846d6b16df537617
+out/v15/H11/smoke/run/train_h11_run.py 저장: md5 65ee31af05377c07a75b0d3b1683404b | 원본 md5 76c7cdf22010314fbd25359c717de80f
+저장소의 train_h11_run.py = 지금 만든 사본
+PASS 토크나이저 tokenizer.json md5 = H6 PC 설계 2.1절 3f99a313c3754208a7f3acfccadc53cd
+PASS 토크나이저 tokenizer_config.json md5 = H6 PC 설계 2.1절 5a655ca7878bcd7dd398020de8f7df9b
+--- E_budget_stop: 종료 코드 5, 266초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H11/smoke/work/E_budget_stop.log
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 | 행 md5 = H3m 58d29eed… True -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10,513, gemin
+    == H8 시작 (H11: 곡선 멈춤은 50% 점만, 예산 0.1시간) (H8b: Stage 1 lr 0.0001, warmup 10%) (Colab 실행 사본, 백본 bf16, NTL_STOP_AT None): stage main | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H11/smoke/work/E_budget_stop_work | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-ll
+    == H8 BUDGET STOP == stage1_frac 1.0에서도 예상이 0.1시간을 넘어 시작하지 않습니다 (None). | 4.4분
+    멈춤
+PASS E 종료 코드 5, BUDGET STOP, BUDGET FRAC 줄 없음, 체크포인트 없음 rc 5
+PASS E T3 230,950행, 행 md5 = H3m True 
+PASS E 시작 줄 H11 (예산 7.0 기본값을 0.1로 덮음) 
+--- B1_25rec_50stop: 종료 코드 6, 351초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H11/smoke/work/B1_25rec_50stop.log
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 | 행 md5 = H3m 58d29eed… True -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10,513, gemin
+    == H8 시작 (H11: 곡선 멈춤은 50% 점만, 예산 7.0시간) (H8b: Stage 1 lr 0.0001, warmup 10%) (Colab 실행 사본, 백본 bf16, NTL_STOP_AT None): stage main | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H11/smoke/work/B1_25rec_50stop_work | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-
+    == H8 CURVE STOP == 점 4 BA 0.0407 < 1.9700 (H3m 2.0000 - 0.03). 이어 하지 않습니다(design.md 5장). | 5.8분
+    H8 곡선 점검 점 2/8 (2/8, 25%): BA 0.0389 vs H3m 2.0000 - 0.03 = 1.9700 -> 기준 아래, 기록만 하고 계속 (H11: 이 점에서는 멈추지 않음)
+    H8 곡선 점검 점 4/8 (4/8, 50%): BA 0.0407 vs H3m 2.0000 - 0.03 = 1.9700 -> 멈춤
+    [stage1-val] 1/8 (12%) | fold 0 검증 손실 2.9899 | BA 0.0463 | 0.3분 걸림 | 4.8분
+    [stage1-val] 2/8 (25%) | fold 0 검증 손실 2.9928 | BA 0.0389 | 0.3분 걸림 | 5.1분
+    [stage1-val] 3/8 (38%) | fold 0 검증 손실 2.9911 | BA 0.0370 | 0.3분 걸림 | 5.5분
+    [stage1-val] 4/8 (50%) | fold 0 검증 손실 2.9904 | BA 0.0407 | 0.3분 걸림 | 5.8분
+    고른 설정
+PASS B1 점 2 기록만·계속, 점 4 CURVE STOP(6), stage1_frac 1.0 8스텝 rc 6
+PASS B1 h11_gpu_main.json 곡선 기록: 점 2 ok False record_only True, 점 4 ok False record_only False, tag v15h11, lr 1e-4, warmup 10% {'2': {'step': 2, 'n_steps': 8, 'ba': 0.03888888888888889, 'loss': 2.99279522895813, 'h3m': 2.0, 'thr': 1.97, 'ok': False, 'record_only': True}, '4': {'step': 4, 'n_steps': 8, 'ba': 0.04074074074074074, 'loss': 2.99039626121521, 'h3m': 2.0, 'thr': 1.97, 'ok': False, 'record_only': False}}
+PASS B1 곡선 jsonl 점 스텝 1~4 [1, 2, 3, 4]
+--- B2_25rec_50pass: 종료 코드 1, 372초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H11/smoke/work/B2_25rec_50pass.log
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 | 행 md5 = H3m 58d29eed… True -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10,513, gemin
+    == H8 시작 (H11: 곡선 멈춤은 50% 점만, 예산 7.0시간) (H8b: Stage 1 lr 0.0001, warmup 10%) (Colab 실행 사본, 백본 bf16, NTL_STOP_AT None): stage main | 구조 L18A | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H11/smoke/work/B2_25rec_50pass_work | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-
+    == H8 FAIL == LoRA 학습을 마치지 못했습니다(STAGE1 미완료 또는 탐침 멈춤). | 6.2분
+    H8 곡선 점검 점 2/8 (2/8, 25%): BA 0.0389 vs H3m 2.0000 - 0.03 = 1.9700 -> 기준 아래, 기록만 하고 계속 (H11: 이 점에서는 멈추지 않음)
+    H8 곡선 점검 점 4/8 (4/8, 50%): BA 0.0407 vs H3m -1.0000 - 0.03 = -1.0300 -> 계속
+    [stage1-val] 1/8 (12%) | fold 0 검증 손실 2.9899 | BA 0.0463 | 0.3분 걸림 | 4.7분
+    [stage1-val] 2/8 (25%) | fold 0 검증 손실 2.9928 | BA 0.0389 | 0.3분 걸림 | 5.1분
+    [stage1-val] 3/8 (38%) | fold 0 검증 손실 2.9911 | BA 0.0370 | 0.3분 걸림 | 5.4분
+    [stage1-val] 4/8 (50%) | fold 0 검증 손실 2.9904 | BA 0.0407 | 0.3분 걸림 | 5.8분
+    [stage1-val] 5/8 (62%) | fold 0 검증 손실 2.9888 | BA 0.0407 | 0.3분 걸림 | 6.2분
+    [stage1] 체크포인트 저장: 5/8 스텝 | 1.8분
+    고른 설정
+PASS B2 점 2 기록만, 점 4 계속, CURVE STOP 없음, 5스텝에서 끊음(종료 코드 1, 체크포인트 5/8) rc 1 ck (5, 8)
+PASS B1·B2 배치 순서 해시 같음 (['5bfee905cb21'], ['5bfee905cb21'])
+### H11 SMOKE 통과 | 992초
+	Command being timed: "out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v15/H11_14b_lr1e4_50/smoke_cpu.py out/v15/H11/smoke/run/train_h11_run.py out/v15/H11/smoke/work out/v15/H11/smoke/tok"
+	User time (seconds): 959.08
+	System time (seconds): 31.85
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:32.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1601616
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 17025547
+	Voluntary context switches: 10633
+	Involuntary context switches: 19029
+	Swaps: 0
+	File system inputs: 4096
+	File system outputs: 239680
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+	Command being timed: "bash -c bash analysis_v15/H11_14b_lr1e4_50/run_smoke.sh"
+	User time (seconds): 959.39
+	System time (seconds): 31.94
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:32.63
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1601616
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 17048437
+	Voluntary context switches: 10663
+	Involuntary context switches: 19322
+	Swaps: 0
+	File system inputs: 4096
+	File system outputs: 254256
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
