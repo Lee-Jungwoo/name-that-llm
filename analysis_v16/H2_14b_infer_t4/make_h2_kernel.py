@@ -44,8 +44,8 @@ nb = {"cells": [{"cell_type": "markdown", "metadata": {}, "source": MD.splitline
 meta = {"id": f"{OWNER}/{SLUG}", "title": SLUG, "code_file": f"{SLUG}.ipynb", "language": "python", "kernel_type": "notebook",
         "is_private": True, "enable_gpu": True, "enable_tpu": False, "enable_internet": False, "keywords": ["gpu"],
         "dataset_sources": DATASETS, "kernel_sources": [], "competition_sources": ["name-that-llm"], "model_sources": MODELS,
-        # v15-H3s(b′)와 같은 이미지 (torch 2.11.0+cu130, bitsandbytes 0.50.2 wheel이 T4 두 장에서 통과한 환경)
-        "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+        # docker_image 고정 뺌: 고정한 de153e6d… 이미지는 12-06 저녁부터 Kaggle에서 QUEUED에 머묾(S1 R14 탐침, msg_ef6053304a87).
+        # 최신 기본 이미지에서 bitsandbytes wheel 설치가 실패하면 커널이 그 오류를 적고 N을 안 잼(F는 그대로 잼).
         "machine_shape": "NvidiaTeslaT4"}
 out.mkdir(parents=True, exist_ok=True)
 json.dump(nb, open(out / f"{SLUG}.ipynb", "w"), ensure_ascii=False, indent=1)
