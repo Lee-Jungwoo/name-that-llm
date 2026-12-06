@@ -90,7 +90,7 @@ rc, E, wd, od = run("E_budget_stop", dict(main_budget_h=0.1))
 check("E 종료 코드 5, BUDGET STOP, BUDGET FRAC 줄 없음, 체크포인트 없음", rc == 5 and "== H8 BUDGET STOP ==" in E and "== H8 BUDGET FRAC" not in E
       and not (wd / "ntl_lora_v15h11_stage1_ckpt.pt").exists(), f"rc {rc}")
 check("E T3 230,950행, 행 md5 = H3m True", "230,950행 (기대 230,950)" in E and "행 md5 = H3m 58d29eed… True" in E)
-check("E 시작 줄 H11 (예산 7.0 기본값을 0.1로 덮음)", "H11: 곡선 멈춤은 50% 점만, 예산 0.1시간" in E)
+check("E 시작 줄 H11 (27층·깊이 8개·기록만·발산 멈춤, 예산 9.0 기본값을 0.1로 덮음)", "H11: 14B 앞 27층 깊이 [2, 4, 6, 8, 12, 16, 20, 27], 곡선은 기록만·발산 멈춤, 예산 0.1시간" in E)
 
 check("E T2 앞 27층·LoRA 108·학습 파라미터·남는 키 143 -> True, 깊이 8개", re.search(r"^T2 .*-> True", E, re.M) is not None
       and "깊이 [2, 4, 6, 8, 12, 16, 20, 27]" in E, re.findall(r"^T2 .*", E, re.M)[:1])
