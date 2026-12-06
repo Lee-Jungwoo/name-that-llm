@@ -1,6 +1,7 @@
 """v16-H2 CPU smoke (design.md 8장). 커널 셀 원문(make_h2_kernel.py --cell)을 CPU 모드로 돌립니다. 숫자는 의미 없음.
 작은 모델: 14B처럼 40층인 무작위 Qwen3Model(hidden 64, 이 smoke가 seed 0으로 만듦, 외부 가중치 없음) + 실제 Qwen3 토크나이저(md5 대조).
-  S1. 기본: 행 1,540(앞 96행만 추론), F·F2 잼, N은 CPU라 안 잼, sha 다름 기록, 층 통계 28개, 결론 = 경우 1(F)
+  S1. 기본: 행 1,540(앞 96행만 추론), F 잼(F2는 2차에서 안 잼), N은 CPU라 안 잼, sha 다름 기록, 층 통계 28개, 결론 = 경우 1(F)
+      2차(design.md 10장): 토큰 예산을 4,800으로 작게 해 쪼갬이 일어나는지, 합성 배치 셋, 토크나이저 대조(같은 파일 → 96/96 같음)
   S2. 5층 출력에 inf 하나 → (c) 넘침이 잡히고 결론 = 경로 없음(N·B 없음)
   S3. 시간 규칙 0시간 → F 안 잼, 결론 = 경로 없음
   S4. 결론 규칙 표(design.md 5장)를 가짜 값 7가지로
@@ -64,7 +65,7 @@ def run(tag, **env):
 
 
 # S1
-p, res = run("s1")
+p, res = run("s1", H2_TOK_BUDGET="4800")
 F = res.get("phases", {}).get("F", {})
 check("S1 종료 코드 0, DONE·판정 입력 줄", p.returncode == 0 and "== H2 DONE ==" in p.stdout and "판정 입력: v16-H2 결론 =" in p.stdout)
 check("S1 행 1,540(fold 0 540) 고름, train md5 같음", res.get("rows", {}).get("n") == 96 and res.get("train_md5_same") is True)
@@ -80,7 +81,19 @@ check("S1 무작위 LoRA 크기 A 0.0225·B 0.0188 (108개씩)", ri.get("n_A") =
       and abs(ri.get("B_std_median", 0) - 0.0188) < 0.002, ri)
 st = F.get("stats", {})
 check("S1 층 통계 28개, 넘침 없음", len(st.get("max_abs_by_layer", [])) == 28 and F.get("overflow") is False and st.get("nan_total") == 0, st.get("max_abs"))
-check("S1 F2(스레드 둘) 잼", res.get("phases", {}).get("F2", {}).get("measured") is True and not res["phases"]["F2"].get("errors"), res.get("phases", {}).get("F2"))
+check("S1 F2 안 잼(2차)", res.get("phases", {}).get("F2", {}).get("measured") is False, res.get("phases", {}).get("F2"))
+bt = F.get("batching", {})
+check("S1 토큰 예산 쪼갬: 배치 8이 생기고 행 수 그대로, 배치마다 폭 x 행 ≤ 4,800(한 행 배치 빼고)",
+      bt.get("budget") == 4800 and "8" in bt.get("by_size", {}) and sum(int(k) * v for k, v in bt.get("by_size", {}).items()) == 96
+      and bt.get("max_tokens_per_batch", 1e9) <= 4800, bt)
+pr = F.get("probes", [])
+check("S1 합성 배치 셋 8x768·16x640·16x384, (a)에 드는 것 둘, OOM 없음",
+      [(x.get("bs"), x.get("tokens")) for x in pr] == [(8, 768), (16, 640), (16, 384)] and [x.get("in_rule") for x in pr] == [True, True, False]
+      and not any(x.get("oom") for x in pr) and all(x.get("finite") for x in pr), pr)
+tc = res.get("tok_check", {})
+check("S1 토크나이저 대조: A(config 바꿔치기)·B(서버 md5) 96/96 같음, config 키 차이 없음",
+      tc.get("rows") == 96 and tc.get("A_same_rows") == 96 and tc.get("B_same_rows") == 96 and tc.get("all_same") is True and tc.get("config_diff_keys") == [], tc)
+check("S1 F 내린 뒤 기록(CPU는 None)", "free_after_F" in res and res["free_after_F"].get("ok") is None, res.get("free_after_F"))
 check("S1 N 안 잼(CPU), B 조건부 안 잼", res["phases"].get("N", {}).get("measured") is False and res["phases"].get("B", {}).get("measured") is False)
 check("S1 결론 = 경우 1 F, fold 5", res.get("decision", {}).get("pick") == "F" and res["decision"].get("folds") == 5, res.get("decision"))
 z = __import__("numpy").load(WORK / "s1/h2_stats.npz")

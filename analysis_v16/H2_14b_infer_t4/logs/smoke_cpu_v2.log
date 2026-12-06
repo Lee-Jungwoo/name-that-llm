@@ -1,0 +1,157 @@
+### 2026-12-07 01:43:50 H2 CPU smoke 시작 (23d51bb)
+13ddf69251a0c354d7434685f5a7e222  analysis_v16/H2_14b_infer_t4/h2_measure.py
+2c41e90d7014d238365fcfb3ce4094c4  analysis_v16/H2_14b_infer_t4/h2_rows.py
+9736257bbdbadcdddcf5560e4ff69491  analysis_v16/H2_14b_infer_t4/make_h2_kernel.py
+PASS 토크나이저 tokenizer.json md5 = 14B(H6 설계 2.1절) 3f99a313c3754208a7f3acfccadc53cd
+PASS 토크나이저 tokenizer_config.json md5 = 14B(H6 설계 2.1절) 5a655ca7878bcd7dd398020de8f7df9b
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 37.56it/s]
+셀 원문: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H2/smoke/cell.py (fold 0 540행 + 다른 fold 1000행, 토크나이저 대조 200행) 
+PASS 셀 원문 만듦 
+--- s1 종료 코드 0 (48초)
+행 96개 (fold 0 540 + fold 1~4 seed 0 1,000) | train.csv md5 같음 True
+토큰화 {'seconds': 0.55, 'truncated': 0, 'sep': [271], 'max_tokens': 652, 'mean_tokens': 287.8}
+토크나이저 대조(200행, 기록만): {'rows': 96, 'config_diff_keys': [], 'h11_cfg_md5': '5a655ca7878bcd7dd398020de8f7df9b', 'A_same_rows': 96, 'A_diff_rows': [], 'A_bos_pad': {'kaggle': [None, 151643, 151643], 'h11': [None, 151643, 151643]}, 'B_rows': 96, 'B_same_rows': 96, 'B_diff_rows': [], 'B_ref': '서버 transformers 5.24.1, out/v15/H9/smoke/tok8b (tokenizer.json 3f99a313, tokenizer_config.json 5a655ca7), fold 0 앞 200행', 'all_same': True}
+무작위 LoRA·머리 (seed 42): {'n_A': 108, 'n_B': 108, 'A_std_median': 0.022614002227783203, 'B_std_median': 0.018776598386466503, 'head_w_md5': 'd862476c16e2b1284dc84039e7cc755d'}
+[F] 올림: {'mode': 'F', 'gpu': None, 'n_orig': 40, 'keep': 27, 'hidden': 64, 'n_lora': 108, 'n_linear4bit': 0, 'trainable': 203794, 'depths': [2, 4, 6, 8, 12, 16, 20, 27], 'missing': 0, 'unexpected': 143, 'unexpected_kept': 0, 'emb_dtype': 'torch.float32', 'emb_device': 'cpu', 'amp': 'None', 'head_device': 'cpu', 'layers_gpu0': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'layers_dev': ['cpu'], 'split_rule': {'gpu0': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'gpu1': [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], 'others': {'embed_tokens': 'cpu', 'norm': 'cpu', 'rotary_emb': 'cpu'}}, 'device_map_sample': {'embed_tokens': 'cpu', 'layers.0': 'cpu', 'layers.1': 'cpu', 'layers.26': 'cpu', 'norm': 'cpu', 'rotary_emb': 'cpu'}, 'load_s': 2.9, 'total_s': 3.0, 'alloc_gib': None}
+[F] 합성 배치 8x768: OOM False | 초/배치 2.599 | 최대 메모리 None | alloc ≤ 13.5 None
+[F] 합성 배치 16x640: OOM False | 초/배치 3.991 | 최대 메모리 None | alloc ≤ 13.5 None
+[F] 합성 배치 16x384: OOM False | 초/배치 2.013 | 최대 메모리 None | alloc ≤ 13.5 None
+[F] 배치 나눔(토큰 예산 4800): {'budget': 4800, 'n_batches': 10, 'by_size': {'4': 2, '8': 5, '16': 3}, 'max_width_full16': 256, 'max_width': 652, 'max_tokens_per_batch': 4352}
+[F] 실제 행 96개 배치 16: 12.0초 = 0.1254초/행 (통계 뺀 값 0.1201) | 초/행·fold 0.1201 | 비정상 로짓 0행 | 최대 메모리 None | NaN 0 inf 0 최대 |h| 0.5 (층 27) | 넘침 False
+[F] 층별 최대 |h| [0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3, 0.3, 0.3, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+F 내린 뒤 장별 alloc {'alloc_gib': None, 'ok': None}
+판정 입력: v16-H2 결론 = 14B = fp16 두 장 나누기, fold 5개 (초/행·fold 0.1201) → 4B + 8B + 14B 커널 전체 약 3.8시간(6,000행) / 2.77시간(4,000행) | F(OOM False, 초/행·fold 0.1201, 넘침 False) | N(안 잼) | sha 같음 False | 경우 1 F 통과 | 2차: 토큰 예산 4800 | 토크나이저 200행 같음 True | F 내린 뒤 alloc None
+== H2 DONE == 0.013시간
+PASS S1 종료 코드 0, DONE·판정 입력 줄 
+PASS S1 행 1,540(fold 0 540) 고름, train md5 같음 
+PASS S1 sha 다름 기록(작은 모델) 뒤 계속 
+PASS S1 구조: 앞 27층, LoRA 108, 깊이 8, 남긴 층 남는 키 0 {'mode': 'F', 'gpu': None, 'n_orig': 40, 'keep': 27, 'hidden': 64, 'n_lora': 108, 'n_linear4bit': 0, 'trainable': 203794, 'depths': [2, 4, 6, 8, 12, 16, 20, 27], 'missing': 0, 'unexpected': 143, 'unexpected_kept': 0, 'emb_dtype': 'torch.float32', 'emb_device': 'cpu', 'amp': 'None', 'head_device': 'cpu', 'layers_gpu0': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'layers_dev': ['cpu'], 'split_rule': {'gpu0': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'gpu1': [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], 'others': {'embed_tokens': 'cpu', 'norm': 'cpu', 'rotary_emb': 'cpu'}}, 'device_map_sample': {'embed_tokens': 'cpu', 'layers.0': 'cpu', 'layers.1': 'cpu', 'layers.26': 'cpu', 'norm': 'cpu', 'rotary_emb': 'cpu'}, 'load_s': 2.9, 'total_s': 3.0, 'alloc_gib': None}
+PASS S1 나누기 규칙: 층 0~12 / 13~26, 임베딩·rotary GPU 0 자리, norm GPU 1 자리 {'gpu0': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'gpu1': [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], 'others': {'embed_tokens': 'cpu', 'norm': 'cpu', 'rotary_emb': 'cpu'}}
+PASS S1 무작위 LoRA 크기 A 0.0225·B 0.0188 (108개씩) {'n_A': 108, 'n_B': 108, 'A_std_median': 0.022614002227783203, 'B_std_median': 0.018776598386466503, 'head_w_md5': 'd862476c16e2b1284dc84039e7cc755d'}
+PASS S1 층 통계 28개, 넘침 없음 0.507259726524353
+PASS S1 F2 안 잼(2차) {'measured': False, 'reason': '2차에서 안 잼 (design.md 10.2)'}
+PASS S1 토큰 예산 쪼갬: 배치 8이 생기고 행 수 그대로, 배치마다 폭 x 행 ≤ 4,800(한 행 배치 빼고) {'budget': 4800, 'n_batches': 10, 'by_size': {'4': 2, '8': 5, '16': 3}, 'max_width_full16': 256, 'max_width': 652, 'max_tokens_per_batch': 4352}
+PASS S1 합성 배치 셋 8x768·16x640·16x384, (a)에 드는 것 둘, OOM 없음 [{'bs': 8, 'tokens': 768, 'oom': False, 'error': None, 's_per_batch': 2.599, 'finite': True, 'peaks': None, 'in_rule': True, 'alloc_le_soft': None}, {'bs': 16, 'tokens': 640, 'oom': False, 'error': None, 's_per_batch': 3.991, 'finite': True, 'peaks': None, 'in_rule': True, 'alloc_le_soft': None}, {'bs': 16, 'tokens': 384, 'oom': False, 'error': None, 's_per_batch': 2.013, 'finite': True, 'peaks': None, 'in_rule': False, 'alloc_le_soft': None}]
+PASS S1 토크나이저 대조: A(config 바꿔치기)·B(서버 md5) 96/96 같음, config 키 차이 없음 {'rows': 96, 'config_diff_keys': [], 'h11_cfg_md5': '5a655ca7878bcd7dd398020de8f7df9b', 'A_same_rows': 96, 'A_diff_rows': [], 'A_bos_pad': {'kaggle': [None, 151643, 151643], 'h11': [None, 151643, 151643]}, 'B_rows': 96, 'B_same_rows': 96, 'B_diff_rows': [], 'B_ref': '서버 transformers 5.24.1, out/v15/H9/smoke/tok8b (tokenizer.json 3f99a313, tokenizer_config.json 5a655ca7), fold 0 앞 200행', 'all_same': True}
+PASS S1 F 내린 뒤 기록(CPU는 None) {'alloc_gib': None, 'ok': None}
+PASS S1 N 안 잼(CPU), B 조건부 안 잼 
+PASS S1 결론 = 경우 1 F, fold 5 {'case': '1 F 통과', 'pick': 'F', 'folds': 5, 's': 0.1201, 'kernel_h': {'6000': 3.8, '4000': 2.77}, 'line': '14B = fp16 두 장 나누기, fold 5개 (초/행·fold 0.1201) → 4B + 8B + 14B 커널 전체 약 3.8시간(6,000행) / 2.77시간(4,000행)'}
+PASS S1 h2_stats.npz (F 로짓 96 x 18, 층 28) 
+--- s2 종료 코드 0 (50초)
+행 96개 (fold 0 540 + fold 1~4 seed 0 1,000) | train.csv md5 같음 True
+토큰화 {'seconds': 0.66, 'truncated': 0, 'sep': [271], 'max_tokens': 652, 'mean_tokens': 287.8}
+토크나이저 대조(200행, 기록만): {'rows': 96, 'config_diff_keys': [], 'h11_cfg_md5': '5a655ca7878bcd7dd398020de8f7df9b', 'A_same_rows': 96, 'A_diff_rows': [], 'A_bos_pad': {'kaggle': [None, 151643, 151643], 'h11': [None, 151643, 151643]}, 'B_rows': 96, 'B_same_rows': 96, 'B_diff_rows': [], 'B_ref': '서버 transformers 5.24.1, out/v15/H9/smoke/tok8b (tokenizer.json 3f99a313, tokenizer_config.json 5a655ca7), fold 0 앞 200행', 'all_same': True}
+무작위 LoRA·머리 (seed 42): {'n_A': 108, 'n_B': 108, 'A_std_median': 0.022614002227783203, 'B_std_median': 0.018776598386466503, 'head_w_md5': 'd862476c16e2b1284dc84039e7cc755d'}
+[F] 올림: {'mode': 'F', 'gpu': None, 'n_orig': 40, 'keep': 27, 'hidden': 64, 'n_lora': 108, 'n_linear4bit': 0, 'trainable': 203794, 'depths': [2, 4, 6, 8, 12, 16, 20, 27], 'missing': 0, 'unexpected': 143, 'unexpected_kept': 0, 'emb_dtype': 'torch.float32', 'emb_device': 'cpu', 'amp': 'None', 'head_device': 'cpu', 'layers_gpu0': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'layers_dev': ['cpu'], 'split_rule': {'gpu0': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'gpu1': [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], 'others': {'embed_tokens': 'cpu', 'norm': 'cpu', 'rotary_emb': 'cpu'}}, 'device_map_sample': {'embed_tokens': 'cpu', 'layers.0': 'cpu', 'layers.1': 'cpu', 'layers.26': 'cpu', 'norm': 'cpu', 'rotary_emb': 'cpu'}, 'load_s': 3.2, 'total_s': 3.3, 'alloc_gib': None}
+[F] 합성 배치 8x768: OOM False | 초/배치 2.614 | 최대 메모리 None | alloc ≤ 13.5 None
+[F] 합성 배치 16x640: OOM False | 초/배치 4.022 | 최대 메모리 None | alloc ≤ 13.5 None
+[F] 합성 배치 16x384: OOM False | 초/배치 2.041 | 최대 메모리 None | alloc ≤ 13.5 None
+[F] 배치 나눔(토큰 예산 10240): {'budget': 10240, 'n_batches': 7, 'by_size': {'8': 2, '16': 5}, 'max_width_full16': 424, 'max_width': 652, 'max_tokens_per_batch': 6784}
+[F] 실제 행 96개 배치 16: 12.5초 = 0.1298초/행 (통계 뺀 값 0.1247) | 초/행·fold 0.1247 | 비정상 로짓 1행 | 최대 메모리 None | NaN 139776 inf 1 최대 |h| 0.5 (층 27) | 넘침 True
+[F] 층별 최대 |h| [0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3, 0.3, 0.3, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+F 내린 뒤 장별 alloc {'alloc_gib': None, 'ok': None}
+판정 입력: v16-H2 결론 = 14B 제출 경로 없음(F·N·B 모두 실패 또는 안 잼), S1 결정 요청 | F(OOM False, 초/행·fold 0.1247, 넘침 True) | N(안 잼) | sha 같음 False | 경우 4 경로 없음 | 2차: 토큰 예산 10240 | 토크나이저 200행 같음 True | F 내린 뒤 alloc None
+== H2 DONE == 0.013시간
+PASS S2 inf가 5층 출력(은닉 상태 6)부터 잡힘 [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+PASS S2 결론 = 경로 없음 {'case': '4 경로 없음', 'pick': None, 'folds': 0, 's': None, 'kernel_h': None, 'line': '14B 제출 경로 없음(F·N·B 모두 실패 또는 안 잼), S1 결정 요청'}
+--- s3 종료 코드 0 (5초)
+== H2 START == 2026-12-07 01:45:39 | CPU 모드 True | 시간 규칙 0.0시간
+환경 {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'python': '3.12.3', 'n_gpu': 0, 'gpus': [], 'gpu_total_gib': []} | bitsandbytes None
+몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H2/smoke/tiny | 대회 데이터 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/name-that-llm
+sha256 8개 + md5 6개 대조: 모두 같음 False | 다른 파일 ['model-00001-of-00008.safetensors', 'model-00002-of-00008.safetensors', 'model-00003-of-00008.safetensors', 'model-00004-of-00008.safetensors', 'model-00005-of-00008.safetensors', 'model-00006-of-00008.safetensors', 'model-00007-of-00008.safetensors', 'model-00008-of-00008.safetensors', 'config.json', 'model.safetensors.index.json', 'vocab.json', 'merges.txt'] | 0.0초
+행 96개 (fold 0 540 + fold 1~4 seed 0 1,000) | train.csv md5 같음 True
+토큰화 {'seconds': 0.56, 'truncated': 0, 'sep': [271], 'max_tokens': 652, 'mean_tokens': 287.8}
+토크나이저 대조(200행, 기록만): {'rows': 96, 'config_diff_keys': [], 'h11_cfg_md5': '5a655ca7878bcd7dd398020de8f7df9b', 'A_same_rows': 96, 'A_diff_rows': [], 'A_bos_pad': {'kaggle': [None, 151643, 151643], 'h11': [None, 151643, 151643]}, 'B_rows': 96, 'B_same_rows': 96, 'B_diff_rows': [], 'B_ref': '서버 transformers 5.24.1, out/v15/H9/smoke/tok8b (tokenizer.json 3f99a313, tokenizer_config.json 5a655ca7), fold 0 앞 200행', 'all_same': True}
+시간 규칙: 경과 0.00h + F 추정 0.50h > 0.0h → F 안 잼
+판정 입력: v16-H2 결론 = 14B 제출 경로 없음(F·N·B 모두 실패 또는 안 잼), S1 결정 요청 | F(안 잼) | N(안 잼) | sha 같음 False | 경우 4 경로 없음 | 2차: 토큰 예산 10240 | 토크나이저 200행 같음 True | F 내린 뒤 alloc None
+== H2 DONE == 0.001시간
+PASS S3 시간 규칙으로 F 안 잼, 결론 경로 없음 {'case': '4 경로 없음', 'pick': None, 'folds': 0, 's': None, 'kernel_h': None, 'line': '14B 제출 경로 없음(F·N·B 모두 실패 또는 안 잼), S1 결정 요청'}
+--- s4_c1 종료 코드 0 (4초)
+== H2 START == 2026-12-07 01:45:44 | CPU 모드 True | 시간 규칙 2.5시간
+환경 {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'python': '3.12.3', 'n_gpu': 0, 'gpus': [], 'gpu_total_gib': []} | bitsandbytes None
+몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H2/smoke/tiny | 대회 데이터 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/name-that-llm
+sha256 8개 + md5 6개 대조: 모두 같음 False | 다른 파일 ['model-00001-of-00008.safetensors', 'model-00002-of-00008.safetensors', 'model-00003-of-00008.safetensors', 'model-00004-of-00008.safetensors', 'model-00005-of-00008.safetensors', 'model-00006-of-00008.safetensors', 'model-00007-of-00008.safetensors', 'model-00008-of-00008.safetensors', 'config.json', 'model.safetensors.index.json', 'vocab.json', 'merges.txt'] | 0.0초
+행 96개 (fold 0 540 + fold 1~4 seed 0 1,000) | train.csv md5 같음 True
+판정 입력: v16-H2 결론 = 14B = fp16 두 장 나누기, fold 5개 (초/행·fold 0.4) → 4B + 8B + 14B 커널 전체 약 6.3시간(6,000행) / 4.49시간(4,000행) | F(OOM False, 초/행·fold 0.4, 넘침 False) | N(OOM False, 초/행·fold 0.2, 넘침 False) | sha 같음 False | 경우 1 F 통과 | 2차: 토큰 예산 10240 | 토크나이저 200행 같음 None | F 내린 뒤 alloc None
+== H2 DONE == 0.001시간
+PASS S4 c1 F 통과 14B = fp16 두 장 나누기, fold 5개 (초/행·fold 0.4) → 4B + 8B + 14B 커널 전체 약 6.3시간(6,000행) / 4.49시간(4,000행)
+--- s4_c2 종료 코드 0 (4초)
+== H2 START == 2026-12-07 01:45:49 | CPU 모드 True | 시간 규칙 2.5시간
+환경 {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'python': '3.12.3', 'n_gpu': 0, 'gpus': [], 'gpu_total_gib': []} | bitsandbytes None
+몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H2/smoke/tiny | 대회 데이터 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/name-that-llm
+sha256 8개 + md5 6개 대조: 모두 같음 False | 다른 파일 ['model-00001-of-00008.safetensors', 'model-00002-of-00008.safetensors', 'model-00003-of-00008.safetensors', 'model-00004-of-00008.safetensors', 'model-00005-of-00008.safetensors', 'model-00006-of-00008.safetensors', 'model-00007-of-00008.safetensors', 'model-00008-of-00008.safetensors', 'config.json', 'model.safetensors.index.json', 'vocab.json', 'merges.txt'] | 0.0초
+행 96개 (fold 0 540 + fold 1~4 seed 0 1,000) | train.csv md5 같음 True
+판정 입력: v16-H2 결론 = 14B = nf4-fp16 한 장에 하나(두 장 동시), fold 5개 (초/행·fold 0.2) → 4B + 8B + 14B 커널 전체 약 4.8시간(6,000행) / 3.54시간(4,000행) | H11 끝에 nf4 1순위 일치 ≥ 0.98 점검 필요 | F(OOM False, 초/행·fold 0.8, 넘침 False) | N(OOM False, 초/행·fold 0.2, 넘침 False) | sha 같음 False | 경우 2 F (a)/(b) 실패, N 통과 | 2차: 토큰 예산 10240 | 토크나이저 200행 같음 None | F 내린 뒤 alloc None
+== H2 DONE == 0.001시간
+PASS S4 c2 F 느림, N 통과 14B = nf4-fp16 한 장에 하나(두 장 동시), fold 5개 (초/행·fold 0.2) → 4B + 8B + 14B 커널 전체 약 4.8시간(6,000행) / 3.54시간(4,000행) | H11 끝에 nf4 1순위 일치 ≥ 0.98 점검 필요
+--- s4_c3 종료 코드 0 (4초)
+== H2 START == 2026-12-07 01:45:53 | CPU 모드 True | 시간 규칙 2.5시간
+환경 {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'python': '3.12.3', 'n_gpu': 0, 'gpus': [], 'gpu_total_gib': []} | bitsandbytes None
+몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H2/smoke/tiny | 대회 데이터 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/name-that-llm
+sha256 8개 + md5 6개 대조: 모두 같음 False | 다른 파일 ['model-00001-of-00008.safetensors', 'model-00002-of-00008.safetensors', 'model-00003-of-00008.safetensors', 'model-00004-of-00008.safetensors', 'model-00005-of-00008.safetensors', 'model-00006-of-00008.safetensors', 'model-00007-of-00008.safetensors', 'model-00008-of-00008.safetensors', 'config.json', 'model.safetensors.index.json', 'vocab.json', 'merges.txt'] | 0.0초
+행 96개 (fold 0 540 + fold 1~4 seed 0 1,000) | train.csv md5 같음 True
+판정 입력: v16-H2 결론 = 14B = nf4-fp16 한 장에 하나(두 장 동시), fold 5개 (초/행·fold 0.25) → 4B + 8B + 14B 커널 전체 약 5.22시간(6,000행) / 3.82시간(4,000행) | H11 끝에 nf4 1순위 일치 ≥ 0.98 점검 필요 | F(OOM False, 초/행·fold 0.3, 넘침 True) | N(OOM False, 초/행·fold 0.25, 넘침 False) | sha 같음 False | 경우 3 F (c) 넘침, N 통과 | 2차: 토큰 예산 10240 | 토크나이저 200행 같음 None | F 내린 뒤 alloc None
+== H2 DONE == 0.001시간
+PASS S4 c3 F 넘침, N 통과 14B = nf4-fp16 한 장에 하나(두 장 동시), fold 5개 (초/행·fold 0.25) → 4B + 8B + 14B 커널 전체 약 5.22시간(6,000행) / 3.82시간(4,000행) | H11 끝에 nf4 1순위 일치 ≥ 0.98 점검 필요
+--- s4_c4 종료 코드 0 (4초)
+== H2 START == 2026-12-07 01:45:57 | CPU 모드 True | 시간 규칙 2.5시간
+환경 {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'python': '3.12.3', 'n_gpu': 0, 'gpus': [], 'gpu_total_gib': []} | bitsandbytes None
+몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H2/smoke/tiny | 대회 데이터 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/name-that-llm
+sha256 8개 + md5 6개 대조: 모두 같음 False | 다른 파일 ['model-00001-of-00008.safetensors', 'model-00002-of-00008.safetensors', 'model-00003-of-00008.safetensors', 'model-00004-of-00008.safetensors', 'model-00005-of-00008.safetensors', 'model-00006-of-00008.safetensors', 'model-00007-of-00008.safetensors', 'model-00008-of-00008.safetensors', 'config.json', 'model.safetensors.index.json', 'vocab.json', 'merges.txt'] | 0.0초
+행 96개 (fold 0 540 + fold 1~4 seed 0 1,000) | train.csv md5 같음 True
+판정 입력: v16-H2 결론 = 14B = nf4-fp16 한 장에 하나(두 장 동시), fold 4개 (초/행·fold 0.7) → 4B + 8B + 14B 커널 전체 약 7.8시간(6,000행) / 5.54시간(4,000행) | F(OOM False, 초/행·fold 0.9, 넘침 False) | N(OOM False, 초/행·fold 0.7, 넘침 False) | sha 같음 False | 경우 4 (b)만 실패 → fold 줄임 | 2차: 토큰 예산 10240 | 토크나이저 200행 같음 None | F 내린 뒤 alloc None
+== H2 DONE == 0.001시간
+PASS S4 c4 둘 다 느림 → 빠른 N fold 4 14B = nf4-fp16 한 장에 하나(두 장 동시), fold 4개 (초/행·fold 0.7) → 4B + 8B + 14B 커널 전체 약 7.8시간(6,000행) / 5.54시간(4,000행)
+--- s4_c5 종료 코드 0 (4초)
+== H2 START == 2026-12-07 01:46:01 | CPU 모드 True | 시간 규칙 2.5시간
+환경 {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'python': '3.12.3', 'n_gpu': 0, 'gpus': [], 'gpu_total_gib': []} | bitsandbytes None
+몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H2/smoke/tiny | 대회 데이터 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/name-that-llm
+sha256 8개 + md5 6개 대조: 모두 같음 False | 다른 파일 ['model-00001-of-00008.safetensors', 'model-00002-of-00008.safetensors', 'model-00003-of-00008.safetensors', 'model-00004-of-00008.safetensors', 'model-00005-of-00008.safetensors', 'model-00006-of-00008.safetensors', 'model-00007-of-00008.safetensors', 'model-00008-of-00008.safetensors', 'config.json', 'model.safetensors.index.json', 'vocab.json', 'merges.txt'] | 0.0초
+행 96개 (fold 0 540 + fold 1~4 seed 0 1,000) | train.csv md5 같음 True
+판정 입력: v16-H2 결론 = 14B = nf4-bf16, fold 5개 (초/행·fold 0.5) → 4B + 8B + 14B 커널 전체 약 7.13시간(6,000행) / 5.04시간(4,000행) | B는 한 장 실측을 두 장 동시로 나눈 값(추정) | F(OOM False, 초/행·fold 0.3, 넘침 True) | N(OOM False, 초/행·fold 0.2, 넘침 True) | sha 같음 False | 경우 4 F·N 넘침 → B | 2차: 토큰 예산 10240 | 토크나이저 200행 같음 None | F 내린 뒤 alloc None
+== H2 DONE == 0.001시간
+PASS S4 c5 둘 다 넘침 → B 14B = nf4-bf16, fold 5개 (초/행·fold 0.5) → 4B + 8B + 14B 커널 전체 약 7.13시간(6,000행) / 5.04시간(4,000행) | B는 한 장 실측을 두 장 동시로 나눈 값(추정)
+--- s4_c6 종료 코드 0 (4초)
+== H2 START == 2026-12-07 01:46:05 | CPU 모드 True | 시간 규칙 2.5시간
+환경 {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'python': '3.12.3', 'n_gpu': 0, 'gpus': [], 'gpu_total_gib': []} | bitsandbytes None
+몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H2/smoke/tiny | 대회 데이터 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/name-that-llm
+sha256 8개 + md5 6개 대조: 모두 같음 False | 다른 파일 ['model-00001-of-00008.safetensors', 'model-00002-of-00008.safetensors', 'model-00003-of-00008.safetensors', 'model-00004-of-00008.safetensors', 'model-00005-of-00008.safetensors', 'model-00006-of-00008.safetensors', 'model-00007-of-00008.safetensors', 'model-00008-of-00008.safetensors', 'config.json', 'model.safetensors.index.json', 'vocab.json', 'merges.txt'] | 0.0초
+행 96개 (fold 0 540 + fold 1~4 seed 0 1,000) | train.csv md5 같음 True
+판정 입력: v16-H2 결론 = 14B 제출 경로 없음(F·N·B 모두 실패 또는 안 잼), S1 결정 요청 | F(OOM True, 초/행·fold None, 넘침 False) | N(OOM True, 초/행·fold None, 넘침 False) | sha 같음 False | 경우 4 경로 없음 | 2차: 토큰 예산 10240 | 토크나이저 200행 같음 None | F 내린 뒤 alloc None
+== H2 DONE == 0.001시간
+PASS S4 c6 둘 다 OOM 14B 제출 경로 없음(F·N·B 모두 실패 또는 안 잼), S1 결정 요청
+--- s4_c7 종료 코드 0 (4초)
+== H2 START == 2026-12-07 01:46:09 | CPU 모드 True | 시간 규칙 2.5시간
+환경 {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'python': '3.12.3', 'n_gpu': 0, 'gpus': [], 'gpu_total_gib': []} | bitsandbytes None
+몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H2/smoke/tiny | 대회 데이터 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/name-that-llm
+sha256 8개 + md5 6개 대조: 모두 같음 False | 다른 파일 ['model-00001-of-00008.safetensors', 'model-00002-of-00008.safetensors', 'model-00003-of-00008.safetensors', 'model-00004-of-00008.safetensors', 'model-00005-of-00008.safetensors', 'model-00006-of-00008.safetensors', 'model-00007-of-00008.safetensors', 'model-00008-of-00008.safetensors', 'config.json', 'model.safetensors.index.json', 'vocab.json', 'merges.txt'] | 0.0초
+행 96개 (fold 0 540 + fold 1~4 seed 0 1,000) | train.csv md5 같음 True
+판정 입력: v16-H2 결론 = 14B 제출 경로 없음(4 (b)만 실패 → fold 줄임: F 초/행·fold 4.0 → fold 0개), S1 결정 요청 | F(OOM False, 초/행·fold 4.0, 넘침 False) | N(안 잼) | sha 같음 False | 경우 4 (b)만 실패 → fold 줄임 | 2차: 토큰 예산 10240 | 토크나이저 200행 같음 None | F 내린 뒤 alloc None
+== H2 DONE == 0.001시간
+PASS S4 c7 F 아주 느림, N 안 잼 14B 제출 경로 없음(4 (b)만 실패 → fold 줄임: F 초/행·fold 4.0 → fold 0개), S1 결정 요청
+--- s4_c8 종료 코드 0 (4초)
+== H2 START == 2026-12-07 01:46:14 | CPU 모드 True | 시간 규칙 2.5시간
+환경 {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'python': '3.12.3', 'n_gpu': 0, 'gpus': [], 'gpu_total_gib': []} | bitsandbytes None
+몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H2/smoke/tiny | 대회 데이터 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/name-that-llm
+sha256 8개 + md5 6개 대조: 모두 같음 False | 다른 파일 ['model-00001-of-00008.safetensors', 'model-00002-of-00008.safetensors', 'model-00003-of-00008.safetensors', 'model-00004-of-00008.safetensors', 'model-00005-of-00008.safetensors', 'model-00006-of-00008.safetensors', 'model-00007-of-00008.safetensors', 'model-00008-of-00008.safetensors', 'config.json', 'model.safetensors.index.json', 'vocab.json', 'merges.txt'] | 0.0초
+행 96개 (fold 0 540 + fold 1~4 seed 0 1,000) | train.csv md5 같음 True
+판정 입력: v16-H2 결론 = 14B = nf4-fp16 한 장에 하나(두 장 동시), fold 5개 (초/행·fold 0.3) → 4B + 8B + 14B 커널 전체 약 5.63시간(6,000행) / 4.1시간(4,000행) | H11 끝에 nf4 1순위 일치 ≥ 0.98 점검 필요 | F(OOM False, 초/행·fold None, 넘침 False) | N(OOM False, 초/행·fold 0.3, 넘침 False) | sha 같음 False | 경우 2 F (a)/(b) 실패, N 통과 | 2차: 토큰 예산 10240 | 토크나이저 200행 같음 None | F 내린 뒤 alloc None
+== H2 DONE == 0.001시간
+PASS S4 c8 F 오류(OOM 아님), N 통과 14B = nf4-fp16 한 장에 하나(두 장 동시), fold 5개 (초/행·fold 0.3) → 4B + 8B + 14B 커널 전체 약 5.63시간(6,000행) / 4.1시간(4,000행) | H11 끝에 nf4 1순위 일치 ≥ 0.98 점검 필요
+--- s4_c9 종료 코드 0 (4초)
+== H2 START == 2026-12-07 01:46:18 | CPU 모드 True | 시간 규칙 2.5시간
+환경 {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'python': '3.12.3', 'n_gpu': 0, 'gpus': [], 'gpu_total_gib': []} | bitsandbytes None
+몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H2/smoke/tiny | 대회 데이터 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/data/name-that-llm
+sha256 8개 + md5 6개 대조: 모두 같음 False | 다른 파일 ['model-00001-of-00008.safetensors', 'model-00002-of-00008.safetensors', 'model-00003-of-00008.safetensors', 'model-00004-of-00008.safetensors', 'model-00005-of-00008.safetensors', 'model-00006-of-00008.safetensors', 'model-00007-of-00008.safetensors', 'model-00008-of-00008.safetensors', 'config.json', 'model.safetensors.index.json', 'vocab.json', 'merges.txt'] | 0.0초
+행 96개 (fold 0 540 + fold 1~4 seed 0 1,000) | train.csv md5 같음 True
+판정 입력: v16-H2 결론 = 14B 제출 경로 없음(F·N·B 모두 실패 또는 안 잼), S1 결정 요청 | F(OOM False, 초/행·fold None, 넘침 False) | N(OOM False, 초/행·fold None, 넘침 False) | sha 같음 False | 경우 4 경로 없음 | 2차: 토큰 예산 10240 | 토크나이저 200행 같음 None | F 내린 뒤 alloc None
+== H2 DONE == 0.001시간
+PASS S4 c9 F 오류, N 오류 14B 제출 경로 없음(F·N·B 모두 실패 또는 안 잼), S1 결정 요청
+PASS S4 c1 커널 시간 = 2.8 + 6000x5x0.4/3600 + 읽기 600초 {'6000': 6.3, '4000': 4.49}
+### H2 SMOKE 통과 (151초)
+	Command being timed: "out/v11/H4/smoke/venv/bin/python -I -W ignore analysis_v16/H2_14b_infer_t4/smoke_cpu.py out/v16/H2/smoke out/v15/H9/smoke/tok8b"
+	User time (seconds): 142.64
+	System time (seconds): 8.73
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:32.62
+	Maximum resident set size (kbytes): 761900

@@ -1,5 +1,6 @@
 """v16-H2 측정 (design.md): Qwen3-14B-Base 앞 27층(L27A, H11 구조) + seed 42 무작위 LoRA·머리로 T4 두 장 추론을 잽니다. 학습·제출 없음.
-판: F fp16 두 장 나누기 / F2 F + 스레드 둘 겹치기(기록만) / N nf4-fp16 한 장에 하나(두 장 동시) / B nf4-bf16 한 장(F·N 모두 넘칠 때만).
+판: F fp16 두 장 나누기 / N nf4-fp16 한 장에 하나(두 장 동시) / B nf4-bf16 한 장(F·N 모두 넘칠 때만). F2는 2차에서 안 잼(design.md 10.2).
+2차(design.md 10장): 긴 배치 토큰 예산 쪼갬, F를 함수 안에서 재고 내린 뒤 장별 alloc 확인, 토크나이저 200행 대조.
 잴 값: (a) 장별 최대 메모리 (b) 초/행·fold 모델 (c) 은닉 상태 28개(임베딩 출력 + 27층)의 NaN·inf 수와 최대 |h| (d) N의 같은 값.
 커널 셀은 F0_IDS·OTHER_IDS를 정의한 뒤 이 파일 내용을 그대로 실행합니다. CPU smoke는 H2_CPU=1(작은 모델, 장치 "cpu" 둘).
 """
@@ -37,7 +38,9 @@ CFG = dict(keep_layers=27, depths=[2, 4, 6, 8, 12, 16, 20, 27], lora_targets=("q
            lora_a_std=0.0225, lora_b_std=0.0188,  # design.md 3장: 우리 H3m s42 fold 0 어댑터의 A·B 표준편차 중앙값 0.02246·0.01881
            split_last_gpu0=12,  # F: 층 0~12는 GPU 0, 13~26은 GPU 1
            max_s_per_row_fold=0.6, budget_14b_h=5.2, base_kernel_h={6000: 2.8, 4000: 2.1}, rows_hidden=(6000, 4000),
-           b_rows=160, f2_rows=540)
+           b_rows=160, f2_rows=540,
+           tok_budget=int(os.environ.get("H2_TOK_BUDGET", "10240")),  # design.md 10.1: 배치 폭 x 행 수 > 16 x 640이면 8행으로 쪼갬 (smoke만 env로 작게)
+           probes=((8, 768), (16, 640), (16, 384)), probes_rule=((8, 768), (16, 640)), alloc_soft_gib=13.5, free_tol_gib=0.1, tok_rows=200)
 EXPECT = dict(n_lora=108, trainable=14974994, n_linear4bit=27 * 7, hidden=5120, layers_orig=40)
 SHA = {  # H11 colab/vm_get_base.py = analysis_v15/H6_qwen14b/design.md 2.1절 (HF Qwen/Qwen3-14B-Base revision 0b0bd373)
     "model-00001-of-00008.safetensors": "fd1c6d2cf56f0a67d4d1491e8fee36cc6e5bfd6a114ab4e61667a63763662b3a",
@@ -342,6 +345,32 @@ def batches_sorted(ids_list, bs, subset=None):
     return [order[i:i + bs] for i in range(0, len(order), bs)]
 
 
+def batches_budget(ids_list, bs, subset=None, budget=None):
+    """design.md 10.1: 길이순 bs행 배치에서 폭(가장 긴 행) x 행 수 > budget이면 반으로 계속 쪼갬. 행 집합·순서는 그대로."""
+    budget = budget or CFG["tok_budget"]
+    out = []
+    for b in batches_sorted(ids_list, bs, subset):
+        stack = [b]
+        while stack:
+            x = stack.pop(0)
+            width = max(len(ids_list[i]) for i in x)
+            if len(x) > 1 and width * len(x) > budget:
+                h = (len(x) + 1) // 2
+                stack[:0] = [x[:h], x[h:]]
+            else:
+                out.append(x)
+    return out
+
+
+def batch_plan(ids_list, bs, subset=None):
+    bl = batches_budget(ids_list, bs, subset)
+    sizes = [len(b) for b in bl]
+    widths = [max(len(ids_list[i]) for i in b) for b in bl]
+    return dict(budget=CFG["tok_budget"], n_batches=len(bl), by_size={str(k): sizes.count(k) for k in sorted(set(sizes))},
+                max_width_full16=max([w for w, n in zip(widths, sizes) if n == bs] or [0]), max_width=max(widths),
+                max_tokens_per_batch=max(w * n for w, n in zip(widths, sizes)))
+
+
 def collate(ids_list, starts, idx, device):
     seqs = [ids_list[i] for i in idx]
     width = max(map(len, seqs))
@@ -426,7 +455,7 @@ def run_rows(model, ids_list, starts, subset, in_dev, bs, stats=None, tag=""):
     out = np.zeros((len(sub), CFG["K"]), np.float32)
     sync()
     t = time.time()
-    for b in batches_sorted(ids_list, bs, sub):
+    for b in batches_budget(ids_list, bs, sub):
         ids, mask, pool = collate(ids_list, starts, b, in_dev)
         if stats is None:
             logits = model(ids, mask, pool)
@@ -443,10 +472,10 @@ def run_rows(model, ids_list, starts, subset, in_dev, bs, stats=None, tag=""):
 
 
 @torch.no_grad()
-def longest_probe(model, tok, in_dev, bs):
-    """H3k h3k_longest_probe와 같은 가짜 최대 길이 배치(접두 1 + 383 + 구분 + 383) 3회 순전파: 장별 최대 메모리·OOM."""
+def longest_probe(model, tok, in_dev, bs, tokens=768):
+    """H3k h3k_longest_probe와 같은 가짜 배치(접두 1 + L + 구분 + L, 폭 = tokens) 3회 순전파: 장별 최대 메모리·OOM."""
     sep = tok(CFG["echo_sep"], add_special_tokens=False)["input_ids"]
-    lim = CFG["max_len"] - 1
+    lim = min(CFG["max_len"] - 1, (tokens - 1 - len(sep)) // 2)
     width, start = 1 + lim + len(sep) + lim, 1 + lim + len(sep)
     fill = tok(" the", add_special_tokens=False)["input_ids"][0]
     r = dict(bs=bs, tokens=width, oom=False, error=None)
@@ -473,6 +502,24 @@ def longest_probe(model, tok, in_dev, bs):
     return r
 
 
+def probe_set(model, tok, in_dev, tag):
+    """design.md 10.1: 합성 배치 8x768·16x640·16x384. (a)에 드는 것은 probes_rule 둘."""
+    out = []
+    for bs, tokens in CFG["probes"]:
+        r = longest_probe(model, tok, in_dev, bs, tokens)
+        r["in_rule"] = (bs, tokens) in CFG["probes_rule"]
+        pk = r.get("peaks") or {}
+        r["alloc_le_soft"] = None if not pk else bool(max(pk["alloc_gib"]) <= CFG["alloc_soft_gib"])
+        say(f"[{tag}] 합성 배치 {bs}x{r['tokens']}: OOM {r['oom']} | 초/배치 {r.get('s_per_batch')} | 최대 메모리 {pk or None} | alloc ≤ {CFG['alloc_soft_gib']} {r['alloc_le_soft']}"
+            + (f" | {r['error']}" if r["oom"] else ""))
+        out.append(r)
+    return out
+
+
+def alloc_now():
+    return None if CPU else [round(torch.cuda.memory_allocated(i) / 2**30, 3) for i in range(NG)]
+
+
 def free_model(*ms):
     for m in ms:
         del m
@@ -493,11 +540,12 @@ def time_ok(name, est_h):
 
 
 def measure_single(name, model, tok, info, in_dev, ids_list, starts, n_models_parallel=1):
-    """F·B: 모델 하나. 가장 긴 배치 → 실제 행(배치 16, OOM이면 8로 한 번 더) → (a)(b)(c)."""
+    """F·B: 모델 하나. 합성 배치 셋 → 실제 행(배치 16 + 토큰 예산 쪼갬, OOM이면 8로 한 번 더) → (a)(b)(c)."""
     ph = dict(measured=True, load=info, oom=False)
-    ph["probe16"] = longest_probe(model, tok, in_dev, CFG["predict_batch_size"])
-    say(f"[{name}] 가장 긴 배치 16: {ph['probe16']}")
-    ph["oom"] |= ph["probe16"]["oom"]
+    ph["probes"] = probe_set(model, tok, in_dev, name)
+    ph["oom"] |= any(p["oom"] for p in ph["probes"] if p["in_rule"])
+    ph["batching"] = batch_plan(ids_list, CFG["predict_batch_size"])
+    say(f"[{name}] 배치 나눔(토큰 예산 {CFG['tok_budget']}): {ph['batching']}")
     st = LayerStats(CFG["keep_layers"] + 1)
     if SMOKE_INF:
         smoke_inf_hook(model)
@@ -508,7 +556,7 @@ def measure_single(name, model, tok, info, in_dev, ids_list, starts, n_models_pa
     except torch.OutOfMemoryError as e:
         ph["oom"] = True
         ph["oom_rows"] = str(e).splitlines()[0][:200]
-        say(f"[{name}] 실제 행 배치 16 OOM → 배치 8로 한 번 더 (기록만, (a)는 실패)")
+        say(f"[{name}] 실제 행 배치 16(+쪼갬) OOM → 배치 8로 한 번 더 (기록만, (a)는 실패)")
         free_model()
         st = LayerStats(CFG["keep_layers"] + 1)
         reset_peaks()
@@ -589,50 +637,69 @@ if os.environ.get("H2_DECIDE_ONLY") != "1":
     say(f"토큰화 {RES['tokenize']}")
     in0 = DEVS[0]
 
-    # F
-    if time_ok("F", 0.5):
+    # 토크나이저 대조 (design.md 10.3, 기록만)
+    def row_md5(a, st):
+        return hashlib.md5(np.asarray(a, np.int32).tobytes() + str(int(st)).encode()).hexdigest()
+
+    def tok_check():
+        import shutil, tempfile
+        n = min(CFG["tok_rows"], len(TEXTS), NF0)
+        r = dict(rows=n)
+        ids_k, st_k, _, _ = tokenize(tok0, TEXTS[:n])
+        md5_k = [row_md5(a, b) for a, b in zip(ids_k, st_k)]
+        h11cfg, h11md5 = globals().get("H11_TOKCFG"), globals().get("H11_TOK_MD5")
+        kcfg = json.load(open(f"{BASE}/tokenizer_config.json"))
+        if h11cfg is not None:
+            hcfg = json.loads(h11cfg)
+            r["config_diff_keys"] = sorted(k for k in set(kcfg) | set(hcfg) if kcfg.get(k) != hcfg.get(k))
+            r["h11_cfg_md5"] = hashlib.md5(h11cfg.encode()).hexdigest()
+            tmp = Path(tempfile.mkdtemp(prefix="tok_h11_"))
+            for f in os.listdir(BASE):
+                if f.endswith((".json", ".txt")) and not f.startswith("model"):
+                    shutil.copy2(f"{BASE}/{f}", tmp / f)
+            (tmp / "tokenizer_config.json").write_text(h11cfg)
+            tok_h = AutoTokenizer.from_pretrained(tmp, padding_side="right")
+            ids_h, st_h, _, sep_h = tokenize(tok_h, TEXTS[:n])
+            diff_a = [i for i in range(n) if not (np.array_equal(ids_k[i], ids_h[i]) and st_k[i] == st_h[i])]
+            r["A_same_rows"], r["A_diff_rows"] = n - len(diff_a), diff_a[:20]
+            r["A_bos_pad"] = dict(kaggle=[tok0.bos_token_id, tok0.pad_token_id, tok0.eos_token_id], h11=[tok_h.bos_token_id, tok_h.pad_token_id, tok_h.eos_token_id])
+            shutil.rmtree(tmp, ignore_errors=True)
+        if h11md5 is not None:
+            m = min(n, len(h11md5))
+            diff_b = [i for i in range(m) if md5_k[i] != h11md5[i]]
+            r["B_rows"], r["B_same_rows"], r["B_diff_rows"] = m, m - len(diff_b), diff_b[:20]
+            r["B_ref"] = globals().get("H11_TOK_REF")
+        r["all_same"] = (r.get("A_same_rows") == n) and (r.get("B_same_rows") == r.get("B_rows"))
+        return r
+
+    try:
+        RES["tok_check"] = tok_check()
+    except Exception as e:
+        RES["tok_check"] = dict(error=f"{type(e).__name__}: {str(e)[:300]}")
+    say(f"토크나이저 대조(200행, 기록만): {RES['tok_check']}")
+    save()
+
+    # F: 함수 안에서 올리고 재고 내림 (design.md 10.2). F2는 2차에서 안 잼.
+    RES["phases"]["F2"] = dict(measured=False, reason="2차에서 안 잼 (design.md 10.2)")
+
+    def phase_F():
+        mF = None
         try:
             mF, tokF, infoF = build("F")
             RES["phases"]["F"] = measure_single("F", mF, tokF, infoF, in0, IDS, STARTS)
-            save()
-            # F2: 스레드 둘이 배치를 번갈아 (fold 0 540행, 통계 없음, 기록만)
-            if time_ok("F2", 0.1):
-                try:
-                    sub = list(range(min(CFG["f2_rows"], len(IDS))))
-                    bl = batches_sorted(IDS, CFG["predict_batch_size"], sub)
-                    errs = []
-
-                    def f2_worker(part):
-                        try:
-                            with torch.no_grad():
-                                for b in part:
-                                    ids, mask, pool = collate(IDS, STARTS, b, in0)
-                                    mF(ids, mask, pool).float().cpu()
-                        except Exception as e:  # 기록만
-                            errs.append(f"{type(e).__name__}: {str(e)[:200]}")
-                    _, s1, _ = run_rows(mF, IDS, STARTS, sub, in0, CFG["predict_batch_size"])  # 같은 행 한 스레드 (비교용)
-                    sync()
-                    t = time.time()
-                    th = [threading.Thread(target=f2_worker, args=(bl[i::2],)) for i in range(2)]
-                    [x.start() for x in th]
-                    [x.join() for x in th]
-                    sync()
-                    s2 = time.time() - t
-                    RES["phases"]["F2"] = dict(measured=True, rows=len(sub), one_thread_s=round(s1, 2), two_thread_s=round(s2, 2),
-                                               s_per_row_fold_one=round(s1 / len(sub), 4), s_per_row_fold_two=round(s2 / len(sub), 4),
-                                               speedup=round(s1 / max(s2, 1e-9), 3), errors=errs, peaks=peaks())
-                    say(f"[F2] {RES['phases']['F2']}")
-                except Exception as e:
-                    RES["phases"]["F2"] = dict(measured=False, reason=f"{type(e).__name__}: {str(e)[:300]}")
-                    say(f"[F2] 실패(기록만): {RES['phases']['F2']}")
-            free_model(mF)
-            mF = None
         except Exception as e:
             RES["phases"]["F"] = dict(measured=True, oom=isinstance(e, torch.OutOfMemoryError), overflow=False, s_per_row_fold_pure=None,
                                       error=f"{type(e).__name__}: {str(e)[:400]}")
             say(f"[F] 실패: {RES['phases']['F']}")
-            mF = None
-            free_model()
+        del mF
+        save()
+
+    if time_ok("F", 0.5):
+        phase_F()
+        gc.collect()
+        free_model()
+        RES["free_after_F"] = dict(alloc_gib=alloc_now(), ok=None if CPU else all(x <= CFG["free_tol_gib"] for x in alloc_now()))
+        say(f"F 내린 뒤 장별 alloc {RES['free_after_F']}" + ("" if RES["free_after_F"]["ok"] in (True, None) else " → F 덜 내림 (N 결과에 붙임)"))
         save()
 
     # N: nf4-fp16 GPU마다 하나, 두 스레드가 같은 행을 동시에
@@ -648,12 +715,15 @@ if os.environ.get("H2_DECIDE_ONLY") != "1":
                     models[g] = build("N", g)
             ph = dict(measured=True, load={"total_s": round(sum(m[2]["total_s"] for m in models.values()) / 2, 1), "per_gpu": [models[g][2] for g in (0, 1)]},
                       oom=False)
-            ph["probe16"] = []
+            ph["free_after_F"] = RES.get("free_after_F")
+            ph["alloc_after_load_gib"] = alloc_now()
+            say(f"[N] 두 장에 하나씩 올림: 읽기 {ph['load']['total_s']}초(장 평균), 장별 alloc {ph['alloc_after_load_gib']}")
+            ph["probes"] = []
             for g in (0, 1):
                 with torch.cuda.device(g):
-                    ph["probe16"].append(longest_probe(models[g][0], models[g][1], DEVS[g], CFG["predict_batch_size"]))
-            say(f"[N] 가장 긴 배치 16: {ph['probe16']}")
-            ph["oom"] = any(p["oom"] for p in ph["probe16"])
+                    ph["probes"].append(probe_set(models[g][0], models[g][1], DEVS[g], f"N{g}"))
+            ph["oom"] = any(p["oom"] for pg in ph["probes"] for p in pg if p["in_rule"])
+            ph["batching"] = batch_plan(IDS, CFG["predict_batch_size"])
             res = {}
 
             def n_worker(g, bs):
@@ -681,7 +751,7 @@ if os.environ.get("H2_DECIDE_ONLY") != "1":
             if any("oom" in r for r in res.values()):
                 ph["oom"] = True
                 ph["oom_rows"] = {g: r.get("oom") for g, r in res.items()}
-                say(f"[N] 실제 행 배치 16 OOM {ph['oom_rows']} → 배치 8로 한 번 더 (기록만)")
+                say(f"[N] 실제 행 배치 16(+쪼갬) OOM {ph['oom_rows']} → 배치 8로 한 번 더 (기록만)")
                 free_model()
                 wall = run_both(8)
                 bs_used = 8
@@ -750,5 +820,6 @@ def _v(v):
     return "안 잼" if v is None else f"OOM {v['a_oom']}, 초/행·fold {v['s']}, 넘침 {v['c_overflow']}"
 
 
-say(f"판정 입력: v16-H2 결론 = {D['line']} | F({_v(vF)}) | N({_v(vN)}) | sha 같음 {RES['sha']['all_same']} | 경우 {D['case']}")
+say(f"판정 입력: v16-H2 결론 = {D['line']} | F({_v(vF)}) | N({_v(vN)}) | sha 같음 {RES['sha']['all_same']} | 경우 {D['case']}"
+    f" | 2차: 토큰 예산 {CFG['tok_budget']} | 토크나이저 200행 같음 {(RES.get('tok_check') or {}).get('all_same')} | F 내린 뒤 alloc {(RES.get('free_after_F') or {}).get('alloc_gib')}")
 say(f"== H2 DONE == {el_h():.3f}시간")
