@@ -1,0 +1,53 @@
+"""v16-H2: Kaggle 커널 폴더(노트북 + kernel-metadata.json)를 만듭니다 (design.md 6장).
+노트북 셀 하나 = 행 id 목록(h2_rows.py) + h2_measure.py 원문. 학습·제출 없음.
+사용: make_h2_kernel.py <출력 폴더>  (예: analysis_v16/H2_14b_infer_t4/kernel)
+      make_h2_kernel.py --cell <파일>  (CPU smoke용: 같은 셀 원문만 씀)
+"""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+from h2_rows import pick_rows  # noqa: E402
+
+OWNER = "blkbeansoymilk"
+SLUG = "ntl-v16h2-14b-infer"
+DATASETS = [f"{OWNER}/ntl-v15-h3k-weights"]  # bitsandbytes 0.50.2 PyPI wheel만 씀
+MODELS = ["qwen-lm/qwen-3/Transformers/14b-base/1"]
+for src in DATASETS:
+    assert src.startswith(OWNER + "/"), src  # 우리 계정 것만 (사용자 결정 12-03/04/05)
+assert MODELS == ["qwen-lm/qwen-3/Transformers/14b-base/1"]  # Qwen 공식 베이스만
+
+f0, other = pick_rows(ROOT / "data/name-that-llm/train.csv", ROOT / "analysis_v4/oof_v4.npz")
+src = (HERE / "h2_measure.py").read_text()
+CELL = (f"# v16-H2 측정 셀: 행 id(h2_rows.py) + h2_measure.py 원문 (md5 {hashlib.md5(src.encode()).hexdigest()})\n"
+        f"F0_IDS = {json.dumps(f0)}\nOTHER_IDS = {json.dumps(other)}\n\n" + src)
+compile(CELL, "cell", "exec")
+
+if sys.argv[1] == "--cell":
+    Path(sys.argv[2]).write_text(CELL)
+    print(f"셀 원문: {sys.argv[2]} (fold 0 {len(f0)}행 + 다른 fold {len(other)}행)")
+    sys.exit(0)
+
+MD = """**v16-H2 재는 일**: Qwen3-14B-Base(Kaggle Models 공식) 앞 27층 L27A 판독기를 **seed 42 무작위 LoRA·머리**로 올려 T4 두 장 추론을 잽니다.
+fp16 두 장 나누기(F)와 nf4-fp16 한 장에 하나(N)의 장별 최대 메모리, 초/행·fold 모델, 은닉 상태 28개의 NaN·inf와 최대 |h|.
+학습·제출 없음. 입력은 Qwen 공식 베이스, 대회 데이터, 우리 계정 데이터셋(bitsandbytes wheel)뿐이고 남이 학습한 가중치는 없습니다. 설계: `analysis_v16/H2_14b_infer_t4/design.md`."""
+
+out = Path(sys.argv[1])
+nb = {"cells": [{"cell_type": "markdown", "metadata": {}, "source": MD.splitlines(True)},
+                {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": CELL.splitlines(True)}],
+      "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}},
+      "nbformat": 4, "nbformat_minor": 4}
+meta = {"id": f"{OWNER}/{SLUG}", "title": SLUG, "code_file": f"{SLUG}.ipynb", "language": "python", "kernel_type": "notebook",
+        "is_private": True, "enable_gpu": True, "enable_tpu": False, "enable_internet": False, "keywords": ["gpu"],
+        "dataset_sources": DATASETS, "kernel_sources": [], "competition_sources": ["name-that-llm"], "model_sources": MODELS,
+        # v15-H3s(b′)와 같은 이미지 (torch 2.11.0+cu130, bitsandbytes 0.50.2 wheel이 T4 두 장에서 통과한 환경)
+        "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+        "machine_shape": "NvidiaTeslaT4"}
+out.mkdir(parents=True, exist_ok=True)
+json.dump(nb, open(out / f"{SLUG}.ipynb", "w"), ensure_ascii=False, indent=1)
+json.dump(meta, open(out / "kernel-metadata.json", "w"), ensure_ascii=False, indent=2)
+print(f"만듦: {out} ({SLUG}), 행 fold 0 {len(f0)} + 다른 fold {len(other)}, h2_measure.py md5 {hashlib.md5(src.encode()).hexdigest()}")
