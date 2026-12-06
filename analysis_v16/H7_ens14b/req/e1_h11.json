@@ -1,0 +1,17 @@
+{
+  "requester_name": "실험 v16-H7",
+  "requester_dispatch": "ctx_f238a1a2f222",
+  "title": "v16-H7 E1 판독기 앙상블 4B + H3m2 + H9 + H11, X 없음 (run_e1.sh one, 0.1 격자 286개 + 같은 가중 1/4, nested, 1코어, 약 35분)",
+  "kind": "cpu",
+  "job_id": "v16_h7_e1",
+  "cmd": "bash analysis_v15/E1_reader_ensemble/run_e1.sh one next_4B_H3m2_H9_H11 '4B=analysis_v10/oof_v10.npz:lora_logits,H3m2=out/v15/H3/s1042/oof_mean2.npz:oof,H9=out/v15/H9/ntl_lora_v15h9_oof.npz:oof,H11=out/v15/H11/oof.npz:oof' - mix",
+  "log": "analysis_v16/H7_ens14b/logs/run_e1_h11.log",
+  "outputs": [
+    "out/v15/E1/sk_next_4B_H3m2_H9_H11.npz"
+  ],
+  "done_marker": "### E1 끝",
+  "fail_marker": "### E1 실패",
+  "est_mem_gb": 1,
+  "est_cores": 1,
+  "timeout_h": 2.0
+}

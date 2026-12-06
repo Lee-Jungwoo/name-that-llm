@@ -1,0 +1,18 @@
+{
+  "requester_name": "실험 v16-H7",
+  "requester_dispatch": "ctx_f238a1a2f222",
+  "title": "v16-H7 짝 차이 H7(고른 가중, 판독기 넷) − (b″)(같은 가중 1/3) + clean3 X, pair2 paired bootstrap, 1코어, 약 5분",
+  "kind": "cpu",
+  "job_id": "v16_h7_pair",
+  "cmd": "bash analysis_v16/H7_ens14b/run_pair_h7.sh",
+  "log": "analysis_v16/H7_ens14b/logs/run_pair_h7.log",
+  "outputs": [
+    "out/v16/H7/pair/sk_h7.npz",
+    "out/v16/H7/pair/sk_b3.npz"
+  ],
+  "done_marker": "### H7 PAIR 끝",
+  "fail_marker": "== H7 PAIR 실패 ==",
+  "est_mem_gb": 1,
+  "est_cores": 1,
+  "timeout_h": 1.0
+}

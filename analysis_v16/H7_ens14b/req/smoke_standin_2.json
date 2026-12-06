@@ -1,0 +1,15 @@
+{
+  "title": "v16-H7 제출 커널 틀 CPU 점검 (가짜 14B 작은 40층 Qwen3·가짜 H11 어댑터, 14B 단위 하나/둘, 일치 미달·시간 규칙·어댑터 없음·몸통 실패·비정상 fold·단위 실패·H9 없음·4B 베이스 찾기·채점 재실행 240행, 1코어, 약 30분) — 2회차: 점검 쪽 reset이 BAD_LOGITS를 비우지 않아 F·H 실패(커널 코드 그대로)",
+  "requester_name": "실험 v16-H7",
+  "requester_dispatch": "ctx_f238a1a2f222",
+  "kind": "cpu",
+  "job_id": "v16_h7_smoke_standin-2",
+  "cmd": "bash analysis_v16/H7_ens14b/run_smoke.sh standin",
+  "log": "analysis_v16/H7_ens14b/logs/smoke_h7_standin.log",
+  "outputs": [],
+  "done_marker": "### H7(standin) CPU 점검 끝",
+  "fail_marker": "== SMOKE H7 실패 ==",
+  "est_mem_gb": 4,
+  "est_cores": 1,
+  "timeout_h": 1.5
+}

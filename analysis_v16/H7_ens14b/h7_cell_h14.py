@@ -1,0 +1,380 @@
+# v16-H7: 14B(H11) 판독기 test 추론 (학습 없음. OOF는 Colab이 bf16으로 저장한 파일). H9 단계가 모델을 내린 뒤 14B 몸통을 올립니다.
+# 몸통 방식 CFG["h14"]["mode"]: fp16-split = fp16 몸통을 T4 두 장에 나눠 싣는 단위 하나(device_map: GPU 0 = 임베딩 + 층 0~split_last_gpu0, GPU 1 = 나머지 층 + 머리),
+#                               nf4-fp16 = bitsandbytes nf4(계산 fp16) 몸통을 GPU마다 하나(단위 둘, fold 둘 동시). CPU 점검에서는 fp32이고 단위 나누기만 같음.
+# 1) 단위마다 첫 fold 어댑터로 그 fold 검증 행을 계산해 H11 OOF와 1순위 일치, 비정상 로짓 행, 풀링 깊이 은닉 상태의 NaN·inf 수·최대 |h|를 잽니다.
+# 2) 모두 일치 ≥ h3s_fp16_min_agree, 비정상 0이면 시간 규칙: fold 수 k = min(5, 단위마다 남은 시간(h3s_budget_h − 경과 − h14_rest_h)에 들어가는 fold 수의 합).
+#    k ≥ h14_min_folds면 fold 0 … k−1 test 추론(단위마다 멈춤 규칙, 실패한 단위의 fold는 다른 단위에서 이어 돌림) → 구성 <그때 구성>_h14.
+# 3) 아니면, 또는 이 단계에서 오류가 나면 14B 없이 그때 구성((b″)) 그대로 갑니다(알림 기록, 멈추지 않음). test 로짓에 비정상 행이 있는 fold는 평균에서 뺍니다.
+h3k_mark("h14_start")
+H14_TESTS = {}
+h14_oof = h14_test = None
+H3["h14"] = dict(used=False, folds=[], skipped=[], dropped=[], mode=CFG["h14"]["mode"])
+_c14 = CFG["h14"]
+h14_units = None
+H14_STATS = {}                   # 예측 tag -> 풀링 깊이 은닉 상태(풀링 토큰)의 NaN·inf 수, 최대 |h|
+H14_STATS_LOCK = threading.Lock()
+
+
+class StyleClassifier14(nn.Module):
+    """H11(train_h11_run.py) StyleClassifier와 같은 계산·같은 파라미터 이름(trunk·norms·head). 다른 점: 몸통이 두 장에 나뉘면 깊이마다 장치를 맞추고,
+    풀링 깊이 은닉 상태의 NaN·inf 수와 최대 |h|를 stats_tag 이름으로 H14_STATS에 더합니다(fp16 넘침 점검)."""
+
+    def __init__(self, trunk, depths, n_classes, amp_dtype):
+        super().__init__()
+        self.trunk, self.depths, self.amp_dtype = trunk, depths, amp_dtype
+        hidden = trunk.config.hidden_size
+        self.norms = nn.ModuleList(nn.LayerNorm(hidden) for _ in depths)
+        self.drop = nn.Dropout(0.1)
+        self.head = nn.Linear(hidden * len(depths), n_classes)
+        self.stats_tag = None
+
+    def forward(self, input_ids, attention_mask, pool_mask):
+        ctx = torch.autocast("cuda", dtype=self.amp_dtype) if self.amp_dtype is not None else nullcontext()
+        with ctx:
+            out = self.trunk(input_ids=input_ids, attention_mask=attention_mask, output_hidden_states=True, use_cache=False)
+        dev = self.head.weight.device
+        feats = []
+        nf = torch.zeros((), dtype=torch.long, device=dev)
+        mx = torch.zeros((), dtype=torch.float32, device=dev)
+        for depth, norm in zip(self.depths, self.norms):
+            h = out.hidden_states[depth]
+            pm = pool_mask.to(h.device)
+            m = pm.unsqueeze(-1).float()
+            fin = torch.isfinite(h)
+            pb = pm.bool().unsqueeze(-1)
+            nf = nf + ((~fin) & pb).sum().to(dev)
+            mx = torch.maximum(mx, torch.where(fin & pb, h.abs(), torch.zeros((), dtype=h.dtype, device=h.device)).amax().float().to(dev))
+            pooled = (h.float() * m).sum(1) / m.sum(1).clamp(min=1)
+            feats.append(norm(pooled.to(dev)))
+        if self.stats_tag is not None:
+            with H14_STATS_LOCK:
+                s_ = H14_STATS.setdefault(self.stats_tag, dict(nonfinite=0, maxabs=0.0))
+                s_["nonfinite"] += int(nf)
+                s_["maxabs"] = max(s_["maxabs"], float(mx))
+        return self.head(self.drop(torch.cat(feats, dim=-1)))
+
+
+def h14_find_base():
+    """Qwen3-14B-Base 폴더 (model_type qwen3이고 경로 조각에 14b-base). NTL_H14_BASE가 있으면 그것(로컬 점검)."""
+    if os.environ.get("NTL_H14_BASE"):
+        return os.environ["NTL_H14_BASE"]
+    for cfg_path in sorted(glob.glob(str(INPUT_ROOT / "**/config.json"), recursive=True)):
+        try:
+            if json.load(open(cfg_path)).get("model_type") == "qwen3" and "/14b-base/" in str(Path(cfg_path).parent) + "/":
+                return str(Path(cfg_path).parent)
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def h14_units_of(mode):
+    """단위 = 모델 하나가 쓰는 장치 목록. fp16-split: 두 장(CPU 점검은 장치 하나여도 단위 하나), nf4-fp16: 장치마다 하나."""
+    if mode == "fp16-split":
+        if devs[0].type == "cuda":
+            assert len(devs) >= 2, f"fp16-split은 GPU 두 장이 필요합니다: {devs}"
+            return [devs[:2]]
+        return [devs[:2]]
+    return [[d] for d in devs]
+
+
+def h14_build(base_dir, mode, udevs):
+    """H11 L27A 판독기를 올립니다. mode: fp16-split / nf4-fp16 / cpu(fp32, 점검). 돌려주는 값: model, tok, info, 입력 장치."""
+    import transformers
+    from transformers import AutoConfig, AutoModel, AutoTokenizer
+    transformers.logging.set_verbosity_error()
+    t0 = time.time()
+    tok = AutoTokenizer.from_pretrained(base_dir, padding_side="right")
+    assert tok.convert_ids_to_tokens(CFG["bos_id"]) == "<|endoftext|>" and tok.pad_token_id == CFG["pad_id"], (tok.convert_ids_to_tokens(CFG["bos_id"]), tok.pad_token_id)
+    cfg = AutoConfig.from_pretrained(base_dir)
+    n_orig = cfg.num_hidden_layers
+    keep = min(_c14["keep_layers"], n_orig)
+    cfg.num_hidden_layers = keep
+    if getattr(cfg, "layer_types", None):
+        cfg.layer_types = cfg.layer_types[:keep]
+    kw = dict(config=cfg, attn_implementation="sdpa", output_loading_info=True)
+    bnb_version, dm = None, None
+    if mode == "fp16-split":
+        assert len(udevs) == 2 and all(d.type == "cuda" for d in udevs), udevs
+        amp = torch.float16
+        with torch.device("meta"):
+            _m = AutoModel.from_config(cfg)
+        _names, _nl = [n for n, _ in _m.named_children()], len(_m.layers)
+        del _m
+        g0, g1 = udevs[0].index, udevs[1].index
+        dm = {}
+        for n in _names:
+            if n == "layers":
+                dm.update({f"layers.{i}": (g0 if i <= _c14["split_last_gpu0"] else g1) for i in range(_nl)})
+            else:
+                dm[n] = g1 if n == "norm" else g0
+        kw.update(dtype=torch.float16, device_map=dm)
+        in_dev, head_dev = udevs[0], udevs[1]
+    elif mode == "nf4-fp16":
+        assert len(udevs) == 1 and udevs[0].type == "cuda", udevs
+        bnb_version = h3k_install_bnb()
+        from transformers import BitsAndBytesConfig
+        amp = torch.float16
+        kw.update(quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=amp),
+                  dtype=amp, device_map={"": udevs[0].index})
+        in_dev = head_dev = udevs[0]
+    else:
+        assert mode == "cpu" and all(d.type == "cpu" for d in udevs), (mode, udevs)
+        amp = None
+        kw.update(dtype=torch.float32)
+        in_dev = head_dev = udevs[0]
+    t1 = time.time()
+    trunk, linfo = AutoModel.from_pretrained(base_dir, **kw)
+    t2 = time.time()
+    trunk.norm = nn.Identity()  # 마지막 정규화는 쓰지 않음 (H11과 같음)
+    torch.manual_seed(CFG["seed"])
+    n_lora = add_lora(trunk, tuple(CFG["lora_targets"]))
+    depths = [d for d in _c14["depths"] if d <= keep]
+    model = StyleClassifier14(trunk, depths, K, amp)
+    model.norms.to(head_dev)
+    model.head.to(head_dev)
+    model.eval()
+    for d in udevs:
+        h3k_sync(d)
+    n4 = 0
+    if mode == "nf4-fp16":
+        import bitsandbytes as bnb
+        n4 = sum(1 for m in trunk.modules() if isinstance(m, bnb.nn.Linear4bit))
+    trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    unexpected = sorted(linfo["unexpected_keys"])
+    left = [k for k in unexpected if not (k.startswith("lm_head") or (re.search(r"layers\.(\d+)\.", k) and int(re.search(r"layers\.(\d+)\.", k).group(1)) >= keep))]
+    layer_dev = [str(next(l.parameters()).device) for l in trunk.layers]
+    info = dict(mode=mode, units=[str(d) for d in udevs], base=str(base_dir), model_class=type(trunk).__name__, model_type=cfg.model_type, hidden_size=cfg.hidden_size,
+                layers_orig=n_orig, keep=len(trunk.layers), n_lora=n_lora, n_linear4bit=n4, trainable=trainable, depths=depths,
+                missing=len(linfo["missing_keys"]), unexpected=len(unexpected), unexpected_kept_layers=len(left), attn=trunk.config._attn_implementation,
+                emb_dtype=str(trunk.embed_tokens.weight.dtype), emb_device=str(trunk.embed_tokens.weight.device), head_device=str(model.head.weight.device),
+                layer_devices={d: [i for i, x in enumerate(layer_dev) if x == d] for d in sorted(set(layer_dev))}, amp=str(amp), bitsandbytes=bnb_version,
+                tok_config_s=t1 - t0, read_s=t2 - t1, total_s=time.time() - t0,
+                gpu_alloc_gib={str(d): torch.cuda.memory_allocated(d) / 2**30 for d in udevs if d.type == "cuda"})
+    print(f"[H7] 14B 판독기 올림 ({mode}, {info['units']}): {info['model_class']} hidden {info['hidden_size']} / 원래 {n_orig}층 / 남긴 층 {info['keep']} / LoRA 층 {n_lora} / "
+          f"Linear4bit {n4} / 학습 파라미터 {trainable:,} / 깊이 {depths} / 누락 키 {info['missing']} / 남는 키 {info['unexpected']} (남긴 층 것 {len(left)}) | "
+          f"층 장치 { {d: (v[0], v[-1], len(v)) for d, v in info['layer_devices'].items()} } | 임베딩 {info['emb_device']} {info['emb_dtype']} | 머리 {info['head_device']} | "
+          f"autocast {amp} | 읽기 {info['read_s']:.1f}초, 합 {info['total_s']:.1f}초 | GPU 할당 { {k: round(v, 2) for k, v in info['gpu_alloc_gib'].items()} }", flush=True)
+    assert info["missing"] == 0 and not left, f"몸통 읽기: 누락 키 {info['missing']}, 남긴 층의 남는 키 {left[:3]}"
+    if mode == "fp16-split":
+        assert info["layer_devices"].get(str(udevs[0]), []) == list(range(_c14["split_last_gpu0"] + 1)) and info["head_device"] == str(udevs[1]), info["layer_devices"]
+    if os.environ.get("NTL_H3K_CPU_CHECK") == "1":
+        print("CPU 점검: 14B 구조 assert 끔")
+    else:
+        assert (info["model_type"] == "qwen3" and info["hidden_size"] == _c14["hidden"] and n_orig == _c14["layers_orig"] and info["keep"] == _c14["keep_layers"]
+                and n_lora == _c14["n_lora"] and trainable == _c14["trainable"]), f"H11 L27A 구조가 아닙니다: {info}"
+        if mode == "nf4-fp16":
+            assert n4 == _c14["n_linear4bit"], f"Linear4bit {n4} != {_c14['n_linear4bit']}"
+    return model, tok, info, in_dev
+
+
+def h14_load_adapter(model, path, fold):
+    """H11 fold 어댑터를 얹습니다. 라벨 순서·구조(L27A)·입력 방식이 맞고 학습 파라미터 키 집합이 모델과 같아야 합니다(어긋나면 예외)."""
+    ckpt = torch.load(path, map_location="cpu", weights_only=True)
+    assert list(ckpt["labels"]) == LABELS, f"{path}의 라벨 순서가 노트북 LABELS와 다릅니다."
+    want = {k: CFG[k] for k in ("echo_input", "echo_sep", "lora_targets", "lora_r", "lora_alpha", "max_len", "bos_id", "pad_id")}
+    want.update({k: _c14[k] for k in ("struct", "keep_layers", "depths", "lora_pool_mode")})
+    for key, v in want.items():
+        assert ckpt["cfg"].get(key) == v, f"{path}의 {key}={ckpt['cfg'].get(key)!r}가 14B 설정 {v!r}와 다릅니다."
+    assert int(ckpt["seed"]) == int(_c14["seed"]) and int(ckpt["fold"]) == int(fold), f"{path}의 seed {ckpt['seed']}·fold {ckpt['fold']} != {_c14['seed']}·{fold}"
+    w_, g_ = {n for n, p in model.named_parameters() if p.requires_grad}, set(ckpt["state"])
+    assert w_ == g_, f"{path}의 학습 파라미터 키가 모델과 다릅니다: 없는 것 {len(w_ - g_)}, 남는 것 {len(g_ - w_)}"
+    r_ = model.load_state_dict(ckpt["state"], strict=False)
+    assert not r_.unexpected_keys, r_.unexpected_keys
+    model.eval()
+
+
+def h14_job(u, unit, k, rows=None):
+    """단위 u의 모델에 fold k 어댑터를 얹어 test 로짓을 냅니다. rows를 주면 test 대신 그 train 행(검증 행)을 계산해 H11 OOF와 비교한 기록을 냅니다."""
+    model, tok, _, in_dev = unit
+    p = h14_paths[k]
+    md5 = hashlib.md5(Path(p).read_bytes()).hexdigest()
+    h3k_sync(in_dev)
+    t0 = time.time()
+    h14_load_adapter(model, p, fold=k)
+    rec = dict(fold=k, unit=u, device=str(in_dev), file=str(p), md5=md5, load_s=time.time() - t0)
+    if rows is not None:
+        tag = f"h14_re_fold{k}"
+        model.stats_tag = tag
+        re_, s = h3k_timed_predict(model, tok, in_dev, train.text.values[rows], tag)
+        model.stats_tag = None
+        ref = _h14_raw[rows]
+        st = H14_STATS.get(tag, {})
+        rec.update(re_rows=int(len(rows)), re_s=s, re_ba=float(balanced_accuracy_score(y[rows], re_.argmax(1))), re_ba_bf16=float(balanced_accuracy_score(y[rows], ref.argmax(1))),
+                   re_top1_agree=float((re_.argmax(1) == ref.argmax(1)).mean()), re_n_diff=int((re_.argmax(1) != ref.argmax(1)).sum()),
+                   re_maxdiff=float(np.abs(re_ - ref).max()), re_meandiff=float(np.abs(re_ - ref).mean()), re_zero_rows=int(BAD_LOGITS.get(tag, 0)),
+                   re_h_nonfinite=int(st.get("nonfinite", -1)), re_h_maxabs=float(st.get("maxabs", float("nan"))))
+        return None, rec
+    tag = f"h14_test_fold{k}"
+    model.stats_tag = tag
+    tst, test_s = h3k_timed_predict(model, tok, in_dev, test.text.values, tag)
+    model.stats_tag = None
+    assert tst.shape == (len(test), K)
+    st = H14_STATS.get(tag, {})
+    rec.update(test_rows=len(test), test_s=test_s, zero_rows=int(BAD_LOGITS.get(tag, 0)), h_nonfinite=int(st.get("nonfinite", -1)), h_maxabs=float(st.get("maxabs", float("nan"))),
+               fold_s=time.time() - t0, elapsed_min=(time.time() - T0) / 60)
+    print(f"[H7] 단위 {u} ({in_dev}) 14B fold {k}: {Path(p).name} md5 {md5} 읽기 {rec['load_s']:.1f}초 | test {len(test)}행 {test_s:.1f}초 "
+          f"({test_s / max(len(test), 1):.4f}초/행) | 0으로 바꾼 행 {rec['zero_rows']} | 은닉 NaN·inf {rec['h_nonfinite']} 최대 |h| {rec['h_maxabs']:.4g} | "
+          f"모델 합 {rec['fold_s']:.1f}초 | {elapsed()}", flush=True)
+    return tst, rec
+
+
+def h14_set_device(unit):
+    if unit[3].type == "cuda":
+        torch.cuda.set_device(unit[3])
+
+
+def h14_check_worker(u, unit, k, res):
+    try:
+        h14_set_device(unit)
+        res[u] = h14_job(u, unit, k, rows=np.where(_h14_fold == k)[0])[1]
+    except BaseException as e:  # noqa: BLE001
+        res[u] = dict(fold=k, error=f"{type(e).__name__}: {str(e)[:300]}")
+
+
+def h14_worker(u, unit, ks, errs):
+    try:
+        h14_set_device(unit)
+        for j, k in enumerate(ks):
+            el_h = (time.time() - T0) / 3600
+            mine = [f["fold_s"] for f in H3["h14"]["folds"] if f["unit"] == u]
+            avg_h = float(np.mean(mine)) / 3600 if mine else 0.0
+            if j > 0 and el_h + avg_h > CFG["h3s_budget_h"] - CFG["h14_rest_h"]:
+                with H3S_LOCK:
+                    H3["h14"]["skipped"].append(dict(fold=k, unit=u, elapsed_h=el_h, avg_fold_h=avg_h))
+                print(f"[H7] SKIP 단위 {u} 14B fold {k}: 경과 {el_h:.2f}시간 + 이 단위의 14B 모델 평균 {avg_h:.2f}시간 > {CFG['h3s_budget_h'] - CFG['h14_rest_h']:.2f}시간", flush=True)
+                continue
+            tst, rec = h14_job(u, unit, k)
+            with H3S_LOCK:
+                H14_TESTS[k] = tst
+                H3["h14"]["folds"].append(rec)
+            h3k_save()
+    except BaseException as e:  # noqa: BLE001
+        import traceback
+        errs[u] = (e, traceback.format_exc()[-1500:])
+        print(f"[H7] 단위 {u} 14B 스레드 예외: {type(e).__name__}: {str(e)[:300]}", flush=True)
+
+
+h14_use = False
+try:
+    h14_paths = {k: find_optional(_c14["file"].format(k=k)) for k in CFG["h3k_folds"]}
+    assert all(p is not None for p in h14_paths.values()), f"14B fold 어댑터가 입력에 없습니다: {h14_paths}"
+    _p14 = find_optional(_c14["oof_file"])
+    assert _p14 is not None, f"{_c14['oof_file']}가 입력에 없습니다."
+    _z14 = np.load(_p14)
+    assert (_z14["ids"].astype(str) == train.id.astype(str).values).all() and (_z14["y"] == y).all(), "14B OOF의 지문 순서가 train과 다릅니다."
+    assert [str(v) for v in _z14["labels"]] == LABELS, "14B OOF의 라벨 순서가 노트북 LABELS와 다릅니다."
+    _h14_raw = _z14["oof"].astype(np.float64)  # ntl_eval.py가 판독기 로짓을 float64로 읽으므로 같은 값이 나오게
+    assert _h14_raw.shape == (len(train), K) and np.isfinite(_h14_raw).all()
+    _h14_fold = _z14["fold"].astype(int)
+    assert (_h14_fold == _fold_pc).all(), "14B OOF의 fold가 H3m OOF의 fold와 다릅니다."
+    H3["h14"]["oof"] = dict(file=_p14.name, md5=hashlib.md5(_p14.read_bytes()).hexdigest(), ba=float(balanced_accuracy_score(y, _h14_raw.argmax(1))))
+    print(f"[H7] 14B OOF {_p14.name} md5 {H3['h14']['oof']['md5']} | 단독 OOF BA {H3['h14']['oof']['ba']:.4f}", flush=True)
+    base_dir14 = h14_find_base()
+    assert base_dir14 is not None, "Qwen3-14B-Base 입력이 없습니다."
+    _units_dev = h14_units_of(_c14["mode"])
+    _mode14 = _c14["mode"] if devs[0].type == "cuda" else "cpu"
+    _ks = list(CFG["h3k_folds"])
+    _nU = len(_units_dev)
+    H3["h14"]["units"] = [[str(d) for d in ud] for ud in _units_dev]
+    h14_units = {}
+    for u, ud in enumerate(_units_dev):
+        for d in ud:
+            if d.type == "cuda":
+                torch.cuda.reset_peak_memory_stats(d)
+        h14_units[u] = h14_build(base_dir14, _mode14, ud)
+        H3.setdefault("build", {})[f"{u}_h14_{_mode14}"] = h14_units[u][2]
+    if devs[0].type == "cuda":
+        torch.cuda.set_device(devs[0])
+    h3k_mark("h14_ready")
+    _res14 = {}
+    _th = [threading.Thread(target=h14_check_worker, args=(u, h14_units[u], _ks[u], _res14), name=f"h14_chk{u}") for u in h14_units]
+    for t in _th:
+        t.start()
+    for t in _th:
+        t.join()
+    H3["h14"]["check"] = {str(u): v for u, v in _res14.items()}
+    for u, v in sorted(_res14.items()):
+        print(f"[H7] 14B 검증: 단위 {u} fold {v['fold']} " + (f"오류 {v['error']}" if "error" in v else
+              f"{v['re_rows']}행 {v['re_s']:.1f}초 ({v['re_s'] / v['re_rows']:.4f}초/행) BA {v['re_ba']:.4f} (bf16 OOF {v['re_ba_bf16']:.4f}) | 1순위 일치 {v['re_top1_agree']:.4f} "
+              f"(다른 행 {v['re_n_diff']}), 로짓 최대 차이 {v['re_maxdiff']:.4g}, 0으로 바꾼 행 {v['re_zero_rows']} | 은닉 상태 NaN·inf {v['re_h_nonfinite']}, 최대 |h| {v['re_h_maxabs']:.4g}"), flush=True)
+    _ok14 = len(_res14) == len(h14_units) and all("error" not in v and v["re_top1_agree"] >= CFG["h3s_fp16_min_agree"] and v["re_zero_rows"] == 0 and v["re_h_nonfinite"] == 0
+                                                  for v in _res14.values())
+    _rg14 = {u: v["re_s"] / v["re_rows"] for u, v in _res14.items() if "error" not in v}
+    _ld14 = {u: v["load_s"] for u, v in _res14.items() if "error" not in v}
+    _avail_h = CFG["h3s_budget_h"] - (time.time() - T0) / 3600 - CFG["h14_rest_h"]
+    _fit = {u: int(max(0.0, _avail_h) * 3600 // (len(test) * _rg14[u] + _ld14[u] + 1e-9)) for u in _rg14}
+    _k = min(len(_ks), sum(_fit.values()))
+    H3["h14"]["k_rule"] = dict(avail_h=_avail_h, s_per_row={str(u): v for u, v in _rg14.items()}, fit={str(u): v for u, v in _fit.items()}, k=_k, min_folds=CFG["h14_min_folds"])
+    if len(_rg14) == len(h14_units):
+        _pl5 = {u: _ks[u::_nU] for u in h14_units}
+        H3["h14"]["rerun_est_h"] = {str(N): float(max(len(_pl5[u]) * N * _rg14[u] for u in h14_units) / 3600) for N in (4000, 6000)}
+    h14_use = _ok14 and _k >= CFG["h14_min_folds"]
+    _ks_use = _ks[:_k]
+    h14_plan = {u: _ks_use[u::_nU] for u in h14_units if _ks_use[u::_nU]}
+    H3["h14"]["plan"] = {str(u): v for u, v in h14_plan.items()}
+    print(f"[H7] 14B 일치·넘침 기준(일치 ≥ {CFG['h3s_fp16_min_agree']}, 비정상 0) → {'통과' if _ok14 else '못 미침'} | 남은 시간 {_avail_h:.2f}시간, 단위별 들어가는 fold {_fit} → "
+          f"fold 수 k = {_k} (최소 {CFG['h14_min_folds']}) → {'14B 씀, fold ' + str(_ks_use) if h14_use else '14B 안 씀'} | 숨은 test 14B fold 5개 예상 {H3['h14'].get('rerun_est_h')}", flush=True)
+    if h14_use:
+        _errs14 = {}
+        _th = [threading.Thread(target=h14_worker, args=(u, h14_units[u], h14_plan[u], _errs14), name=f"h14_unit{u}") for u in h14_plan]
+        for t in _th:
+            t.start()
+        for t in _th:
+            t.join()
+        if _errs14:
+            for u, (e, tb) in _errs14.items():
+                H3["notes"].append(f"H7 14B 단위 {u} 스레드 실패: {type(e).__name__}: {str(e)[:200]}")
+                print(f"[H7] 단위 {u} 14B 스레드 추적:\n{tb}", flush=True)
+            _oku = [u for u in h14_plan if u not in _errs14]
+            _left = [k for u in _errs14 for k in h14_plan[u] if k not in H14_TESTS and not any(s_["fold"] == k for s_ in H3["h14"]["skipped"])]
+            if _oku:
+                H3["notes"].append(f"H7 14B 이어 돌림: 실패한 단위의 fold {_left}를 단위 {_oku[0]}에서 차례로")
+                print(f"[H7] {H3['notes'][-1]}", flush=True)
+                h14_set_device(h14_units[_oku[0]])
+                for k in _left:
+                    if (time.time() - T0) / 3600 + np.mean([f["fold_s"] for f in H3["h14"]["folds"]]) / 3600 > CFG["h3s_budget_h"] - CFG["h14_rest_h"]:
+                        H3["h14"]["skipped"].append(dict(fold=k, unit=_oku[0], rescue=True))
+                        continue
+                    tst, rec = h14_job(_oku[0], h14_units[_oku[0]], k)
+                    rec["rescued_from"] = [u for u in _errs14 if k in h14_plan[u]][0]
+                    H14_TESTS[k] = tst
+                    H3["h14"]["folds"].append(rec)
+            else:
+                H3["notes"].append(f"H7 14B 모든 단위 실패: 끝낸 fold {sorted(H14_TESTS)}만 씀")
+                print(f"[H7] {H3['notes'][-1]}", flush=True)
+        for rec in H3["h14"]["folds"]:   # test 로짓·은닉 상태에 비정상이 있는 fold는 뺌
+            if rec["zero_rows"] > 0 or rec["h_nonfinite"] != 0:
+                H14_TESTS.pop(rec["fold"], None)
+                H3["h14"]["dropped"].append(dict(fold=rec["fold"], zero_rows=rec["zero_rows"], h_nonfinite=rec["h_nonfinite"]))
+                H3["notes"].append(f"H7 14B fold {rec['fold']} 뺌: test 비정상 로짓 {rec['zero_rows']}행, 은닉 NaN·inf {rec['h_nonfinite']}")
+                print(f"[H7] {H3['notes'][-1]}", flush=True)
+        assert H14_TESTS, "쓸 수 있는 14B fold 모델이 없습니다."
+except Exception as e:  # noqa: BLE001
+    h14_use = False
+    H3["notes"].append(f"H7 14B 쓰지 못함 → 14B 없이 그때 구성: {type(e).__name__}: {str(e)[:200]}")
+    print(f"[H7] {H3['notes'][-1]}", flush=True)
+if h14_units is not None:
+    for d in devs:
+        if d.type == "cuda":
+            H3["h14"].setdefault("peak_alloc_gib", {})[str(d)] = torch.cuda.max_memory_allocated(d) / 2**30
+    h3s_free(h14_units)
+    del h14_units
+if torch.cuda.is_available():
+    torch.cuda.set_device(device)
+if h14_use:
+    _done14 = sorted(H14_TESTS)
+    h14_test = np.mean([H14_TESTS[k] for k in _done14], axis=0).astype(np.float32).astype(np.float64)
+    h14_oof = _h14_raw
+    _ct = H3["pick"]["cfg"] + "_h14"
+    _cc = CFG["h3s_cfgs"][_ct]
+    CFG.update(h3s_mix=_cc["mix"], b3_x_T=_cc["T_full"], h3s_expect=_cc["expect"])
+    H3["pick"].update(cfg=_ct, desc=_cc["desc"])
+    H3["h14"].update(used=True, folds_done=_done14)
+    np.savez(WORK_DIR / "h7_h14_test_logits.npz", h14_test=h14_test, h14_folds=np.stack([H14_TESTS[k] for k in _done14]), fold_k=np.array(_done14),
+             ids=test.id.astype(str).values.astype("U"), labels=np.array(LABELS))
+    print(f"[H7] 14B 판독기 test = fold 평균: 끝낸 fold {_done14}, 건너뜀 {len(H3['h14']['skipped'])}개, 뺌 {H3['h14']['dropped']} | NaN {int((~np.isfinite(h14_test)).sum())} | "
+          f"구성 {_ct} = {_cc['desc']} | X T {_cc['T_full']} | {elapsed()}", flush=True)
+else:
+    print(f"[H7] 14B 안 씀: 구성 {H3['pick']['cfg']} = {H3['pick']['desc']} 그대로 | {elapsed()}", flush=True)
+h3k_mark("h14")
+h3k_save()

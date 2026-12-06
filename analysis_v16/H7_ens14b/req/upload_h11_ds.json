@@ -1,0 +1,18 @@
+{
+  "requester_name": "실험 v16-H7",
+  "requester_dispatch": "ctx_f238a1a2f222",
+  "title": "v16-H7 비공개 데이터셋 올리기 (우리가 학습한 H11 14B fold 어댑터 5개 + OOF npz, 약 300MB(추정), 올리기 전 키·cfg·OOF 점검)",
+  "kind": "cpu",
+  "job_id": "v16_h7_upload_h11",
+  "cmd": "bash analysis_v16/H7_ens14b/upload_h11_ds.sh",
+  "log": "analysis_v16/H7_ens14b/logs/upload_h11_ds.log",
+  "outputs": [
+    "out/v16/H7/h11ds_files.txt",
+    "out/v16/H7/h11ds_md5.txt"
+  ],
+  "done_marker": "### H7 H11 데이터셋 올림",
+  "fail_marker": "== H7 DS 실패 ==",
+  "est_mem_gb": 1.5,
+  "est_cores": 1,
+  "timeout_h": 1.0
+}
