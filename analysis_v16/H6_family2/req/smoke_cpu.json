@@ -1,0 +1,15 @@
+{
+  "title": "v16-H6 실행 사본 CPU 점검 (작은 무작위 Mistral 32층, 24층 구조·토크나이저·EMA 발산 조건·R1′ 곡선 출구·Stage 2·T9 경로, 1코어, 약 40분)",
+  "requester_name": "실험 v16-H6",
+  "requester_dispatch": "ctx_30d546214e34",
+  "kind": "cpu",
+  "job_id": "v16_h6_smoke_cpu",
+  "cmd": "bash analysis_v16/H6_family2/run_smoke.sh",
+  "log": "analysis_v16/H6_family2/logs/smoke_cpu.log",
+  "outputs": ["out/v16/H6/smoke/work/wA/ntl_lora_v16h6_oof.npz"],
+  "done_marker": "### V16H6 SMOKE 끝",
+  "fail_marker": "### V16H6 SMOKE 실패",
+  "est_mem_gb": 2.5,
+  "est_cores": 1,
+  "timeout_h": 2.5
+}
