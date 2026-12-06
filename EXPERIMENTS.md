@@ -6886,3 +6886,4 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v16/H2_14b_infer_t4/design.md), 결과 [result.md](analysis_v16/H2_14b_infer_t4/result.md), 코드 `h2_measure.py`·`h2_rows.py`·`make_h2_kernel.py`·`smoke_cpu.py`, 커널 `kernel_p/`(실측)·`probe14b/`(탐침), 로그 `analysis_v16/H2_14b_infer_t4/logs/`, 산출 `out/v16/H2/kernel_out/`.
 - 삭제함: `out/v16/H2/smoke/` 50M.
+- **2차(S1 task_a31f3eb90824) 취소(R16)**: 긴 배치 토큰 예산 쪼갬·N 따로·토크나이저 200행 대조를 준비했습니다(설계 26795a9, 코드 04aa8c2, CPU smoke v2 통과). 그런데 탐침 꼴 이름 `ntl-v16k1-probe-h2b`도 1시간 넘게 QUEUED였고, 한 번 지우고 다시 내도 QUEUED였습니다. 그래서 1차의 슬러그 추정은 맞지 않습니다. S1이 같은 물음의 따로 측정은 1회까지(R16)로 정해 취소했고, 위험은 H7 코드로 막습니다. GPU 0. 삭제함: `out/v16/H2/smoke/`(v2) 50M.

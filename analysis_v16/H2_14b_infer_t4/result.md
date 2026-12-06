@@ -55,3 +55,16 @@ safetensors 8개 sha256과 config·index·tokenizer.json·vocab·merges md5는 H
 - 남김: `out/v16/H2/kernel_out/`(h2_result.json 8.4K, h2.log 4.1K, h2_stats.npz 101K, 커널 로그 6.8K), 탐침 로그 `out/v16/H2/probe14b*/`.
 - 삭제함: `out/v16/H2/smoke/`(CPU smoke 산출, 50M) — 판정 입력이 나온 뒤 지움.
 - Kaggle: 이 측정 커널 `ntl-v16k1-probe-h2real`(COMPLETE)과 탐침 3개는 남아 있습니다(출력은 받음). QUEUED였던 `ntl-v16h2-*` 4개는 지웠습니다.
+
+## 7. 2차 측정 — 취소(R16), 위험은 H7 코드로 막음
+
+- S1 task_a31f3eb90824: (1) 긴 배치 토큰 예산 쪼갬(16 x 640 넘으면 8), (2) F를 함수 안에서 재고 내린 뒤 N 따로, (3) 토크나이저 200행 대조를 한 실행으로 재려 했습니다.
+- 준비는 끝냈습니다: 설계 10장 덧붙임 **26795a9**(2차 결과 전), 코드 **04aa8c2**(h2_measure.py md5 13ddf692). CPU smoke v2는 모두 통과했습니다(151초, 0.76 GB, `logs/smoke_cpu_v2.log`; 쪼갬, 합성 8x768·16x640·16x384, 토크나이저 96/96 같음, F2 안 잼).
+- 커널 `ntl-v16k1-probe-h2b`(expq `v16_h2b_kernel`)는 01:47:10에 push했고 1시간 동안 QUEUED였습니다. 우리 계정에서 진행 중인 커널은 이것뿐이었습니다. 그래서 R14대로 한 번 지우고 다시 냈고(`v16_h2b_kernel_r2`, 02:49:39), 04:24까지 또 QUEUED였습니다. **탐침 꼴 이름에서도 QUEUED였으므로 1차의 "슬러그 이름" 추정은 맞지 않습니다.** Kaggle T4 대기열이 띄엄띄엄 막히는 것으로 봅니다.
+- **S1 결정(S8 반성 5회 R16, msg_c49a22085cb8): 2차 측정 취소.** 제출 커널(v16-H7)이 시간 규칙과 대체 구성을 가지므로, 같은 물음을 따로 재는 일은 1회까지만 합니다. expq 취소 뒤 QUEUED·출력 없음을 확인하고 Kaggle 커널을 지웠습니다. **GPU 시간은 0**입니다.
+- 그래서 아래 셋은 **재지 않았고, 위험은 H7 코드(시간 규칙·대체 구성)로 막습니다**:
+  - 쪼갠 배치(8 x 768, 16 x 640)의 메모리와 쪼갬 아래 초/행·fold. 1차 실제 행 값 0.3152를 참고로 씁니다.
+  - N(nf4-fp16)의 메모리·속도·넘침.
+  - Kaggle 14B 토크나이저(tokenizer_config.json md5 064a4c8b…)와 H11(5a655ca7…)의 id 일치.
+- 1차 판정 입력 줄과 결론("14B 제출 경로 없음, S1 결정 요청")은 바뀌지 않습니다.
+- 삭제함: `out/v16/H2/smoke/`(CPU smoke v2 산출) 50M. 공용 `out/venv_torch`는 건드리지 않았습니다.
