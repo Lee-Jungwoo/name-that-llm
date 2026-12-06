@@ -107,6 +107,8 @@ EXTW_SINCE = "2026-12-04 20:00:00"  # 이 규칙(expq 출처 가드 d8cf3ee) 뒤
 
 
 CANCEL_RE = re.compile(r"취소|멈춤 요청|거둠|거두|cancel")
+# 기존 요청을 고치는 줄(새 요청 아님): 대조에서 뺌 (12-07 H11 덧붙임 거짓 ALARM)
+AMEND_RE = re.compile(r"교체|덧붙임|바꿈|보충|고침|정정|수정|규칙 한 줄")
 
 
 def check_extw_req(req, now, hours=48):
@@ -170,7 +172,7 @@ def check_s4(a):
             continue
         age = (now - t) / 60
         title = r[2] if len(r) > 2 else ""
-        if age < a.s4_min or age > 48 * 60 or CANCEL_RE.search(title):
+        if age < a.s4_min or age > 48 * 60 or CANCEL_RE.search(title) or AMEND_RE.search(title):
             continue
         m = did.search(r[1])
         d = m.group(0) if m else ""
