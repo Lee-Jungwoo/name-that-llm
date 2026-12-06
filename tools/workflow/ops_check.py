@@ -93,7 +93,13 @@ def check_expq(a):
     if alive:
         say(level, "expq", f"데몬 정상, 실행 {len(running)}개, 대기 {len(waiting)}개 (가장 긴 대기 {longest:.0f}분)")
     if s.get("last_notify_error"):
-        say("WARN", "expq", f"마지막 알림 실패: {str(s['last_notify_error'])[:120]}")
+        # 6시간 지난 알림 실패는 끝난 일로 보고 끔(재시도 끝나 dropped로 간 것, S7 11회)
+        try:
+            old = (time.time() - ts(str(s["last_notify_error"])[:19])) / 3600 > 6
+        except ValueError:
+            old = False
+        if not old:
+            say("WARN", "expq", f"마지막 알림 실패: {str(s['last_notify_error'])[:120]}")
 
 
 EXTW = re.compile(r"외부 가중치\s*[:：]")
@@ -192,6 +198,9 @@ def check_s4(a):
                     continue
                 if re.search(r"== CHAIN (DONE|STOP)", tail):
                     idle = (now - os.path.getmtime(p)) / 60
+                    # S4가 VM 사이 대기를 'running(VM N A100 대기)'로 적으면 다음 VM을 잡는 중이라 끔(S7 11회)
+                    if re.search(r"VM\s*\d+\s*\S*\s*대기|할당 대기|A100 대기", r[4] + " " + (r[5] if len(r) > 5 else "")):
+                        continue
                     if idle > a.s4_done_min:
                         say("ALARM", "s4", f"running {r[1][:40]}: chain 로그에 CHAIN DONE/STOP이 있는데 {idle:.0f}분째 running "
                             f"({os.path.relpath(p, ROOT)}) → S4가 끝 처리·다음 요청을 올렸는지 확인")
