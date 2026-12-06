@@ -6709,7 +6709,7 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 파일: 설계 [design.md](analysis_v15/E1_reader_ensemble/design.md), 결과 [result.md](analysis_v15/E1_reader_ensemble/result.md), 코드 `tools/eval/ntl_eval.py`(`--readers`)·`run_e1.sh`·`run_e1_r9b.sh`·`selftest_e1.sh`·`pair_diff.py`, 로그 `analysis_v15/E1_reader_ensemble/logs/`, SK 예측 `out/v15/E1/sk_*.npz`.
 - 삭제함: `out/v15/E1/smoke/`(0.2MB), `out/v15/E1/selftest/`(1.3MB), smoke 로그.
 
-## 제출 커널 15-H3s (v15-H3s, 이전 v15-H3n). H3m 제출 커널 두 판: (a) LoRA 자리 교체 + clean3 X, (b′) 4B·H3m 판독기 앙상블 + clean3 X (Kaggle GPU T4 커밋 실행 0.71 + 0.63시간, 학습 없음, (a) 제출 ref 59411119 LB 대기, (b′) 제출은 S1)
+## 제출 커널 15-H3s (v15-H3s, 이전 v15-H3n). H3m 제출 커널 두 판: (a) LoRA 자리 교체 + clean3 X, (b′) 4B·H3m 판독기 앙상블 + clean3 X (Kaggle GPU T4 커밋 실행 0.71 + 0.63시간, 학습 없음, (a) ref 59411119 LB **0.618**, (b′) ref 59413321 LB **0.619**, v15 0.615)
 
 > [!NOTE]
 > **요약** · 사용자 결정 U2(주 분기 강화 후보는 LB로 바로 확인)로 H3n(대리 판정 커널)을 거두고 H3m(Qwen3-8B 앞 18층 L18A, 풀 전체 Stage 1) 제출 커널 두 판을 만들었습니다.
@@ -6733,7 +6733,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 | 커널 안 OOF 블렌드 / 게이트 / X 뒤 / SK | 0.6461 / 0.6502 / 0.6535 / **0.6539** | 0.6520 / 0.6524 / 0.6587 / **0.6591** |
 | 서버 기대와 차이 최대 | 0.00037 | 0.00037 |
 | 숨은 test 예상 (4,000 / 6,000행) | 약 4.3 / 6.0시간 | 약 2.1 / 2.8시간 |
-| 제출 | ref 59411119 (S1, 12-06 07:38), LB 대기 | S1이 09:00 뒤 |
+| 제출 | ref 59411119 (S1, 12-06 07:38) | ref 59413321 (S1, 12-06 09:01) |
+| public LB (v15 0.615) | **0.618** (+0.003) | **0.619** (+0.004) |
 
 ### 배운 것
 
