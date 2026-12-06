@@ -41,7 +41,14 @@ def say(level, check, text):
 
 
 def ts(s):
-    return dt.datetime.strptime(s.strip()[:19], "%Y-%m-%d %H:%M:%S").timestamp()
+    s = s.strip()
+    # 초 없는 시각('2026-12-07 04:27')도 받음 (12-07 v16-H6 거짓 ALARM)
+    for fmt, n in (("%Y-%m-%d %H:%M:%S", 19), ("%Y-%m-%d %H:%M", 16)):
+        try:
+            return dt.datetime.strptime(s[:n], fmt).timestamp()
+        except ValueError:
+            continue
+    raise ValueError(s)
 
 
 def rows(path):
