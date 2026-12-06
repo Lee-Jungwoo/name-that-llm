@@ -6847,3 +6847,23 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v16/H3_8b_l24_pub/design.md), 결과 [result.md](analysis_v16/H3_8b_l24_pub/result.md), 코드 `make_v16h3_run.py`·`smoke_cpu.py`·`run_eval.sh`·`colab/`, 로그 `analysis_v16/H3_8b_l24_pub/logs/`.
 - 삭제함: `out/v16/H3/smoke/work` 156M, `out/v16/H3/smoke/run` 112K.
+
+## 실험 16-H6. Qwen이 아닌 둘째 계열 판독기 — Mistral-7B-v0.3 base 앞 24층 bf16 echo, 풀 전체 1 epoch + 5 fold — 준비만, GPU는 조건 뒤 (서버 CPU smoke만, GPU 0, 제출 없음)
+
+- 가설: 같은 echo 판독기 틀(앞 24층, lr 1e-4, warmup 10%)을 Qwen이 아닌 계열로 학습하면 지금 앙상블(4B·H3m2·H9, 모두 Qwen)과 오류가 덜 겹쳐, 같은 계열 판독기 하나를 더하는 몫(+0.0026)보다 큰 몫을 냅니다. 기대 앙상블 OOF +0.004 ~ +0.008(추정, S8 반성 4회 3.4).
+- 백본 고르기: **Gemma-2-9B는 보류**(Kaggle 공식본 파일 목록 403, HF gated manual — 사용자 라이선스 동의 필요). **Mistral-7B-v0.3 base를 고름**(HF gated 아님, Apache-2.0). Kaggle Models 공식본은 v0.1뿐이라, 추론은 우리 계정 비공개 데이터셋(공식 safetensors 3개 14.5GB, sha256 확인)으로 합니다.
+- 토큰: Mistral은 같은 글을 Qwen의 1.134배로 자릅니다(echo 입력 평균 332.6 대 293.4). train 9행(0.33%)이 사본당 383토큰을 넘어 T5를 "≤ 1%"로 바꿨습니다. 계산량은 H9(8B 18층)의 약 1.71배입니다.
+- 멈춤(결과 전): 발산 세 규칙은 학습 EMA도 같이 오를 때만(H11 2판 식), R1′ 곡선 출구(50% 점 BA < 12.5% 점 BA + 0.04면 멈춤).
+- CPU smoke(32층 작은 Mistral에서 24층): 27개 점검 통과(Mistral T2·토크나이저 id·잘림, 이어 하기, 곡선 학습 EMA 기록, 발산 EMA 조건 넷, 곡선 출구 둘, Stage 2·T9 경로), 39.6분.
+- 시간(추정): A100 약 6.3 ~ 7.6시간(VM 2 ~ 3개, 탐침이 P3을 고를 것). L4는 메모리는 되지만 Stage 1만 약 22시간이라 요청서는 A100만, GPU 합 10시간 상한.
+- R9(추정): T4 fp16 장마다 약 11GiB, 0.14 ~ 0.22초/행·fold → 숨은 test 6,000행 5 fold 약 0.6 ~ 0.9시간.
+- 판정 기준(결과 전): E1 nested (M + V16H6) − (M), 둘 다 clean3 X. Δ ≥ +0.007·하한 > 0 채택 후보, +0.004 ~ +0.007 묶음 후보(구성원), Δ < +0.004 또는 단독 OOF < 0.58 기각.
+- S4 요청서 `req/s4_request.md`는 커밋만, 보내지 않음(S1 지시 뒤).
+
+### 배운 것
+
+- 어휘가 작은 백본(3만 개대)은 같은 383토큰 한도에서 지문을 더 자르고, 같은 층 수라도 계산량이 13% 늡니다. 다른 계열을 들일 때는 토큰 길이를 먼저 재서 T5 조건과 시간 예상을 고쳐야 합니다.
+- Kaggle Models의 개발사 공식본이 항상 최신판은 아닙니다(Mistral은 v0.1만). 공식 HF 원본을 우리 계정 비공개 데이터셋에 올리는 길을 기본으로 생각해 둘 만합니다.
+
+파일: 설계 [design.md](analysis_v16/H6_family2/design.md), 결과 [result.md](analysis_v16/H6_family2/result.md), 코드 `make_v16h6_run.py`·`smoke_cpu.py`·`run_eval.sh`·`colab/`, 로그 `analysis_v16/H6_family2/logs/`.
+- 삭제함: `out/v16/H6/smoke/work` 231M, `out/v16/H6/smoke/run` 116K.
