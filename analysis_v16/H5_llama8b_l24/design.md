@@ -132,3 +132,7 @@
 - **지우지 않음**: 최종 가중치·OOF·로짓·로그·곡선·result.md, 백본 `/home/linux/jw/models/Llama-3.1-8B`·Qwen3 세 개, `out/v15/*`, 다른 가설 파일, `out/orchestration/wsl/inbox_hold/`(H6·H7 다시 시작 안 함).
 - 문서: `analysis_v16/H5_llama8b_l24/result.md`, `EXPERIMENTS.md` "실험 16-H5"(존댓말, 짧은 문장, 표).
 - 보고: outbox `H5v16_curve_*`(탐침·시간 추정, 25%, 50%), 필요 시 `H5v16_need_*`. 끝에 W팀장에게 worker_done(단독 OOF, 참고 Δ, 곡선, 커밋 해시, 받을 파일·md5, 삭제함, GPU 사용 분, budget_ladder 줄, 외부 가중치 줄 "meta-llama/Llama-3.1-8B base 공식 원본(rev d04e592b)만"). `verdict`·`idle`은 W팀장이 씁니다.
+
+## 실행 기록 (실행 정보, 판정 기준과 무관; S2가 덧붙임)
+- 2026-12-06 20:37:48 GPU 시작, 코드 git 08d7543(S3, CPU smoke 72개 통과 `logs/smoke_cpu.log`). 탐침 6.4분: P1 2×4 4.41GiB 4.395초/스텝 · P2 4×2 5.12GiB 3.994 · **P3 8×1 6.65GiB 3.274 (고름)** · P4 1×8 4.06GiB 5.107.
+- 예상 합계(탐침 그대로) 29.08h(Stage 1 26.25 + Stage 2 2.46 + 예측 0.37) × r 1.166 = **33.90h ≤ 40h → 5장 (a), stage1_frac 1.0**. Stage 1 시간 예산 36.676h. T1~T7 True. outbox `H5v16_curve_20261206-2045.md`.
