@@ -7,7 +7,7 @@
 ## 진행 중 (v15 번호로 끝냄, v16 기준 위에서 다시 잼)
 | H | 이름 | 상태 |
 |---|---|---|
-| v15-H9 | Qwen3-8B 앞 18층 bf16, Stage 1 2 epoch 풀 전체 (Colab A100) | epoch 1 끝 fold 0 0.5296(R1 통과), VM 3에서 epoch 2·Stage 2, 약 15:30 끝 → E1 `run_e1.sh next` → (b″) 커널(H3s 워커) → 제출 |
+| v15-H9 | Qwen3-8B 앞 18층 bf16, Stage 1 2 epoch 풀 전체 (Colab A100) | **학습 끝(17:49)**: Stage-1만 fold 0 0.5815(H3m 0.5630), **단독 OOF 0.6227(H3m s42 0.6164, +0.0063)**, fp16 일치 0.9915, GPU 8.66h. 평가 v15_h9_eval·E1 next v15_e1_next_h9 큐 → (b″) 커널(H3s 워커) → 제출 |
 | v15-H11 | Qwen3-14B 앞 27층 bf16 lr 1e-4, 곡선 멈춤 없음(발산만), 5 fold 판정 (Colab A100) | H9 다음 순서, smoke 통과 |
 
 ## v16 가설
