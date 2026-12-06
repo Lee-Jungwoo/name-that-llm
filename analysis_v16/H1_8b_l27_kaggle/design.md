@@ -73,7 +73,8 @@
 |---|---|---|
 | model_sources | `qwen-lm/qwen-3/Transformers/8b-base/1` (Qwen 공식) | 몸통. sha256 대조(k1) |
 | dataset_sources | `blkbeansoymilk/ntl-open-pool-20261118` | Open Pool 고정판(md5 대조) |
-| dataset_sources | `blkbeansoymilk/ntl-v16h1-code` (새로 만듦, 비공개) | `train_h1.py`, `analysis_v4/oof_v4.npz`, `analysis_v10/oof_v10.npz`(fold·라벨·id 점검), bitsandbytes 0.50.2 wheel(PyPI 공식) |
+| dataset_sources | `blkbeansoymilk/ntl-v16h1-code` (새로 만듦, 비공개, `upload_code_ds.sh`) | `train_h1.py`, `analysis_v4/oof_v4.npz`, `analysis_v10/oof_v10.npz`(fold·라벨·id 점검) |
+| dataset_sources | `blkbeansoymilk/ntl-v15-h3k-weights` (우리 계정, v15-H3s가 씀) | **bitsandbytes 0.50.2 wheel만**(PyPI 공식, md5 `7b70f79244bb1624ebb12936b760d54e`을 커널이 대조). 같은 데이터셋의 H3m 어댑터는 읽지 않음 (12-06 결과 전 고침: 서버의 wheel 사본이 지워져 있어 이미 올라간 사본을 씀) |
 | competition_sources | `name-that-llm` | train.csv, test.csv |
 | kernel_sources | k2부터 앞 판 `blkbeansoymilk/ntl-v16h1-l27a-k<n−1>` | 체크포인트·중간 산출물 |
 - 남이 학습한 가중치는 없습니다. push 전에 생성기가 출처가 우리 계정·Qwen 공식뿐임을 assert합니다.
