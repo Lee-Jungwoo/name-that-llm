@@ -1,0 +1,17 @@
+{
+  "title": "공용 CPU torch venv 다시 만들기 → out/venv_torch/venv(삭제 규칙 밖, README) + 옛 경로 out/v11/H4/smoke/venv 심볼릭 링크 (S1 msg_73970194b7a8; torch 2.15.0 CPU, transformers 5.24.1, 나머지 .venv 판; 받기 약 1GB, 1코어, 약 10분)",
+  "requester_name": "실험 v16-H7",
+  "requester_dispatch": "ctx_f238a1a2f222",
+  "kind": "cpu",
+  "job_id": "v16_h7_rebuild_venv-3",
+  "cmd": "bash analysis_v16/H7_ens14b/rebuild_smoke_venv.sh",
+  "log": "analysis_v16/H7_ens14b/logs/rebuild_smoke_venv.log",
+  "outputs": [
+    "out/v16/H7/smoke_venv_freeze.txt"
+  ],
+  "done_marker": "### smoke venv 다시 만듦",
+  "fail_marker": "== VENV 실패 ==",
+  "est_mem_gb": 2,
+  "est_cores": 1,
+  "timeout_h": 1.0
+}
