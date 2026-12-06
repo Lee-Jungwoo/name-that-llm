@@ -56,8 +56,18 @@ v10 = np.load(ROOT / "analysis_v10/oof_v10.npz", allow_pickle=True)
 LABELS = [str(x) for x in v4["labels"]]
 y, fold, pid = v4["y"], v4["fold"], v4["prompt_id"]
 tr_ids = v10["ids"].astype(str)
-sv = np.load(ROOT / "out/v15/H3n/proxy_ds/h3k_proxy_saved.npz")
-px_ids, px_y = sv["ids"].astype(str), sv["y"]
+SVP = ROOT / "out/v15/H3n/proxy_ds/h3k_proxy_saved.npz"
+if SVP.exists():
+    sv = np.load(SVP)
+    px_ids, px_y = sv["ids"].astype(str), sv["y"]
+else:   # H3n 세션이 proxy_ds를 지운 뒤: 커널이 읽은 원본 parquet 둘(H41 → R7 순서)에서 id·라벨을 다시 만듦
+    import pandas as pd
+    pq = [pd.read_parquet(ROOT / "out/v14/H41/proxy/h41_proxy.parquet"), pd.read_parquet(ROOT / "out/v15/R7/proxy/r7_proxy.parquet")]
+    px_ids = np.r_[pq[0].id.astype(str).values, pq[1].id.astype(str).values]
+    px_m = np.r_[pq[0].model.astype(str).values, pq[1].model.astype(str).values]
+    assert set(px_m) <= set(LABELS), sorted(set(px_m) - set(LABELS))
+    px_y = np.array([LABELS.index(m) for m in px_m])
+    print(f"  대리 id·라벨: h3k_proxy_saved 없음 → H41·R7 parquet에서 다시 만듦 ({len(px_ids)}행)")
 ids_all = np.r_[tr_ids, px_ids]
 avail = [n for n in MODELS if (KO / f"famlm_{n}.npz").exists() and not rep["models"].get(n, {}).get("skip")]
 print(f"쓰는 모델: {avail}")

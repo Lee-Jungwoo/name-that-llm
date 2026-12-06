@@ -6777,3 +6777,22 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v15/H8_14b_bf16/design.md), 결과 [result.md](analysis_v15/H8_14b_bf16/result.md), 코드 `make_h8_run.py`·`make_h8b_run.py`·`smoke_cpu.py`·`run_eval.sh`·`colab/`·`colab_h8b/`, 로그 `analysis_v15/H8_14b_bf16/logs/`.
 - 삭제함: 두 실행의 재개용 체크포인트(117M씩), `out/v15/H8/smoke`(97M)·`work`·`.tmp`.
+
+---
+## 실험 15-H10. 가문 공식 오픈 모델 우도 특징(앞 256토큰 통계 26개 LR 넷째 분기) — GLM-4-9B-0414 하나만 측정, 묶음 후보 (Kaggle T4 × 2 0.53시간, S1 범위 줄임으로 (i)(ii)만, 제출 없음)
+
+- 가설: 라벨 가문마다 그 가문의 공식 범용 오픈 모델(GLM-4↔glm, Qwen3↔qwen, gpt-oss↔gpt, Gemma3↔gemini)로 토큰별 log p·순위·엔트로피를 뽑아 나란히 두면, 가문과 무관한 모델 하나(v12-H8, SK +0.0000)보다 가문 안 쌍을 더 잘 가른다.
+- 실행: Qwen3-8B-Base는 R2 점검 실패(fp16 최대 차이 0.0052 > 0.002, 대체 dtype 없음)로 건너뜀. gpt-oss-20b는 Kaggle `kernels` 버전이 transformers 5.20.2 범위(0.17.2 ≤ v < 0.18) 밖이라 bf16로 풀려 디스크 넘김 오류로 건너뜀. Gemma는 라이선스 미동의로 건너뜀. **GLM-4-9B-0414만 8,994행 끝냄**(sha256 모두 같음).
+- 단독 OOF BA 0.1493 (v12-H8 Qwen3-4B 0.1545). 쌍 AUC: **glm-5.3 대 flash 0.611 (v12-H8 0.511)**, gem 0.621 (v12-H8 0.574), fg53 0.554, fgfl 0.545, glm 대 claude 0.542.
+- 대 V11 더하기 nested: **SK Δ +0.0026 [−0.0026, +0.0078] P 0.869**, 고침 26 / 망침 19, f 0.0167, 몫 0.2 × 5 fold. 작은 묶음 경로 +0.0025 [−0.0012, +0.0060] P 0.916.
+- E1 위: **(E1 + FAM) − E1 = −0.0018 [−0.0074, +0.0038] P 0.280**, 고침 24 / 망침 29. 같은 도구에 무작위 특징을 넣은 잡음 바닥은 +0.0022.
+- 판정 제안: **묶음 후보 (S1 범위 표기)**. 설계 규칙 값은 +0.003 미만이라 "기각(부분: 측정한 가문 1개)"이며 qwen·gpt·gemini는 닫지 않습니다. 판정은 S1.
+
+### 배운 것
+
+- 같은 가문 모델의 우도는 그 가문 안 쌍을 무관한 모델보다 더 가릅니다(glm 쌍 AUC +0.10). 하지만 18라벨 블렌드에서는 잡음 안이고, E1 위에서는 무작위보다 낮습니다.
+- Kaggle에서 gpt-oss MXFP4를 쓰려면 `kernels==0.17.2`로 고정해야 합니다. R2 허용은 모델마다 대체 dtype을 두는 편이 낫습니다.
+- 다른 세션의 out/ 파일(`h3k_proxy_saved.npz`)은 정리로 사라질 수 있습니다. 원본 parquet에서 다시 만드는 길을 둡니다.
+
+파일: 설계 [design.md](analysis_v15/H10_family_lm/design.md), 결과 [result.md](analysis_v15/H10_family_lm/result.md), 코드 `famlm.py`·`make_h10_kernel.py`·`h10_feats.py`·`e1mix.py`·`e1_delta.py`·`run_eval.sh`, 로그 `analysis_v15/H10_family_lm/logs/eval.log`.
+- 삭제함: `out/v15/H10/smoke`(237M), `out/v15/H10/dry`(73M).

@@ -1,0 +1,15 @@
+{
+  "title": "v15-H10 평가 (i)(ii): 커널 토큰 값 → 특징 26 × 모델·LR OOF·쌍 AUC·ntl_eval 더하기(w 0.1·0.2·0.3 nested, 대 V11)·E1 위 더하기 (1코어, 대리 (iii) 건너뜀)",
+  "requester_name": "v15-H10",
+  "requester_dispatch": "ctx_3964b9baaaff",
+  "kind": "cpu",
+  "job_id": "v15_h10_eval",
+  "cmd": "NOPROXY=1 bash analysis_v15/H10_family_lm/run_eval.sh",
+  "log": "analysis_v15/H10_family_lm/logs/eval.log",
+  "est_mem_gb": 2.0,
+  "est_cores": 1,
+  "outputs": ["out/v15/H10/eval_E1FAM.txt"],
+  "done_marker": "### H10 평가 끝",
+  "fail_marker": "확인 실패 있음",
+  "timeout_h": 1.0
+}

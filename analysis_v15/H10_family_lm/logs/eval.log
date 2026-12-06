@@ -1,0 +1,286 @@
+===== expq v15_h10_eval 시작 2026-12-06 11:20:38 =====
+### 2026-12-06 11:20:38 H10 평가 시작 (e123419) D=out/v15/H10
+== 0. 커널 출력
+  qwen3_8b: 건너뜀 (R2 실패 [{'dtype': 'fp16', 'r2_max': 0.005205941896112343, 'finite': True}])
+  glm4_9b: 8994/8994행 dtype fp16 R2 1.48e-03 앞 토큰 '<|endoftext|>' 0.1579초/행 올리기 64초 sha {'model-00001-of-00004.safetensors': True, 'model-00002-of-00004.safetensors': True, 'model-00003-of-00004.safetensors': True, 'model-00004-of-00004.safetensors': True}
+  gptoss_20b: 건너뜀 (오류 ValueError: The current `device_map` had weights offloaded to the disk, which needed to be re-saved. This is either because the weights are not in `safetensors` format, or because the model uses an internal weight format different than the one saved (i.e. most MoE models). Please provide an `offload_folder` for)
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v15/H10_family_lm/h10_feats.py", line 59, in <module>
+    sv = np.load(ROOT / "out/v15/H3n/proxy_ds/h3k_proxy_saved.npz")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v15/H3n/proxy_ds/h3k_proxy_saved.npz'
+Command exited with non-zero status 1
+	Command being timed: "bash -c NOPROXY=1 bash analysis_v15/H10_family_lm/run_eval.sh"
+	User time (seconds): 1.68
+	System time (seconds): 0.19
+	Percent of CPU this job got: 93%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 179852
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 32888
+	Voluntary context switches: 108
+	Involuntary context switches: 378
+	Swaps: 0
+	File system inputs: 192
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+===== expq v15_h10_eval-2 시작 2026-12-06 11:21:09 =====
+### 2026-12-06 11:21:09 H10 평가 시작 (e123419) D=out/v15/H10
+== 0. 커널 출력
+  qwen3_8b: 건너뜀 (R2 실패 [{'dtype': 'fp16', 'r2_max': 0.005205941896112343, 'finite': True}])
+  glm4_9b: 8994/8994행 dtype fp16 R2 1.48e-03 앞 토큰 '<|endoftext|>' 0.1579초/행 올리기 64초 sha {'model-00001-of-00004.safetensors': True, 'model-00002-of-00004.safetensors': True, 'model-00003-of-00004.safetensors': True, 'model-00004-of-00004.safetensors': True}
+  gptoss_20b: 건너뜀 (오류 ValueError: The current `device_map` had weights offloaded to the disk, which needed to be re-saved. This is either because the weights are not in `safetensors` format, or because the model uses an internal weight format different than the one saved (i.e. most MoE models). Please provide an `offload_folder` for)
+  대리 id·라벨: h3k_proxy_saved 없음 → H41·R7 parquet에서 다시 만듦 (6295행)
+쓰는 모델: ['glm4_9b']
+PASS glm4_9b 행 순서 = train 2,699 → 대리 B 6,295 (h3k_proxy_saved) 
+  glm4_9b: 끝낸 행 8994/8994 | OOF 행 다 됨 True
+
+== 1. 특징 (h8lib.lm_feats, 앞 8토큰 뺀 통계 26개)
+  glm4_9b: (8994, 26), NaN 칸이 있는 행 0 (끝낸 행 중 0), 쓴 토큰 평균 136.2
+
+== 2. 18라벨 LR OOF (커널 fold 5개, C 1.0) → 후보 npz / 3. 대리 확률 (OOF 전체로 맞춤)
+| 구성 | 모델 | 특징 수 | 단독 OOF BA | fold별 | 1순위 다름 ng / lora / deb | 대리 행 | 대리 단독 BA |
+|---|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| FAM | glm4_9b | 26 | 0.1493 | 0.148 / 0.135 / 0.165 / 0.163 / 0.135 | 0.874 / 0.848 / 0.858 | 6295 | 0.0953 |
+| M_glm4_9b | glm4_9b | 26 | 0.1493 | 0.148 / 0.135 / 0.165 / 0.163 / 0.135 | 0.874 / 0.848 / 0.858 | 6295 | 0.0953 |
+참고: v12-H8 Qwen3-4B 통계 26개 LR 단독 OOF BA 0.1545
+
+== 4. 쌍 AUC (fold 밖 이진 LR C 1.0의 decision_function으로 줄 세운 AUC; 학습 없는 점수는 lp 평균 차)
+| 쌍 | FAM | 비교 |
+|---|:-:|---|
+| H22 gem (gemini-3.7-flash · gemini-3.8-flash) | 0.6212 | v12-H8 0.5740, v14-H16 0.5813 |
+| H22 glm (glm-5.3 · glm-5.3-flash) | 0.6108 | v12-H8 0.5112 |
+| H22 fg53 (claude-fable-5 · glm-5.3) | 0.5535 | v12-H8 0.5468 |
+| H22 fgfl (claude-fable-5 · glm-5.3-flash) | 0.5450 | v12-H8 0.5781 |
+| 가문 안 gemini (6쌍 평균 [최소, 최대]) | 0.6703 [0.583, 0.751] | |
+| 가문 안 gpt (10쌍 평균 [최소, 최대]) | 0.6403 [0.559, 0.693] | |
+| 가문 안 glm (1쌍 평균 [최소, 최대]) | 0.6108 [0.611, 0.611] | |
+| 가문 안 claude (10쌍 평균 [최소, 최대]) | 0.6659 [0.533, 0.844] | |
+| 가문 대 가문 gemini 대 gpt | 0.7644 |  |
+| 가문 대 가문 gemini 대 glm | 0.7232 |  |
+| 가문 대 가문 gpt 대 glm | 0.7145 |  |
+| 가문 대 가문 gpt 대 claude | 0.7675 |  |
+| 가문 대 가문 glm 대 claude | 0.5416 |  |
+| 가문 대 가문 qwen 대 glm | 0.7114 |  |
+
+저장: out/v15/H10/cand/*.npz, out/v15/H10/h10_feats.json
+### H10 FEATS 끝
+E1mix: 4B v9 T 1 단독 0.6072 | H3m 두 시드 평균 T 1 단독 0.6172 | 0.5/0.5 섞음 단독 0.6190
+저장 out/v15/H10/cand/E1mix.npz
+
+######## ntl_eval 더하기 FAM (w 0.1,0.2,0.3 nested, 대 V11)
+== 1. 기준 재현 점검 (v11 로컬 값, 허용 ±0.0005)
+  단독 OOF BA: ng 0.5016 (온도 0.2), lora 0.6072 (온도 1), deb 0.5972 (온도 1)
+  블렌드: 0.6342 (기대 0.6342) 맞음
+  게이트 뒤: 0.6420 (기대 0.642) 맞음
+  게이트 + Sinkhorn(SK): 0.6446 (기대 0.6446) 맞음
+
+== 2. 후보 'FAM' (out/v15/H10/cand/FAM.npz:oof) | 행 2699 / 2699, fold [0, 1, 2, 3, 4]
+  단독 BA 0.1493 (온도 1.5) | fold별 0.1481 / 0.1352 / 0.1648 / 0.1631 / 0.1352
+  vs ng  : 1순위 다름 0.8740 | 둘 다 틀림 0.4324 | ng 단독 BA(같은 행) 0.5016
+  vs lora: 1순위 다름 0.8485 | 둘 다 틀림 0.3501 | lora 단독 BA(같은 행) 0.6072
+  vs deb : 1순위 다름 0.8581 | 둘 다 틀림 0.3509 | deb 단독 BA(같은 행) 0.5972
+  기준 SK 오답 959개 중 후보 단독이 맞힌 수 109 (±10, 개수 기준은 이 안의 차이면 미결)
+
+== 3. 블렌드에 넣었을 때 (Δ = 후보 구성 − 기준, 프롬프트 150개 paired bootstrap 1,000회)
+  [추가 FAM w 0.1 (lora 0.6 → 0.5, 게이트 입력 base)]
+    블렌드                0.6335 (기준 0.6342) Δ -0.0007 [-0.0045, +0.0037] P(Δ>0) 0.349
+    게이트 뒤              0.6431 (기준 0.6420) Δ +0.0011 [-0.0019, +0.0041] P(Δ>0) 0.752
+    게이트 + Sinkhorn(SK) 0.6431 (기준 0.6446) Δ -0.0015 [-0.0044, +0.0015] P(Δ>0) 0.165 | Δ>0 fold 1/5
+    SK 예측이 다른 지문 35개 | 고침 7 / 망침 11 | f 0.0067 | OOF 차이의 SD 0.0016 (가릴 수 있는 최소 이득 +0.0039) | LB 차이의 예상 SD 0.0020 (Public 1600행 추정, 채택 띠 ≥ +0.0041)
+  [추가 FAM w 0.2 (lora 0.6 → 0.4, 게이트 입력 base)]
+    블렌드                0.6394 (기준 0.6342) Δ +0.0052 [-0.0015, +0.0122] P(Δ>0) 0.940
+    게이트 뒤              0.6457 (기준 0.6420) Δ +0.0037 [-0.0015, +0.0086] P(Δ>0) 0.917
+    게이트 + Sinkhorn(SK) 0.6472 (기준 0.6446) Δ +0.0026 [-0.0026, +0.0078] P(Δ>0) 0.869 | Δ>0 fold 3/5
+    SK 예측이 다른 지문 69개 | 고침 26 / 망침 19 | f 0.0167 | OOF 차이의 SD 0.0025 (가릴 수 있는 최소 이득 +0.0062) | LB 차이의 예상 SD 0.0032 (Public 1600행 추정, 채택 띠 ≥ +0.0065)
+  [추가 FAM w 0.3 (lora 0.6 → 0.3, 게이트 입력 base)]
+    블렌드                0.6394 (기준 0.6342) Δ +0.0052 [-0.0030, +0.0134] P(Δ>0) 0.893
+    게이트 뒤              0.6457 (기준 0.6420) Δ +0.0037 [-0.0022, +0.0107] P(Δ>0) 0.871
+    게이트 + Sinkhorn(SK) 0.6457 (기준 0.6446) Δ +0.0011 [-0.0059, +0.0085] P(Δ>0) 0.659 | Δ>0 fold 3/5
+    SK 예측이 다른 지문 130개 | 고침 43 / 망침 40 | f 0.0308 | OOF 차이의 SD 0.0034 (가릴 수 있는 최소 이득 +0.0084) | LB 차이의 예상 SD 0.0044 (Public 1600행 추정, 채택 띠 ≥ +0.0088)
+  [nested: fold 밖 SK로 몫을 고름 (0 포함)] SK 0.6472 Δ +0.0026 [-0.0026, +0.0078] P(Δ>0) 0.869 | 고른 몫 [0.2, 0.2, 0.2, 0.2, 0.2] | Δ>0 fold 3/5
+    ※ 몫을 여럿 본 경우 판정에는 이 nested 값을 씁니다(가장 좋은 몫의 Δ는 고르기 편향이 있음).
+
+  (아래 작은 묶음 경로는 nested 값입니다: fold마다 그 fold가 고른 몫의 게이트 뒤 G를 씁니다.)
+
+== 4. 작은 묶음 경로 (프롬프트당 3·2·1개, 게이트 뒤 → G2 중심화 → Sinkhorn, 시나리오별 R = 20) [7초]
+  m3: 평균 Δ +0.0016 | 반복 평균 고침 6.7 / 망침 6.0 | 표본 450행
+  m2: 평균 Δ +0.0020 | 반복 평균 고침 4.3 / 망침 3.7 | 표본 300행
+  m1: 평균 Δ +0.0038 | 반복 평균 고침 1.6 / 망침 0.9 | 표본 150행
+  작은 묶음 경로 Δ (세 시나리오 평균) +0.0025 [-0.0012, +0.0060] P(Δ>0) 0.916
+
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: nested 몫
+  SK Δ +0.0026 [-0.0026, +0.0078] P(Δ>0) 0.869 | 고침 26 / 망침 19 | f 0.0167
+  작은 묶음 경로 Δ: +0.0025 [-0.0012, +0.0060] P 0.916
+  규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+### NTL_EVAL 끝 [12초]
+
+######## ntl_eval 더하기 M_glm4_9b (w 0.1,0.2,0.3 nested, 대 V11)
+== 1. 기준 재현 점검 (v11 로컬 값, 허용 ±0.0005)
+  단독 OOF BA: ng 0.5016 (온도 0.2), lora 0.6072 (온도 1), deb 0.5972 (온도 1)
+  블렌드: 0.6342 (기대 0.6342) 맞음
+  게이트 뒤: 0.6420 (기대 0.642) 맞음
+  게이트 + Sinkhorn(SK): 0.6446 (기대 0.6446) 맞음
+
+== 2. 후보 'M_glm4_9b' (out/v15/H10/cand/M_glm4_9b.npz:oof) | 행 2699 / 2699, fold [0, 1, 2, 3, 4]
+  단독 BA 0.1493 (온도 1.5) | fold별 0.1481 / 0.1352 / 0.1648 / 0.1631 / 0.1352
+  vs ng  : 1순위 다름 0.8740 | 둘 다 틀림 0.4324 | ng 단독 BA(같은 행) 0.5016
+  vs lora: 1순위 다름 0.8485 | 둘 다 틀림 0.3501 | lora 단독 BA(같은 행) 0.6072
+  vs deb : 1순위 다름 0.8581 | 둘 다 틀림 0.3509 | deb 단독 BA(같은 행) 0.5972
+  기준 SK 오답 959개 중 후보 단독이 맞힌 수 109 (±10, 개수 기준은 이 안의 차이면 미결)
+
+== 3. 블렌드에 넣었을 때 (Δ = 후보 구성 − 기준, 프롬프트 150개 paired bootstrap 1,000회)
+  [추가 M_glm4_9b w 0.1 (lora 0.6 → 0.5, 게이트 입력 base)]
+    블렌드                0.6335 (기준 0.6342) Δ -0.0007 [-0.0045, +0.0037] P(Δ>0) 0.349
+    게이트 뒤              0.6431 (기준 0.6420) Δ +0.0011 [-0.0019, +0.0041] P(Δ>0) 0.752
+    게이트 + Sinkhorn(SK) 0.6431 (기준 0.6446) Δ -0.0015 [-0.0044, +0.0015] P(Δ>0) 0.165 | Δ>0 fold 1/5
+    SK 예측이 다른 지문 35개 | 고침 7 / 망침 11 | f 0.0067 | OOF 차이의 SD 0.0016 (가릴 수 있는 최소 이득 +0.0039) | LB 차이의 예상 SD 0.0020 (Public 1600행 추정, 채택 띠 ≥ +0.0041)
+  [추가 M_glm4_9b w 0.2 (lora 0.6 → 0.4, 게이트 입력 base)]
+    블렌드                0.6394 (기준 0.6342) Δ +0.0052 [-0.0015, +0.0122] P(Δ>0) 0.940
+    게이트 뒤              0.6457 (기준 0.6420) Δ +0.0037 [-0.0015, +0.0086] P(Δ>0) 0.917
+    게이트 + Sinkhorn(SK) 0.6472 (기준 0.6446) Δ +0.0026 [-0.0026, +0.0078] P(Δ>0) 0.869 | Δ>0 fold 3/5
+    SK 예측이 다른 지문 69개 | 고침 26 / 망침 19 | f 0.0167 | OOF 차이의 SD 0.0025 (가릴 수 있는 최소 이득 +0.0062) | LB 차이의 예상 SD 0.0032 (Public 1600행 추정, 채택 띠 ≥ +0.0065)
+  [추가 M_glm4_9b w 0.3 (lora 0.6 → 0.3, 게이트 입력 base)]
+    블렌드                0.6394 (기준 0.6342) Δ +0.0052 [-0.0030, +0.0134] P(Δ>0) 0.893
+    게이트 뒤              0.6457 (기준 0.6420) Δ +0.0037 [-0.0022, +0.0107] P(Δ>0) 0.871
+    게이트 + Sinkhorn(SK) 0.6457 (기준 0.6446) Δ +0.0011 [-0.0059, +0.0085] P(Δ>0) 0.659 | Δ>0 fold 3/5
+    SK 예측이 다른 지문 130개 | 고침 43 / 망침 40 | f 0.0308 | OOF 차이의 SD 0.0034 (가릴 수 있는 최소 이득 +0.0084) | LB 차이의 예상 SD 0.0044 (Public 1600행 추정, 채택 띠 ≥ +0.0088)
+  [nested: fold 밖 SK로 몫을 고름 (0 포함)] SK 0.6472 Δ +0.0026 [-0.0026, +0.0078] P(Δ>0) 0.869 | 고른 몫 [0.2, 0.2, 0.2, 0.2, 0.2] | Δ>0 fold 3/5
+    ※ 몫을 여럿 본 경우 판정에는 이 nested 값을 씁니다(가장 좋은 몫의 Δ는 고르기 편향이 있음).
+
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: nested 몫
+  SK Δ +0.0026 [-0.0026, +0.0078] P(Δ>0) 0.869 | 고침 26 / 망침 19 | f 0.0167
+  작은 묶음 경로 Δ: 계산 안 함
+  규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+### NTL_EVAL 끝 [7초]
+
+######## E1 판독기 앙상블(4B + H3m 0.5/0.5) 교체만
+== 1. 기준 재현 점검 (v11 로컬 값, 허용 ±0.0005)
+  단독 OOF BA: ng 0.5016 (온도 0.2), lora 0.6072 (온도 1), deb 0.5972 (온도 1)
+  블렌드: 0.6342 (기대 0.6342) 맞음
+  게이트 뒤: 0.6420 (기대 0.642) 맞음
+  게이트 + Sinkhorn(SK): 0.6446 (기대 0.6446) 맞음
+
+== 2. 후보 'E1mix' (out/v15/H10/cand/E1mix.npz:oof) | 행 2699 / 2699, fold [0, 1, 2, 3, 4]
+  단독 BA 0.6190 (온도 0.75) | fold별 0.6019 / 0.6315 / 0.6463 / 0.6006 / 0.6148
+  vs ng  : 1순위 다름 0.4728 | 둘 다 틀림 0.2864 | ng 단독 BA(같은 행) 0.5016
+  vs lora: 1순위 다름 0.1367 | 둘 다 틀림 0.3427 | lora 단독 BA(같은 행) 0.6072
+  vs deb : 1순위 다름 0.3253 | 둘 다 틀림 0.2786 | deb 단독 BA(같은 행) 0.5972
+  기준 SK 오답 959개 중 후보 단독이 맞힌 수 134 (±12, 개수 기준은 이 안의 차이면 미결)
+
+== 3. 블렌드에 넣었을 때 (Δ = 후보 구성 − 기준, 프롬프트 150개 paired bootstrap 1,000회)
+  [교체 lora ← E1mix]
+    블렌드                0.6405 (기준 0.6342) Δ +0.0063 [-0.0019, +0.0152] P(Δ>0) 0.941
+    게이트 뒤              0.6435 (기준 0.6420) Δ +0.0015 [-0.0071, +0.0096] P(Δ>0) 0.656
+    게이트 + Sinkhorn(SK) 0.6461 (기준 0.6446) Δ +0.0015 [-0.0078, +0.0104] P(Δ>0) 0.644 | Δ>0 fold 3/5
+    SK 예측이 다른 지문 211개 | 고침 70 / 망침 66 | f 0.0504 | OOF 차이의 SD 0.0043 (가릴 수 있는 최소 이득 +0.0108) | LB 차이의 예상 SD 0.0056 (Public 1600행 추정, 채택 띠 ≥ +0.0112)
+  저장: out/v15/H10/sk_E1.npz (판정 구성 '교체 lora ← E1mix'의 SK 예측, 기준과 다른 지문 211개)
+
+== 4. 작은 묶음 경로 (프롬프트당 3·2·1개, 게이트 뒤 → G2 중심화 → Sinkhorn, 시나리오별 R = 20) [4초]
+  m3: 평균 Δ +0.0036 | 반복 평균 고침 12.0 / 망침 10.8 | 표본 450행
+  m2: 평균 Δ +0.0072 | 반복 평균 고침 9.9 / 망침 7.7 | 표본 300행
+  m1: 평균 Δ +0.0057 | 반복 평균 고침 3.7 / 망침 2.9 | 표본 150행
+  작은 묶음 경로 Δ (세 시나리오 평균) +0.0055 [-0.0003, +0.0109] P(Δ>0) 0.966
+
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: 교체 lora ← E1mix
+  SK Δ +0.0015 [-0.0078, +0.0104] P(Δ>0) 0.644 | 고침 70 / 망침 66 | f 0.0504
+  작은 묶음 경로 Δ: +0.0055 [-0.0003, +0.0109] P 0.966
+  규칙 적용: 묶음 후보 (잡음 안: +0.007 미만이거나 구간이 0을 포함)
+### NTL_EVAL 끝 [10초]
+
+######## E1 교체 + FAM 더하기 (w2 0, 0.1, 0.2, 0.3 nested)
+== 1. 기준 재현 점검 (v11 로컬 값, 허용 ±0.0005)
+  단독 OOF BA: ng 0.5016 (온도 0.2), lora 0.6072 (온도 1), deb 0.5972 (온도 1)
+  블렌드: 0.6342 (기대 0.6342) 맞음
+  게이트 뒤: 0.6420 (기대 0.642) 맞음
+  게이트 + Sinkhorn(SK): 0.6446 (기대 0.6446) 맞음
+
+== 2. 후보 'E1mix' (out/v15/H10/cand/E1mix.npz:oof) | 행 2699 / 2699, fold [0, 1, 2, 3, 4]
+  단독 BA 0.6190 (온도 0.75) | fold별 0.6019 / 0.6315 / 0.6463 / 0.6006 / 0.6148
+  vs ng  : 1순위 다름 0.4728 | 둘 다 틀림 0.2864 | ng 단독 BA(같은 행) 0.5016
+  vs lora: 1순위 다름 0.1367 | 둘 다 틀림 0.3427 | lora 단독 BA(같은 행) 0.6072
+  vs deb : 1순위 다름 0.3253 | 둘 다 틀림 0.2786 | deb 단독 BA(같은 행) 0.5972
+  기준 SK 오답 959개 중 후보 단독이 맞힌 수 134 (±12, 개수 기준은 이 안의 차이면 미결)
+  둘째 후보 'FAM' (out/v15/H10/cand/FAM.npz:oof) | 단독 BA 0.1493 (온도 1.5) | fold별 0.1481 / 0.1352 / 0.1648 / 0.1631 / 0.1352 | 첫째 후보와 1순위 다름 0.8507, 둘 다 틀림 0.3386
+
+== 3. 블렌드에 넣었을 때 (Δ = 후보 구성 − 기준, 프롬프트 150개 paired bootstrap 1,000회)
+  [교체 lora ← E1mix]
+    블렌드                0.6405 (기준 0.6342) Δ +0.0063 [-0.0019, +0.0152] P(Δ>0) 0.941
+    게이트 뒤              0.6435 (기준 0.6420) Δ +0.0015 [-0.0071, +0.0096] P(Δ>0) 0.656
+    게이트 + Sinkhorn(SK) 0.6461 (기준 0.6446) Δ +0.0015 [-0.0078, +0.0104] P(Δ>0) 0.644 | Δ>0 fold 3/5
+    SK 예측이 다른 지문 211개 | 고침 70 / 망침 66 | f 0.0504 | OOF 차이의 SD 0.0043 (가릴 수 있는 최소 이득 +0.0108) | LB 차이의 예상 SD 0.0056 (Public 1600행 추정, 채택 띠 ≥ +0.0112)
+  [교체 lora ← E1mix + 추가 FAM w 0.1 (lora 0.6 → 0.5, 게이트 입력 base)]
+    블렌드                0.6435 (기준 0.6342) Δ +0.0093 [+0.0007, +0.0185] P(Δ>0) 0.983
+    게이트 뒤              0.6453 (기준 0.6420) Δ +0.0034 [-0.0052, +0.0119] P(Δ>0) 0.783
+    게이트 + Sinkhorn(SK) 0.6457 (기준 0.6446) Δ +0.0011 [-0.0078, +0.0100] P(Δ>0) 0.629 | Δ>0 fold 2/5
+    SK 예측이 다른 지문 207개 | 고침 68 / 망침 65 | f 0.0493 | OOF 차이의 SD 0.0043 (가릴 수 있는 최소 이득 +0.0106) | LB 차이의 예상 SD 0.0055 (Public 1600행 추정, 채택 띠 ≥ +0.0111)
+  [교체 lora ← E1mix + 추가 FAM w 0.2 (lora 0.6 → 0.4, 게이트 입력 base)]
+    블렌드                0.6446 (기준 0.6342) Δ +0.0104 [+0.0015, +0.0204] P(Δ>0) 0.985
+    게이트 뒤              0.6465 (기준 0.6420) Δ +0.0045 [-0.0048, +0.0137] P(Δ>0) 0.833
+    게이트 + Sinkhorn(SK) 0.6476 (기준 0.6446) Δ +0.0030 [-0.0067, +0.0126] P(Δ>0) 0.750 | Δ>0 fold 2/5
+    SK 예측이 다른 지문 211개 | 고침 72 / 망침 64 | f 0.0504 | OOF 차이의 SD 0.0043 (가릴 수 있는 최소 이득 +0.0108) | LB 차이의 예상 SD 0.0056 (Public 1600행 추정, 채택 띠 ≥ +0.0112)
+  [교체 lora ← E1mix + 추가 FAM w 0.3 (lora 0.6 → 0.3, 게이트 입력 base)]
+    블렌드                0.6464 (기준 0.6342) Δ +0.0122 [+0.0018, +0.0230] P(Δ>0) 0.992
+    게이트 뒤              0.6461 (기준 0.6420) Δ +0.0041 [-0.0063, +0.0142] P(Δ>0) 0.794
+    게이트 + Sinkhorn(SK) 0.6472 (기준 0.6446) Δ +0.0026 [-0.0081, +0.0134] P(Δ>0) 0.702 | Δ>0 fold 2/5
+    SK 예측이 다른 지문 237개 | 고침 81 / 망침 74 | f 0.0574 | OOF 차이의 SD 0.0046 (가릴 수 있는 최소 이득 +0.0115) | LB 차이의 예상 SD 0.0060 (Public 1600행 추정, 채택 띠 ≥ +0.0120)
+  [nested: fold 밖 SK로 몫을 고름 (0 포함)] SK 0.6442 Δ -0.0004 [-0.0100, +0.0093] P(Δ>0) 0.500 | 고른 몫 [0.2, 0.3, 0.3, 0.0, 0.2] | Δ>0 fold 2/5
+    ※ 몫을 여럿 본 경우 판정에는 이 nested 값을 씁니다(가장 좋은 몫의 Δ는 고르기 편향이 있음).
+  저장: out/v15/H10/sk_E1FAM.npz (판정 구성 'nested 몫 (교체 lora ← E1mix + 추가 FAM)'의 SK 예측, 기준과 다른 지문 219개)
+
+  (아래 작은 묶음 경로는 nested 값입니다: fold마다 그 fold가 고른 몫의 게이트 뒤 G를 씁니다.)
+
+== 4. 작은 묶음 경로 (프롬프트당 3·2·1개, 게이트 뒤 → G2 중심화 → Sinkhorn, 시나리오별 R = 20) [9초]
+  m3: 평균 Δ +0.0061 | 반복 평균 고침 13.5 / 망침 11.0 | 표본 450행
+  m2: 평균 Δ +0.0095 | 반복 평균 고침 10.8 / 망침 8.0 | 표본 300행
+  m1: 평균 Δ +0.0080 | 반복 평균 고침 4.5 / 망침 3.1 | 표본 150행
+  작은 묶음 경로 Δ (세 시나리오 평균) +0.0078 [+0.0009, +0.0146] P(Δ>0) 0.985
+
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: nested 몫 (교체 lora ← E1mix + 추가 FAM)
+  SK Δ -0.0004 [-0.0100, +0.0093] P(Δ>0) 0.500 | 고침 73 / 망침 74 | f 0.0545
+  작은 묶음 경로 Δ: +0.0078 [+0.0009, +0.0146] P 0.985
+  규칙 적용: 기각 (SK Δ ≤ 0)
+### NTL_EVAL 끝 [14초]
+(E1 + FAM) − E1: SK 0.6461 → 0.6442 Δ -0.0018 [-0.0074, +0.0038] P(Δ>0) 0.280 | 고침 24 / 망침 29 | f 0.0196 | Δ>0 fold 1/5 | E1 구성 '교체 lora ← E1mix' / E1 + FAM 'nested 몫 (교체 lora ← E1mix + 추가 FAM)'
+
+######## 대리 B 전이 건너뜀 (NOPROXY=1, S1 범위 줄임: 선별 (i)(ii)까지만; w* 참고 = 0.2)
+### H10 평가 끝
+	Command being timed: "bash -c NOPROXY=1 bash analysis_v15/H10_family_lm/run_eval.sh"
+	User time (seconds): 53.21
+	System time (seconds): 1.46
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:54.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 262544
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 281127
+	Voluntary context switches: 218
+	Involuntary context switches: 1644
+	Swaps: 0
+	File system inputs: 1976
+	File system outputs: 9144
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
