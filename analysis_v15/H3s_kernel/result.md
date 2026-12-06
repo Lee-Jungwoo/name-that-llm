@@ -219,11 +219,14 @@
     "qwen-lm/qwen-3/Transformers/4b-base/1",
     "qwen-lm/qwen-3/Transformers/8b-base/1"
   ],
-  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
   "machine_shape": "NvidiaTeslaT4"
 }
 ```
 - dataset_sources는 모두 우리 계정(blkbeansoymilk)입니다. model_sources는 Kaggle 공식 Qwen3 4B·8B Base뿐이고, kernel_sources는 없습니다.
+- **docker_image 줄을 뺐습니다(S1 msg_4388d18c34c4, 2026-12-06 23시).** 처음에는 (a)·(b′)와 같은 이미지(`gcr.io/kaggle-private-byod/python@sha256:de153e6d…`)를 고정해 push했습니다. 그런데 expq `v15_h3s_commit_b3`, `v15_h3s_commit_b3-2` 두 번 모두 Kaggle에서 QUEUED로 멈췄습니다.
+  - R14 탐침 결과, 같은 이미지를 고정한 탐침은 7분 넘게 QUEUED였고, 고정하지 않은 탐침은 바로 RUNNING이었습니다.
+  - 그래서 두 번 다 출력이 없는 것을 확인하고 취소한 뒤 `kaggle kernels delete`로 지웠습니다. 그다음 같은 코드(md5 fd956e59)를 최신 기본 이미지로 `v15_h3s_commit_b3-3`에 다시 넣었습니다.
+  - 환경이 바뀐 영향은 커널 안 점검이 잡습니다: bitsandbytes wheel 설치·nf4 사전 점검, H3m·H9 fp16 검증 행 일치 ≥ 98%, 커널 안 OOF 재현.
 
 ### push 전 CPU 점검 (`logs/smoke_cpu_b3.log`, expq `v15_h3s_smoke_b3`, 24분 52초)
 - W1~W4, A1~A6, H9-1~H9-5, F9, D1~D2 모두 PASS했습니다. W4는 진짜 H9 어댑터 5개를 커널이 보는 키·cfg·seed·fold와 대조했습니다.
