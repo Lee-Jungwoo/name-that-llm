@@ -6815,3 +6815,19 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v15/H9_8b_2ep_bf16/design.md), 결과 [result.md](analysis_v15/H9_8b_2ep_bf16/result.md), 코드 `make_h9_run.py`·`smoke_cpu.py`·`colab/`·`run_eval.sh`, 로그 `analysis_v15/H9_8b_2ep_bf16/logs/run_eval.log`·`pair_vs_e1.log`.
 - 삭제함: `out/v15/H9/ntl_lora_v15h9_stage1_ckpt.pt`(95M), `out/v15/H9/smoke/work`·`smoke/run`(218M), `out/v15/H9/work`(300K), `out/v15/H9/.tmp`. `smoke/tok8b`는 다른 smoke가 읽어 남김.
+
+## 실험 16-H1. Qwen3-8B-Base 앞 27층(L27A) 풀 전체를 Kaggle T4×2에서 커널 여러 판으로 — 준비만, GPU 안 함(R8) (서버 CPU smoke만, GPU 0, 제출 없음)
+
+- 가설: H3m(L18A)을 27층으로 깊게 하고 Kaggle T4 두 장(nf4-fp16 + GradScaler, 손으로 합치는 데이터 병렬)에서 9시간 판을 이어 풀 전체 230,950행을 학습하면 판독기 축이 오른다.
+- 시간·한도 셈: 중간 **24.7시간**(2.65초/전역 갱신, v12-H6 T4 실측 근거, 추정), 커널 3판. Kaggle 남은 한도 21.67시간(12-12 09:00 KST 새로 고침). 한 주에는 안 들어가고, 제출 커널 몫 11시간이면 두 주에 걸쳐 들어감, 18시간이면 Kaggle로는 안 됨.
+- mde: 기대 +0.0055에서 최소 가릴 이득 +0.0107, 가릴 확률 0.36.
+- **S1 결정(S8 반성 3회 R8): GPU 시작하지 않음.** 두 주에 걸치는 Kaggle 학습은 기대 ≥ +0.007이고 공개 단독 점수로 확인된 축만 띄움.
+- CPU smoke(30층 작은 Qwen3, gloo 2프로세스): 2프로세스 = 한 프로세스(가중치 차이 4.5e-7), 판 사이 이어 하기 차이 0, 해시 다르면 멈춤, fp16 경로(T6·NaN 버림·GradScaler 건너뜀·체크포인트 스케일) 통과. E2·발산·FP16 STOP 점검은 마감 때 도는 중.
+
+### 배운 것
+
+- fp16 + GradScaler는 첫 스케일 65536에서 첫 몇 갱신이 넘쳐 건너뜁니다. "첫 갱신 기울기 > 0" 점검은 기울기가 유한한 첫 갱신에서 봐야 합니다.
+- 스텝 수가 적은 smoke에서는 "버린 배치 ≤ 1%" 같은 비율 규칙이 한 번에 걸립니다. smoke 전용 한도를 따로 둡니다.
+
+파일: 설계 [design.md](analysis_v16/H1_8b_l27_kaggle/design.md), 결과 [result.md](analysis_v16/H1_8b_l27_kaggle/result.md), 코드 `make_h1_train.py`·`train_h1.py`·`smoke_cpu.py`·`make_h1_kernel.py`, 로그 `analysis_v16/H1_8b_l27_kaggle/logs/`.
+- 삭제함: `out/v16/H1/kgen_test`.

@@ -1,5 +1,5 @@
-{"title": "v16-H1 CPU smoke (L27A train_h1.py: 30층 작은 Qwen3, gloo 2프로세스 데이터 병렬, fp16 경로, 이어 하기, 발산·fp16 멈춤, 약 75분, T6 고침 뒤 재실행)",
- "requester_name": "실험 v16-H1", "requester_dispatch": "ctx_022513d48138", "kind": "cpu", "job_id": "v16_h1_smoke2",
- "cmd": "bash analysis_v16/H1_8b_l27_kaggle/run_smoke.sh", "log": "analysis_v16/H1_8b_l27_kaggle/logs/smoke_cpu.log",
- "done_marker": "### H1 SMOKE 통과", "fail_marker": "### H1 SMOKE 실패", "outputs": ["out/v16/H1/smoke/A/out/oof.npz"],
+{"title": "v16-H1 CPU smoke (L27A train_h1.py: 30층 작은 Qwen3, gloo 2프로세스 데이터 병렬, fp16 경로, 이어 하기, 발산·fp16 멈춤, E~I만, 약 40분, 8스텝 smoke 건너뜀 한도 고침 뒤)",
+ "requester_name": "실험 v16-H1", "requester_dispatch": "ctx_022513d48138", "kind": "cpu", "job_id": "v16_h1_smoke3",
+ "cmd": "H1_SMOKE_FROM=E bash analysis_v16/H1_8b_l27_kaggle/run_smoke.sh", "log": "analysis_v16/H1_8b_l27_kaggle/logs/smoke_cpu.log",
+ "done_marker": "### H1 SMOKE 통과", "fail_marker": "### H1 SMOKE 실패", "outputs": ["out/v16/H1/smoke/E2/out/oof.npz"],
  "est_mem_gb": 5.0, "est_cores": 2, "timeout_h": 2.5}

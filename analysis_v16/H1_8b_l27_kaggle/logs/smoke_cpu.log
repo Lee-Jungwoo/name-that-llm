@@ -1,0 +1,67 @@
+===== expq v16_h1_smoke3 시작 2026-12-06 17:37:59 =====
+### 2026-12-06 17:37:59 H1 CPU smoke 시작 (1426d59)
+만듦: out/v16/H1/train_h1_smoke_copy.py (원본 md5 a5b905e57baf7d6596deee2fa08a9265, 사본 md5 a24f9051ab7d87ff0a57408b4878beb0, 1617줄)
+저장소의 train_h1.py = 지금 만든 사본
+a5b905e57baf7d6596deee2fa08a9265  analysis_v15/H3_qwen8b_l24/train_h3.py
+031ef08d913cee2885e75f0ab25343dd  analysis_v16/H1_8b_l27_kaggle/make_h1_train.py
+a24f9051ab7d87ff0a57408b4878beb0  analysis_v16/H1_8b_l27_kaggle/train_h1.py
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 52.30it/s]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3580.44it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H1/smoke/tiny30
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+PASS S1 구조: LoRA 108, 학습 파라미터 = 식 (108, 101266, 101266)
+PASS S1 몸통 남긴 층 27, 남는 키 3층 x 11 (27, 33, 0)
+A~D 건너뜀 (H1_SMOKE_FROM=E: 같은 코드로 앞 실행에서 통과, logs/smoke_cpu_try2.log)
+--- E_ddp2_fp16: rank 2개, 종료 코드 0, 47.0분, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H1/smoke/E_ddp2_fp16.log (rank 1: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v16/H1/smoke/E/run/rank1.log)
+    T1 fold = analysis_v4/oof_v4.npz fold (로컬 StratifiedGroupKFold로 만들지 않음), ids·y = analysis_v10/oof_v10.npz | 점검 {'ids_v10': True, 'y_v10': True, 'y_v4': True, 'pid_v4': True, 'labels_v4': True, 'group_ok': True, 'fold0_rows_540': True} | fold별 행 [540, 540, 540,
+    T2 백본 config: 몸통 Qwen3Model / layer_types 27개 / model_type qwen3 / hidden 32 / 원래 층 30 / 남긴 층 27 / Linear4bit 0 / LoRA 층 108 / 학습 파라미터 101,266 / 누락 키 0 / 남는 키 33 (예 ['layers.27.input_layernorm.weight', 'layers.27.mlp.down_proj.weight']) | 어텐션 sdpa | 임베딩 torch.
+    H1 rank별 학습 파라미터 합 [268.1800351352722, 268.1800351352722] -> 같음 True
+    T5 train 2,699행: 사본당 383토큰 넘어 잘린 지문 0개 | 첫 토큰 151643 True | 풀링 마스크에 접두·패딩 없음, 두 번째 사본만 True -> True
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10
+    frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xc8 (0xf747bbfff358 in /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/venv/lib/python3.12/site-packages/t
+    H1 F1 fp16 넘침 점검: 64행(가장 긴 32 + fold 0 32), Linear4bit 0개 | 은닉 상태 NaN·inf 0개 | 층별 최대 |h| 0:0 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:0 14:0 15:0 16:0 17:0 18:0 19:0 20:0 21:0 22:0 23:0 24:0 25:0 26:0 27:0 | 최대 0.2 (기준 < 32768) -> True
+    H1 F2 fp16 대 bf16 풀링 상대 차이 (깊이 [3, 6, 9, 13, 18, 22, 27]): 0.0032 0.0039 0.0044 0.0051 0.0056 0.0066 0.0064 (기록만) | 747초
+    T5 Stage 1 데이터 64행: 잘린 지문 0개 (기록만)
+    [probe] 고른 설정: Q4 (가장 빠른 1.000 s/스텝의 5% 안 후보 ['Q3', 'Q4'] 중 Q4 → Q3 → Q5 → Q1 → Q2 순서상 처음) | 마이크로 배치 1 x 누적 4, checkpointing False | 1.030 s/스텝 x 8스텝 = 예상 Stage 1 0.00시간 (stage1_frac 1.0이면 0.00시간) + Stage 2 5번 x 540스텝 0.77시간 + 예측 9,735행 0.23시간 (11.7행/초, 학습 속도 
+    [stage1] H1 epoch 1 배치 순서 해시 0918b11c8eb4 (기대 8b9c46e8121a, 같음 False)
+    [stage1] GradScaler 넘침: 갱신 1 건너뜀, 스케일 65536 -> 32768 (누적 1)
+    H1 시간 | cpu x 2 | Stage 1 125.443초/갱신 (이번 판 1갱신) | 남은 Stage 1 0.24시간
+    [stage1-val] H1 발산 규칙 점 1/8: 통과 (H3m 비교는 기록만)
+    [stage1] GradScaler 넘침: 갱신 2 건너뜀, 스케일 32768 -> 16384 (누적 2)
+    H1 시간 | cpu x 2 | Stage 1 88.089초/갱신 (이번 판 2갱신) | 남은 Stage 1 0.15시간
+    [stage1-val] H1 발산 규칙 점 2/8: 통과 (H3m 비교는 기록만)
+    [stage1] 비정상 손실: 전역 배치 3을 모든 rank가 버림 (누적 1)
+    H1 시간 | cpu x 2 | Stage 1 59.109초/갱신 (이번 판 3갱신) | 남은 Stage 1 0.08시간
+    [stage1-val] H1 발산 규칙 점 3/8: 통과 (H3m 비교는 기록만)
+    [stage1] GradScaler 넘침: 갱신 4 건너뜀, 스케일 16384 -> 8192 (누적 3)
+    H1 시간 | cpu x 2 | Stage 1 75.234초/갱신 (이번 판 4갱신) | 남은 Stage 1 0.08시간
+    [stage1-val] H1 발산 규칙 점 4/8: 통과 (H3m 비교는 기록만)
+    [stage1] GradScaler 넘침: 갱신 5 건너뜀, 스케일 8192 -> 4096 (누적 4)
+    H1 시간 | cpu x 2 | Stage 1 73.811초/갱신 (이번 판 5갱신) | 남은 Stage 1 0.06시간
+    [stage1-val] H1 발산 규칙 점 5/8: 통과 (H3m 비교는 기록만)
+    [stage1] T6 autocast torch.float16 | GradScaler True (스케일 4096.0) | gradient checkpointing False | 첫 갱신 LoRA B grad norm 2.446e+01 (> 0; attention 2.446e+01) | rank 2개 x 마이크로 배치 1 x 누적 4 = 전역 8 | 어텐션 sdpa | 패딩 id 151643 -> True
+    H1 시간 | cpu x 2 | Stage 1 69.602초/갱신 (이번 판 6갱신) | 남은 Stage 1 0.04시간
+    [stage1-val] H1 발산 규칙 점 6/8: 통과 (H3m 비교는 기록만)
+    [stage1] 커널 멈춤 시각(NTL_STOP_AT) 도달, 6/8 스텝에서 중단
+    [stage1] 체크포인트 저장: 6/8 스텝 | 22.4분
+    == H1 STOP == Stage 1 체크포인트 저장 뒤 멈춤 (6/8스텝) | 상태 stop | 46.9분
+PASS S7 F1·F2 줄 (fp16 점검 통과) 
+PASS S2 T6 autocast float16, GradScaler True 
+PASS S3 NaN 손실 전역 배치 3을 모든 rank가 버림 
+PASS S3 기울기 inf → GradScaler가 갱신 5 건너뜀, 스케일 반으로 
+PASS S2 체크포인트에 GradScaler 상태(스케일 < 65536)·넘침 건너뜀 수 = 로그 줄 수·NaN 버림 1 ({'scale': 4096.0, 'growth_factor': 2.0, 'backoff_factor': 0.5, 'growth_interval': 2000, '_growth_tracker': 1}, 4, 4, 1)

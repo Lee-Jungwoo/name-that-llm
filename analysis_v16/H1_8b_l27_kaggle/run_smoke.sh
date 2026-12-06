@@ -12,4 +12,4 @@ mkdir -p out/v16/H1
 .venv/bin/python $D/make_h1_train.py analysis_v15/H3_qwen8b_l24/train_h3.py out/v16/H1/train_h1_smoke_copy.py
 cmp out/v16/H1/train_h1_smoke_copy.py $D/train_h1.py && echo "저장소의 train_h1.py = 지금 만든 사본"
 md5sum analysis_v15/H3_qwen8b_l24/train_h3.py $D/make_h1_train.py $D/train_h1.py
-/usr/bin/time -v out/v11/H4/smoke/venv/bin/python -I -W ignore $D/smoke_cpu.py $D/train_h1.py $W out/v15/H9/smoke/tok8b
+H1_SMOKE_FROM=${H1_SMOKE_FROM:-} /usr/bin/time -v out/v11/H4/smoke/venv/bin/python -I -W ignore $D/smoke_cpu.py $D/train_h1.py $W out/v15/H9/smoke/tok8b

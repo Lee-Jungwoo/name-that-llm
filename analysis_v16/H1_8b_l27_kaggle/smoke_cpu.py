@@ -129,65 +129,70 @@ def newdir(t, src=None):
 
 
 S1F, CKF = f"ntl_lora_{TAG}_stage1.pt", f"ntl_lora_{TAG}_stage1_ckpt.pt"
+SKIP_AD = os.environ.get("H1_SMOKE_FROM") == "E"
 
-# A
-dA = newdir("A")
-rc, tA, sA = run("A_single_fp32", dA, 1, EXACT)
-check("A 끝(상태 done, 종료 코드 0)", rc == 0 and sA and sA["status"] == "done" and "== H1 TRAIN DONE ==" in tA, sA)
-check("A T2 Linear4bit 0 / LoRA 108", re.search(r"^T2 .*Linear4bit 0 / LoRA 층 108 .*-> True", tA, re.M) is not None)
-check("A T3 230,950행 (행 md5 58d29eed…)", "230,950행 (기대 230,950)" in tA and "행 md5 58d29eeda2a767fca6fe003c90a3df50" in tA)
-check("A 배치 해시 줄", re.search(r"\[stage1\] H1 epoch 1 배치 순서 해시 \w{12} \(기대 8b9c46e8121a", tA) is not None)
-check("A 탐침 Q1~Q5, 5% 안 동률 Q3·Q4 → Q4 (누적 4, checkpointing 끔)",
-      "후보 ['Q1', 'Q2', 'Q3', 'Q4', 'Q5']" in tA and re.search(r"\[probe\] 고른 설정: Q4 .*\['Q3', 'Q4'\].*마이크로 배치 2 x 누적 4, checkpointing False", tA) is not None)
-check("A 곡선 발산 규칙 8점 통과", len(re.findall(r"H1 발산 규칙 점 \d/8: 통과", tA)) == 8)
-zA = np.load(dA / "out" / "oof.npz")
-check("S8 oof.npz 키·모양", sorted(zA.files) == sorted(["oof", "test", "y", "fold", "ids", "test_ids", "labels"]) and zA["oof"].shape == (2699, 18)
-      and zA["test"].shape[1] == 18, (sorted(zA.files), zA["oof"].shape))
+if not SKIP_AD:
+    # A
+    dA = newdir("A")
+    rc, tA, sA = run("A_single_fp32", dA, 1, EXACT)
+    check("A 끝(상태 done, 종료 코드 0)", rc == 0 and sA and sA["status"] == "done" and "== H1 TRAIN DONE ==" in tA, sA)
+    check("A T2 Linear4bit 0 / LoRA 108", re.search(r"^T2 .*Linear4bit 0 / LoRA 층 108 .*-> True", tA, re.M) is not None)
+    check("A T3 230,950행 (행 md5 58d29eed…)", "230,950행 (기대 230,950)" in tA and "행 md5 58d29eeda2a767fca6fe003c90a3df50" in tA)
+    check("A 배치 해시 줄", re.search(r"\[stage1\] H1 epoch 1 배치 순서 해시 \w{12} \(기대 8b9c46e8121a", tA) is not None)
+    check("A 탐침 Q1~Q5, 5% 안 동률 Q3·Q4 → Q4 (누적 4, checkpointing 끔)",
+          "후보 ['Q1', 'Q2', 'Q3', 'Q4', 'Q5']" in tA and re.search(r"\[probe\] 고른 설정: Q4 .*\['Q3', 'Q4'\].*마이크로 배치 2 x 누적 4, checkpointing False", tA) is not None)
+    check("A 곡선 발산 규칙 8점 통과", len(re.findall(r"H1 발산 규칙 점 \d/8: 통과", tA)) == 8)
+    zA = np.load(dA / "out" / "oof.npz")
+    check("S8 oof.npz 키·모양", sorted(zA.files) == sorted(["oof", "test", "y", "fold", "ids", "test_ids", "labels"]) and zA["oof"].shape == (2699, 18)
+          and zA["test"].shape[1] == 18, (sorted(zA.files), zA["oof"].shape))
 
-# B
-dB = newdir("B")
-rc, tB, sB = run("B_ddp2_fp32", dB, 2, EXACT)
-check("B 끝(2프로세스)", rc == 0 and sB and sB["status"] == "done" and sB["world"] == 2, sB)
-check("B rank별 초기값 같음, 마이크로 1 x 누적 4", "H1 rank별 학습 파라미터 합" in tB and "-> 같음 True" in tB
-      and re.search(r"\[probe\] 고른 설정: Q4 .*마이크로 배치 1 x 누적 4", tB) is not None)
-check("B rank 1 로그 따로", (dB / "run" / "rank1.log").exists() and "rank 1/2" in (dB / "run" / "rank1.log").read_text())
-dA1, dB1 = maxdiff(state(dA, S1F)["state"], state(dB, S1F)["state"]), None
-zB = np.load(dB / "out" / "oof.npz")
-dB1 = float(np.abs(zA["oof"] - zB["oof"]).max())
-check("S4 데이터 병렬 = 한 프로세스 (Stage 1 가중치 최대 차이 < 1e-5)", dA1 < 1e-5, f"{dA1:.2e}")
-check("S4 OOF 로짓 최대 차이 < 1e-3", dB1 < 1e-3, f"{dB1:.2e}")
+    # B
+    dB = newdir("B")
+    rc, tB, sB = run("B_ddp2_fp32", dB, 2, EXACT)
+    check("B 끝(2프로세스)", rc == 0 and sB and sB["status"] == "done" and sB["world"] == 2, sB)
+    check("B rank별 초기값 같음, 마이크로 1 x 누적 4", "H1 rank별 학습 파라미터 합" in tB and "-> 같음 True" in tB
+          and re.search(r"\[probe\] 고른 설정: Q4 .*마이크로 배치 1 x 누적 4", tB) is not None)
+    check("B rank 1 로그 따로", (dB / "run" / "rank1.log").exists() and "rank 1/2" in (dB / "run" / "rank1.log").read_text())
+    dA1, dB1 = maxdiff(state(dA, S1F)["state"], state(dB, S1F)["state"]), None
+    zB = np.load(dB / "out" / "oof.npz")
+    dB1 = float(np.abs(zA["oof"] - zB["oof"]).max())
+    check("S4 데이터 병렬 = 한 프로세스 (Stage 1 가중치 최대 차이 < 1e-5)", dA1 < 1e-5, f"{dA1:.2e}")
+    check("S4 OOF 로짓 최대 차이 < 1e-3", dB1 < 1e-3, f"{dB1:.2e}")
 
-# C, C2, C3
-dC = newdir("C")
-rc, tC, sC = run("C_ddp2_stop3", dC, 2, dict(EXACT, h3_smoke_stop_step=3))
-ck = torch.load(dC / "run" / CKF, map_location="cpu", weights_only=False)
-check("C 스텝 3에서 stop, 체크포인트(스텝 3, 해시, rank 2, 전역 8)", rc == 0 and sC and sC["status"] == "stop" and "== H1 STOP == Stage 1 체크포인트 저장 뒤 멈춤 (3/8스텝)" in tC
-      and ck["step"] == 3 and len(ck["h1_batch_hash"]) == 12 and ck["world"] == 2 and ck["global_batch"] == 8, (sC, ck["step"], ck.get("h1_batch_hash")))
-dC2 = newdir("C2", dC)
-rc, tC2, sC2 = run("C2_resume_stop_s2", dC2, 2, EXACT, NTL_STOP_AT=time.time() + 0.5 * 3600)
-check("C2 이어 하기 3/8, 해시 같음", "[stage1] 체크포인트에서 이어 하기: 3/8" in tC2 and re.search(r"배치 순서 해시 (\w+) .*\(체크포인트 \1\)", tC2) is not None)
-check("C2 Stage 1 끝 → Stage 2 fold 0 앞에서 stop (남은 < 0.6h)", rc == 0 and sC2 and sC2["status"] == "stop" and sC2.get("phase") == "stage2"
-      and sC2.get("next_fold") == 0 and (dC2 / "run" / S1F).exists(), sC2)
-dS = maxdiff(state(dB, S1F)["state"], state(dC2, S1F)["state"])
-check("S5 끊고 이은 Stage 1 = 끊지 않은 Stage 1 (최대 차이 < 1e-6)", dS < 1e-6, f"{dS:.2e}")
-dC3 = newdir("C3", dC2)
-rc, tC3, sC3 = run("C3_resume_s2", dC3, 2, EXACT)
-check("C3 Stage 1 읽기만 → Stage 2 끝", rc == 0 and sC3 and sC3["status"] == "done" and "저장된 Stage 1 가중치를 사용합니다(앞 판 출력)" in tC3, sC3)
-zC3 = np.load(dC3 / "out" / "oof.npz")
-dO = float(np.abs(zC3["oof"] - zB["oof"]).max())
-check("S5 이어 한 OOF = 끊지 않은 OOF (최대 차이 < 1e-5)", dO < 1e-5, f"{dO:.2e}")
+    # C, C2, C3
+    dC = newdir("C")
+    rc, tC, sC = run("C_ddp2_stop3", dC, 2, dict(EXACT, h3_smoke_stop_step=3))
+    ck = torch.load(dC / "run" / CKF, map_location="cpu", weights_only=False)
+    check("C 스텝 3에서 stop, 체크포인트(스텝 3, 해시, rank 2, 전역 8)", rc == 0 and sC and sC["status"] == "stop" and "== H1 STOP == Stage 1 체크포인트 저장 뒤 멈춤 (3/8스텝)" in tC
+          and ck["step"] == 3 and len(ck["h1_batch_hash"]) == 12 and ck["world"] == 2 and ck["global_batch"] == 8, (sC, ck["step"], ck.get("h1_batch_hash")))
+    dC2 = newdir("C2", dC)
+    rc, tC2, sC2 = run("C2_resume_stop_s2", dC2, 2, EXACT, NTL_STOP_AT=time.time() + 0.5 * 3600)
+    check("C2 이어 하기 3/8, 해시 같음", "[stage1] 체크포인트에서 이어 하기: 3/8" in tC2 and re.search(r"배치 순서 해시 (\w+) .*\(체크포인트 \1\)", tC2) is not None)
+    check("C2 Stage 1 끝 → Stage 2 fold 0 앞에서 stop (남은 < 0.6h)", rc == 0 and sC2 and sC2["status"] == "stop" and sC2.get("phase") == "stage2"
+          and sC2.get("next_fold") == 0 and (dC2 / "run" / S1F).exists(), sC2)
+    dS = maxdiff(state(dB, S1F)["state"], state(dC2, S1F)["state"])
+    check("S5 끊고 이은 Stage 1 = 끊지 않은 Stage 1 (최대 차이 < 1e-6)", dS < 1e-6, f"{dS:.2e}")
+    dC3 = newdir("C3", dC2)
+    rc, tC3, sC3 = run("C3_resume_s2", dC3, 2, EXACT)
+    check("C3 Stage 1 읽기만 → Stage 2 끝", rc == 0 and sC3 and sC3["status"] == "done" and "저장된 Stage 1 가중치를 사용합니다(앞 판 출력)" in tC3, sC3)
+    zC3 = np.load(dC3 / "out" / "oof.npz")
+    dO = float(np.abs(zC3["oof"] - zB["oof"]).max())
+    check("S5 이어 한 OOF = 끊지 않은 OOF (최대 차이 < 1e-5)", dO < 1e-5, f"{dO:.2e}")
 
-# D
-dD = newdir("D", dC)
-ckd = torch.load(dD / "run" / CKF, map_location="cpu", weights_only=False)
-ckd["h1_batch_hash"] = "000000000000"
-torch.save(ckd, dD / "run" / CKF)
-rc, tD, sD = run("D_bad_hash", dD, 2, EXACT)
-check("D 해시가 다르면 이어 하기 멈춤", rc != 0 and "H1: 이어 하기 배치 순서가 체크포인트와 다릅니다" in tD and "== H1 FAIL ==" in tD, rc)
+    # D
+    dD = newdir("D", dC)
+    ckd = torch.load(dD / "run" / CKF, map_location="cpu", weights_only=False)
+    ckd["h1_batch_hash"] = "000000000000"
+    torch.save(ckd, dD / "run" / CKF)
+    rc, tD, sD = run("D_bad_hash", dD, 2, EXACT)
+    check("D 해시가 다르면 이어 하기 멈춤", rc != 0 and "H1: 이어 하기 배치 순서가 체크포인트와 다릅니다" in tD and "== H1 FAIL ==" in tD, rc)
+
+else:
+    print("A~D 건너뜀 (H1_SMOKE_FROM=E: 같은 코드로 앞 실행에서 통과, logs/smoke_cpu_try2.log)", flush=True)
 
 # E, E2 (fp16 경로)
 dE = newdir("E")
-FP = dict(h1_cpu_amp=True, h1_smoke_nan_steps=[2], h1_smoke_inf_grad_steps=[4])
+FP = dict(h1_cpu_amp=True, h1_smoke_nan_steps=[2], h1_smoke_inf_grad_steps=[4], stage1_skip_max=0.5)  # 8스텝 smoke라 1% 규칙은 1개로도 걸림 → 0.5
 rc, tE, sE = run("E_ddp2_fp16", dE, 2, dict(FP, h3_smoke_stop_step=6))
 check("S7 F1·F2 줄 (fp16 점검 통과)", re.search(r"^H1 F1 fp16 넘침 점검: 64행.* -> True", tE, re.M) is not None and "H1 F2 fp16 대 bf16 풀링 상대 차이" in tE)
 check("S2 T6 autocast float16, GradScaler True", re.search(r"\[stage1\] T6 autocast torch.float16 \| GradScaler True .*-> True", tE) is not None)
