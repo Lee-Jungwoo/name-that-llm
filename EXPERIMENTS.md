@@ -6868,3 +6868,21 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v16/H6_family2/design.md), 결과 [result.md](analysis_v16/H6_family2/result.md), 코드 `make_v16h6_run.py`·`smoke_cpu.py`·`run_eval.sh`·`colab/`, 로그 `analysis_v16/H6_family2/logs/`.
 - 삭제함: `out/v16/H6/smoke/work` 231M, `out/v16/H6/smoke/run` 116K.
+
+## 재는 일 16-H2. Qwen3-14B-Base 앞 27층(L27A, seed 42 무작위 LoRA·머리) T4×2 추론 실측 — 규칙상 "14B 제출 경로 없음, S1 결정 요청", 단 N은 코드 버그로 사실상 못 잼 (Kaggle T4 × 2 0.258시간, 학습·제출 없음)
+
+- 목적: 4B + 8B + 14B 제출 커널에 14B를 어떤 판(fp16 두 장 나누기 F / nf4-fp16 한 장에 하나 N)으로, fold 몇 개 넣을 수 있는지. 행 1,540(fold 0 540 + 다른 fold 1,000).
+- **F**: 실제 1,540행 배치 16은 OOM 없이 **0.3152초/행·fold**, 장별 최대 alloc **[12.859, 11.19] GiB**, NaN·inf 0, 최대 |h| 15664(층 26, fp16 여유 4.18배). 그러나 합성한 가장 긴 배치 16 x 768토큰에서 GPU 0 **OOM**(14.315 GiB) → 설계 5장 (a) 실패.
+- **N**: N을 올릴 때 GPU 0에 F 크기(9.50 GiB)가 그대로 남아 OOM → **F를 내리는 코드 버그로 추정, N 값은 모름**.
+- 몸통 sha256 8개는 H11과 같음(tokenizer_config.json md5만 다름). 몸통 읽기 22초.
+- 판정 입력: v16-H2 결론 = 14B 제출 경로 없음(F·N·B 모두 실패 또는 안 잼), S1 결정 요청 | F(OOM True, 초/행·fold 0.3152, 넘침 False) | N(OOM True, 초/행·fold None, 넘침 False) | sha 같음 False | 경우 4 경로 없음.
+- 참고(규칙 밖): F를 실제 행 값으로 쓰면 5 fold, 커널 전체 약 5.43시간(6,000행) / 3.86시간(4,000행). 긴 배치를 8로 쪼갠다는 전제가 있어야 하고, 그 메모리는 안 잼.
+
+### 배운 것
+
+- Kaggle에서 `ntl-v16h2-*` 이름의 커널은 이미지 고정을 빼고, 새 슬러그·노트북/스크립트로 바꿔도 모두 QUEUED에 머물렀습니다. 같은 메타·같은 코드를 탐침 꼴 이름(`ntl-v16k1-probe-*`)으로 내면 몇 초 만에 RUNNING이었습니다. 원인은 슬러그 쪽으로 추정합니다(확정 아님). QUEUED도 세션 칸을 차지합니다.
+- 판을 이어서 재는 커널에서는 앞 판 모델을 내린 뒤 장별 `memory_allocated`를 찍어 0에 가까운지 확인해야 합니다. 함수 안의 `del m`은 바깥 이름을 지우지 않습니다.
+- 14B 앞 27층 fp16을 13/14층으로 나누면 GPU 0(임베딩 포함)이 먼저 찹니다(올린 뒤 9.47 대 8.64 GiB). 긴 배치는 GPU 0 쪽 여유가 정합니다.
+
+파일: 설계 [design.md](analysis_v16/H2_14b_infer_t4/design.md), 결과 [result.md](analysis_v16/H2_14b_infer_t4/result.md), 코드 `h2_measure.py`·`h2_rows.py`·`make_h2_kernel.py`·`smoke_cpu.py`, 커널 `kernel_p/`(실측)·`probe14b/`(탐침), 로그 `analysis_v16/H2_14b_infer_t4/logs/`, 산출 `out/v16/H2/kernel_out/`.
+- 삭제함: `out/v16/H2/smoke/` 50M.
