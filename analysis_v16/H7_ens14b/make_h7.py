@@ -40,7 +40,12 @@ H11_DS = f"{OWN}/ntl-v15-h11-weights"
 M14 = "qwen-lm/qwen-3/Transformers/14b-base/1"
 H14 = dict(file="ntl_lora_v15h11_fold{k}_s42.pt", seed=42, oof_file="ntl_lora_v15h11_oof.npz", mode=MODE14, split_last_gpu0=12,
            struct="L27A", keep_layers=27, depths=[2, 4, 6, 8, 12, 16, 20, 27], lora_pool_mode="full",
-           n_lora=108, trainable=14974994, hidden=5120, layers_orig=40, n_linear4bit=189)
+           n_lora=108, trainable=14974994, hidden=5120, layers_orig=40, n_linear4bit=189,
+           # S1 msg_e924b28f49f9: 배치는 길이순 16행, 폭 x 행 수 > 16 x 640이면 반으로 쪼갬(H2 1차: 16x768 합성 배치만 GPU 0 OOM), 그래도 OOM이면 그 배치만 반으로 다시.
+           bs=16, tok_budget=16 * 640, h2_s_per_row=0.3152,
+           # 토크나이저: Kaggle 14B tokenizer_config.json(md5 064a4c8b…)이 H11 학습 때(5a655ca7…)와 달라 우리 데이터셋의 H11 파일 두 개를 씀(HF Qwen/Qwen3-14B-Base 공식 파일).
+           tok_files={"ntl_v15h11_tokenizer.json": ["tokenizer.json", "3f99a313c3754208a7f3acfccadc53cd"],
+                      "ntl_v15h11_tokenizer_config.json": ["tokenizer_config.json", "5a655ca7878bcd7dd398020de8f7df9b"]}, tok_cmp_rows=200)
 
 W = CONF["w"]
 wtxt = " / ".join(f"{n} {x:.2f}" for n, x in zip(("4B", "H3m", "H9", "H14"), W))

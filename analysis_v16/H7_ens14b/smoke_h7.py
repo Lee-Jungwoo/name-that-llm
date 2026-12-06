@@ -106,6 +106,14 @@ dtest = px_all[px_all.prompt_key.isin(keys_d)].reset_index(drop=True)
 os.environ.update(NTL_CFG=json.dumps(dict(force_lora=True, h3s_devices=["cpu", "cpu"])), NTL_INPUT=str(INP), NTL_BASE_MODEL=str(MODEL), NTL_DEB_MODEL=str(DEB),
                   NTL_H14_BASE=str(TINY14), NTL_H3K_CPU_CHECK="1", NTL_WORK=str(WORK / "prep"), CUDA_VISIBLE_DEVICES="")
 (WORK / "prep").mkdir()
+# 가짜 H11 데이터셋 폴더를 먼저 만들고 H11 학습 때 토크나이저 파일 두 개(HF 공식, md5 대조)를 넣음 → prep의 14B 토크나이저도 커널과 같은 길(데이터셋 파일)
+H11DS = DS / "ntl-v15-h11-weights"
+H11DS.mkdir(parents=True)
+TOK11 = ROOT / "out/v15/H9/smoke/tok8b"
+for f_, (g_, m_) in {"ntl_v15h11_tokenizer.json": ("tokenizer.json", "3f99a313c3754208a7f3acfccadc53cd"),
+                     "ntl_v15h11_tokenizer_config.json": ("tokenizer_config.json", "5a655ca7878bcd7dd398020de8f7df9b")}.items():
+    assert hashlib.md5((TOK11 / g_).read_bytes()).hexdigest() == m_
+    shutil.copy(TOK11 / g_, H11DS / f_)
 P = {"__name__": "__prep__"}
 with contextlib.redirect_stdout(io.StringIO()):
     for i in [8, 18, IDEB, IXD]:
@@ -115,7 +123,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     exec(compile(CODE[IREAD], "<prep reader>", "exec"), P8)
     pm, ptok, pinfo = P8["h3k_build"](str(MODEL), cpu, "cpu")
     # 14B 셀의 정의 부분만 (실행 부분 'h14_use = False' 앞까지)
-    P14 = dict(P8, H3=dict(marks={}, notes=[]), h3k_mark=lambda *a: None, devs=[cpu, cpu])
+    P14 = dict(P8, H3=dict(marks={}, notes=[]), h3k_mark=lambda *a: None, devs=[cpu, cpu], train=train)
     exec(compile(CODE[IH14].split("\nh14_use = False\n", 1)[0], "<prep 14B defs>", "exec"), P14)
     m14, tok14, info14, _ = P14["h14_build"](str(TINY14), "cpu", [cpu])
 CFGP, LABELS = P8["CFG"], P8["LABELS"]
@@ -182,8 +190,6 @@ for k in range(5):
         FAKE_TEST9[k] = P8["predict_logits"](pm, ptok, cpu, test_texts, tag="prep")
 np.savez(H9DS / C9["oof_file"], oof=oof9, y=zb["y"], fold=zb["fold"], ids=zb["ids"], labels=zb["labels"])
 # 가짜 H11 (14B 자리): 어댑터 5개, OOF = 진짜 H9 OOF 바탕에 fold 0·1 행만 그 어댑터로 계산한 값
-H11DS = DS / "ntl-v15-h11-weights"
-H11DS.mkdir(parents=True)
 z9r = np.load(ROOT / "out/v15/H9/ntl_lora_v15h9_oof.npz")
 oof14 = z9r["oof"].astype(np.float32).copy()
 AD14, FAKE_TEST14, FAKE_D14 = {}, {}, {}
@@ -310,6 +316,13 @@ check("A6 구성 ii_h9_h14의 가중·X T·OOF 기대값이 CFG에 들어감, �
       and pd.read_parquet(wa / "submission.parquet").shape == (3, 2) and R["notes"] == [] and "[H7] 14B: 씀 True" in txt and "[H7] 숨은 test 판독기 추론 합 예상" in txt,
       f"OOF 점검 {R['oof_check'].get('ok')} (가짜 H11 OOF라 기대값과 다를 수 있음) | 알림 {R['notes']}")
 
+t14 = h14.get("tok") or {}
+b14 = h14.get("batch") or {}
+check("A7 14B 토크나이저 = 우리 데이터셋 H11 파일(md5 대조, 알림 없음), train 앞 200행 Kaggle 쪽과 id 비교 기록; 14B 예측마다 배치 기록(예산 16 x 640, OOM 쪼갬 0)",
+      t14.get("source") == "dataset" and t14.get("cmp_rows") == 200 and t14.get("cmp_diff_rows") == 0 and t14["sep"]["used"] == t14["sep"]["kaggle"]
+      and set(b14) == {"h14_re_fold0"} | {f"h14_test_fold{k}" for k in range(5)} and all(v["split_oom"] == 0 and v["budget"] == 16 * 640 and v["max_tokens"] <= 16 * 640 for v in b14.values())
+      and "[H7] 14B 배치:" in txt, f"토크나이저 {t14} | 배치 {b14.get('h14_re_fold0')}")
+
 TAIL = [i for i in sorted(CODE) if i >= IRUN]
 REST = [i for i in TAIL if i >= IH14]
 
@@ -357,7 +370,7 @@ def used_ok(txt, err, R_, w_, tag, folds):
             and np.abs(G["h14_test"] - ref).max() < 1e-5 and mix_ok(G, C3[tag]["mix"], "_h9" in tag, True) and pd.read_parquet(w_ / "submission.parquet").shape == (3, 2))
 
 
-real_timed = G["h3k_timed_predict"]
+real_timed = G["h14_timed_predict"]
 print("\n== 14B 경우 점검 ==")
 # ---- N: nf4 자리 = 단위 둘
 wN = WORK / "run_N"
@@ -386,7 +399,7 @@ def set_budget(extra_s):
 
 
 wT = WORK / "run_T"
-txt, err, RT = run_split("T 시간 규칙 k=2", wT, before_h14=set_budget(750.0), patch=dict(h3k_timed_predict=slow_timed))
+txt, err, RT = run_split("T 시간 규칙 k=2", wT, before_h14=set_budget(750.0), patch=dict(h14_timed_predict=slow_timed))
 check("T 남은 시간이 fold 2개분이면 k = 2: fold 0·1만 test 추론, 14B test = 두 fold 평균, 구성 ii_h9_h14", used_ok(txt, err, RT, wT, "ii_h9_h14", [0, 1])
       and RT["h14"]["k_rule"]["k"] == 2 and RT["h14"]["plan"] == {"0": [0, 1]}, f"k 규칙 {RT['h14'].get('k_rule')}")
 wT0 = WORK / "run_T0"
@@ -417,7 +430,7 @@ def bad_timed(model, tok, device, texts, tag):
 
 
 wZ = WORK / "run_Z"
-txt, err, RZ = run_split("Z test 비정상 fold", wZ, patch=dict(h3k_timed_predict=bad_timed))
+txt, err, RZ = run_split("Z test 비정상 fold", wZ, patch=dict(h14_timed_predict=bad_timed))
 check("Z test 로짓에 비정상 행이 있는 fold 2는 평균에서 빼고 fold 0·1·3·4로 14B test, 알림, 구성 ii_h9_h14",
       used_ok(txt, err, RZ, wZ, "ii_h9_h14", [0, 1, 3, 4]) and [d["fold"] for d in RZ["h14"]["dropped"]] == [2] and any("14B fold 2 뺌" in s_ for s_ in RZ["notes"]),
       str(RZ["h14"].get("dropped")))
@@ -431,7 +444,7 @@ def fail_unit1(model, tok, device, texts, tag):
 
 
 wF = WORK / "run_F"
-txt, err, RF = run_split("F 단위 1 실패", wF, before_h14=dict(h14=dict(C14, mode="nf4-fp16")), patch=dict(h3k_timed_predict=fail_unit1))
+txt, err, RF = run_split("F 단위 1 실패", wF, before_h14=dict(h14=dict(C14, mode="nf4-fp16")), patch=dict(h14_timed_predict=fail_unit1))
 check("F 14B 단위 1 스레드가 실패하면 fold 1·3을 단위 0에서 이어 돌림, 14B test = 따로 계산한 값, 구성 ii_h9_h14",
       used_ok(txt, err, RF, wF, "ii_h9_h14", [0, 1, 2, 3, 4]) and sorted(f["fold"] for f in RF["h14"]["folds"] if f.get("rescued_from") == 1) == [1, 3]
       and any("H7 14B 이어 돌림" in s_ for s_ in RF["notes"]), str(RF["notes"]))
@@ -448,6 +461,29 @@ G["CFG"].update(save)
 RH = json.load(open(wH / "h3s_report.json"))
 check("H H9를 못 쓰고 14B를 쓰면 구성 ii_h14(H9 몫을 빼고 다시 정규화한 가중·X T·기대값), 끝까지 감",
       used_ok(t1, e1, RH, wH, "ii_h14", [0, 1, 2, 3, 4]) and RH["h9"]["used"] is False and C3["ii_h14"]["mix"]["H9"] == 0, f"{RH['pick']}")
+
+
+# ---- S: 예산 쪼갬 + OOM 쪼갬 (예산 600토큰, 3행 넘는 배치는 가짜 OOM → 반으로 다시) → 같은 로짓
+def oom_fwd(model, ids, mask, pool):
+    if ids.shape[0] > 3:
+        raise torch.OutOfMemoryError("점검용 가짜 OOM (14B, 3행 넘는 배치)")
+    return model(ids, mask, pool)
+
+
+wS = WORK / "run_S"
+txt, err, RS = run_split("S 예산·OOM 쪼갬", wS, before_h14=dict(h14=dict(C14, tok_budget=600)), patch=dict(_h14_fwd=oom_fwd))
+bS = RS["h14"].get("batch") or {}
+check("S 14B 배치: 폭 x 행 수 > 예산이면 반으로 쪼개고, OOM 난 배치는 반으로 나눠 다시 → 끝까지 감, 14B test = 따로 계산한 값(1e-4), 구성 ii_h9_h14, OOM 알림",
+      err is None and "== H3S DONE ==" in txt and RS["h14"]["used"] is True and RS["h14"]["folds_done"] == [0, 1, 2, 3, 4] and RS["pick"]["cfg"] == "ii_h9_h14"
+      and np.abs(G["h14_test"] - REF14).max() < 1e-4 and bS["h14_re_fold0"]["split_budget"] > 0 and bS["h14_re_fold0"]["split_oom"] > 0
+      and all(v["max_rows"] <= 3 for v in bS.values()) and RS["h14"]["check"]["0"]["re_top1_agree"] == 1.0
+      and any("H7 14B OOM" in s_ for s_ in RS["notes"]), f"배치 {bS.get('h14_re_fold0')} | 최대 차이 {np.abs(G['h14_test'] - REF14).max():.2e}")
+# ---- TK: 데이터셋 토크나이저 없음 → Kaggle 토크나이저 + 알림, 14B는 검증 일치로 판정(이 점검에서는 id가 같아 씀)
+wTK = WORK / "run_TK"
+txt, err, RTK = run_split("TK 토크나이저 없음", wTK, patch=dict(find_optional=lambda n_: None if n_.startswith("ntl_v15h11_tokenizer") else real_find(n_)))
+check("TK 우리 데이터셋 토크나이저가 없으면 Kaggle 14B 토크나이저 + 알림, 검증 일치 통과면 14B 씀(구성 ii_h9_h14)",
+      used_ok(txt, err, RTK, wTK, "ii_h9_h14", [0, 1, 2, 3, 4]) and RTK["h14"]["tok"]["source"] == "kaggle" and any("H7 14B 토크나이저" in s_ for s_ in RTK["notes"]),
+      str(RTK["h14"].get("tok")))
 # ---- B: 4B 베이스 찾기 (14b-base와 4b-base가 함께 있을 때)
 BI = WORK / "input_B"
 for sub_ in ("qwen-3/transformers/14b-base/1", "qwen-3/transformers/4b-base/1", "qwen-3/transformers/8b-base/1"):

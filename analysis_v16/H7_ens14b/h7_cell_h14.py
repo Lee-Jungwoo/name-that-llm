@@ -13,6 +13,9 @@ _c14 = CFG["h14"]
 h14_units = None
 H14_STATS = {}                   # 예측 tag -> 풀링 깊이 은닉 상태(풀링 토큰)의 NaN·inf 수, 최대 |h|
 H14_STATS_LOCK = threading.Lock()
+H14_TOK_LOCK = threading.Lock()  # tokenize_all의 TOK_CACHE를 두 단위 스레드가 함께 쓰므로
+H14_BATCH = {}                   # 예측 tag -> 배치 수·예산 쪼갬·OOM 쪼갬·최대 토큰
+H14_TOK = {}                     # 토크나이저 출처 기록 (한 번만 만듦)
 
 
 class StyleClassifier14(nn.Module):
@@ -77,13 +80,121 @@ def h14_units_of(mode):
     return [[d] for d in devs]
 
 
+def h14_tokenizer(base_dir):
+    """S1 msg_e924b28f49f9: Kaggle 14B tokenizer_config.json(md5 064a4c8b…)이 H11 학습 때(5a655ca7…)와 다르므로, 우리 데이터셋의 H11 토크나이저 파일 두 개
+    (ntl_v15h11_tokenizer.json·ntl_v15h11_tokenizer_config.json, md5 대조)를 Kaggle 폴더의 토크나이저 쪽 파일 복사본 위에 덮어 씁니다.
+    파일이 없거나 md5가 다르면 Kaggle 토크나이저 그대로 + 알림(검증 행 일치 기준이 막음). train 앞 tok_cmp_rows행의 두 토크나이저 id 차이 행 수를 기록합니다."""
+    import shutil, tempfile
+    from transformers import AutoTokenizer
+    if "tok" in H14_TOK:
+        return H14_TOK["tok"]
+    tok_k = AutoTokenizer.from_pretrained(base_dir, padding_side="right")
+    rec = dict(kaggle_cfg_md5=hashlib.md5(Path(f"{base_dir}/tokenizer_config.json").read_bytes()).hexdigest() if Path(f"{base_dir}/tokenizer_config.json").exists() else None)
+    srcs = {f: find_optional(f) for f in _c14["tok_files"]}
+    bad = {f: (str(p) if p is None else hashlib.md5(p.read_bytes()).hexdigest()) for f, p in srcs.items() if p is None or hashlib.md5(p.read_bytes()).hexdigest() != _c14["tok_files"][f][1]}
+    if bad:
+        msg = f"H7 14B 토크나이저: 우리 데이터셋 H11 파일 없음·md5 다름 {bad} → Kaggle 14B 토크나이저 그대로 (검증 행 일치가 막음)"
+        print(f"[H7] {msg}", flush=True)
+        H3.setdefault("notes", []).append(msg)
+        rec.update(source="kaggle", bad=bad)
+        tok = tok_k
+    else:
+        tmp = Path(tempfile.mkdtemp(prefix="h14_tok_"))
+        for f in os.listdir(base_dir):
+            if f.endswith((".json", ".txt")) and not f.startswith("model"):
+                shutil.copy2(f"{base_dir}/{f}", tmp / f)
+        for f, p in srcs.items():
+            shutil.copy2(p, tmp / _c14["tok_files"][f][0])
+        tok = AutoTokenizer.from_pretrained(tmp, padding_side="right")
+        rec.update(source="dataset", dir=str(tmp), files={f: _c14["tok_files"][f][1] for f in srcs})
+    n = min(_c14["tok_cmp_rows"], len(train))
+    a = tok_k(list(train.text.values[:n]), add_special_tokens=False)["input_ids"]
+    b = tok(list(train.text.values[:n]), add_special_tokens=False)["input_ids"]
+    sep_k, sep_h = tok_k(CFG["echo_sep"], add_special_tokens=False)["input_ids"], tok(CFG["echo_sep"], add_special_tokens=False)["input_ids"]
+    rec.update(cmp_rows=n, cmp_diff_rows=int(sum(x != y_ for x, y_ in zip(a, b))), sep=dict(kaggle=sep_k, used=sep_h),
+               bos_pad=dict(kaggle=[tok_k.bos_token_id, tok_k.pad_token_id], used=[tok.bos_token_id, tok.pad_token_id]))
+    print(f"[H7] 14B 토크나이저: {rec['source']} | Kaggle tokenizer_config md5 {rec['kaggle_cfg_md5']} | train 앞 {n}행 id 다른 행 {rec['cmp_diff_rows']} | "
+          f"구분 {sep_k} / {sep_h}", flush=True)
+    H14_TOK.update(tok=tok, rec=rec)
+    return tok
+
+
+def _h14_fwd(model, ids, mask, pool):
+    return model(ids, mask, pool)
+
+
+def h14_empty_cache():
+    if torch.cuda.is_available():
+        for d in range(torch.cuda.device_count()):
+            with torch.cuda.device(d):
+                torch.cuda.empty_cache()
+
+
+@torch.no_grad()
+def h14_predict_logits(model, tok, device, texts, tag):
+    """14B 전용 예측 (S1 msg_e924b28f49f9, H2 2차 batches_budget를 옮김): 길이순 bs행 배치에서 폭(가장 긴 행) x 행 수 > tok_budget이면 반으로 계속 쪼갬.
+    그래도 GPU 메모리가 모자라면(OOM) 그 배치만 반으로 나눠 다시 함(한 행이 OOM이면 예외). 전역 predict_batch_size는 건드리지 않음. 비정상 로짓 행은 0 + BAD_LOGITS."""
+    model.eval()
+    with H14_TOK_LOCK:
+        ids_list, starts = tokenize_all(tok, texts)
+    lengths = np.array([len(x) for x in ids_list])
+    out = np.zeros((len(texts), K), dtype=np.float32)
+    st = dict(batches=0, split_budget=0, split_oom=0, max_tokens=0, max_rows=0, budget=_c14["tok_budget"], bs=_c14["bs"])
+    stack = list(make_batches(lengths, _c14["bs"], False))
+    while stack:
+        b = stack.pop(0)
+        width = int(lengths[b].max())
+        if len(b) > 1 and width * len(b) > _c14["tok_budget"]:
+            h = (len(b) + 1) // 2
+            stack[:0] = [b[:h], b[h:]]
+            st["split_budget"] += 1
+            continue
+        oom = None
+        try:
+            ids, mask, pool = collate(ids_list, starts, b, CFG["pad_id"], device)
+            out[b] = _h14_fwd(model, ids, mask, pool).float().cpu().numpy()
+        except torch.OutOfMemoryError as e:
+            if len(b) == 1:
+                raise
+            oom = str(e).splitlines()[0][:160]
+        ids = mask = pool = None
+        if oom is not None:
+            h14_empty_cache()
+            h = (len(b) + 1) // 2
+            stack[:0] = [b[:h], b[h:]]
+            st["split_oom"] += 1
+            msg = f"H7 14B OOM ({tag}): {len(b)}행 x 폭 {width} 배치를 반으로 나눠 다시 | {oom}"
+            print(f"[H7] {msg}", flush=True)
+            H3.setdefault("notes", []).append(msg)
+            continue
+        st["batches"] += 1
+        st["max_tokens"] = max(st["max_tokens"], width * len(b))
+        st["max_rows"] = max(st["max_rows"], len(b))
+    H14_BATCH[tag] = st
+    bad = ~np.isfinite(out).all(1)
+    BAD_LOGITS[tag] = BAD_LOGITS.get(tag, 0) + int(bad.sum())
+    if bad.any():
+        print(f"경고: [{tag}] 비정상 로짓 {bad.sum()}개는 0으로 대체합니다.", flush=True)
+        out[bad] = 0
+    return out
+
+
+def h14_timed_predict(model, tok, device, texts, tag):
+    """h14_predict_logits와 걸린 초(토큰화 포함, GPU 동기화 뒤)."""
+    h3k_sync(device)
+    t = time.time()
+    out = h14_predict_logits(model, tok, device, texts, tag)
+    h3k_sync(device)
+    return out, time.time() - t
+
+
 def h14_build(base_dir, mode, udevs):
     """H11 L27A 판독기를 올립니다. mode: fp16-split / nf4-fp16 / cpu(fp32, 점검). 돌려주는 값: model, tok, info, 입력 장치."""
     import transformers
     from transformers import AutoConfig, AutoModel, AutoTokenizer
     transformers.logging.set_verbosity_error()
     t0 = time.time()
-    tok = AutoTokenizer.from_pretrained(base_dir, padding_side="right")
+    tok = h14_tokenizer(base_dir)
     assert tok.convert_ids_to_tokens(CFG["bos_id"]) == "<|endoftext|>" and tok.pad_token_id == CFG["pad_id"], (tok.convert_ids_to_tokens(CFG["bos_id"]), tok.pad_token_id)
     cfg = AutoConfig.from_pretrained(base_dir)
     n_orig = cfg.num_hidden_layers
@@ -195,7 +306,7 @@ def h14_job(u, unit, k, rows=None):
     if rows is not None:
         tag = f"h14_re_fold{k}"
         model.stats_tag = tag
-        re_, s = h3k_timed_predict(model, tok, in_dev, train.text.values[rows], tag)
+        re_, s = h14_timed_predict(model, tok, in_dev, train.text.values[rows], tag)
         model.stats_tag = None
         ref = _h14_raw[rows]
         st = H14_STATS.get(tag, {})
@@ -206,7 +317,7 @@ def h14_job(u, unit, k, rows=None):
         return None, rec
     tag = f"h14_test_fold{k}"
     model.stats_tag = tag
-    tst, test_s = h3k_timed_predict(model, tok, in_dev, test.text.values, tag)
+    tst, test_s = h14_timed_predict(model, tok, in_dev, test.text.values, tag)
     model.stats_tag = None
     assert tst.shape == (len(test), K)
     st = H14_STATS.get(tag, {})
@@ -353,6 +464,13 @@ except Exception as e:  # noqa: BLE001
     h14_use = False
     H3["notes"].append(f"H7 14B 쓰지 못함 → 14B 없이 그때 구성: {type(e).__name__}: {str(e)[:200]}")
     print(f"[H7] {H3['notes'][-1]}", flush=True)
+H3["h14"].update(tok=H14_TOK.get("rec"), batch=dict(H14_BATCH))
+if H14_BATCH:
+    _bt = list(H14_BATCH.values())
+    print(f"[H7] 14B 배치: 예측 {len(_bt)}번, 배치 {sum(b['batches'] for b in _bt)}개, 예산 쪼갬 {sum(b['split_budget'] for b in _bt)}번, OOM 쪼갬 {sum(b['split_oom'] for b in _bt)}번, "
+          f"최대 {max(b['max_rows'] for b in _bt)}행·{max(b['max_tokens'] for b in _bt)}토큰 (예산 {_c14['tok_budget']})", flush=True)
+if "k_rule" in H3["h14"] and H3["h14"]["k_rule"]["s_per_row"]:
+    H3["h14"]["k_rule"]["h2_s_per_row"] = _c14["h2_s_per_row"]   # H2 1차 실측(fp16 두 장, 배치 16) 비교용 기록
 if h14_units is not None:
     for d in devs:
         if d.type == "cuda":
