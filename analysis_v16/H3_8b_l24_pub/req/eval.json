@@ -1,0 +1,15 @@
+{
+  "title": "v16-H3 평가 (판독기 앙상블 같은 가중 1/4 + clean3 X 대 (b″) 짝 차이, nested 넷, 단독 BA; 1코어, 약 40분) — 학습이 끝난 뒤에만 냄",
+  "requester_name": "실험 v16-H3",
+  "requester_dispatch": "ctx_51f887ce6fd0",
+  "kind": "cpu",
+  "job_id": "v16_h3_eval",
+  "cmd": "bash analysis_v16/H3_8b_l24_pub/run_eval.sh",
+  "log": "analysis_v16/H3_8b_l24_pub/logs/run_eval.log",
+  "outputs": ["out/v16/H3/eval/sk_c4_eq4.npz", "out/v16/H3/eval/sk_nested4.npz"],
+  "done_marker": "### V16H3 EVAL 끝",
+  "fail_marker": "== V16H3 EVAL 실패 ==",
+  "est_mem_gb": 1.0,
+  "est_cores": 1,
+  "timeout_h": 1.5
+}
