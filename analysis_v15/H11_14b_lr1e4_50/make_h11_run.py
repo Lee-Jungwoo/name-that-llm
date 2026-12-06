@@ -92,6 +92,66 @@ rep("""        loss = F.cross_entropy(torch.from_numpy(logits).float(), torch.fr
         if _fv and str(round(step / n_steps * CFG["lora_stage1_eval_points"])) in _fv:
             loss = float(_fv[str(round(step / n_steps * CFG["lora_stage1_eval_points"]))])
 """)
+# ---- H11 2판 (design.md 12장, S1 msg_ce06d6682713, 37.5% 점 전·결과 전): 발산 멈춤은 학습 손실 EMA도 같이 올랐을 때만 ----
+# 학습 손실 EMA 값 = 로그 줄([stage1] k/n loss <EMA>, log_every 스텝마다)의 EMA를 곡선 점 구간(앞 점 < 스텝 <= 이 점)에서 평균한 것.
+s = s.replace("# H11: make_h11_run.py가 H8b 실행 사본", "# H11 2판(학습 EMA 조건): make_h11_run.py가 H8b 실행 사본", 1)
+rep("    h11_smoke_fake_val_loss=None,  # CPU smoke 전용: {점 j: 검증 손실} 덮어쓰기(발산 규칙 경로 점검)\n",
+    "    h11_smoke_fake_val_loss=None,  # CPU smoke 전용: {점 j: 검증 손실} 덮어쓰기(발산 규칙 경로 점검)\n"
+    "    h11_div_need_train_rise=True,  # H11 2판: 발산 세 규칙 모두 같은 구간 학습 손실 EMA(구간 평균)도 올랐을 때만 멈춤, 아니면 기록만\n"
+    "    h11_train_ema_given={'1': 2.3107, '2': 2.1423},  # H11 2판: VM 1(1판 코드)이 곡선 파일에 안 적은 점 1·2의 학습 EMA 구간 평균 = main.log [stage1] 줄 577~3462(6개)·4039~6924(6개) 평균\n"
+    "    h11_smoke_fake_train_ema=None,  # CPU smoke 전용: {점 j: 학습 EMA 구간 평균} 덮어쓰기\n")
+rep("H8 = dict(frac_auto=None, budget_stop=False)  # H8: 예산 자동 frac·멈춤 기록\n", "H8 = dict(frac_auto=None, budget_stop=False)  # H8: 예산 자동 frac·멈춤 기록\nH11_TRAIN_EMA = []  # H11 2판: Stage 1 (스텝, 학습 손실 EMA), log_every 스텝마다\n")
+rep("            if step % log_every == 0:\n", "            if step % log_every == 0:\n                if name == \"stage1\":  # H11 2판\n                    H11_TRAIN_EMA.append((step, float(running)))\n")
+rep("""        ba = balanced_accuracy_score(y[val_idx], logits.argmax(1))
+        print(f"[stage1-val]""", """        ba = balanced_accuracy_score(y[val_idx], logits.argmax(1))
+        _jv = round(step / n_steps * CFG["lora_stage1_eval_points"])  # H11 2판: 이 구간(앞 곡선 점 < 스텝 <= 이 점)의 학습 손실 EMA 평균
+        _p0 = max([json.loads(l_)["step"] for l_ in open(WORK_DIR / STAGE1_VAL_FILE) if json.loads(l_).get("n_steps") == n_steps and json.loads(l_)["step"] < step]
+                  if (WORK_DIR / STAGE1_VAL_FILE).exists() else [], default=0)
+        _ev = [r_ for s_, r_ in H11_TRAIN_EMA if _p0 < s_ <= step]
+        _tr = float(np.mean(_ev)) if _ev else None
+        _fte = CFG.get("h11_smoke_fake_train_ema")
+        if _fte and str(_jv) in _fte:
+            _tr = float(_fte[str(_jv)])
+        print(f"[stage1-val]""")
+rep("val_ba=ba, n_rows=len(val_idx),", "val_ba=ba, n_rows=len(val_idx), train_ema_mean=_tr, train_ema_n=len(_ev), train_ema_from=_p0,")
+rep("""            _why = []
+            if not math.isfinite(loss) or BAD_LOGITS.get("stage1_val", 0) > 0 or CFG.get("h11_smoke_fake_nan_j") == _j:""",
+"""            _why = []
+            _trj = {round(k_ / n_steps * CFG["lora_stage1_eval_points"]): _pts[k_].get("train_ema_mean") for k_ in _pts}  # H11 2판
+            for _k, _v in (CFG.get("h11_train_ema_given") or {}).items():
+                if _trj.get(int(_k)) is None:
+                    _trj[int(_k)] = float(_v)
+            _js = sorted(_byj)
+
+            def _trup(a_, b_):  # H11 2판: 학습 EMA가 점 b_ -> a_에서 올랐나(값이 없으면 1판처럼 올랐다고 봄, NaN·inf면 오름)
+                if not CFG.get("h11_div_need_train_rise"):
+                    return True
+                ta_, tb_ = _trj.get(a_), _trj.get(b_)
+                if ta_ is None or tb_ is None or not math.isfinite(ta_):
+                    return True
+                return ta_ > tb_
+            _rec2 = []
+            if not math.isfinite(loss) or BAD_LOGITS.get("stage1_val", 0) > 0 or CFG.get("h11_smoke_fake_nan_j") == _j:""")
+rep("""                _why.append(f"검증 손실 {loss} 또는 비정상 로짓 {BAD_LOGITS.get('stage1_val', 0)}행 (NaN·inf)")
+            if len(_hist) >= 3 and _hist[-1] > _hist[-2] > _hist[-3]:
+                _why.append(f"검증 손실 두 점 연속 오름 {_hist[-3]:.4f} -> {_hist[-2]:.4f} -> {_hist[-1]:.4f}")
+            if _j == 4 and 2 in _byj and loss > _byj[2]:
+                _why.append(f"50% 점 검증 손실 {loss:.4f} > 25% 점 {_byj[2]:.4f}")
+            CHECKS.setdefault("H11_div", {})[str(_j)] = dict(step=step, loss=float(loss), hist=[float(x) for x in _hist], why=_why, ok=not _why)""",
+"""                _w = f"검증 손실 {loss} 또는 비정상 로짓 {BAD_LOGITS.get('stage1_val', 0)}행 (NaN·inf)"
+                (_why if _trup(_j, _j - 1) else _rec2).append(_w + f" | 학습 EMA 점 {_j - 1} {_trj.get(_j - 1)} -> 점 {_j} {_trj.get(_j)}")
+            if len(_hist) >= 3 and _hist[-1] > _hist[-2] > _hist[-3]:
+                _w = f"검증 손실 두 점 연속 오름 {_hist[-3]:.4f} -> {_hist[-2]:.4f} -> {_hist[-1]:.4f}"
+                (_why if _trup(_js[-1], _js[-3]) else _rec2).append(_w + f" | 학습 EMA 점 {_js[-3]} {_trj.get(_js[-3])} -> 점 {_js[-1]} {_trj.get(_js[-1])}")
+            if _j == 4 and 2 in _byj and loss > _byj[2]:
+                _w = f"50% 점 검증 손실 {loss:.4f} > 25% 점 {_byj[2]:.4f}"
+                (_why if _trup(4, 2) else _rec2).append(_w + f" | 학습 EMA 점 2 {_trj.get(2)} -> 점 4 {_trj.get(4)}")
+            if _rec2:
+                print(f"H11 발산 점검 점 {_j}: 검증 손실 조건은 맞지만 학습 EMA가 내려가 기록만 하고 계속 (H11 2판): {'; '.join(_rec2)}", flush=True)
+            CHECKS.setdefault("H11_div", {})[str(_j)] = dict(step=step, loss=float(loss), hist=[float(x) for x in _hist], why=_why, ok=not _why,
+                                                           record_only=_rec2, train_ema={str(k_): v_ for k_, v_ in sorted(_trj.items())})""")
+rep("""f"{'계속' if not _why else '멈춤: ' + '; '.join(_why)}", flush=True)""",
+    """f"{'계속' if not _why else '멈춤: ' + '; '.join(_why)} | 학습 EMA 구간 평균 {[(k_, None if v_ is None else round(v_, 4)) for k_, v_ in sorted(_trj.items())]}", flush=True)""")
 ast.parse(s)
 open(dst, "w", encoding="utf-8").write(s)
 print(f"{dst} 저장: md5 {hashlib.md5(s.encode()).hexdigest()} | 원본 md5 {SRC_MD5}")

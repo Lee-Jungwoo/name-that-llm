@@ -1,7 +1,7 @@
 요청자: 실험 v16-H4 (준비: v15-H11 워커 dispatch:ctx_7691d3040f35, 상위 S1 ctx_e33261833b1a, S1 msg_d3884bed4a74)
 종류: colab
 순서: **v15-H11 다음**(Colab 동시 1세션). H11이 발산 멈춤(`== H8 CURVE STOP ==`)으로 끝나면 이 요청은 거둠(S1). 시작 조건: v16-H4 CPU smoke 통과(analysis_v16/H4_14b_l27_s1042/logs/smoke_cpu.log "### v16-H4 SMOKE 통과", 요청자가 알림).
-실행물: analysis_v16/H4_14b_l27_s1042/train_h4_run.py (python 스크립트, md5 404932bda420849fc35a77f550a3a453 = H11 train_h11_run.py에서 seed 42 → 1042만, 설계 analysis_v16/H4_14b_l27_s1042/design.md). 도구 analysis_v16/H4_14b_l27_s1042/colab/ (get_gpu.sh, bootstrap.sh main, fetcher.sh, pinger.sh, vm_handover.py), 절차 colab/README.md
+실행물: analysis_v16/H4_14b_l27_s1042/train_h4_run.py (python 스크립트, md5 5da438795706bb72a64a63d92d39a2a1 = H11 2판 train_h11_run.py(md5 b50e700c, 발산 멈춤은 학습 EMA도 오를 때만)에서 seed 42 → 1042만, 설계 analysis_v16/H4_14b_l27_s1042/design.md). 도구 analysis_v16/H4_14b_l27_s1042/colab/ (get_gpu.sh, bootstrap.sh main, fetcher.sh, pinger.sh, vm_handover.py), 절차 colab/README.md
 GPU: **모든 VM A100만**(`GPUS="A100 A100"`, H11과 같은 까닭: 27층 bf16 약 18GiB, 이어 하는 VM이 probe.json 설정을 씀). 둘 다 거절이면 10~15분 뒤 다시 시도, 세 번 연속 거절이면 요청자에게 알림. L4·T4에 올리지 않음.
 **같은 VM 잇기(S8 R7)**: H11이 A100 VM에서 끝나고(`== CHAIN DONE: {'main': 'DONE'} ==` + H11 받기 확인 + H11 fetcher·pinger 끔) 그 VM의 남은 시간(그 VM_START + 3.7h − 지금) ≥ 1.0h이면 세션을 놓지 말고 같은 VM에서 H4 VM 1:
   0) mkdir -p $S out/v16/H4/vmlogs; H4_START=$(date +%s); timeout 200 ~/.local/bin/colab exec -s <그 세션> -f analysis_v16/H4_14b_l27_s1042/colab/vm_handover.py --timeout 180 2>&1 | tee out/v16/H4/vmlogs/handover_vm1.log  → "HANDOVER OK", GPU 메모리 ~0

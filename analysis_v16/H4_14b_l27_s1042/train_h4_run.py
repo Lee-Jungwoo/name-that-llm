@@ -1,5 +1,5 @@
-# v16-H4: make_h4_run.py가 H11 실행 사본(md5 2f914f626364e74131de4b05ae36c894)에서 만듦. H11과 같고 seed만 1042. 직접 고치지 마세요.
-# H11: make_h11_run.py가 H8b 실행 사본(md5 76c7cdf22010314fbd25359c717de80f)에서 만듦. 14B 앞 27층(L27A), 곡선은 기록만·발산 멈춤, 예산 9.0시간. 직접 고치지 마세요.
+# v16-H4: make_h4_run.py가 H11 실행 사본(md5 b50e700c87f06a29bde497f464ecc349)에서 만듦. H11과 같고 seed만 1042. 직접 고치지 마세요.
+# H11 2판(학습 EMA 조건): make_h11_run.py가 H8b 실행 사본(md5 76c7cdf22010314fbd25359c717de80f)에서 만듦. 14B 앞 27층(L27A), 곡선은 기록만·발산 멈춤, 예산 9.0시간. 직접 고치지 마세요.
 # H8b: make_h8b_run.py가 H8 실행 사본(md5 f2a4da4177f2e144846d6b16df537617)에서 만듦. Stage 1 lr 1e-4·warmup 10%. 직접 고치지 마세요.
 # H8: 실험 v15-H8 Colab 실행 사본(Qwen3-14B-Base 앞 18층 bf16, 풀 전체). analysis_v15/H8_14b_bf16/make_h8_run.py가 H6c 실행 사본(md5 faf7c2fcccf6a8b21b4e0f50eaf618f6)에서 만듦. 직접 고치지 마세요.
 # H6c: 실험 v15-H6c Colab 실행 사본. analysis_v15/H6c_colab/make_h6c_run.py가 pc_h6/train_h6.py(md5 7c8af11147252cca169f40826e4bffd7)에서 만듦. 직접 고치지 마세요.
@@ -146,6 +146,9 @@ CFG = dict(
     h11_div_stop=True,           # H11: 발산 멈춤(검증 손실 NaN·inf, 두 점 연속 오름, 50% 손실 > 25% 손실)
     h11_smoke_fake_nan_j=None,   # CPU smoke 전용: 이 곡선 점을 NaN처럼 다룸
     h11_smoke_fake_val_loss=None,  # CPU smoke 전용: {점 j: 검증 손실} 덮어쓰기(발산 규칙 경로 점검)
+    h11_div_need_train_rise=True,  # H11 2판: 발산 세 규칙 모두 같은 구간 학습 손실 EMA(구간 평균)도 올랐을 때만 멈춤, 아니면 기록만
+    h11_train_ema_given=None,  # v16-H4: 처음부터 2판 코드라 곡선 파일에 학습 EMA가 다 적힘. H11:  # H11 2판: VM 1(1판 코드)이 곡선 파일에 안 적은 점 1·2의 학습 EMA 구간 평균 = main.log [stage1] 줄 577~3462(6개)·4039~6924(6개) 평균
+    h11_smoke_fake_train_ema=None,  # CPU smoke 전용: {점 j: 학습 EMA 구간 평균} 덮어쓰기
     h8_rows_md5='58d29eeda2a767fca6fe003c90a3df50',  # H8: T3 Stage 1 행 md5 = H3m
     h8_probe_mem_frac=0.90,      # H8: 탐침 한도 = GPU 전체 메모리 x 이 값
     h8_fp16_check=True,          # H8: 끝에 fold 0 fp16 추론 점검 (design.md 6장)
@@ -161,6 +164,7 @@ CFG.update(STRUCTS[ARGS.struct])
 CFG.update(STAGE_CFG)
 CFG.update(json.loads(os.environ.get("NTL_CFG", "{}")))  # 로컬 점검용 덮어쓰기
 H8 = dict(frac_auto=None, budget_stop=False)  # H8: 예산 자동 frac·멈춤 기록
+H11_TRAIN_EMA = []  # H11 2판: Stage 1 (스텝, 학습 손실 EMA), log_every 스텝마다
 np.random.seed(CFG["seed"])
 print(f"== H8 시작 (v16-H4: seed {CFG['seed']}, Stage 2 시드 {CFG['lora_stage2_seeds']}) (H11: 14B 앞 {CFG['keep_layers']}층 깊이 {CFG['depths']}, 곡선은 기록만·발산 멈춤, 예산 {CFG['main_budget_h']}시간) (H8b: Stage 1 lr {CFG['stage1_lr']}, warmup {CFG['h8b_stage1_warmup_frac']:.0%}) (Colab 실행 사본, 백본 bf16, NTL_STOP_AT {os.environ.get('NTL_STOP_AT')}): stage {ARGS.stage} | 구조 {ARGS.struct} | 작업 폴더 {WORK_DIR} | 산출 폴더 {OUT_DIR} | 백본 {os.environ['NTL_BASE_MODEL']} | "
       f"tag {CFG['lora_file_tag']} | Stage 1 {CFG['lora_pool_mode']} (stage1_frac {CFG['stage1_frac']}) | Stage 2 시드 {CFG['lora_stage2_seeds']} | "
@@ -762,6 +766,8 @@ def train_stage(model, tok, device, texts, labels, epochs, lr, budget_h, name, w
                         print(f"== H6c RESUME MISMATCH == {line_} | 체크포인트를 새로 저장하지 않고 멈춥니다(design.md 4장: 처음부터) | {elapsed()}", flush=True)
                         sys.exit(4)
             if step % log_every == 0:
+                if name == "stage1":  # H11 2판
+                    H11_TRAIN_EMA.append((step, float(running)))
                 print(f"[{name}] {step}/{n_steps} loss {running:.3f} | 건너뜀 {skipped} | {(time.time() - start) / 60:.1f}분"
                       + (f" | GPU 최대 {torch.cuda.max_memory_allocated() / 2**30:.2f}GiB" if device.type == "cuda" else ""), flush=True)
             if step in eval_steps:
@@ -1251,10 +1257,18 @@ def run_stage1(model, tok, device, lora_pool, lora_w):
         if _fv and str(round(step / n_steps * CFG["lora_stage1_eval_points"])) in _fv:
             loss = float(_fv[str(round(step / n_steps * CFG["lora_stage1_eval_points"]))])
         ba = balanced_accuracy_score(y[val_idx], logits.argmax(1))
+        _jv = round(step / n_steps * CFG["lora_stage1_eval_points"])  # H11 2판: 이 구간(앞 곡선 점 < 스텝 <= 이 점)의 학습 손실 EMA 평균
+        _p0 = max([json.loads(l_)["step"] for l_ in open(WORK_DIR / STAGE1_VAL_FILE) if json.loads(l_).get("n_steps") == n_steps and json.loads(l_)["step"] < step]
+                  if (WORK_DIR / STAGE1_VAL_FILE).exists() else [], default=0)
+        _ev = [r_ for s_, r_ in H11_TRAIN_EMA if _p0 < s_ <= step]
+        _tr = float(np.mean(_ev)) if _ev else None
+        _fte = CFG.get("h11_smoke_fake_train_ema")
+        if _fte and str(_jv) in _fte:
+            _tr = float(_fte[str(_jv)])
         print(f"[stage1-val] {step}/{n_steps} ({step / n_steps:.0%}) | fold 0 검증 손실 {loss:.4f} | BA {ba:.4f} | "
               f"{(time.time() - t) / 60:.1f}분 걸림 | {elapsed()}", flush=True)
         with open(WORK_DIR / STAGE1_VAL_FILE, "a") as f:
-            f.write(json.dumps(dict(step=step, n_steps=n_steps, frac_point=round(step / n_steps, 4), val_loss=loss, val_ba=ba, n_rows=len(val_idx),
+            f.write(json.dumps(dict(step=step, n_steps=n_steps, frac_point=round(step / n_steps, 4), val_loss=loss, val_ba=ba, n_rows=len(val_idx), train_ema_mean=_tr, train_ema_n=len(_ev), train_ema_from=_p0,
                                     minutes=round((time.time() - T0) / 60, 2), eval_sec=round(time.time() - t, 1))) + "\n")
         if peak is not None:  # 예측 메모리는 학습 최대 메모리 기록에 넣지 않음
             torch.cuda.reset_peak_memory_stats()
@@ -1280,15 +1294,35 @@ def run_stage1(model, tok, device, lora_pool, lora_w):
             _hist = [_pts[k_]["val_loss"] for k_ in sorted(_pts)]
             _byj = {round(k_ / n_steps * CFG["lora_stage1_eval_points"]): _pts[k_]["val_loss"] for k_ in _pts}
             _why = []
+            _trj = {round(k_ / n_steps * CFG["lora_stage1_eval_points"]): _pts[k_].get("train_ema_mean") for k_ in _pts}  # H11 2판
+            for _k, _v in (CFG.get("h11_train_ema_given") or {}).items():
+                if _trj.get(int(_k)) is None:
+                    _trj[int(_k)] = float(_v)
+            _js = sorted(_byj)
+
+            def _trup(a_, b_):  # H11 2판: 학습 EMA가 점 b_ -> a_에서 올랐나(값이 없으면 1판처럼 올랐다고 봄, NaN·inf면 오름)
+                if not CFG.get("h11_div_need_train_rise"):
+                    return True
+                ta_, tb_ = _trj.get(a_), _trj.get(b_)
+                if ta_ is None or tb_ is None or not math.isfinite(ta_):
+                    return True
+                return ta_ > tb_
+            _rec2 = []
             if not math.isfinite(loss) or BAD_LOGITS.get("stage1_val", 0) > 0 or CFG.get("h11_smoke_fake_nan_j") == _j:  # 비정상 로짓은 predict_logits가 0으로 바꾸므로 개수로 봄
-                _why.append(f"검증 손실 {loss} 또는 비정상 로짓 {BAD_LOGITS.get('stage1_val', 0)}행 (NaN·inf)")
+                _w = f"검증 손실 {loss} 또는 비정상 로짓 {BAD_LOGITS.get('stage1_val', 0)}행 (NaN·inf)"
+                (_why if _trup(_j, _j - 1) else _rec2).append(_w + f" | 학습 EMA 점 {_j - 1} {_trj.get(_j - 1)} -> 점 {_j} {_trj.get(_j)}")
             if len(_hist) >= 3 and _hist[-1] > _hist[-2] > _hist[-3]:
-                _why.append(f"검증 손실 두 점 연속 오름 {_hist[-3]:.4f} -> {_hist[-2]:.4f} -> {_hist[-1]:.4f}")
+                _w = f"검증 손실 두 점 연속 오름 {_hist[-3]:.4f} -> {_hist[-2]:.4f} -> {_hist[-1]:.4f}"
+                (_why if _trup(_js[-1], _js[-3]) else _rec2).append(_w + f" | 학습 EMA 점 {_js[-3]} {_trj.get(_js[-3])} -> 점 {_js[-1]} {_trj.get(_js[-1])}")
             if _j == 4 and 2 in _byj and loss > _byj[2]:
-                _why.append(f"50% 점 검증 손실 {loss:.4f} > 25% 점 {_byj[2]:.4f}")
-            CHECKS.setdefault("H11_div", {})[str(_j)] = dict(step=step, loss=float(loss), hist=[float(x) for x in _hist], why=_why, ok=not _why)
+                _w = f"50% 점 검증 손실 {loss:.4f} > 25% 점 {_byj[2]:.4f}"
+                (_why if _trup(4, 2) else _rec2).append(_w + f" | 학습 EMA 점 2 {_trj.get(2)} -> 점 4 {_trj.get(4)}")
+            if _rec2:
+                print(f"H11 발산 점검 점 {_j}: 검증 손실 조건은 맞지만 학습 EMA가 내려가 기록만 하고 계속 (H11 2판): {'; '.join(_rec2)}", flush=True)
+            CHECKS.setdefault("H11_div", {})[str(_j)] = dict(step=step, loss=float(loss), hist=[float(x) for x in _hist], why=_why, ok=not _why,
+                                                           record_only=_rec2, train_ema={str(k_): v_ for k_, v_ in sorted(_trj.items())})
             print(f"H11 발산 점검 점 {_j}/{CFG['lora_stage1_eval_points']} ({step}/{n_steps}): 검증 손실 {[round(x, 4) for x in _hist]} -> "
-                  f"{'계속' if not _why else '멈춤: ' + '; '.join(_why)}", flush=True)
+                  f"{'계속' if not _why else '멈춤: ' + '; '.join(_why)} | 학습 EMA 구간 평균 {[(k_, None if v_ is None else round(v_, 4)) for k_, v_ in sorted(_trj.items())]}", flush=True)
             if _why:
                 save_gpu_json()
                 print(f"== H8 CURVE STOP == H11 발산 점 {_j}: {'; '.join(_why)}. 이어 하지 않습니다(H11 design.md 10장). | {elapsed()}", flush=True)
