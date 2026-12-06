@@ -36,7 +36,7 @@ VM이 약 4시간마다 끊기므로 VM 2~3개(A100)를 이어 합니다.
    - **`== H9 FAIL ==`, `== H9 BASE FAIL ==`, `CUDA out of memory`가 나오면 이어 하지 말고 세션을 종료하고 요청자에게 알려 주세요.**
 5. 이어 하기 (`== H9 STOP ==` / `== CHAIN STOP: {… 'TRAIN': 'STOP'}`, 또는 VM이 STOP_AT 전에 사라졌을 때):
    - 세션을 닫기 전에 받아 둔 체크포인트가 마지막 것인지 확인:
-     `$R/.venv/bin/python analysis_v15/H9_8b_2ep_bf16/colab/check_resume.py out/v15/H9 out/v15/H9/H9_<VM_START>.log`
+     `$R/out/v11/H4/smoke/venv/bin/python analysis_v15/H9_8b_2ep_bf16/colab/check_resume.py out/v15/H9 out/v15/H9/H9_<VM_START>.log`
      끝 줄이 `RESUME OK …` 또는 `RESUME NONE …`이면 됩니다. `RESUME WAIT`면 1~2분 뒤 다시(VM이 이미 사라졌으면 그대로 진행, 받아 둔 마지막 체크포인트에서 이어 함).
    - `touch $S/run/STOP_FETCH $S/run/STOP_PING`, 세션 종료, GPU 합 T 갱신. **20 − T < 0.5이면 새 VM을 잡지 말고 요청자에게 알려 주세요.**
    - 새 VM에서 1~3 (같은 bootstrap.sh, `STOP_H=min(3.7, 20 − T − 0.1)`, `H9_GPU_USED_H=T`).
