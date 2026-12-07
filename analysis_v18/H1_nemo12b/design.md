@@ -166,3 +166,11 @@ T1 세션 "실험 v18-H1"(task_ebbec6fb7120, dispatch ctx_dd7891fbe664, 상위 S
 
 - `out/v18/H1/`: `ntl_lora_v18h1_oof.npz`(oof, test, y, fold, ids, test_ids, labels), fold 어댑터 `ntl_lora_v18h1_fold{0..4}_s42.pt`, `ntl_lora_v18h1_stage1.pt`, `ntl_lora_v18h1_stage1_val.jsonl`(곡선 + 학습 EMA), `v18h1_stage1_choice.json`, `probe.json`, `v18h1_gpu.json`, `v18h1_fp16_check.npz`, `V18H1_<VM_START>.log`, `vmlogs/`, `fetch.log`, `eval/`.
 - 삭제(판정 입력 뒤, 승인 없이): smoke `out/v18/H1/smoke/`, VM 작업 폴더 `out/v18/H1/work/`, 이어 하기 체크포인트 `ntl_lora_v18h1_stage1_ckpt.pt`(미결이면 남김). result.md "삭제함" 줄에 경로·크기. 토크나이저 사본 `out/v18/H1/tok_nemo/`(가중치 없음, 9.5MB)는 커널 점검에 다시 쓰므로 남깁니다.
+
+## 11. 결과 전 변경: GPU 합 상한 10h → 14h (S1 msg_38d206a11495, 12-07 19:0x, 곡선 점 0개)
+
+- **무엇**: S1 결정 (b). A100 가뭄 때는 R21 취지대로 이 카드를 L4로 계속 잇고, GPU 합 상한(모든 VM의 VM_START ~ 세션 종료, L4 포함)을 **14시간**으로 올립니다. A100이 나오면 v17-H1이 먼저(대기 1)이고, v17-H1이 A100을 잡고 있는 동안 이 카드는 쉽니다(동시 1세션).
+- **까닭**: L4 실속도 2.894초/스텝(탐침 2.384의 1.21배, VM 1 0 → 577스텝)으로 `== V18H1 BUDGET WARN == GPU 합 예상 28.43h > 10.0h`. 4.2장 셈대로 A100만이면 합 약 9.3h로 10h 안이지만 여유가 작고, L4 VM 하나(2h)마다 A100 약 0.45h 몫이라 L4를 섞으면 10h를 넘습니다. 사용자 "비싼 GPU 놀리지 말 것", R21.
+- **어디를 바꾸나**: 상한을 지키는 것은 S4 절차입니다(`STOP_H = min(3.7 또는 L4 2.0, 14 − T − 0.1)`, `14 − T < 0.5`이면 새 VM 없이 알림 → 미결). README·요청서의 10을 14로 고칩니다.
+  - **실행 사본은 바꾸지 않습니다**(md5 103d2880…, smoke·VM 1과 같은 코드). 코드의 `H9_BUDGET_H = 10.0`은 "H9 시간 예상" 줄과 `== V18H1 BUDGET WARN ==` 표시에만 쓰이고 학습을 멈추지 않습니다. 그래서 이후 VM에서도 WARN 줄이 "예산 10.0h"로 나올 수 있고, 그것은 기록만 합니다(S4는 14h 절차를 따름). `main_budget_h`(NTL_CFG)는 첫 탐침의 시간 점검에만 쓰이고 이미 탐침이 끝나(1e9) 바꿀 것이 없습니다.
+- **판정에 미치는 것**: 8장의 "미결(예산 부족)" 조건만 "GPU 합 14h에 닿아 Stage 1을 못 끝냄"으로 바뀝니다. 판정 입력·문턱·기각 조건은 그대로입니다.

@@ -3,8 +3,8 @@
 v16-H6 colab 도구를 복사해 이름·경로·베이스(Mistral-Nemo-Base-2407)·구조(L27A)를 고친 것입니다. 세션 이름 `ntl-v18h1`, 결과는 `out/v18/H1/`. `out/v15/`·`out/v16/`·`out/v17/`, `data/`에는 쓰지 않습니다. `pgv4-*` 세션은 건드리지 않습니다.
 설계 `analysis_v18/H1_nemo12b/design.md`. 요청자: 실험 v18-H1 (dispatch ctx_dd7891fbe664, 상위 S1 ctx_e33261833b1a).
 
-- **GPU: A100 > L4.** 기본은 A100. R15(A100 3연속 거절 또는 60분)이면 L4 VM 하나(`GPUS="L4"`, `STOP_H=min(2.0, 10 − T − 0.1)`), 끝나면 다시 A100. T4는 bf16 학습이라 안 씀.
-- **GPU 합 10시간 안**(모든 VM의 VM_START ~ 세션 종료, L4 포함).
+- **GPU: A100 > L4.** 기본은 A100. R15(A100 3연속 거절 또는 60분)이면 L4 VM 하나(`GPUS="L4"`, `STOP_H=min(2.0, 14 − T − 0.1)`), 끝나면 다시 A100. T4는 bf16 학습이라 안 씀.
+- **GPU 합 14시간 안**(모든 VM의 VM_START ~ 세션 종료, L4 포함). 12-07 S1 결정(design.md 11장): 10h → 14h, A100 가뭄 때는 L4로 계속(v17-H1이 A100을 잡으면 v17-H1 먼저, 이 카드는 쉼).
 
 ## 하는 일
 
@@ -28,13 +28,13 @@ A100 VM 3개 정도(합 약 7.0~8.0시간, 추정).
    `REPO=$R S=$S VM_START=$VM_START setsid nohup bash analysis_v18/H1_nemo12b/colab/fetcher.sh > $S/fetcher.out 2>&1 &`
    `S=$S SES=ntl-v18h1 setsid nohup bash analysis_v18/H1_nemo12b/colab/pinger.sh > /dev/null 2>&1 &`
 3. 올리고 시작:
-   `REPO=$R S=$S VM_START=$VM_START STOP_H=<A100 min(3.7, 10 − T − 0.1) / L4 min(2.0, 10 − T − 0.1)> H9_GPU_USED_H=<T> bash analysis_v18/H1_nemo12b/colab/bootstrap.sh`
+   `REPO=$R S=$S VM_START=$VM_START STOP_H=<A100 min(3.7, 14 − T − 0.1) / L4 min(2.0, 14 − T − 0.1)> H9_GPU_USED_H=<T> bash analysis_v18/H1_nemo12b/colab/bootstrap.sh`
    (T = 앞 v18-H1 VM들의 GPU 합, 첫 VM은 0.) 정상 출력: `pool: ok ntl_open_pool.parquet 10d1c13b…`, (이어 하기면) `resume …: ok …`, `daemon started`, `started chain VM_START …`.
 4. 지켜볼 줄 (`out/v18/H1/vmlogs/<VM_START>/chain.log`, `out/v18/H1/V18H1_<VM_START>.log`):
    - `베이스: 종료 코드 0 | T0 … safetensors 5개 sha256 …`, `V18H1 설정 … -> True`, `T2 백본 config: … 남긴 층 27 / Linear4bit 0 / LoRA 층 108 / 학습 파라미터 14,090,258 / 누락 키 0 / 남는 키 118 … -> True`
    - `T5b Nemo 토크나이저 … -> True`, `T5 train 2,699행: … 잘린 지문 1개 … -> True` (다르면 `== V18H1 FAIL ==`로 멈춤)
    - 첫 VM: `[probe] P3 …`, `[probe] P2 …`, `[probe] 고른 설정: P3 …`(예상, 최대 약 18.6~19.2GiB). `V18H1 탐침: 21.0GiB 안 후보 없음 …`이 나오면 **이 카드는 A100 전용**(L4로 밀지 않음)이라 요청자에게 한 줄 알려 주세요.
-   - `[stage1] V18H1 lr 갱신 1/28869: …`, `H9 시간 예상 | … | GPU 합 예상 …h (예산 10.0h 안)` — **`== V18H1 BUDGET WARN ==`이면 요청자에게 알림(학습은 계속)**
+   - `[stage1] V18H1 lr 갱신 1/28869: …`, `H9 시간 예상 | … | GPU 합 예상 …h (예산 10.0h …)` — 코드 표시는 10.0h 그대로라 `== V18H1 BUDGET WARN ==`는 이제 기록만(design.md 11장). 상한은 위 14h 절차
    - 곡선 점마다 `V18H1 곡선 점 j/8 … (참고 H11 같은 지점 …) -> 계속`. `V18H1 발산 점검 … 기록만 하고 계속`은 정상.
    - `T4 Stage 1 …`, fold마다 `stage2-fold<k>-s42: fold <k> 단독 BA …`, `합친 OOF BA …`, `T9 fp16 일치 …`
    - 끝: `== V18H1 TRAIN DONE ==`, chain.log `== CHAIN DONE: {'BASE': 'DONE', 'TRAIN': 'DONE'} ==`
@@ -42,7 +42,7 @@ A100 VM 3개 정도(합 약 7.0~8.0시간, 추정).
    - **`== V18H1 DIVERGE STOP ==`·`== V18H1 CURVE STOP ==`(종료 코드 6), `== V18H1 FAIL ==`, `== V18H1 BASE FAIL ==`, `CUDA out of memory`, chain.log `== CHAIN FAIL: … ==`는 이어 하지 말고** 받기 확인(곡선·gpu json·로그) 뒤 세션 종료, 요청자에게 알림. (L4에서 OOM이면 기본값: 다음은 A100만.)
 5. 이어 하기 (`== V18H1 STOP ==` / `== CHAIN STOP: …`, 또는 VM이 STOP_AT 전에 사라졌을 때):
    - `$R/out/v11/H4/smoke/venv/bin/python analysis_v18/H1_nemo12b/colab/check_resume.py out/v18/H1 out/v18/H1/V18H1_<VM_START>.log` → `RESUME OK …`/`RESUME NONE …`(WAIT이면 1~2분 뒤 다시).
-   - `touch $S/run/STOP_FETCH $S/run/STOP_PING`, 세션 종료, GPU 합 T 갱신. **10 − T < 0.5이면 새 VM을 잡지 말고 알림**(미결, 체크포인트 남김).
+   - `touch $S/run/STOP_FETCH $S/run/STOP_PING`, 세션 종료, GPU 합 T 갱신. **14 − T < 0.5이면 새 VM을 잡지 말고 알림**(미결, 체크포인트 남김).
    - 새 VM에서 1~3(A100 우선, 같은 bootstrap.sh).
 6. 산출물 (fetcher가 받음, `out/v18/H1/`): `ntl_lora_v18h1_oof.npz`, `ntl_lora_v18h1_fold<k>_s42.pt`(5개), `ntl_lora_v18h1_stage1.pt`, `ntl_lora_v18h1_stage1_ckpt.pt`(이어 하기용),
    `ntl_lora_v18h1_stage1_val.jsonl`, `v18h1_stage1_choice.json`, `probe.json`, `v18h1_gpu.json`, `v18h1_fp16_check.npz`, `V18H1_<VM_START>.log`, `vmlogs/`, `fetch.log`.
