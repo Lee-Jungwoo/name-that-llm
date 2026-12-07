@@ -190,3 +190,9 @@ E1 두 판(서버 expq, X 판, `run_e1.sh one`, E1 스크립트는 고치지 않
 
 - Kaggle GPU: 커밋 실행 1회 약 1시간. CPU(expq): smoke 약 40분, E1 두 판 각 약 22분, 올리기 약 10분, select·pair 약 15분.
 - 지움(판정 입력 뒤, result.md "삭제함"): `out/v17/H1/kernel_smoke_standin/`, 데이터셋 하드 링크 폴더 `out/v17/H1/v17ds/`. 남김: 커널 출력, 평가 npz, 로그.
+
+### 11.9 smoke 결과 (12-08 05:09)
+
+- expq `v17_h1_smoke_k_standin` 33.3분, 최대 RSS 2.55GB, **PASS 21 / FAIL 0** (`== SMOKE K 끝 ==`), 로그 `kernel/logs/smoke_k_standin.log`. 틀 노트북 `kernel_k_standin/ntl-v17-h1-k.ipynb` md5 ffd19263….
+- P1·W(H11 진짜 어댑터 5개 키·cfg = 커널 14B 판독기; V17H1은 아직 없음) · A1~A6(구간 순서 h9 → h14 → h17, 14B 둘 다 k_fit 5 → k 3 fold 0·1·2, H11 남긴 몫 300.7초 = 따로 계산, V17H1 test = 따로 계산 1e-5, 구성 `r_h9_h14_h17`, 알림 없음) · RP(바꾸기 `r_h9_h17`, H11 몸통 안 올림) · R · T(H11 k 1, V17H1 k 3) · T0 · E · X · Z · F · H · Z0 · B · D1·D2(240행 장치 하나) 모두 통과.
+- 진짜 판은 OOF가 온 뒤 `after_v17h1.sh finish`가 같은 생성기로 만들고 `check_real_k.py`가 틀과 설정 줄·주석만 다른지 봅니다. `out/v17/H1/kernel_smoke_standin/`은 판정 입력 뒤 지웁니다.

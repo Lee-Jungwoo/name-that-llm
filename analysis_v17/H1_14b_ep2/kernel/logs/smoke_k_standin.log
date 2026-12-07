@@ -13,3 +13,1567 @@ PASS P1 작은 14B 판독기 둘 = L27A(남긴 층 27, LoRA 108, 깊이 8개), �
 
 == W 점검 (진짜 가중치 파일) ==
 PASS W H11 진짜 어댑터 5개: 키 이름 = 커널 14B 판독기(작은 40층), 학습 파라미터 14,974,994, cfg(L27A·깊이·echo·full)·라벨·seed 42·fold = 커널이 보는 값 [True, True, True, True, True]
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3612.26it/s]
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3758.51it/s]
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3896.72it/s]
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3994.88it/s]
+W V17H1 진짜 어댑터 아직 없음 (틀 점검): 건너뜀
+가짜 입력 폴더: 31개 파일 (4B·H3m 어댑터 없음) | 5.7분
+
+######## A 전체: 셀 6 ~ 48 | 실행 폴더 run_A | 5.7분
+[smoke] A 전체 셀 6 끝 | 5.7분
+[smoke] A 전체 셀 7 끝 | 5.7분
+[smoke] A 전체 셀 8 끝 | 5.7분
+train (2699, 4), 프롬프트 150개, test (3, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+H41 대리: 입력에 h41_proxy.parquet이 없어 대리 계산을 건너뜁니다.
+[H3S] nf4 사전 점검: GPU가 없어 건너뜀
+[smoke] A 전체 셀 10 끝 | 5.7분
+[smoke] A 전체 셀 12 끝 | 5.7분
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+[smoke] A 전체 셀 14 끝 | 6.2분
+특성 수: 197085 | 0.6분
+문체 피처 27개, alpha=0.2 | 0.6분
+train 가중치  1.0: OOF BA 0.3864 (fold별 [0.361, 0.402, 0.394, 0.378, 0.396]) | 1.0분
+선택한 train 가중치: 1.0 -> n-gram OOF BA: 0.3864
+n-gram 구간까지 프로세스 최대 메모리(RSS): 1.5GB | 1.1분
+[H3S] 구간 끝 ngram: 69초 (1.1분)
+[smoke] A 전체 셀 16 끝 | 6.9분
+[smoke] A 전체 셀 18 끝 | 6.9분
+device=cpu | v17-H1: 4B 추론 뺌 (lora_oof·lora_test = 0 자리 표시, 몫 0) | 1.1분
+[smoke] A 전체 셀 19 끝 | 6.9분
+[smoke] A 전체 셀 21 끝 | 6.9분
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base, 실행=True
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3557.35it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+저장된 DeBERTa 결과를 사용합니다: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input/datasets/blkbeansoymilk/ntl-deberta-v11h4/ntl_deb_v11h4_oof.npz ['/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input/datasets/blkbeansoymilk/ntl-deberta-v11h4/ntl_deb_v11h4_full.pt']
+테스트 로짓: train 전체로 학습한 모델 1개
+DeBERTa OOF BA: 0.5972 (fold 0: 0.6065) | 1.2분
+[H3S] 구간 끝 deberta: 70초 (1.2분)
+[smoke] A 전체 셀 22 끝 | 6.9분
+[smoke] A 전체 셀 24 끝 | 6.9분
+[H3S] 구간 끝 h3s_start: 70초 (1.2분)
+[H3S] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'devices': ['cpu', 'cpu'], 'test_rows': 3, 'commit': True, 'slot': 'lora_mix', 'n_gpu': 0}
+[H3] v17-H1: H3m 추론 뺌 | 8B 몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/tiny_qwen3 | 장치 ['cpu', 'cpu'] | fold 표 [540, 540, 540, 539, 540] | 1.2분
+[H3S] 구간 끝 prep8: 70초 (1.2분)
+[smoke] A 전체 셀 25 끝 | 6.9분
+[H3S] 구간 끝 h9_start: 70초 (1.2분)
+[H3S] H9 OOF ntl_lora_v15h9_oof.npz md5 515b45957115cd4180ed0fc1096b7195 | 단독 OOF BA 0.3923
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3594.40it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.3초
+CPU 점검: 8B 구조 assert 끔
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 4137.27it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.3초
+CPU 점검: 8B 구조 assert 끔
+[H3S] 구간 끝 h9_ready: 73초 (1.2분)
+[H3S] H9 fp16 검증: GPU 0 fold 0 540행 21.1초 (0.0391초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 fp16 검증: GPU 1 fold 1 540행 21.4초 (0.0396초/행) BA 0.0556 (bf16 OOF 0.0556) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 일치 기준 0.98 → 통과 | 끝 예상 0.28시간 (예산 8.0시간) → H9 씀 | 숨은 test H9 추론 예상 {'4000': 0.13016668513969137, '6000': 0.1952500277095371}
+[H3S] GPU 1 (cpu) H9 fold 1: ntl_lora_v15h9_fold1_s42.pt md5 242c00e49b147adda65bacc25d4a2980 읽기 0.1초 | test 3행 0.2초 (0.0809초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 1.6분
+[H3S] GPU 0 (cpu) H9 fold 0: ntl_lora_v15h9_fold0_s42.pt md5 d0381895f89672892e388b6a9f3c86a8 읽기 0.1초 | test 3행 0.2초 (0.0823초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 1.6분
+[H3S] GPU 0 (cpu) H9 fold 2: ntl_lora_v15h9_fold2_s42.pt md5 c7a8d00e5f63ca9e82086c9c244ece66 읽기 0.1초 | test 3행 0.2초 (0.0810초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 1.6분
+[H3S] GPU 1 (cpu) H9 fold 3: ntl_lora_v15h9_fold3_s42.pt md5 eb5de498a56ea29404300bd89f6fc35b 읽기 0.1초 | test 3행 0.2초 (0.0801초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 1.6분
+[H3S] GPU 0 (cpu) H9 fold 4: ntl_lora_v15h9_fold4_s42.pt md5 b719a6eb8a7cd020aa243db5cf4d7fd0 읽기 0.0초 | test 3행 0.2초 (0.0669초/행) | 0으로 바꾼 행 0 | 모델 합 0.2초 | 1.6분
+[H3S] H9 판독기 test = fold 평균: 끝낸 fold [0, 1, 2, 3, 4], 건너뜀 0개 | NaN 0 | 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 1.6분
+[H3S] 구간 끝 h9: 96초 (1.6분)
+[smoke] A 전체 셀 27 끝 | 7.3분
+[H3S] 구간 끝 h14_start: 96초 (1.6분)
+[H7] 14B OOF ntl_lora_v15h11_oof.npz md5 6753d2db06980c417624b03808eff1b9 | 단독 OOF BA 0.3923
+[H7] 14B 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3183.42it/s]
+[H7] 14B 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.1초 | GPU 할당 {}
+CPU 점검: 14B 구조 assert 끔
+[H3S] 구간 끝 h14_ready: 98초 (1.6분)
+[H7] 14B 검증: 단위 0 fold 0 540행 30.1초 (0.0557초/행) BA 0.0500 (bf16 OOF 0.0500) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4196
+[H7] 14B 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 7.63시간, 단위별 들어가는 fold {0: 121676} → fold 수 k = 3 (최소 1) → 14B 씀, fold [0, 1, 2] | 숨은 test 14B fold 5개 예상 {'4000': 0.30967396227911176, '6000': 0.46451094341866767}
+[H7] 단위 0 (cpu) 14B fold 0: ntl_lora_v15h11_fold0_s42.pt md5 80bb52345183f7fd5ea6832ca606d009 읽기 0.1초 | test 3행 0.3초 (0.1004초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.355 | 모델 합 0.4초 | 2.1분
+[H7] 단위 0 (cpu) 14B fold 1: ntl_lora_v15h11_fold1_s42.pt md5 8143538818eba03cddc8918dba38486b 읽기 0.1초 | test 3행 0.3초 (0.0994초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.349 | 모델 합 0.4초 | 2.1분
+[H7] 단위 0 (cpu) 14B fold 2: ntl_lora_v15h11_fold2_s42.pt md5 89fd103dd3642d3c4908e6c59096e126 읽기 0.1초 | test 3행 0.3초 (0.1007초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.2947 | 모델 합 0.4초 | 2.2분
+[H7] 14B 배치: 예측 4번, 배치 37개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[H7] 14B 판독기 test = fold 평균: 끝낸 fold [0, 1, 2], 건너뜀 0개, 뺌 [] | NaN 0 | 구성 r_h9_h14 = H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 2.2분
+[H3S] 구간 끝 h14: 130초 (2.2분)
+[smoke] A 전체 셀 29 끝 | 7.9분
+[H3S] 구간 끝 h17_start: 130초 (2.2분)
+[V17] 14B(V17H1) OOF ntl_lora_v17h1_oof.npz md5 4499b91254d3e306eb64db2252848917 | 단독 OOF BA 0.3942
+[V17] 14B(V17H1) 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 263/299 [00:00<00:00, 2623.55it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 2876.28it/s]
+[V17] 14B(V17H1) 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.0초 | GPU 할당 {}
+CPU 점검: 14B(V17H1) 구조 assert 끔
+[H3S] 구간 끝 h17_ready: 132초 (2.2분)
+[V17] 14B(V17H1) 검증: 단위 0 fold 0 540행 30.1초 (0.0558초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4678
+[V17] 14B(V17H1) 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 7.71시간, 단위별 들어가는 fold {0: 123674} → fold 수 k = 3 (최소 1) → 14B(V17H1) 씀, fold [0, 1, 2] | 숨은 test 14B(V17H1) fold 5개 예상 {'4000': 0.30979730955367224, '6000': 0.46469596433050836}
+[V17] 단위 0 (cpu) 14B(V17H1) fold 0: ntl_lora_v17h1_fold0_s42.pt md5 b75243e5855d2dee05839ebef1eaef38 읽기 0.1초 | test 3행 0.3초 (0.1009초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.4152 | 모델 합 0.4초 | 2.7분
+[V17] 단위 0 (cpu) 14B(V17H1) fold 1: ntl_lora_v17h1_fold1_s42.pt md5 02789bd8639803c58bb1be226f4fa75b 읽기 0.1초 | test 3행 0.3초 (0.1022초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.342 | 모델 합 0.4초 | 2.7분
+[V17] 단위 0 (cpu) 14B(V17H1) fold 2: ntl_lora_v17h1_fold2_s42.pt md5 c430c2f0d3f9cd94370a11e884698ef7 읽기 0.1초 | test 3행 0.3초 (0.1008초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.2885 | 모델 합 0.4초 | 2.7분
+[V17] 14B(V17H1) 배치: 예측 4번, 배치 37개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[V17] 14B(V17H1) 판독기 test = fold 평균: 끝낸 fold [0, 1, 2], 건너뜀 0개, 뺌 [] | NaN 0 | 구성 r_h9_h14_h17 = H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 5.0, 'fg53': 8.0, 'fgfl': 3.0} | 2.7분
+[H3S] 구간 끝 h17: 163초 (2.7분)
+[smoke] A 전체 셀 31 끝 | 8.5분
+n-gram 온도: 0.1
+LoRA 온도: 0.05
+LoRA 자리 = 판독기 앙상블 4B 0.000 / H3m 0.000 / H9 0.400 / H14 0.300 / H17 0.300 (H9 온도 1, H11 온도 1, V17H1 온도 1, 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'})
+DeBERTa 온도: 1
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.4068 (fold 0: 0.4432)
+  deb 단독 OOF BA 0.5972 (fold 0: 0.6065)
+LoRA와 DeBERTa의 1순위가 다른 지문 55.7% | 정확도: LoRA 40.7%, DeBERTa 59.7%, 둘 중 하나라도 맞힘 68.0%
+  OOF BA 0.6328 | lora=0.5, deb=0.3, ng=0.2
+  OOF BA 0.6302 | lora=0.7, deb=0.3, ng=0.0
+  OOF BA 0.6302 | lora=0.6, deb=0.3, ng=0.1
+  OOF BA 0.6298 | lora=0.4, deb=0.4, ng=0.2
+  OOF BA 0.6280 | lora=0.6, deb=0.4, ng=0.0
+  (v6 가중치 lora=0.6, deb=0.0, ng=0.4: OOF BA 0.5364)
+고정한 가중치: ng=0.2, lora=0.6, deb=0.2
+최종 검증 BA (OOF, n=2699): 0.6254 | fold 0만 (v3과 비교용): 0.6248
+[smoke] A 전체 셀 33 끝 | 8.5분
+게이트 입력 분기: n-gram, LoRA, DeBERTa
+[gpt] 회사 안 정확도 블렌드 0.688, 특화 분류기 0.685 | alpha 0.75 사용, alpha별 OOF BA {0: 0.6254, 0.25: 0.6294, 0.5: 0.6272, 0.75: 0.6272, 1.0: 0.6257}
+[gemini] 회사 안 정확도 블렌드 0.678, 특화 분류기 0.665 | alpha 0.25 사용, alpha별 OOF BA {0: 0.6272, 0.25: 0.6283, 0.5: 0.6268, 0.75: 0.625, 1.0: 0.6242}
+[claude] 회사 안 정확도 블렌드 0.789, 특화 분류기 0.757 | alpha 0.5 사용, alpha별 OOF BA {0: 0.6283, 0.25: 0.6257, 0.5: 0.6276, 0.75: 0.6242, 1.0: 0.622}
+[glm] 회사 안 정확도 블렌드 0.570, 특화 분류기 0.560 | alpha 1.0 사용, alpha별 OOF BA {0: 0.6276, 0.25: 0.6272, 0.5: 0.6268, 0.75: 0.6253, 1.0: 0.6257}
+OOF BA: 블렌드 0.6254 -> 게이트 0.6257 | OOF에서 바뀐 지문 311개, 테스트에서 바뀐 지문 1개 / 3개
+[smoke] A 전체 셀 35 끝 | 8.5분
+[smoke] A 전체 셀 37 끝 | 8.5분
+[H3S] 구간 끝 gate: 165초 (2.7분)
+[B3K] X 슬롯 test: 묶음 3개 | A {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | X {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | 순서쌍 0개 | 묶음 계산 0초 | 2.8분
+[B3K] 대리 행 X 슬롯: 하지 않음 (채점 재실행이거나 대리 계산이 꺼짐)
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3850.22it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[B3K] 교차 인코더 seed 42 / test: 순서쌍 0개 0.0초 | 2.8분
+[B3K] 교차 인코더 seed 142 / test: 순서쌍 0개 0.0초 | 2.8분
+[B3K] 교차 인코더 seed 242 / test: 순서쌍 0개 0.0초 | 2.8분
+[B3K] X 슬롯 test 적용: X 0개 / 3행 ({'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0}), 짝 상대 최대 0개, 1순위가 바뀐 지문 0개 | T {'gem': 1.5, 'glm': 5.0, 'fg53': 8.0, 'fgfl': 3.0}, β 0.5 | 교차 인코더 2초 | 2.8분
+[H3S] 구간 끝 xslot: 167초 (2.8분)
+[smoke] A 전체 셀 38 끝 | 8.5분
+오답 중 같은 연구소 모델로 틀린 비율: 59.9%
+[smoke] A 전체 셀 40 끝 | 8.5분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] A 전체 셀 42 끝 | 8.5분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.6257 | 클래스별 예측 수 최소 99 / 최대 187
+  rho=0.35: BA 0.6250 | 클래스별 예측 수 최소 99 / 최대 181  <- 사용
+  rho=0.7 : BA 0.6253 | 클래스별 예측 수 최소 100 / 최대 180
+  rho=1.0 : BA 0.6261 | 클래스별 예측 수 최소 100 / 최대 178
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] A 전체 셀 44 끝 | 8.5분
+model
+gemini-3.8-flash    1
+gpt-5.6-terra       1
+gemini-3.7-flash    1
+submission.parquet 저장 완료: (3, 2) | 총 2.8분
+[smoke] A 전체 셀 46 끝 | 8.5분
+[H3S] 구간 끝 submission: 167초 (2.8분)
+[H3S] 공개 test 3행: 1순위 ['gemini-3.8-flash', 'gpt-5.6-terra', 'gemini-3.7-flash'] | 블렌드 가중치 {'ng': 0.2, 'lora': 0.6, 'deb': 0.2} | 온도 {'ng': 0.1, 'lora': 0.05, 'deb': 1.0, 'b8': nan}
+[H3S] OOF 점검: blend 0.625352 (기대 0.667571) / gate 0.625712 (기대 0.668688) / sk_nox 0.624969 (기대 0.668688) / gate_x 0.632374 (기대 0.676836) / sk 0.633855 (기대 0.676838) | 차이 최대 0.044462 (어긋남, 허용 0.0005) | X 전체 OOF T {'gem': 1.0, 'glm': 1.0, 'fg53': 5.0, 'fgfl': 8.0} = 설정 False
+[H3S] 구간 끝 end: 210초 (3.5분)
+[H3S] 시간(분, 구간 끝 이름): ngram 1.1 + deberta 0.0 + h3s_start 0.0 + prep8 0.0 + h9_start 0.0 + h9_ready 0.0 + h9 0.4 + h14_start 0.0 + h14_ready 0.0 + h14 0.5 + h17_start 0.0 + h17_ready 0.0 + h17 0.5 + gate 0.0 + xslot 0.0 + submission 0.0 + end 0.7 = 3.5
+[H3S] H3m fold 모델 0개 끝냄 / 0개 건너뜀 | 어댑터 읽기 평균 nan초 | 알림 0개 []
+[H3S] H9: 씀 True | 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.039050005541907414), '1': (1.0, 0.03958720675221196)} | fold [0, 1, 2, 3, 4] 건너뜀 0 | 숨은 test H9 추론 예상 {'4000': 0.13016668513969137, '6000': 0.1952500277095371} | GPU 최대 할당 None
+[H7] 14B: 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.05574131321024012, 0, 0, 0.4196149408817291)} | fold 수 규칙 {'avail_h': 7.6308834351356385, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.08352147679306841, 's_per_row': {'0': 0.05574131321024012}, 'fit': {'0': 121676}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0, 1, 2] 건너뜀 0 뺌 [] | 숨은 test 14B fold 5개 예상 {'4000': 0.30967396227911176, '6000': 0.46451094341866767} | GPU 최대 할당 None
+[H7] H11 숨은 test fold 3개(R22) 예상 {'4000': 0.18585316754417652, '6000': 0.27875535622791014}
+[V17] 14B(V17H1): 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.055763515719661004, 0, 0, 0.4678323268890381)} | fold 수 규칙 {'avail_h': 7.705089974006017, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.0, 's_per_row': {'0': 0.055763515719661004}, 'fit': {'0': 123674}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0, 1, 2] 건너뜀 0 뺌 [] | 숨은 test fold 3개(R22) 예상 {'4000': 0.18592588089866402, '6000': 0.27886507376476566} | GPU 최대 할당 None
+[V17] 숨은 test 판독기 추론 합 예상(H9 fold 5 + 쓴 14B 판독기 fold 3씩, 검증 행 속도): {'4000': 0.5, '6000': 0.75} 시간 (n-gram·DeBERTa·X 약 0.8시간, 14B 몸통 읽기·검증은 따로) | 이 실행 경과 3.5분
+== H3S DONE ==
+[smoke] A 전체 셀 47 끝 | 9.2분
+[smoke] A 전체 셀 48 끝 | 9.2분
+
+== A 점검 ==
+PASS A1 모든 셀이 순서대로 끝남, 끝 표시, 실패 표시 없음 None
+PASS A2 구간 표시 순서 (준비 → H9 → H11 → V17H1 → 게이트) ['ngram', 'deberta', 'h3s_start', 'prep8', 'h9_start', 'h9_ready', 'h9', 'h14_start', 'h14_ready', 'h14', 'h17_start', 'h17_ready', 'h17', 'gate', 'xslot', 'submission', 'end']
+PASS A3 4B·H3m 몸통·어댑터를 읽지 않음, lora_oof·lora_test = 0 자리 표시, 몸통 올림 = H9 둘·H11 하나·V17H1 하나 ['0_h14_cpu', '0_h17_cpu', '0_h9_cpu', '1_h9_cpu']
+PASS A4 R22: H11·V17H1 둘 다 검증 일치 1.0·비정상 0 → 들어가는 fold 5개지만 k = 3 (fold 0·1·2), H11 k 규칙에 V17H1 몫 > 0, V17H1 k 규칙의 뒤 몫 0 H11 {'avail_h': 7.6308834351356385, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.08352147679306841, 's_per_row': {'0': 0.05574131321024012}, 'fit': {'0': 121676}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | V17H1 {'avail_h': 7.705089974006017, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.0, 's_per_row': {'0': 0.055763515719661004}, 'fit': {'0': 123674}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152}
+PASS A5 V17H1 fold별 test 로짓 = 따로 계산한 값(1e-5), H11 남긴 몫 = 300초 + 3 x (test 행 x H11 검증 초/행 + 읽기), 숨은 test fold 3개 예상 기록 남긴 몫 300.7초 (따로 300.7초)
+PASS A6 구성 r_h9_h14_h17: 가중·X T·OOF 기대값이 CFG에, LoRA 자리 = lsm(w · H9 + w · H11 + w · V17H1), 제출 파일 (3, 2), 알림 없음, 요약 줄 가중 {'w': {'4B': 0.0, 'H3m': 0.0, 'H9': 0.4, 'H14': 0.3, 'H17': 0.3}, 'T_4B': 0.05, 'T_H3M': None, 'T_H9': 1.0, 'T_H14': 1.0, 'T_H17': 1.0} | OOF 점검 False (가짜 V17H1 OOF라 기대값과 다를 수 있음) | 알림 []
+
+== 경우 점검 ==
+
+######## RP 바꾸기 h14_run False (준비·H9): 셀 25 ~ 27 | 실행 폴더 run_RP | 9.2분
+[H3S] 구간 끝 h3s_start: 210초 (3.5분)
+[H3S] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'devices': ['cpu', 'cpu'], 'test_rows': 3, 'commit': True, 'slot': 'lora_mix', 'n_gpu': 0}
+[H3] v17-H1: H3m 추론 뺌 | 8B 몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/tiny_qwen3 | 장치 ['cpu', 'cpu'] | fold 표 [540, 540, 540, 539, 540] | 3.5분
+[H3S] 구간 끝 prep8: 210초 (3.5분)
+[smoke] RP 바꾸기 h14_run False (준비·H9) 셀 25 끝 | 9.2분
+[H3S] 구간 끝 h9_start: 210초 (3.5분)
+[H3S] H9 OOF ntl_lora_v15h9_oof.npz md5 515b45957115cd4180ed0fc1096b7195 | 단독 OOF BA 0.3923
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3538.85it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.2초
+CPU 점검: 8B 구조 assert 끔
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3366.97it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.2초
+CPU 점검: 8B 구조 assert 끔
+[H3S] 구간 끝 h9_ready: 212초 (3.5분)
+[H3S] H9 fp16 검증: GPU 0 fold 0 540행 21.0초 (0.0389초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 fp16 검증: GPU 1 fold 1 540행 21.5초 (0.0399초/행) BA 0.0556 (bf16 OOF 0.0556) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 일치 기준 0.98 → 통과 | 끝 예상 0.32시간 (예산 8.0시간) → H9 씀 | 숨은 test H9 추론 예상 {'4000': 0.12965785279686068, '6000': 0.19448677919529103}
+[H3S] GPU 0 (cpu) H9 fold 0: ntl_lora_v15h9_fold0_s42.pt md5 d0381895f89672892e388b6a9f3c86a8 읽기 0.1초 | test 3행 0.2초 (0.0726초/행) | 0으로 바꾼 행 0 | 모델 합 0.3초 | 3.9분
+[H3S] GPU 1 (cpu) H9 fold 1: ntl_lora_v15h9_fold1_s42.pt md5 242c00e49b147adda65bacc25d4a2980 읽기 0.1초 | test 3행 0.2초 (0.0796초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 3.9분
+[H3S] GPU 1 (cpu) H9 fold 3: ntl_lora_v15h9_fold3_s42.pt md5 eb5de498a56ea29404300bd89f6fc35b 읽기 0.1초 | test 3행 0.2초 (0.0828초/행) | 0으로 바꾼 행 0 | 모델 합 0.3초 | 3.9분
+[H3S] GPU 0 (cpu) H9 fold 2: ntl_lora_v15h9_fold2_s42.pt md5 c7a8d00e5f63ca9e82086c9c244ece66 읽기 0.1초 | test 3행 0.3초 (0.0967초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 3.9분
+[H3S] GPU 0 (cpu) H9 fold 4: ntl_lora_v15h9_fold4_s42.pt md5 b719a6eb8a7cd020aa243db5cf4d7fd0 읽기 0.0초 | test 3행 0.2초 (0.0707초/행) | 0으로 바꾼 행 0 | 모델 합 0.3초 | 3.9분
+[H3S] H9 판독기 test = fold 평균: 끝낸 fold [0, 1, 2, 3, 4], 건너뜀 0개 | NaN 0 | 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 3.9분
+[H3S] 구간 끝 h9: 235초 (3.9분)
+[smoke] RP 바꾸기 h14_run False (준비·H9) 셀 27 끝 | 9.7분
+
+######## RP 바꾸기 h14_run False (H11 ~ 끝): 셀 29 ~ 48 | 실행 폴더 run_RP | 9.7분
+[H3S] 구간 끝 h14_start: 235초 (3.9분)
+[H7] H7 14B 쓰지 못함 → 14B 없이 그때 구성: AssertionError: 설정 h14_run False (v17-H1 design.md 11장: 바꾸기 = 이 판독기 가중 0) — 몸통을 올리지 않음
+[H7] 14B 안 씀: 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) 그대로 | 3.9분
+[H3S] 구간 끝 h14: 236초 (3.9분)
+[smoke] RP 바꾸기 h14_run False (H11 ~ 끝) 셀 29 끝 | 9.7분
+[H3S] 구간 끝 h17_start: 236초 (3.9분)
+[V17] 14B(V17H1) OOF ntl_lora_v17h1_oof.npz md5 4499b91254d3e306eb64db2252848917 | 단독 OOF BA 0.3942
+[V17] 14B(V17H1) 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3718.08it/s]
+[V17] 14B(V17H1) 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.1초 | GPU 할당 {}
+CPU 점검: 14B(V17H1) 구조 assert 끔
+[H3S] 구간 끝 h17_ready: 238초 (4.0분)
+[V17] 14B(V17H1) 검증: 단위 0 fold 0 540행 29.9초 (0.0554초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4678
+[V17] 14B(V17H1) 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 7.68시간, 단위별 들어가는 fold {0: 123573} → fold 수 k = 3 (최소 1) → 14B(V17H1) 씀, fold [0, 1, 2] | 숨은 test 14B(V17H1) fold 5개 예상 {'4000': 0.30770691579261433, '6000': 0.4615603736889215}
+[V17] 단위 0 (cpu) 14B(V17H1) fold 0: ntl_lora_v17h1_fold0_s42.pt md5 b75243e5855d2dee05839ebef1eaef38 읽기 0.1초 | test 3행 0.3초 (0.1024초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.4152 | 모델 합 0.4초 | 4.5분
+[V17] 단위 0 (cpu) 14B(V17H1) fold 1: ntl_lora_v17h1_fold1_s42.pt md5 02789bd8639803c58bb1be226f4fa75b 읽기 0.1초 | test 3행 0.3초 (0.1017초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.342 | 모델 합 0.4초 | 4.5분
+[V17] 단위 0 (cpu) 14B(V17H1) fold 2: ntl_lora_v17h1_fold2_s42.pt md5 c430c2f0d3f9cd94370a11e884698ef7 읽기 0.1초 | test 3행 0.3초 (0.1045초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.2885 | 모델 합 0.4초 | 4.5분
+[V17] 14B(V17H1) 배치: 예측 4번, 배치 37개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[V17] 14B(V17H1) 판독기 test = fold 평균: 끝낸 fold [0, 1, 2], 건너뜀 0개, 뺌 [] | NaN 0 | 구성 r_h9_h17 = H9 fold 5개 평균 0.571 / V17H1(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 1.5, 'fg53': 8.0, 'fgfl': 5.0} | 4.5분
+[H3S] 구간 끝 h17: 269초 (4.5분)
+[smoke] RP 바꾸기 h14_run False (H11 ~ 끝) 셀 31 끝 | 10.2분
+n-gram 온도: 0.1
+LoRA 온도: 0.05
+LoRA 자리 = 판독기 앙상블 4B 0.000 / H3m 0.000 / H9 0.571 / H14 0.000 / H17 0.429 (H9 온도 1, H11 온도 None, V17H1 온도 1, 구성 {'mode': 'none', 'cfg': 'r_h9_h17', 'desc': 'H9 fold 5개 평균 0.571 / V17H1(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'})
+DeBERTa 온도: 1
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.4049 (fold 0: 0.4340)
+  deb 단독 OOF BA 0.5972 (fold 0: 0.6065)
+LoRA와 DeBERTa의 1순위가 다른 지문 56.0% | 정확도: LoRA 40.5%, DeBERTa 59.7%, 둘 중 하나라도 맞힘 68.0%
+  OOF BA 0.6313 | lora=0.7, deb=0.2, ng=0.1
+  OOF BA 0.6294 | lora=0.5, deb=0.3, ng=0.2
+  OOF BA 0.6287 | lora=0.7, deb=0.3, ng=0.0
+  OOF BA 0.6283 | lora=0.6, deb=0.3, ng=0.1
+  OOF BA 0.6280 | lora=0.4, deb=0.4, ng=0.2
+  (v6 가중치 lora=0.6, deb=0.0, ng=0.4: OOF BA 0.5364)
+고정한 가중치: ng=0.2, lora=0.6, deb=0.2
+최종 검증 BA (OOF, n=2699): 0.6261 | fold 0만 (v3과 비교용): 0.6324
+[smoke] RP 바꾸기 h14_run False (H11 ~ 끝) 셀 33 끝 | 10.2분
+게이트 입력 분기: n-gram, LoRA, DeBERTa
+[gpt] 회사 안 정확도 블렌드 0.700, 특화 분류기 0.680 | alpha 0.75 사용, alpha별 OOF BA {0: 0.6261, 0.25: 0.6272, 0.5: 0.6253, 0.75: 0.625, 1.0: 0.6224}
+[gemini] 회사 안 정확도 블렌드 0.683, 특화 분류기 0.670 | alpha 0.25 사용, alpha별 OOF BA {0: 0.625, 0.25: 0.6265, 0.5: 0.6235, 0.75: 0.6213, 1.0: 0.622}
+[claude] 회사 안 정확도 블렌드 0.784, 특화 분류기 0.760 | alpha 0.5 사용, alpha별 OOF BA {0: 0.6265, 0.25: 0.6261, 0.5: 0.6276, 0.75: 0.6246, 1.0: 0.6238}
+[glm] 회사 안 정확도 블렌드 0.563, 특화 분류기 0.553 | alpha 1.0 사용, alpha별 OOF BA {0: 0.6276, 0.25: 0.6279, 0.5: 0.6287, 0.75: 0.6276, 1.0: 0.6272}
+OOF BA: 블렌드 0.6261 -> 게이트 0.6272 | OOF에서 바뀐 지문 320개, 테스트에서 바뀐 지문 1개 / 3개
+[smoke] RP 바꾸기 h14_run False (H11 ~ 끝) 셀 35 끝 | 10.3분
+[smoke] RP 바꾸기 h14_run False (H11 ~ 끝) 셀 37 끝 | 10.3분
+[H3S] 구간 끝 gate: 271초 (4.5분)
+[B3K] X 슬롯 test: 묶음 3개 | A {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | X {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | 순서쌍 0개 | 묶음 계산 0초 | 4.5분
+[B3K] 대리 행 X 슬롯: 하지 않음 (채점 재실행이거나 대리 계산이 꺼짐)
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3289.58it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[B3K] 교차 인코더 seed 42 / test: 순서쌍 0개 0.0초 | 4.5분
+[B3K] 교차 인코더 seed 142 / test: 순서쌍 0개 0.0초 | 4.5분
+[B3K] 교차 인코더 seed 242 / test: 순서쌍 0개 0.0초 | 4.5분
+[B3K] X 슬롯 test 적용: X 0개 / 3행 ({'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0}), 짝 상대 최대 0개, 1순위가 바뀐 지문 0개 | T {'gem': 1.5, 'glm': 1.5, 'fg53': 8.0, 'fgfl': 5.0}, β 0.5 | 교차 인코더 2초 | 4.5분
+[H3S] 구간 끝 xslot: 273초 (4.5분)
+[smoke] RP 바꾸기 h14_run False (H11 ~ 끝) 셀 38 끝 | 10.3분
+오답 중 같은 연구소 모델로 틀린 비율: 60.0%
+[smoke] RP 바꾸기 h14_run False (H11 ~ 끝) 셀 40 끝 | 10.3분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] RP 바꾸기 h14_run False (H11 ~ 끝) 셀 42 끝 | 10.3분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.6272 | 클래스별 예측 수 최소 96 / 최대 189
+  rho=0.35: BA 0.6253 | 클래스별 예측 수 최소 96 / 최대 183  <- 사용
+  rho=0.7 : BA 0.6250 | 클래스별 예측 수 최소 98 / 최대 175
+  rho=1.0 : BA 0.6253 | 클래스별 예측 수 최소 98 / 최대 174
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] RP 바꾸기 h14_run False (H11 ~ 끝) 셀 44 끝 | 10.3분
+model
+gemini-3.8-flash    1
+gpt-5.6-terra       1
+gemini-3.7-flash    1
+submission.parquet 저장 완료: (3, 2) | 총 4.5분
+[smoke] RP 바꾸기 h14_run False (H11 ~ 끝) 셀 46 끝 | 10.3분
+[H3S] 구간 끝 submission: 273초 (4.5분)
+[H3S] 공개 test 3행: 1순위 ['gemini-3.8-flash', 'gpt-5.6-terra', 'gemini-3.7-flash'] | 블렌드 가중치 {'ng': 0.2, 'lora': 0.6, 'deb': 0.2} | 온도 {'ng': 0.1, 'lora': 0.05, 'deb': 1.0, 'b8': nan}
+[H3S] OOF 점검: blend 0.626085 (기대 0.657937) / gate 0.627194 (기대 0.661278) / sk_nox 0.625337 (기대 0.659794) / gate_x 0.633492 (기대 0.670169) / sk 0.634969 (기대 0.669796) | 차이 최대 0.036677 (어긋남, 허용 0.0005) | X 전체 OOF T {'gem': 1.5, 'glm': 1.0, 'fg53': 3.0, 'fgfl': 8.0} = 설정 False
+[H3S] 구간 끝 end: 315초 (5.3분)
+[H3S] 시간(분, 구간 끝 이름): ngram 1.1 + deberta 0.0 + h3s_start 2.3 + prep8 0.0 + h9_start 0.0 + h9_ready 0.0 + h9 0.4 + h14_start 0.0 + h14 0.0 + h17_start 0.0 + h17_ready 0.0 + h17 0.5 + gate 0.0 + xslot 0.0 + submission 0.0 + end 0.7 = 5.3
+[H3S] H3m fold 모델 0개 끝냄 / 0개 건너뜀 | 어댑터 읽기 평균 nan초 | 알림 1개 ['H7 14B 쓰지 못함 → 14B 없이 그때 구성: AssertionError: 설정 h14_run False (v17-H1 design.md 11장: 바꾸기 = 이 판독기 가중 0) — 몸통을 올리지 않음']
+[H3S] H9: 씀 True | 구성 {'mode': 'none', 'cfg': 'r_h9_h17', 'desc': 'H9 fold 5개 평균 0.571 / V17H1(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.038897355839058206), '1': (1.0, 0.039884472334826435)} | fold [0, 1, 2, 3, 4] 건너뜀 0 | 숨은 test H9 추론 예상 {'4000': 0.12965785279686068, '6000': 0.19448677919529103} | GPU 최대 할당 None
+[H7] 14B: 씀 False | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h17', 'desc': 'H9 fold 5개 평균 0.571 / V17H1(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {} | fold 수 규칙 None | 끝낸 fold None 건너뜀 0 뺌 [] | 숨은 test 14B fold 5개 예상 None | GPU 최대 할당 None
+[V17] 14B(V17H1): 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h17', 'desc': 'H9 fold 5개 평균 0.571 / V17H1(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.05538724484267058, 0, 0, 0.4678323268890381)} | fold 수 규칙 {'avail_h': 7.675652869145075, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.0, 's_per_row': {'0': 0.05538724484267058}, 'fit': {'0': 123573}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0, 1, 2] 건너뜀 0 뺌 [] | 숨은 test fold 3개(R22) 예상 {'4000': 0.1846720235288879, '6000': 0.27698409826667225} | GPU 최대 할당 None
+[V17] 숨은 test 판독기 추론 합 예상(H9 fold 5 + 쓴 14B 판독기 fold 3씩, 검증 행 속도): {'4000': 0.31, '6000': 0.47} 시간 (n-gram·DeBERTa·X 약 0.8시간, 14B 몸통 읽기·검증은 따로) | 이 실행 경과 5.3분
+== H3S DONE ==
+[smoke] RP 바꾸기 h14_run False (H11 ~ 끝) 셀 47 끝 | 11.0분
+[smoke] RP 바꾸기 h14_run False (H11 ~ 끝) 셀 48 끝 | 11.0분
+PASS RP 바꾸기(h14_run False): H11 몸통·어댑터를 올리지 않고 V17H1 fold 3개로 구성 r_h9_h17, H11 남긴 몫 계산 없음, 알림은 'h14_run False' 하나 ['H7 14B 쓰지 못함 → 14B 없이 그때 구성: AssertionError: 설정 h14_run False (v17-H1 design.md 11장: 바꾸기 = 이 판독기 가중 0) — 몸통을 올리지 않음']
+
+######## R V17H1 일치 미달 (준비·H9): 셀 25 ~ 27 | 실행 폴더 run_R | 11.0분
+[H3S] 구간 끝 h3s_start: 315초 (5.3분)
+[H3S] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'devices': ['cpu', 'cpu'], 'test_rows': 3, 'commit': True, 'slot': 'lora_mix', 'n_gpu': 0}
+[H3] v17-H1: H3m 추론 뺌 | 8B 몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/tiny_qwen3 | 장치 ['cpu', 'cpu'] | fold 표 [540, 540, 540, 539, 540] | 5.3분
+[H3S] 구간 끝 prep8: 315초 (5.3분)
+[smoke] R V17H1 일치 미달 (준비·H9) 셀 25 끝 | 11.0분
+[H3S] 구간 끝 h9_start: 315초 (5.3분)
+[H3S] H9 OOF ntl_lora_v15h9_oof.npz md5 515b45957115cd4180ed0fc1096b7195 | 단독 OOF BA 0.3923
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3096.25it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.2초
+CPU 점검: 8B 구조 assert 끔
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3398.73it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.2초
+CPU 점검: 8B 구조 assert 끔
+[H3S] 구간 끝 h9_ready: 318초 (5.3분)
+[H3S] H9 fp16 검증: GPU 0 fold 0 540행 21.2초 (0.0392초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 fp16 검증: GPU 1 fold 1 540행 21.9초 (0.0405초/행) BA 0.0556 (bf16 OOF 0.0556) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 일치 기준 0.98 → 통과 | 끝 예상 0.34시간 (예산 8.0시간) → H9 씀 | 숨은 test H9 추론 예상 {'4000': 0.13066624564889037, '6000': 0.19599936847333557}
+[H3S] GPU 1 (cpu) H9 fold 1: ntl_lora_v15h9_fold1_s42.pt md5 242c00e49b147adda65bacc25d4a2980 읽기 0.1초 | test 3행 0.2초 (0.0829초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 5.7분
+[H3S] GPU 0 (cpu) H9 fold 0: ntl_lora_v15h9_fold0_s42.pt md5 d0381895f89672892e388b6a9f3c86a8 읽기 0.1초 | test 3행 0.2초 (0.0819초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 5.7분
+[H3S] GPU 0 (cpu) H9 fold 2: ntl_lora_v15h9_fold2_s42.pt md5 c7a8d00e5f63ca9e82086c9c244ece66 읽기 0.1초 | test 3행 0.2초 (0.0820초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 5.7분
+[H3S] GPU 1 (cpu) H9 fold 3: ntl_lora_v15h9_fold3_s42.pt md5 eb5de498a56ea29404300bd89f6fc35b 읽기 0.1초 | test 3행 0.2초 (0.0832초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 5.7분
+[H3S] GPU 0 (cpu) H9 fold 4: ntl_lora_v15h9_fold4_s42.pt md5 b719a6eb8a7cd020aa243db5cf4d7fd0 읽기 0.0초 | test 3행 0.2초 (0.0667초/행) | 0으로 바꾼 행 0 | 모델 합 0.2초 | 5.7분
+[H3S] H9 판독기 test = fold 평균: 끝낸 fold [0, 1, 2, 3, 4], 건너뜀 0개 | NaN 0 | 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 5.7분
+[H3S] 구간 끝 h9: 341초 (5.7분)
+[smoke] R V17H1 일치 미달 (준비·H9) 셀 27 끝 | 11.4분
+
+######## R V17H1 일치 미달 (H11 ~ 끝): 셀 29 ~ 48 | 실행 폴더 run_R | 11.4분
+[H3S] 구간 끝 h14_start: 341초 (5.7분)
+[H7] 14B OOF ntl_lora_v15h11_oof.npz md5 6753d2db06980c417624b03808eff1b9 | 단독 OOF BA 0.3923
+[H7] 14B 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3380.56it/s]
+[H7] 14B 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.0초 | GPU 할당 {}
+CPU 점검: 14B 구조 assert 끔
+[H3S] 구간 끝 h14_ready: 343초 (5.7분)
+[H7] 14B 검증: 단위 0 fold 0 540행 30.0초 (0.0555초/행) BA 0.0500 (bf16 OOF 0.0500) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4196
+[H7] 14B 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 7.56시간, 단위별 들어가는 fold {0: 121277} → fold 수 k = 3 (최소 1) → 14B 씀, fold [0, 1, 2] | 숨은 test 14B fold 5개 예상 {'4000': 0.30817542792347724, '6000': 0.46226314188521583}
+[H7] 단위 0 (cpu) 14B fold 0: ntl_lora_v15h11_fold0_s42.pt md5 80bb52345183f7fd5ea6832ca606d009 읽기 0.1초 | test 3행 0.3초 (0.1007초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.355 | 모델 합 0.4초 | 6.2분
+[H7] 단위 0 (cpu) 14B fold 1: ntl_lora_v15h11_fold1_s42.pt md5 8143538818eba03cddc8918dba38486b 읽기 0.1초 | test 3행 0.3초 (0.1004초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.349 | 모델 합 0.4초 | 6.2분
+[H7] 단위 0 (cpu) 14B fold 2: ntl_lora_v15h11_fold2_s42.pt md5 89fd103dd3642d3c4908e6c59096e126 읽기 0.1초 | test 3행 0.3초 (0.1006초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.2947 | 모델 합 0.4초 | 6.2분
+[H7] 14B 배치: 예측 4번, 배치 37개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[H7] 14B 판독기 test = fold 평균: 끝낸 fold [0, 1, 2], 건너뜀 0개, 뺌 [] | NaN 0 | 구성 r_h9_h14 = H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 6.2분
+[H3S] 구간 끝 h14: 375초 (6.2분)
+[smoke] R V17H1 일치 미달 (H11 ~ 끝) 셀 29 끝 | 12.0분
+[H3S] 구간 끝 h17_start: 375초 (6.2분)
+[V17] 14B(V17H1) OOF ntl_lora_v17h1_oof.npz md5 4499b91254d3e306eb64db2252848917 | 단독 OOF BA 0.3942
+[V17] 14B(V17H1) 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3033.76it/s]
+[V17] 14B(V17H1) 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.2초 | GPU 할당 {}
+CPU 점검: 14B(V17H1) 구조 assert 끔
+[H3S] 구간 끝 h17_ready: 377초 (6.3분)
+[V17] 14B(V17H1) 검증: 단위 0 fold 0 540행 30.4초 (0.0564초/행) BA 0.0611 (bf16 OOF 0.0537) | 1순위 일치 0.0000 (다른 행 540), 로짓 최대 차이 0.3673, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4678
+[V17] 14B(V17H1) 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 못 미침 | 남은 시간 7.64시간, 단위별 들어가는 fold {0: 117549} → fold 수 k = 3 (최소 1) → 14B(V17H1) 안 씀 | 숨은 test 14B(V17H1) fold 5개 예상 {'4000': 0.31323737323038864, '6000': 0.46985605984558293}
+[V17] 14B(V17H1) 배치: 예측 1번, 배치 34개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[V17] 14B(V17H1) 안 씀: 구성 r_h9_h14 = H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add) 그대로 | 6.8분
+[H3S] 구간 끝 h17: 408초 (6.8분)
+[smoke] R V17H1 일치 미달 (H11 ~ 끝) 셀 31 끝 | 12.5분
+n-gram 온도: 0.1
+LoRA 온도: 0.05
+LoRA 자리 = 판독기 앙상블 4B 0.000 / H3m 0.000 / H9 0.571 / H14 0.429 / H17 0.000 (H9 온도 1, H11 온도 1, V17H1 온도 None, 구성 {'mode': 'none', 'cfg': 'r_h9_h14', 'desc': 'H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'})
+DeBERTa 온도: 1
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.4042 (fold 0: 0.4358)
+  deb 단독 OOF BA 0.5972 (fold 0: 0.6065)
+LoRA와 DeBERTa의 1순위가 다른 지문 55.5% | 정확도: LoRA 40.4%, DeBERTa 59.7%, 둘 중 하나라도 맞힘 67.7%
+  OOF BA 0.6346 | lora=0.7, deb=0.2, ng=0.1
+  OOF BA 0.6294 | lora=0.6, deb=0.3, ng=0.1
+  OOF BA 0.6291 | lora=0.5, deb=0.3, ng=0.2
+  OOF BA 0.6280 | lora=0.5, deb=0.4, ng=0.1
+  OOF BA 0.6280 | lora=0.4, deb=0.4, ng=0.2
+  (v6 가중치 lora=0.6, deb=0.0, ng=0.4: OOF BA 0.5364)
+고정한 가중치: ng=0.2, lora=0.6, deb=0.2
+최종 검증 BA (OOF, n=2699): 0.6250 | fold 0만 (v3과 비교용): 0.6268
+[smoke] R V17H1 일치 미달 (H11 ~ 끝) 셀 33 끝 | 12.5분
+게이트 입력 분기: n-gram, LoRA, DeBERTa
+[gpt] 회사 안 정확도 블렌드 0.696, 특화 분류기 0.680 | alpha 0.75 사용, alpha별 OOF BA {0: 0.625, 0.25: 0.6261, 0.5: 0.6257, 0.75: 0.6253, 1.0: 0.622}
+[gemini] 회사 안 정확도 블렌드 0.673, 특화 분류기 0.667 | alpha 0.25 사용, alpha별 OOF BA {0: 0.6253, 0.25: 0.6276, 0.5: 0.6261, 0.75: 0.6239, 1.0: 0.6239}
+[claude] 회사 안 정확도 블렌드 0.786, 특화 분류기 0.758 | alpha 0.5 사용, alpha별 OOF BA {0: 0.6276, 0.25: 0.6265, 0.5: 0.6276, 0.75: 0.6246, 1.0: 0.6242}
+[glm] 회사 안 정확도 블렌드 0.567, 특화 분류기 0.557 | alpha 1.0 사용, alpha별 OOF BA {0: 0.6276, 0.25: 0.6279, 0.5: 0.6261, 0.75: 0.625, 1.0: 0.6253}
+OOF BA: 블렌드 0.6250 -> 게이트 0.6253 | OOF에서 바뀐 지문 333개, 테스트에서 바뀐 지문 2개 / 3개
+[smoke] R V17H1 일치 미달 (H11 ~ 끝) 셀 35 끝 | 12.6분
+[smoke] R V17H1 일치 미달 (H11 ~ 끝) 셀 37 끝 | 12.6분
+[H3S] 구간 끝 gate: 410초 (6.8분)
+[B3K] X 슬롯 test: 묶음 3개 | A {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | X {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | 순서쌍 0개 | 묶음 계산 0초 | 6.8분
+[B3K] 대리 행 X 슬롯: 하지 않음 (채점 재실행이거나 대리 계산이 꺼짐)
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3606.29it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[B3K] 교차 인코더 seed 42 / test: 순서쌍 0개 0.0초 | 6.8분
+[B3K] 교차 인코더 seed 142 / test: 순서쌍 0개 0.0초 | 6.8분
+[B3K] 교차 인코더 seed 242 / test: 순서쌍 0개 0.0초 | 6.8분
+[B3K] X 슬롯 test 적용: X 0개 / 3행 ({'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0}), 짝 상대 최대 0개, 1순위가 바뀐 지문 0개 | T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0}, β 0.5 | 교차 인코더 2초 | 6.9분
+[H3S] 구간 끝 xslot: 411초 (6.9분)
+[smoke] R V17H1 일치 미달 (H11 ~ 끝) 셀 38 끝 | 12.6분
+오답 중 같은 연구소 모델로 틀린 비율: 60.0%
+[smoke] R V17H1 일치 미달 (H11 ~ 끝) 셀 40 끝 | 12.6분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] R V17H1 일치 미달 (H11 ~ 끝) 셀 42 끝 | 12.6분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.6253 | 클래스별 예측 수 최소 97 / 최대 186
+  rho=0.35: BA 0.6231 | 클래스별 예측 수 최소 97 / 최대 178  <- 사용
+  rho=0.7 : BA 0.6242 | 클래스별 예측 수 최소 97 / 최대 176
+  rho=1.0 : BA 0.6227 | 클래스별 예측 수 최소 98 / 최대 176
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] R V17H1 일치 미달 (H11 ~ 끝) 셀 44 끝 | 12.6분
+model
+gemini-3.8-flash    1
+gpt-5.6-terra       1
+gemini-3.7-flash    1
+submission.parquet 저장 완료: (3, 2) | 총 6.9분
+[smoke] R V17H1 일치 미달 (H11 ~ 끝) 셀 46 끝 | 12.6분
+[H3S] 구간 끝 submission: 412초 (6.9분)
+[H3S] 공개 test 3행: 1순위 ['gemini-3.8-flash', 'gpt-5.6-terra', 'gemini-3.7-flash'] | 블렌드 가중치 {'ng': 0.2, 'lora': 0.6, 'deb': 0.2} | 온도 {'ng': 0.1, 'lora': 0.05, 'deb': 1.0, 'b8': nan}
+[H3S] OOF 점검: blend 0.624976 (기대 0.668693) / gate 0.625342 (기대 0.666848) / sk_nox 0.623115 (기대 0.665727) / gate_x 0.631638 (기대 0.673512) / sk 0.630895 (기대 0.674248) | 차이 최대 0.043717 (어긋남, 허용 0.0005) | X 전체 OOF T {'gem': 1.5, 'glm': 1.0, 'fg53': 3.0, 'fgfl': 8.0} = 설정 False
+[H3S] 구간 끝 end: 455초 (7.6분)
+[H3S] 시간(분, 구간 끝 이름): ngram 1.1 + deberta 0.0 + h3s_start 4.1 + prep8 0.0 + h9_start 0.0 + h9_ready 0.0 + h9 0.4 + h14_start 0.0 + h14_ready 0.0 + h14 0.5 + h17_start 0.0 + h17_ready 0.0 + h17 0.5 + gate 0.0 + xslot 0.0 + submission 0.0 + end 0.7 = 7.6
+[H3S] H3m fold 모델 0개 끝냄 / 0개 건너뜀 | 어댑터 읽기 평균 nan초 | 알림 0개 []
+[H3S] H9: 씀 True | 구성 {'mode': 'none', 'cfg': 'r_h9_h14', 'desc': 'H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.03919987369466711), '1': (1.0, 0.04053988854090373)} | fold [0, 1, 2, 3, 4] 건너뜀 0 | 숨은 test H9 추론 예상 {'4000': 0.13066624564889037, '6000': 0.19599936847333557} | GPU 최대 할당 None
+[H7] 14B: 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14', 'desc': 'H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.055471577026225904, 0, 0, 0.4196149408817291)} | fold 수 규칙 {'avail_h': 7.562803031940151, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.08352041184350296, 's_per_row': {'0': 0.055471577026225904}, 'fit': {'0': 121277}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0, 1, 2] 건너뜀 0 뺌 [] | 숨은 test 14B fold 5개 예상 {'4000': 0.30817542792347724, '6000': 0.46226314188521583} | GPU 최대 할당 None
+[H7] H11 숨은 test fold 3개(R22) 예상 {'4000': 0.1849536563216904, '6000': 0.2774062846987336}
+[V17] 14B(V17H1): 씀 False | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14', 'desc': 'H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (0.0, 0.05638272718146995, 0, 0, 0.4678323268890381)} | fold 수 규칙 {'avail_h': 7.636828396254115, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.0, 's_per_row': {'0': 0.05638272718146995}, 'fit': {'0': 117549}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold None 건너뜀 0 뺌 [] | 숨은 test fold 3개(R22) 예상 {'4000': 0.18799636753252993, '6000': 0.2819675795016465} | GPU 최대 할당 None
+[V17] 숨은 test 판독기 추론 합 예상(H9 fold 5 + 쓴 14B 판독기 fold 3씩, 검증 행 속도): {'4000': 0.32, '6000': 0.47} 시간 (n-gram·DeBERTa·X 약 0.8시간, 14B 몸통 읽기·검증은 따로) | 이 실행 경과 7.6분
+== H3S DONE ==
+[smoke] R V17H1 일치 미달 (H11 ~ 끝) 셀 47 끝 | 13.3분
+[smoke] R V17H1 일치 미달 (H11 ~ 끝) 셀 48 끝 | 13.3분
+PASS R V17H1 검증 일치가 기준 미만이면 V17H1 test 추론 없이 구성 r_h9_h14, H11은 fold 3개 그대로 {'mode': 'none', 'cfg': 'r_h9_h14', 'desc': 'H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'}
+
+######## T H11이 V17H1 몫을 남김 (준비·H9): 셀 25 ~ 27 | 실행 폴더 run_T | 13.3분
+[H3S] 구간 끝 h3s_start: 455초 (7.6분)
+[H3S] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'devices': ['cpu', 'cpu'], 'test_rows': 3, 'commit': True, 'slot': 'lora_mix', 'n_gpu': 0}
+[H3] v17-H1: H3m 추론 뺌 | 8B 몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/tiny_qwen3 | 장치 ['cpu', 'cpu'] | fold 표 [540, 540, 540, 539, 540] | 7.6분
+[H3S] 구간 끝 prep8: 455초 (7.6분)
+[smoke] T H11이 V17H1 몫을 남김 (준비·H9) 셀 25 끝 | 13.3분
+[H3S] 구간 끝 h9_start: 455초 (7.6분)
+[H3S] H9 OOF ntl_lora_v15h9_oof.npz md5 515b45957115cd4180ed0fc1096b7195 | 단독 OOF BA 0.3923
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3328.51it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.2초
+CPU 점검: 8B 구조 assert 끔
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 2193.58it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.2초, 합 1.3초
+CPU 점검: 8B 구조 assert 끔
+[H3S] 구간 끝 h9_ready: 458초 (7.6분)
+[H3S] H9 fp16 검증: GPU 0 fold 0 540행 20.9초 (0.0388초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 fp16 검증: GPU 1 fold 1 540행 21.6초 (0.0401초/행) BA 0.0556 (bf16 OOF 0.0556) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 일치 기준 0.98 → 통과 | 끝 예상 0.38시간 (예산 8.0시간) → H9 씀 | 숨은 test H9 추론 예상 {'4000': 0.12924366379961555, '6000': 0.19386549569942332}
+[H3S] GPU 0 (cpu) H9 fold 0: ntl_lora_v15h9_fold0_s42.pt md5 d0381895f89672892e388b6a9f3c86a8 읽기 0.1초 | test 3행 0.2초 (0.0813초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 8.0분
+[H3S] GPU 1 (cpu) H9 fold 1: ntl_lora_v15h9_fold1_s42.pt md5 242c00e49b147adda65bacc25d4a2980 읽기 0.1초 | test 3행 0.2초 (0.0803초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 8.0분
+[H3S] GPU 1 (cpu) H9 fold 3: ntl_lora_v15h9_fold3_s42.pt md5 eb5de498a56ea29404300bd89f6fc35b 읽기 0.1초 | test 3행 0.2초 (0.0794초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 8.0분
+[H3S] GPU 0 (cpu) H9 fold 2: ntl_lora_v15h9_fold2_s42.pt md5 c7a8d00e5f63ca9e82086c9c244ece66 읽기 0.1초 | test 3행 0.2초 (0.0814초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 8.0분
+[H3S] GPU 0 (cpu) H9 fold 4: ntl_lora_v15h9_fold4_s42.pt md5 b719a6eb8a7cd020aa243db5cf4d7fd0 읽기 0.0초 | test 3행 0.2초 (0.0691초/행) | 0으로 바꾼 행 0 | 모델 합 0.2초 | 8.0분
+[H3S] H9 판독기 test = fold 평균: 끝낸 fold [0, 1, 2, 3, 4], 건너뜀 0개 | NaN 0 | 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 8.0분
+[H3S] 구간 끝 h9: 481초 (8.0분)
+[smoke] T H11이 V17H1 몫을 남김 (준비·H9) 셀 27 끝 | 13.8분
+
+######## T H11이 V17H1 몫을 남김 (H11 ~ 끝): 셀 29 ~ 48 | 실행 폴더 run_T | 13.8분
+[H3S] 구간 끝 h14_start: 481초 (8.0분)
+[H7] 14B OOF ntl_lora_v15h11_oof.npz md5 6753d2db06980c417624b03808eff1b9 | 단독 OOF BA 0.3923
+[H7] 14B 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3474.24it/s]
+[H7] 14B 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.0초 | GPU 할당 {}
+CPU 점검: 14B 구조 assert 끔
+[H3S] 구간 끝 h14_ready: 483초 (8.0분)
+[H7] 14B 검증: 단위 0 fold 0 540행 540030.0초 (1000.0555초/행) BA 0.0500 (bf16 OOF 0.0500) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4196
+[H7] 14B 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 1.29시간, 단위별 들어가는 fold {0: 1} → fold 수 k = 1 (최소 1) → 14B 씀, fold [0] | 숨은 test 14B fold 5개 예상 {'4000': 5555.863857548914, '6000': 8333.79578632337}
+[H7] 단위 0 (cpu) 14B fold 0: ntl_lora_v15h11_fold0_s42.pt md5 80bb52345183f7fd5ea6832ca606d009 읽기 0.1초 | test 3행 0.3초 (0.1093초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.355 | 모델 합 0.4초 | 8.6분
+[H7] 14B 배치: 예측 2번, 배치 35개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[H7] 14B 판독기 test = fold 평균: 끝낸 fold [0], 건너뜀 0개, 뺌 [] | NaN 0 | 구성 r_h9_h14 = H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 8.6분
+[H3S] 구간 끝 h14: 514초 (8.6분)
+[smoke] T H11이 V17H1 몫을 남김 (H11 ~ 끝) 셀 29 끝 | 14.3분
+[H3S] 구간 끝 h17_start: 514초 (8.6분)
+[V17] 14B(V17H1) OOF ntl_lora_v17h1_oof.npz md5 4499b91254d3e306eb64db2252848917 | 단독 OOF BA 0.3942
+[V17] 14B(V17H1) 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3025.16it/s]
+[V17] 14B(V17H1) 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.2초 | GPU 할당 {}
+CPU 점검: 14B(V17H1) 구조 assert 끔
+[H3S] 구간 끝 h17_ready: 516초 (8.6분)
+[V17] 14B(V17H1) 검증: 단위 0 fold 0 540행 30.3초 (0.0561초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4678
+[V17] 14B(V17H1) 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 3.87시간, 단위별 들어가는 fold {0: 61107} → fold 수 k = 3 (최소 1) → 14B(V17H1) 씀, fold [0, 1, 2] | 숨은 test 14B(V17H1) fold 5개 예상 {'4000': 0.31191095893765675, '6000': 0.46786643840648506}
+[V17] 단위 0 (cpu) 14B(V17H1) fold 0: ntl_lora_v17h1_fold0_s42.pt md5 b75243e5855d2dee05839ebef1eaef38 읽기 0.1초 | test 3행 0.3초 (0.1008초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.4152 | 모델 합 0.4초 | 9.1분
+[V17] 단위 0 (cpu) 14B(V17H1) fold 1: ntl_lora_v17h1_fold1_s42.pt md5 02789bd8639803c58bb1be226f4fa75b 읽기 0.1초 | test 3행 0.3초 (0.1013초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.342 | 모델 합 0.4초 | 9.1분
+[V17] 단위 0 (cpu) 14B(V17H1) fold 2: ntl_lora_v17h1_fold2_s42.pt md5 c430c2f0d3f9cd94370a11e884698ef7 읽기 0.1초 | test 3행 0.3초 (0.1016초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.2885 | 모델 합 0.4초 | 9.1분
+[V17] 14B(V17H1) 배치: 예측 4번, 배치 37개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[V17] 14B(V17H1) 판독기 test = fold 평균: 끝낸 fold [0, 1, 2], 건너뜀 0개, 뺌 [] | NaN 0 | 구성 r_h9_h14_h17 = H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 5.0, 'fg53': 8.0, 'fgfl': 3.0} | 9.1분
+[H3S] 구간 끝 h17: 548초 (9.1분)
+[smoke] T H11이 V17H1 몫을 남김 (H11 ~ 끝) 셀 31 끝 | 14.9분
+n-gram 온도: 0.1
+LoRA 온도: 0.05
+LoRA 자리 = 판독기 앙상블 4B 0.000 / H3m 0.000 / H9 0.400 / H14 0.300 / H17 0.300 (H9 온도 1, H11 온도 1, V17H1 온도 1, 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'})
+DeBERTa 온도: 1
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.4068 (fold 0: 0.4432)
+  deb 단독 OOF BA 0.5972 (fold 0: 0.6065)
+LoRA와 DeBERTa의 1순위가 다른 지문 55.7% | 정확도: LoRA 40.7%, DeBERTa 59.7%, 둘 중 하나라도 맞힘 68.0%
+  OOF BA 0.6328 | lora=0.5, deb=0.3, ng=0.2
+  OOF BA 0.6302 | lora=0.7, deb=0.3, ng=0.0
+  OOF BA 0.6302 | lora=0.6, deb=0.3, ng=0.1
+  OOF BA 0.6298 | lora=0.4, deb=0.4, ng=0.2
+  OOF BA 0.6280 | lora=0.6, deb=0.4, ng=0.0
+  (v6 가중치 lora=0.6, deb=0.0, ng=0.4: OOF BA 0.5364)
+고정한 가중치: ng=0.2, lora=0.6, deb=0.2
+최종 검증 BA (OOF, n=2699): 0.6254 | fold 0만 (v3과 비교용): 0.6248
+[smoke] T H11이 V17H1 몫을 남김 (H11 ~ 끝) 셀 33 끝 | 14.9분
+게이트 입력 분기: n-gram, LoRA, DeBERTa
+[gpt] 회사 안 정확도 블렌드 0.688, 특화 분류기 0.685 | alpha 0.75 사용, alpha별 OOF BA {0: 0.6254, 0.25: 0.6294, 0.5: 0.6272, 0.75: 0.6272, 1.0: 0.6257}
+[gemini] 회사 안 정확도 블렌드 0.678, 특화 분류기 0.665 | alpha 0.25 사용, alpha별 OOF BA {0: 0.6272, 0.25: 0.6283, 0.5: 0.6268, 0.75: 0.625, 1.0: 0.6242}
+[claude] 회사 안 정확도 블렌드 0.789, 특화 분류기 0.757 | alpha 0.5 사용, alpha별 OOF BA {0: 0.6283, 0.25: 0.6257, 0.5: 0.6276, 0.75: 0.6242, 1.0: 0.622}
+[glm] 회사 안 정확도 블렌드 0.570, 특화 분류기 0.560 | alpha 1.0 사용, alpha별 OOF BA {0: 0.6276, 0.25: 0.6272, 0.5: 0.6268, 0.75: 0.6253, 1.0: 0.6257}
+OOF BA: 블렌드 0.6254 -> 게이트 0.6257 | OOF에서 바뀐 지문 311개, 테스트에서 바뀐 지문 2개 / 3개
+[smoke] T H11이 V17H1 몫을 남김 (H11 ~ 끝) 셀 35 끝 | 14.9분
+[smoke] T H11이 V17H1 몫을 남김 (H11 ~ 끝) 셀 37 끝 | 14.9분
+[H3S] 구간 끝 gate: 550초 (9.2분)
+[B3K] X 슬롯 test: 묶음 3개 | A {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | X {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | 순서쌍 0개 | 묶음 계산 0초 | 9.2분
+[B3K] 대리 행 X 슬롯: 하지 않음 (채점 재실행이거나 대리 계산이 꺼짐)
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3277.41it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[B3K] 교차 인코더 seed 42 / test: 순서쌍 0개 0.0초 | 9.2분
+[B3K] 교차 인코더 seed 142 / test: 순서쌍 0개 0.0초 | 9.2분
+[B3K] 교차 인코더 seed 242 / test: 순서쌍 0개 0.0초 | 9.2분
+[B3K] X 슬롯 test 적용: X 0개 / 3행 ({'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0}), 짝 상대 최대 0개, 1순위가 바뀐 지문 0개 | T {'gem': 1.5, 'glm': 5.0, 'fg53': 8.0, 'fgfl': 3.0}, β 0.5 | 교차 인코더 2초 | 9.2분
+[H3S] 구간 끝 xslot: 552초 (9.2분)
+[smoke] T H11이 V17H1 몫을 남김 (H11 ~ 끝) 셀 38 끝 | 14.9분
+오답 중 같은 연구소 모델로 틀린 비율: 59.9%
+[smoke] T H11이 V17H1 몫을 남김 (H11 ~ 끝) 셀 40 끝 | 14.9분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] T H11이 V17H1 몫을 남김 (H11 ~ 끝) 셀 42 끝 | 14.9분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.6257 | 클래스별 예측 수 최소 99 / 최대 187
+  rho=0.35: BA 0.6250 | 클래스별 예측 수 최소 99 / 최대 181  <- 사용
+  rho=0.7 : BA 0.6253 | 클래스별 예측 수 최소 100 / 최대 180
+  rho=1.0 : BA 0.6261 | 클래스별 예측 수 최소 100 / 최대 178
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] T H11이 V17H1 몫을 남김 (H11 ~ 끝) 셀 44 끝 | 14.9분
+model
+gemini-3.8-flash    1
+gpt-5.6-terra       1
+gemini-3.7-flash    1
+submission.parquet 저장 완료: (3, 2) | 총 9.2분
+[smoke] T H11이 V17H1 몫을 남김 (H11 ~ 끝) 셀 46 끝 | 14.9분
+[H3S] 구간 끝 submission: 552초 (9.2분)
+[H3S] 공개 test 3행: 1순위 ['gemini-3.8-flash', 'gpt-5.6-terra', 'gemini-3.7-flash'] | 블렌드 가중치 {'ng': 0.2, 'lora': 0.6, 'deb': 0.2} | 온도 {'ng': 0.1, 'lora': 0.05, 'deb': 1.0, 'b8': nan}
+[H3S] OOF 점검: blend 0.625352 (기대 0.667571) / gate 0.625712 (기대 0.668688) / sk_nox 0.624969 (기대 0.668688) / gate_x 0.632374 (기대 0.676836) / sk 0.633855 (기대 0.676838) | 차이 최대 0.044462 (어긋남, 허용 0.0005) | X 전체 OOF T {'gem': 1.0, 'glm': 1.0, 'fg53': 5.0, 'fgfl': 8.0} = 설정 False
+[H3S] 구간 끝 end: 594초 (9.9분)
+[H3S] 시간(분, 구간 끝 이름): ngram 1.1 + deberta 0.0 + h3s_start 6.4 + prep8 0.0 + h9_start 0.0 + h9_ready 0.0 + h9 0.4 + h14_start 0.0 + h14_ready 0.0 + h14 0.5 + h17_start 0.0 + h17_ready 0.0 + h17 0.5 + gate 0.0 + xslot 0.0 + submission 0.0 + end 0.7 = 9.9
+[H3S] H3m fold 모델 0개 끝냄 / 0개 건너뜀 | 어댑터 읽기 평균 nan초 | 알림 0개 []
+[H3S] H9: 씀 True | 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.038773099139884665), '1': (1.0, 0.040083937733261674)} | fold [0, 1, 2, 3, 4] 건너뜀 0 | 숨은 test H9 추론 예상 {'4000': 0.12924366379961555, '6000': 0.19386549569942332} | GPU 최대 할당 None
+[H7] 14B: 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 1000.0554943588045, 0, 0, 0.4196149408817291)} | fold 수 규칙 {'avail_h': 1.290879006723563, 'k_fit': 1, 'r22_cap': 3, 'reserve_next_h': 2.5835194638636376, 's_per_row': {'0': 1000.0554943588045}, 'fit': {'0': 1}, 'k': 1, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0] 건너뜀 0 뺌 [] | 숨은 test 14B fold 5개 예상 {'4000': 5555.863857548914, '6000': 8333.79578632337} | GPU 최대 할당 None
+[H7] H11 숨은 test fold 3개(R22) 예상 {'4000': 3333.518361923981, '6000': 5000.277519188656}
+[V17] 14B(V17H1): 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.05614397260877821, 0, 0, 0.4678323268890381)} | fold 수 규칙 {'avail_h': 3.8651296586460537, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.0, 's_per_row': {'0': 0.05614397260877821}, 'fit': {'0': 61107}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0, 1, 2] 건너뜀 0 뺌 [] | 숨은 test fold 3개(R22) 예상 {'4000': 0.18719596913567293, '6000': 0.28076925681696996} | GPU 최대 할당 None
+[V17] 숨은 test 판독기 추론 합 예상(H9 fold 5 + 쓴 14B 판독기 fold 3씩, 검증 행 속도): {'4000': 3333.83, '6000': 5000.75} 시간 (n-gram·DeBERTa·X 약 0.8시간, 14B 몸통 읽기·검증은 따로) | 이 실행 경과 9.9분
+== H3S DONE ==
+[smoke] T H11이 V17H1 몫을 남김 (H11 ~ 끝) 셀 47 끝 | 15.6분
+[smoke] T H11이 V17H1 몫을 남김 (H11 ~ 끝) 셀 48 끝 | 15.6분
+PASS T H11 남은 시간에서 V17H1 fold 3개 몫(H11 검증 속도로 잰 값)을 빼면 fold 1개만 들어감 → H11 fold 0만, V17H1은 자기 속도로 fold 3개, 구성 r_h9_h14_h17 H11 k 규칙 {'avail_h': 1.290879006723563, 'k_fit': 1, 'r22_cap': 3, 'reserve_next_h': 2.5835194638636376, 's_per_row': {'0': 1000.0554943588045}, 'fit': {'0': 1}, 'k': 1, 'min_folds': 1, 'h2_s_per_row': 0.3152} | V17H1 k 3
+
+######## T0 시간 없음 (준비·H9): 셀 25 ~ 27 | 실행 폴더 run_T0 | 15.6분
+[H3S] 구간 끝 h3s_start: 594초 (9.9분)
+[H3S] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'devices': ['cpu', 'cpu'], 'test_rows': 3, 'commit': True, 'slot': 'lora_mix', 'n_gpu': 0}
+[H3] v17-H1: H3m 추론 뺌 | 8B 몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/tiny_qwen3 | 장치 ['cpu', 'cpu'] | fold 표 [540, 540, 540, 539, 540] | 9.9분
+[H3S] 구간 끝 prep8: 594초 (9.9분)
+[smoke] T0 시간 없음 (준비·H9) 셀 25 끝 | 15.6분
+[H3S] 구간 끝 h9_start: 594초 (9.9분)
+[H3S] H9 OOF ntl_lora_v15h9_oof.npz md5 515b45957115cd4180ed0fc1096b7195 | 단독 OOF BA 0.3923
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3030.03it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.2초
+CPU 점검: 8B 구조 assert 끔
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3197.94it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.2초
+CPU 점검: 8B 구조 assert 끔
+[H3S] 구간 끝 h9_ready: 596초 (9.9분)
+[H3S] H9 fp16 검증: GPU 0 fold 0 540행 20.6초 (0.0381초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 fp16 검증: GPU 1 fold 1 540행 21.7초 (0.0402초/행) BA 0.0556 (bf16 OOF 0.0556) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 일치 기준 0.98 → 통과 | 끝 예상 0.42시간 (예산 8.0시간) → H9 씀 | 숨은 test H9 추론 예상 {'4000': 0.1268631013823144, '6000': 0.19029465207347163}
+[H3S] GPU 0 (cpu) H9 fold 0: ntl_lora_v15h9_fold0_s42.pt md5 d0381895f89672892e388b6a9f3c86a8 읽기 0.1초 | test 3행 0.2초 (0.0768초/행) | 0으로 바꾼 행 0 | 모델 합 0.3초 | 10.3분
+[H3S] GPU 1 (cpu) H9 fold 1: ntl_lora_v15h9_fold1_s42.pt md5 242c00e49b147adda65bacc25d4a2980 읽기 0.1초 | test 3행 0.2초 (0.0820초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 10.3분
+[H3S] GPU 0 (cpu) H9 fold 2: ntl_lora_v15h9_fold2_s42.pt md5 c7a8d00e5f63ca9e82086c9c244ece66 읽기 0.1초 | test 3행 0.3초 (0.0844초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 10.3분
+[H3S] GPU 1 (cpu) H9 fold 3: ntl_lora_v15h9_fold3_s42.pt md5 eb5de498a56ea29404300bd89f6fc35b 읽기 0.1초 | test 3행 0.2초 (0.0819초/행) | 0으로 바꾼 행 0 | 모델 합 0.3초 | 10.3분
+[H3S] GPU 0 (cpu) H9 fold 4: ntl_lora_v15h9_fold4_s42.pt md5 b719a6eb8a7cd020aa243db5cf4d7fd0 읽기 0.0초 | test 3행 0.2초 (0.0657초/행) | 0으로 바꾼 행 0 | 모델 합 0.2초 | 10.3분
+[H3S] H9 판독기 test = fold 평균: 끝낸 fold [0, 1, 2, 3, 4], 건너뜀 0개 | NaN 0 | 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 10.3분
+[H3S] 구간 끝 h9: 620초 (10.3분)
+[smoke] T0 시간 없음 (준비·H9) 셀 27 끝 | 16.1분
+
+######## T0 시간 없음 (H11 ~ 끝): 셀 29 ~ 48 | 실행 폴더 run_T0 | 16.1분
+[H3S] 구간 끝 h14_start: 620초 (10.3분)
+[H7] 14B OOF ntl_lora_v15h11_oof.npz md5 6753d2db06980c417624b03808eff1b9 | 단독 OOF BA 0.3923
+[H7] 14B 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3434.43it/s]
+[H7] 14B 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.1초 | GPU 할당 {}
+CPU 점검: 14B 구조 assert 끔
+[H3S] 구간 끝 h14_ready: 622초 (10.4분)
+[H7] 14B 검증: 단위 0 fold 0 540행 30.3초 (0.0562초/행) BA 0.0500 (bf16 OOF 0.0500) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4196
+[H7] 14B 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 -0.35시간, 단위별 들어가는 fold {0: 0} → fold 수 k = 0 (최소 1) → 14B 안 씀 | 숨은 test 14B fold 5개 예상 {'4000': 0.31204150292117894, '6000': 0.46806225438176846}
+[H7] 14B 배치: 예측 1번, 배치 34개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[H7] 14B 안 씀: 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) 그대로 | 10.9분
+[H3S] 구간 끝 h14: 652초 (10.9분)
+[smoke] T0 시간 없음 (H11 ~ 끝) 셀 29 끝 | 16.6분
+[H3S] 구간 끝 h17_start: 652초 (10.9분)
+[V17] 14B(V17H1) OOF ntl_lora_v17h1_oof.npz md5 4499b91254d3e306eb64db2252848917 | 단독 OOF BA 0.3942
+[V17] 14B(V17H1) 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3262.22it/s]
+[V17] 14B(V17H1) 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.2초 | GPU 할당 {}
+CPU 점검: 14B(V17H1) 구조 assert 끔
+[H3S] 구간 끝 h17_ready: 655초 (10.9분)
+[V17] 14B(V17H1) 검증: 단위 0 fold 0 540행 29.8초 (0.0552초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4678
+[V17] 14B(V17H1) 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 -0.28시간, 단위별 들어가는 fold {0: 0} → fold 수 k = 0 (최소 1) → 14B(V17H1) 안 씀 | 숨은 test 14B(V17H1) fold 5개 예상 {'4000': 0.30664637255570526, '6000': 0.4599695588335579}
+[V17] 14B(V17H1) 배치: 예측 1번, 배치 34개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[V17] 14B(V17H1) 안 씀: 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) 그대로 | 11.4분
+[H3S] 구간 끝 h17: 685초 (11.4분)
+[smoke] T0 시간 없음 (H11 ~ 끝) 셀 31 끝 | 17.2분
+n-gram 온도: 0.1
+LoRA 온도: 0.05
+LoRA 자리 = 판독기 앙상블 4B 0.000 / H3m 0.000 / H9 1.000 / H14 0.000 / H17 0.000 (H9 온도 1, H11 온도 None, V17H1 온도 None, 구성 {'mode': 'none', 'cfg': 'r_h9', 'desc': 'H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add)'})
+DeBERTa 온도: 1
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.3923 (fold 0: 0.4117)
+  deb 단독 OOF BA 0.5972 (fold 0: 0.6065)
+LoRA와 DeBERTa의 1순위가 다른 지문 57.2% | 정확도: LoRA 39.2%, DeBERTa 59.7%, 둘 중 하나라도 맞힘 67.9%
+  OOF BA 0.6243 | lora=0.4, deb=0.4, ng=0.2
+  OOF BA 0.6228 | lora=0.5, deb=0.3, ng=0.2
+  OOF BA 0.6224 | lora=0.6, deb=0.3, ng=0.1
+  OOF BA 0.6220 | lora=0.5, deb=0.4, ng=0.1
+  OOF BA 0.6217 | lora=0.4, deb=0.5, ng=0.1
+  (v6 가중치 lora=0.6, deb=0.0, ng=0.4: OOF BA 0.5246)
+고정한 가중치: ng=0.2, lora=0.6, deb=0.2
+최종 검증 BA (OOF, n=2699): 0.6183 | fold 0만 (v3과 비교용): 0.6269
+[smoke] T0 시간 없음 (H11 ~ 끝) 셀 33 끝 | 17.2분
+게이트 입력 분기: n-gram, LoRA, DeBERTa
+[gpt] 회사 안 정확도 블렌드 0.691, 특화 분류기 0.677 | alpha 0.75 사용, alpha별 OOF BA {0: 0.6183, 0.25: 0.619, 0.5: 0.6168, 0.75: 0.6146, 1.0: 0.6142}
+[gemini] 회사 안 정확도 블렌드 0.670, 특화 분류기 0.665 | alpha 0.25 사용, alpha별 OOF BA {0: 0.6146, 0.25: 0.6161, 0.5: 0.615, 0.75: 0.6142, 1.0: 0.6135}
+[claude] 회사 안 정확도 블렌드 0.766, 특화 분류기 0.766 | alpha 0.5 사용, alpha별 OOF BA {0: 0.6161, 0.25: 0.6194, 0.5: 0.6213, 0.75: 0.6205, 1.0: 0.619}
+[glm] 회사 안 정확도 블렌드 0.550, 특화 분류기 0.560 | alpha 1.0 사용, alpha별 OOF BA {0: 0.6213, 0.25: 0.6209, 0.5: 0.6216, 0.75: 0.6198, 1.0: 0.6198}
+OOF BA: 블렌드 0.6183 -> 게이트 0.6198 | OOF에서 바뀐 지문 346개, 테스트에서 바뀐 지문 2개 / 3개
+[smoke] T0 시간 없음 (H11 ~ 끝) 셀 35 끝 | 17.2분
+[smoke] T0 시간 없음 (H11 ~ 끝) 셀 37 끝 | 17.2분
+[H3S] 구간 끝 gate: 687초 (11.4분)
+[B3K] X 슬롯 test: 묶음 3개 | A {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | X {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | 순서쌍 0개 | 묶음 계산 0초 | 11.4분
+[B3K] 대리 행 X 슬롯: 하지 않음 (채점 재실행이거나 대리 계산이 꺼짐)
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3740.96it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[B3K] 교차 인코더 seed 42 / test: 순서쌍 0개 0.0초 | 11.5분
+[B3K] 교차 인코더 seed 142 / test: 순서쌍 0개 0.0초 | 11.5분
+[B3K] 교차 인코더 seed 242 / test: 순서쌍 0개 0.0초 | 11.5분
+[B3K] X 슬롯 test 적용: X 0개 / 3행 ({'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0}), 짝 상대 최대 0개, 1순위가 바뀐 지문 0개 | T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0}, β 0.5 | 교차 인코더 2초 | 11.5분
+[H3S] 구간 끝 xslot: 689초 (11.5분)
+[smoke] T0 시간 없음 (H11 ~ 끝) 셀 38 끝 | 17.2분
+오답 중 같은 연구소 모델로 틀린 비율: 60.6%
+[smoke] T0 시간 없음 (H11 ~ 끝) 셀 40 끝 | 17.2분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] T0 시간 없음 (H11 ~ 끝) 셀 42 끝 | 17.2분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.6198 | 클래스별 예측 수 최소 87 / 최대 196
+  rho=0.35: BA 0.6176 | 클래스별 예측 수 최소 88 / 최대 190  <- 사용
+  rho=0.7 : BA 0.6194 | 클래스별 예측 수 최소 90 / 최대 181
+  rho=1.0 : BA 0.6213 | 클래스별 예측 수 최소 89 / 최대 178
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] T0 시간 없음 (H11 ~ 끝) 셀 44 끝 | 17.2분
+model
+gemini-3.8-flash    1
+gpt-5.6-terra       1
+gemini-3.7-flash    1
+submission.parquet 저장 완료: (3, 2) | 총 11.5분
+[smoke] T0 시간 없음 (H11 ~ 끝) 셀 46 끝 | 17.2분
+[H3S] 구간 끝 submission: 689초 (11.5분)
+[H3S] 공개 test 3행: 1순위 ['gemini-3.8-flash', 'gpt-5.6-terra', 'gemini-3.7-flash'] | 블렌드 가중치 {'ng': 0.2, 'lora': 0.6, 'deb': 0.2} | 온도 {'ng': 0.1, 'lora': 0.05, 'deb': 1.0, 'b8': nan}
+[H3S] OOF 점검: blend 0.618300 (기대 0.644596) / gate 0.619786 (기대 0.646078) / sk_nox 0.617559 (기대 0.646070) / gate_x 0.625342 (기대 0.652374) / sk 0.625337 (기대 0.652369) | 차이 최대 0.028511 (어긋남, 허용 0.0005) | X 전체 OOF T {'gem': 1.5, 'glm': 0.75, 'fg53': 1.5, 'fgfl': 3.0} = 설정 False
+[H3S] 구간 끝 end: 730초 (12.2분)
+[H3S] 시간(분, 구간 끝 이름): ngram 1.1 + deberta 0.0 + h3s_start 8.7 + prep8 0.0 + h9_start 0.0 + h9_ready 0.0 + h9 0.4 + h14_start 0.0 + h14_ready 0.0 + h14 0.5 + h17_start 0.0 + h17_ready 0.0 + h17 0.5 + gate 0.0 + xslot 0.0 + submission 0.0 + end 0.7 = 12.2
+[H3S] H3m fold 모델 0개 끝냄 / 0개 건너뜀 | 어댑터 읽기 평균 nan초 | 알림 0개 []
+[H3S] H9: 씀 True | 구성 {'mode': 'none', 'cfg': 'r_h9', 'desc': 'H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.038058930414694325), '1': (1.0, 0.040174555778503415)} | fold [0, 1, 2, 3, 4] 건너뜀 0 | 숨은 test H9 추론 예상 {'4000': 0.1268631013823144, '6000': 0.19029465207347163} | GPU 최대 할당 None
+[H7] 14B: 씀 False | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9', 'desc': 'H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.05616747052581222, 0, 0, 0.4196149408817291)} | fold 수 규칙 {'avail_h': -0.35256286343049126, 'k_fit': 0, 'r22_cap': 3, 'reserve_next_h': 0.08352211362896142, 's_per_row': {'0': 0.05616747052581222}, 'fit': {'0': 0}, 'k': 0, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold None 건너뜀 0 뺌 [] | 숨은 test 14B fold 5개 예상 {'4000': 0.31204150292117894, '6000': 0.46806225438176846} | GPU 최대 할당 None
+[H7] H11 숨은 test fold 3개(R22) 예상 {'4000': 0.18727326337202094, '6000': 0.28088571424837466}
+[V17] 14B(V17H1): 씀 False | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9', 'desc': 'H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.05519634706002695, 0, 0, 0.4678323268890381)} | fold 수 규칙 {'avail_h': -0.2780862758557002, 'k_fit': 0, 'r22_cap': 3, 'reserve_next_h': 0.0, 's_per_row': {'0': 0.05519634706002695}, 'fit': {'0': 0}, 'k': 0, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold None 건너뜀 0 뺌 [] | 숨은 test fold 3개(R22) 예상 {'4000': 0.1840362898582294, '6000': 0.27603020162494096} | GPU 최대 할당 None
+[V17] 숨은 test 판독기 추론 합 예상(H9 fold 5 + 쓴 14B 판독기 fold 3씩, 검증 행 속도): {'4000': 0.13, '6000': 0.19} 시간 (n-gram·DeBERTa·X 약 0.8시간, 14B 몸통 읽기·검증은 따로) | 이 실행 경과 12.2분
+== H3S DONE ==
+[smoke] T0 시간 없음 (H11 ~ 끝) 셀 47 끝 | 17.9분
+[smoke] T0 시간 없음 (H11 ~ 끝) 셀 48 끝 | 17.9분
+PASS T0 남은 시간이 없으면 H11·V17H1 k = 0 → 둘 다 없이 구성 r_h9(H9 단독 + X), 끝까지 감 {'mode': 'none', 'cfg': 'r_h9', 'desc': 'H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add)'}
+
+######## E V17H1 어댑터 없음 (준비·H9): 셀 25 ~ 27 | 실행 폴더 run_E | 17.9분
+[H3S] 구간 끝 h3s_start: 730초 (12.2분)
+[H3S] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'devices': ['cpu', 'cpu'], 'test_rows': 3, 'commit': True, 'slot': 'lora_mix', 'n_gpu': 0}
+[H3] v17-H1: H3m 추론 뺌 | 8B 몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/tiny_qwen3 | 장치 ['cpu', 'cpu'] | fold 표 [540, 540, 540, 539, 540] | 12.2분
+[H3S] 구간 끝 prep8: 730초 (12.2분)
+[smoke] E V17H1 어댑터 없음 (준비·H9) 셀 25 끝 | 17.9분
+[H3S] 구간 끝 h9_start: 730초 (12.2분)
+[H3S] H9 OOF ntl_lora_v15h9_oof.npz md5 515b45957115cd4180ed0fc1096b7195 | 단독 OOF BA 0.3923
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3508.04it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.2초
+CPU 점검: 8B 구조 assert 끔
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3387.27it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.2초
+CPU 점검: 8B 구조 assert 끔
+[H3S] 구간 끝 h9_ready: 733초 (12.2분)
+[H3S] H9 fp16 검증: GPU 0 fold 0 540행 20.1초 (0.0372초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 fp16 검증: GPU 1 fold 1 540행 21.4초 (0.0397초/행) BA 0.0556 (bf16 OOF 0.0556) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 일치 기준 0.98 → 통과 | 끝 예상 0.46시간 (예산 8.0시간) → H9 씀 | 숨은 test H9 추론 예상 {'4000': 0.1240026185541977, '6000': 0.18600392783129654}
+[H3S] GPU 0 (cpu) H9 fold 0: ntl_lora_v15h9_fold0_s42.pt md5 d0381895f89672892e388b6a9f3c86a8 읽기 0.1초 | test 3행 0.3초 (0.0848초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 12.6분
+[H3S] GPU 1 (cpu) H9 fold 1: ntl_lora_v15h9_fold1_s42.pt md5 242c00e49b147adda65bacc25d4a2980 읽기 0.1초 | test 3행 0.2초 (0.0833초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 12.6분
+[H3S] GPU 1 (cpu) H9 fold 3: ntl_lora_v15h9_fold3_s42.pt md5 eb5de498a56ea29404300bd89f6fc35b 읽기 0.1초 | test 3행 0.2초 (0.0794초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 12.6분
+[H3S] GPU 0 (cpu) H9 fold 2: ntl_lora_v15h9_fold2_s42.pt md5 c7a8d00e5f63ca9e82086c9c244ece66 읽기 0.1초 | test 3행 0.2초 (0.0809초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 12.6분
+[H3S] GPU 0 (cpu) H9 fold 4: ntl_lora_v15h9_fold4_s42.pt md5 b719a6eb8a7cd020aa243db5cf4d7fd0 읽기 0.0초 | test 3행 0.2초 (0.0705초/행) | 0으로 바꾼 행 0 | 모델 합 0.3초 | 12.6분
+[H3S] H9 판독기 test = fold 평균: 끝낸 fold [0, 1, 2, 3, 4], 건너뜀 0개 | NaN 0 | 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 12.6분
+[H3S] 구간 끝 h9: 756초 (12.6분)
+[smoke] E V17H1 어댑터 없음 (준비·H9) 셀 27 끝 | 18.3분
+
+######## E V17H1 어댑터 없음 (H11 ~ 끝): 셀 29 ~ 48 | 실행 폴더 run_E | 18.3분
+[H3S] 구간 끝 h14_start: 756초 (12.6분)
+[H7] 14B OOF ntl_lora_v15h11_oof.npz md5 6753d2db06980c417624b03808eff1b9 | 단독 OOF BA 0.3923
+[H7] 14B 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3529.34it/s]
+[H7] 14B 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.2초 | GPU 할당 {}
+CPU 점검: 14B 구조 assert 끔
+[H3S] 구간 끝 h14_ready: 758초 (12.6분)
+[H7] 14B 검증: 단위 0 fold 0 540행 30.3초 (0.0562초/행) BA 0.0500 (bf16 OOF 0.0500) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4196
+[H7] 14B 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 7.45시간, 단위별 들어가는 fold {0: 117797} → fold 수 k = 3 (최소 1) → 14B 씀, fold [0, 1, 2] | 숨은 test 14B fold 5개 예상 {'4000': 0.3121443736700364, '6000': 0.46821656050505467}
+[H7] 단위 0 (cpu) 14B fold 0: ntl_lora_v15h11_fold0_s42.pt md5 80bb52345183f7fd5ea6832ca606d009 읽기 0.1초 | test 3행 0.3초 (0.1015초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.355 | 모델 합 0.4초 | 13.2분
+[H7] 단위 0 (cpu) 14B fold 1: ntl_lora_v15h11_fold1_s42.pt md5 8143538818eba03cddc8918dba38486b 읽기 0.1초 | test 3행 0.3초 (0.1006초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.349 | 모델 합 0.4초 | 13.2분
+[H7] 단위 0 (cpu) 14B fold 2: ntl_lora_v15h11_fold2_s42.pt md5 89fd103dd3642d3c4908e6c59096e126 읽기 0.1초 | test 3행 0.3초 (0.0990초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.2947 | 모델 합 0.4초 | 13.2분
+[H7] 14B 배치: 예측 4번, 배치 37개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[H7] 14B 판독기 test = fold 평균: 끝낸 fold [0, 1, 2], 건너뜀 0개, 뺌 [] | NaN 0 | 구성 r_h9_h14 = H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 13.2분
+[H3S] 구간 끝 h14: 790초 (13.2분)
+[smoke] E V17H1 어댑터 없음 (H11 ~ 끝) 셀 29 끝 | 18.9분
+[H3S] 구간 끝 h17_start: 790초 (13.2분)
+[V17] V17 14B(V17H1) 쓰지 못함 → 14B(V17H1) 없이 그때 구성: AssertionError: 14B(V17H1) fold 어댑터가 입력에 없습니다: {0: PosixPath('/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input/datasets/blkbeansoymilk/ntl-v17-h1-weights/ntl_lora_v17h1_fold0_
+[V17] 14B(V17H1) 안 씀: 구성 r_h9_h14 = H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add) 그대로 | 13.2분
+[H3S] 구간 끝 h17: 790초 (13.2분)
+[smoke] E V17H1 어댑터 없음 (H11 ~ 끝) 셀 31 끝 | 18.9분
+n-gram 온도: 0.1
+LoRA 온도: 0.05
+LoRA 자리 = 판독기 앙상블 4B 0.000 / H3m 0.000 / H9 0.571 / H14 0.429 / H17 0.000 (H9 온도 1, H11 온도 1, V17H1 온도 None, 구성 {'mode': 'none', 'cfg': 'r_h9_h14', 'desc': 'H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'})
+DeBERTa 온도: 1
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.4042 (fold 0: 0.4358)
+  deb 단독 OOF BA 0.5972 (fold 0: 0.6065)
+LoRA와 DeBERTa의 1순위가 다른 지문 55.5% | 정확도: LoRA 40.4%, DeBERTa 59.7%, 둘 중 하나라도 맞힘 67.7%
+  OOF BA 0.6346 | lora=0.7, deb=0.2, ng=0.1
+  OOF BA 0.6294 | lora=0.6, deb=0.3, ng=0.1
+  OOF BA 0.6291 | lora=0.5, deb=0.3, ng=0.2
+  OOF BA 0.6280 | lora=0.5, deb=0.4, ng=0.1
+  OOF BA 0.6280 | lora=0.4, deb=0.4, ng=0.2
+  (v6 가중치 lora=0.6, deb=0.0, ng=0.4: OOF BA 0.5364)
+고정한 가중치: ng=0.2, lora=0.6, deb=0.2
+최종 검증 BA (OOF, n=2699): 0.6250 | fold 0만 (v3과 비교용): 0.6268
+[smoke] E V17H1 어댑터 없음 (H11 ~ 끝) 셀 33 끝 | 18.9분
+게이트 입력 분기: n-gram, LoRA, DeBERTa
+[gpt] 회사 안 정확도 블렌드 0.696, 특화 분류기 0.680 | alpha 0.75 사용, alpha별 OOF BA {0: 0.625, 0.25: 0.6261, 0.5: 0.6257, 0.75: 0.6253, 1.0: 0.622}
+[gemini] 회사 안 정확도 블렌드 0.673, 특화 분류기 0.667 | alpha 0.25 사용, alpha별 OOF BA {0: 0.6253, 0.25: 0.6276, 0.5: 0.6261, 0.75: 0.6239, 1.0: 0.6239}
+[claude] 회사 안 정확도 블렌드 0.786, 특화 분류기 0.758 | alpha 0.5 사용, alpha별 OOF BA {0: 0.6276, 0.25: 0.6265, 0.5: 0.6276, 0.75: 0.6246, 1.0: 0.6242}
+[glm] 회사 안 정확도 블렌드 0.567, 특화 분류기 0.557 | alpha 1.0 사용, alpha별 OOF BA {0: 0.6276, 0.25: 0.6279, 0.5: 0.6261, 0.75: 0.625, 1.0: 0.6253}
+OOF BA: 블렌드 0.6250 -> 게이트 0.6253 | OOF에서 바뀐 지문 333개, 테스트에서 바뀐 지문 2개 / 3개
+[smoke] E V17H1 어댑터 없음 (H11 ~ 끝) 셀 35 끝 | 18.9분
+[smoke] E V17H1 어댑터 없음 (H11 ~ 끝) 셀 37 끝 | 18.9분
+[H3S] 구간 끝 gate: 792초 (13.2분)
+[B3K] X 슬롯 test: 묶음 3개 | A {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | X {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | 순서쌍 0개 | 묶음 계산 0초 | 13.2분
+[B3K] 대리 행 X 슬롯: 하지 않음 (채점 재실행이거나 대리 계산이 꺼짐)
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3652.57it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[B3K] 교차 인코더 seed 42 / test: 순서쌍 0개 0.0초 | 13.2분
+[B3K] 교차 인코더 seed 142 / test: 순서쌍 0개 0.0초 | 13.2분
+[B3K] 교차 인코더 seed 242 / test: 순서쌍 0개 0.0초 | 13.2분
+[B3K] X 슬롯 test 적용: X 0개 / 3행 ({'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0}), 짝 상대 최대 0개, 1순위가 바뀐 지문 0개 | T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0}, β 0.5 | 교차 인코더 2초 | 13.2분
+[H3S] 구간 끝 xslot: 794초 (13.2분)
+[smoke] E V17H1 어댑터 없음 (H11 ~ 끝) 셀 38 끝 | 19.0분
+오답 중 같은 연구소 모델로 틀린 비율: 60.0%
+[smoke] E V17H1 어댑터 없음 (H11 ~ 끝) 셀 40 끝 | 19.0분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] E V17H1 어댑터 없음 (H11 ~ 끝) 셀 42 끝 | 19.0분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.6253 | 클래스별 예측 수 최소 97 / 최대 186
+  rho=0.35: BA 0.6231 | 클래스별 예측 수 최소 97 / 최대 178  <- 사용
+  rho=0.7 : BA 0.6242 | 클래스별 예측 수 최소 97 / 최대 176
+  rho=1.0 : BA 0.6227 | 클래스별 예측 수 최소 98 / 최대 176
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] E V17H1 어댑터 없음 (H11 ~ 끝) 셀 44 끝 | 19.0분
+model
+gemini-3.8-flash    1
+gpt-5.6-terra       1
+gemini-3.7-flash    1
+submission.parquet 저장 완료: (3, 2) | 총 13.2분
+[smoke] E V17H1 어댑터 없음 (H11 ~ 끝) 셀 46 끝 | 19.0분
+[H3S] 구간 끝 submission: 794초 (13.2분)
+[H3S] 공개 test 3행: 1순위 ['gemini-3.8-flash', 'gpt-5.6-terra', 'gemini-3.7-flash'] | 블렌드 가중치 {'ng': 0.2, 'lora': 0.6, 'deb': 0.2} | 온도 {'ng': 0.1, 'lora': 0.05, 'deb': 1.0, 'b8': nan}
+[H3S] OOF 점검: blend 0.624976 (기대 0.668693) / gate 0.625342 (기대 0.666848) / sk_nox 0.623115 (기대 0.665727) / gate_x 0.631638 (기대 0.673512) / sk 0.630895 (기대 0.674248) | 차이 최대 0.043717 (어긋남, 허용 0.0005) | X 전체 OOF T {'gem': 1.5, 'glm': 1.0, 'fg53': 3.0, 'fgfl': 8.0} = 설정 False
+[H3S] 구간 끝 end: 837초 (14.0분)
+[H3S] 시간(분, 구간 끝 이름): ngram 1.1 + deberta 0.0 + h3s_start 11.0 + prep8 0.0 + h9_start 0.0 + h9_ready 0.0 + h9 0.4 + h14_start 0.0 + h14_ready 0.0 + h14 0.5 + h17_start 0.0 + h17 0.0 + gate 0.0 + xslot 0.0 + submission 0.0 + end 0.7 = 14.0
+[H3S] H3m fold 모델 0개 끝냄 / 0개 건너뜀 | 어댑터 읽기 평균 nan초 | 알림 1개 ["V17 14B(V17H1) 쓰지 못함 → 14B(V17H1) 없이 그때 구성: AssertionError: 14B(V17H1) fold 어댑터가 입력에 없습니다: {0: PosixPath('/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input/datasets/blkbeansoymilk/ntl-v17-h1-weights/ntl_lora_v17h1_fold0_"]
+[H3S] H9: 씀 True | 구성 {'mode': 'none', 'cfg': 'r_h9_h14', 'desc': 'H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.03720078556625931), '1': (1.0, 0.03971031418553105)} | fold [0, 1, 2, 3, 4] 건너뜀 0 | 숨은 test H9 추론 예상 {'4000': 0.1240026185541977, '6000': 0.18600392783129654} | GPU 최대 할당 None
+[H7] 14B: 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14', 'desc': 'H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.05618598726060656, 0, 0, 0.4196149408817291)} | fold 수 규칙 {'avail_h': 7.4473826557397835, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.0835229989555147, 's_per_row': {'0': 0.05618598726060656}, 'fit': {'0': 117797}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0, 1, 2] 건너뜀 0 뺌 [] | 숨은 test 14B fold 5개 예상 {'4000': 0.3121443736700364, '6000': 0.46821656050505467} | GPU 최대 할당 None
+[H7] H11 숨은 test fold 3개(R22) 예상 {'4000': 0.1873358248560517, '6000': 0.2809791369570626}
+[V17] 14B(V17H1): 씀 False | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14', 'desc': 'H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {} | fold 수 규칙 None | 끝낸 fold None 건너뜀 0 뺌 [] | 숨은 test fold 3개(R22) 예상 None | GPU 최대 할당 None
+[V17] 숨은 test 판독기 추론 합 예상(H9 fold 5 + 쓴 14B 판독기 fold 3씩, 검증 행 속도): {'4000': 0.31, '6000': 0.47} 시간 (n-gram·DeBERTa·X 약 0.8시간, 14B 몸통 읽기·검증은 따로) | 이 실행 경과 14.0분
+== H3S DONE ==
+[smoke] E V17H1 어댑터 없음 (H11 ~ 끝) 셀 47 끝 | 19.7분
+[smoke] E V17H1 어댑터 없음 (H11 ~ 끝) 셀 48 끝 | 19.7분
+PASS E V17H1 어댑터 하나(fold 4)가 없으면 V17H1 몸통을 올리지 않고 구성 r_h9_h14, 알림 'V17 14B(V17H1) 쓰지 못함' ["V17 14B(V17H1) 쓰지 못함 → 14B(V17H1) 없이 그때 구성: AssertionError: 14B(V17H1) fold 어댑터가 입력에 없습니다: {0: PosixPath('/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input/datasets/blkbeansoymilk/ntl-v17-h1-weights/ntl_lora_v17h1_fold0_"]
+
+######## X 14B 몸통 없음 (준비·H9): 셀 25 ~ 27 | 실행 폴더 run_X | 19.7분
+[H3S] 구간 끝 h3s_start: 837초 (14.0분)
+[H3S] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'devices': ['cpu', 'cpu'], 'test_rows': 3, 'commit': True, 'slot': 'lora_mix', 'n_gpu': 0}
+[H3] v17-H1: H3m 추론 뺌 | 8B 몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/tiny_qwen3 | 장치 ['cpu', 'cpu'] | fold 표 [540, 540, 540, 539, 540] | 14.0분
+[H3S] 구간 끝 prep8: 837초 (14.0분)
+[smoke] X 14B 몸통 없음 (준비·H9) 셀 25 끝 | 19.7분
+[H3S] 구간 끝 h9_start: 837초 (14.0분)
+[H3S] H9 OOF ntl_lora_v15h9_oof.npz md5 515b45957115cd4180ed0fc1096b7195 | 단독 OOF BA 0.3923
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3374.87it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.4초
+CPU 점검: 8B 구조 assert 끔
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3557.34it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.4초
+CPU 점검: 8B 구조 assert 끔
+[H3S] 구간 끝 h9_ready: 840초 (14.0분)
+[H3S] H9 fp16 검증: GPU 0 fold 0 540행 20.8초 (0.0386초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 fp16 검증: GPU 1 fold 1 540행 21.6초 (0.0400초/행) BA 0.0556 (bf16 OOF 0.0556) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 일치 기준 0.98 → 통과 | 끝 예상 0.49시간 (예산 8.0시간) → H9 씀 | 숨은 test H9 추론 예상 {'4000': 0.12867062032958607, '6000': 0.1930059304943791}
+[H3S] GPU 0 (cpu) H9 fold 0: ntl_lora_v15h9_fold0_s42.pt md5 d0381895f89672892e388b6a9f3c86a8 읽기 0.1초 | test 3행 0.2초 (0.0789초/행) | 0으로 바꾼 행 0 | 모델 합 0.3초 | 14.4분
+[H3S] GPU 1 (cpu) H9 fold 1: ntl_lora_v15h9_fold1_s42.pt md5 242c00e49b147adda65bacc25d4a2980 읽기 0.1초 | test 3행 0.3초 (0.0903초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 14.4분
+[H3S] GPU 0 (cpu) H9 fold 2: ntl_lora_v15h9_fold2_s42.pt md5 c7a8d00e5f63ca9e82086c9c244ece66 읽기 0.1초 | test 3행 0.3초 (0.0864초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 14.4분
+[H3S] GPU 1 (cpu) H9 fold 3: ntl_lora_v15h9_fold3_s42.pt md5 eb5de498a56ea29404300bd89f6fc35b 읽기 0.1초 | test 3행 0.2초 (0.0811초/행) | 0으로 바꾼 행 0 | 모델 합 0.3초 | 14.4분
+[H3S] GPU 0 (cpu) H9 fold 4: ntl_lora_v15h9_fold4_s42.pt md5 b719a6eb8a7cd020aa243db5cf4d7fd0 읽기 0.0초 | test 3행 0.2초 (0.0684초/행) | 0으로 바꾼 행 0 | 모델 합 0.2초 | 14.4분
+[H3S] H9 판독기 test = fold 평균: 끝낸 fold [0, 1, 2, 3, 4], 건너뜀 0개 | NaN 0 | 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 14.4분
+[H3S] 구간 끝 h9: 863초 (14.4분)
+[smoke] X 14B 몸통 없음 (준비·H9) 셀 27 끝 | 20.1분
+
+######## X 14B 몸통 없음 (H11 ~ 끝): 셀 29 ~ 48 | 실행 폴더 run_X | 20.1분
+[H3S] 구간 끝 h14_start: 863초 (14.4분)
+[H7] 14B OOF ntl_lora_v15h11_oof.npz md5 6753d2db06980c417624b03808eff1b9 | 단독 OOF BA 0.3923
+[H7] H7 14B 쓰지 못함 → 14B 없이 그때 구성: OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/no_such_base'. Use `repo_type` argument if needed
+[H7] 14B 안 씀: 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) 그대로 | 14.4분
+[H3S] 구간 끝 h14: 864초 (14.4분)
+[smoke] X 14B 몸통 없음 (H11 ~ 끝) 셀 29 끝 | 20.1분
+[H3S] 구간 끝 h17_start: 864초 (14.4분)
+[V17] 14B(V17H1) OOF ntl_lora_v17h1_oof.npz md5 4499b91254d3e306eb64db2252848917 | 단독 OOF BA 0.3942
+[V17] V17 14B(V17H1) 쓰지 못함 → 14B(V17H1) 없이 그때 구성: OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/no_such_base'. Use `repo_type` argument if needed
+[V17] 14B(V17H1) 안 씀: 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) 그대로 | 14.4분
+[H3S] 구간 끝 h17: 864초 (14.4분)
+[smoke] X 14B 몸통 없음 (H11 ~ 끝) 셀 31 끝 | 20.1분
+n-gram 온도: 0.1
+LoRA 온도: 0.05
+LoRA 자리 = 판독기 앙상블 4B 0.000 / H3m 0.000 / H9 1.000 / H14 0.000 / H17 0.000 (H9 온도 1, H11 온도 None, V17H1 온도 None, 구성 {'mode': 'none', 'cfg': 'r_h9', 'desc': 'H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add)'})
+DeBERTa 온도: 1
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.3923 (fold 0: 0.4117)
+  deb 단독 OOF BA 0.5972 (fold 0: 0.6065)
+LoRA와 DeBERTa의 1순위가 다른 지문 57.2% | 정확도: LoRA 39.2%, DeBERTa 59.7%, 둘 중 하나라도 맞힘 67.9%
+  OOF BA 0.6243 | lora=0.4, deb=0.4, ng=0.2
+  OOF BA 0.6228 | lora=0.5, deb=0.3, ng=0.2
+  OOF BA 0.6224 | lora=0.6, deb=0.3, ng=0.1
+  OOF BA 0.6220 | lora=0.5, deb=0.4, ng=0.1
+  OOF BA 0.6217 | lora=0.4, deb=0.5, ng=0.1
+  (v6 가중치 lora=0.6, deb=0.0, ng=0.4: OOF BA 0.5246)
+고정한 가중치: ng=0.2, lora=0.6, deb=0.2
+최종 검증 BA (OOF, n=2699): 0.6183 | fold 0만 (v3과 비교용): 0.6269
+[smoke] X 14B 몸통 없음 (H11 ~ 끝) 셀 33 끝 | 20.1분
+게이트 입력 분기: n-gram, LoRA, DeBERTa
+[gpt] 회사 안 정확도 블렌드 0.691, 특화 분류기 0.677 | alpha 0.75 사용, alpha별 OOF BA {0: 0.6183, 0.25: 0.619, 0.5: 0.6168, 0.75: 0.6146, 1.0: 0.6142}
+[gemini] 회사 안 정확도 블렌드 0.670, 특화 분류기 0.665 | alpha 0.25 사용, alpha별 OOF BA {0: 0.6146, 0.25: 0.6161, 0.5: 0.615, 0.75: 0.6142, 1.0: 0.6135}
+[claude] 회사 안 정확도 블렌드 0.766, 특화 분류기 0.766 | alpha 0.5 사용, alpha별 OOF BA {0: 0.6161, 0.25: 0.6194, 0.5: 0.6213, 0.75: 0.6205, 1.0: 0.619}
+[glm] 회사 안 정확도 블렌드 0.550, 특화 분류기 0.560 | alpha 1.0 사용, alpha별 OOF BA {0: 0.6213, 0.25: 0.6209, 0.5: 0.6216, 0.75: 0.6198, 1.0: 0.6198}
+OOF BA: 블렌드 0.6183 -> 게이트 0.6198 | OOF에서 바뀐 지문 346개, 테스트에서 바뀐 지문 2개 / 3개
+[smoke] X 14B 몸통 없음 (H11 ~ 끝) 셀 35 끝 | 20.2분
+[smoke] X 14B 몸통 없음 (H11 ~ 끝) 셀 37 끝 | 20.2분
+[H3S] 구간 끝 gate: 866초 (14.4분)
+[B3K] X 슬롯 test: 묶음 3개 | A {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | X {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | 순서쌍 0개 | 묶음 계산 0초 | 14.4분
+[B3K] 대리 행 X 슬롯: 하지 않음 (채점 재실행이거나 대리 계산이 꺼짐)
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3271.76it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[B3K] 교차 인코더 seed 42 / test: 순서쌍 0개 0.0초 | 14.5분
+[B3K] 교차 인코더 seed 142 / test: 순서쌍 0개 0.0초 | 14.5분
+[B3K] 교차 인코더 seed 242 / test: 순서쌍 0개 0.0초 | 14.5분
+[B3K] X 슬롯 test 적용: X 0개 / 3행 ({'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0}), 짝 상대 최대 0개, 1순위가 바뀐 지문 0개 | T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0}, β 0.5 | 교차 인코더 2초 | 14.5분
+[H3S] 구간 끝 xslot: 868초 (14.5분)
+[smoke] X 14B 몸통 없음 (H11 ~ 끝) 셀 38 끝 | 20.2분
+오답 중 같은 연구소 모델로 틀린 비율: 60.6%
+[smoke] X 14B 몸통 없음 (H11 ~ 끝) 셀 40 끝 | 20.2분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] X 14B 몸통 없음 (H11 ~ 끝) 셀 42 끝 | 20.2분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.6198 | 클래스별 예측 수 최소 87 / 최대 196
+  rho=0.35: BA 0.6176 | 클래스별 예측 수 최소 88 / 최대 190  <- 사용
+  rho=0.7 : BA 0.6194 | 클래스별 예측 수 최소 90 / 최대 181
+  rho=1.0 : BA 0.6213 | 클래스별 예측 수 최소 89 / 최대 178
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] X 14B 몸통 없음 (H11 ~ 끝) 셀 44 끝 | 20.2분
+model
+gemini-3.8-flash    1
+gpt-5.6-terra       1
+gemini-3.7-flash    1
+submission.parquet 저장 완료: (3, 2) | 총 14.5분
+[smoke] X 14B 몸통 없음 (H11 ~ 끝) 셀 46 끝 | 20.2분
+[H3S] 구간 끝 submission: 868초 (14.5분)
+[H3S] 공개 test 3행: 1순위 ['gemini-3.8-flash', 'gpt-5.6-terra', 'gemini-3.7-flash'] | 블렌드 가중치 {'ng': 0.2, 'lora': 0.6, 'deb': 0.2} | 온도 {'ng': 0.1, 'lora': 0.05, 'deb': 1.0, 'b8': nan}
+[H3S] OOF 점검: blend 0.618300 (기대 0.644596) / gate 0.619786 (기대 0.646078) / sk_nox 0.617559 (기대 0.646070) / gate_x 0.625342 (기대 0.652374) / sk 0.625337 (기대 0.652369) | 차이 최대 0.028511 (어긋남, 허용 0.0005) | X 전체 OOF T {'gem': 1.5, 'glm': 0.75, 'fg53': 1.5, 'fgfl': 3.0} = 설정 False
+[H3S] 구간 끝 end: 911초 (15.2분)
+[H3S] 시간(분, 구간 끝 이름): ngram 1.1 + deberta 0.0 + h3s_start 12.8 + prep8 0.0 + h9_start 0.0 + h9_ready 0.0 + h9 0.4 + h14_start 0.0 + h14 0.0 + h17_start 0.0 + h17 0.0 + gate 0.0 + xslot 0.0 + submission 0.0 + end 0.7 = 15.2
+[H3S] H3m fold 모델 0개 끝냄 / 0개 건너뜀 | 어댑터 읽기 평균 nan초 | 알림 2개 ["H7 14B 쓰지 못함 → 14B 없이 그때 구성: OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/no_such_base'. Use `repo_type` argument if needed", "V17 14B(V17H1) 쓰지 못함 → 14B(V17H1) 없이 그때 구성: OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/no_such_base'. Use `repo_type` argument if needed"]
+[H3S] H9: 씀 True | 구성 {'mode': 'none', 'cfg': 'r_h9', 'desc': 'H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.03860118609887582), '1': (1.0, 0.0400202786480939)} | fold [0, 1, 2, 3, 4] 건너뜀 0 | 숨은 test H9 추론 예상 {'4000': 0.12867062032958607, '6000': 0.1930059304943791} | GPU 최대 할당 None
+[H7] 14B: 씀 False | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9', 'desc': 'H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {} | fold 수 규칙 None | 끝낸 fold None 건너뜀 0 뺌 [] | 숨은 test 14B fold 5개 예상 None | GPU 최대 할당 None
+[V17] 14B(V17H1): 씀 False | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9', 'desc': 'H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {} | fold 수 규칙 None | 끝낸 fold None 건너뜀 0 뺌 [] | 숨은 test fold 3개(R22) 예상 None | GPU 최대 할당 None
+[V17] 숨은 test 판독기 추론 합 예상(H9 fold 5 + 쓴 14B 판독기 fold 3씩, 검증 행 속도): {'4000': 0.13, '6000': 0.19} 시간 (n-gram·DeBERTa·X 약 0.8시간, 14B 몸통 읽기·검증은 따로) | 이 실행 경과 15.2분
+== H3S DONE ==
+[smoke] X 14B 몸통 없음 (H11 ~ 끝) 셀 47 끝 | 20.9분
+[smoke] X 14B 몸통 없음 (H11 ~ 끝) 셀 48 끝 | 20.9분
+PASS X 14B 몸통이 없으면 H11·V17H1 둘 다 없이 구성 r_h9, 끝까지 감, 알림 둘(H11·V17H1 쓰지 못함) ["H7 14B 쓰지 못함 → 14B 없이 그때 구성: OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/no_such_base'. Use `repo_type` argument if needed", "V17 14B(V17H1) 쓰지 못함 → 14B(V17H1) 없이 그때 구성: OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/no_such_base'. Use `repo_type` argument if needed"]
+
+######## Z V17H1 test 비정상 fold (준비·H9): 셀 25 ~ 27 | 실행 폴더 run_Z | 20.9분
+[H3S] 구간 끝 h3s_start: 911초 (15.2분)
+[H3S] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'devices': ['cpu', 'cpu'], 'test_rows': 3, 'commit': True, 'slot': 'lora_mix', 'n_gpu': 0}
+[H3] v17-H1: H3m 추론 뺌 | 8B 몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/tiny_qwen3 | 장치 ['cpu', 'cpu'] | fold 표 [540, 540, 540, 539, 540] | 15.2분
+[H3S] 구간 끝 prep8: 911초 (15.2분)
+[smoke] Z V17H1 test 비정상 fold (준비·H9) 셀 25 끝 | 20.9분
+[H3S] 구간 끝 h9_start: 911초 (15.2분)
+[H3S] H9 OOF ntl_lora_v15h9_oof.npz md5 515b45957115cd4180ed0fc1096b7195 | 단독 OOF BA 0.3923
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3600.18it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.4초
+CPU 점검: 8B 구조 assert 끔
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3474.61it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.4초
+CPU 점검: 8B 구조 assert 끔
+[H3S] 구간 끝 h9_ready: 914초 (15.2분)
+[H3S] H9 fp16 검증: GPU 0 fold 0 540행 20.9초 (0.0387초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 fp16 검증: GPU 1 fold 1 540행 21.4초 (0.0397초/행) BA 0.0556 (bf16 OOF 0.0556) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 일치 기준 0.98 → 통과 | 끝 예상 0.51시간 (예산 8.0시간) → H9 씀 | 숨은 test H9 추론 예상 {'4000': 0.1290020574758082, '6000': 0.19350308621371232}
+[H3S] GPU 0 (cpu) H9 fold 0: ntl_lora_v15h9_fold0_s42.pt md5 d0381895f89672892e388b6a9f3c86a8 읽기 0.1초 | test 3행 0.2초 (0.0763초/행) | 0으로 바꾼 행 0 | 모델 합 0.3초 | 15.6분
+[H3S] GPU 1 (cpu) H9 fold 1: ntl_lora_v15h9_fold1_s42.pt md5 242c00e49b147adda65bacc25d4a2980 읽기 0.1초 | test 3행 0.2초 (0.0786초/행) | 0으로 바꾼 행 0 | 모델 합 0.3초 | 15.6분
+[H3S] GPU 1 (cpu) H9 fold 3: ntl_lora_v15h9_fold3_s42.pt md5 eb5de498a56ea29404300bd89f6fc35b 읽기 0.1초 | test 3행 0.2초 (0.0822초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 15.6분
+[H3S] GPU 0 (cpu) H9 fold 2: ntl_lora_v15h9_fold2_s42.pt md5 c7a8d00e5f63ca9e82086c9c244ece66 읽기 0.1초 | test 3행 0.3초 (0.0852초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 15.6분
+[H3S] GPU 0 (cpu) H9 fold 4: ntl_lora_v15h9_fold4_s42.pt md5 b719a6eb8a7cd020aa243db5cf4d7fd0 읽기 0.0초 | test 3행 0.2초 (0.0673초/행) | 0으로 바꾼 행 0 | 모델 합 0.2초 | 15.6분
+[H3S] H9 판독기 test = fold 평균: 끝낸 fold [0, 1, 2, 3, 4], 건너뜀 0개 | NaN 0 | 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 15.6분
+[H3S] 구간 끝 h9: 937초 (15.6분)
+[smoke] Z V17H1 test 비정상 fold (준비·H9) 셀 27 끝 | 21.4분
+
+######## Z V17H1 test 비정상 fold (H11 ~ 끝): 셀 29 ~ 48 | 실행 폴더 run_Z | 21.4분
+[H3S] 구간 끝 h14_start: 937초 (15.6분)
+[H7] 14B OOF ntl_lora_v15h11_oof.npz md5 6753d2db06980c417624b03808eff1b9 | 단독 OOF BA 0.3923
+[H7] 14B 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3534.34it/s]
+[H7] 14B 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.3초 | GPU 할당 {}
+CPU 점검: 14B 구조 assert 끔
+[H3S] 구간 끝 h14_ready: 939초 (15.6분)
+[H7] 14B 검증: 단위 0 fold 0 540행 30.1초 (0.0557초/행) BA 0.0500 (bf16 OOF 0.0500) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4196
+[H7] 14B 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 7.40시간, 단위별 들어가는 fold {0: 117993} → fold 수 k = 3 (최소 1) → 14B 씀, fold [0, 1, 2] | 숨은 test 14B fold 5개 예상 {'4000': 0.309235767572505, '6000': 0.4638536513587575}
+[H7] 단위 0 (cpu) 14B fold 0: ntl_lora_v15h11_fold0_s42.pt md5 80bb52345183f7fd5ea6832ca606d009 읽기 0.1초 | test 3행 0.3초 (0.1019초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.355 | 모델 합 0.4초 | 16.2분
+[H7] 단위 0 (cpu) 14B fold 1: ntl_lora_v15h11_fold1_s42.pt md5 8143538818eba03cddc8918dba38486b 읽기 0.1초 | test 3행 0.3초 (0.1011초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.349 | 모델 합 0.4초 | 16.2분
+[H7] 단위 0 (cpu) 14B fold 2: ntl_lora_v15h11_fold2_s42.pt md5 89fd103dd3642d3c4908e6c59096e126 읽기 0.1초 | test 3행 0.3초 (0.1018초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.2947 | 모델 합 0.4초 | 16.2분
+[H7] 14B 배치: 예측 4번, 배치 37개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[H7] 14B 판독기 test = fold 평균: 끝낸 fold [0, 1, 2], 건너뜀 0개, 뺌 [] | NaN 0 | 구성 r_h9_h14 = H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 16.2분
+[H3S] 구간 끝 h14: 970초 (16.2분)
+[smoke] Z V17H1 test 비정상 fold (H11 ~ 끝) 셀 29 끝 | 21.9분
+[H3S] 구간 끝 h17_start: 970초 (16.2분)
+[V17] 14B(V17H1) OOF ntl_lora_v17h1_oof.npz md5 4499b91254d3e306eb64db2252848917 | 단독 OOF BA 0.3942
+[V17] 14B(V17H1) 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3364.29it/s]
+[V17] 14B(V17H1) 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.1초 | GPU 할당 {}
+CPU 점검: 14B(V17H1) 구조 assert 끔
+[H3S] 구간 끝 h17_ready: 973초 (16.2분)
+[V17] 14B(V17H1) 검증: 단위 0 fold 0 540행 30.1초 (0.0558초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4678
+[V17] 14B(V17H1) 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 7.47시간, 단위별 들어가는 fold {0: 119201} → fold 수 k = 3 (최소 1) → 14B(V17H1) 씀, fold [0, 1, 2] | 숨은 test 14B(V17H1) fold 5개 예상 {'4000': 0.3099282337314308, '6000': 0.4648923505971461}
+[V17] 단위 0 (cpu) 14B(V17H1) fold 0: ntl_lora_v17h1_fold0_s42.pt md5 b75243e5855d2dee05839ebef1eaef38 읽기 0.1초 | test 3행 0.3초 (0.1056초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.4152 | 모델 합 0.4초 | 16.7분
+[V17] 단위 0 (cpu) 14B(V17H1) fold 1: ntl_lora_v17h1_fold1_s42.pt md5 02789bd8639803c58bb1be226f4fa75b 읽기 0.1초 | test 3행 0.3초 (0.1041초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.342 | 모델 합 0.4초 | 16.7분
+[V17] 단위 0 (cpu) 14B(V17H1) fold 2: ntl_lora_v17h1_fold2_s42.pt md5 c430c2f0d3f9cd94370a11e884698ef7 읽기 0.1초 | test 3행 0.3초 (0.1053초/행) | 0으로 바꾼 행 1 | 은닉 NaN·inf 0 최대 |h| 0.2885 | 모델 합 0.4초 | 16.7분
+[V17] V17 14B(V17H1) fold 2 뺌: test 비정상 로짓 1행, 은닉 NaN·inf 0
+[V17] 14B(V17H1) 배치: 예측 4번, 배치 37개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[V17] 14B(V17H1) 판독기 test = fold 평균: 끝낸 fold [0, 1], 건너뜀 0개, 뺌 [{'fold': 2, 'zero_rows': 1, 'h_nonfinite': 0}] | NaN 0 | 구성 r_h9_h14_h17 = H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 5.0, 'fg53': 8.0, 'fgfl': 3.0} | 16.7분
+[H3S] 구간 끝 h17: 1004초 (16.7분)
+[smoke] Z V17H1 test 비정상 fold (H11 ~ 끝) 셀 31 끝 | 22.5분
+n-gram 온도: 0.1
+LoRA 온도: 0.05
+LoRA 자리 = 판독기 앙상블 4B 0.000 / H3m 0.000 / H9 0.400 / H14 0.300 / H17 0.300 (H9 온도 1, H11 온도 1, V17H1 온도 1, 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'})
+DeBERTa 온도: 1
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.4068 (fold 0: 0.4432)
+  deb 단독 OOF BA 0.5972 (fold 0: 0.6065)
+LoRA와 DeBERTa의 1순위가 다른 지문 55.7% | 정확도: LoRA 40.7%, DeBERTa 59.7%, 둘 중 하나라도 맞힘 68.0%
+  OOF BA 0.6328 | lora=0.5, deb=0.3, ng=0.2
+  OOF BA 0.6302 | lora=0.7, deb=0.3, ng=0.0
+  OOF BA 0.6302 | lora=0.6, deb=0.3, ng=0.1
+  OOF BA 0.6298 | lora=0.4, deb=0.4, ng=0.2
+  OOF BA 0.6280 | lora=0.6, deb=0.4, ng=0.0
+  (v6 가중치 lora=0.6, deb=0.0, ng=0.4: OOF BA 0.5364)
+고정한 가중치: ng=0.2, lora=0.6, deb=0.2
+최종 검증 BA (OOF, n=2699): 0.6254 | fold 0만 (v3과 비교용): 0.6248
+[smoke] Z V17H1 test 비정상 fold (H11 ~ 끝) 셀 33 끝 | 22.5분
+게이트 입력 분기: n-gram, LoRA, DeBERTa
+[gpt] 회사 안 정확도 블렌드 0.688, 특화 분류기 0.685 | alpha 0.75 사용, alpha별 OOF BA {0: 0.6254, 0.25: 0.6294, 0.5: 0.6272, 0.75: 0.6272, 1.0: 0.6257}
+[gemini] 회사 안 정확도 블렌드 0.678, 특화 분류기 0.665 | alpha 0.25 사용, alpha별 OOF BA {0: 0.6272, 0.25: 0.6283, 0.5: 0.6268, 0.75: 0.625, 1.0: 0.6242}
+[claude] 회사 안 정확도 블렌드 0.789, 특화 분류기 0.757 | alpha 0.5 사용, alpha별 OOF BA {0: 0.6283, 0.25: 0.6257, 0.5: 0.6276, 0.75: 0.6242, 1.0: 0.622}
+[glm] 회사 안 정확도 블렌드 0.570, 특화 분류기 0.560 | alpha 1.0 사용, alpha별 OOF BA {0: 0.6276, 0.25: 0.6272, 0.5: 0.6268, 0.75: 0.6253, 1.0: 0.6257}
+OOF BA: 블렌드 0.6254 -> 게이트 0.6257 | OOF에서 바뀐 지문 311개, 테스트에서 바뀐 지문 1개 / 3개
+[smoke] Z V17H1 test 비정상 fold (H11 ~ 끝) 셀 35 끝 | 22.5분
+[smoke] Z V17H1 test 비정상 fold (H11 ~ 끝) 셀 37 끝 | 22.5분
+[H3S] 구간 끝 gate: 1006초 (16.8분)
+[B3K] X 슬롯 test: 묶음 3개 | A {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | X {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | 순서쌍 0개 | 묶음 계산 0초 | 16.8분
+[B3K] 대리 행 X 슬롯: 하지 않음 (채점 재실행이거나 대리 계산이 꺼짐)
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3212.34it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[B3K] 교차 인코더 seed 42 / test: 순서쌍 0개 0.0초 | 16.8분
+[B3K] 교차 인코더 seed 142 / test: 순서쌍 0개 0.0초 | 16.8분
+[B3K] 교차 인코더 seed 242 / test: 순서쌍 0개 0.0초 | 16.8분
+[B3K] X 슬롯 test 적용: X 0개 / 3행 ({'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0}), 짝 상대 최대 0개, 1순위가 바뀐 지문 0개 | T {'gem': 1.5, 'glm': 5.0, 'fg53': 8.0, 'fgfl': 3.0}, β 0.5 | 교차 인코더 2초 | 16.8분
+[H3S] 구간 끝 xslot: 1008초 (16.8분)
+[smoke] Z V17H1 test 비정상 fold (H11 ~ 끝) 셀 38 끝 | 22.5분
+오답 중 같은 연구소 모델로 틀린 비율: 59.9%
+[smoke] Z V17H1 test 비정상 fold (H11 ~ 끝) 셀 40 끝 | 22.5분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] Z V17H1 test 비정상 fold (H11 ~ 끝) 셀 42 끝 | 22.5분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.6257 | 클래스별 예측 수 최소 99 / 최대 187
+  rho=0.35: BA 0.6250 | 클래스별 예측 수 최소 99 / 최대 181  <- 사용
+  rho=0.7 : BA 0.6253 | 클래스별 예측 수 최소 100 / 최대 180
+  rho=1.0 : BA 0.6261 | 클래스별 예측 수 최소 100 / 최대 178
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] Z V17H1 test 비정상 fold (H11 ~ 끝) 셀 44 끝 | 22.5분
+model
+gemini-3.8-flash    1
+gpt-5.6-terra       1
+gemini-3.7-flash    1
+submission.parquet 저장 완료: (3, 2) | 총 16.8분
+[smoke] Z V17H1 test 비정상 fold (H11 ~ 끝) 셀 46 끝 | 22.5분
+[H3S] 구간 끝 submission: 1008초 (16.8분)
+[H3S] 공개 test 3행: 1순위 ['gemini-3.8-flash', 'gpt-5.6-terra', 'gemini-3.7-flash'] | 블렌드 가중치 {'ng': 0.2, 'lora': 0.6, 'deb': 0.2} | 온도 {'ng': 0.1, 'lora': 0.05, 'deb': 1.0, 'b8': nan}
+[H3S] OOF 점검: blend 0.625352 (기대 0.667571) / gate 0.625712 (기대 0.668688) / sk_nox 0.624969 (기대 0.668688) / gate_x 0.632374 (기대 0.676836) / sk 0.633855 (기대 0.676838) | 차이 최대 0.044462 (어긋남, 허용 0.0005) | X 전체 OOF T {'gem': 1.0, 'glm': 1.0, 'fg53': 5.0, 'fgfl': 8.0} = 설정 False
+[H3S] 구간 끝 end: 1051초 (17.5분)
+[H3S] 시간(분, 구간 끝 이름): ngram 1.1 + deberta 0.0 + h3s_start 14.0 + prep8 0.0 + h9_start 0.0 + h9_ready 0.0 + h9 0.4 + h14_start 0.0 + h14_ready 0.0 + h14 0.5 + h17_start 0.0 + h17_ready 0.0 + h17 0.5 + gate 0.0 + xslot 0.0 + submission 0.0 + end 0.7 = 17.5
+[H3S] H3m fold 모델 0개 끝냄 / 0개 건너뜀 | 어댑터 읽기 평균 nan초 | 알림 1개 ['V17 14B(V17H1) fold 2 뺌: test 비정상 로짓 1행, 은닉 NaN·inf 0']
+[H3S] H9: 씀 True | 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.038700617242742465), '1': (1.0, 0.039685774291003194)} | fold [0, 1, 2, 3, 4] 건너뜀 0 | 숨은 test H9 추론 예상 {'4000': 0.1290020574758082, '6000': 0.19350308621371232} | GPU 최대 할당 None
+[H7] 14B: 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.0556624381630509, 0, 0, 0.4196149408817291)} | fold 수 규칙 {'avail_h': 7.397287411710731, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.08352141093435111, 's_per_row': {'0': 0.0556624381630509}, 'fit': {'0': 117993}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0, 1, 2] 건너뜀 0 뺌 [] | 숨은 test 14B fold 5개 예상 {'4000': 0.309235767572505, '6000': 0.4638536513587575} | GPU 최대 할당 None
+[H7] H11 숨은 test fold 3개(R22) 예상 {'4000': 0.18559038204911316, '6000': 0.2783611123208647}
+[V17] 14B(V17H1): 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.055787082071657536, 0, 0, 0.4678323268890381)} | fold 수 규칙 {'avail_h': 7.471435510052575, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.0, 's_per_row': {'0': 0.055787082071657536}, 'fit': {'0': 119201}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0, 1] 건너뜀 0 뺌 [{'fold': 2, 'zero_rows': 1, 'h_nonfinite': 0}] | 숨은 test fold 3개(R22) 예상 {'4000': 0.18600550948101796, '6000': 0.2789839796004472} | GPU 최대 할당 None
+[V17] 숨은 test 판독기 추론 합 예상(H9 fold 5 + 쓴 14B 판독기 fold 3씩, 검증 행 속도): {'4000': 0.5, '6000': 0.75} 시간 (n-gram·DeBERTa·X 약 0.8시간, 14B 몸통 읽기·검증은 따로) | 이 실행 경과 17.5분
+== H3S DONE ==
+[smoke] Z V17H1 test 비정상 fold (H11 ~ 끝) 셀 47 끝 | 23.3분
+[smoke] Z V17H1 test 비정상 fold (H11 ~ 끝) 셀 48 끝 | 23.3분
+PASS Z V17H1 test 로짓에 비정상 행이 있는 fold 2는 평균에서 빼고 fold 0·1로 V17H1 test, 알림, 구성 r_h9_h14_h17 [{'fold': 2, 'zero_rows': 1, 'h_nonfinite': 0}]
+
+######## F V17H1 스레드 실패 (준비·H9): 셀 25 ~ 27 | 실행 폴더 run_F | 23.3분
+[H3S] 구간 끝 h3s_start: 1051초 (17.5분)
+[H3S] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'devices': ['cpu', 'cpu'], 'test_rows': 3, 'commit': True, 'slot': 'lora_mix', 'n_gpu': 0}
+[H3] v17-H1: H3m 추론 뺌 | 8B 몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/tiny_qwen3 | 장치 ['cpu', 'cpu'] | fold 표 [540, 540, 540, 539, 540] | 17.5분
+[H3S] 구간 끝 prep8: 1051초 (17.5분)
+[smoke] F V17H1 스레드 실패 (준비·H9) 셀 25 끝 | 23.3분
+[H3S] 구간 끝 h9_start: 1051초 (17.5분)
+[H3S] H9 OOF ntl_lora_v15h9_oof.npz md5 515b45957115cd4180ed0fc1096b7195 | 단독 OOF BA 0.3923
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3143.34it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.3초
+CPU 점검: 8B 구조 assert 끔
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3773.04it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.3초
+CPU 점검: 8B 구조 assert 끔
+[H3S] 구간 끝 h9_ready: 1053초 (17.6분)
+[H3S] H9 fp16 검증: GPU 0 fold 0 540행 20.9초 (0.0388초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 fp16 검증: GPU 1 fold 1 540행 21.5초 (0.0399초/행) BA 0.0556 (bf16 OOF 0.0556) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 일치 기준 0.98 → 통과 | 끝 예상 0.55시간 (예산 8.0시간) → H9 씀 | 숨은 test H9 추론 예상 {'4000': 0.129205388787352, '6000': 0.193808083181028}
+[H3S] GPU 0 (cpu) H9 fold 0: ntl_lora_v15h9_fold0_s42.pt md5 d0381895f89672892e388b6a9f3c86a8 읽기 0.1초 | test 3행 0.2초 (0.0817초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 17.9분
+[H3S] GPU 1 (cpu) H9 fold 1: ntl_lora_v15h9_fold1_s42.pt md5 242c00e49b147adda65bacc25d4a2980 읽기 0.1초 | test 3행 0.3초 (0.0911초/행) | 0으로 바꾼 행 0 | 모델 합 0.4초 | 17.9분
+[H3S] GPU 0 (cpu) H9 fold 2: ntl_lora_v15h9_fold2_s42.pt md5 c7a8d00e5f63ca9e82086c9c244ece66 읽기 0.1초 | test 3행 0.3초 (0.0837초/행) | 0으로 바꾼 행 0 | 모델 합 0.3초 | 17.9분
+[H3S] GPU 1 (cpu) H9 fold 3: ntl_lora_v15h9_fold3_s42.pt md5 eb5de498a56ea29404300bd89f6fc35b 읽기 0.1초 | test 3행 0.2초 (0.0824초/행) | 0으로 바꾼 행 0 | 모델 합 0.3초 | 17.9분
+[H3S] GPU 0 (cpu) H9 fold 4: ntl_lora_v15h9_fold4_s42.pt md5 b719a6eb8a7cd020aa243db5cf4d7fd0 읽기 0.0초 | test 3행 0.2초 (0.0659초/행) | 0으로 바꾼 행 0 | 모델 합 0.2초 | 17.9분
+[H3S] H9 판독기 test = fold 평균: 끝낸 fold [0, 1, 2, 3, 4], 건너뜀 0개 | NaN 0 | 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 17.9분
+[H3S] 구간 끝 h9: 1076초 (17.9분)
+[smoke] F V17H1 스레드 실패 (준비·H9) 셀 27 끝 | 23.7분
+
+######## F V17H1 스레드 실패 (H11 ~ 끝): 셀 29 ~ 48 | 실행 폴더 run_F | 23.7분
+[H3S] 구간 끝 h14_start: 1076초 (17.9분)
+[H7] 14B OOF ntl_lora_v15h11_oof.npz md5 6753d2db06980c417624b03808eff1b9 | 단독 OOF BA 0.3923
+[H7] 14B 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3536.07it/s]
+[H7] 14B 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.3초 | GPU 할당 {}
+CPU 점검: 14B 구조 assert 끔
+[H3S] 구간 끝 h14_ready: 1079초 (18.0분)
+[H7] 14B 검증: 단위 0 fold 0 540행 30.0초 (0.0556초/행) BA 0.0500 (bf16 OOF 0.0500) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4196
+[H7] 14B 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 7.36시간, 단위별 들어가는 fold {0: 118349} → fold 수 k = 3 (최소 1) → 14B 씀, fold [0, 1, 2] | 숨은 test 14B fold 5개 예상 {'4000': 0.3089420074298058, '6000': 0.46341301114470873}
+[H7] 단위 0 (cpu) 14B fold 0: ntl_lora_v15h11_fold0_s42.pt md5 80bb52345183f7fd5ea6832ca606d009 읽기 0.1초 | test 3행 0.3초 (0.1017초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.355 | 모델 합 0.4초 | 18.5분
+[H7] 단위 0 (cpu) 14B fold 1: ntl_lora_v15h11_fold1_s42.pt md5 8143538818eba03cddc8918dba38486b 읽기 0.1초 | test 3행 0.3초 (0.1013초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.349 | 모델 합 0.4초 | 18.5분
+[H7] 단위 0 (cpu) 14B fold 2: ntl_lora_v15h11_fold2_s42.pt md5 89fd103dd3642d3c4908e6c59096e126 읽기 0.1초 | test 3행 0.3초 (0.1025초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.2947 | 모델 합 0.4초 | 18.5분
+[H7] 14B 배치: 예측 4번, 배치 37개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[H7] 14B 판독기 test = fold 평균: 끝낸 fold [0, 1, 2], 건너뜀 0개, 뺌 [] | NaN 0 | 구성 r_h9_h14 = H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 18.5분
+[H3S] 구간 끝 h14: 1110초 (18.5분)
+[smoke] F V17H1 스레드 실패 (H11 ~ 끝) 셀 29 끝 | 24.2분
+[H3S] 구간 끝 h17_start: 1110초 (18.5분)
+[V17] 14B(V17H1) OOF ntl_lora_v17h1_oof.npz md5 4499b91254d3e306eb64db2252848917 | 단독 OOF BA 0.3942
+[V17] 14B(V17H1) 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3447.16it/s]
+[V17] 14B(V17H1) 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.2초 | GPU 할당 {}
+CPU 점검: 14B(V17H1) 구조 assert 끔
+[H3S] 구간 끝 h17_ready: 1112초 (18.5분)
+[V17] 14B(V17H1) 검증: 단위 0 fold 0 540행 30.0초 (0.0556초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4678
+[V17] 14B(V17H1) 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 7.43시간, 단위별 들어가는 fold {0: 118956} → fold 수 k = 3 (최소 1) → 14B(V17H1) 씀, fold [0, 1, 2] | 숨은 test 14B(V17H1) fold 5개 예상 {'4000': 0.3091090991173262, '6000': 0.46366364867598925}
+[V17] 단위 0 14B(V17H1) 스레드 예외: RuntimeError: 점검용 가짜 실패 (V17H1 단위 0)
+[V17] 단위 0 14B(V17H1) 스레드 추적:
+TRACE-BACK (most recent call last):
+  File "<F V17H1 스레드 실패 (H11 ~ 끝) cell 31 정의>", line 353, in h17_worker
+  File "<F V17H1 스레드 실패 (H11 ~ 끝) cell 31 정의>", line 316, in h17_job
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v17/H1_14b_ep2/kernel/smoke_k.py", line 464, in fail17
+    raise RuntimeError("점검용 가짜 실패 (V17H1 단위 0)")
+RuntimeError: 점검용 가짜 실패 (V17H1 단위 0)
+
+[V17] V17 14B(V17H1) 모든 단위 실패: 끝낸 fold []만 씀
+[V17] V17 14B(V17H1) 쓰지 못함 → 14B(V17H1) 없이 그때 구성: AssertionError: 쓸 수 있는 14B(V17H1) fold 모델이 없습니다.
+[V17] 14B(V17H1) 배치: 예측 1번, 배치 34개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[V17] 14B(V17H1) 안 씀: 구성 r_h9_h14 = H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add) 그대로 | 19.1분
+[H3S] 구간 끝 h17: 1143초 (19.1분)
+[smoke] F V17H1 스레드 실패 (H11 ~ 끝) 셀 31 끝 | 24.8분
+n-gram 온도: 0.1
+LoRA 온도: 0.05
+LoRA 자리 = 판독기 앙상블 4B 0.000 / H3m 0.000 / H9 0.571 / H14 0.429 / H17 0.000 (H9 온도 1, H11 온도 1, V17H1 온도 None, 구성 {'mode': 'none', 'cfg': 'r_h9_h14', 'desc': 'H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'})
+DeBERTa 온도: 1
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.4042 (fold 0: 0.4358)
+  deb 단독 OOF BA 0.5972 (fold 0: 0.6065)
+LoRA와 DeBERTa의 1순위가 다른 지문 55.5% | 정확도: LoRA 40.4%, DeBERTa 59.7%, 둘 중 하나라도 맞힘 67.7%
+  OOF BA 0.6346 | lora=0.7, deb=0.2, ng=0.1
+  OOF BA 0.6294 | lora=0.6, deb=0.3, ng=0.1
+  OOF BA 0.6291 | lora=0.5, deb=0.3, ng=0.2
+  OOF BA 0.6280 | lora=0.5, deb=0.4, ng=0.1
+  OOF BA 0.6280 | lora=0.4, deb=0.4, ng=0.2
+  (v6 가중치 lora=0.6, deb=0.0, ng=0.4: OOF BA 0.5364)
+고정한 가중치: ng=0.2, lora=0.6, deb=0.2
+최종 검증 BA (OOF, n=2699): 0.6250 | fold 0만 (v3과 비교용): 0.6268
+[smoke] F V17H1 스레드 실패 (H11 ~ 끝) 셀 33 끝 | 24.8분
+게이트 입력 분기: n-gram, LoRA, DeBERTa
+[gpt] 회사 안 정확도 블렌드 0.696, 특화 분류기 0.680 | alpha 0.75 사용, alpha별 OOF BA {0: 0.625, 0.25: 0.6261, 0.5: 0.6257, 0.75: 0.6253, 1.0: 0.622}
+[gemini] 회사 안 정확도 블렌드 0.673, 특화 분류기 0.667 | alpha 0.25 사용, alpha별 OOF BA {0: 0.6253, 0.25: 0.6276, 0.5: 0.6261, 0.75: 0.6239, 1.0: 0.6239}
+[claude] 회사 안 정확도 블렌드 0.786, 특화 분류기 0.758 | alpha 0.5 사용, alpha별 OOF BA {0: 0.6276, 0.25: 0.6265, 0.5: 0.6276, 0.75: 0.6246, 1.0: 0.6242}
+[glm] 회사 안 정확도 블렌드 0.567, 특화 분류기 0.557 | alpha 1.0 사용, alpha별 OOF BA {0: 0.6276, 0.25: 0.6279, 0.5: 0.6261, 0.75: 0.625, 1.0: 0.6253}
+OOF BA: 블렌드 0.6250 -> 게이트 0.6253 | OOF에서 바뀐 지문 333개, 테스트에서 바뀐 지문 2개 / 3개
+[smoke] F V17H1 스레드 실패 (H11 ~ 끝) 셀 35 끝 | 24.8분
+[smoke] F V17H1 스레드 실패 (H11 ~ 끝) 셀 37 끝 | 24.8분
+[H3S] 구간 끝 gate: 1145초 (19.1분)
+[B3K] X 슬롯 test: 묶음 3개 | A {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | X {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | 순서쌍 0개 | 묶음 계산 0초 | 19.1분
+[B3K] 대리 행 X 슬롯: 하지 않음 (채점 재실행이거나 대리 계산이 꺼짐)
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3710.05it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[B3K] 교차 인코더 seed 42 / test: 순서쌍 0개 0.0초 | 19.1분
+[B3K] 교차 인코더 seed 142 / test: 순서쌍 0개 0.0초 | 19.1분
+[B3K] 교차 인코더 seed 242 / test: 순서쌍 0개 0.0초 | 19.1분
+[B3K] X 슬롯 test 적용: X 0개 / 3행 ({'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0}), 짝 상대 최대 0개, 1순위가 바뀐 지문 0개 | T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0}, β 0.5 | 교차 인코더 2초 | 19.1분
+[H3S] 구간 끝 xslot: 1147초 (19.1분)
+[smoke] F V17H1 스레드 실패 (H11 ~ 끝) 셀 38 끝 | 24.9분
+오답 중 같은 연구소 모델로 틀린 비율: 60.0%
+[smoke] F V17H1 스레드 실패 (H11 ~ 끝) 셀 40 끝 | 24.9분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] F V17H1 스레드 실패 (H11 ~ 끝) 셀 42 끝 | 24.9분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.6253 | 클래스별 예측 수 최소 97 / 최대 186
+  rho=0.35: BA 0.6231 | 클래스별 예측 수 최소 97 / 최대 178  <- 사용
+  rho=0.7 : BA 0.6242 | 클래스별 예측 수 최소 97 / 최대 176
+  rho=1.0 : BA 0.6227 | 클래스별 예측 수 최소 98 / 최대 176
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] F V17H1 스레드 실패 (H11 ~ 끝) 셀 44 끝 | 24.9분
+model
+gemini-3.8-flash    1
+gpt-5.6-terra       1
+gemini-3.7-flash    1
+submission.parquet 저장 완료: (3, 2) | 총 19.1분
+[smoke] F V17H1 스레드 실패 (H11 ~ 끝) 셀 46 끝 | 24.9분
+[H3S] 구간 끝 submission: 1147초 (19.1분)
+[H3S] 공개 test 3행: 1순위 ['gemini-3.8-flash', 'gpt-5.6-terra', 'gemini-3.7-flash'] | 블렌드 가중치 {'ng': 0.2, 'lora': 0.6, 'deb': 0.2} | 온도 {'ng': 0.1, 'lora': 0.05, 'deb': 1.0, 'b8': nan}
+[H3S] OOF 점검: blend 0.624976 (기대 0.668693) / gate 0.625342 (기대 0.666848) / sk_nox 0.623115 (기대 0.665727) / gate_x 0.631638 (기대 0.673512) / sk 0.630895 (기대 0.674248) | 차이 최대 0.043717 (어긋남, 허용 0.0005) | X 전체 OOF T {'gem': 1.5, 'glm': 1.0, 'fg53': 3.0, 'fgfl': 8.0} = 설정 False
+[H3S] 구간 끝 end: 1190초 (19.8분)
+[H3S] 시간(분, 구간 끝 이름): ngram 1.1 + deberta 0.0 + h3s_start 16.3 + prep8 0.0 + h9_start 0.0 + h9_ready 0.0 + h9 0.4 + h14_start 0.0 + h14_ready 0.0 + h14 0.5 + h17_start 0.0 + h17_ready 0.0 + h17 0.5 + gate 0.0 + xslot 0.0 + submission 0.0 + end 0.7 = 19.8
+[H3S] H3m fold 모델 0개 끝냄 / 0개 건너뜀 | 어댑터 읽기 평균 nan초 | 알림 3개 ['V17 14B(V17H1) 단위 0 스레드 실패: RuntimeError: 점검용 가짜 실패 (V17H1 단위 0)', 'V17 14B(V17H1) 모든 단위 실패: 끝낸 fold []만 씀', 'V17 14B(V17H1) 쓰지 못함 → 14B(V17H1) 없이 그때 구성: AssertionError: 쓸 수 있는 14B(V17H1) fold 모델이 없습니다.']
+[H3S] H9: 씀 True | 구성 {'mode': 'none', 'cfg': 'r_h9_h14', 'desc': 'H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.0387616166362056), '1': (1.0, 0.039889064541569465)} | fold [0, 1, 2, 3, 4] 건너뜀 0 | 숨은 test H9 추론 예상 {'4000': 0.129205388787352, '6000': 0.193808083181028} | GPU 최대 할당 None
+[H7] 14B: 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14', 'desc': 'H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.05560956133736505, 0, 0, 0.4196149408817291)} | fold 수 규칙 {'avail_h': 7.358480735643043, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.08351986054910554, 's_per_row': {'0': 0.05560956133736505}, 'fit': {'0': 118349}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0, 1, 2] 건너뜀 0 뺌 [] | 숨은 test 14B fold 5개 예상 {'4000': 0.3089420074298058, '6000': 0.46341301114470873} | GPU 최대 할당 None
+[H7] H11 숨은 test fold 3개(R22) 예상 {'4000': 0.1854127077703123, '6000': 0.278095309999254}
+[V17] 14B(V17H1): 씀 False | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14', 'desc': 'H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.05563963784111871, 0, 0, 0.4678323268890381)} | fold 수 규칙 {'avail_h': 7.432597664992015, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.0, 's_per_row': {'0': 0.05563963784111871}, 'fit': {'0': 118956}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold None 건너뜀 0 뺌 [] | 숨은 test fold 3개(R22) 예상 {'4000': 0.18551380499645514, '6000': 0.278246534731653} | GPU 최대 할당 None
+[V17] 숨은 test 판독기 추론 합 예상(H9 fold 5 + 쓴 14B 판독기 fold 3씩, 검증 행 속도): {'4000': 0.31, '6000': 0.47} 시간 (n-gram·DeBERTa·X 약 0.8시간, 14B 몸통 읽기·검증은 따로) | 이 실행 경과 19.8분
+== H3S DONE ==
+[smoke] F V17H1 스레드 실패 (H11 ~ 끝) 셀 47 끝 | 25.6분
+[smoke] F V17H1 스레드 실패 (H11 ~ 끝) 셀 48 끝 | 25.6분
+PASS F V17H1 test 스레드가 실패하면(단위 하나) 끝낸 fold가 없어 V17H1 없이 r_h9_h14, 알림 '모든 단위 실패'·'쓰지 못함', 끝까지 감 ['V17 14B(V17H1) 단위 0 스레드 실패: RuntimeError: 점검용 가짜 실패 (V17H1 단위 0)', 'V17 14B(V17H1) 모든 단위 실패: 끝낸 fold []만 씀', 'V17 14B(V17H1) 쓰지 못함 → 14B(V17H1) 없이 그때 구성: AssertionError: 쓸 수 있는 14B(V17H1) fold 모델이 없습니다.']
+
+######## H H9 없음 (준비·H9): 셀 25 ~ 27 | 실행 폴더 run_H | 25.6분
+[H3S] 구간 끝 h3s_start: 1190초 (19.8분)
+[H3S] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'devices': ['cpu', 'cpu'], 'test_rows': 3, 'commit': True, 'slot': 'lora_mix', 'n_gpu': 0}
+[H3] v17-H1: H3m 추론 뺌 | 8B 몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/tiny_qwen3 | 장치 ['cpu', 'cpu'] | fold 표 [540, 540, 540, 539, 540] | 19.8분
+[H3S] 구간 끝 prep8: 1190초 (19.8분)
+[smoke] H H9 없음 (준비·H9) 셀 25 끝 | 25.6분
+[H3S] 구간 끝 h9_start: 1190초 (19.8분)
+[H3S] H3S H9 쓰지 못함 → H9 없이 (b′) 구성: AssertionError: H9 fold 어댑터가 입력에 없습니다: {0: PosixPath('/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input/datasets/blkbeansoymilk/ntl-v15-h9-weights/ntl_lora_v15h9_fold0_s42.pt')
+[H3S] H9 안 씀: 구성 r = 판독기 없음 (H9·H11·V17H1 실행 셀이 쓰면 더함) 그대로 | 19.8분
+[H3S] 구간 끝 h9: 1190초 (19.8분)
+[smoke] H H9 없음 (준비·H9) 셀 27 끝 | 25.6분
+
+######## H H9 없음 (H11 ~ 끝): 셀 29 ~ 48 | 실행 폴더 run_H | 25.6분
+[H3S] 구간 끝 h14_start: 1190초 (19.8분)
+[H7] 14B OOF ntl_lora_v15h11_oof.npz md5 6753d2db06980c417624b03808eff1b9 | 단독 OOF BA 0.3923
+[H7] 14B 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3412.81it/s]
+[H7] 14B 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.3초 | GPU 할당 {}
+CPU 점검: 14B 구조 assert 끔
+[H3S] 구간 끝 h14_ready: 1192초 (19.9분)
+[H7] 14B 검증: 단위 0 fold 0 540행 29.8초 (0.0551초/행) BA 0.0500 (bf16 OOF 0.0500) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4196
+[H7] 14B 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 7.33시간, 단위별 들어가는 fold {0: 118400} → fold 수 k = 3 (최소 1) → 14B 씀, fold [0, 1, 2] | 숨은 test 14B fold 5개 예상 {'4000': 0.30629526440498756, '6000': 0.45944289660748133}
+[H7] 단위 0 (cpu) 14B fold 0: ntl_lora_v15h11_fold0_s42.pt md5 80bb52345183f7fd5ea6832ca606d009 읽기 0.1초 | test 3행 0.3초 (0.1000초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.355 | 모델 합 0.4초 | 20.4분
+[H7] 단위 0 (cpu) 14B fold 1: ntl_lora_v15h11_fold1_s42.pt md5 8143538818eba03cddc8918dba38486b 읽기 0.1초 | test 3행 0.3초 (0.1012초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.349 | 모델 합 0.4초 | 20.4분
+[H7] 단위 0 (cpu) 14B fold 2: ntl_lora_v15h11_fold2_s42.pt md5 89fd103dd3642d3c4908e6c59096e126 읽기 0.1초 | test 3행 0.3초 (0.0994초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.2947 | 모델 합 0.4초 | 20.4분
+[H7] 14B 배치: 예측 4번, 배치 37개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[H7] 14B 판독기 test = fold 평균: 끝낸 fold [0, 1, 2], 건너뜀 0개, 뺌 [] | NaN 0 | 구성 r_h14 = H11(14B) fold 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 20.4분
+[H3S] 구간 끝 h14: 1223초 (20.4분)
+[smoke] H H9 없음 (H11 ~ 끝) 셀 29 끝 | 26.1분
+[H3S] 구간 끝 h17_start: 1223초 (20.4분)
+[V17] 14B(V17H1) OOF ntl_lora_v17h1_oof.npz md5 4499b91254d3e306eb64db2252848917 | 단독 OOF BA 0.3942
+[V17] 14B(V17H1) 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3384.66it/s]
+[V17] 14B(V17H1) 판독기 올림 (cpu, ['cpu', 'cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.1초 | GPU 할당 {}
+CPU 점검: 14B(V17H1) 구조 assert 끔
+[H3S] 구간 끝 h17_ready: 1225초 (20.4분)
+[V17] 14B(V17H1) 검증: 단위 0 fold 0 540행 30.5초 (0.0564초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4678
+[V17] 14B(V17H1) 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 7.40시간, 단위별 들어가는 fold {0: 116810} → fold 수 k = 3 (최소 1) → 14B(V17H1) 씀, fold [0, 1, 2] | 숨은 test 14B(V17H1) fold 5개 예상 {'4000': 0.313435510843379, '6000': 0.4701532662650685}
+[V17] 단위 0 (cpu) 14B(V17H1) fold 0: ntl_lora_v17h1_fold0_s42.pt md5 b75243e5855d2dee05839ebef1eaef38 읽기 0.1초 | test 3행 0.3초 (0.1004초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.4152 | 모델 합 0.4초 | 20.9분
+[V17] 단위 0 (cpu) 14B(V17H1) fold 1: ntl_lora_v17h1_fold1_s42.pt md5 02789bd8639803c58bb1be226f4fa75b 읽기 0.1초 | test 3행 0.3초 (0.1007초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.342 | 모델 합 0.4초 | 20.9분
+[V17] 단위 0 (cpu) 14B(V17H1) fold 2: ntl_lora_v17h1_fold2_s42.pt md5 c430c2f0d3f9cd94370a11e884698ef7 읽기 0.1초 | test 3행 0.3초 (0.0991초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.2885 | 모델 합 0.4초 | 20.9분
+[V17] 14B(V17H1) 배치: 예측 4번, 배치 37개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[V17] 14B(V17H1) 판독기 test = fold 평균: 끝낸 fold [0, 1, 2], 건너뜀 0개, 뺌 [] | NaN 0 | 구성 r_h14_h17 = H11(14B) fold 평균 0.500 / V17H1(14B) fold 평균 0.500 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 2.0} | 21.0분
+[H3S] 구간 끝 h17: 1257초 (21.0분)
+[smoke] H H9 없음 (H11 ~ 끝) 셀 31 끝 | 26.7분
+n-gram 온도: 0.1
+LoRA 온도: 0.05
+LoRA 자리 = 판독기 앙상블 4B 0.000 / H3m 0.000 / H9 0.000 / H14 0.500 / H17 0.500 (H9 온도 None, H11 온도 1, V17H1 온도 1, 구성 {'mode': 'none', 'cfg': 'r_h14_h17', 'desc': 'H11(14B) fold 평균 0.500 / V17H1(14B) fold 평균 0.500 + clean3 X (가중 --w 고정 (틀 점검), add)'})
+DeBERTa 온도: 1
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.3957 (fold 0: 0.4245)
+  deb 단독 OOF BA 0.5972 (fold 0: 0.6065)
+LoRA와 DeBERTa의 1순위가 다른 지문 57.5% | 정확도: LoRA 39.6%, DeBERTa 59.7%, 둘 중 하나라도 맞힘 68.1%
+  OOF BA 0.6287 | lora=0.6, deb=0.3, ng=0.1
+  OOF BA 0.6280 | lora=0.5, deb=0.4, ng=0.1
+  OOF BA 0.6276 | lora=0.4, deb=0.4, ng=0.2
+  OOF BA 0.6272 | lora=0.6, deb=0.4, ng=0.0
+  OOF BA 0.6261 | lora=0.5, deb=0.5, ng=0.0
+  (v6 가중치 lora=0.6, deb=0.0, ng=0.4: OOF BA 0.5342)
+고정한 가중치: ng=0.2, lora=0.6, deb=0.2
+최종 검증 BA (OOF, n=2699): 0.6216 | fold 0만 (v3과 비교용): 0.6211
+[smoke] H H9 없음 (H11 ~ 끝) 셀 33 끝 | 26.7분
+게이트 입력 분기: n-gram, LoRA, DeBERTa
+[gpt] 회사 안 정확도 블렌드 0.687, 특화 분류기 0.683 | alpha 0.75 사용, alpha별 OOF BA {0: 0.6216, 0.25: 0.6242, 0.5: 0.6228, 0.75: 0.622, 1.0: 0.6216}
+[gemini] 회사 안 정확도 블렌드 0.670, 특화 분류기 0.655 | alpha 0.25 사용, alpha별 OOF BA {0: 0.622, 0.25: 0.6242, 0.5: 0.622, 0.75: 0.6202, 1.0: 0.619}
+[claude] 회사 안 정확도 블렌드 0.784, 특화 분류기 0.761 | alpha 0.5 사용, alpha별 OOF BA {0: 0.6242, 0.25: 0.6224, 0.5: 0.6235, 0.75: 0.6216, 1.0: 0.619}
+[glm] 회사 안 정확도 블렌드 0.577, 특화 분류기 0.567 | alpha 1.0 사용, alpha별 OOF BA {0: 0.6235, 0.25: 0.6242, 0.5: 0.6235, 0.75: 0.6213, 1.0: 0.6216}
+OOF BA: 블렌드 0.6216 -> 게이트 0.6216 | OOF에서 바뀐 지문 311개, 테스트에서 바뀐 지문 1개 / 3개
+[smoke] H H9 없음 (H11 ~ 끝) 셀 35 끝 | 26.7분
+[smoke] H H9 없음 (H11 ~ 끝) 셀 37 끝 | 26.7분
+[H3S] 구간 끝 gate: 1259초 (21.0분)
+[B3K] X 슬롯 test: 묶음 3개 | A {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | X {'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0} | 순서쌍 0개 | 묶음 계산 0초 | 21.0분
+[B3K] 대리 행 X 슬롯: 하지 않음 (채점 재실행이거나 대리 계산이 꺼짐)
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 4306.15it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[B3K] 교차 인코더 seed 42 / test: 순서쌍 0개 0.0초 | 21.0분
+[B3K] 교차 인코더 seed 142 / test: 순서쌍 0개 0.0초 | 21.0분
+[B3K] 교차 인코더 seed 242 / test: 순서쌍 0개 0.0초 | 21.0분
+[B3K] X 슬롯 test 적용: X 0개 / 3행 ({'gem': 0, 'glm': 0, 'fg53': 0, 'fgfl': 0}), 짝 상대 최대 0개, 1순위가 바뀐 지문 0개 | T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 2.0}, β 0.5 | 교차 인코더 2초 | 21.0분
+[H3S] 구간 끝 xslot: 1261초 (21.0분)
+[smoke] H H9 없음 (H11 ~ 끝) 셀 38 끝 | 26.8분
+오답 중 같은 연구소 모델로 틀린 비율: 60.3%
+[smoke] H H9 없음 (H11 ~ 끝) 셀 40 끝 | 26.8분
+테스트 묶음 3개, 중심화 대상 지문 0개 / 3개 | 중심화 강도 γ(n_c) = G2
+[smoke] H H9 없음 (H11 ~ 끝) 셀 42 끝 | 26.8분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.6216 | 클래스별 예측 수 최소 99 / 최대 179
+  rho=0.35: BA 0.6187 | 클래스별 예측 수 최소 99 / 최대 175  <- 사용
+  rho=0.7 : BA 0.6216 | 클래스별 예측 수 최소 100 / 최대 174
+  rho=1.0 : BA 0.6227 | 클래스별 예측 수 최소 100 / 최대 174
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트 지문 3개 < 200개라 테스트에는 적용하지 않습니다.
+[smoke] H H9 없음 (H11 ~ 끝) 셀 44 끝 | 26.8분
+model
+gemini-3.8-flash    1
+gpt-5.6-terra       1
+gemini-3.7-flash    1
+submission.parquet 저장 완료: (3, 2) | 총 21.0분
+[smoke] H H9 없음 (H11 ~ 끝) 셀 46 끝 | 26.8분
+[H3S] 구간 끝 submission: 1262초 (21.0분)
+[H3S] 공개 test 3행: 1순위 ['gemini-3.8-flash', 'gpt-5.6-terra', 'gemini-3.7-flash'] | 블렌드 가중치 {'ng': 0.2, 'lora': 0.6, 'deb': 0.2} | 온도 {'ng': 0.1, 'lora': 0.05, 'deb': 1.0, 'b8': nan}
+[H3S] OOF 점검: blend 0.621641 (기대 0.660897) / gate 0.621633 (기대 0.660534) / sk_nox 0.618668 (기대 0.659421) / gate_x 0.629411 (기대 0.666828) / sk 0.629411 (기대 0.666090) | 차이 최대 0.040753 (어긋남, 허용 0.0005) | X 전체 OOF T {'gem': 1.0, 'glm': 1.0, 'fg53': 8.0, 'fgfl': 8.0} = 설정 False
+[H3S] 구간 끝 end: 1303초 (21.7분)
+[H3S] 시간(분, 구간 끝 이름): ngram 1.1 + deberta 0.0 + h3s_start 18.7 + prep8 0.0 + h9_start 0.0 + h9 0.0 + h14_start 0.0 + h14_ready 0.0 + h14 0.5 + h17_start 0.0 + h17_ready 0.0 + h17 0.5 + gate 0.0 + xslot 0.0 + submission 0.0 + end 0.7 = 21.7
+[H3S] H3m fold 모델 0개 끝냄 / 0개 건너뜀 | 어댑터 읽기 평균 nan초 | 알림 1개 ["H3S H9 쓰지 못함 → H9 없이 (b′) 구성: AssertionError: H9 fold 어댑터가 입력에 없습니다: {0: PosixPath('/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input/datasets/blkbeansoymilk/ntl-v15-h9-weights/ntl_lora_v15h9_fold0_s42.pt')"]
+[H3S] H9: 씀 False | 구성 {'mode': 'none', 'cfg': 'r_h14_h17', 'desc': 'H11(14B) fold 평균 0.500 / V17H1(14B) fold 평균 0.500 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {} | fold None 건너뜀 0 | 숨은 test H9 추론 예상 None | GPU 최대 할당 None
+[H7] 14B: 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h14_h17', 'desc': 'H11(14B) fold 평균 0.500 / V17H1(14B) fold 평균 0.500 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.055133147592897766, 0, 0, 0.4196149408817291)} | fold 수 규칙 {'avail_h': 7.327111316082654, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.08351898541936169, 's_per_row': {'0': 0.055133147592897766}, 'fit': {'0': 118400}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0, 1, 2] 건너뜀 0 뺌 [] | 숨은 test 14B fold 5개 예상 {'4000': 0.30629526440498756, '6000': 0.45944289660748133} | GPU 최대 할당 None
+[H7] H11 숨은 test fold 3개(R22) 예상 {'4000': 0.18382497786003865, '6000': 0.27571355718153495}
+[V17] 14B(V17H1): 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h14_h17', 'desc': 'H11(14B) fold 평균 0.500 / V17H1(14B) fold 평균 0.500 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.05641839195180822, 0, 0, 0.4678323268890381)} | fold 수 규칙 {'avail_h': 7.401167679429054, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.0, 's_per_row': {'0': 0.05641839195180822}, 'fit': {'0': 116810}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0, 1, 2] 건너뜀 0 뺌 [] | 숨은 test fold 3개(R22) 예상 {'4000': 0.1881103412604626, '6000': 0.2821409945134763} | GPU 최대 할당 None
+[V17] 숨은 test 판독기 추론 합 예상(H9 fold 5 + 쓴 14B 판독기 fold 3씩, 검증 행 속도): {'4000': nan, '6000': nan} 시간 (n-gram·DeBERTa·X 약 0.8시간, 14B 몸통 읽기·검증은 따로) | 이 실행 경과 21.7분
+== H3S DONE ==
+[smoke] H H9 없음 (H11 ~ 끝) 셀 47 끝 | 27.5분
+[smoke] H H9 없음 (H11 ~ 끝) 셀 48 끝 | 27.5분
+PASS H H9를 못 쓰면 구성 r_h14_h17(H9 몫을 빼고 다시 정규화), H11·V17H1 fold 3개씩, 끝까지 감 {'mode': 'none', 'cfg': 'r_h14_h17', 'desc': 'H11(14B) fold 평균 0.500 / V17H1(14B) fold 평균 0.500 + clean3 X (가중 --w 고정 (틀 점검), add)'}
+
+######## Z0 셋 다 없음 (준비·H9): 셀 25 ~ 27 | 실행 폴더 run_Z0 | 27.5분
+[H3S] 구간 끝 h3s_start: 1303초 (21.7분)
+[H3S] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'devices': ['cpu', 'cpu'], 'test_rows': 3, 'commit': True, 'slot': 'lora_mix', 'n_gpu': 0}
+[H3] v17-H1: H3m 추론 뺌 | 8B 몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/tiny_qwen3 | 장치 ['cpu', 'cpu'] | fold 표 [540, 540, 540, 539, 540] | 21.7분
+[H3S] 구간 끝 prep8: 1303초 (21.7분)
+[smoke] Z0 셋 다 없음 (준비·H9) 셀 25 끝 | 27.5분
+[H3S] 구간 끝 h9_start: 1303초 (21.7분)
+[H3S] H3S H9 쓰지 못함 → H9 없이 (b′) 구성: AssertionError: H9 fold 어댑터가 입력에 없습니다: {0: PosixPath('/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input/datasets/blkbeansoymilk/ntl-v15-h9-weights/ntl_lora_v15h9_fold0_s42.pt')
+[H3S] H9 안 씀: 구성 r = 판독기 없음 (H9·H11·V17H1 실행 셀이 쓰면 더함) 그대로 | 21.7분
+[H3S] 구간 끝 h9: 1303초 (21.7분)
+[smoke] Z0 셋 다 없음 (준비·H9) 셀 27 끝 | 27.5분
+
+######## Z0 셋 다 없음 (H11 ~ 끝): 셀 29 ~ 48 | 실행 폴더 run_Z0 | 27.5분
+[H3S] 구간 끝 h14_start: 1303초 (21.7분)
+[H7] 14B OOF ntl_lora_v15h11_oof.npz md5 6753d2db06980c417624b03808eff1b9 | 단독 OOF BA 0.3923
+[H7] H7 14B 쓰지 못함 → 14B 없이 그때 구성: OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/no_such_base'. Use `repo_type` argument if needed
+[H7] 14B 안 씀: 구성 r = 판독기 없음 (H9·H11·V17H1 실행 셀이 쓰면 더함) 그대로 | 21.7분
+[H3S] 구간 끝 h14: 1303초 (21.7분)
+[smoke] Z0 셋 다 없음 (H11 ~ 끝) 셀 29 끝 | 27.5분
+[H3S] 구간 끝 h17_start: 1303초 (21.7분)
+[V17] 14B(V17H1) OOF ntl_lora_v17h1_oof.npz md5 4499b91254d3e306eb64db2252848917 | 단독 OOF BA 0.3942
+[V17] V17 14B(V17H1) 쓰지 못함 → 14B(V17H1) 없이 그때 구성: OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/no_such_base'. Use `repo_type` argument if needed
+[V17] 14B(V17H1) 안 씀: 구성 r = 판독기 없음 (H9·H11·V17H1 실행 셀이 쓰면 더함) 그대로 | 21.7분
+[H3S] 구간 끝 h17: 1304초 (21.7분)
+[smoke] Z0 셋 다 없음 (H11 ~ 끝) 셀 31 끝 | 27.5분
+n-gram 온도: 0.1
+LoRA 온도: 0.05
+== H3S FAIL == (판독기 없음) 구성 {'mode': 'none', 'cfg': 'r', 'desc': '판독기 없음 (H9·H11·V17H1 실행 셀이 쓰면 더함)'} | 알림 ["H3S H9 쓰지 못함 → H9 없이 (b′) 구성: AssertionError: H9 fold 어댑터가 입력에 없습니다: {0: PosixPath('/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input/datasets/blkbeansoymilk/ntl-v15-h9-weights/ntl_lora_v15h9_fold0_s42.pt')", "H7 14B 쓰지 못함 → 14B 없이 그때 구성: OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/no_such_base'. Use `repo_type` argument if needed", "V17 14B(V17H1) 쓰지 못함 → 14B(V17H1) 없이 그때 구성: OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/no_such_base'. Use `repo_type` argument if needed"]
+[smoke] Z0 셋 다 없음 (H11 ~ 끝) 셀 33 예외: RuntimeError: v17-H1: 쓸 수 있는 판독기가 없습니다 (H9·H11·V17H1 모두 못 씀).
+PASS Z0 H9·H11·V17H1을 모두 못 쓰면 블렌드 셀에서 '== H3S FAIL == (판독기 없음)'으로 멈춤, 제출 파일 없음 RuntimeError: v17-H1: 쓸 수 있는 판독기가 없습니다 (H9·H11·V17H1 모두 못 씀).
+PASS B 입력에 Qwen 4b·8b·14b-base가 함께 있으면 8B = 8b-base, H11·V17H1 = 같은 14b-base /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input_B/models/qwen-3/transformers/8b-base/1 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input_B/models/qwen-3/transformers/14b-base/1 | /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input_B/models/qwen-3/transformers/14b-base/1
+
+######## D test 240행: 셀 6 ~ 48 | 실행 폴더 run_D | 27.5분
+[smoke] D test 240행 셀 6 끝 | 27.5분
+[smoke] D test 240행 셀 7 끝 | 27.5분
+[smoke] D test 240행 셀 8 끝 | 27.5분
+train (2699, 4), 프롬프트 150개, test (254, 2)
+Open Pool: 없음 (train만 사용)
+프롬프트당 지문 수: {18: 149, 17: 1}
+단어 수 분포: {'min': 36.0, '50%': 101.0, 'max': 274.0}
+H41 대리: 채점 재실행이거나 test가 커서 대리 계산을 하지 않습니다.
+[H3S] nf4 사전 점검: GPU가 없어 건너뜀
+[smoke] D test 240행 셀 10 끝 | 27.5분
+[smoke] D test 240행 셀 12 끝 | 27.5분
+프롬프트 그룹 KFold BA: 0.3115
+일반 KFold BA        : 0.1530
+무작위 추측 BA       : 0.0556
+[smoke] D test 240행 셀 14 끝 | 27.9분
+특성 수: 197085 | 0.6분
+문체 피처 27개, alpha=0.2 | 0.7분
+train 가중치  1.0: OOF BA 0.3864 (fold별 [0.361, 0.402, 0.394, 0.378, 0.396]) | 1.0분
+선택한 train 가중치: 1.0 -> n-gram OOF BA: 0.3864
+n-gram 구간까지 프로세스 최대 메모리(RSS): 2.4GB | 1.1분
+[H3S] 구간 끝 ngram: 68초 (1.1분)
+[smoke] D test 240행 셀 16 끝 | 28.6분
+[smoke] D test 240행 셀 18 끝 | 28.6분
+device=cpu | v17-H1: 4B 추론 뺌 (lora_oof·lora_test = 0 자리 표시, 몫 0) | 1.1분
+[smoke] D test 240행 셀 19 끝 | 28.6분
+[smoke] D test 240행 셀 21 끝 | 28.6분
+DeBERTa 폴더=/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base, 실행=True
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3989.28it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+저장된 DeBERTa 결과를 사용합니다: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input_D/datasets/blkbeansoymilk/ntl-deberta-v11h4/ntl_deb_v11h4_oof.npz ['/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/input_D/datasets/blkbeansoymilk/ntl-deberta-v11h4/ntl_deb_v11h4_full.pt']
+테스트 로짓: train 전체로 학습한 모델 1개
+DeBERTa OOF BA: 0.5972 (fold 0: 0.6065) | 1.2분
+[H3S] 구간 끝 deberta: 72초 (1.2분)
+[smoke] D test 240행 셀 22 끝 | 28.7분
+[smoke] D test 240행 셀 24 끝 | 28.7분
+[H3S] 구간 끝 h3s_start: 72초 (1.2분)
+[H3S] 환경: {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'devices': ['cpu'], 'test_rows': 254, 'commit': False, 'slot': 'lora_mix', 'n_gpu': 0}
+[H3] v17-H1: H3m 추론 뺌 | 8B 몸통 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v17/H1/kernel_smoke_standin/tiny_qwen3 | 장치 ['cpu'] | fold 표 [540, 540, 540, 539, 540] | 1.2분
+[H3S] 구간 끝 prep8: 72초 (1.2분)
+[smoke] D test 240행 셀 25 끝 | 28.7분
+[H3S] 구간 끝 h9_start: 72초 (1.2분)
+[H3S] H9 OOF ntl_lora_v15h9_oof.npz md5 515b45957115cd4180ed0fc1096b7195 | 단독 OOF BA 0.3923
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3215.27it/s]
+[H3K] 판독기 올림 (cpu): Qwen3Model hidden 32 / 원래 18층 / 남긴 층 18 / LoRA 층 72 / Linear4bit 0 / 학습 파라미터 69,010 / 누락 키 0 / 남는 키 0 (남긴 층 것 0) | 어텐션 sdpa | 임베딩 torch.float32 | autocast None | bitsandbytes None | 읽기 0.1초, 합 1.4초
+CPU 점검: 8B 구조 assert 끔
+[H3S] 구간 끝 h9_ready: 73초 (1.2분)
+[H3S] H9 fp16 검증: GPU 0 fold 0 540행 19.8초 (0.0367초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0
+[H3S] H9 일치 기준 0.98 → 통과 | 끝 예상 0.29시간 (예산 8.0시간) → H9 씀 | 숨은 test H9 추론 예상 {'4000': 0.20379552380047708, '6000': 0.3056932857007156}
+[H3S] GPU 0 (cpu) H9 fold 0: ntl_lora_v15h9_fold0_s42.pt md5 d0381895f89672892e388b6a9f3c86a8 읽기 0.0초 | test 254행 10.4초 (0.0409초/행) | 0으로 바꾼 행 0 | 모델 합 10.4초 | 1.7분
+[H3S] GPU 0 (cpu) H9 fold 1: ntl_lora_v15h9_fold1_s42.pt md5 242c00e49b147adda65bacc25d4a2980 읽기 0.0초 | test 254행 10.0초 (0.0394초/행) | 0으로 바꾼 행 0 | 모델 합 10.1초 | 1.9분
+[H3S] GPU 0 (cpu) H9 fold 2: ntl_lora_v15h9_fold2_s42.pt md5 c7a8d00e5f63ca9e82086c9c244ece66 읽기 0.0초 | test 254행 10.0초 (0.0392초/행) | 0으로 바꾼 행 0 | 모델 합 10.0초 | 2.1분
+[H3S] GPU 0 (cpu) H9 fold 3: ntl_lora_v15h9_fold3_s42.pt md5 eb5de498a56ea29404300bd89f6fc35b 읽기 0.0초 | test 254행 9.9초 (0.0389초/행) | 0으로 바꾼 행 0 | 모델 합 9.9초 | 2.2분
+[H3S] GPU 0 (cpu) H9 fold 4: ntl_lora_v15h9_fold4_s42.pt md5 b719a6eb8a7cd020aa243db5cf4d7fd0 읽기 0.0초 | test 254행 9.9초 (0.0389초/행) | 0으로 바꾼 행 0 | 모델 합 9.9초 | 2.4분
+[H3S] H9 판독기 test = fold 평균: 끝낸 fold [0, 1, 2, 3, 4], 건너뜀 0개 | NaN 0 | 구성 r_h9 = H9 fold 5개 평균 1.000 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 2.4분
+[H3S] 구간 끝 h9: 144초 (2.4분)
+[smoke] D test 240행 셀 27 끝 | 29.9분
+[H3S] 구간 끝 h14_start: 144초 (2.4분)
+[H7] 14B OOF ntl_lora_v15h11_oof.npz md5 6753d2db06980c417624b03808eff1b9 | 단독 OOF BA 0.3923
+[H7] 14B 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3143.04it/s]
+[H7] 14B 판독기 올림 (cpu, ['cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.3초 | GPU 할당 {}
+CPU 점검: 14B 구조 assert 끔
+[H3S] 구간 끝 h14_ready: 146초 (2.4분)
+[H7] 14B 검증: 단위 0 fold 0 540행 30.5초 (0.0565초/행) BA 0.0500 (bf16 OOF 0.0500) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4196
+[H7] 14B 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 7.61시간, 단위별 들어가는 fold {0: 1899} → fold 수 k = 3 (최소 1) → 14B 씀, fold [0, 1, 2] | 숨은 test 14B fold 5개 예상 {'4000': 0.31396426291132173, '6000': 0.47094639436698255}
+[H7] 단위 0 (cpu) 14B fold 0: ntl_lora_v15h11_fold0_s42.pt md5 80bb52345183f7fd5ea6832ca606d009 읽기 0.1초 | test 254행 15.1초 (0.0594초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.4164 | 모델 합 15.2초 | 3.2분
+[H7] 단위 0 (cpu) 14B fold 1: ntl_lora_v15h11_fold1_s42.pt md5 8143538818eba03cddc8918dba38486b 읽기 0.1초 | test 254행 15.1초 (0.0595초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.3992 | 모델 합 15.2초 | 3.5분
+[H7] 단위 0 (cpu) 14B fold 2: ntl_lora_v15h11_fold2_s42.pt md5 89fd103dd3642d3c4908e6c59096e126 읽기 0.1초 | test 254행 15.0초 (0.0589초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.3508 | 모델 합 15.0초 | 3.7분
+[H7] 14B 배치: 예측 4번, 배치 82개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[H7] 14B 판독기 test = fold 평균: 끝낸 fold [0, 1, 2], 건너뜀 0개, 뺌 [] | NaN 0 | 구성 r_h9_h14 = H9 fold 5개 평균 0.571 / H11(14B) fold 평균 0.429 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} | 3.7분
+[H3S] 구간 끝 h14: 223초 (3.7분)
+[smoke] D test 240행 셀 29 끝 | 31.2분
+[H3S] 구간 끝 h17_start: 223초 (3.7분)
+[V17] 14B(V17H1) OOF ntl_lora_v17h1_oof.npz md5 4499b91254d3e306eb64db2252848917 | 단독 OOF BA 0.3942
+[V17] 14B(V17H1) 토크나이저: dataset | Kaggle tokenizer_config md5 e790de07abf60fd060710bd1ecac2623 | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3671.03it/s]
+[V17] 14B(V17H1) 판독기 올림 (cpu, ['cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 0.2초, 합 2.0초 | GPU 할당 {}
+CPU 점검: 14B(V17H1) 구조 assert 끔
+[H3S] 구간 끝 h17_ready: 225초 (3.7분)
+[V17] 14B(V17H1) 검증: 단위 0 fold 0 540행 30.1초 (0.0558초/행) BA 0.0537 (bf16 OOF 0.0537) | 1순위 일치 1.0000 (다른 행 0), 로짓 최대 차이 0, 0으로 바꾼 행 0 | 은닉 상태 NaN·inf 0, 최대 |h| 0.4678
+[V17] 14B(V17H1) 일치·넘침 기준(일치 ≥ 0.98, 비정상 0) → 통과 | 남은 시간 7.68시간, 단위별 들어가는 fold {0: 1942} → fold 수 k = 3 (최소 1) → 14B(V17H1) 씀, fold [0, 1, 2] | 숨은 test 14B(V17H1) fold 5개 예상 {'4000': 0.310004086160856, '6000': 0.46500612924128404}
+[V17] 단위 0 (cpu) 14B(V17H1) fold 0: ntl_lora_v17h1_fold0_s42.pt md5 b75243e5855d2dee05839ebef1eaef38 읽기 0.1초 | test 254행 15.2초 (0.0599초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.4761 | 모델 합 15.3초 | 4.5분
+[V17] 단위 0 (cpu) 14B(V17H1) fold 1: ntl_lora_v17h1_fold1_s42.pt md5 02789bd8639803c58bb1be226f4fa75b 읽기 0.1초 | test 254행 15.1초 (0.0595초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.4243 | 모델 합 15.2초 | 4.8분
+[V17] 단위 0 (cpu) 14B(V17H1) fold 2: ntl_lora_v17h1_fold2_s42.pt md5 c430c2f0d3f9cd94370a11e884698ef7 읽기 0.1초 | test 254행 16.0초 (0.0630초/행) | 0으로 바꾼 행 0 | 은닉 NaN·inf 0 최대 |h| 0.3525 | 모델 합 16.1초 | 5.0분
+[V17] 14B(V17H1) 배치: 예측 4번, 배치 82개, 예산 쪼갬 0번, OOM 쪼갬 0번, 최대 16행·9312토큰 (예산 10240)
+[V17] 14B(V17H1) 판독기 test = fold 평균: 끝낸 fold [0, 1, 2], 건너뜀 0개, 뺌 [] | NaN 0 | 구성 r_h9_h14_h17 = H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add) | X T {'gem': 1.5, 'glm': 5.0, 'fg53': 8.0, 'fgfl': 3.0} | 5.0분
+[H3S] 구간 끝 h17: 302초 (5.0분)
+[smoke] D test 240행 셀 31 끝 | 32.5분
+n-gram 온도: 0.1
+LoRA 온도: 0.05
+LoRA 자리 = 판독기 앙상블 4B 0.000 / H3m 0.000 / H9 0.400 / H14 0.300 / H17 0.300 (H9 온도 1, H11 온도 1, V17H1 온도 1, 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'})
+DeBERTa 온도: 1
+   ng 단독 OOF BA 0.3864 (fold 0: 0.3615)
+ lora 단독 OOF BA 0.4068 (fold 0: 0.4432)
+  deb 단독 OOF BA 0.5972 (fold 0: 0.6065)
+LoRA와 DeBERTa의 1순위가 다른 지문 55.7% | 정확도: LoRA 40.7%, DeBERTa 59.7%, 둘 중 하나라도 맞힘 68.0%
+  OOF BA 0.6328 | lora=0.5, deb=0.3, ng=0.2
+  OOF BA 0.6302 | lora=0.7, deb=0.3, ng=0.0
+  OOF BA 0.6302 | lora=0.6, deb=0.3, ng=0.1
+  OOF BA 0.6298 | lora=0.4, deb=0.4, ng=0.2
+  OOF BA 0.6280 | lora=0.6, deb=0.4, ng=0.0
+  (v6 가중치 lora=0.6, deb=0.0, ng=0.4: OOF BA 0.5364)
+고정한 가중치: ng=0.2, lora=0.6, deb=0.2
+최종 검증 BA (OOF, n=2699): 0.6254 | fold 0만 (v3과 비교용): 0.6248
+[smoke] D test 240행 셀 33 끝 | 32.5분
+게이트 입력 분기: n-gram, LoRA, DeBERTa
+[gpt] 회사 안 정확도 블렌드 0.688, 특화 분류기 0.685 | alpha 0.75 사용, alpha별 OOF BA {0: 0.6254, 0.25: 0.6294, 0.5: 0.6272, 0.75: 0.6272, 1.0: 0.6257}
+[gemini] 회사 안 정확도 블렌드 0.678, 특화 분류기 0.665 | alpha 0.25 사용, alpha별 OOF BA {0: 0.6272, 0.25: 0.6283, 0.5: 0.6268, 0.75: 0.625, 1.0: 0.6242}
+[claude] 회사 안 정확도 블렌드 0.789, 특화 분류기 0.757 | alpha 0.5 사용, alpha별 OOF BA {0: 0.6283, 0.25: 0.6257, 0.5: 0.6276, 0.75: 0.6242, 1.0: 0.622}
+[glm] 회사 안 정확도 블렌드 0.570, 특화 분류기 0.560 | alpha 1.0 사용, alpha별 OOF BA {0: 0.6276, 0.25: 0.6272, 0.5: 0.6268, 0.75: 0.6253, 1.0: 0.6257}
+OOF BA: 블렌드 0.6254 -> 게이트 0.6257 | OOF에서 바뀐 지문 311개, 테스트에서 바뀐 지문 76개 / 254개
+[smoke] D test 240행 셀 35 끝 | 32.5분
+[smoke] D test 240행 셀 37 끝 | 32.5분
+[H3S] 구간 끝 gate: 304초 (5.1분)
+[B3K] X 슬롯 test: 묶음 12개 | A {'gem': 7, 'glm': 0, 'fg53': 7, 'fgfl': 0} | X {'gem': 2, 'glm': 0, 'fg53': 4, 'fgfl': 0} | 순서쌍 6개 | 묶음 계산 0초 | 5.1분
+[B3K] 대리 행 X 슬롯: 하지 않음 (채점 재실행이거나 대리 계산이 꺼짐)
+Loading weights:   0%|          | 0/38 [00:00<?, ?it/s]Loading weights: 100%|██████████| 38/38 [00:00<00:00, 3530.17it/s]
+DeBERTa: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v11/H4/smoke/tiny_base | 파라미터 4,133,394개 (전부 학습) | 연산 정밀도 torch.float32 | 풀링 mean
+[B3K] 교차 인코더 seed 42 / test: 순서쌍 6개 0.1초 | 5.1분
+[B3K] 교차 인코더 seed 142 / test: 순서쌍 6개 0.1초 | 5.1분
+[B3K] 교차 인코더 seed 242 / test: 순서쌍 6개 0.1초 | 5.1분
+[B3K] X 슬롯 test 적용: X 6개 / 254행 ({'gem': 2, 'glm': 0, 'fg53': 4, 'fgfl': 0}), 짝 상대 최대 1개, 1순위가 바뀐 지문 0개 | T {'gem': 1.5, 'glm': 5.0, 'fg53': 8.0, 'fgfl': 3.0}, β 0.5 | 교차 인코더 3초 | 5.1분
+[H3S] 구간 끝 xslot: 306초 (5.1분)
+[smoke] D test 240행 셀 38 끝 | 32.6분
+오답 중 같은 연구소 모델로 틀린 비율: 59.9%
+[smoke] D test 240행 셀 40 끝 | 32.6분
+테스트 묶음 12개, 중심화 대상 지문 35개 / 254개 | 중심화 강도 γ(n_c) = G2
+[smoke] D test 240행 셀 42 끝 | 32.6분
+[블렌드 OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.6257 | 클래스별 예측 수 최소 99 / 최대 187
+  rho=0.35: BA 0.6250 | 클래스별 예측 수 최소 99 / 최대 181  <- 사용
+  rho=0.7 : BA 0.6253 | 클래스별 예측 수 최소 100 / 최대 180
+  rho=1.0 : BA 0.6261 | 클래스별 예측 수 최소 100 / 최대 178
+[n-gram OOF] n=2699, 균등이면 클래스당 150개
+  rho=0.0 : BA 0.3864 | 클래스별 예측 수 최소 71 / 최대 265
+  rho=0.35: BA 0.3901 | 클래스별 예측 수 최소 98 / 최대 237  <- 사용
+  rho=0.7 : BA 0.3912 | 클래스별 예측 수 최소 110 / 최대 209
+  rho=1.0 : BA 0.3916 | 클래스별 예측 수 최소 120 / 최대 198
+테스트에 적용: 예측이 바뀐 지문 16개 / 254개 | 클래스별 예측 수 최소 0 / 최대 67
+[smoke] D test 240행 셀 44 끝 | 32.6분
+model
+claude-opus-5             67
+gpt-5.5                   35
+claude-opus-4-8           25
+gemini-3.1-pro-preview    24
+claude-opus-4-6           20
+glm-5.3                   18
+gpt-6-astra               11
+kimi-k3                   10
+gemini-3.8-flash           8
+gpt-5.6-sol                7
+gpt-5.6-terra              6
+claude-fable-5             6
+qwen3.8-max                5
+gpt-5.6-luna               5
+gemini-3.7-flash           4
+claude-sonnet-5            3
+submission.parquet 저장 완료: (254, 2) | 총 5.1분
+[smoke] D test 240행 셀 46 끝 | 32.6분
+[H3S] 구간 끝 submission: 307초 (5.1분)
+[H3S] 공개 test 254행: 1순위 ['claude-opus-5', 'qwen3.8-max', 'gpt-5.5', 'gpt-6-astra', 'claude-opus-5', 'gpt-6-astra', 'claude-opus-5', 'gpt-5.6-luna', 'claude-opus-5', 'gpt-5.6-luna', 'gemini-3.7-flash', 'claude-opus-5', 'claude-opus-5', 'gpt-6-astra', 'claude-opus-5', 'claude-opus-5', 'claude-opus-4-6', 'claude-opus-5', 'gpt-5.5', 'claude-opus-5'] | 블렌드 가중치 {'ng': 0.2, 'lora': 0.6, 'deb': 0.2} | 온도 {'ng': 0.1, 'lora': 0.05, 'deb': 1.0, 'b8': nan}
+[H3S] OOF 점검: blend 0.625352 (기대 0.667571) / gate 0.625712 (기대 0.668688) / sk_nox 0.624969 (기대 0.668688) / gate_x 0.632374 (기대 0.676836) / sk 0.633855 (기대 0.676838) | 차이 최대 0.044462 (어긋남, 허용 0.0005) | X 전체 OOF T {'gem': 1.0, 'glm': 1.0, 'fg53': 5.0, 'fgfl': 8.0} = 설정 False
+[H3S] 구간 끝 end: 349초 (5.8분)
+[H3S] 시간(분, 구간 끝 이름): ngram 1.1 + deberta 0.1 + h3s_start 0.0 + prep8 0.0 + h9_start 0.0 + h9_ready 0.0 + h9 1.2 + h14_start 0.0 + h14_ready 0.0 + h14 1.3 + h17_start 0.0 + h17_ready 0.0 + h17 1.3 + gate 0.0 + xslot 0.0 + submission 0.0 + end 0.7 = 5.8
+[H3S] H3m fold 모델 0개 끝냄 / 0개 건너뜀 | 어댑터 읽기 평균 nan초 | 알림 0개 []
+[H3S] H9: 씀 True | 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.036683194284085875)} | fold [0, 1, 2, 3, 4] 건너뜀 0 | 숨은 test H9 추론 예상 {'4000': 0.20379552380047708, '6000': 0.3056932857007156} | GPU 최대 할당 None
+[H7] 14B: 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.05651356732403791, 0, 0, 0.4196149408817291)} | fold 수 규칙 {'avail_h': 7.605486882455555, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.0953439187400135, 's_per_row': {'0': 0.05651356732403791}, 'fit': {'0': 1899}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0, 1, 2] 건너뜀 0 뺌 [] | 숨은 test 14B fold 5개 예상 {'4000': 0.31396426291132173, '6000': 0.47094639436698255} | GPU 최대 할당 None
+[H7] H11 숨은 test fold 3개(R22) 예상 {'4000': 0.18842710473655183, '6000': 0.28261638360994834}
+[V17] 14B(V17H1): 씀 True | 방식 fp16-split | 구성 {'mode': 'none', 'cfg': 'r_h9_h14_h17', 'desc': 'H9 fold 5개 평균 0.400 / H11(14B) fold 평균 0.300 / V17H1(14B) fold 평균 0.300 + clean3 X (가중 --w 고정 (틀 점검), add)'} | 검증 {'0': (1.0, 0.055800735508954084, 0, 0, 0.4678323268890381)} | fold 수 규칙 {'avail_h': 7.679177011648814, 'k_fit': 5, 'r22_cap': 3, 'reserve_next_h': 0.0, 's_per_row': {'0': 0.055800735508954084}, 'fit': {'0': 1942}, 'k': 3, 'min_folds': 1, 'h2_s_per_row': 0.3152} | 끝낸 fold [0, 1, 2] 건너뜀 0 뺌 [] | 숨은 test fold 3개(R22) 예상 {'4000': 0.18605072629304578, '6000': 0.2790519521413026} | GPU 최대 할당 None
+[V17] 숨은 test 판독기 추론 합 예상(H9 fold 5 + 쓴 14B 판독기 fold 3씩, 검증 행 속도): {'4000': 0.58, '6000': 0.87} 시간 (n-gram·DeBERTa·X 약 0.8시간, 14B 몸통 읽기·검증은 따로) | 이 실행 경과 5.8분
+== H3S DONE ==
+[smoke] D test 240행 셀 47 끝 | 33.3분
+[smoke] D test 240행 셀 48 끝 | 33.3분
+PASS D1 끝까지 감, 장치 하나: H9 5 → H11 fold 3 → V17H1 fold 3, 구성 r_h9_h14_h17, test 240행, H11·V17H1 test = 따로 계산한 값 None
+PASS D2 LoRA 자리 식(구성 r_h9_h14_h17) · X 슬롯 적용 · 중심화·Sinkhorn이 이어지고 submission.parquet (240행, 2) X 6개, 라벨 16종
+D 시간(초): {'ngram': 68.5, 'deberta': 3.5, 'h3s_start': 0.0, 'prep8': 0.0, 'h9_start': 0.0, 'h9_ready': 1.4, 'h9': 70.7, 'h14_start': 0.0, 'h14_ready': 2.3, 'h14': 76.3, 'h17_start': 0.0, 'h17_ready': 2.1, 'h17': 77.0, 'gate': 1.9, 'xslot': 2.7, 'submission': 0.3, 'end': 42.0}
+
+최대 메모리(RSS) 2.55GB
+== SMOKE K 끝 == 33.3분
+### v17-H1 커널(standin) CPU 점검 끝
+	Command being timed: "bash -c bash analysis_v17/H1_14b_ep2/kernel/run_smoke_k.sh standin"
+	User time (seconds): 2092.05
+	System time (seconds): 89.48
+	Percent of CPU this job got: 109%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 33:20.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2674780
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 43521128
+	Voluntary context switches: 372789
+	Involuntary context switches: 57870
+	Swaps: 0
+	File system inputs: 22304
+	File system outputs: 986528
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
