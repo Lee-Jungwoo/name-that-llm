@@ -1,0 +1,17 @@
+진짜 analysis_v16/H7_ens14b/kernel_h7_s/ntl-v16-h7-s.py md5 2d75870af7db5dc6a430dab39144860b | 틀 analysis_v16/H7_ens14b/kernel_h7_s_standin/ntl-v16-h7-s.py md5 5b28a6b0156f2cb004906e8c29e6f3a6
+PASS 1 진짜 스크립트 = smoke 통과 틀 스크립트 + 설정 넷 줄·주석만 다름 (줄 수 같음) 다른 줄 10개, 설정·주석 아닌 것 []
+  -     h3s_cfgs={'ii': {'seeds': [[42, 'ntl_lora_v15h3_fold{k}_s42.pt'], [1042, 'ntl_lora_v15h3_fold{k}_s1042.pt']], 'oof_file': 'ntl_lora_v15h3m_mean2_oof.npz', 'mix': {'4B': 0.2, 'H3m': 0.8, 'H9': 0.0, 'H14': 0.0}, 'h9': 
+  +     h3s_cfgs={'ii': {'seeds': [[42, 'ntl_lora_v15h3_fold{k}_s42.pt'], [1042, 'ntl_lora_v15h3_fold{k}_s1042.pt']], 'oof_file': 'ntl_lora_v15h3m_mean2_oof.npz', 'mix': {'4B': 0.2, 'H3m': 0.8, 'H9': 0.0, 'H14': 0.0}, 'h9': 
+  -     h3s_mix={'4B': 0.25, 'H3m': 0.25, 'H9': 0.25, 'H14': 0.25},  # 판독기 가중 (H3m·H9·14B 실행 셀이 고른 구성 값으로 다시 넣음)
+  +     h3s_mix={'4B': 0.0, 'H3m': 0.0, 'H9': 0.4, 'H14': 0.6},  # 판독기 가중 (H3m·H9·14B 실행 셀이 고른 구성 값으로 다시 넣음)
+  -     b3_x_T={'gem': 1.5, 'glm': 1.5, 'fg53': 8.0, 'fgfl': 3.0},  # 실행 셀이 고른 구성의 전체 OOF T_p로 바꿈
+  +     b3_x_T={'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0},  # 실행 셀이 고른 구성의 전체 OOF T_p로 바꿈
+  -     h3s_expect={'blend': 0.647564, 'gate': 0.6561, 'sk_nox': 0.657211, 'gate_x': 0.663134, 'sk': 0.663505},  # 실행 셀이 고른 구성 값으로 바꿈
+  +     h3s_expect={'blend': 0.669443, 'gate': 0.669821, 'sk_nox': 0.670562, 'gate_x': 0.675001, 'sk': 0.677594},  # 실행 셀이 고른 구성 값으로 바꿈
+PASS 0 틀 노트북이 마지막 smoke(logs/smoke_h7_standin.log)가 통과한 바로 그 판 틀 md5 fc9e8b30042d896b9d27002d2c8b82fc
+PASS 2 메타: id ntl-v16-h7-s·script·GPU·인터넷 끔·docker_image 없음, 틀과 같은 소스, 데이터셋은 우리 계정, 모델은 qwen-lm/qwen-3 공식, 커널 소스 없음 {"id": "blkbeansoymilk/ntl-v16-h7-s", "dataset_sources": ["blkbeansoymilk/ntl-open-pool-20261118", "blkbeansoymilk/ntl-lora-weights-v9-fullpool", "blkbeansoymilk/ntl-deberta-v11h4", "blkbeansoymilk/ntl-v15-h3k-weights", "blkbeansoymilk/ntl-v15-h3s-xenc", "blkbeansoymilk/ntl-v15-h9-weights", "blkbeansoymilk/ntl-v15-h11-weights"], "model_sources": ["qwen-lm/qwen-3/Transformers/4b-base/1", "qwen-lm/qwen-3/Transformers/8b-base/1", "qwen-lm/qwen-3/Transformers/14b-base/1"], "kernel_sources": []}
+PASS 3 h7_config.json: 진짜(standin False), H11 경로 out/v15/H11/oof.npz, 가중 합 1 가중 [0.0, 0.0, 0.4, 0.6] 고름 {'source': 'e1_nested_mode', 'nested': [[0.0, 0.2, 0.4, 0.4], [0.0, 0.0, 0.4, 0.6], [0.0, 0.0, 0.3, 0.7], [0.0, 0.0, 0.4, 0.6], [0.0, 0.0, 0.3, 0.7]], 'full_best': [0.0, 0.0, 0.4, 0.6], 'nested_sk': 0.6724, 'equal_sk': 0.6698, 'grid': 287, 'margin': 0.001, 'nested_mode': [0.0, 0.0, 0.4, 0.6], 'nested_mode_sk': 0.6776, 'full_best_sk': 0.6776, 'e1_sk_of_pick': 0.6776, 'w': [0.0, 0.0, 0.4, 0.6]}
+PASS 4 진짜 H11 어댑터 5개: 키 = 커널 14B 판독기 학습 파라미터 이름(smoke), 14,974,994개, seed 42, fold k {0: (True, 14974994, 42, 0), 1: (True, 14974994, 42, 1), 2: (True, 14974994, 42, 2), 3: (True, 14974994, 42, 3), 4: (True, 14974994, 42, 4)} | 키 234개
+PASS 5 올린 폴더 out/v16/H7/h11ds = 원본(하드 링크 같은 inode) 6개 + H11 토크나이저 두 파일 md5 {'ntl_lora_v15h11_fold0_s42.pt': True, 'ntl_lora_v15h11_fold1_s42.pt': True, 'ntl_lora_v15h11_fold2_s42.pt': True, 'ntl_lora_v15h11_fold3_s42.pt': True, 'ntl_lora_v15h11_fold4_s42.pt': True, 'ntl_lora_v15h11_oof.npz': True} {'ntl_v15h11_tokenizer.json': '3f99a313c3754208a7f3acfccadc53cd', 'ntl_v15h11_tokenizer_config.json': '5a655ca7878bcd7dd398020de8f7df9b'}
+PASS 6 Kaggle 데이터셋 파일 목록에 8개(어댑터 5·OOF·토크나이저 2) 
+### H7 REAL CHECK 끝

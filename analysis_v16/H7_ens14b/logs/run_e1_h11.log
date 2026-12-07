@@ -1,0 +1,39 @@
+===== expq v16_h7_e1 시작 2026-12-07 08:19:10 =====
+### E1 시작 2026-12-07 08:19:10 모드 one
+b274f039b35b8b527e5076551a4aadb6  tools/eval/ntl_eval.py
+--- next_4B_H3m2_H9_H11 (08:19:10) readers=4B=analysis_v10/oof_v10.npz:lora_logits,H3m2=out/v15/H3/s1042/oof_mean2.npz:oof,H9=out/v15/H9/ntl_lora_v15h9_oof.npz:oof,H11=out/v15/H11/oof.npz:oof gate=mix 
+  [nested: fold 밖 SK로 판독기 가중을 고름 (격자 287개)] SK 0.6661 Δ +0.0215 [+0.0093, +0.0341] P(Δ>0) 1.000 | Δ>0 fold 5/5
+  [OOF 전체 SK 최고 가중 (고르기 편향 있음, 참고)] 4B 0.00 / H3m2 0.10 / H9 0.20 / H11 0.70 | SK 0.6720 Δ +0.0275 [+0.0152, +0.0400] | 고침 183 / 망침 109
+  [같은 가중 고정 1/4] 4B 0.25 / H3m2 0.25 / H9 0.25 / H11 0.25 | SK 0.6635 Δ +0.0189 [+0.0089, +0.0297] P(Δ>0) 0.999 | 고침 125 / 망침 74 | f 0.0737 | Δ>0 fold 5/5
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: nested 판독기 가중 (4B+H3m2+H9+H11, 게이트 입력 mix)
+  SK Δ +0.0215 [+0.0093, +0.0341] P(Δ>0) 1.000 | 고침 172 / 망침 114 | f 0.1060
+  작은 묶음 경로 Δ: +0.0318 [+0.0221, +0.0415] P 1.000
+  규칙 적용: 채택 후보
+  고른 가중(fold 0~4): 4B 0.00 / H3m2 0.10 / H9 0.40 / H11 0.50 | 4B 0.00 / H3m2 0.10 / H9 0.30 / H11 0.60 | 4B 0.00 / H3m2 0.10 / H9 0.20 / H11 0.70 | 4B 0.00 / H3m2 0.10 / H9 0.20 / H11 0.70 | 4B 0.00 / H3m2 0.10 / H9 0.20 / H11 0.70
+  같은 가중 고정 1/4: SK Δ +0.0189 [+0.0089, +0.0297] P(Δ>0) 0.999 | 고침 125 / 망침 74 | f 0.0737 | 작은 묶음 경로 Δ: +0.0258 [+0.0177, +0.0335] P 1.000 | 규칙 적용: 채택 후보
+### NTL_EVAL 끝 [5744초]
+### E1 끝 2026-12-07 09:54:55
+	Command being timed: "bash -c bash analysis_v15/E1_reader_ensemble/run_e1.sh one next_4B_H3m2_H9_H11 '4B=analysis_v10/oof_v10.npz:lora_logits,H3m2=out/v15/H3/s1042/oof_mean2.npz:oof,H9=out/v15/H9/ntl_lora_v15h9_oof.npz:oof,H11=out/v15/H11/oof.npz:oof' - mix"
+	User time (seconds): 10139.02
+	System time (seconds): 14.02
+	Percent of CPU this job got: 176%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:35:44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 347680
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 128046
+	Voluntary context switches: 1131
+	Involuntary context switches: 3731481
+	Swaps: 0
+	File system inputs: 40
+	File system outputs: 1696
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
