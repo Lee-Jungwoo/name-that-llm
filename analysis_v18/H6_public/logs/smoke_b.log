@@ -1,0 +1,83 @@
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 45.56it/s]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights:  97%|█████████▋| 290/299 [00:00<00:00, 2898.21it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 2956.60it/s]
+PASS P1 작은 14B = L27A 구조(앞 27층, LoRA 108, 깊이 8) 
+   [ok] 종료 0, 14.4초, status ok, folds [0, 1, 2], skipped [], check 1.0, error 
+PASS S1 정상 경로: 종료 0, status ok, fold [0,1,2], 검증 일치 1.0, 로짓 (40,18) 유한, T는 격자 값, 끝 표시 
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3493.51it/s]
+PASS S2 fold 평균 = 같은 어댑터로 따로 계산한 세 fold 평균(최대 차 < 1e-4), fold 1 = 앞서 만든 값 0.00e+00
+   [disagree] 종료 0, 10.1초, status skip, folds None, skipped None, check 0.0, error 
+PASS S3 검증 1순위 일치 < 0.98 → status skip, fold 0개, 종료 0 
+   [deadline] 종료 0, 10.8초, status skip, folds [], skipped [0], check 1.0, error 
+PASS S4 마감 지남 → fold 0 건너뜀, status skip 
+   [max1] 종료 0, 13.5초, status ok, folds [0], skipped [], check 1.0, error 
+PASS S5 --max-folds 1 → fold [0] 
+   [missing] 종료 0, 3.9초, status skip, folds None, skipped None, check None, error AssertionError: H11 fold 어댑터 없음: {0: PosixPath('/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H6/smoke_b/i
+PASS S6 어댑터 없음 → 종료 0, status skip, error 기록 
+PASS X0 공개 라벨 순서(sorted) ≠ 우리 LABELS 순서 (이름으로 맞추기가 필요) 
+PASS X1 w 0 → 적용 안 함, 파일 그대로 
+PASS X2 라벨 이름 맞추기: 1순위 = 우리가 민 라벨, submission도 같음, id 순서 그대로 
+PASS X3 섞은 로짓은 행마다 정규화(logsumexp 0), 유한, 키 ids·labels·logits 그대로 
+PASS X4 w 0.10, T 1.5: 결과 = (0.9·공개 + 0.1·우리/T) 정규화, 바뀐 행 수 기록 바뀐 행 4/40
+PASS X5 H11 status skip → 적용 안 함, 파일 그대로 
+PASS X6 id 순서 다름 → AssertionError, 공개 파일 그대로 
+[H7] 14B 토크나이저: dataset | Kaggle tokenizer_config md5 5a655ca7878bcd7dd398020de8f7df9b | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3674.40it/s]
+[H7] 14B 판독기 올림 (cpu, ['cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 2.5초, 합 3.5초 | GPU 할당 {}
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+CPU 점검: 14B 구조 assert 끔
+[H6] 검증 {'rows': 24, 's': 1.0548133850097656, 's_per_row': 0.043950557708740234, 'agree': 1.0, 'ba': 0.07142857142857142, 'zero_rows': 0, 'h_nonfinite': 0, 'h_maxabs': 0.4161248207092285}
+[H6] fold 0: 40행 1.6초 (0.0395초/행) 비정상 0 최대 |h| 0.38977494835853577
+[H6] fold 1: 40행 1.4초 (0.0338초/행) 비정상 0 최대 |h| 0.41480550169944763
+[H6] fold 2: 40행 1.3초 (0.0334초/행) 비정상 0 최대 |h| 0.42695391178131104
+[H6] ok: {"mode": "cpu", "max_folds": 3, "deadline": 1796704986.9210098, "min_agree": 0.98, "test_rows": 40, "oof_md5": "e9cff88aa052e96d2f473d6600de6814", "oof_ba": 0.053350733283619195, "T": 3, "build": {"mode": "cpu", "units": ["cpu"], "base": "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H6/smoke_b/tiny14", "model_class": "Qwen3Model", "model_type": "qwen3", "hidden_size": 32, "layers_orig": 40, "keep": 27, "n_lora": 108, "n_linear4bit": 0, "trainable": 101906, "depths": [2, 4, 6, 8, 12, 16, 20, 27], "missing": 0, "unexpected": 143, "unexpected_kept_layers": 0, "attn": "sdpa", "emb_dtype": "torch.float32", "emb_device": "cpu", "head_device": "cpu", "amp": "None", "bitsandbytes": null, "tok_config_s": 0.9321153163909912, "read_s": 2.5483553409576416, "total_s": 3.525150775909424}, "check": {"rows": 24, "s": 1.0548133850097656, "s_per_row": 0.043950557708740234, "agree": 1.0, "ba": 0.07142857142857142, "zero_rows": 0, "h_nonfinite": 0, "h_maxabs": 0.4161248207092285}, "est_fold_s": 41.75802230834961, "folds": [0, 1, 2], "skipped": [], "dropped": [], "status": "ok", "total_s": 10.518489360809326}
+== H6 H11 OK ==
+PASS C1 B 실행 셀(채점 경로): h6_h11 fold 3개 → 섞기 적용, final-logits·submission 다시 씀, '== H6 B DONE ==' 바뀐 행 0/40, 기록 {"rc": 0, "w": 0.1, "T": 3.0, "changed": 0}
+[H7] 14B 토크나이저: dataset | Kaggle tokenizer_config md5 5a655ca7878bcd7dd398020de8f7df9b | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3543.56it/s]
+[H7] 14B 판독기 올림 (cpu, ['cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 2.5초, 합 3.5초 | GPU 할당 {}
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+CPU 점검: 14B 구조 assert 끔
+[H6] 검증 {'rows': 24, 's': 1.2399585247039795, 's_per_row': 0.05166493852933248, 'agree': 1.0, 'ba': 0.07142857142857142, 'zero_rows': 0, 'h_nonfinite': 0, 'h_maxabs': 0.4161248207092285}
+[H6] fold 0: 40행 2.5초 (0.0621초/행) 비정상 0 최대 |h| 0.38977494835853577
+[H6] ok: {"mode": "cpu", "max_folds": 1, "deadline": 0.0, "min_agree": 0.98, "test_rows": 40, "oof_md5": "e9cff88aa052e96d2f473d6600de6814", "oof_ba": 0.053350733283619195, "T": 3, "build": {"mode": "cpu", "units": ["cpu"], "base": "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H6/smoke_b/tiny14", "model_class": "Qwen3Model", "model_type": "qwen3", "hidden_size": 32, "layers_orig": 40, "keep": 27, "n_lora": 108, "n_linear4bit": 0, "trainable": 101906, "depths": [2, 4, 6, 8, 12, 16, 20, 27], "missing": 0, "unexpected": 143, "unexpected_kept_layers": 0, "attn": "sdpa", "emb_dtype": "torch.float32", "emb_device": "cpu", "head_device": "cpu", "amp": "None", "bitsandbytes": null, "tok_config_s": 0.9372622966766357, "read_s": 2.4932403564453125, "total_s": 3.4819464683532715}, "check": {"rows": 24, "s": 1.2399585247039795, "s_per_row": 0.05166493852933248, "agree": 1.0, "ba": 0.07142857142857142, "zero_rows": 0, "h_nonfinite": 0, "h_maxabs": 0.4161248207092285}, "est_fold_s": 42.0665975411733, "folds": [0], "skipped": [], "dropped": [], "status": "ok", "total_s": 8.769155025482178}
+== H6 H11 OK ==
+PASS C2 B 실행 셀(커밋 경로): status ok·fold [0] 기록만, submission 그대로, '== H6 B DONE ==' 
+[H7] 14B 토크나이저: dataset | Kaggle tokenizer_config md5 5a655ca7878bcd7dd398020de8f7df9b | train 앞 200행 id 다른 행 0 | 구분 [271] / [271]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3824.71it/s]
+[H7] 14B 판독기 올림 (cpu, ['cpu']): Qwen3Model hidden 32 / 원래 40층 / 남긴 층 27 / LoRA 층 108 / Linear4bit 0 / 학습 파라미터 101,906 / 깊이 [2, 4, 6, 8, 12, 16, 20, 27] / 누락 키 0 / 남는 키 143 (남긴 층 것 0) | 층 장치 {'cpu': (0, 26, 27)} | 임베딩 cpu torch.float32 | 머리 cpu | autocast None | 읽기 2.6초, 합 3.6초 | GPU 할당 {}
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+CPU 점검: 14B 구조 assert 끔
+[H6] 검증 {'rows': 24, 's': 1.5367765426635742, 's_per_row': 0.0640323559443156, 'agree': 1.0, 'ba': 0.07142857142857142, 'zero_rows': 0, 'h_nonfinite': 0, 'h_maxabs': 0.4161248207092285}
+[H6] fold 0: 40행 2.5초 (0.0620초/행) 비정상 0 최대 |h| 0.38977494835853577
+[H6] fold 1: 40행 2.1초 (0.0527초/행) 비정상 0 최대 |h| 0.41480550169944763
+[H6] fold 2: 40행 1.6초 (0.0394초/행) 비정상 0 최대 |h| 0.42695391178131104
+[H6] ok: {"mode": "cpu", "max_folds": 3, "deadline": 1796705014.9721327, "min_agree": 0.98, "test_rows": 40, "oof_md5": "e9cff88aa052e96d2f473d6600de6814", "oof_ba": 0.053350733283619195, "T": 3, "build": {"mode": "cpu", "units": ["cpu"], "base": "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H6/smoke_b/tiny14", "model_class": "Qwen3Model", "model_type": "qwen3", "hidden_size": 32, "layers_orig": 40, "keep": 27, "n_lora": 108, "n_linear4bit": 0, "trainable": 101906, "depths": [2, 4, 6, 8, 12, 16, 20, 27], "missing": 0, "unexpected": 143, "unexpected_kept_layers": 0, "attn": "sdpa", "emb_dtype": "torch.float32", "emb_device": "cpu", "head_device": "cpu", "amp": "None", "bitsandbytes": null, "tok_config_s": 0.9889347553253174, "read_s": 2.580497980117798, "total_s": 3.613325595855713}, "check": {"rows": 24, "s": 1.5367765426635742, "s_per_row": 0.0640323559443156, "agree": 1.0, "ba": 0.07142857142857142, "zero_rows": 0, "h_nonfinite": 0, "h_maxabs": 0.4161248207092285}, "est_fold_s": 42.56129423777262, "folds": [0, 1, 2], "skipped": [], "dropped": [], "status": "ok", "total_s": 13.106913805007935}
+== H6 H11 OK ==
+PASS C3 섞기 실패(파일 없음) → 예외 잡음, '== H6 B SKIPPED (A kept) ==', submission 그대로 
+== SMOKE B PASS ==
+	Command being timed: "timeout 600 out/venv_torch/venv/bin/python -I -W ignore analysis_v18/H6_public/smoke_b.py out/v18/H6/smoke_b"
+	User time (seconds): 188.18
+	System time (seconds): 10.59
+	Percent of CPU this job got: 168%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:57.82
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 752568
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 2340770
+	Voluntary context switches: 173339
+	Involuntary context switches: 28190
+	Swaps: 0
+	File system inputs: 2904
+	File system outputs: 301072
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

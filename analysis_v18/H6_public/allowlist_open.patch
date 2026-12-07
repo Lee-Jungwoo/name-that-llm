@@ -1,0 +1,115 @@
+diff -ru a/tools/exp_queue/expq.py b/tools/exp_queue/expq.py
+--- a/tools/exp_queue/expq.py	2026-12-08 06:26:08.500605030 +0900
++++ b/tools/exp_queue/expq.py	2026-12-08 06:26:32.153404534 +0900
+@@ -292,6 +292,10 @@
+     if bad:
+         return None, ("kernel-metadata.json 출처가 허용 목록 밖입니다(공개 가중치 불허, 사용자 결정 12-04; "
+                       "tools/exp_queue/source_allowlist.json): " + ", ".join(bad))
++    foreign = check_sources(meta, ignore_open=True)
++    if foreign:
++        print(f"[expq] 남의 출처 {len(foreign)}개를 해제 시각({open_sources_from()}) 뒤라 허용 (사용자 결정 12-08): "
++              + ", ".join(foreign[:8]) + (" …" if len(foreign) > 8 else ""), file=sys.stderr, flush=True)
+     return meta, None
+ 
+ 
+@@ -310,9 +314,28 @@
+ ALLOW = load_allowlist()
+ 
+ 
+-def check_sources(meta):
+-    """dataset·kernel은 커널과 같은 계정 또는 공개 데이터 목록, model은 베이스 모델 목록(버전 무시), competition은 목록만."""
++def open_sources_from():
++    """source_allowlist.json의 open_sources_from(ISO 8601, 시간대 포함) 시각. 없거나 읽을 수 없으면 None.
++    호출마다 파일을 다시 읽으므로 도는 데몬도 재시작 없이 반영된다(사용자 결정 12-08: 2026-12-10 00:00 KST 해제)."""
++    try:
++        v = json.loads(ALLOW_FILE.read_text(encoding="utf-8")).get("open_sources_from")
++        t = datetime.datetime.fromisoformat(str(v)) if v else None
++        return t if t is not None and t.tzinfo is not None else None
++    except Exception:  # noqa  못 읽으면 닫힌 쪽(지금 규칙)
++        return None
++
++
++def sources_open(now=None):
++    t = open_sources_from()
++    now = now or datetime.datetime.now(datetime.timezone.utc)
++    return t is not None and now >= t
++
++
++def check_sources(meta, ignore_open=False):
++    """dataset·kernel은 커널과 같은 계정 또는 공개 데이터 목록, model은 베이스 모델 목록(버전 무시), competition은 목록만.
++    open_sources_from 시각 뒤에는 dataset·kernel·model 출처를 모두 통과시킨다(ignore_open=True면 해제와 상관없이 목록 밖 출처를 돌려줌)."""
+     own = {meta["id"].split("/")[0].lower()} | set(ALLOW["own_accounts"])
++    opened = (not ignore_open) and sources_open()
+     bad = []
+     for k in ("dataset_sources", "kernel_sources", "model_sources", "competition_sources"):
+         v = meta.get(k) or []
+@@ -329,6 +352,8 @@
+                 ok = any(s == m or s.startswith(m + "/") for m in ALLOW["base_models"])
+             else:
+                 ok = s.split("/")[0] in own or (k == "dataset_sources" and s in ALLOW["public_data_datasets"])
++            if not ok and opened and k != "competition_sources":
++                ok = True
+             if not ok:
+                 bad.append(f"{k} {src}")
+     return bad
+diff -ru a/tools/exp_queue/source_allowlist.json b/tools/exp_queue/source_allowlist.json
+--- a/tools/exp_queue/source_allowlist.json	2026-12-08 06:26:08.503445175 +0900
++++ b/tools/exp_queue/source_allowlist.json	2026-12-08 06:26:32.152547406 +0900
+@@ -1,8 +1,16 @@
+ {
+   "_doc": "Kaggle 커널 출처 허용 목록 (사용자 결정 12-03·12-04: 남이 학습해 공개한 가중치·어댑터·임베딩·모델 조각 불허, 진단 재실행·제출 포함). 커널 id의 owner와 같은 계정의 dataset·kernel은 허용. 그 밖은 아래 목록만. 더할 때는 S1이 '공개 데이터(가중치 아님)' 또는 '베이스 사전학습 모델 공식 원본'인지 확인하고 커밋 메시지에 근거를 적는다.",
+-  "own_accounts": ["blkbeansoymilk"],
+-  "competitions": ["name-that-llm"],
+-  "public_data_datasets": ["crtproduction/name-that-llm-open-pool"],
++  "_doc_open": "사용자 결정 12-08: 2026-12-10 00:00 KST부터 커뮤니티 자료·남이 학습한 가중치 사용 허용. open_sources_from 시각 뒤에는 dataset·kernel·model 출처 검사를 통과시키고(남의 출처는 경고로만 출력), 그 전에는 위 목록 그대로 거절. competition_sources와 kaggle_submit의 '우리 계정 커널만' 규칙은 그대로. 적용: analysis_v18/H6_public/apply_open.sh",
++  "open_sources_from": "2026-12-10T00:00:00+09:00",
++  "own_accounts": [
++    "blkbeansoymilk"
++  ],
++  "competitions": [
++    "name-that-llm"
++  ],
++  "public_data_datasets": [
++    "crtproduction/name-that-llm-open-pool"
++  ],
+   "base_models": [
+     "qwen-lm/qwen-3/Transformers/1.7b-base",
+     "qwen-lm/qwen-3/Transformers/4b-base",
+diff -ru a/tools/exp_queue/test_expq.py b/tools/exp_queue/test_expq.py
+--- a/tools/exp_queue/test_expq.py	2026-12-08 06:26:08.506101198 +0900
++++ b/tools/exp_queue/test_expq.py	2026-12-08 06:26:32.153888858 +0900
+@@ -200,6 +200,34 @@
+             errs = self.kmeta(**kw)
+             self.assertTrue(any("허용 목록 밖" in e for e in errs), (kw, errs))
+ 
++    def test_sources_open_after_time(self):
++        # 사용자 결정 12-08: open_sources_from 시각 뒤에는 남의 dataset·kernel·model 출처 허용, 대회 출처·제출 계정 규칙은 그대로
++        old_file = expq.ALLOW_FILE
++        foreign = dict(dataset_sources=["dhruvtibarewal/nlm-l24-adapters-v5", "jinghengwu/ntl-glm53-iq3xxs-segs-a"],
++                       kernel_sources=["estopadilla/ntl-glm-prefix-ab"],
++                       model_sources=["alexchilton/llama-3-1-8b-base/Transformers/default/1"])
++        try:
++            for when, opened in (("2999-01-01T00:00:00+09:00", False), ("2020-01-01T00:00:00+09:00", True), (None, False), ("2020-01-01T00:00:00", False)):
++                f = self.root / f"allow_{opened}_{when}.json"
++                a = json.loads(old_file.read_text(encoding="utf-8"))
++                a.pop("open_sources_from", None)
++                if when:
++                    a["open_sources_from"] = when
++                f.write_text(json.dumps(a))
++                expq.ALLOW_FILE = f
++                errs = self.kmeta(**foreign)
++                self.assertEqual(errs == [], opened, (when, errs))
++                self.assertEqual(expq.sources_open(), opened, when)
++                self.assertEqual(len(expq.check_sources({"id": "me/slug", **foreign}, ignore_open=True)), 4)
++                errs = self.kmeta(competition_sources=["other-comp"])
++                self.assertTrue(any("허용 목록 밖" in e for e in errs), (when, errs))
++                errs, _ = expq.validate(self.req(kind="kaggle_submit", competition="c", kernel_version=1, s1_decision=True,
++                                                 file="submission.parquet", message="m", cmd=None, log=None, est_mem_gb=None,
++                                                 est_cores=None, kernel="lightningv08/0-730-x"), self.cfg)
++                self.assertTrue(any("우리 계정" in e for e in errs))
++        finally:
++            expq.ALLOW_FILE = old_file
++
+     def test_submit_other_account_refused(self):
+         base = dict(kind="kaggle_submit", competition="c", kernel_version=1, s1_decision=True,
+                     file="submission.parquet", message="m", cmd=None, log=None,
