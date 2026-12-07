@@ -6945,3 +6945,13 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 결과: (GPU 학습 뒤 S3가 덧붙임)
 
 파일: 설계 [design.md](analysis_v17/H2_family8b/design.md), 코드 `train_h2.py`·`run_h2_gpu.sh`·`smoke_cpu.py`·`s2_download.py`, S3 스펙 `spec_S3.md`, 로그 `analysis_v17/H2_family8b/logs/`.
+
+## 재는 일 18-K2. Llama-3.1-8B 공식 base(rev d04e592b)를 우리 비공개 Kaggle 데이터셋 `blkbeansoymilk/ntl-llama31-8b-base`로 (GPU 0, 제출 없음)
+
+- 왜: 우리 Kaggle 계정은 Kaggle Models `metaresearch/llama-3.1` 라이선스 미동의로 403입니다. v16-H5 판독기를 Kaggle 커널로 옮기려면 Meta 공식 base 파일이 우리 계정 안에 있어야 합니다.
+- 한 일: PC(v16-H5가 HF에서 받은 공식 사본) → 서버 rsync 15GB → expq `q20261207-164027-874e`(12분 15초)로 비공개 데이터셋 생성 → 서버 사본 삭제.
+- 대조: safetensors 4개 sha256 = HF LFS etag = PC sha256, 작은 파일 9개 git blob sha1 = HF etag. Kaggle 파일 14개(공식 13 + NOTICE) 크기 일치, `isPrivate: true`.
+- 라이선스 1.b: `LICENSE` 사본 동봉, 부제·설명·NOTICE에 "Built with Llama", NOTICE에 Meta 귀속 문구.
+- 남은 것: T4 nf4-fp16 앞 24층 추론 가능 여부는 v16-H5 커널 카드(R22·R9).
+- 자세히: `analysis_v18/K2_llama_ds/result.md`.
+
