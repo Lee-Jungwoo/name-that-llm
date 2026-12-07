@@ -18,7 +18,7 @@
 | H | 이름 | 축 | 상태 |
 |---|---|---|---|
 | v18-H1 | Mistral-Nemo-Base-2407 12B 앞 27층 bf16 풀 전체 1 epoch | 크기 + 다른 계열 (Colab 대기 2, L4에도 들어감 R21) | 설계·smoke 중(ctx_dd7891fbe664). 기대 단독 0.62~0.635, LB +0.005~+0.020(추정). 커널은 fold 3(R22) |
-| v18-K2 | Llama-3.1-8B 공식 base를 우리 비공개 Kaggle 데이터셋으로(라이선스 1.b) | v16-H5 커널 반입 준비 | 진행(ctx_bffafa1f90f7) |
+| v18-K2 | Llama-3.1-8B 공식 base를 우리 비공개 Kaggle 데이터셋으로(라이선스 1.b) | v16-H5 커널 반입 준비 | **끝(8145276)**: `blkbeansoymilk/ntl-llama31-8b-base` ready(공식 13파일 + NOTICE·LICENSE·USE_POLICY, Built with Llama), safetensors sha256 = HF = PC, 서버 사본 지움 |
 
 ## GPU 줄별 대기
 | 줄 | 진행 | 대기 |
