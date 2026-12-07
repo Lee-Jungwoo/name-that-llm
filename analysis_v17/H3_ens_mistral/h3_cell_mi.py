@@ -2,7 +2,8 @@
 # 몸통: 우리 비공개 데이터셋 ntl-mistral-7b-v03-base(HF mistralai/Mistral-7B-v0.3 revision caa1feb0, Apache-2.0, 바이트 그대로). 단위 = GPU마다 하나(fp16, 양자화 없음), CPU 점검은 fp32.
 # 입력은 H6 학습과 같게: 접두 BOS 1 + 지문(383토큰) + "\n\n" + 지문, 오른쪽 패딩 2, 두 번째 사본만 풀링. 이 셀 전용 토큰화(전역 tokenize_all은 Qwen 접두·패딩이고 캐시 키에 토크나이저가 없음).
 # 1) 단위마다 첫 fold 어댑터로 그 fold 검증 행을 계산해 H6 OOF와 1순위 일치, 비정상 로짓 행, 풀링 깊이 은닉 상태의 NaN·inf 수·최대 |h|를 잽니다.
-# 2) 모두 일치 ≥ h3s_fp16_min_agree, 비정상 0이면 시간 규칙: fold 수 k = min(5, 단위마다 남은 시간(h3s_budget_h − 경과 − mi_rest_h)에 들어가는 fold 수의 합).
+# 2) 모두 일치 ≥ h3s_fp16_min_agree, 비정상 0이면 시간 규칙: fold 수 k = min(5, 단위마다 남은 시간(h3s_budget_h − 경과 − mi_rest_h − 14B 몫)에 들어가는 fold 수의 합).
+#    R22(결과 전 고정, design.md 5.2): 판독기 수를 fold 수보다 먼저 지킴. 14B 몫 = 14B fold 3개(≥ 12B는 넘칠 때 fold 3)의 예상 시간(몸통 올리기·검증 + 3 x (test 행 x 초/행 + 읽기)).
 #    k ≥ mi_min_folds면 fold 0 … k−1 test 추론(단위마다 멈춤 규칙, 실패한 단위의 fold는 다른 단위에서 이어 돌림) → 구성 <그때 구성>_mi.
 # 3) 아니면, 또는 이 단계에서 오류가 나면 H6 없이 그때 구성 그대로 갑니다(알림 기록, 멈추지 않음). test 로짓에 비정상 행이 있는 fold는 평균에서 뺍니다.
 h3k_mark("mi_start")
@@ -314,10 +315,10 @@ def mi_worker(u, unit, ks, errs):
             el_h = (time.time() - T0) / 3600
             mine = [f["fold_s"] for f in H3["mi"]["folds"] if f["unit"] == u]
             avg_h = float(np.mean(mine)) / 3600 if mine else 0.0
-            if j > 0 and el_h + avg_h > CFG["h3s_budget_h"] - CFG["mi_rest_h"]:
+            if j > 0 and el_h + avg_h > MI_LIMIT_H:
                 with H3S_LOCK:
                     H3["mi"]["skipped"].append(dict(fold=k, unit=u, elapsed_h=el_h, avg_fold_h=avg_h))
-                print(f"[H3] SKIP 단위 {u} H6 fold {k}: 경과 {el_h:.2f}시간 + 이 단위의 H6 모델 평균 {avg_h:.2f}시간 > {CFG['h3s_budget_h'] - CFG['mi_rest_h']:.2f}시간", flush=True)
+                print(f"[H3] SKIP 단위 {u} H6 fold {k}: 경과 {el_h:.2f}시간 + 이 단위의 H6 모델 평균 {avg_h:.2f}시간 > {MI_LIMIT_H:.2f}시간 (14B 몫 뺀 값)", flush=True)
                 continue
             tst, rec = mi_job(u, unit, k)
             with H3S_LOCK:
@@ -377,10 +378,12 @@ try:
                                                for v in _resm.values())
     _rgm = {u: v["re_s"] / v["re_rows"] for u, v in _resm.items() if "error" not in v}
     _ldm = {u: v["load_s"] for u, v in _resm.items() if "error" not in v}
-    _avail_m = CFG["h3s_budget_h"] - (time.time() - T0) / 3600 - CFG["mi_rest_h"]
+    _res14_h = (CFG["r22_h14_fixed_s"] + CFG["r22_h14_folds"] * (len(test) * CFG["r22_h14_s_per_row"] + CFG["r22_h14_load_s"])) / 3600   # R22: 14B fold 3개 몫
+    MI_LIMIT_H = CFG["h3s_budget_h"] - CFG["mi_rest_h"] - _res14_h   # H6 fold를 이 시각(시간)까지만 (단위 멈춤·이어 돌림 규칙도 같은 값)
+    _avail_m = MI_LIMIT_H - (time.time() - T0) / 3600
     _fitm = {u: int(max(0.0, _avail_m) * 3600 // (len(test) * _rgm[u] + _ldm[u] + 1e-9)) for u in _rgm}
     _km = min(len(_ks), sum(_fitm.values()))
-    H3["mi"]["k_rule"] = dict(avail_h=_avail_m, s_per_row={str(u): v for u, v in _rgm.items()}, fit={str(u): v for u, v in _fitm.items()}, k=_km, min_folds=CFG["mi_min_folds"],
+    H3["mi"]["k_rule"] = dict(avail_h=_avail_m, reserve14_h=_res14_h, s_per_row={str(u): v for u, v in _rgm.items()}, fit={str(u): v for u, v in _fitm.items()}, k=_km, min_folds=CFG["mi_min_folds"],
                               design_s_per_row=_cm["design_s_per_row"])
     if len(_rgm) == len(mi_units):
         _pl5 = {u: _ks[u::_nU] for u in mi_units}
@@ -389,7 +392,7 @@ try:
     _ks_use = _ks[:_km]
     mi_plan = {u: _ks_use[u::_nU] for u in mi_units if _ks_use[u::_nU]}
     H3["mi"]["plan"] = {str(u): v for u, v in mi_plan.items()}
-    print(f"[H3] H6 일치·넘침 기준(일치 ≥ {CFG['h3s_fp16_min_agree']}, 비정상 0) → {'통과' if _okm else '못 미침'} | 남은 시간 {_avail_m:.2f}시간, 단위별 들어가는 fold {_fitm} → "
+    print(f"[H3] H6 일치·넘침 기준(일치 ≥ {CFG['h3s_fp16_min_agree']}, 비정상 0) → {'통과' if _okm else '못 미침'} | 남은 시간 {_avail_m:.2f}시간(14B fold {CFG['r22_h14_folds']}개 몫 {_res14_h:.2f}시간 뺌, R22), 단위별 들어가는 fold {_fitm} → "
           f"fold 수 k = {_km} (최소 {CFG['mi_min_folds']}) → {'H6 씀, fold ' + str(_ks_use) if mi_use else 'H6 안 씀'} | 숨은 test H6 fold 5개 예상 {H3['mi'].get('rerun_est_h')}", flush=True)
     if mi_use:
         _errsm = {}
@@ -409,7 +412,7 @@ try:
                 print(f"[H3] {H3['notes'][-1]}", flush=True)
                 mi_set_device(mi_units[_oku[0]])
                 for k in _left:
-                    if (time.time() - T0) / 3600 + np.mean([f["fold_s"] for f in H3["mi"]["folds"]]) / 3600 > CFG["h3s_budget_h"] - CFG["mi_rest_h"]:
+                    if (time.time() - T0) / 3600 + np.mean([f["fold_s"] for f in H3["mi"]["folds"]]) / 3600 > MI_LIMIT_H:
                         H3["mi"]["skipped"].append(dict(fold=k, unit=_oku[0], rescue=True))
                         continue
                     tst, rec = mi_job(_oku[0], mi_units[_oku[0]], k)

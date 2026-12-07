@@ -125,6 +125,14 @@ v18 시작(f6a30e3)으로 기준이 **v16-H7(LB 0.655)** 로 바뀌었습니다.
 - 위 '함께 적는 것'의 "커널 구성 − v16-H7 구성" 줄이 이제 주 입력이고, **커널 구성 − (b″)** 는 참고로 내립니다.
 - `run_pair_h3.sh`는 이에 맞춰 순서·이름만 바꿉니다(주 = h3 − v18, 참고 = h3 − b3). 계산·가중 고르기 규칙(3.1)·커널은 바꾸지 않습니다.
 
+### 5.2 덧붙임 (12-07 16:3x, 결과 전, R22 — S1 msg_d591348d6194 · reflection_20261207-1620.md)
+
+커널 시간이 넘칠 때 **판독기 수를 fold 수보다 먼저 지킵니다: ≥ 12B(H11 14B)는 fold 3, 7~8B(H9·H6 Mistral)는 fold 5.** 4장 시간 표(3.9~5.6시간)면 넘치지 않으므로 보통은 H11 fold 5 그대로이고, 넘칠 때만 아래가 작동합니다.
+- **14B 시간 규칙**: 들어가는 fold 수 `k_fit = min(5, 단위마다 남은 시간에 들어가는 fold 수 합)`. `k_fit = 5`면 5, 아니면 `k = min(k_fit, 3)`(4개 들어가도 3). `k < h14_min_folds`(1)면 14B 없이(전과 같음).
+- **H6 시간 규칙**: 남은 시간에서 **14B fold 3개 몫을 먼저 뺍니다** = `r22_h14_fixed_s`(300초: 14B 몸통 올리기 + 검증 540행, H7 커밋 실행 39초 + 174초) + 3 x (test 행 x `r22_h14_s_per_row` 0.33초(H7 실측 0.3219) + 읽기 1초). 숨은 test 6,000행이면 약 1.73시간. H6 fold 멈춤·이어 돌림 규칙도 같은 한계(`MI_LIMIT_H`)를 씁니다. 이 몫을 빼고도 H6 fold 5개가 안 들어가면 H6 fold를 줄입니다(H6 판독기는 남김, `mi_min_folds` 1).
+- H9은 v16-H7 셀 그대로(fold 5). 14B를 못 쓰는 경우에도 H6는 이 몫을 비워 둡니다(단순하게, 결과 전 고정).
+- 바뀐 곳: `h3_cell_mi.py`(14B 몫·`MI_LIMIT_H`), `make_h3.py`(셀 8 설정 넷 줄 `r22_*`, v16-H7 셀 29 fold 수 두 줄). smoke에 경우 R22(14B 들어가는 fold 4 → 3) 더하고 T를 14B 몫 뺀 값으로 고쳐 다시 돌립니다.
+
 ## 6. 데이터·예산·실행
 
 - **외부 가중치**: Kaggle Models 공식 `qwen-lm/qwen-3/Transformers/8b-base`·`14b-base`(Qwen 공식 범용 베이스; 4b-base도 입력 목록에 남지만 읽지 않음) + 우리 비공개 데이터셋(우리가 학습한 어댑터·교차 인코더, **공식 Mistral-7B-v0.3 base 사본 `blkbeansoymilk/ntl-mistral-7b-v03-base`**, Apache-2.0, LICENSE·NOTICE 포함). 남이 학습한 가중치 없음. `kernel_sources` 없음. 생성기가 dataset_sources는 우리 계정, model_sources는 `qwen-lm/qwen-3/Transformers/`만인지 assert합니다. docker_image 고정 없음.

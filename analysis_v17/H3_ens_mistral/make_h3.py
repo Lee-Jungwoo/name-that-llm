@@ -115,7 +115,11 @@ old_h14min = next(l for l in s8.splitlines(keepends=True) if l.startswith("    h
 sub(8, old_h14min, old_h14min
     + f"    mi={MI!r},  # v17-H3: H6(Mistral-7B-v0.3 앞 24층 L24A) fold 어댑터·OOF(bf16 Colab)·구조·입력(BOS 1·패딩 2)·몸통 파일 표 (mode fp16 = GPU마다 하나)\n"
     "    mi_rest_h=0.25,              # v17-H3: H6 fold 수 = 남은 시간(h3s_budget_h − 경과 − 이 값)에 들어가는 만큼(최대 5). 14B는 그 뒤 자기 규칙\n"
-    "    mi_min_folds=1,              # v17-H3: 시간 규칙의 H6 fold 수가 이보다 작으면 H6를 쓰지 않음\n")
+    "    mi_min_folds=1,              # v17-H3: 시간 규칙의 H6 fold 수가 이보다 작으면 H6를 쓰지 않음\n"
+    "    r22_h14_folds=3,             # v17-H3 R22(결과 전, design.md 5.2): 넘칠 때 ≥ 12B(14B)는 fold 3, 7~8B(H9·H6)는 fold 5 — 판독기 수를 fold 수보다 먼저 지킴\n"
+    "    r22_h14_fixed_s=300.0,       # R22: H6 시간 규칙이 남겨 둘 14B 몫 = 이 값(14B 몸통 올리기 + 검증 540행, H7 커밋 실행 39초 + 174초) + 3 x (test 행 x 초/행 + 읽기)\n"
+    "    r22_h14_s_per_row=0.33,      # R22: 14B 초/행 (H7 커밋 실행 실측 0.3219, fp16 두 장 나누기)\n"
+    "    r22_h14_load_s=1.0,          # R22: 14B fold 어댑터 읽기 (H7 실측 0.09초)\n")
 old_xT = next(l for l in s8.splitlines(keepends=True) if l.startswith("    b3_x_T="))
 sub(8, old_xT, f"    b3_x_T={cfgs['r_h9_mi_h14']['T_full']!r},  # 실행 셀이 고른 구성의 전체 OOF T_p로 바꿈\n")
 old_exp = next(l for l in s8.splitlines(keepends=True) if l.startswith("    h3s_expect="))
@@ -193,6 +197,13 @@ sub(31, '''    H3["mix"] = dict(w=dict(_mw), T_4B=float(T_LORA), T_H3M=float(T_H
     print(f"LoRA 자리 = 판독기 앙상블 " + " / ".join(f"{n_} {w_:.3f}" for n_, w_ in _mw.items()) + f" (H9 온도 {T_H9}, H6 온도 {T_MI}, 14B 온도 {T_H14}, 구성 {H3.get('pick')})")
 ''')
 
+# ---------------------------------------------------------------- 14B 실행 셀 (v16-H7 셀 29): R22 fold 수 (넘치면 3)
+sub(29, '''    _k = min(len(_ks), sum(_fit.values()))
+''', '''    _kfit = min(len(_ks), sum(_fit.values()))
+    _k = _kfit if _kfit >= len(_ks) else min(_kfit, CFG["r22_h14_folds"])   # v17-H3 R22: 5개가 안 들어가면 fold 3(들어가는 것이 3보다 적으면 그만큼)
+''')
+sub(29, '''    H3["h14"]["k_rule"] = dict(avail_h=_avail_h, s_per_row''', '''    H3["h14"]["k_rule"] = dict(avail_h=_avail_h, k_fit=_kfit, r22_cap=CFG["r22_h14_folds"], s_per_row''')
+
 # ---------------------------------------------------------------- 요약 셀: H6 기록, 판독기 합 예상
 sub(45, '''try:   # v16-H7: 14B 기록
 ''', '''try:   # v17-H3: H6 기록
@@ -240,7 +251,7 @@ for i in changed:
     d = list(difflib.unified_diff("".join(src_cells[i]["source"]).splitlines(), "".join(rest[i]["source"]).splitlines(), lineterm="", n=0))
     print(f"-- v16-H7 셀 {i} diff (줄은 앞 300자)\n" + "\n".join(l_[:300] for l_ in d[2:]))
 print(f"== H3 v16-H7 대비 바뀐 셀 {changed}, 새 셀 위치(새 번호) {sorted(added)}")
-assert changed == [0, 8, 19, 25, 31, 45], changed
+assert changed == [0, 8, 19, 25, 29, 31, 45], changed
 
 # 메타데이터 (v16-H7 스크립트 커널 메타에서)
 meta = json.loads(H7META.read_text(encoding="utf-8"))

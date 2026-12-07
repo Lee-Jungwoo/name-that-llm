@@ -5,7 +5,7 @@
   DeBERTa·교차 인코더: 작은 무작위 DeBERTa. 구조 assert는 NTL_H3K_CPU_CHECK=1로 이 점검에서만 끕니다. CPU라 계산은 fp32입니다.
 - 4B 어댑터·H3m 어댑터는 입력에 두지 않습니다(커널이 읽지 않아야 함). H3m OOF 파일만 둡니다(fold 표).
 - H6 기대값은 H6 학습 사본(out/v16/H6/work/run/train_v16h6_run.py)의 tokenize_all·collate·make_batches로 따로 계산합니다(입력이 학습과 같은지).
-경우: W(진짜 파일), A(전체), R(H6 일치 미달), TK(토크나이저 어긋남), T(H6 시간 규칙 k=2), T0(시간 없음 → H6·14B 없음), E1(H6 어댑터 없음), E2(H6 몸통 없음),
+경우: W(진짜 파일), A(전체), R(H6 일치 미달), TK(토크나이저 어긋남), T(H6 시간 규칙 k=2, R22 14B 몫), R22(14B fold 3), T0(시간 없음 → H6·14B 없음), E1(H6 어댑터 없음), E2(H6 몸통 없음),
       Z(H6 test 비정상 fold 뺌), F(H6 단위 하나 실패 이어 돌림), S(H6 예산·OOM 쪼갬), H(H9 없음), X(14B 없음), Z0(셋 다 없음 → 실패), B(몸통 찾기), D(채점 재실행 240행, 장치 하나)
 사용: <torch가 있는 python> -I smoke_h3.py <작업 폴더(새 폴더)>   (커널은 kernel_h3_standin, NTL_H3_KERNEL=real이면 kernel_h3)
 """
@@ -470,18 +470,42 @@ def slow_mi(model, tok, device, texts, tag):
     return out, (s + 100.0 * len(texts)) if tag.startswith("mi_re") else s
 
 
-def set_budget(extra_s, rest_key):
+def res14_s():
+    """R22: H6 시간 규칙이 남겨 두는 14B fold 3개 몫(초), 커널 식과 따로 계산."""
+    c = G["CFG"]
+    return c["r22_h14_fixed_s"] + c["r22_h14_folds"] * (len(G["test"]) * c["r22_h14_s_per_row"] + c["r22_h14_load_s"])
+
+
+def set_budget(extra_s, rest_key, reserve=False):
     def f():
-        G["CFG"]["h3s_budget_h"] = (time.time() - G["T0"]) / 3600 + G["CFG"][rest_key] + extra_s / 3600
+        G["CFG"]["h3s_budget_h"] = (time.time() - G["T0"]) / 3600 + G["CFG"][rest_key] + (extra_s + (res14_s() if reserve else 0.0)) / 3600
     return f
 
 
 wT = WORK / "run_T"
-txt, err, RT = run_split("T H6 시간 규칙 k=2", wT, before_mi=set_budget(450.0, "mi_rest_h"), patch=dict(mi_timed_predict=slow_mi))
-check("T 남은 시간이 단위마다 fold 1개분이면 H6 k = 2: fold 0·1만, H6 test = 두 fold 평균; 14B는 자기 시간 규칙대로(남은 시간에 따라)",
-      RT.get("mi", {}).get("k_rule", {}).get("k") == 2 and RT["mi"]["plan"] == {"0": [0], "1": [1]}
+txt, err, RT = run_split("T H6 시간 규칙 k=2 (R22 14B 몫 뺀 뒤)", wT, before_mi=set_budget(450.0, "mi_rest_h", reserve=True), patch=dict(mi_timed_predict=slow_mi))
+check("T 남은 시간(14B fold 3개 몫 R22를 뺀 값)이 단위마다 fold 1개분이면 H6 k = 2: fold 0·1만, H6 test = 두 fold 평균, k 규칙에 14B 몫 기록; 14B는 자기 시간 규칙대로",
+      RT.get("mi", {}).get("k_rule", {}).get("k") == 2 and RT["mi"]["plan"] == {"0": [0], "1": [1]} and abs(RT["mi"]["k_rule"]["reserve14_h"] * 3600 - res14_s()) < 1e-6
       and state_ok(txt, err, RT, wT, RT["pick"]["cfg"], mi=(0, 1), h14=tuple(RT["h14"]["folds_done"]) if RT["h14"]["used"] else None)
       and RT["pick"]["cfg"].startswith("r_h9_mi"), f"H6 k 규칙 {RT['mi'].get('k_rule')} | 구성 {RT['pick']['cfg']} | 14B k {RT['h14'].get('k_rule', {}).get('k')}")
+
+
+# ---- R22: 14B 시간 규칙 — fold 5개가 안 들어가면(들어가는 수 4) fold 3 (검증 속도를 1000초/행으로 부풀려 fold 하나 약 3000초, 남은 시간 약 13,500초)
+def slow_h14(model, tok, device, texts, tag):
+    out, s = real_h14_timed(model, tok, device, texts, tag)
+    return out, (s + 1000.0 * len(texts)) if tag.startswith("h14_re") else s
+
+
+def budget_r22():
+    G["CFG"]["h3s_budget_h"] = (time.time() - G["T0"]) / 3600 + G["CFG"]["h14_rest_h"] + 13500.0 / 3600
+
+
+wR22 = WORK / "run_R22"
+txt, err, RR22 = run_split("R22 14B fold 3", wR22, before_mi=budget_r22, patch=dict(h14_timed_predict=slow_h14))
+k22 = RR22.get("h14", {}).get("k_rule", {})
+check("R22 14B: 들어가는 fold 4개(5개 안 됨) → fold 3개(0·1·2)만, H6는 fold 5개 그대로, 구성 r_h9_mi_h14, 14B test = 세 fold 평균",
+      k22.get("k_fit") == 4 and k22.get("k") == 3 and k22.get("r22_cap") == 3 and state_ok(txt, err, RR22, wR22, "r_h9_mi_h14", mi=(0, 1, 2, 3, 4), h14=(0, 1, 2)),
+      f"14B k 규칙 {k22} | H6 k {RR22.get('mi', {}).get('k_rule', {}).get('k')}")
 wT0 = WORK / "run_T0"
 txt, err, RT0 = run_split("T0 시간 없음", wT0, before_mi=set_budget(-60.0, "mi_rest_h"))
 check("T0 남은 시간이 없으면 H6 k = 0 → H6 없이, 14B도 k = 0 → 14B 없이 → 구성 r_h9(H9 단독 + X), 끝까지 감",

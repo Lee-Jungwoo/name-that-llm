@@ -1,4 +1,4 @@
-######## H3 저장: analysis_v17/H3_ens_mistral/kernel_h3_standin/ntl-v17-h3.ipynb md5 482853471a346f65f76c5f2c8225efa9 | 셀 49개 | 설정 h3_config_standin.json (가짜 H6 True) | 가중 H9 0.333 / H6 0.333 / H11 0.333 (equal_1/3)
+######## H3 저장: analysis_v17/H3_ens_mistral/kernel_h3_standin/ntl-v17-h3.ipynb md5 2e010469938726eae08226da2362b9f2 | 셀 49개 | 설정 h3_config_standin.json (가짜 H6 True) | 가중 H9 0.333 / H6 0.333 / H11 0.333 (equal_1/3)
 -- v16-H7 셀 0 diff (줄은 앞 300자)
 @@ -1 +1,3 @@
 -> **v16-H7 · 4B + 8B(H3m·H9) + 14B(H11) 판독기 앙상블 제출 커널: (b″)의 LoRA 자리 판독기 앙상블(4B fold 평균, H3m 두 시드 fold 10개 평균, H9 fold 5개 평균)에 H11(Qwen3-14B-Base 앞 27층 L27A, Colab bf16, 우리가 학습) fold 평균을 넷째 판독기로 더합니다(4B 0.00 / H3m 0.00 / H9 0.40 / H14 0.60, E1 nested 가중, log 확률 가중 평균을 다시 정규화, 게이트 입력도 섞은 값). 게이트 뒤 c
@@ -13,14 +13,18 @@
 @@ -112 +113 @@
 -    h3s_mix={'4B': 0.0, 'H3m': 0.0, 'H9': 0.4, 'H14': 0.6},  # 판독기 가중 (H3m·H9·14B 실행 셀이 고른 구성 값으로 다시 넣음)
 +    h3s_mix={'4B': 0.0, 'H3m': 0.0, 'H9': 0.3333333333333333, 'MI': 0.3333333333333333, 'H14': 0.3333333333333333},  # 판독기 가중 (H9·H6·14B 실행 셀이 고른 구성 값으로 다시 넣음)
-@@ -117,0 +119,3 @@
+@@ -117,0 +119,7 @@
 +    mi={'file': 'ntl_lora_v16h6_fold{k}_s42.pt', 'seed': 42, 'oof_file': 'ntl_lora_v16h6_oof.npz', 'mode': 'fp16', 'struct': 'L24A', 'keep_layers': 24, 'depths': [2, 4, 6, 8, 12, 16, 20, 24], 'echo_input': True, 'echo_sep': '\n\n', 'lora_targets': ['q_proj', 'k_proj', 'v_proj', 'o_proj'], 'lora_r':
 +    mi_rest_h=0.25,              # v17-H3: H6 fold 수 = 남은 시간(h3s_budget_h − 경과 − 이 값)에 들어가는 만큼(최대 5). 14B는 그 뒤 자기 규칙
 +    mi_min_folds=1,              # v17-H3: 시간 규칙의 H6 fold 수가 이보다 작으면 H6를 쓰지 않음
-@@ -119 +123 @@
++    r22_h14_folds=3,             # v17-H3 R22(결과 전, design.md 5.2): 넘칠 때 ≥ 12B(14B)는 fold 3, 7~8B(H9·H6)는 fold 5 — 판독기 수를 fold 수보다 먼저 지킴
++    r22_h14_fixed_s=300.0,       # R22: H6 시간 규칙이 남겨 둘 14B 몫 = 이 값(14B 몸통 올리기 + 검증 540행, H7 커밋 실행 39초 + 174초) + 3 x (test 행 x 초/행 + 읽기)
++    r22_h14_s_per_row=0.33,      # R22: 14B 초/행 (H7 커밋 실행 실측 0.3219, fp16 두 장 나누기)
++    r22_h14_load_s=1.0,          # R22: 14B fold 어댑터 읽기 (H7 실측 0.09초)
+@@ -119 +127 @@
 -    b3_x_T={'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0},  # 실행 셀이 고른 구성의 전체 OOF T_p로 바꿈
 +    b3_x_T={'gem': 1.5, 'glm': 1.5, 'fg53': 8.0, 'fgfl': 8.0},  # 실행 셀이 고른 구성의 전체 OOF T_p로 바꿈
-@@ -124 +128 @@
+@@ -124 +132 @@
 -    h3s_expect={'blend': 0.669443, 'gate': 0.669821, 'sk_nox': 0.670562, 'gate_x': 0.675001, 'sk': 0.677594},  # 실행 셀이 고른 구성 값으로 바꿈
 +    h3s_expect={'blend': 0.665735, 'gate': 0.663883, 'sk_nox': 0.66573, 'gate_x': 0.672772, 'sk': 0.673137},  # 실행 셀이 고른 구성 값으로 바꿈
 -- v16-H7 셀 19 diff (줄은 앞 300자)
@@ -214,6 +218,13 @@
 @@ -252 +160 @@
 -h3k_mark("h3m")
 +h3k_mark("prep8")
+-- v16-H7 셀 29 diff (줄은 앞 300자)
+@@ -417,2 +417,3 @@
+-    _k = min(len(_ks), sum(_fit.values()))
+-    H3["h14"]["k_rule"] = dict(avail_h=_avail_h, s_per_row={str(u): v for u, v in _rg14.items()}, fit={str(u): v for u, v in _fit.items()}, k=_k, min_folds=CFG["h14_min_folds"])
++    _kfit = min(len(_ks), sum(_fit.values()))
++    _k = _kfit if _kfit >= len(_ks) else min(_kfit, CFG["r22_h14_folds"])   # v17-H3 R22: 5개가 안 들어가면 fold 3(들어가는 것이 3보다 적으면 그만큼)
++    H3["h14"]["k_rule"] = dict(avail_h=_avail_h, k_fit=_kfit, r22_cap=CFG["r22_h14_folds"], s_per_row={str(u): v for u, v in _rg14.items()}, fit={str(u): v for u, v in _fit.items()}, k=_k, min_folds=CFG["h14_min_folds"])
 -- v16-H7 셀 31 diff (줄은 앞 300자)
 @@ -37,2 +37,3 @@
 -    T_H3M = best_temperature(h3m_oof, y)
@@ -252,7 +263,7 @@
 -              + " 시간 (n-gram·4B·DeBERTa·X 약 1.5 ~ 2.0시간은 따로, (b″) 실측)")
 +        print("[H3] 숨은 test 판독기 추론 합 예상(H9 + H6 + 14B fold 5개씩, 검증 행 속도): " + str({N: round(sum(float(d_.get(N, float("nan"))) for d_ in (H3.get("h9", {}).get("rerun_est_h", {}), H3.get("mi", {}).get("rerun_est_h", {}), _h14["rerun_est_h"])), 2) for N in _h14["rerun_est_h"]})
 +              + " 시간 (n-gram·DeBERTa·X 약 0.8시간, 몸통 읽기·검증은 따로)")
-== H3 v16-H7 대비 바뀐 셀 [0, 8, 19, 25, 31, 45], 새 셀 위치(새 번호) [28, 29]
+== H3 v16-H7 대비 바뀐 셀 [0, 8, 19, 25, 29, 31, 45], 새 셀 위치(새 번호) [28, 29]
 {
   "id": "blkbeansoymilk/ntl-v17-h3",
   "title": "ntl-v17-h3",
@@ -288,6 +299,6 @@
   ],
   "machine_shape": "NvidiaTeslaT4"
 }
-######## H3 스크립트 판 저장: analysis_v17/H3_ens_mistral/kernel_h3_s_standin/ntl-v17-h3-s.py md5 8a80c67528787a2a4308ed80cd69b541 | 코드 셀 26개 | id blkbeansoymilk/ntl-v17-h3-s kernel_type script
+######## H3 스크립트 판 저장: analysis_v17/H3_ens_mistral/kernel_h3_s_standin/ntl-v17-h3-s.py md5 8ccebbfde8be089578a9e19d3cc7f095 | 코드 셀 26개 | id blkbeansoymilk/ntl-v17-h3-s kernel_type script
 v16-H7 노트북 md5 (바꾸지 않음): 105b69a1f6b2e32009687d368aadcd25
 make_h3 끝

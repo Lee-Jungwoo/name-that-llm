@@ -1,0 +1,15 @@
+{
+  "title": "v17-H3 제출 커널 틀 CPU 점검 2회차: R22(14B는 넘칠 때 fold 3, H6 시간 규칙이 14B fold 3개 몫을 먼저 뺌) 반영, 경우 R22 더함, T는 14B 몫 뺀 값; 나머지 1회차(23/23 PASS)와 같음, 1코어, 약 50분",
+  "requester_name": "실험 v17-H3",
+  "requester_dispatch": "ctx_de323ece03e8",
+  "kind": "cpu",
+  "job_id": "v17_h3_smoke_standin-2",
+  "cmd": "bash analysis_v17/H3_ens_mistral/run_smoke.sh standin",
+  "log": "analysis_v17/H3_ens_mistral/logs/smoke_h3_standin.log",
+  "outputs": [],
+  "done_marker": "### H3(standin) CPU 점검 끝",
+  "fail_marker": "== SMOKE H3 실패 ==",
+  "est_mem_gb": 4,
+  "est_cores": 1,
+  "timeout_h": 1.5
+}
