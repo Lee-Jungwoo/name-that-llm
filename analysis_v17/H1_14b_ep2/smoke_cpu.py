@@ -1,4 +1,5 @@
 """실험 v17-H1 CPU smoke (design.md 7장): H11 2판에서 바뀐 경로만 봅니다(1코어, 숫자는 의미 없음). v16-H4 smoke_cpu.py 틀.
+# 1차(7802181) 실패 원인: smoke 틀이 B2에 B1과 다른 산출 폴더를 줘서 B1이 쓴 gpu json(V17_init)을 못 이어 받음. 학습 코드 문제 아님(B1 gpu json에 V17_init ok True 있음). 2차에서 B2 = B1 산출 폴더.
 - 작은 모델: 14B처럼 40층인 무작위 Qwen3Model(hidden 32, seed 0, 외부 가중치 없음) -> 앞 27층(T2, 남는 키 143). Stage 1은 실제 풀로 T3를 본 뒤 64행 -> 8스텝, 곡선 점 j = 스텝.
 순서 (모두 --stage main):
   A. 시작 가중치 만들기 = 처음부터(v17_init_path·v17_probe_path None, 가짜 탐침) Stage 1 8스텝 -> Stage 1 끝 점검(상한 -1)에서 멈춤:
@@ -69,8 +70,8 @@ BASE_CFG = dict(force_lora=True, h3_expect=EXPECT, h3_smoke_limit=64,
 DOWN = {str(j): 3.0 - 0.1 * j for j in range(1, 9)}  # 작은 모델의 실제 검증 손실이 발산 규칙에 걸리지 않게 줄어드는 값
 
 
-def run(tag, cfg=None, wd=None):
-    wd, od = wd or WORK / f"{tag}_work", WORK / f"{tag}_out"
+def run(tag, cfg=None, wd=None, od=None):
+    wd, od = wd or WORK / f"{tag}_work", od or WORK / f"{tag}_out"  # 이어 하기(B2)는 B1과 같은 폴더 = VM이 gpu json·작업 폴더를 되돌려 받는 것과 같음
     e = dict(os.environ, H6C_ROOT=str(R), NTL_BASE_MODEL=str(TINY), NTL_CFG=json.dumps(dict(BASE_CFG, **(cfg or {}))), NTL_WORK=str(wd), NTL_OUT=str(od),
              OMP_NUM_THREADS="1", TOKENIZERS_PARALLELISM="false", HF_HUB_OFFLINE="1", PYTHONUNBUFFERED="1")
     e.pop("NTL_STOP_AT", None)
@@ -128,7 +129,7 @@ h = re.findall(r"H6c 배치 순서 해시: seed (\d+) .* -> (\w+)", B1)
 check("B1 Stage 1 배치 순서 seed 43, H11 smoke(seed 42, 같은 64행·4 x 2) 해시 5bfee905cb21과 다름", len(h) == 1 and h[0][0] == "43" and h[0][1] != "5bfee905cb21", h)
 check("B1 종료 코드 1, 체크포인트 4/8", rc == 1 and re.search(r"^\[stage1\] 체크포인트 저장: 4/8", B1, re.M) is not None, f"rc {rc}")
 # B2. 이어 하기 -> 끝까지
-rc, B2, _, ob = run("B2_resume_done", dict(INIT_CFG, v17_stage1_end_max_loss=10.0, h11_smoke_fake_val_loss=DOWN), wd=wb)
+rc, B2, _, ob = run("B2_resume_done", dict(INIT_CFG, v17_stage1_end_max_loss=10.0, h11_smoke_fake_val_loss=DOWN), wd=wb, od=ob)
 check("B2 체크포인트 4/8에서 이어 함, 시작 가중치를 다시 읽지 않음", re.search(r"^\[stage1\] 체크포인트에서 이어 하기: 4/8", B2, re.M) is not None and "v17-H1 시작 가중치" not in B2)
 check("B2 Stage 1 끝 점검 -> Stage 2로 계속", re.search(r"^v17-H1 Stage 1 끝 점검: .* -> Stage 2로 계속", B2, re.M) is not None)
 check("B2 종료 코드 0, MAIN GPU DONE, CURVE·BUDGET STOP 없음", rc == 0 and re.search(r"^== H8 MAIN GPU DONE ==", B2, re.M) is not None
