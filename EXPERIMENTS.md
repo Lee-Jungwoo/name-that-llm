@@ -7010,3 +7010,25 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v18/H5_qemb_native/design.md)(c0e7ff3), 결과 [result.md](analysis_v18/H5_qemb_native/result.md), 코드 `qemb_lib.py`·`kernel_emb/`·`make_kernel.py`·`heads.py`·`h5_cell.py`·`smoke_cpu.py`·`run_smoke.sh`.
 - 삭제함: `out/v18/H5/smoke/` 51M.
+
+## 실험 18-H4. Qwen3-14B-Base 앞 27층 nf4 판독기, H11 레시피 그대로 Stage 1 풀만 다른 데이터(풀 D 137,473행) + 5 fold — 데이터 축 (이 PC RTX 3060, 설계·CPU smoke, GPU 대기)
+
+- 가설: 같은 데이터로 학습한 판독기는 계열을 바꿔도 오류가 겹칩니다(v16-H6). 가장 센 레시피(H11, 단독 0.6376)는 그대로 두고 Stage 1 풀만 바꾸면, H11과 오류가 덜 겹치는 14B 판독기가 나와 앙상블에 몫이 생깁니다. 위임 `H4v18_pc_plan.md` (나). (가) H5 Stage 2 진단은 다른 세션 몫입니다.
+- 백본: `Qwen/Qwen3-14B-Base` 공식 원본(rev 0b0bd373, H6·H11과 같음). PC 사본의 safetensors sha256 8개가 H6 design.md 2.1절 값과 모두 같습니다. 다시 받지 않았습니다.
+- 풀 D(결과 전에 숫자 기준으로 고름, `data_select.py`):
+
+| 출처 | 행 | 라이선스 |
+|---|---:|---|
+| nlm_pool_v5 ∩ 지금 풀 | 97,310 | MIT (상류 라이선스) |
+| `h4_new_rows`(S1, 대리 행·같은 prompt_key 뺌) claude_code_gen / open pool 새 행 / nlm_pool_v5 | 13,279 / 12,695 / 8,252 | CC BY-SA 4.0 / CC BY-SA 4.0 / MIT |
+| markbarney five-models(glm-5.3 low 뺌) / adisak kimi-k3 high | 3,840 / 2,097 | CC BY 4.0 |
+| **합** | **137,473** | 묶음 md5 `16128dee…` |
+
+- 기준: 18라벨 모두 ≥ 3,000행(최소 3,201), train·test·대리 위험 본문 겹침 0, 풀 D의 70.8%가 지금 풀에도 있고 지금 풀의 57.9%는 빠짐. docs/12 감사가 뺀 출처(codex, colajia, gemini37_unverified, nlm_v5 3.7·kimi·ayhampar·prvsiyan, glm-5.3 low)는 뺐습니다.
+- H11 대비 바뀌는 것: Stage 1 풀(230,950 → 137,473행), nf4(3060), 메모리 분기면 25층(27층 탐침 후보 모두 OOM 또는 > 10.0GiB), Stage 1 17,185스텝. 그 밖(L27A, attention LoRA r16, echo, lr 1e-4·warmup 10%, 1 epoch, Stage 2 fold 0~4 seed 42)은 같습니다.
+- 시간(추정): H6 실측 4.39 s/스텝 × 27/18 ≈ 6.59 s/스텝 → Stage 1 31.5h + Stage 2 4.9h + 예측 0.7h ≈ 37h(× 1.166 ≈ 44h). 승인 48h 안이라 frac 1.0 기대. 넘으면 코드가 48h에 맞는 frac(0.05 내림, ≥ 0.5)으로 줄입니다.
+- 멈춤(결과 전, 곡선은 멈춤에만): 손실 NaN·inf, 검증 손실 두 점 연속 오름 + 학습 EMA도 오름, **62.5% 점 BA < 0.5307**. Stage 2 fold 0 < 0.6252면 S1이 커널 틀을 만들지 않습니다(기록만). 체크포인트 30분마다.
+- CPU smoke(작은 무작위 Qwen3 40층 → 27·25층, 실제 풀 D, 4스레드): 82개 점검 통과, 48.5분, 최대 RSS 1.58GB. 이어 하기, 48시간 규칙 (a)(b)(c), 발산 EMA 조건, 62.5% 출구, 25층 분기, Stage 2·OOF 키를 봤습니다.
+- 상태: GPU 대기(W팀장 "v18-H4 시작" 메시지 뒤 S3가 띄움). 결과는 이 절에 덧붙입니다.
+
+파일: 설계 [design.md](analysis_v18/H4_14b_data/design.md), 코드 `data_select.py`·`train_h4v18.py`·`run_h4v18_gpu.sh`·`smoke_cpu_h4v18.py`, S3 스펙 `spec_S3.md`, 로그 `analysis_v18/H4_14b_data/logs/`.

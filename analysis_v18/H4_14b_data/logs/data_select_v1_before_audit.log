@@ -1,0 +1,258 @@
+지금 Stage 1 풀: 230,950행, 묶음 md5 58d29eeda2a767fca6fe003c90a3df50 = 58d29eeda2a767fca6fe003c90a3df50 True
+대리 위험 본문 45,784개, 대리 위험 프롬프트 키 10,852개 | 출처별 {'open_pool_v13_밖': 1855, 'nlm_v5_밖': 10365, 'ys_cc': 1653, 'ys_glm': 2003, 'ys_v5': 9512, 'ys_codex': 31911}
+거르기: {'합침': 141440, '18라벨': 141440, 'train 본문 같음 뺌': 141440, 'test 본문 같음 뺌': 141440, '대리 위험 본문 뺌(고정판 밖 행만)': 141440, 'norm 중복 뺌': 141440}
+{
+ "files": {
+  "fixed": {
+   "path": "data/open-pool/ntl_open_pool.parquet",
+   "md5": "10d1c13b5a9f9a8c3c2cf64a1d4508b8",
+   "rows": 231036
+  },
+  "h4new": {
+   "path": "out/v15/H4/h4_new_rows.parquet",
+   "md5": "39fab83b6ee42043ab5fec22001ca586",
+   "rows": 38193
+  },
+  "v13": {
+   "path": "data/open-pool-v13/ntl_open_pool.parquet",
+   "md5": "615a92a87496c02d99aa6f468f06b547",
+   "rows": 245586
+  },
+  "v5": {
+   "path": "data/nlm-matched-clean/nlm_pool_v5.parquet",
+   "md5": "caa4624d3a12868225cb2ac41af84881",
+   "rows": 119899
+  },
+  "ys_cc": {
+   "path": "data/aug_pairs/filtered_v14/ystsuji_claude_code_f2_filtered.parquet",
+   "md5": "65e796954bd4b28cc1ac70ac7b3df6be",
+   "rows": 14005
+  },
+  "ys_glm": {
+   "path": "data/aug_pairs/filtered_v14/ystsuji_maniceet_glm_f2_filtered.parquet",
+   "md5": "29b2a2343872f30326e8fceaf2c0152a",
+   "rows": 4374
+  },
+  "ys_v5": {
+   "path": "data/aug_pairs/filtered_v14/ystsuji_nlm_v5_novel_f2_filtered.parquet",
+   "md5": "fdc2bc0796dde07b29fedd670dafce0e",
+   "rows": 19923
+  },
+  "ys_codex": {
+   "path": "data/aug_pairs/filtered_v14/ystsuji_openai_codex_f2_filtered.parquet",
+   "md5": "a4bbe7e4ad7f92177365d276c5f501a7",
+   "rows": 31911
+  },
+  "adisak": {
+   "path": "data/aug_pairs/filtered_v14/adisak_kimi_k3_f2_filtered.parquet",
+   "md5": "0df19bb206789ff8dde5bcfbd1c52971",
+   "rows": 4177
+  },
+  "mb": {
+   "path": "data/aug_pairs/markbarney_five_models_1k/passages.csv",
+   "md5": "f70b075305c0fb951bee451bb6b7aef8",
+   "rows": 4964
+  },
+  "v2": {
+   "path": "data/nlm-matched-clean/nlm_pool_v2.parquet",
+   "md5": "f56801049fac14e590a29aa752fd7642",
+   "rows": 37252
+  },
+  "mc": {
+   "path": "data/nlm-matched-clean/nlm_matched_clean.parquet",
+   "md5": "92821d1343cb8aed64617462ea0dc678",
+   "rows": 24443
+  },
+  "g37u": {
+   "path": "data/open-pool-v13/gemini37_unverified.parquet",
+   "md5": "1289e066b57ab6606779515e7ee3fb85",
+   "rows": 11001
+  }
+ },
+ "proxy_risk": {
+  "open_pool_v13_밖": 1855,
+  "nlm_v5_밖": 10365,
+  "ys_cc": 1653,
+  "ys_glm": 2003,
+  "ys_v5": 9512,
+  "ys_codex": 31911
+ },
+ "v5": {
+  "raw": 119899,
+  "labels_ok": 119899,
+  "dedup": 119899,
+  "in_fixed_stage1": 97310,
+  "outside": 22589,
+  "outside_in_h4new": 12219,
+  "label_mismatch_vs_fixed": 0
+ },
+ "mb": {
+  "raw": 4964,
+  "no_glm53": 3966,
+  "prompt_in_risk": 126,
+  "in_fixed": 0,
+  "in_v13": 0
+ },
+ "steps": {
+  "합침": 141440,
+  "18라벨": 141440,
+  "train 본문 같음 뺌": 141440,
+  "test 본문 같음 뺌": 141440,
+  "대리 위험 본문 뺌(고정판 밖 행만)": 141440,
+  "norm 중복 뺌": 141440
+ },
+ "D": {
+  "rows": 141440,
+  "in_fixed": 97310,
+  "frac_in_fixed": 0.688,
+  "fixed_covered": 0.4213,
+  "fixed_not_in_D": 133640,
+  "by_origin": {
+   "nlm_pool_v5∩fixed": 97310,
+   "h4new:claude_code_gen": 13279,
+   "h4new:open_pool_20261130_new": 12695,
+   "h4new:nlm_pool_v5": 12219,
+   "markbarney_5m": 3840,
+   "adisak_kimi_high": 2097
+  },
+  "per_label": {
+   "gpt-5.5": 7385,
+   "gpt-5.6-luna": 10263,
+   "gpt-5.6-sol": 8400,
+   "gpt-5.6-terra": 8696,
+   "gpt-6-astra": 6246,
+   "gemini-3.1-pro-preview": 3221,
+   "gemini-3.6-flash": 6278,
+   "gemini-3.7-flash": 8377,
+   "gemini-3.8-flash": 11822,
+   "claude-fable-5": 9051,
+   "claude-opus-4-6": 7775,
+   "claude-opus-4-8": 8365,
+   "claude-opus-5": 6809,
+   "claude-sonnet-5": 9376,
+   "qwen3.8-max": 4714,
+   "glm-5.3": 6937,
+   "glm-5.3-flash": 8774,
+   "kimi-k3": 8951
+  },
+  "fixed_per_label": {
+   "gpt-5.5": 14315,
+   "gpt-5.6-luna": 18874,
+   "gpt-5.6-sol": 14720,
+   "gpt-5.6-terra": 15697,
+   "gpt-6-astra": 11841,
+   "gemini-3.1-pro-preview": 10513,
+   "gemini-3.6-flash": 18447,
+   "gemini-3.7-flash": 3541,
+   "gemini-3.8-flash": 23537,
+   "claude-fable-5": 12764,
+   "claude-opus-4-6": 11168,
+   "claude-opus-4-8": 12158,
+   "claude-opus-5": 9880,
+   "claude-sonnet-5": 13218,
+   "qwen3.8-max": 4566,
+   "glm-5.3": 12450,
+   "glm-5.3-flash": 12745,
+   "kimi-k3": 10516
+  },
+  "overlap_train": 0,
+  "overlap_test": 0,
+  "overlap_risk_outside_fixed": 0,
+  "words_mean": 114.0,
+  "fixed_words_mean": 113.0,
+  "balance_weight_min_max": [
+   0.665,
+   2.44
+  ],
+  "fixed_balance_weight_min_max": [
+   0.545,
+   3.623
+  ],
+  "bundle_md5": "4715403488802049185451ab958905ef",
+  "tokens": {
+   "mean": 146.9,
+   "p50": 131,
+   "p99": 321,
+   "max": 538,
+   "over383": 25
+  },
+  "fixed_tokens": {
+   "mean": 145.7,
+   "p50": 130,
+   "p99": 321,
+   "max": 538,
+   "over383": 39
+  }
+ },
+ "ref_overlap_fixed": {
+  "v2": {
+   "rows": 37252,
+   "in_fixed": 29791,
+   "in_D": 31742
+  },
+  "mc": {
+   "rows": 24443,
+   "in_fixed": 17252,
+   "in_D": 18327
+  },
+  "g37u": {
+   "rows": 11001,
+   "in_fixed": 0,
+   "in_D": 2219
+  },
+  "ys_cc": {
+   "rows": 14005,
+   "in_fixed": 0,
+   "in_h4new": 12352,
+   "in_D": 12352
+  },
+  "ys_glm": {
+   "rows": 4374,
+   "in_fixed": 0,
+   "in_h4new": 2371,
+   "in_D": 2371
+  },
+  "ys_v5": {
+   "rows": 19923,
+   "in_fixed": 0,
+   "in_h4new": 10411,
+   "in_D": 10411
+  },
+  "ys_codex": {
+   "rows": 31911,
+   "in_fixed": 0,
+   "in_h4new": 0,
+   "in_D": 0
+  }
+ },
+ "out": {
+  "path": "out/v18/H4/h4v18_stage1_pool.parquet",
+  "md5": "dc6576fd400f2b6fd04e27236ed84518",
+  "rows": 141440
+ },
+ "sec": 100.1
+}
+### H4v18 DATA SELECT DONE
+	Command being timed: "/home/linux/jw/venv-ntl/bin/python -I analysis_v18/H4_14b_data/data_select.py"
+	User time (seconds): 147.26
+	System time (seconds): 13.48
+	Percent of CPU this job got: 158%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:41.14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9077760
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 85
+	Minor (reclaiming a frame) page faults: 3403819
+	Voluntary context switches: 1595
+	Involuntary context switches: 554
+	Swaps: 0
+	File system inputs: 426945
+	File system outputs: 142552
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
