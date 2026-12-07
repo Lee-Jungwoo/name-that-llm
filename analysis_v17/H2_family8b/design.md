@@ -158,3 +158,5 @@
 - 보고: outbox `H2v17_ready_*`(S2), `H2v17_curve_*`(25%·50%), 필요 시 `H2v17_need_*`. `started`·`verdict`·`idle`은 W팀장이 씁니다. 끝에 W팀장에게 worker_done(단독 OOF, 참고 Δ, 곡선, 커밋, 받을 파일·md5, 삭제함, GPU 사용 분, budget_ladder 줄, 외부 가중치 줄 "allenai/OLMo-2-1124-7B base 공식 원본(rev 7df9a825)만").
 
 ## 실행 기록 (실행 정보, 판정 기준과 무관; S2·S3가 덧붙임)
+- **취소(12-08, S1 v18-H4 위임 `H4v18_pc_plan.md`, R20′) — GPU 0분, 결과 없음.** 12-07 22시 보류(S1 v18 가설표) 뒤 12-08 04시 취소. S3(ctx_dfd4fcd4760c)는 H5 PID 대기만 하다 멈춤, 탐침·학습 없음.
+- 삭제함: `out/v17/H2/smoke/` 510M (빈 `out/v17/H2/`도). OLMo-2 가중치 `/home/linux/jw/models/OLMo-2-1124-7B`와 design·코드·로그는 남김.

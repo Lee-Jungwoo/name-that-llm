@@ -6946,7 +6946,7 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 파일: 설계 [design.md](analysis_v16/H7_ens14b/design.md), 결과 [result.md](analysis_v16/H7_ens14b/result.md), 코드 `make_h7.py`·`h7_cell_h14.py`·`select_h7.py`·`smoke_h7.py`·`check_real.py`·`after_h11.sh`, 커널 `analysis_v16/H7_ens14b/kernel_h7_s/`, 로그 `analysis_v16/H7_ens14b/logs/`.
 - 삭제함: `out/v16/H7/smoke_standin` 136M, `out/v16/H7/smoke_real` 136M, `out/v16/H7/h11ds` 294M(하드 링크).
 
-## 실험 17-H2. 다른 사전학습 계열 8B급 판독기 — OLMo-2-1124-7B base 앞 24층 nf4 echo, 풀 전체 1 epoch + 5 fold (이 PC RTX 3060, 설계·CPU smoke 끝, GPU는 v16-H5 뒤)
+## 실험 17-H2. 다른 사전학습 계열 8B급 판독기 — OLMo-2-1124-7B base 앞 24층 nf4 echo, 풀 전체 1 epoch + 5 fold — 설계·CPU smoke만, 취소 (이 PC, GPU 0분, 결과 없음)
 
 - 가설: Qwen·Llama·Mistral과 다른 사전학습 데이터 계열의 판독기를 판독기 앙상블(4B + H3m + H9)에 더하면 오류가 덜 겹쳐 몫이 생깁니다. 기대 앙상블 안 +0.001 ~ +0.006 LB(위임, 근거 약함). v16-H2(Kaggle 14B 추론 실측)와 다른 실험입니다.
 - 백본 고르기(결과 전, 숫자 기준):
@@ -6962,7 +6962,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 구조·설정은 v16-H5와 같습니다(nf4 앞 24층, attention LoRA, echo, 깊이 풀링 8개, lr 1e-4·warmup 10%, 풀 230,950행 1 epoch, fold 0~4 seed 42). 달라진 것은 접두 `<|endoftext|>` 100257·pad 100277, MHA라 학습 파라미터 13,238,290(H5 10,878,994)입니다.
 - 멈춤(결과 전): 곡선은 기록만(R17). 손실 NaN·inf, 검증 손실 두 점 연속 오름 + 학습 EMA 구간 평균도 오름, R1′(50% 점 BA < 12.5% 점 BA + 0.04)일 때만 멈춥니다. H5의 "50% > 25%" 규칙은 뺐습니다.
 - CPU smoke(32층 작은 무작위 OLMo-2에서 24층, 4스레드): 81개 점검 통과(T2 OLMo-2 값, 접두·pad id, 이어 하기, 곡선 학습 EMA, 발산 EMA 조건, R1′ 출구, 40시간 규칙, Stage 2·OOF 키), 49.9분.
-- 결과: (GPU 학습 뒤 S3가 덧붙임)
+- **취소(12-08, S1 v18-H4 위임, R20′: 계열만 다른 같은 데이터 판독기는 기대 0) — GPU 0분, 결과 없음.** 12-07 밤 보류(R20′) 뒤 12-08 04시 취소. 판정 입력 없음.
+- 삭제함: `out/v17/H2/smoke/` 510M (빈 `out/v17/H2/`도). 남김: design·코드·로그, 받은 공식 가중치 `/home/linux/jw/models/OLMo-2-1124-7B`(29.2GB, 사전학습 모델 삭제는 사용자 승인 사항).
 
 파일: 설계 [design.md](analysis_v17/H2_family8b/design.md), 코드 `train_h2.py`·`run_h2_gpu.sh`·`smoke_cpu.py`·`s2_download.py`, S3 스펙 `spec_S3.md`, 로그 `analysis_v17/H2_family8b/logs/`.
 
