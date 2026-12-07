@@ -6975,3 +6975,20 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 남은 것: T4 nf4-fp16 앞 24층 추론 가능 여부는 v16-H5 커널 카드(R22·R9).
 - 자세히: `analysis_v18/K2_llama_ds/result.md`.
 
+
+## 실험 17-H3. H9 + H6(Mistral-7B-v0.3 앞 24층) + H11(14B) 판독기 앙상블 제출 커널 — 같은 가중 1/3, v18 기준 대비 Δ −0.0030 → 기각, 제출 안 함 (Kaggle T4 × 2 커밋 실행 1.89시간, 기록만)
+
+- 가설: v16-H7 커널의 판독기 앙상블에서 가중 0이던 4B·H3m을 빼고 Qwen이 아닌 계열 판독기 v16-H6(Mistral L24A, 단독 OOF 0.6205)을 더하면 계열 다양성으로 오른다.
+- 판정 입력(주, R18 덧붙임 a7678a9로 v18 기준): H3 1/3 − v18 기준(H9 0.4 / H11 0.6 + X) 짝 차이 **−0.0030 [−0.0122, +0.0059]** P 0.249, fold 2/5, 고침 66 / 망침 74 → 기각. S1 판정: H6 기각으로 제출·둘째 push 없음.
+- E1 X(격자 67개): nested SK 0.6739, 같은 가중 1/3 0.6746, OOF 전체 최고 = H9 0.4 / H11 0.6 / H6 0(= v18 기준). nested가 H6에 몫을 준 fold는 하나(0.3). 규칙상 같은 가중 1/3 = 커밋 실행 1 그대로. 참고: H3 − (b″) +0.0130 [+0.0030, +0.0230].
+- 커밋 실행 1(`ntl-v17-h3-s` v1, 새 슬러그 즉시 RUNNING): 1.89시간, H6 fp16 검증 일치 0.9907 / 1.0000, 은닉 NaN·inf 0, 최대 |h| 55, 0.24초/행, fold 5개; 14B 일치 0.9981; 커널 안 OOF SK 0.674241(기대 0.674611). **Mistral 사본 데이터셋 첫 읽기 73.6분**(Qwen 공식 14B 34초).
+- 커널 틀: 4B·H3m 추론 뺌, 구성 일곱(못 쓴 판독기는 빼고 다시 정규화, 셋 다 못 쓰면 실패), R22(넘칠 때 14B fold 3, H6 시간 규칙이 14B fold 3개 몫을 먼저 뺌, 결과 전 a70377f). CPU smoke 23/23 → 24/24.
+
+### 배운 것
+
+- 단독 성능이 비슷하고 1순위가 28% 다른 판독기도, 이미 강한 판독기 둘(H9·H11) 위에서는 몫을 받지 못했습니다. 같은 가중으로 넣으면 가장 강한 판독기(H11) 몫이 줄어 오히려 낮아집니다. 다양성 판독기는 nested 가중에서 몫을 받는지가 먼저입니다.
+- Kaggle 비공개 데이터셋의 큰 safetensors(14.5GB)는 첫 읽기가 매우 느립니다(약 3.3MB/초). Kaggle Models 공식 판보다 70분 넘게 더 걸리므로, 우리 사본 몸통을 쓰는 커널(다음 Llama 판)은 시간 표에 이 읽기를 넣어야 합니다.
+- expq 요청의 산출물 줄은 바꾼 커널이 실제로 쓰는 파일로 맞춰야 합니다(H3m 로짓 파일 이름을 옮겨 와 커널은 끝났는데 expq가 failed로 적음).
+
+파일: 설계 [design.md](analysis_v17/H3_ens_mistral/design.md), 결과 [result.md](analysis_v17/H3_ens_mistral/result.md), 코드 `make_h3.py`·`h3_cell_mi.py`·`select_h3.py`·`smoke_h3.py`·`check_real.py`·`after_h6.sh`·`upload_h6_ds.sh`·`run_pair_h3.sh`, 커널 `analysis_v17/H3_ens_mistral/kernel_h3_s/`, 로그 `analysis_v17/H3_ens_mistral/logs/`.
+- 삭제함: `out/v17/H3/smoke_standin` 141M, `out/v17/H3/h6ds` 209M(하드 링크).

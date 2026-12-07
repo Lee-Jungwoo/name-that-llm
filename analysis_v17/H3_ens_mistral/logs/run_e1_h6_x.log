@@ -2,3 +2,38 @@
 ### E1 시작 2026-12-07 17:47:09 모드 one
 b274f039b35b8b527e5076551a4aadb6  tools/eval/ntl_eval.py
 --- v17h3_H9_H11_H6_x (17:47:09) readers=H9=out/v15/H9/ntl_lora_v15h9_oof.npz:oof,H11=out/v15/H11/oof.npz:oof,H6=out/v16/H6/ntl_lora_v16h6_oof.npz:oof gate=mix --xslot c3=out/v15/R12/s_avg3/xenc_scores_clean_avg3.parquet
+  [nested: fold 밖 SK로 판독기 가중을 고름 (격자 67개)] SK 0.6739 Δ +0.0293 [+0.0163, +0.0434] P(Δ>0) 1.000 | Δ>0 fold 5/5
+  [OOF 전체 SK 최고 가중 (고르기 편향 있음, 참고)] H9 0.40 / H11 0.60 / H6 0.00 | SK 0.6776 Δ +0.0330 [+0.0204, +0.0467] | 고침 192 / 망침 103
+  [같은 가중 고정 1/3] H9 0.33 / H11 0.33 / H6 0.33 | SK 0.6746 Δ +0.0300 [+0.0170, +0.0437] P(Δ>0) 1.000 | 고침 187 / 망침 106 | f 0.1086 | Δ>0 fold 5/5
+== 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정')
+  구성: nested 판독기 가중 (H9+H11+H6, 게이트 입력 mix, X 슬롯 c3)
+  SK Δ +0.0293 [+0.0163, +0.0434] P(Δ>0) 1.000 | 고침 189 / 망침 110 | f 0.1108
+  작은 묶음 경로 Δ: +0.0328 [+0.0227, +0.0425] P 1.000
+  규칙 적용: 채택 후보
+  고른 가중(fold 0~4): H9 0.40 / H11 0.30 / H6 0.30 | H9 0.40 / H11 0.60 / H6 0.00 | H9 0.30 / H11 0.70 / H6 0.00 | H9 0.40 / H11 0.60 / H6 0.00 | H9 0.30 / H11 0.70 / H6 0.00
+  같은 가중 고정 1/3: SK Δ +0.0300 [+0.0170, +0.0437] P(Δ>0) 1.000 | 고침 187 / 망침 106 | f 0.1086 | 작은 묶음 경로 Δ: +0.0346 [+0.0247, +0.0442] P 1.000 | 규칙 적용: 채택 후보
+### NTL_EVAL 끝 [1351초]
+### E1 끝 2026-12-07 18:09:41
+	Command being timed: "bash -c bash analysis_v15/E1_reader_ensemble/run_e1.sh one v17h3_H9_H11_H6_x 'H9=out/v15/H9/ntl_lora_v15h9_oof.npz:oof,H11=out/v15/H11/oof.npz:oof,H6=out/v16/H6/ntl_lora_v16h6_oof.npz:oof' x mix"
+	User time (seconds): 2378.10
+	System time (seconds): 3.94
+	Percent of CPU this job got: 176%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 22:31.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 499324
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 79146
+	Voluntary context switches: 335
+	Involuntary context switches: 917829
+	Swaps: 0
+	File system inputs: 88
+	File system outputs: 816
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
