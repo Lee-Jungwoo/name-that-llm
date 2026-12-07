@@ -1,15 +1,15 @@
 {
   "requester_name": "실험 v17-H3",
   "requester_dispatch": "ctx_de323ece03e8",
-  "title": "v17-H3 짝 차이 H3(커널 가중 H9/H6/H11) − (b″)(같은 가중 1/3, v17 기준) 및 − H7(0.4/0.6, 참고) + clean3 X, pair2 paired bootstrap, 1코어, 약 8분",
+  "title": "v17-H3 짝 차이 H3(커널 가중 H9/H6/H11) − v18 기준(H9 0.4 / H11 0.6, 판정 입력 주) 및 − (b″)(참고) + clean3 X, pair2 paired bootstrap, 1코어, 약 8분",
   "kind": "cpu",
   "job_id": "v17_h3_pair",
   "cmd": "bash analysis_v17/H3_ens_mistral/run_pair_h3.sh",
   "log": "analysis_v17/H3_ens_mistral/logs/run_pair_h3.log",
   "outputs": [
     "out/v17/H3/pair/sk_h3.npz",
-    "out/v17/H3/pair/sk_b3.npz",
-    "out/v17/H3/pair/sk_h7.npz"
+    "out/v17/H3/pair/sk_v18.npz",
+    "out/v17/H3/pair/sk_b3.npz"
   ],
   "done_marker": "### H3 PAIR 끝",
   "fail_marker": "== H3 PAIR 실패 ==",

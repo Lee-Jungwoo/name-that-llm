@@ -117,6 +117,14 @@ H7 커널은 14B를 못 쓰면 (b″)(4B + H3m + H9)로 갔습니다. v17-H3은 
 - U2(주 분기 강화 후보: 단독 0.60 이상 판독기 앙상블): **같은 가중 커밋 실행은 Δ 부호와 관계없이 합니다**(R16′). H6 단독 OOF가 0.60 아래이거나 고른 가중에서 H6 몫이 0이면 보고 맨 앞에 적습니다(제출 여부는 S1).
 - 제출 전 띠: 고침·망침이 나오면 `tools/workflow/mde.py --fix --broke`로 예상 SD를 내 이 문서에 적고 커밋합니다(LB 전).
 
+### 5.1 덧붙임 (12-07, 결과 전, R18 — S1 msg_eed33b6ae5a3 · spec_v18.md)
+
+v18 시작(f6a30e3)으로 기준이 **v16-H7(LB 0.655)** 로 바뀌었습니다. H6 어댑터·OOF가 아직 서버에 없고 E1·커밋 실행·짝 차이 모두 돌기 전에 적습니다.
+- **주 입력 비교 기준 = v18 기준 구성**: H9 0.4 + H11(14B) 0.6, 게이트 입력 mix, + clean3 X (`ntl_eval.py --readers H9,H11 --readers-w 0.4/0.6 --xslot c3`, OOF SK 0.677594 고르기 편향 있음).
+- **판정 입력(주) = 커널 구성(H9 / H6 / H11 고른 가중, X 판) − v18 기준 구성 짝 차이 SK Δ**. 문턱 표(+0.007, 아래 끝 > 0 / 0~+0.007 / ≤ 0)는 그대로.
+- 위 '함께 적는 것'의 "커널 구성 − v16-H7 구성" 줄이 이제 주 입력이고, **커널 구성 − (b″)** 는 참고로 내립니다.
+- `run_pair_h3.sh`는 이에 맞춰 순서·이름만 바꿉니다(주 = h3 − v18, 참고 = h3 − b3). 계산·가중 고르기 규칙(3.1)·커널은 바꾸지 않습니다.
+
 ## 6. 데이터·예산·실행
 
 - **외부 가중치**: Kaggle Models 공식 `qwen-lm/qwen-3/Transformers/8b-base`·`14b-base`(Qwen 공식 범용 베이스; 4b-base도 입력 목록에 남지만 읽지 않음) + 우리 비공개 데이터셋(우리가 학습한 어댑터·교차 인코더, **공식 Mistral-7B-v0.3 base 사본 `blkbeansoymilk/ntl-mistral-7b-v03-base`**, Apache-2.0, LICENSE·NOTICE 포함). 남이 학습한 가중치 없음. `kernel_sources` 없음. 생성기가 dataset_sources는 우리 계정, model_sources는 `qwen-lm/qwen-3/Transformers/`만인지 assert합니다. docker_image 고정 없음.
