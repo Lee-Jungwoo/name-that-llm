@@ -200,6 +200,34 @@ class TestSubmitGate(Base):
             errs = self.kmeta(**kw)
             self.assertTrue(any("허용 목록 밖" in e for e in errs), (kw, errs))
 
+    def test_sources_open_after_time(self):
+        # 사용자 결정 12-08: open_sources_from 시각 뒤에는 남의 dataset·kernel·model 출처 허용, 대회 출처·제출 계정 규칙은 그대로
+        old_file = expq.ALLOW_FILE
+        foreign = dict(dataset_sources=["dhruvtibarewal/nlm-l24-adapters-v5", "jinghengwu/ntl-glm53-iq3xxs-segs-a"],
+                       kernel_sources=["estopadilla/ntl-glm-prefix-ab"],
+                       model_sources=["alexchilton/llama-3-1-8b-base/Transformers/default/1"])
+        try:
+            for when, opened in (("2999-01-01T00:00:00+09:00", False), ("2020-01-01T00:00:00+09:00", True), (None, False), ("2020-01-01T00:00:00", False)):
+                f = self.root / f"allow_{opened}_{when}.json"
+                a = json.loads(old_file.read_text(encoding="utf-8"))
+                a.pop("open_sources_from", None)
+                if when:
+                    a["open_sources_from"] = when
+                f.write_text(json.dumps(a))
+                expq.ALLOW_FILE = f
+                errs = self.kmeta(**foreign)
+                self.assertEqual(errs == [], opened, (when, errs))
+                self.assertEqual(expq.sources_open(), opened, when)
+                self.assertEqual(len(expq.check_sources({"id": "me/slug", **foreign}, ignore_open=True)), 4)
+                errs = self.kmeta(competition_sources=["other-comp"])
+                self.assertTrue(any("허용 목록 밖" in e for e in errs), (when, errs))
+                errs, _ = expq.validate(self.req(kind="kaggle_submit", competition="c", kernel_version=1, s1_decision=True,
+                                                 file="submission.parquet", message="m", cmd=None, log=None, est_mem_gb=None,
+                                                 est_cores=None, kernel="lightningv08/0-730-x"), self.cfg)
+                self.assertTrue(any("우리 계정" in e for e in errs))
+        finally:
+            expq.ALLOW_FILE = old_file
+
     def test_submit_other_account_refused(self):
         base = dict(kind="kaggle_submit", competition="c", kernel_version=1, s1_decision=True,
                     file="submission.parquet", message="m", cmd=None, log=None,

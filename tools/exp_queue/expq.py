@@ -292,6 +292,10 @@ def load_kernel_meta(cfg, kernel_dir):
     if bad:
         return None, ("kernel-metadata.json 출처가 허용 목록 밖입니다(공개 가중치 불허, 사용자 결정 12-04; "
                       "tools/exp_queue/source_allowlist.json): " + ", ".join(bad))
+    foreign = check_sources(meta, ignore_open=True)
+    if foreign:
+        print(f"[expq] 남의 출처 {len(foreign)}개를 해제 시각({open_sources_from()}) 뒤라 허용 (사용자 결정 12-08): "
+              + ", ".join(foreign[:8]) + (" …" if len(foreign) > 8 else ""), file=sys.stderr, flush=True)
     return meta, None
 
 
@@ -310,9 +314,28 @@ def load_allowlist():
 ALLOW = load_allowlist()
 
 
-def check_sources(meta):
-    """dataset·kernel은 커널과 같은 계정 또는 공개 데이터 목록, model은 베이스 모델 목록(버전 무시), competition은 목록만."""
+def open_sources_from():
+    """source_allowlist.json의 open_sources_from(ISO 8601, 시간대 포함) 시각. 없거나 읽을 수 없으면 None.
+    호출마다 파일을 다시 읽으므로 도는 데몬도 재시작 없이 반영된다(사용자 결정 12-08: 2026-12-10 00:00 KST 해제)."""
+    try:
+        v = json.loads(ALLOW_FILE.read_text(encoding="utf-8")).get("open_sources_from")
+        t = datetime.datetime.fromisoformat(str(v)) if v else None
+        return t if t is not None and t.tzinfo is not None else None
+    except Exception:  # noqa  못 읽으면 닫힌 쪽(지금 규칙)
+        return None
+
+
+def sources_open(now=None):
+    t = open_sources_from()
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    return t is not None and now >= t
+
+
+def check_sources(meta, ignore_open=False):
+    """dataset·kernel은 커널과 같은 계정 또는 공개 데이터 목록, model은 베이스 모델 목록(버전 무시), competition은 목록만.
+    open_sources_from 시각 뒤에는 dataset·kernel·model 출처를 모두 통과시킨다(ignore_open=True면 해제와 상관없이 목록 밖 출처를 돌려줌)."""
     own = {meta["id"].split("/")[0].lower()} | set(ALLOW["own_accounts"])
+    opened = (not ignore_open) and sources_open()
     bad = []
     for k in ("dataset_sources", "kernel_sources", "model_sources", "competition_sources"):
         v = meta.get(k) or []
@@ -329,6 +352,8 @@ def check_sources(meta):
                 ok = any(s == m or s.startswith(m + "/") for m in ALLOW["base_models"])
             else:
                 ok = s.split("/")[0] in own or (k == "dataset_sources" and s in ALLOW["public_data_datasets"])
+            if not ok and opened and k != "competition_sources":
+                ok = True
             if not ok:
                 bad.append(f"{k} {src}")
     return bad
