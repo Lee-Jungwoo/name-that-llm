@@ -92,3 +92,8 @@ Qwen/Qwen3-14B-Base 공식 원본(revision 0b0bd373, VM에서 sha256 확인)과 
 - 남김: `run_main/`의 fold0~4_s42.pt(Kaggle 추론용), oof 조각, stage1.pt(최종), stage1_val.jsonl(곡선), probe.json; `oof.npz`, `v17h1_gpu_main.json`, `h8_fp16_check.npz`, 로그·vmlogs.
 - 판정 입력이 생긴 뒤 지움: `run_main/ntl_lora_v17h1_stage1_ckpt.pt`, `out/v17/H1/.tmp`, `out/v17/H1/smoke`, `out/v17/H1/work`(S4가 끝낸 뒤, 로그는 vmlogs로 옮김). result.md "삭제함" 줄에 적음.
 - H11 `stage1.pt`·`probe.json`은 이 실험의 입력이라 지우지 않습니다(H11 산출물).
+
+## 9. smoke 결과
+
+- 1차(7802181, 41.8분): 22개 중 21 PASS, B2 'gpu json V17_init' 1개 FAIL — smoke 틀이 B2에 B1과 다른 산출 폴더를 준 탓(B1 gpu json에는 V17_init ok True). 학습 코드 문제 아님. 로그 `logs/smoke_cpu_try1.log`.
+- 2차(b070998, 틀만 고침: B2 = B1 산출 폴더, 41.5분, 최대 1.64GB): **22개 모두 PASS, "### v17-H1 SMOKE 통과"**, 종료 코드 0, 재생성 사본 = 저장소(md5 5139221f…). expq가 'failed'로 적은 것은 E 경우가 일부러 낸 AssertionError의 Traceback 줄이 로그에 찍힌 탓(완료 문자열은 있음). 로그 `logs/smoke_cpu.log`. smoke 산출(out/v17/H1/smoke) 지움.
