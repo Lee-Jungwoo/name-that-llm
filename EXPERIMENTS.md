@@ -6817,6 +6817,25 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 파일: 설계 [design.md](analysis_v15/H9_8b_2ep_bf16/design.md), 결과 [result.md](analysis_v15/H9_8b_2ep_bf16/result.md), 코드 `make_h9_run.py`·`smoke_cpu.py`·`colab/`·`run_eval.sh`, 로그 `analysis_v15/H9_8b_2ep_bf16/logs/run_eval.log`·`pair_vs_e1.log`.
 - 삭제함: `out/v15/H9/ntl_lora_v15h9_stage1_ckpt.pt`(95M), `out/v15/H9/smoke/work`·`smoke/run`(218M), `out/v15/H9/work`(300K), `out/v15/H9/.tmp`. `smoke/tok8b`는 다른 smoke가 읽어 남김.
 
+## 실험 15-H11. Qwen3-14B-Base 앞 27층(L27A) bf16 풀 전체 230,950행 1 epoch (lr 1e-4·warmup 10%) + Stage 2 fold 0~4 — 단독 0.6376 가장 강한 판독기, 주 입력 묶음 후보(+0.0108, 구간 0 포함)·H9 포함 판 채택 후보 (Colab A100 3 VM, 8.32시간, 제출 없음)
+
+- 가설: 14B를 앞 27층으로 자르고 공개 설정 묶음(lr 1e-4·warmup 10%)으로 풀 전체를 학습하면 8B(H3m 0.6164)보다 강한 판독기가 된다. H8·H8b(14B 앞 18층)는 곡선 멈춤으로 끝나지 못했다.
+- 실행: A100 VM 3개(2.34 + 3.56 + 2.43시간). 곡선은 기록만·발산 멈춤만(10장), VM 2부터 2판 발산 규칙(학습 EMA도 오를 때만, 25% 점을 본 뒤 바꿈 = R12 기록), 50% 출구 BA < 0.40(13장, 결과 전). 곡선 fold 0 BA 0.3593 → 0.3352 → 0.4833 → 0.5019 → 0.5407 → 0.5593 → 0.5796 → 0.5741, 멈춤 없음.
+- 단독 OOF BA **0.6376**(fold 0.6333~0.6416; H3m s42 0.6164, H9 0.6227). fp16 1순위 일치 0.9981, NaN 0.
+- V1 교체 SK Δ **+0.0163 [+0.0030, +0.0300]**, 경로 +0.0258 → 채택 후보 줄.
+- V2 nested(대 V11): 4B + H3m2 + H11 +0.0230, + X +0.0252; 4B + H3m2 + H9 + H11 +0.0215, + X **+0.0278 [+0.0144, +0.0415]**. 고른 가중은 H11 0.4~0.8.
+- V3 짝 차이(H11 몫): 주 입력 X 판 대 iv_ii **+0.0108 [−0.0011, +0.0233] P 0.964 → 묶음 후보**; X 없음 +0.0171, H9 양쪽 +0.0145, H9 양쪽 + X +0.0174 [+0.0060, +0.0293] fold 5/5 → 채택 후보.
+- 판정 제안: 미리 정한 주 입력으로는 묶음 후보(구간 아래 끝 −0.0011). 기준이 (b″)(H9 포함)로 옮겨 갔으므로 H9 포함 X 판(채택 후보)을 볼지는 S1이 정함. 판정은 S1.
+
+### 배운 것
+
+- 14B는 앞 27층 + lr 1e-4·warmup 10%로 처음 끝까지 갔고 8B 계열보다 단독 +0.015~+0.021 높았습니다. 앙상블에서 가중 대부분을 가져갑니다.
+- 540행 검증 손실의 한 번 오름(25% 점)은 잡음이었습니다. 결과를 본 뒤 멈춤 규칙을 느슨하게 한 것은 R12로 적어야 합니다.
+- A100 거절이 길어(VM 2 전 2시간, VM 3 전 4시간) 학습 6.4시간에 기다림 5.7시간이 붙었습니다. 체크포인트 이어 하기와 NTL_CFG 예산 덮어쓰기(코드 그대로)가 이를 버텼습니다.
+
+파일: 설계 [design.md](analysis_v15/H11_14b_lr1e4_50/design.md), 결과 [result.md](analysis_v15/H11_14b_lr1e4_50/result.md), 코드 `make_h11_run.py`·`smoke_cpu.py`·`smoke_cpu_v2.py`·`colab/`·`run_eval.sh`, 로그 `analysis_v15/H11_14b_lr1e4_50/logs/run_eval.log`.
+- 삭제함: `out/v15/H11/run_main/ntl_lora_v15h11_stage1_ckpt.pt`(172M), `out/v15/H11/.tmp`(48K), `out/v15/H11/work`(612K, 로그는 vmlogs/로 옮김), smoke 산출(`out/v15/H11/smoke`·`smoke2_G`·`smoke2_B`).
+
 ## 실험 16-H1. Qwen3-8B-Base 앞 27층(L27A) 풀 전체를 Kaggle T4×2에서 커널 여러 판으로 — 준비만, GPU 안 함(R8) (서버 CPU smoke만, GPU 0, 제출 없음)
 
 - 가설: H3m(L18A)을 27층으로 깊게 하고 Kaggle T4 두 장(nf4-fp16 + GradScaler, 손으로 합치는 데이터 병렬)에서 9시간 판을 이어 풀 전체 230,950행을 학습하면 판독기 축이 오른다.
