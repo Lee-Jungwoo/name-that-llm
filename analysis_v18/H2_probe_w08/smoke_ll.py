@@ -474,7 +474,7 @@ def scramble_first_try(model, tok, device, texts, tag):
 
 
 wR2 = WORK / "run_R2"
-txt, err, RR2 = run_split("R2 첫 dtype 미달 → 둘째 dtype", wR2, before_mi=lambda: G["CFG"].update(ll=dict(G["CFG"]["ll"], cpu_modes=["cpu", "cpu"])),
+txt, err, RR2 = run_split("R2 첫 dtype 미달 → 둘째 dtype", wR2, before_ll=lambda: G["CFG"].update(ll=dict(G["CFG"]["ll"], cpu_modes=["cpu", "cpu"])),
                           patch=dict(ll_timed_predict=scramble_first_try))
 tr2 = RR2.get("ll", {}).get("tries", [])
 check("R2 첫 계산 dtype 검증이 미달이면 몸통을 내리고 다음 dtype으로 다시 올려 검증, 통과하면 H5 fold 5개로 r_h9_ll_h14, 시도 기록 2개(미달·통과), 알림 '다시 올림', 몸통 올림 넷",
