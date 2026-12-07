@@ -97,3 +97,10 @@ Qwen/Qwen3-14B-Base 공식 원본(revision 0b0bd373, VM에서 sha256 확인)과 
 
 - 1차(7802181, 41.8분): 22개 중 21 PASS, B2 'gpu json V17_init' 1개 FAIL — smoke 틀이 B2에 B1과 다른 산출 폴더를 준 탓(B1 gpu json에는 V17_init ok True). 학습 코드 문제 아님. 로그 `logs/smoke_cpu_try1.log`.
 - 2차(b070998, 틀만 고침: B2 = B1 산출 폴더, 41.5분, 최대 1.64GB): **22개 모두 PASS, "### v17-H1 SMOKE 통과"**, 종료 코드 0, 재생성 사본 = 저장소(md5 5139221f…). expq가 'failed'로 적은 것은 E 경우가 일부러 낸 AssertionError의 Traceback 줄이 로그에 찍힌 탓(완료 문자열은 있음). 로그 `logs/smoke_cpu.log`. smoke 산출(out/v17/H1/smoke) 지움.
+
+## 10. 결과 전 덧붙임 (R18): 주 입력 비교 기준 = v18 기준 구성 (12-07 12:0x, S1 msg_cfba3c445fec, v17-H1 GPU 시작 전)
+
+- v18 기준(`out/orchestration/spec_v18.md`, f6a30e3) = **v16-H7 커널 구성**: 판독기 4B 0 / H3m2 0 / **H9 0.4 / H11 0.6** 고정 가중(`analysis_v16/H7_ens14b/h7_config.json` w, md5 0f90bb02…), 게이트 입력 mix, clean3 X, LB 0.655.
+- 6장의 "14B 자리가 있으면" 경우에 해당합니다. **주 입력 = v18 기준 구성에서 H11을 v17-H1로 바꾼 것(H9 0.4 + v17-H1 0.6 + X) − v18 기준 구성(H9 0.4 + H11 0.6 + X)**, 두 구성 모두 `--readers "4B,H3m2,H9,<14B>" --readers-w 0.0/0.0/0.4/0.6 --readers-gate mix --xslot c3`(기준과 같은 고정 가중, 고르기 없음), `ntl_eval --save` 뒤 `analysis_v15/R6_8b_seed3/pair2.py`(프롬프트 150개 paired bootstrap, 고침/망침) — v16-H7 `run_pair_h7.sh`와 같은 식.
+- 보조(참고): 같은 두 구성의 nested 판(`run_e1.sh one`, 4B + H3m2 + H9 + 14B + X)과 그 짝 차이, 6장 V1·V2.
+- 판정 기준은 6장 그대로(채택 Δ ≥ +0.007·아래 끝 > 0, 묶음 0 < Δ < +0.007, 기각 Δ ≤ 0). 커널 문턱 단독 ≥ 0.6376도 그대로.
