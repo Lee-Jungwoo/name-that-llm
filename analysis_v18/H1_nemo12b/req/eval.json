@@ -1,0 +1,15 @@
+{
+  "title": "v18-H1 평가: nested (H9 + H11 + V18H1) + clean3 X − v18 기준(H9 0.4 + H11 0.6 + X), 기록 판들·단독 BA·오류 겹침 (학습 뒤에만, 1코어 약 1~2.5시간)",
+  "requester_name": "실험 v18-H1",
+  "requester_dispatch": "ctx_dd7891fbe664",
+  "kind": "cpu",
+  "job_id": "v18_h1_eval",
+  "cmd": "bash analysis_v18/H1_nemo12b/run_eval.sh",
+  "log": "analysis_v18/H1_nemo12b/logs/run_eval.log",
+  "outputs": ["out/v18/H1/eval/sk_nested_MH1.npz", "out/v18/H1/eval/sk_v18.npz"],
+  "done_marker": "### V18H1 EVAL 끝",
+  "fail_marker": "== V18H1 EVAL 실패 ==",
+  "est_mem_gb": 1.0,
+  "est_cores": 1,
+  "timeout_h": 4.0
+}
