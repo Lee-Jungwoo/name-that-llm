@@ -1,0 +1,16 @@
+진짜 analysis_v17/H3_ens_mistral/kernel_h3_s/ntl-v17-h3-s.py md5 932286fbfc48946f99d82e9a7ebd30de | 틀 analysis_v17/H3_ens_mistral/kernel_h3_s_standin/ntl-v17-h3-s.py md5 8ccebbfde8be089578a9e19d3cc7f095
+PASS 1 진짜 스크립트 = smoke 통과 틀 스크립트 + 설정 넷 줄·주석만 다름 (줄 수 같음) 다른 줄 8개, 설정·주석 아닌 것 []
+  -     h3s_cfgs={'r_h9_mi_h14': {'mix': {'4B': 0.0, 'H3m': 0.0, 'H9': 0.3333333333333333, 'MI': 0.3333333333333333, 'H14': 0.3333333333333333}, 'T_full': {'gem': 1.5, 'glm': 1.5, 'fg53': 8.0, 'fgfl': 8.0}, 'expect': {'blend
+  +     h3s_cfgs={'r_h9_mi_h14': {'mix': {'4B': 0.0, 'H3m': 0.0, 'H9': 0.3333333333333333, 'MI': 0.3333333333333333, 'H14': 0.3333333333333333}, 'T_full': {'gem': 1.5, 'glm': 2.0, 'fg53': 8.0, 'fgfl': 3.0}, 'expect': {'blend
+  -     b3_x_T={'gem': 1.5, 'glm': 1.5, 'fg53': 8.0, 'fgfl': 8.0},  # 실행 셀이 고른 구성의 전체 OOF T_p로 바꿈
+  +     b3_x_T={'gem': 1.5, 'glm': 2.0, 'fg53': 8.0, 'fgfl': 3.0},  # 실행 셀이 고른 구성의 전체 OOF T_p로 바꿈
+  -     h3s_expect={'blend': 0.665735, 'gate': 0.663883, 'sk_nox': 0.66573, 'gate_x': 0.672772, 'sk': 0.673137},  # 실행 셀이 고른 구성 값으로 바꿈
+  +     h3s_expect={'blend': 0.66386, 'gate': 0.666833, 'sk_nox': 0.667204, 'gate_x': 0.674236, 'sk': 0.674611},  # 실행 셀이 고른 구성 값으로 바꿈
+PASS 0 틀 노트북이 마지막 smoke(logs/smoke_h3_standin.log)가 통과한 바로 그 판 틀 md5 2e010469938726eae08226da2362b9f2
+PASS 2 메타: id ntl-v17-h3-s·script·GPU·인터넷 끔·docker_image 없음, 틀과 같은 소스, 데이터셋은 우리 계정(H6 어댑터·Mistral 사본 포함), 모델은 qwen-lm/qwen-3 공식, 커널 소스 없음 {"id": "blkbeansoymilk/ntl-v17-h3-s", "dataset_sources": ["blkbeansoymilk/ntl-open-pool-20261118", "blkbeansoymilk/ntl-lora-weights-v9-fullpool", "blkbeansoymilk/ntl-deberta-v11h4", "blkbeansoymilk/ntl-v15-h3k-weights", "blkbeansoymilk/ntl-v15-h3s-xenc", "blkbeansoymilk/ntl-v15-h9-weights", "blkbeansoymilk/ntl-v15-h11-weights", "blkbeansoymilk/ntl-mistral-7b-v03-base", "blkbeansoymilk/ntl-v16-h6-weights"], "model_sources": ["qwen-lm/qwen-3/Transformers/4b-base/1", "qwen-lm/qwen-3/Transformers/8b-base/1", "qwen-lm/qwen-3/Transformers/14b-base/1"], "kernel_sources": []}
+PASS 3 h3_config.json: 진짜(standin False), H6 경로 out/v16/H6/ntl_lora_v16h6_oof.npz, 가중 합 1, H6 몫 > 0 가중 H9/H6/H11 [0.3333333333333333, 0.3333333333333333, 0.3333333333333333] 고름 equal_1/3
+PASS 4 진짜 H6 어댑터 5개: 키 = 커널 H6 판독기 학습 파라미터 이름(smoke), 10,878,994개, seed 42, fold k {0: (True, 10878994, 42, 0), 1: (True, 10878994, 42, 1), 2: (True, 10878994, 42, 2), 3: (True, 10878994, 42, 3), 4: (True, 10878994, 42, 4)} | 키 210개 | 자리 out/v16/H6
+PASS 5 올린 폴더 out/v17/H3/h6ds = 원본(하드 링크 같은 inode, 원본을 받기 도구가 다시 써서 inode가 바뀐 것은 md5 같음) 6개 {'ntl_lora_v16h6_fold0_s42.pt': True, 'ntl_lora_v16h6_fold1_s42.pt': True, 'ntl_lora_v16h6_fold2_s42.pt': True, 'ntl_lora_v16h6_fold3_s42.pt': True, 'ntl_lora_v16h6_fold4_s42.pt': True, 'ntl_lora_v16h6_oof.npz': True}
+PASS 6 h3_config.json을 만든 H6 OOF md5 = 올린 OOF d0ba486c831dca896f0137b70a4d53cb / d0ba486c831dca896f0137b70a4d53cb
+PASS 7 Kaggle 데이터셋 파일 목록에 6개(어댑터 5·OOF) 
+### H3 REAL CHECK 끝

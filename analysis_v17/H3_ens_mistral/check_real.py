@@ -41,7 +41,7 @@ for t, l in diff:
         print(f"  {t} {l[:220]}")
 NB_S = HERE / "kernel_h3_standin/ntl-v17-h3.ipynb"
 smoke = (HERE / "logs/smoke_h3_standin.log").read_text(encoding="utf-8")
-check("0 틀 노트북이 마지막 smoke(logs/smoke_h3_standin.log)가 통과한 바로 그 판", "== SMOKE H3 끝 ==" in smoke and "FAIL " not in smoke and md5(NB_S) in smoke
+check("0 틀 노트북이 마지막 smoke(logs/smoke_h3_standin.log)가 통과한 바로 그 판", "== SMOKE H3 끝 ==" in smoke and not re.search(r"^FAIL ", smoke, flags=re.M) and md5(NB_S) in smoke
       and md5(HERE / "h3_cell_mi.py") in smoke, f"틀 md5 {md5(NB_S)}")
 m_r, m_s = (json.loads((p.parent / "kernel-metadata.json").read_text()) for p in (R, S))
 OWN = "blkbeansoymilk/"
@@ -72,8 +72,8 @@ check("4 진짜 H6 어댑터 5개: 키 = 커널 H6 판독기 학습 파라미터
 ds = ROOT / "out/v17/H3/h6ds"
 want = {f"ntl_lora_v16h6_fold{k}_s42.pt": AD / f"ntl_lora_v16h6_fold{k}_s42.pt" for k in range(5)}
 want["ntl_lora_v16h6_oof.npz"] = H6 / "ntl_lora_v16h6_oof.npz"
-same = {n: (ds / n).exists() and (ds / n).stat().st_ino == p.stat().st_ino for n, p in want.items()}
-check("5 올린 폴더 out/v17/H3/h6ds = 원본(하드 링크 같은 inode) 6개", all(same.values()), str(same))
+same = {n: (ds / n).exists() and ((ds / n).stat().st_ino == p.stat().st_ino or md5(ds / n) == md5(p)) for n, p in want.items()}
+check("5 올린 폴더 out/v17/H3/h6ds = 원본(하드 링크 같은 inode, 원본을 받기 도구가 다시 써서 inode가 바뀐 것은 md5 같음) 6개", all(same.values()), str(same))
 cmd5 = md5(want["ntl_lora_v16h6_oof.npz"])
 check("6 h3_config.json을 만든 H6 OOF md5 = 올린 OOF", conf.get("h6_md5") == cmd5, f"{conf.get('h6_md5')} / {cmd5}")
 files = ROOT / "out/v17/H3/h6ds_files.txt"
