@@ -53,7 +53,7 @@ cat > "$DIR/dataset-metadata.json" <<'JSON'
 JSON
 .venv/bin/python -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['isPrivate'] is True and d['id']==sys.argv[2]; print('isPrivate true:', d['id'])" "$DIR/dataset-metadata.json" "$ID"
 ls -la "$DIR"
-[ "$(ls "$DIR" | wc -l)" = $((n + 1)) ] || { echo "== H3 DS 실패 == 파일 수가 $((n + 1))이 아님"; exit 1; }
+[ "$(ls "$DIR" | wc -l)" = $((n + 1)) ] || { echo "== v18-H2 DS 실패 == 파일 수가 $((n + 1))이 아님"; exit 1; }
 (cd "$DIR" && md5sum *.pt *.npz) | tee out/v18/H2/h5ds_md5.txt
 du -shL "$DIR"
 if $K datasets status $ID 2>/dev/null | grep -qi ready; then
@@ -66,9 +66,9 @@ for i in $(seq 1 120); do
   st=$($K datasets status $ID 2>&1 | tail -1 || true); echo "[$(date +%T)] status $st"
   echo "$st" | grep -qi ready && break; sleep 20
 done
-echo "$st" | grep -qi ready || { echo "== H3 DS 실패 == 데이터셋이 ready가 아님"; exit 1; }
+echo "$st" | grep -qi ready || { echo "== v18-H2 DS 실패 == 데이터셋이 ready가 아님"; exit 1; }
 sleep 20
 $K datasets files $ID --page-size 50 | tee out/v18/H2/h5ds_files.txt
 m=$(grep -c "\.pt\|\.npz" out/v18/H2/h5ds_files.txt || true)
-[ "$m" = "$n" ] || { echo "== H3 DS 실패 == 올라간 파일 수 $m (기대 $n)"; exit 1; }
-echo "### H3 H5 데이터셋 올림: $ID ($n개 파일)"
+[ "$m" = "$n" ] || { echo "== v18-H2 DS 실패 == 올라간 파일 수 $m (기대 $n)"; exit 1; }
+echo "### v18-H2 H5 데이터셋 올림: $ID ($n개 파일)"

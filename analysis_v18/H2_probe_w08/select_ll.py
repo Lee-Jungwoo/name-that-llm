@@ -160,8 +160,13 @@ for tag, use in TAGS.items():
           f"블렌드 {exp['blend']:.6f} / 게이트 뒤 {exp['gate']:.6f} / X 뒤 {exp['gate_x']:.6f} / SK {exp['sk']:.6f} (X 없이 {exp['sk_nox']:.6f}) | "
           f"Δ SK(대 V11) {exp['sk'] - base['sk']:+.4f} | 고침 {fix} / 망침 {broke} | X {st['used']} / {st['x']} | 전체 OOF T {out['cfgs'][tag]['T_full']}")
     if tag == "r_h9_ll_h14" and pick.get("e1_sk_of_pick") is not None and not pick.get("r24"):
-        assert abs(round(exp["sk"], 4) - pick["e1_sk_of_pick"]) < 1e-9, f"E1 로그의 고른 가중 줄 SK {pick['e1_sk_of_pick']}과 다릅니다: {exp['sk']}"
-        print(f"  E1 로그의 고른 가중 줄 SK {pick['e1_sk_of_pick']} = 이 계산")
+        # 판독기 섞는 순서(E1 H9·H11·H5, 커널 H9·H5·H11)만 달라도 부동소수 동점 몇 행이 바뀌어 SK가 ±0.0008쯤 움직입니다 (12-08 ntl_eval로 두 순서 확인: 0.6843 / 0.6835).
+        # 그래서 소수 넷째 자리 같음 대신 0.001 안이면 통과로 하고 차이를 적습니다. 커널 기대값은 이 계산(커널 순서) 값.
+        d_e1 = exp["sk"] - pick["e1_sk_of_pick"]
+        assert abs(d_e1) <= 0.001, f"E1 로그의 고른 가중 줄 SK {pick['e1_sk_of_pick']}과 0.001 넘게 다릅니다: {exp['sk']}"
+        pick["e1_sk_diff_order"] = round(d_e1, 6)
+        out["pick"] = pick
+        print(f"  E1 로그의 고른 가중 줄 SK {pick['e1_sk_of_pick']} vs 이 계산(커널 섞는 순서) {exp['sk']:.6f}: 차 {d_e1:+.4f} (≤ 0.001, 섞는 순서 부동소수 동점)")
 dst = HERE / ("ll_config_standin.json" if a.standin else "ll_config.json")
 dst.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print("저장:", dst.relative_to(ROOT))
