@@ -6994,6 +6994,24 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 파일: 설계 [design.md](analysis_v17/H3_ens_mistral/design.md), 결과 [result.md](analysis_v17/H3_ens_mistral/result.md), 코드 `make_h3.py`·`h3_cell_mi.py`·`select_h3.py`·`smoke_h3.py`·`check_real.py`·`after_h6.sh`·`upload_h6_ds.sh`·`run_pair_h3.sh`, 커널 `analysis_v17/H3_ens_mistral/kernel_h3_s/`, 로그 `analysis_v17/H3_ens_mistral/logs/`.
 - 삭제함: `out/v17/H3/smoke_standin` 141M, `out/v17/H3/h6ds` 209M(하드 링크).
 
+## 실험 18-H3. Llama-3.1-8B 앞 24층 판독기(v16-H5) 둘째 epoch — H5 Stage 1 끝에서 이어 lr 5e-5·warmup 5%·배치 seed 43 + Stage 2 5 fold — **취소** (이 PC RTX 3060, GPU 약 6분, 결과 없음)
+
+> - **취소했습니다(12-08, S1 `H4v18_go`).** 14B 데이터 축(v18-H4)이 기대가 더 커서 먼저 합니다. Llama 둘째 epoch는 14B 뒤 후보로 남깁니다.
+> - W팀장이 S1 답보다 먼저 기본값으로 "시작"을 보내 06:33:15에 GPU를 띄웠고, 06:39에 W팀장이 SIGTERM으로 멈췄습니다. Stage 1 첫 갱신 직후라 체크포인트·결과가 없습니다.
+> - 외부 가중치: `meta-llama/Llama-3.1-8B` base 공식 원본(rev d04e592b) + 우리 v16-H5 Stage 1 가중치만.
+
+| 항목 | 값 |
+|---|---|
+| 조건 | H5 단독 5 fold OOF ≥ 0.6276. H5는 0.6379로 넘었습니다 |
+| 바꾸는 것 (H5 대비) | 시작 가중치 = H5 Stage 1 끝(md5 c1945918…), 새 AdamW, lr 5e-5(머리 2.5e-4), warmup 5%, 배치 seed 43, 탐침 안 함(H5 probe.json) |
+| 시간 규칙 | 35시간, 실측 비 1.161: 예상 33.78시간 → 풀 1 epoch(frac 1.0), Stage 1 예산 31.66시간 |
+| 멈춤·실패 기준(결과 전) | 손실 NaN·inf, 검증·학습 같이 두 점 연속 오름(50%부터), Stage 1 끝 fold 0 검증 손실 > H5 끝(1.1231)이면 Stage 2 안 함. R1′은 기록만 |
+| CPU smoke | 56/56 통과(2차, 20.3분, 1.97GB). 원본 train_h5.py로 만든 작은 H5에서 이어 함 |
+| 6분 실행에서 본 것 | T1~T3·T5 True, 시간 규칙 (a), 시작 점검 손실 1.1231 / BA 0.5907 = H5 100% 점과 같음(True), T6 첫 갱신 grad norm 7.576 |
+
+파일: 설계 [design.md](analysis_v18/H3_llama_ep2/design.md)(3d486b1, 5dd0ee7), 코드 `train_v18h3.py`·`run_v18h3_gpu.sh`·`smoke_cpu.py`, S3 스펙 `spec_S3.md`, 로그 `logs/smoke_cpu.log`·`logs/v18h3_gpu_main_cancelled.log`. 다시 할 때 같은 코드와 같은 명령을 씁니다.
+- 삭제함: `out/v18/H3/run_main/` 30M(Stage 1 행 md5 npz·probe.json 사본), `out/v18/H3/smoke/` 426M. 남김: `out/v18/H3/v18h3_gpu_main.log`·`v18h3_gpu_main.json`.
+
 ## 실험 18-H6. 12-10 00:00 KST 공개 자료·외부 가중치 해제 대비 — 목록·섞기 계획·커널 틀(A 공개 0.730 사본, B A + H11) — 준비만 (push·실행·제출 0, GPU 0분)
 
 > - **준비만입니다.** 사용자 결정(12-08): 12-10 00:00 KST부터 커뮤니티 자료·남이 학습한 가중치 사용, 그 전에는 지금 규칙 그대로. 12-08에는 공개 노트북 코드·메타데이터만 읽었습니다.
