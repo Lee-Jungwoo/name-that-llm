@@ -1,0 +1,17 @@
+{
+  "requester_name": "실험 v17-H3",
+  "requester_dispatch": "ctx_de323ece03e8",
+  "title": "v17-H3 E1 판독기 앙상블 H9 + H11 + H6 + clean3 X (run_e1.sh one, 0.1 격자 + 같은 가중 1/3, nested, 게이트 입력 mix, 1코어, 약 15분) — 가중 고르기 입력(design.md 3.1)",
+  "kind": "cpu",
+  "job_id": "v17_h3_e1_x",
+  "cmd": "bash analysis_v15/E1_reader_ensemble/run_e1.sh one v17h3_H9_H11_H6_x 'H9=out/v15/H9/ntl_lora_v15h9_oof.npz:oof,H11=out/v15/H11/oof.npz:oof,H6=out/v16/H6/ntl_lora_v16h6_oof.npz:oof' x mix",
+  "log": "analysis_v17/H3_ens_mistral/logs/run_e1_h6_x.log",
+  "outputs": [
+    "out/v15/E1/sk_v17h3_H9_H11_H6_x.npz"
+  ],
+  "done_marker": "### E1 끝",
+  "fail_marker": "### E1 실패",
+  "est_mem_gb": 1,
+  "est_cores": 1,
+  "timeout_h": 2.0
+}

@@ -1,0 +1,18 @@
+{
+  "requester_name": "실험 v17-H3",
+  "requester_dispatch": "ctx_de323ece03e8",
+  "title": "v17-H3 비공개 데이터셋 올리기 (우리가 학습한 v16-H6 Mistral L24A fold 어댑터 5개 + OOF npz, 약 110MB(추정), 올리기 전 키·cfg·OOF 점검; 몸통은 이미 올린 ntl-mistral-7b-v03-base)",
+  "kind": "cpu",
+  "job_id": "v17_h3_upload_h6",
+  "cmd": "bash analysis_v17/H3_ens_mistral/upload_h6_ds.sh",
+  "log": "analysis_v17/H3_ens_mistral/logs/upload_h6_ds.log",
+  "outputs": [
+    "out/v17/H3/h6ds_files.txt",
+    "out/v17/H3/h6ds_md5.txt"
+  ],
+  "done_marker": "### H3 H6 데이터셋 올림",
+  "fail_marker": "== H3 DS 실패 ==",
+  "est_mem_gb": 1.5,
+  "est_cores": 1,
+  "timeout_h": 1.0
+}
