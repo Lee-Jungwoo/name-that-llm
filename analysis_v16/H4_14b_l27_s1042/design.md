@@ -2,6 +2,7 @@
 
 - 요청: S1 msg_d3884bed4a74 (12-06 18:5x). 준비: v15-H11 워커(ctx_7691d3040f35). H11이 끝나기 전, 결과를 보기 전에 씀.
 - 실행물: `train_h4_run.py` = `make_h4_run.py`가 H11 `train_h11_run.py`(md5 2f914f626364e74131de4b05ae36c894)에서 만든 사본.
+- **보류 풀림 (12-07 10:0x, S1 msg_7e845537c441)**: R13 조건 둘 다 참(H11 단독 0.6376, 4B + 8B + 14B nested 대 (b″) +0.0108). S4가 v16-H6 다음에 queued. H11 결과: `analysis_v15/H11_14b_lr1e4_50/result.md`(b218837).
 - **보류 (12-06 22:2x, S1 msg_a95bb6d52049, R13)**: H11 5 fold 단독 OOF ≥ 0.625이고 4B+8B+14B nested SK가 기준 위 +0.007 이상일 때만 띄웁니다. H11 단독 OOF < 0.6164이면 띄우지 않습니다. S4 요청은 그때까지 대기입니다(H11 설계 13장).
 - 산출: `out/v16/H4/` (run_main/, oof.npz, h4_gpu_main.json, h8_fp16_check.npz). Colab 세션 `ntl-v16h4`.
 
