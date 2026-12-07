@@ -1,0 +1,5 @@
+{ "requester_name": "실험 v17-H1", "requester_dispatch": "ctx_65b8f2a49fa6", "title": "v17-H1 커널 E1 바꾸기: H9 + V17H1 + clean3 X (run_e1.sh one, 0.1 격자 + 같은 가중, nested, 게이트 입력 mix, 1코어) — 바꿀지 입력",
+  "kind": "cpu", "job_id": "v17_h1_e1_rep_x",
+  "cmd": "bash analysis_v15/E1_reader_ensemble/run_e1.sh one v17h1_H9_V17_x 'H9=out/v15/H9/ntl_lora_v15h9_oof.npz:oof,V17=out/v17/H1/oof.npz:oof' x mix",
+  "log": "analysis_v17/H1_14b_ep2/kernel/logs/run_e1_rep_x.log", "outputs": ["out/v15/E1/sk_v17h1_H9_V17_x.npz"],
+  "done_marker": "### E1 끝", "fail_marker": "### E1 실패", "est_mem_gb": 1, "est_cores": 1, "timeout_h": 2.0 }

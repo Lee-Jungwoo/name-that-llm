@@ -1,0 +1,15 @@
+===== expq v17_h1_smoke_k_standin 시작 2026-12-08 04:35:56 =====
+### 2026-12-08 04:35:56 v17-H1 커널(standin) CPU 점검 시작 (c46ba76)
+105b69a1f6b2e32009687d368aadcd25  analysis_v16/H7_ens14b/kernel_h7/ntl-v16-h7.ipynb
+ffd19263e7cfcdcbbcb6e98b28c3f2fa  analysis_v17/H1_14b_ep2/kernel/kernel_k_standin/ntl-v17-h1-k.ipynb
+379994f5b1d294ca26a2e1fc38348142  analysis_v17/H1_14b_ep2/kernel/k_cell_h17.py
+b8790aba4e1872f0c676fab246765c73  analysis_v16/H7_ens14b/h7_cell_h14.py
+노트북 analysis_v17/H1_14b_ep2/kernel/kernel_k_standin/ntl-v17-h1-k.ipynb: 셀 49개, 4B 자리 19, 판독기 24, 준비 25, H9 27, H11 29, V17H1 31, 요약 47 | md5 ffd19263e7cfcdcbbcb6e98b28c3f2fa
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 41.38it/s]
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3485.31it/s]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3577.49it/s]
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3449.32it/s]
+PASS P1 작은 14B 판독기 둘 = L27A(남긴 층 27, LoRA 108, 깊이 8개), 학습 파라미터 이름 같음(trunk·norms·head); V17H1 설정 = H11 설정에서 file·oof_file만 다름 H11 27/108 V17H1 27/108 h14_run True
+
+== W 점검 (진짜 가중치 파일) ==
+PASS W H11 진짜 어댑터 5개: 키 이름 = 커널 14B 판독기(작은 40층), 학습 파라미터 14,974,994, cfg(L27A·깊이·echo·full)·라벨·seed 42·fold = 커널이 보는 값 [True, True, True, True, True]
