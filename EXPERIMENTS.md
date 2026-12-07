@@ -6868,7 +6868,27 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 파일: 설계 [design.md](analysis_v16/H3_8b_l24_pub/design.md), 결과 [result.md](analysis_v16/H3_8b_l24_pub/result.md), 코드 `make_v16h3_run.py`·`smoke_cpu.py`·`run_eval.sh`·`colab/`, 로그 `analysis_v16/H3_8b_l24_pub/logs/`.
 - 삭제함: `out/v16/H3/smoke/work` 156M, `out/v16/H3/smoke/run` 112K.
 
-## 실험 16-H6. Qwen이 아닌 둘째 계열 판독기 — Mistral-7B-v0.3 base 앞 24층 bf16 echo, 풀 전체 1 epoch + 5 fold — 준비만, GPU는 조건 뒤 (서버 CPU smoke만, GPU 0, 제출 없음)
+## 실험 16-H6. Qwen이 아닌 둘째 계열 판독기 — Mistral-7B-v0.3 base 앞 24층 bf16 echo, 풀 전체 1 epoch + 5 fold — 단독 OOF 0.6205, v18 기준 위 Δ −0.0037 → 기각 제안 (Colab A100 4.96h + L4 3.62h = 8.58h, 제출 없음)
+
+**결과 (12-07, 학습 T1 task_bd096ccc3e0b)**
+- 판정 입력(주, design 11장 R18 528b882, 결과 전): nested (H9 + H11 + V16H6) + clean3 X − v18 기준(H9 0.4 + H11 0.6 + X)
+  - **Δ −0.0037 [−0.0082, +0.0007]**, P 0.038, fold 0/5, 고침 12 / 망침 22
+  - 문턱 +0.004 아래라 **기각 제안**(잡음 안). 판정은 S1.
+- 기록:
+  - nested − nested(H9 + H11): −0.0022 [−0.0063, +0.0011]
+  - 같은 가중 1/3 − 1/2: +0.0007
+  - 기준 가중을 V16H6 w만큼 줄인 판: w 0.1 −0.0004 / 0.2 −0.0011 / 0.3 −0.0048
+  - nested 가중이 V16H6에 몫을 준 것은 fold 0(0.3)뿐입니다.
+- 단독 OOF BA **0.6205**(fold 0.6007 ~ 0.6407). H3m s42 0.6164보다 높고 H9 0.6227과 비슷, H11 0.6376보다 낮습니다.
+  - 1순위 불일치는 H9와 0.2849, H11과 0.2738로, Qwen끼리(H9 대 H11) 0.2912보다 크지 않습니다.
+- Stage 1 곡선 끝: 검증 손실 1.1343, BA 0.5889(H3m 1.1614 / 0.5630). 발산·곡선 출구 없음.
+- T9 fp16 일치 0.9944.
+- GPU 8.58h/10h: A100 2개(첫 VM은 H11 VM을 R7로 이어 받음) + L4 2개(R15, A100 3연속 Bad Gateway). 배치 순서 해시는 네 VM 모두 같았습니다.
+- 공식 베이스 비공개 Kaggle 데이터셋 `blkbeansoymilk/ntl-mistral-7b-v03-base` 올림: sha256 대조, LICENSE·NOTICE 포함.
+- 배운 것: 계열을 바꿔도 오류 겹침이 줄지 않았고, 14B가 든 앙상블 위 몫이 없었습니다. 몫은 판독기 크기 쪽이 냈습니다.
+- 삭제함: `out/v16/H6/ntl_lora_v16h6_stage1_ckpt.pt` 125M, `out/v16/H6/work/run` 116K, `.tmp`·빈 `smoke`. 남김: `out/v16/H6/base_ds` 14G(S1 결정).
+
+**준비 (12-06, 앞 T1)**
 
 - 가설: 같은 echo 판독기 틀(앞 24층, lr 1e-4, warmup 10%)을 Qwen이 아닌 계열로 학습하면 지금 앙상블(4B·H3m2·H9, 모두 Qwen)과 오류가 덜 겹쳐, 같은 계열 판독기 하나를 더하는 몫(+0.0026)보다 큰 몫을 냅니다. 기대 앙상블 OOF +0.004 ~ +0.008(추정, S8 반성 4회 3.4).
 - 백본 고르기: **Gemma-2-9B는 보류**(Kaggle 공식본 파일 목록 403, HF gated manual — 사용자 라이선스 동의 필요). **Mistral-7B-v0.3 base를 고름**(HF gated 아님, Apache-2.0). Kaggle Models 공식본은 v0.1뿐이라, 추론은 우리 계정 비공개 데이터셋(공식 safetensors 3개 14.5GB, sha256 확인)으로 합니다.

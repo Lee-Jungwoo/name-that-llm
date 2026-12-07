@@ -1,15 +1,19 @@
 {
-  "title": "v16-H6 평가: E1 nested (M + V16H6) − (M) + clean3 X, 같은 가중·b′ 대비·단독 BA (학습 뒤에만, 1코어 약 60분)",
+  "title": "v16-H6 평가 (design 11장, v18 기준): nested (H9 + H11 + V16H6) + clean3 X − v18 기준(H9 0.4 + H11 0.6 + X), 기록 nested−nested·같은 가중·w 줄인 판·단독 BA (1코어 약 1시간)",
   "requester_name": "실험 v16-H6 실행",
   "requester_dispatch": "ctx_c90790c053f5",
   "kind": "cpu",
   "job_id": "v16_h6_eval",
   "cmd": "bash analysis_v16/H6_family2/run_eval.sh",
   "log": "analysis_v16/H6_family2/logs/run_eval.log",
-  "outputs": ["out/v16/H6/eval/sk_nested_MH6.npz", "out/v16/H6/eval/sk_nested_M.npz"],
+  "outputs": [
+    "out/v16/H6/eval/sk_nested_MH6.npz",
+    "out/v16/H6/eval/sk_v18.npz",
+    "out/v16/H6/eval/sk_nested_M.npz"
+  ],
   "done_marker": "### V16H6 EVAL 끝",
   "fail_marker": "== V16H6 EVAL 실패 ==",
   "est_mem_gb": 1.0,
   "est_cores": 1,
-  "timeout_h": 2.0
+  "timeout_h": 3.0
 }
