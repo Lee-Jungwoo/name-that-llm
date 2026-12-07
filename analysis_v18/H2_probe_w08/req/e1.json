@@ -1,0 +1,5 @@
+{ "requester_name": "실험 v18-H2", "requester_dispatch": "ctx_e436c2c638c1", "title": "v18-H2 (나) E1 판독기 앙상블 H9 + H11 + H5, X 없는 판 (참고, 1코어, 약 20분)",
+  "kind": "cpu", "job_id": "v18_h2_e1",
+  "cmd": "bash analysis_v15/E1_reader_ensemble/run_e1.sh one v18h2_H9_H11_H5 'H9=out/v15/H9/ntl_lora_v15h9_oof.npz:oof,H11=out/v15/H11/oof.npz:oof,H5=out/v16/H5/oof.npz:oof' - mix",
+  "log": "analysis_v18/H2_probe_w08/logs/run_e1_h5.log", "outputs": ["out/v15/E1/sk_v18h2_H9_H11_H5.npz"],
+  "done_marker": "### E1 끝", "fail_marker": "### E1 실패", "est_mem_gb": 1, "est_cores": 1, "timeout_h": 2.0 }

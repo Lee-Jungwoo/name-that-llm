@@ -1,0 +1,304 @@
+######## H3 저장: analysis_v18/H2_probe_w08/kernel_ll_standin/ntl-v18-h2-ll.ipynb md5 c88850f6a33588133dacbe4979ac1497 | 셀 49개 | 설정 ll_config_standin.json (가짜 H5 True) | 가중 H9 0.333 / H5 0.333 / H11 0.333 (--w)
+-- v16-H7 셀 0 diff (줄은 앞 300자)
+@@ -1 +1,3 @@
+-> **v16-H7 · 4B + 8B(H3m·H9) + 14B(H11) 판독기 앙상블 제출 커널: (b″)의 LoRA 자리 판독기 앙상블(4B fold 평균, H3m 두 시드 fold 10개 평균, H9 fold 5개 평균)에 H11(Qwen3-14B-Base 앞 27층 L27A, Colab bf16, 우리가 학습) fold 평균을 넷째 판독기로 더합니다(4B 0.00 / H3m 0.00 / H9 0.40 / H14 0.60, E1 nested 가중, log 확률 가중 평균을 다시 정규화, 게이트 입력도 섞은 값). 게이트 뒤 c
++> **v18-H2 · H9 + H11(14B) + H5(Llama) 판독기 앙상블 제출 커널: v16-H7의 LoRA 자리 판독기 앙상블에서 가중 0이던 4B·H3m 추론을 빼고, Qwen이 아닌 계열 판독기 v16-H5(Llama-3.1-8B base 앞 24층 L24A-Llama, PC 3060 nf4·bf16, 우리가 학습) fold 평균을 더합니다(H9 0.333 / H5 0.333 / H11 0.333, 가중 --w 고정 (틀 점검), log 확률 가중 평균을 다시 정규화, 게이트 입력도 섞은 값). 판독기는 H9 → 
++>
++> v16-H7 판(`analysis_v16/H7_ens14b/kernel_h7`)에서 만든 스크립트: `analysis_v18/H2_probe_w08/make_ll.py`. 설계: `analysis_v18/H2_probe_w08/design.md`.
+-- v16-H7 셀 8 diff (줄은 앞 300자)
+@@ -106 +106,2 @@
+-    h3s_cfgs={'ii': {'seeds': [[42, 'ntl_lora_v15h3_fold{k}_s42.pt'], [1042, 'ntl_lora_v15h3_fold{k}_s1042.pt']], 'oof_file': 'ntl_lora_v15h3m_mean2_oof.npz', 'mix': {'4B': 0.2, 'H3m': 0.8, 'H9': 0.0, 'H14': 0.0}, 'h9': False, 'h14': False, 'T_full': {'gem': 1.5, 'glm': 2.0, 'fg53': 3.0, 'fgfl': 1.
++    h3s_cfgs={'r_h9_ll_h14': {'mix': {'4B': 0.0, 'H3m': 0.0, 'H9': 0.3333333333333333, 'LL': 0.3333333333333333, 'H14': 0.3333333333333334}, 'T_full': {'gem': 1.5, 'glm': 2.0, 'fg53': 8.0, 'fgfl': 3.0}, 'expect': {'blend': 0.66386, 'gate': 0.667204, 'sk_nox': 0.667204, 'gate_x': 0.674606, 'sk': 0.6
++    # v18-H2: 구성 일곱 r_<판독기들>. H3m 준비 셀이 r(판독기 없음), H9·H5·14B 실행 셀이 쓰면 _h9·_ll·_h14를 붙임. 못 쓴 판독기는 빼고 다시 정규화한 가중
+@@ -112 +113 @@
+-    h3s_mix={'4B': 0.0, 'H3m': 0.0, 'H9': 0.4, 'H14': 0.6},  # 판독기 가중 (H3m·H9·14B 실행 셀이 고른 구성 값으로 다시 넣음)
++    h3s_mix={'4B': 0.0, 'H3m': 0.0, 'H9': 0.3333333333333333, 'LL': 0.3333333333333333, 'H14': 0.3333333333333334},  # 판독기 가중 (H9·H5·14B 실행 셀이 고른 구성 값으로 다시 넣음)
+@@ -117,0 +119,7 @@
++    ll={'file': 'ntl_lora_v16h5_fold{k}_s42.pt', 'seed': 42, 'oof_file': 'ntl_lora_v16h5_oof.npz', 'modes': ['nf4-fp16', 'nf4-bf16'], 'struct': 'L24A-Llama', 'keep_layers': 24, 'depths': [2, 4, 6, 8, 12, 16, 20, 24], 'echo_input': True, 'echo_sep': '\n\n', 'lora_targets': ['q_proj', 'k_proj', 'v_pr
++    ll_rest_h=0.25,              # v18-H2: H5 fold 수 = 남은 시간(h3s_budget_h − 경과 − 이 값)에 들어가는 만큼(최대 5). 14B는 그 뒤 자기 규칙
++    ll_min_folds=1,              # v18-H2: 시간 규칙의 H5 fold 수가 이보다 작으면 H5를 쓰지 않음
++    r22_h14_folds=3,             # v18-H2 R22(결과 전, v17-H3 design.md 5.2 그대로): 넘칠 때 ≥ 12B(14B)는 fold 3, 7~8B(H9·H5)는 fold 5 — 판독기 수를 fold 수보다 먼저 지킴
++    r22_h14_fixed_s=300.0,       # R22: H5 시간 규칙이 남겨 둘 14B 몫 = 이 값(14B 몸통 올리기 + 검증 540행, H7 커밋 실행 39초 + 174초) + 3 x (test 행 x 초/행 + 읽기)
++    r22_h14_s_per_row=0.33,      # R22: 14B 초/행 (H7 커밋 실행 실측 0.3219, fp16 두 장 나누기)
++    r22_h14_load_s=1.0,          # R22: 14B fold 어댑터 읽기 (H7 실측 0.09초)
+@@ -119 +127 @@
+-    b3_x_T={'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0},  # 실행 셀이 고른 구성의 전체 OOF T_p로 바꿈
++    b3_x_T={'gem': 1.5, 'glm': 2.0, 'fg53': 8.0, 'fgfl': 3.0},  # 실행 셀이 고른 구성의 전체 OOF T_p로 바꿈
+@@ -124 +132 @@
+-    h3s_expect={'blend': 0.669443, 'gate': 0.669821, 'sk_nox': 0.670562, 'gate_x': 0.675001, 'sk': 0.677594},  # 실행 셀이 고른 구성 값으로 바꿈
++    h3s_expect={'blend': 0.66386, 'gate': 0.667204, 'sk_nox': 0.667204, 'gate_x': 0.674606, 'sk': 0.674611},  # 실행 셀이 고른 구성 값으로 바꿈
+-- v16-H7 셀 19 diff (줄은 앞 300자)
+@@ -0,0 +1,2 @@
++# v18-H2: 4B(v9 LoRA) 추론을 뺌 (v16-H7 nested 가중 0, design.md 2·3.2장). 4B 몸통·어댑터를 읽지 않습니다.
++# lora_oof·lora_test는 모양만 같은 0 행렬(자리 표시): 판독기 섞기(5장 셀)에서 몫 0이라 빠지고, 게이트·X 셀의 'LoRA 있음' 조건만 그대로 둡니다.
+@@ -2,2 +3,0 @@
+-lora_oof, lora_test = None, None
+-base_dir = find_base_model()
+@@ -5,61 +5,5 @@
+-run_lora = CFG["use_lora"] and base_dir is not None and (device.type == "cuda" or CFG["force_lora"])
+-print(f"device={device}, base={base_dir}, LoRA 실행={run_lora}")
+-
+-if run_lora:
+-    model, tok = build_classifier(base_dir, device)
+-    saved = [find_optional(f) for f in FOLD_FILES]
+-    if all(p is not None for p in saved):
+-        print("저장된 fold 가중치를 사용합니다:", [str(p) for p in saved])
+-        lora_oof, lora_test = cv_from_saved(model, tok, device, saved)
+-    else:
+-        stage1_saved = find_optional(STAGE1_FILE)
+-        if stage1_saved is None and (WORK_DIR / STAGE1_FILE).exists():
+-            stage1_saved = WORK_DIR / STAGE1_FILE
+-        if stage1_saved is not None:
+-            print("저장된 Stage 1 가중치를 사용합니다:", stage1_saved)
+-            load_lora(model, stage1_saved)
+-        else:
+-            lora_pool, lora_w = lora_stage1_pool()
+-            if lora_pool is not None:
+-                if device.type == "cuda":
+-                    torch.cuda.reset_peak_memory_stats()
+-                train_stage(model, tok, device, lora_pool.text.tolist(), lora_pool.model.map(L2I).values,
+-                            CFG["stage1_epochs"], CFG["stage1_lr"], CFG["stage1_budget_h"], "stage1",
+-                            weights=lora_w, ckpt_path=WORK_DIR / STAGE1_CKPT)
+-                torch.save({"state": trainable_state(model), "cfg": CFG, "labels": LABELS}, WORK_DIR / STAGE1_FILE)
+-                (WORK_DIR / STAGE1_CKPT).unlink(missing_ok=True)  # Stage 1 가중치를 저장했으므로 체크포인트는 지움
+-                if device.type == "cuda":
+-                    print(f"Stage 1 GPU 메모리 최대 사용량: {torch.cuda.max_memory_allocated() / 2**30:.1f}GB")
+-                del lora_pool, lora_w
+-                gc.collect()
+-        lora_oof, lora_test = cv_after_stage1(model, tok, device)
+-    lora_full_test = full_test_logits(model, tok, device)  # v14-H41: "folds"여도 full 로짓을 계산해 저장 (비교용)
+-    h41_proxy("lora_full", lambda: predict_logits(model, tok, device, H41_PROXY.text.values))  # v14-H41
+-    if CFG["lora_test"] == "full":
+-        lora_test = lora_full_test
+-        print("테스트 로짓: train 전체로 학습한 모델 1개")
+-    else:
+-        print(f"테스트 로짓: fold 모델 {CFG['n_folds']}개 평균")
+-    try:  # v14-H41: 공개 test 행의 LoRA full·fold별 로짓 저장
+-        _folds = np.stack(H41_LORA_FOLDS)
+-        np.savez(WORK_DIR / "h41_test_logits.npz", lora_full=lora_full_test, lora_folds=_folds, lora_test=lora_test,
+-                 ids=test.id.astype(str).values.astype("U"))
+-        print(f"H41 저장: {WORK_DIR / 'h41_test_logits.npz'} lora_folds {_folds.shape} | 제출 LoRA test − fold 평균 최대 차이 "
+-              f"{np.abs(lora_test - _folds.mean(0)).max():.3g}, − full 최대 차이 {np.abs(lora_test - lora_full_test).max():.3g}")
+-    except Exception as e:  # noqa: BLE001
+-        print(f"H41 SAVE FAILED (test 로짓): {type(e).__name__}: {e}")
+-    print(f"LoRA OOF BA: {balanced_accuracy_score(y, lora_oof.argmax(1)):.4f} "
+-          f"(fold 0: {balanced_accuracy_score(y[holdout_idx], lora_oof[holdout_idx].argmax(1)):.4f}) | {elapsed()}")
+-    # v9: 블렌드 가중치를 따로 다시 고를 수 있게 LoRA 결과를 바로 저장합니다.
+-    fold_of = np.zeros(len(train), dtype=int)
+-    for k, (_, b) in enumerate(cv_folds):
+-        fold_of[b] = k
+-    np.savez(WORK_DIR / LORA_OOF_FILE, oof=lora_oof, test=lora_test, y=y, fold=fold_of,
+-             ids=train.id.astype(str).values.astype("U"), test_ids=test.id.astype(str).values.astype("U"))
+-    print("저장:", WORK_DIR / LORA_OOF_FILE)
+-    del model
+-    gc.collect()
+-    if device.type == "cuda":
+-        torch.cuda.empty_cache()
+-else:
+-    print("LoRA를 건너뜁니다. GPU와 Qwen3 입력을 확인하세요. n-gram만으로 제출 파일을 만듭니다.")
++base_dir = None
++run_lora = False
++lora_oof = np.zeros((len(train), K), dtype=np.float32)
++lora_test = np.zeros((len(test), K), dtype=np.float32)
++print(f"device={device} | v18-H2: 4B 추론 뺌 (lora_oof·lora_test = 0 자리 표시, 몫 0) | {elapsed()}")
+-- v16-H7 셀 25 diff (줄은 앞 300자)
+@@ -0,0 +1 @@
++# v18-H2: H3m 실행 부분을 뺌(v16-H7 nested 가중 0). 아래 정의 아홉(토큰화 잠금·장치·나누기·올리기·내리기·검증 등)은 v16-H7 셀 원문 그대로이고 H9·H5·14B 셀이 씁니다.
+@@ -139 +140 @@
+-try:
++try:   # v18-H2: H9·H5·14B 셀이 쓰는 이름만 만듦 (H3m 몸통·어댑터는 읽지 않음)
+@@ -146,3 +147 @@
+-    h3k_paths = {(int(s), k): find_optional(pat.format(k=k)) for c in C2.values() for s, pat in c["seeds"] for k in CFG["h3k_folds"]}
+-    assert all(p is not None for p in h3k_paths.values()), f"H3m fold 어댑터가 입력에 없습니다: {h3k_paths}"
+-    _fold_pc = np.load(find_optional(C2["i"]["oof_file"]))["fold"].astype(int)
++    _fold_pc = np.load(find_optional(CFG["h3k_oof_file"]))["fold"].astype(int)   # H3m OOF의 fold (H9·H5·14B OOF 대조용)
+@@ -154,95 +153,4 @@
+-
+-    # ---- 1) 계산 dtype과 구성 고르기
+-    pick, models = None, None
+-    plan_ii, plan_i = h3s_plan(C2["ii"]["seeds"], len(devs)), h3s_plan(C2["i"]["seeds"], len(devs))
+-    try:
+-        models = h3s_build_all("nf4-fp16")
+-        h3k_mark("h3m_ready_fp16")
+-        res = {}
+-        th = [threading.Thread(target=h3s_check_worker, args=(gi, devs[gi], models[gi][0], models[gi][1]) + plan_ii[gi][0] + (res,), name=f"h3s_chk{gi}") for gi in plan_ii]
+-        for t in th:
+-            t.start()
+-        for t in th:
+-            t.join()
+-        H3["dtype_check"] = {str(g): v for g, v in res.items()}
+-        for g, v in sorted(res.items()):
+-            print(f"[H3S] fp16 검증: GPU {g} s{v['seed']} fold {v['fold']} " + (f"오류 {v['error']}" if "error" in v else
+-                  f"{v['re_rows']}행 {v['re_s']:.1f}초 ({v['re_s'] / v['re_rows']:.4f}초/행) BA {v['re_ba']:.4f} (PC {v['re_ba_pc']:.4f}) | PC 조각과 1순위 일치 {v['re_top1_agree']:.4f} "
+-                  f"(다른 행 {v['re_n_diff']}), 로짓 최대 차이 {v['re_maxdiff']:.4g}"), flush=True)
+-        ok16 = len(res) == len(plan_ii) and all("error" not in v and v["re_top1_agree"] >= CFG["h3s_fp16_min_agree"] for v in res.values())
+-        r_g = {g: v["re_s"] / v["re_rows"] for g, v in res.items() if "error" not in v}
+-        el = (time.time() - T0) / 3600
+-        est = {c: el + max(len(pl[g]) * len(test) * r_g.get(g, float("inf")) for g in pl) / 3600 + CFG["h3s_rest_h"] for c, pl in (("ii", plan_ii), ("i", plan_i))}
+-        H3["est_h"] = est
+-        if ok16 and est["ii"] <= CFG["h3s_budget_h"]:
+-            pick = ("nf4-fp16", "ii")
+-        elif ok16:   # 두 시드 10개가 예산을 넘으면 fp16 seed 42 5개 (bf16 5개보다 빠름. 넘어도 GPU마다 멈춤 규칙이 지킴)
+-            pick = ("nf4-fp16", "i")
+-        print(f"[H3S] fp16 일치 기준 {CFG['h3s_fp16_min_agree']} → {'통과' if ok16 else '못 미침'} | test {len(test)}행 예상 ii {est['ii']:.2f}시간, i {est['i']:.2f}시간 "
+-              f"(예산 {CFG['h3s_budget_h']}시간)", flush=True)
+-    except Exception as e:  # noqa: BLE001
+-        H3["notes"].append(f"H3S fp16 검증 실패 → bf16으로: {type(e).__name__}: {str(e)[:200]}")
+-        print(f"[H3S] {H3['notes'][-1]}", flush=True)
+-    if pick is None:
+-        pick = ("nf4-bf16", "i")
+-        if models is not None:
+-            h3s_free(models)
+-        models = h3s_build_all("nf4-bf16")
+-    mode, ctag = pick
+-    cc = C2[ctag]
+-    CFG.update(h3k_mode=mode, h3k_seeds=cc["seeds"], h3k_oof_file=cc["oof_file"], h3s_mix=cc["mix"], b3_x_T=cc["T_full"], h3s_expect=cc["expect"])  # v15-H3s(b″): 가중 dict
+-    H3["pick"] = dict(mode=mode, cfg=ctag, desc=cc["desc"])
+-    print(f"[H3S] 고른 구성: {mode} / {ctag} = {cc['desc']} | X T {cc['T_full']}", flush=True)
+-    h3k_mark("h3m_ready")
+-
+-    # ---- 2) OOF와 fold 모델 test 추론
+-    _oof_path = find_optional(CFG["h3k_oof_file"])
+-    assert _oof_path is not None, f"{CFG['h3k_oof_file']}가 입력에 없습니다."
+-    _z = np.load(_oof_path)
+-    assert (_z["ids"] == train.id.astype(str).values).all() and (_z["y"] == y).all(), "H3m OOF의 지문 순서가 train과 다릅니다."
+-    assert [str(v) for v in _z["labels"]] == LABELS, "H3m OOF의 라벨 순서가 노트북 LABELS와 다릅니다."
+-    _h3_oof = _z["oof"].astype(np.float64)  # ntl_eval.py가 판독기 로짓을 float64로 읽으므로 같은 값이 나오게
+-    assert _h3_oof.shape == (len(train), K) and np.isfinite(_h3_oof).all()
+-    H3["oof"] = dict(file=_oof_path.name, md5=hashlib.md5(_oof_path.read_bytes()).hexdigest(), ba=float(balanced_accuracy_score(y, _h3_oof.argmax(1))))
+-    print(f"[H3S] H3m OOF {_oof_path.name} md5 {H3['oof']['md5']} | 단독 OOF BA {H3['oof']['ba']:.4f}", flush=True)
+-    plan = h3s_plan(CFG["h3k_seeds"], len(devs))
+-    H3["env"]["plan"] = {g: [f"s{s}_f{k}" for s, k in v] for g, v in plan.items()}
+-    errs = {}
+-    rchk = bool(H3K_COMMIT and CFG["h3k_recheck"] and mode == "nf4-bf16")   # fp16이면 위 검증이 같은 일을 했음
+-    threads = [threading.Thread(target=h3s_worker, args=(gi, devs[gi], models[gi][0], models[gi][1], plan[gi], errs, rchk), name=f"h3s_gpu{gi}") for gi in plan]
+-    for t in threads:
+-        t.start()
+-    for t in threads:
+-        t.join()
+-    if errs:
+-        for gi, (e, tb) in errs.items():
+-            H3["notes"].append(f"H3S GPU {gi} 스레드 실패: {type(e).__name__}: {str(e)[:200]}")
+-            print(f"[H3S] GPU {gi} 스레드 추적:\n{tb}", flush=True)
+-        okg = [gi for gi in plan if gi not in errs]
+-        left = [j for gi in errs for j in plan[gi] if j not in H3K_TESTS and not any((s_["seed"], s_["fold"]) == j for s_ in H3["skipped"])]
+-        assert okg, f"모든 GPU 스레드가 실패했습니다: {[repr(v[0])[:200] for v in errs.values()]}"
+-        g0 = okg[0]
+-        H3["notes"].append(f"H3S 이어 돌림: 실패한 GPU의 모델 {left}를 GPU {g0}에서 차례로")
+-        print(f"[H3S] {H3['notes'][-1]}", flush=True)
+-        if devs[g0].type == "cuda":
+-            torch.cuda.set_device(devs[g0])
+-        for (seed, k) in left:
+-            tst, rec = h3s_fold_job(g0, devs[g0], models[g0][0], models[g0][1], seed, k, False)
+-            rec["rescued_from"] = [gi for gi in errs if (seed, k) in plan[gi]][0]
+-            H3K_TESTS[(seed, k)] = tst
+-            H3["folds"].append(rec)
+-    for gi, dev in enumerate(devs):
+-        if dev.type == "cuda":
+-            H3.setdefault("peak_alloc_gib", {})[str(gi)] = torch.cuda.max_memory_allocated(dev) / 2**30
+-    h3s_free(models)
+-    if torch.cuda.is_available():
+-        torch.cuda.set_device(device)
+-    assert H3K_TESTS, "끝낸 H3m fold 모델이 없습니다."
+-    _seeds = sorted({s for s, _ in H3K_TESTS})
+-    h3m_test = np.mean([np.mean([v for (s, _), v in H3K_TESTS.items() if s == sd], axis=0) for sd in _seeds], axis=0).astype(np.float32).astype(np.float64)
+-    h3m_oof = _h3_oof
+-    H3["folds_done"] = {str(sd): sorted(k for s, k in H3K_TESTS if s == sd) for sd in _seeds}
+-    np.savez(WORK_DIR / "h3s_test_logits.npz", h3m_test=h3m_test, h3m_folds=np.stack(list(H3K_TESTS.values())), fold_seed=np.array([s for s, _ in H3K_TESTS]),
+-             fold_k=np.array([k for _, k in H3K_TESTS]), ids=test.id.astype(str).values.astype("U"), labels=np.array(LABELS))
+-    print(f"[H3S] H3m 판독기 test = 시드별 fold 평균의 평균: 끝낸 모델 {H3['folds_done']}, 건너뜀 {len(H3['skipped'])}개 | NaN {int((~np.isfinite(h3m_test)).sum())} | "
+-          f"{elapsed()}", flush=True)
++    h3m_oof = h3m_test = None
++    H3["pick"] = dict(mode="none", cfg="r", desc="판독기 없음 (H9·H5·14B 실행 셀이 쓰면 더함)")
++    CFG["h3s_mix"] = {k_: 0.0 for k_ in ("4B", "H3m", "H9", "LL", "H14")}   # 판독기를 하나도 못 쓰면 몫이 모두 0 → 블렌드 셀에서 실패
++    print(f"[H3] v18-H2: H3m 추론 뺌 | 8B 몸통 {base_dir8} | 장치 {[str(d) for d in devs]} | fold 표 {np.bincount(_fold_pc).tolist()} | {elapsed()}", flush=True)
+@@ -250 +158 @@
+-    print(f"== H3S FAIL == (H3m 추론) {type(e).__name__}: {e}", flush=True)
++    print(f"== H3S FAIL == (판독기 준비) {type(e).__name__}: {e}", flush=True)
+@@ -252 +160 @@
+-h3k_mark("h3m")
++h3k_mark("prep8")
+-- v16-H7 셀 29 diff (줄은 앞 300자)
+@@ -417,2 +417,3 @@
+-    _k = min(len(_ks), sum(_fit.values()))
+-    H3["h14"]["k_rule"] = dict(avail_h=_avail_h, s_per_row={str(u): v for u, v in _rg14.items()}, fit={str(u): v for u, v in _fit.items()}, k=_k, min_folds=CFG["h14_min_folds"])
++    _kfit = min(len(_ks), sum(_fit.values()))
++    _k = _kfit if _kfit >= len(_ks) else min(_kfit, CFG["r22_h14_folds"])   # v18-H2 R22: 5개가 안 들어가면 fold 3(들어가는 것이 3보다 적으면 그만큼)
++    H3["h14"]["k_rule"] = dict(avail_h=_avail_h, k_fit=_kfit, r22_cap=CFG["r22_h14_folds"], s_per_row={str(u): v for u, v in _rg14.items()}, fit={str(u): v for u, v in _fit.items()}, k=_k, min_folds=CFG["h14_min_folds"])
+-- v16-H7 셀 31 diff (줄은 앞 300자)
+@@ -37,2 +37,3 @@
+-    T_H3M = best_temperature(h3m_oof, y)
+-    _rd = [(_mw["4B"], lora_lp, lora_test_lp), (_mw["H3m"], log_softmax_np(h3m_oof, T_H3M), log_softmax_np(h3m_test, T_H3M))]
++    T_H3M = None if h3m_oof is None else best_temperature(h3m_oof, y)   # v18-H2: H3m 추론 뺌 (몫 0)
++    assert h3m_oof is not None or not _mw.get("H3m", 0), "H3m 몫이 있는데 H3m 로짓이 없습니다."
++    _rd = [(_mw["4B"], lora_lp, lora_test_lp)] + ([] if h3m_oof is None else [(_mw["H3m"], log_softmax_np(h3m_oof, T_H3M), log_softmax_np(h3m_test, T_H3M))])
+@@ -43,0 +45,5 @@
++    T_LL = None   # v18-H2: H5(Llama) 판독기 (몫 0이면 뺌)
++    if _mw.get("LL", 0):
++        assert ll_oof is not None and ll_test is not None, "H5 몫이 있는데 H5 로짓이 없습니다."
++        T_LL = best_temperature(ll_oof, y)
++        _rd.append((_mw["LL"], log_softmax_np(ll_oof, T_LL), log_softmax_np(ll_test, T_LL)))
+@@ -49,0 +56,3 @@
++    if not _nz:   # v18-H2: H9·H5·14B를 모두 못 씀 (4B·H3m은 돌리지 않음)
++        print(f"== H3S FAIL == (판독기 없음) 구성 {H3.get('pick')} | 알림 {H3.get('notes')}", flush=True)
++        raise RuntimeError("v18-H2: 쓸 수 있는 판독기가 없습니다 (H9·H5·14B 모두 못 씀).")
+@@ -56,2 +65,3 @@
+-    H3["mix"] = dict(w=dict(_mw), T_4B=float(T_LORA), T_H3M=float(T_H3M), T_H9=None if T_H9 is None else float(T_H9), T_H14=None if T_H14 is None else float(T_H14))
+-    print(f"LoRA 자리 = 판독기 앙상블 " + " / ".join(f"{n_} {w_:.2f}" for n_, w_ in _mw.items()) + f" (H3m 온도 {T_H3M}, H9 온도 {T_H9}, 14B 온도 {T_H14}, 구성 {H3.get('pick')})")
++    H3["mix"] = dict(w=dict(_mw), T_4B=float(T_LORA), T_H3M=None if T_H3M is None else float(T_H3M), T_H9=None if T_H9 is None else float(T_H9),
++                     T_LL=None if T_LL is None else float(T_LL), T_H14=None if T_H14 is None else float(T_H14))
++    print(f"LoRA 자리 = 판독기 앙상블 " + " / ".join(f"{n_} {w_:.3f}" for n_, w_ in _mw.items()) + f" (H9 온도 {T_H9}, H5 온도 {T_LL}, 14B 온도 {T_H14}, 구성 {H3.get('pick')})")
+-- v16-H7 셀 45 diff (줄은 앞 300자)
+@@ -91,0 +92,8 @@
++try:   # v18-H2: H5 기록
++    _ll = H3.get("ll", {})
++    print(f"[H3] H5: 씀 {_ll.get('used')} | 계산 {_ll.get('mode')} 시도 {[(t_['mode'], t_['ok']) for t_ in _ll.get('tries', [])]} | 구성 {H3.get('pick')} | 몸통 파일 {(_ll.get('base_files') or {}).get('ok')} | 토크나이저 {(_ll.get('tok') or {}).get('ok')} | 검증 "
++          + str({u: (v.get("re_top1_agree"), v.get("re_s", 0) / max(v.get("re_rows", 1), 1), v.get("re_zero_rows"), v.get("re_h_nonfinite"), v.get("re_h_maxabs")) for u, v in _ll.get("check", {}).items()})
++          + f" | fold 수 규칙 {_ll.get('k_rule')} | 끝낸 fold {_ll.get('folds_done')} 건너뜀 {len(_ll.get('skipped', []))} 뺌 {_ll.get('dropped')} | 숨은 test H5 fold 5개 예상 {_ll.get('rerun_est_h')} | GPU 최대 할당 {_ll.get('peak_alloc_gib')}")
++except Exception as e:  # noqa: BLE001
++    H3["notes"].append(f"H3S CHECK FAILED (H5 기록): {type(e).__name__}: {str(e)[:200]}")
++    print(H3["notes"][-1], flush=True)
+@@ -97,2 +105,2 @@
+-        print("[H7] 숨은 test 판독기 추론 합 예상(H3m + H9 + 14B fold 5개, 검증 행 속도): " + str({N: round(sum(float(d_.get(N, float("nan"))) for d_ in (H3.get("rerun_est_h", {}), H3.get("h9", {}).get("rerun_est_h", {}), _h14["rerun_est_h"])), 2) for N in _h14["rerun_est_h"]})
+-              + " 시간 (n-gram·4B·DeBERTa·X 약 1.5 ~ 2.0시간은 따로, (b″) 실측)")
++        print("[H3] 숨은 test 판독기 추론 합 예상(H9 + H5 + 14B fold 5개씩, 검증 행 속도): " + str({N: round(sum(float(d_.get(N, float("nan"))) for d_ in (H3.get("h9", {}).get("rerun_est_h", {}), H3.get("ll", {}).get("rerun_est_h", {}), _h14["rerun_est_h"])), 2) for N in _h14["rerun_est_h"]})
++              + " 시간 (n-gram·DeBERTa·X 약 0.8시간, 몸통 읽기·검증은 따로)")
+== H3 v16-H7 대비 바뀐 셀 [0, 8, 19, 25, 29, 31, 45], 새 셀 위치(새 번호) [28, 29]
+{
+  "id": "blkbeansoymilk/ntl-v18-h2-ll",
+  "title": "ntl-v18-h2-ll",
+  "code_file": "ntl-v18-h2-ll.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "blkbeansoymilk/ntl-open-pool-20261118",
+    "blkbeansoymilk/ntl-lora-weights-v9-fullpool",
+    "blkbeansoymilk/ntl-deberta-v11h4",
+    "blkbeansoymilk/ntl-v15-h3k-weights",
+    "blkbeansoymilk/ntl-v15-h3s-xenc",
+    "blkbeansoymilk/ntl-v15-h9-weights",
+    "blkbeansoymilk/ntl-v15-h11-weights",
+    "blkbeansoymilk/ntl-llama31-8b-base",
+    "blkbeansoymilk/ntl-v16-h5-weights"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/4b-base/1",
+    "qwen-lm/qwen-3/Transformers/8b-base/1",
+    "qwen-lm/qwen-3/Transformers/14b-base/1"
+  ],
+  "machine_shape": "NvidiaTeslaT4"
+}
+######## H3 스크립트 판 저장: analysis_v18/H2_probe_w08/kernel_ll_s_standin/ntl-v18-h2-ll-s.py md5 8754d4d24832cd287e72122ccaa10dd9 | 코드 셀 26개 | id blkbeansoymilk/ntl-v18-h2-ll-s kernel_type script
+v16-H7 노트북 md5 (바꾸지 않음): 105b69a1f6b2e32009687d368aadcd25
+make_ll 끝
