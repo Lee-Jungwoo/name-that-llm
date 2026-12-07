@@ -79,3 +79,27 @@
 
 - 이 T1의 판정 입력은 "준비 끝" 여부입니다: `sources.md` 표 완성, A·B 커널 틀 `check_kernel.py` 통과, B 우리 코드 경로 CPU smoke 통과, `apply_open.sh --check` 통과(적용 안 함). 결과 LB는 12-10 제출 뒤 S1이 이 문서의 띠로 판정합니다.
 - GPU 0분(12-10 00:00 전). CPU: 목록 조회(네트워크, 1코어, 1GB 아래) + smoke(5분·1GB 아래면 직접, 넘으면 expq).
+
+## 10. 덧붙임 (12-08 09시, 결과 전 — 구현하며 정한 것. 판정 기준·띠는 바꾸지 않음)
+
+### 10.1 B0를 GPU 커널에서 CPU 파일 받기로 바꿈
+- 공개 Stage 1 판독기 6개 중 fold 어댑터가 있는 것은 q14v5·q8v5·ll8v5 셋뿐입니다(n14b_clean·q25_14·DeBERTa는 train 전체로 학습한 어댑터라 OOF를 만들 수 없음, `sources.md` 2장). 그래서 B0용 Kaggle 커널(약 2 ~ 3시간)은 만들지 않습니다.
+- 대신 00:00 뒤 공개 OOF 파일(작은 파일, 가중치 아님)을 받습니다: lightningv08 assets 안 `ntl-oof-q35-heads`(`oof_predictions.npz` 44 MB, `fold_plan.json`), lucasboesen `name-that-llm-train-lora24-s7` 커널 출력(fold별 readouts). `b0_fetch.sh`(00:00 전에는 거절, 확인함). 형식을 본 뒤 train id·라벨 순서를 맞춘 npz로 바꿔 `ntl_eval.py --readers`로 6.2의 판정 틀을 그대로 씁니다. 공개 OOF가 공개 최종 블렌드의 일부만 덮으므로, B0 Δ는 "공개 판독기 일부 + H11"의 대리값입니다(추정).
+- B0가 00:00 뒤 2시간 안에 판정 입력을 못 내면 6.2의 "재현 안 됨" 길(w 0.10 고정 LB 탐침 한 번)로 갑니다.
+
+### 10.2 커널 틀 (push 안 함)
+| 판 | 커널 id (비공개) | 원본 | 바꾼 것 | 점검 |
+|---|---|---|---|---|
+| A | `blkbeansoymilk/ntl-v18-h6-a` | lightningv08 V22(CLI 버전 22, ipynb sha256 920d4191…) | 메타 id·title·code_file·is_private, id_no·docker_image 뺌, 끝 셀 1개(`== H6 KERNEL DONE ==`) | `check_kernel.py A` PASS(원본 셀 36개 중 바뀐 셀 0) |
+| A′ | `blkbeansoymilk/ntl-v18-h6-ap` | kozykappa v25(sha256 2972d8da…) | 같음 | `check_kernel.py Ap` PASS |
+| B | `blkbeansoymilk/ntl-v18-h6-b` | A와 같음 | + V1 앞 셀 3개(`h6_h11.py`, `h6_mix.py`, 실행 셀), + 우리 데이터셋 `blkbeansoymilk/ntl-v15-h11-weights` | `check_kernel.py B` PASS, CPU smoke 19/19 |
+- B의 커밋 실행(FAST_COMMIT)도 우리 셀은 돕니다: Qwen3-14B-Base(공식) + 우리 H11 fold 0으로 fold 0 검증 행(540행)을 계산해 OOF와 1순위 일치를 보고, test 3행을 fold 1개로 계산합니다(섞기 없음). 진짜 GPU에서의 일치를 커밋 실행 로그로 확인합니다(약 4분 더, 추정).
+- B의 라벨: 공개는 `sorted(train.model.unique())`, 우리 H11은 다른 순서(gpt 먼저)입니다. `h6_mix.py`가 이름으로 맞춥니다(smoke X0·X2).
+- B 실행 셀이 실패하거나 H11이 건너뛰면 공개 결과(A와 같음) 그대로 갑니다(smoke C3, S3 ~ S6).
+
+### 10.3 00:00 순서 (S1용)
+1. (언제든 가능, 시각 잠금) `analysis_v18/H6_public/apply_open.sh --apply` → 출력된 명령으로 커밋 → **오케스트레이터에 expq 데몬 재시작 요청**(데몬이 옛 코드를 들고 있어 재시작 전에는 남의 출처 커널을 접수 단계에서 거절·오류). 12-10 00:00 전에 적용·재시작해도 그 시각까지는 지금 규칙과 같게 거절합니다(시험 `test_sources_open_after_time`).
+2. 00:00 뒤 `.venv/bin/python analysis_v18/H6_public/at_open_check.py` → `== AT OPEN: A GO … → 첫 push A ==` 확인(12-08 09시 예행: A·A′·B 모두 GO, 원본 sha256 같음, 입력 빠짐 0).
+3. `.venv/bin/python tools/exp_queue/expq.py submit --file analysis_v18/H6_public/req/commit_A.json` (A′·B는 `commit_Ap.json`·`commit_B.json`). 지금 가드로는 출처 1건 오류, 패치 + 해제 뒤 오류 0(`logs/req_validate.log`).
+4. 커밋 실행 끝(`== H6 KERNEL DONE ==`, submission 3행) → S1이 그날 남은 횟수 확인 뒤 제출(7장 띠).
+5. B0: `analysis_v18/H6_public/b0_fetch.sh` → 변환 → `ntl_eval.py` (10.1).

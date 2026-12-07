@@ -6994,6 +6994,22 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 파일: 설계 [design.md](analysis_v17/H3_ens_mistral/design.md), 결과 [result.md](analysis_v17/H3_ens_mistral/result.md), 코드 `make_h3.py`·`h3_cell_mi.py`·`select_h3.py`·`smoke_h3.py`·`check_real.py`·`after_h6.sh`·`upload_h6_ds.sh`·`run_pair_h3.sh`, 커널 `analysis_v17/H3_ens_mistral/kernel_h3_s/`, 로그 `analysis_v17/H3_ens_mistral/logs/`.
 - 삭제함: `out/v17/H3/smoke_standin` 141M, `out/v17/H3/h6ds` 209M(하드 링크).
 
+## 실험 18-H6. 12-10 00:00 KST 공개 자료·외부 가중치 해제 대비 — 목록·섞기 계획·커널 틀(A 공개 0.730 사본, B A + H11) — 준비만 (push·실행·제출 0, GPU 0분)
+
+> - **준비만입니다.** 사용자 결정(12-08): 12-10 00:00 KST부터 커뮤니티 자료·남이 학습한 가중치 사용, 그 전에는 지금 규칙 그대로. 12-08에는 공개 노트북 코드·메타데이터만 읽었습니다.
+> - 외부 가중치: 있음(12-10 00:00부터) — L24 어댑터, native·GSQ assets, GLM-5.3·Flash GGUF 조각(395.7 GB) 등 46개 입력(`sources.md`).
+
+| 항목 | 값 |
+|---|---|
+| 후보(결과 전) | A: lightningv08 V22(0.730) 우리 비공개 사본, 기대 LB 0.726 ~ 0.730 / B: A + 우리 H11 fold 3을 V1 GLM 앞에서 로그 공간 w 0.10으로 섞음(7.3h 가드), 기대 A − 0.006 ~ + 0.004 / C: v18 + 공개 우도·native, 기대 0.68 ~ 0.69(A가 막힐 때만) |
+| 띠(결과 전) | A: ≥ 0.685 확실한 개선(v19 기준 후보), < 0.700 재현 실패 표시, ≤ 0.655 A 계열 멈춤. B − A: ≥ +0.009 확실한 개선, ≤ −0.009 우리 판독기 몫 닫음 |
+| 커널 틀 | `ntl-v18-h6-a`·`-ap`·`-b`(비공개, docker_image 없음), check_kernel 3판 PASS, B CPU smoke 19/19 |
+| expq | 해제 패치(시각 잠금 2026-12-10T00:00+09:00, 시험 60개 OK), 적용·데몬 재시작은 S1·오케스트레이터 |
+| 제출 계획 | 12-10 우리 몫 3회 안: 1회째 A, 2회째 B(B0 OOF 판정에 따라), 3회째 남김 |
+
+파일: 설계 [design.md](analysis_v18/H6_public/design.md)(492faa6), 목록 [sources.md](analysis_v18/H6_public/sources.md), 결과 [result.md](analysis_v18/H6_public/result.md).
+- 삭제함: `out/v18/H6/smoke_b` 39M, `out/v18/H6/at_open` 636K.
+
 ## 실험 18-H5. Qwen3-Embedding-8B native 전문가(36층 동결 + 지시문·마지막 토큰 풀링 + 우리 5-fold 로지스틱 머리, v14-H47 재개) — 설계·CPU smoke만, 학습 안 함 (GPU 0분, 결과 없음)
 
 > - **설계만입니다.** v17-H1 커널 뒤 Kaggle 주간 한도가 남으면 다시 봅니다(R26 묶음 대기). S1 결정(12-08): 기대 +0.000 ~ +0.004(동결 임베딩 + 로지스틱 머리라 공개 native 몫 +0.007보다 약함)이고, Kaggle 주간 한도는 R4대로 14B 제출 커널이 먼저입니다.
