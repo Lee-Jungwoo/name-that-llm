@@ -1,0 +1,15 @@
+PASS 0 v16-H7 스크립트 = git 커밋 판 (push한 판) md5 2d75870af7db5dc6a430dab39144860b
+PASS 1 탐침 스크립트 = v16-H7 스크립트 + 설정 줄·주석만 다름 (줄 수 같음) 줄 3608 / 3608, 다른 줄 8개, 설정·주석 아닌 것 []
+  - # ntl-v16-h7-s: ntl-v16-h7.ipynb(md5 105b69a1f6b2e32009687d368aadcd25)의 코드 셀 25개를 순서대로 이은 스크립트 커널입니다. 만든 곳: analysis_v16/H7_ens14b/make_h7.py
+  + # ntl-v18-h2-w08-s: v18-H2 (가) H11 가중 탐침 = ntl-v16-h7-s.py(md5 2d75870af7db5dc6a430dab39144860b)의 설정 넷 줄만 바꾼 사본 (H9 0.2 / H11 0.8). 만든 곳: analysis_v18/H2_probe_w08/make_w08.py
+  -     h3s_cfgs={'ii': {'seeds': [[42, 'ntl_lora_v15h3_fold{k}_s42.pt'], [1042, 'ntl_lora_v15h3_fold{k}_s1042.pt']], 'oof_file': 'ntl_lora_v15h3m_mean2_oof.npz', 'mix': {'4B': 0.2, 'H3m': 0.8, 'H9': 0.0,
+  +     h3s_cfgs={'ii': {'seeds': [[42, 'ntl_lora_v15h3_fold{k}_s42.pt'], [1042, 'ntl_lora_v15h3_fold{k}_s1042.pt']], 'oof_file': 'ntl_lora_v15h3m_mean2_oof.npz', 'mix': {'4B': 0.2, 'H3m': 0.8, 'H9': 0.0,
+  -     h3s_mix={'4B': 0.0, 'H3m': 0.0, 'H9': 0.4, 'H14': 0.6},  # 판독기 가중 (H3m·H9·14B 실행 셀이 고른 구성 값으로 다시 넣음)
+  +     h3s_mix={'4B': 0.0, 'H3m': 0.0, 'H9': 0.2, 'H14': 0.8},  # 판독기 가중 (H3m·H9·14B 실행 셀이 고른 구성 값으로 다시 넣음)
+  -     h3s_expect={'blend': 0.669443, 'gate': 0.669821, 'sk_nox': 0.670562, 'gate_x': 0.675001, 'sk': 0.677594},  # 실행 셀이 고른 구성 값으로 바꿈
+  +     h3s_expect={'blend': 0.665004, 'gate': 0.668342, 'sk_nox': 0.669824, 'gate_x': 0.672409, 'sk': 0.673149},  # 실행 셀이 고른 구성 값으로 바꿈
+PASS 2 메타: v16-H7 메타와 id·title·code_file만 다름, 새 슬러그, script·GPU·인터넷 끔·docker_image 없음, 데이터셋 우리 계정, 모델 qwen-lm/qwen-3 공식, kernel_sources 없음 {"id": "blkbeansoymilk/ntl-v18-h2-w08-s", "dataset_sources": ["blkbeansoymilk/ntl-open-pool-20261118", "blkbeansoymilk/ntl-lora-weights-v9-fullpool", "blkbeansoymilk/ntl-deberta-v11h4", "blkbeansoymilk/ntl-v15-h3k-weights", "blkbeansoymilk/ntl-v15-h3s-xenc", "blkbeansoymilk/ntl-v15-h9-weights", "blkbeansoymilk/ntl-v15-h11-weights"], "model_sources": ["qwen-lm/qwen-3/Transformers/4b-base/1", "qwen-lm/qwen-3/Transformers/8b-base/1", "qwen-lm/qwen-3/Transformers/14b-base/1"], "kernel_sources": []}
+PASS 3 h3s_cfgs: *_h9_h14 mix = H9 0.2 / H11 0.8, 그 밖 여섯 = v16-H7 그대로, 구성 키·seeds·oof_file·h9·h14 같음 ii_h9_h14 {'4B': 0.0, 'H3m': 0.0, 'H9': 0.2, 'H14': 0.8} SK 0.673149 (H7 {'4B': 0.0, 'H3m': 0.0, 'H9': 0.4, 'H14': 0.6} 0.677594)
+PASS 4 설정 값 = select_w08 (h2_w08_config.json): h3s_mix·b3_x_T·h3s_expect = ii_h9_h14, cfgs 두 곳 T·기대값 같음 mix {'4B': 0.0, 'H3m': 0.0, 'H9': 0.2, 'H14': 0.8} T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} 기대 {'blend': 0.665004, 'gate': 0.668342, 'sk_nox': 0.669824, 'gate_x': 0.672409, 'sk': 0.673149}
+탐침 스크립트 md5 b25ab44630f4edf381aeddf49f779b50
+### W08 CHECK 끝

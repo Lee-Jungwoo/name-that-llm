@@ -1,0 +1,41 @@
+원본 analysis_v16/H7_ens14b/kernel_h7_s/ntl-v16-h7-s.py md5 2d75870af7db5dc6a430dab39144860b 줄 3608
+저장 analysis_v18/H2_probe_w08/kernel_w08_s/ntl-v18-h2-w08-s.py md5 b25ab44630f4edf381aeddf49f779b50 줄 3608 | 바뀐 줄 번호(1부터) [1, 151, 157, 169]
+  157:     h3s_mix={'4B': 0.0, 'H3m': 0.0, 'H9': 0.4, 'H14': 0.6},  # 판독기 가중 (H3m·H9·14B 실행 셀이 고른 구성 값으로 다시 넣음)
+   →     h3s_mix={'4B': 0.0, 'H3m': 0.0, 'H9': 0.2, 'H14': 0.8},  # 판독기 가중 (H3m·H9·14B 실행 셀이 고른 구성 값으로 다시 넣음)
+  169:     h3s_expect={'blend': 0.669443, 'gate': 0.669821, 'sk_nox': 0.670562, 'gate_x': 0.675001, 'sk': 0.677594},  # 실행 셀이 고른 구성 값으로 바꿈
+   →     h3s_expect={'blend': 0.665004, 'gate': 0.668342, 'sk_nox': 0.669824, 'gate_x': 0.672409, 'sk': 0.673149},  # 실행 셀이 고른 구성 값으로 바꿈
+  ii_h9_h14 = {'4B': 0.0, 'H3m': 0.0, 'H9': 0.2, 'H14': 0.8} T {'gem': 1.5, 'glm': 8.0, 'fg53': 8.0, 'fgfl': 8.0} 기대 {'blend': 0.665004, 'gate': 0.668342, 'sk_nox': 0.669824, 'gate_x': 0.672409, 'sk': 0.673149} | 4B 0.000 / H3m 두 시드 fold 10개 평균 0.000 / H9 fold 5개 평균 0.200 / H11(14B) fold 평균 0.800 + clean3 X (v18-H2 R25 탐침 고정 가중)
+{
+  "id": "blkbeansoymilk/ntl-v18-h2-w08-s",
+  "title": "ntl-v18-h2-w08-s",
+  "code_file": "ntl-v18-h2-w08-s.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "blkbeansoymilk/ntl-open-pool-20261118",
+    "blkbeansoymilk/ntl-lora-weights-v9-fullpool",
+    "blkbeansoymilk/ntl-deberta-v11h4",
+    "blkbeansoymilk/ntl-v15-h3k-weights",
+    "blkbeansoymilk/ntl-v15-h3s-xenc",
+    "blkbeansoymilk/ntl-v15-h9-weights",
+    "blkbeansoymilk/ntl-v15-h11-weights"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/4b-base/1",
+    "qwen-lm/qwen-3/Transformers/8b-base/1",
+    "qwen-lm/qwen-3/Transformers/14b-base/1"
+  ],
+  "machine_shape": "NvidiaTeslaT4"
+}
+### MAKE_W08 끝
