@@ -6994,6 +6994,24 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 파일: 설계 [design.md](analysis_v17/H3_ens_mistral/design.md), 결과 [result.md](analysis_v17/H3_ens_mistral/result.md), 코드 `make_h3.py`·`h3_cell_mi.py`·`select_h3.py`·`smoke_h3.py`·`check_real.py`·`after_h6.sh`·`upload_h6_ds.sh`·`run_pair_h3.sh`, 커널 `analysis_v17/H3_ens_mistral/kernel_h3_s/`, 로그 `analysis_v17/H3_ens_mistral/logs/`.
 - 삭제함: `out/v17/H3/smoke_standin` 141M, `out/v17/H3/h6ds` 209M(하드 링크).
 
+## 실험 18-H3. Llama-3.1-8B 앞 24층 판독기(v16-H5) 둘째 epoch — H5 Stage 1 끝에서 이어 lr 5e-5·warmup 5%·배치 seed 43 + Stage 2 5 fold — **취소** (이 PC RTX 3060, GPU 약 6분, 결과 없음)
+
+> - **취소했습니다(12-08, S1 `H4v18_go`).** 14B 데이터 축(v18-H4)이 기대가 더 커서 먼저 합니다. Llama 둘째 epoch는 14B 뒤 후보로 남깁니다.
+> - W팀장이 S1 답보다 먼저 기본값으로 "시작"을 보내 06:33:15에 GPU를 띄웠고, 06:39에 W팀장이 SIGTERM으로 멈췄습니다. Stage 1 첫 갱신 직후라 체크포인트·결과가 없습니다.
+> - 외부 가중치: `meta-llama/Llama-3.1-8B` base 공식 원본(rev d04e592b) + 우리 v16-H5 Stage 1 가중치만.
+
+| 항목 | 값 |
+|---|---|
+| 조건 | H5 단독 5 fold OOF ≥ 0.6276. H5는 0.6379로 넘었습니다 |
+| 바꾸는 것 (H5 대비) | 시작 가중치 = H5 Stage 1 끝(md5 c1945918…), 새 AdamW, lr 5e-5(머리 2.5e-4), warmup 5%, 배치 seed 43, 탐침 안 함(H5 probe.json) |
+| 시간 규칙 | 35시간, 실측 비 1.161: 예상 33.78시간 → 풀 1 epoch(frac 1.0), Stage 1 예산 31.66시간 |
+| 멈춤·실패 기준(결과 전) | 손실 NaN·inf, 검증·학습 같이 두 점 연속 오름(50%부터), Stage 1 끝 fold 0 검증 손실 > H5 끝(1.1231)이면 Stage 2 안 함. R1′은 기록만 |
+| CPU smoke | 56/56 통과(2차, 20.3분, 1.97GB). 원본 train_h5.py로 만든 작은 H5에서 이어 함 |
+| 6분 실행에서 본 것 | T1~T3·T5 True, 시간 규칙 (a), 시작 점검 손실 1.1231 / BA 0.5907 = H5 100% 점과 같음(True), T6 첫 갱신 grad norm 7.576 |
+
+파일: 설계 [design.md](analysis_v18/H3_llama_ep2/design.md)(3d486b1, 5dd0ee7), 코드 `train_v18h3.py`·`run_v18h3_gpu.sh`·`smoke_cpu.py`, S3 스펙 `spec_S3.md`, 로그 `logs/smoke_cpu.log`·`logs/v18h3_gpu_main_cancelled.log`. 다시 할 때 같은 코드와 같은 명령을 씁니다.
+- 삭제함: `out/v18/H3/run_main/` 30M(Stage 1 행 md5 npz·probe.json 사본), `out/v18/H3/smoke/` 426M. 남김: `out/v18/H3/v18h3_gpu_main.log`·`v18h3_gpu_main.json`.
+
 ## 실험 18-H6. 12-10 00:00 KST 공개 자료·외부 가중치 해제 대비 — 목록·섞기 계획·커널 틀(A 공개 0.730 사본, B A + H11) — 준비만 (push·실행·제출 0, GPU 0분)
 
 > - **준비만입니다.** 사용자 결정(12-08): 12-10 00:00 KST부터 커뮤니티 자료·남이 학습한 가중치 사용, 그 전에는 지금 규칙 그대로. 12-08에는 공개 노트북 코드·메타데이터만 읽었습니다.
@@ -7048,3 +7066,45 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 상태: GPU 대기(W팀장 "v18-H4 시작" 메시지 뒤 S3가 띄움). 결과는 이 절에 덧붙입니다.
 
 파일: 설계 [design.md](analysis_v18/H4_14b_data/design.md), 코드 `data_select.py`·`train_h4v18.py`·`run_h4v18_gpu.sh`·`smoke_cpu_h4v18.py`, S3 스펙 `spec_S3.md`, 로그 `analysis_v18/H4_14b_data/logs/`.
+
+## 실험 16-H5. Llama-3.1-8B base 앞 24층 nf4 attention LoRA(L24A-Llama) echo, 풀 전체 230,950행 1 epoch (lr 1e-4·warmup 10%) + Stage 2 fold 0~4 — 단독 OOF 0.6379, 판정은 S1 E1 앙상블 (이 PC RTX 3060, 33.88시간, 제출 없음)
+
+**결과 (12-08, S3)**
+- 단독 OOF BA(2,699행) **0.6379**입니다. H3m s42 0.6164보다 +0.0215 높고, H11(14B) 0.6376과 비슷합니다.
+  - fold별: 0.6167 / 0.6333 / 0.6370 / 0.6733 / 0.6296 (H3m 0.6093 / 0.6148 / 0.6407 / 0.6117 / 0.6056).
+  - Stage-1만 fold 0 **0.5907** (H3m 0.5630).
+  - 단독 1순위가 H3m s42와 다른 비율 0.2742 (기록만).
+- 참고(판정에 안 씀, v15 블렌드 lora 교체, 이 PC `--allow-mismatch`):
+
+| 값 | H5 | H3m |
+|---|---|---|
+| SK Δ [95% 구간] | **+0.0119** [−0.0007, +0.0256], P 0.969 | +0.0052 [−0.0078, +0.0182] |
+| 고침 / 망침 | 173 / 141 | 140 / 126 |
+| f | 0.1163 | 0.0986 |
+| 작은 묶음 경로 Δ | +0.0197 [+0.0107, +0.0305] | +0.0119 |
+
+  - SK Δ는 +0.007 이상이지만 구간 아래 끝이 0 밑이라 잡음 안입니다(도구 규칙: 묶음 후보). 문턱에서 1 SD(0.0066) 안입니다.
+  - 판정은 서버 S1이 E1 판독기 앙상블에 `out/v16/H5/oof.npz:oof`를 더해 v16 규칙으로 정합니다.
+- Stage 1 곡선(fold 0 540행, 검증 손실 / BA):
+
+| 점 | 12.5% | 25% | 37.5% | 50% | 62.5% | 75% | 87.5% | 100% |
+|---|---|---|---|---|---|---|---|---|
+| H5 | 2.3289 / 0.3056 | 1.5344 / 0.4537 | 1.5804 / 0.4611 | 1.3500 / 0.4907 | 1.2743 / 0.5296 | 1.1909 / 0.5574 | 1.1338 / 0.5759 | 1.1231 / **0.5907** |
+| H3m | 2.0426 / 0.2833 | 1.5186 / 0.4537 | 1.5505 / 0.4444 | 1.3625 / 0.4741 | 1.3381 / 0.4815 | 1.2325 / 0.5333 | 1.1847 / 0.5426 | 1.1614 / 0.5630 |
+
+  - 멈춤 규칙 R1은 8점 모두 "계속"이었습니다. 비정상 손실 마이크로 배치 0.
+- T1~T8 모두 True. 학습 파라미터 10,878,994, warmup 2,886, Stage 1 행 md5가 H3m과 같습니다.
+- 시간: 탐침 P3(8 × 1) 3.274초/스텝, 예상 33.90h → 40시간 규칙 (a). 실측 3.7996초/스텝(탐침의 1.161배).
+  - Stage 1 1,838.9분, Stage 2 5 fold 179.53분, 예측 6.93분, 합 **2,032.7분(33.88시간)**. 끊긴 시간 0.
+  - GPU 최대 6.775GiB, 최대 RSS 12.61GB.
+- v18-H4 (가) Stage 2 진단은 조건(단독 OOF < 0.6276)이 거짓이라 하지 않았습니다(GPU 0분).
+- budget_ladder 줄(S1 몫): `| Llama-3.1-8B base 앞 24층 nf4 LoRA attention, echo, lr 1e-4·warmup 10% (L24A-Llama) | 0.5907 | 0.6167 | 0.6379 | v16-H5 (PC) |`
+- 외부 가중치: meta-llama/Llama-3.1-8B base 공식 원본(rev d04e592b)만.
+- 삭제함: `out/v16/H5/smoke/` 441M. 보류: v18-H3 대기 — `out/v16/H5/run_main/ntl_lora_v16h5_stage1_ckpt.pt` 125M(130,817,291바이트). `stage1.pt` 남김.
+
+### 배운 것
+
+- 같은 풀·같은 Stage 1 행에서 Llama 8B 앞 24층은 Qwen3-8B 앞 18층보다 곡선 후반(50% 점부터)이 계속 높았습니다. Stage-1만 차이(+0.0277)가 Stage 2 뒤 단독 OOF 차이(+0.0215)로 거의 그대로 이어졌습니다.
+- nf4 8B 앞 24층도 3060 12GB에서 마이크로 배치 8로 6.8GiB 안에 들었고, 실측 속도는 탐침 × 1.16으로 예상과 맞았습니다.
+
+파일: 설계 [design.md](analysis_v16/H5_llama8b_l24/design.md), 결과 [result.md](analysis_v16/H5_llama8b_l24/result.md), 코드 `train_h5.py`·`run_h5_gpu.sh`·`smoke_cpu.py`, 로그 `analysis_v16/H5_llama8b_l24/logs/`.
