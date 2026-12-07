@@ -6906,3 +6906,22 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 파일: 설계 [design.md](analysis_v16/H2_14b_infer_t4/design.md), 결과 [result.md](analysis_v16/H2_14b_infer_t4/result.md), 코드 `h2_measure.py`·`h2_rows.py`·`make_h2_kernel.py`·`smoke_cpu.py`, 커널 `kernel_p/`(실측)·`probe14b/`(탐침), 로그 `analysis_v16/H2_14b_infer_t4/logs/`, 산출 `out/v16/H2/kernel_out/`.
 - 삭제함: `out/v16/H2/smoke/` 50M.
 - **2차(S1 task_a31f3eb90824) 취소(R16)**: 긴 배치 토큰 예산 쪼갬·N 따로·토크나이저 200행 대조를 준비했습니다(설계 26795a9, 코드 04aa8c2, CPU smoke v2 통과). 그런데 탐침 꼴 이름 `ntl-v16k1-probe-h2b`도 1시간 넘게 QUEUED였고, 한 번 지우고 다시 내도 QUEUED였습니다. 그래서 1차의 슬러그 추정은 맞지 않습니다. S1이 같은 물음의 따로 측정은 1회까지(R16)로 정해 취소했고, 위험은 H7 코드로 막습니다. GPU 0. 삭제함: `out/v16/H2/smoke/`(v2) 50M.
+
+## 실험 16-H7. 4B + H3m2 + H9 + H11(Qwen3-14B-Base 앞 27층) 판독기 앙상블 제출 커널 — nested 가중 0/0/0.4/0.6, 14B fp16 두 장 나누기 (Kaggle T4 × 2 커밋 실행 0.84시간, S1 제출 ref 59468641, LB 대기)
+
+- 가설: (b″) 판독기 앙상블(4B·H3m2·H9 같은 가중 1/3)에 H11 14B 판독기(bf16 학습, OOF BA 0.6376)를 더하면 (b″)보다 오른다. 바꾼 요소는 판독기 하나 더하기뿐(블렌드·게이트·Sinkhorn·clean3 X 그대로).
+- 가중(결과 전 규칙): E1 X 판 nested SK **0.6724** > 같은 가중 1/4 0.6698 + 0.001 → nested, fold 다수 가중 **4B 0 / H3m2 0 / H9 0.4 / H11 0.6**(전체 OOF SK 0.6776, 고르기 편향).
+- 짝 차이 대 (b″) 1/3: 고른 가중 +0.0159 [+0.0049, +0.0278] fold 5/5(편향), 같은 가중 1/4 +0.0082 [+0.0019, +0.0148] fold 4/5. 정직한 nested − (b″) +0.0108. 틀 규칙으로 채택 후보.
+- 커밋 실행(`ntl-v16-h7-s`, 새 슬러그 즉시 RUNNING): 14B fp16-split 검증 일치 0.9981, 0.3219초/행·fold, 최대 할당 12.51 / 10.92 GiB, 은닉 NaN·inf 0, fold 5개 모두 씀. 커널 안 OOF sk 0.677964(기대 0.677594, 차 3.7e-4). 숨은 test 예상 약 4.4 / 6.2시간.
+- 제출 전 띠: 기대 LB 약 0.632 [0.618, 0.646], LB 1회 SD 0.0069.
+- 커널 쪽 준비: 14B 전용 예측(길이순 16행, 폭 x 행 > 16 x 640 반 쪼갬, OOM 배치만 반으로 다시), H11 학습 토크나이저를 우리 데이터셋에서(Kaggle tokenizer_config md5가 달라서; id는 같았음), 4B 베이스 찾기 경로 경계 버그 고침, CPU smoke 22/22(틀)·23/23(진짜 판).
+
+### 배운 것
+
+- 14B fp16 풀링 은닉 최대 |h| 48,512는 fp16 한계의 74%입니다. 무작위 LoRA(H2 1차 15,664)보다 학습된 어댑터가 활성을 3배 키웠습니다. 다음 14B 판은 넘침 여유를 따로 재거나, 넘친 행만 빼는 길을 생각할 만합니다.
+- nested 가중이 4B·H3m2에 0을 줬는데 커널은 대체 구성 때문에 그 추론을 그대로 돌립니다. 가중이 정해진 뒤 커널 경로도 줄여야 숨은 test 시간을 아낍니다.
+- 판독기 넷 0.1 격자 E1은 셋보다 약 13배 오래 걸렸습니다(1시간 36분). 커밋 실행을 가중 고르기와 나란히 시작해야 1시간 목표를 지킵니다(R16′).
+- 공용 파이썬처럼 여러 가설이 쓰는 것을 smoke 폴더 안에 두면 삭제 규칙에 걸립니다(`out/venv_torch/`로 옮김).
+
+파일: 설계 [design.md](analysis_v16/H7_ens14b/design.md), 결과 [result.md](analysis_v16/H7_ens14b/result.md), 코드 `make_h7.py`·`h7_cell_h14.py`·`select_h7.py`·`smoke_h7.py`·`check_real.py`·`after_h11.sh`, 커널 `analysis_v16/H7_ens14b/kernel_h7_s/`, 로그 `analysis_v16/H7_ens14b/logs/`.
+- 삭제함: `out/v16/H7/smoke_standin` 136M, `out/v16/H7/smoke_real` 136M, `out/v16/H7/h11ds` 294M(하드 링크).
