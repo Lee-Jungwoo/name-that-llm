@@ -122,7 +122,7 @@ def check_extw_req(req, now, hours=48):
             continue
         if (now - t) / 3600 > hours or t < ts(EXTW_SINCE):
             continue
-        if len(r) > 2 and CANCEL_RE.search(r[2]):  # 거둠·취소 줄은 새 요청서가 아님 (12-06 05:52 거짓 경보)
+        if len(r) > 2 and (CANCEL_RE.search(r[2]) or AMEND_RE.search(r[2])):  # 거둠·취소·고침 줄은 새 요청서가 아님 (12-06 05:52, 12-07 19:22 거짓 경보)
             continue
         text = " ".join(r[1:])
         m = re.search(r"본문\s+`?([\w./-]+\.md)", text)
