@@ -1,0 +1,226 @@
+===== expq v18_h5_smoke 시작 2026-12-08 04:36:26 =====
+### 2026-12-08 04:36:26 v18-H5 CPU smoke 시작 (c46ba76)
+4e87a1d15a6afbefa5d8e1b5b0aebad3  analysis_v18/H5_qemb_native/qemb_lib.py
+bd857f13966d06cf4491866514b46790  analysis_v18/H5_qemb_native/kernel_emb/ntl-v18-h5-qemb-emb.py
+297310e57e0f974eaf72c2e666962390  analysis_v18/H5_qemb_native/heads.py
+6c0090864244669fef5f358c0bba3498  analysis_v18/H5_qemb_native/h5_cell.py
+b3d59128a922fae24c1e01a06aad1bdf  analysis_v18/H5_qemb_native/make_kernel.py
+6e52ac11b8f0b50381116624e3927fdd  out/v15/R10/tok/emb/tokenizer.json
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 83.08it/s]
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]Loading weights: 100%|██████████| 24/24 [00:00<00:00, 3029.75it/s]
+[PASS] K0 커널 폴더(인라인·출처 대조) 커널 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H5/smoke/kernel: 165줄 + lib 226줄 인라인, 출처 대조 통과
+[PASS] S2 지시문 앞·EOS 끝·지문 ≤ 383 접두 15토큰, 공식 식과 같은 행0: True
+[PASS] S1 왼쪽 패딩 배치 풀링 = 한 행씩 최대 차 1.27e-07
+[PASS] S9 층화 순서 앞 7,500행 라벨별 고름 라벨별 416~417
+[   0.1분] v18-H5 임베딩 커널 시작 | smoke True | torch 2.15.0+cpu | GPU 0
+[   0.1분] 모델 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H5/smoke/in/qwen-3-embedding/transformers/8b/1 | 층 2 hidden 64 | tokenizer.json md5 6e52ac11b8f0b50381116624e3927fdd (HF 1d8ad4ca: 6e52ac11…)
+[   0.1분] train 토큰: 2,699행, 자름 0, 최대 397, 해시 353c262ea800362feea37d06631e5c62
+[   0.1분] 몸통 올림 2.7초 | device_map cpu
+[   0.1분] G1 층별 최대 |h| 가장 큰 값 0.2 (fp16 한계 65,504의 0.0%), 유한 True | G2 가장 긴 24행 0.011초/행
+[   0.1분] G3 배치 1 vs 배치 8 코사인 최소 1.000000 (문턱 0.999)
+[   0.2분] [H5] 임베딩 500/2,699행 0.007초/행
+[   0.2분] [H5] 임베딩 1,006/2,699행 0.005초/행
+[   0.2분] [H5] 임베딩 1,502/2,699행 0.004초/행
+[   0.3분] [H5] 임베딩 2,014/2,699행 0.004초/행
+[   0.3분] [H5] 임베딩 2,510/2,699행 0.003초/행
+[   0.3분] train 임베딩 끝: (2699, 64), 0.003초/행
+[   0.5분] 예산 A 표본 44,984행 md5 2641cee4a21dfb5094a5f24c784e6b87 (기대 2641cee4a21dfb5094a5f24c784e6b87: True)
+[   0.5분] 풀 층화 60행, 라벨별 최소 3, 자름 0
+[   0.5분] 풀 조각 pool_emb_000.npz: 25행 | 누적 25/60 | 0.004초/행
+[   0.5분] 풀 조각 pool_emb_001.npz: 25행 | 누적 50/60 | 0.004초/행
+[   0.5분] 풀 조각 pool_emb_002.npz: 10행 | 누적 60/60 | 0.005초/행
+[   0.5분] == H5 EMB DONE == 풀 60행, 합 0.008h
+ 
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 5975.86it/s]
+
+[PASS] K1 커널 끝(G1~G3, train 2,699, 풀 60행 조각 3개) rc 0
+[PASS] K1 예산 A 표본 = v12-H6·R10 (rows_md5 2641cee4) 44984 2641cee4a21dfb5094a5f24c784e6b87
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v18/H5_qemb_native/smoke_cpu.py", line 101, in <module>
+    case("K1 train 임베딩 (2699,64) fp16, ids = train 순서", t1["emb"].shape == (2699, 64) and (t1["ids"] == train.id.values.astype(str)).all())
+                                                                                                ~~^^^^^^^
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 257, in __getitem__
+    return format.read_array(
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 833, in read_array
+    raise ValueError("Object arrays cannot be loaded when "
+ValueError: Object arrays cannot be loaded when allow_pickle=False
+Command exited with non-zero status 1
+	Command being timed: "out/venv_torch/venv/bin/python -I -W ignore analysis_v18/H5_qemb_native/smoke_cpu.py out/v18/H5/smoke"
+	User time (seconds): 36.99
+	System time (seconds): 2.98
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:40.82
+	Maximum resident set size (kbytes): 1888000
+Command exited with non-zero status 1
+	Command being timed: "bash -c bash analysis_v18/H5_qemb_native/run_smoke.sh"
+	User time (seconds): 37.02
+	System time (seconds): 2.99
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:40.88
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1888000
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 787247
+	Voluntary context switches: 940
+	Involuntary context switches: 2983
+	Swaps: 0
+	File system inputs: 696
+	File system outputs: 99728
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+===== expq v18_h5_smoke-2 시작 2026-12-08 04:37:58 =====
+### 2026-12-08 04:37:58 v18-H5 CPU smoke 시작 (c46ba76)
+4e87a1d15a6afbefa5d8e1b5b0aebad3  analysis_v18/H5_qemb_native/qemb_lib.py
+678f4d158d5a34f878a9f378b3edca4e  analysis_v18/H5_qemb_native/kernel_emb/ntl-v18-h5-qemb-emb.py
+297310e57e0f974eaf72c2e666962390  analysis_v18/H5_qemb_native/heads.py
+6c0090864244669fef5f358c0bba3498  analysis_v18/H5_qemb_native/h5_cell.py
+b3d59128a922fae24c1e01a06aad1bdf  analysis_v18/H5_qemb_native/make_kernel.py
+6e52ac11b8f0b50381116624e3927fdd  out/v15/R10/tok/emb/tokenizer.json
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 97.00it/s]
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]Loading weights: 100%|██████████| 24/24 [00:00<00:00, 3180.31it/s]
+[PASS] K0 커널 폴더(인라인·출처 대조) 커널 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H5/smoke/kernel: 165줄 + lib 226줄 인라인, 출처 대조 통과
+[PASS] S2 지시문 앞·EOS 끝·지문 ≤ 383 접두 15토큰, 공식 식과 같은 행0: True
+[PASS] S1 왼쪽 패딩 배치 풀링 = 한 행씩 최대 차 1.27e-07
+[PASS] S9 층화 순서 앞 7,500행 라벨별 고름 라벨별 416~417
+[   0.1분] v18-H5 임베딩 커널 시작 | smoke True | torch 2.15.0+cpu | GPU 0
+[   0.1분] 모델 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H5/smoke/in/qwen-3-embedding/transformers/8b/1 | 층 2 hidden 64 | tokenizer.json md5 6e52ac11b8f0b50381116624e3927fdd (HF 1d8ad4ca: 6e52ac11…)
+[   0.1분] train 토큰: 2,699행, 자름 0, 최대 397, 해시 353c262ea800362feea37d06631e5c62
+[   0.1분] 몸통 올림 2.4초 | device_map cpu
+[   0.1분] G1 층별 최대 |h| 가장 큰 값 0.2 (fp16 한계 65,504의 0.0%), 유한 True | G2 가장 긴 24행 0.010초/행
+[   0.1분] G3 배치 1 vs 배치 8 코사인 최소 1.000000 (문턱 0.999)
+[   0.2분] [H5] 임베딩 500/2,699행 0.006초/행
+[   0.2분] [H5] 임베딩 1,006/2,699행 0.005초/행
+[   0.2분] [H5] 임베딩 1,502/2,699행 0.004초/행
+[   0.3분] [H5] 임베딩 2,014/2,699행 0.004초/행
+[   0.3분] [H5] 임베딩 2,510/2,699행 0.003초/행
+[   0.3분] train 임베딩 끝: (2699, 64), 0.003초/행
+[   0.5분] 예산 A 표본 44,984행 md5 2641cee4a21dfb5094a5f24c784e6b87 (기대 2641cee4a21dfb5094a5f24c784e6b87: True)
+[   0.5분] 풀 층화 60행, 라벨별 최소 3, 자름 0
+[   0.5분] 풀 조각 pool_emb_000.npz: 25행 | 누적 25/60 | 0.004초/행
+[   0.5분] 풀 조각 pool_emb_001.npz: 25행 | 누적 50/60 | 0.004초/행
+[   0.5분] 풀 조각 pool_emb_002.npz: 10행 | 누적 60/60 | 0.005초/행
+[   0.5분] == H5 EMB DONE == 풀 60행, 합 0.008h
+ 
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 3447.37it/s]
+
+[PASS] K1 커널 끝(G1~G3, train 2,699, 풀 60행 조각 3개) rc 0
+[PASS] K1 예산 A 표본 = v12-H6·R10 (rows_md5 2641cee4) 44984 2641cee4a21dfb5094a5f24c784e6b87
+[PASS] K1 train 임베딩 (2699,64) fp16, ids = train 순서 
+[   0.1분] v18-H5 임베딩 커널 시작 | smoke True | torch 2.15.0+cpu | GPU 0
+[   0.1분] 모델 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H5/smoke/in/qwen-3-embedding/transformers/8b/1 | 층 2 hidden 64 | tokenizer.json md5 6e52ac11b8f0b50381116624e3927fdd (HF 1d8ad4ca: 6e52ac11…)
+[   0.1분] train 토큰: 2,699행, 자름 0, 최대 397, 해시 353c262ea800362feea37d06631e5c62
+[   0.1분] 몸통 올림 2.4초 | device_map cpu
+[   0.1분] G1 층별 최대 |h| 가장 큰 값 0.2 (fp16 한계 65,504의 0.0%), 유한 True | G2 가장 긴 24행 0.009초/행
+[   0.1분] G3 배치 1 vs 배치 8 코사인 최소 1.000000 (문턱 0.999)
+[   0.2분] [H5] 임베딩 500/2,699행 0.006초/행
+[   0.2분] [H5] 임베딩 1,006/2,699행 0.005초/행
+[   0.2분] [H5] 임베딩 1,502/2,699행 0.004초/행
+[   0.3분] [H5] 임베딩 2,014/2,699행 0.004초/행
+[   0.3분] [H5] 임베딩 2,510/2,699행 0.003초/행
+[   0.3분] train 임베딩 끝: (2699, 64), 0.003초/행
+[   0.5분] 예산 A 표본 44,984행 md5 2641cee4a21dfb5094a5f24c784e6b87 (기대 2641cee4a21dfb5094a5f24c784e6b87: True)
+[   0.5분] 풀 층화 60행, 라벨별 최소 3, 자름 0
+[   0.5분] == H5 EMB DONE == 풀 60행, 합 0.008h
+ 
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 1868.95it/s]
+
+[PASS] S3 이어 하기: 조각 건너뜀, 누적 60 rc 0
+[   0.1분] v18-H5 임베딩 커널 시작 | smoke True | torch 2.15.0+cpu | GPU 0
+[   0.1분] 모델 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H5/smoke/in/qwen-3-embedding/transformers/8b/1 | 층 2 hidden 64 | tokenizer.json md5 6e52ac11b8f0b50381116624e3927fdd (HF 1d8ad4ca: 6e52ac11…)
+[   0.1분] train 토큰: 2,699행, 자름 0, 최대 397, 해시 353c262ea800362feea37d06631e5c62
+[   0.1분] 몸통 올림 2.4초 | device_map cpu
+[   0.1분] G1 층별 최대 |h| 가장 큰 값 0.2 (fp16 한계 65,504의 0.0%), 유한 True | G2 가장 긴 24행 0.009초/행
+[   0.1분] G3 배치 1 vs 배치 8 코사인 최소 1.000000 (문턱 0.999)
+[   0.2분] [H5] 임베딩 500/2,699행 0.006초/행
+[   0.2분] [H5] 임베딩 1,006/2,699행 0.005초/행
+[   0.2분] [H5] 임베딩 1,502/2,699행 0.004초/행
+[   0.3분] [H5] 임베딩 2,014/2,699행 0.004초/행
+[   0.3분] [H5] 임베딩 2,510/2,699행 0.003초/행
+[   0.3분] train 임베딩 끝: (2699, 64), 0.003초/행
+[   0.5분] 예산 A 표본 44,984행 md5 2641cee4a21dfb5094a5f24c784e6b87 (기대 2641cee4a21dfb5094a5f24c784e6b87: True)
+[   0.5분] 풀 층화 60행, 라벨별 최소 3, 자름 0
+[   0.5분] 시간 규칙(경과 0.0h): 풀 0행에서 멈춤
+[   0.5분] == H5 EMB DONE == 풀 0행, 합 0.008h
+ 
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 3890.37it/s]
+
+[PASS] S4 시간 규칙 STOP_H 0 → 풀 0행, 정상 끝 rc 0
+[   0.0분] train (2699, 64), 풀 (60, 64) (층화 순서 앞부분), fold [540, 540, 540, 539, 540], C 1.0
+[   0.0분] --- 곡선 점: 풀 0행
+[   0.0분] [H5] fold 0: 학습 2,159행, 검증 540행 BA 0.0944 (2초)
+[   0.0분] [H5] fold 1: 학습 2,159행, 검증 540행 BA 0.1037 (0초)
+[   0.0분] [H5] fold 2: 학습 2,159행, 검증 540행 BA 0.0833 (0초)
+[   0.0분] [H5] fold 3: 학습 2,160행, 검증 539행 BA 0.1093 (0초)
+[   0.0분] [H5] fold 4: 학습 2,159행, 검증 540행 BA 0.1074 (0초)
+[   0.0분] [H5 곡선] 풀 0행 → 단독 OOF BA 0.0996 | fold 0.0944 0.1037 0.0833 0.1093 0.1074
+[   0.0분] --- 곡선 점: 풀 30행
+[   0.0분] [H5] fold 0: 학습 2,189행, 검증 540행 BA 0.0981 (0초)
+[   0.0분] [H5] fold 1: 학습 2,189행, 검증 540행 BA 0.1074 (0초)
+[   0.0분] [H5] fold 2: 학습 2,189행, 검증 540행 BA 0.0907 (0초)
+[   0.0분] [H5] fold 3: 학습 2,190행, 검증 539행 BA 0.1074 (0초)
+[   0.0분] [H5] fold 4: 학습 2,189행, 검증 540행 BA 0.1056 (0초)
+[   0.0분] [H5 곡선] 풀 30행 → 단독 OOF BA 0.1019 | fold 0.0981 0.1074 0.0907 0.1074 0.1056
+[   0.0분] --- 곡선 점: 풀 60행
+[   0.0분] [H5] fold 0: 학습 2,219행, 검증 540행 BA 0.0981 (0초)
+[   0.0분] [H5] fold 1: 학습 2,219행, 검증 540행 BA 0.1130 (0초)
+[   0.0분] [H5] fold 2: 학습 2,219행, 검증 540행 BA 0.0926 (0초)
+[   0.0분] [H5] fold 3: 학습 2,220행, 검증 539행 BA 0.1056 (0초)
+[   0.0분] [H5] fold 4: 학습 2,219행, 검증 540행 BA 0.1204 (0초)
+[   0.0분] [H5 곡선] 풀 60행 → 단독 OOF BA 0.1059 | fold 0.0981 0.1130 0.0926 0.1056 0.1204
+[   0.0분] [H5] 단독 OOF BA 0.1059 | 마지막 1/4 오름폭 +0.0040 | 닫음 문턱 0.6027 | 출력 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H5/smoke/heads
+### H5 HEADS 끝
+ 
+[PASS] S5 heads.py: OOF (2699,18) 로그 확률, 곡선 점 0·30·60 
+[PASS] S5 ntl_eval.py가 oof.npz를 받음 (### NTL_EVAL 끝)  [-0.0467, -0.0177] P(Δ>0) 0.000 | Δ>0 fold 0/5 |     SK 예측이 다른 지문 611개 | 고침 163 / 망침 250 | f 0.1530 | OOF 차이의 SD 0.0075 (가릴 수 있는 최소 이득 +0.0187) | LB 차이의 예상 SD 0.0098 (Public 1600행 추정, 채택 띠 ≥ +0.0196) |  | == 판정 입력 (판정은 S1, 기준은 spec_v15.md '판정') |   구성: 교체 lora ← H5S |   SK Δ -0.0322 [-0.0467, -0.0177] P(Δ>0) 0.000 | 고침 163 / 망침 250 | f 0.1530 |   작은 묶음 경로 Δ: 계산 안 함 |   규칙 적용: 기각 (SK Δ ≤ 0) | ### NTL_EVAL 끝 [5초] | 
+[H5] 건너뜀: 시간 규칙 (경과 8.30h + 필요 0.65h > 8.5h)
+[PASS] S6 h5_cell 시간 거짓(경과 8.3h) → None {"ran": false, "elapsed_h": 8.3, "need_h": 0.654, "time_ok": false}
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]Loading weights: 100%|██████████| 24/24 [00:00<00:00, 3585.51it/s]
+[H5] 일치 점검 540행: 코사인 최소 1.00000 평균 1.00000, 1순위 일치 0.9981
+[H5] test 30행 0.005초/행, 합 3초
+[PASS] S7 h5_cell 정상 → (30,18) 로그 확률, 일치 점검 통과 {"ran": true, "elapsed_h": 5.0, "need_h": 0.654, "time_ok": true, "load_s": 0.7, "chk_cos_min": 0.9999998807907104, "chk_cos_mean": 1.0, "chk_top1": 0.9981481481481481, "test_rows": 30, "test_trunc": 0, "test_s_per_row": 0.0046, "total_s": 2.9}
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]Loading weights: 100%|██████████| 24/24 [00:00<00:00, 3822.85it/s]
+[H5] 일치 점검 540행: 코사인 최소 0.81325 평균 0.93093, 1순위 일치 0.0667
+[H5] 건너뜀: 일치 점검 실패
+[PASS] S8 h5_cell 일치 점검 깨짐 → None {"ran": false, "elapsed_h": 5.0, "need_h": 0.654, "time_ok": true, "load_s": 0.8, "chk_cos_min": 0.8132508397102356, "chk_cos_mean": 0.9309252500534058, "chk_top1": 0.06666666666666667}
+[PASS] S10 시간 규칙 셈: v17-H1 소계 5.39h + 6,000행 → 돎 필요 1.40h
+smoke 15/15 PASS
+== H5 SMOKE 끝 ==
+	Command being timed: "out/venv_torch/venv/bin/python -I -W ignore analysis_v18/H5_qemb_native/smoke_cpu.py out/v18/H5/smoke"
+	User time (seconds): 107.84
+	System time (seconds): 8.64
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:57.79
+	Maximum resident set size (kbytes): 1887240
+	Command being timed: "bash -c bash analysis_v18/H5_qemb_native/run_smoke.sh"
+	User time (seconds): 107.88
+	System time (seconds): 8.65
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:57.84
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1887240
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 2356404
+	Voluntary context switches: 3013
+	Involuntary context switches: 6329
+	Swaps: 0
+	File system inputs: 8872
+	File system outputs: 105032
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

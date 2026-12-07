@@ -116,3 +116,8 @@ Qwen 공식 범용 임베딩 모델 Qwen3-Embedding-8B를 **원래 쓰임새 그
 
 ## 7. 삭제 (판정 뒤)
 지움: 임베딩 조각·이어 하기 파일, smoke 산출물(`out/v18/H5/smoke/`). 남김: 최종 임베딩(train·풀, 다음 판 재사용), 머리, OOF npz, 로그, 곡선, 커널 출력.
+
+## 8. 덧붙임 (12-08, 결과 전 — GPU 0분, 결과 없음)
+- S1 결정: 학습 안 함, 설계·CPU smoke까지(result.md). 다시 열면 아래 값 그대로 씀.
+- 머리 손잡이 고정: 로지스틱 회귀 C 1.0, max_iter 300, tol 1e-4, 표준화 + 라벨 균형 가중(`qemb_lib.py` `HEAD_C`). 머리 C를 결과 보고 고르지 않음.
+- 라벨 순서 = 제출 커널 `LABELS`(= `analysis_v4/oof_v4.npz` labels). 지시문 접두 15토큰.

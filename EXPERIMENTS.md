@@ -6993,3 +6993,20 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v17/H3_ens_mistral/design.md), 결과 [result.md](analysis_v17/H3_ens_mistral/result.md), 코드 `make_h3.py`·`h3_cell_mi.py`·`select_h3.py`·`smoke_h3.py`·`check_real.py`·`after_h6.sh`·`upload_h6_ds.sh`·`run_pair_h3.sh`, 커널 `analysis_v17/H3_ens_mistral/kernel_h3_s/`, 로그 `analysis_v17/H3_ens_mistral/logs/`.
 - 삭제함: `out/v17/H3/smoke_standin` 141M, `out/v17/H3/h6ds` 209M(하드 링크).
+
+## 실험 18-H5. Qwen3-Embedding-8B native 전문가(36층 동결 + 지시문·마지막 토큰 풀링 + 우리 5-fold 로지스틱 머리, v14-H47 재개) — 설계·CPU smoke만, 학습 안 함 (GPU 0분, 결과 없음)
+
+> - **설계만입니다.** v17-H1 커널 뒤 Kaggle 주간 한도가 남으면 다시 봅니다(R26 묶음 대기). S1 결정(12-08): 기대 +0.000 ~ +0.004(동결 임베딩 + 로지스틱 머리라 공개 native 몫 +0.007보다 약함)이고, Kaggle 주간 한도는 R4대로 14B 제출 커널이 먼저입니다.
+> - 외부 가중치: `qwen-lm/qwen-3-embedding/Transformers/8b`(Qwen 공식 범용 임베딩, 사용자 12-05 허용). 머리는 우리 train + 우리 풀로 학습.
+
+| 항목 | 값 |
+|---|---|
+| 정의 | 36층 전부 + 마지막 RMSNorm, 공식 지시문, 지문 383토큰 + EOS, 왼쪽 패딩, 마지막 토큰 풀링 + L2. 몸통 동결, fold마다 (fold 밖 train + 예산 A 풀 층화 30,000행) 로지스틱 머리(C 1.0). 판독기 앙상블의 셋째 판독기 |
+| 앞 실패와 다른 점 | v15-R10(−0.030)은 같은 백본을 앞 18층 + LoRA 주 판독기로 썼음. 이번은 문장 표현을 그대로 씀 |
+| 학습 셈 | Kaggle T4×2 순전파 1회 약 2.65h(나쁜 쪽 2.92h, 2.85h에서 끊음), 머리는 서버 CPU |
+| 커널 셈 | v17-H1 묶음 5.39h + H5 0.59h = 5.98h(6,000행) / 4.34h(4,000행), 나쁜 쪽 7.2h. H5 칸은 14B 둘 뒤, 시간 규칙·일치 점검 거짓이면 건너뜀 |
+| 닫음 기준(결과 전) | 단독 OOF < 0.6027(H9 − 0.02) 이면서 nested Δ ≤ 0 |
+| CPU smoke | 15/15 PASS(1분 57초, 1.80GB): 커널 빌드·출처 대조, 예산 A 표본 md5 2641cee4 일치, 이어 하기, 시간 규칙, heads → ntl_eval, h5_cell 세 경우 |
+
+파일: 설계 [design.md](analysis_v18/H5_qemb_native/design.md)(c0e7ff3), 결과 [result.md](analysis_v18/H5_qemb_native/result.md), 코드 `qemb_lib.py`·`kernel_emb/`·`make_kernel.py`·`heads.py`·`h5_cell.py`·`smoke_cpu.py`·`run_smoke.sh`.
+- 삭제함: `out/v18/H5/smoke/` 51M.
