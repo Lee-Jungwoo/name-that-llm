@@ -179,7 +179,7 @@ def upload(p):
         if "ready" in run([K, "datasets", "status", ref], check=False).lower():
             run([K, "datasets", "version", "-p", str(d), "-m", f"v18-H8 {p} {REV[:8]} {time.strftime('%F %T')}"])
         else:
-            run([K, "datasets", "create", "-p", str(d)])  # -u 없음 = 비공개
+            run([K, "datasets", "create", "-q", "-p", str(d)])  # -u 없음 = 비공개
         log(f"{p}: 올리기 명령 끝 {(time.time() - tu) / 60:.1f}분 -> {ref}")
         st = ""
         for _ in range(180):
@@ -206,7 +206,7 @@ def upload(p):
                    "usage": "", "licenseName": "Apache 2.0", "fineTunable": False, "trainingData": [], "modelInstanceType": "Unspecified",
                    "baseModelInstanceId": 0, "externalBaseModelUrl": f"https://huggingface.co/{REPO}"},
                   open(d / "model-instance-metadata.json", "w"), indent=1)
-        out = run([K, "models", "instances", "create", "-p", str(d)], check=False)
+        out = run([K, "models", "instances", "create", "-q", "-p", str(d)], check=False)
         log(f"{p}: instances create {(time.time() - tu) / 60:.1f}분: {out[-400:]}")
         if "error" in out.lower() and "already exists" not in out.lower():
             print("== H8 KDS FAIL ==", flush=True)
