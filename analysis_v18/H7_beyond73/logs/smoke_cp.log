@@ -1,0 +1,16 @@
+PASS E1 라벨 이름 맞추기 ['gpt-5.5', 'gpt-5.6-sol', 'gpt-6-astra']
+PASS E2 값 = log_softmax(로짓/T) × w 
+PASS E3 status skip → 멈춤 
+PASS E4 id 순서 다름 → 멈춤 
+PASS E5 라벨 집합 다름 → 멈춤 
+PASS E6 비정상 값 → 멈춤 
+PASS I1 바뀐 infer.py 문법 OK, RUNNERS = l24·enc·ext ['l24', 'enc', 'ext']
+PASS I2 run_ext 이름 = infer.py에 있는 것(LP, test, LABELS, log) ['LABELS', 'LP', 'h7_ext', 'log', 'spec', 'str', 'test']
+PASS R ok FAST_COMMIT=True → READY == H7 CP H11 READY ==
+PASS R ok FAST_COMMIT=False → READY == H7 CP H11 READY ==
+PASS R skip FAST_COMMIT=True → DEGENERATE == H7 CP DEGENERATE (h11 member will be dropped; do not submit) ==
+PASS R skip FAST_COMMIT=False → DEGENERATE == H7 CP DEGENERATE (h11 member will be dropped; do not submit) ==
+PASS R crash FAST_COMMIT=True → DEGENERATE == H7 CP DEGENERATE (h11 member will be dropped; do not submit) ==
+PASS R crash FAST_COMMIT=False → DEGENERATE == H7 CP DEGENERATE (h11 member will be dropped; do not submit) ==
+### smoke_cp: 14/14 PASS (/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H7/h7cp_wxkvw400)
+[3.91 s, 116184 KB]

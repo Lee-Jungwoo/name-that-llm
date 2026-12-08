@@ -1,0 +1,16 @@
+PASS K1 원본 셀 수 그대로 36 / 36
+PASS K2 바뀐 원본 셀 = infer.py 셀·MODELS 셀 둘 [22, 25]
+PASS K3 infer.py 차이 = RUNNERS 줄 → run_ext + RUNNERS(ext) 뿐 9줄
+PASS K4 MODELS 차이 = q25_14·deb 세 줄 → h11 한 줄 뿐 4줄
+PASS K5 더한 셀 셋 = MODELS 셀 바로 앞 [25, 26, 27]
+PASS K6 더한 셀 내용 = h6_h11.py·h7_ext.py 파일 그대로 
+PASS K7 실행 셀 상수 = design 4.2 (w 2.0, fold 1, 1.5h) 
+PASS K8 실행 셀이 쓰는 npz = MODELS h11 path 
+PASS K9 끝 셀 = H6 정리·완료 표시 
+PASS K10 판독기 = A − q25_14 − deb + h11, 나머지 가중 그대로, 합 같음 A {'q14v5': 3.0, 'q8v5': 2.0, 'll8v5': 1.0, 'n14b_clean': 2.5, 'q25_14': 1.0, 'deb': 1.0} / C′ {'q14v5': 3.0, 'q8v5': 2.0, 'll8v5': 1.0, 'n14b_clean': 2.5, 'h11': 2.0}
+PASS M1 id 우리 계정·새 slug blkbeansoymilk/ntl-v18-h7-cp
+PASS M2 비공개·인터넷 끔·GPU·T4 
+PASS M3 docker_image·id_no 없음 
+PASS M4 출처 = 원본 + 우리 H11 데이터셋 {'dataset_sources': 28, 'kernel_sources': 10, 'model_sources': 9, 'competition_sources': 1}
+PASS G1 지금 expq 가드로는 push가 막힘(12-10 00:00 전 안전장치) 남의 출처 41개
+판정: PASS (Cp, blkbeansoymilk/ntl-v18-h7-cp, 셀 36 -> 40)
