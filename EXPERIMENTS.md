@@ -7128,3 +7128,23 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - GLM 우도 단계는 커버리지 20 ~ 30%에서 이미 거의 다 얻습니다. 40% 상한 위로 시간을 쓰는 것은 의미가 없고, 거꾸로 상한을 내려 판독기 시간을 살 수 있습니다(참고, 요소 둘).
 
 파일: 설계 [design.md](analysis_v18/H7_beyond73/design.md), 결과 [result.md](analysis_v18/H7_beyond73/result.md), 조사 [survey.md](analysis_v18/H7_beyond73/survey.md), 커버리지 [coverage.md](analysis_v18/H7_beyond73/coverage.md), 코드 `fetch_disc.sh`·`nb_diff.py`·`coverage.py`·`stack_time.py`·`make_kernel_cp.py`·`check_kernel_cp.py`·`smoke_cp.py`·`h7_ext.py`, 커널 틀 `kernel_Cp/`, 로그 `analysis_v18/H7_beyond73/logs/`. 원자료는 `out/v18/H7/`(git 제외).
+
+## 실험 18-H8. Qwen3.8-27B(공식 post-trained, Base 판 없음) 앞 32층 판독기, H11 레시피 그대로 — 메타데이터·메모리·시간 셈·코드·CPU smoke (GPU 0분, S1 OK 대기)
+
+| 항목 | 값 |
+|---|---|
+| 설계 | `design.md` c8b7301(결과 전). S1 승인 msg_58b21b4b9578(post-trained 판 몸통, GPU 상한 16h, N 32) |
+| 공식 판 | `Qwen/Qwen3.8-27B` rev 37561816만 있음(Base 없음). Qwen3.5 하이브리드 VLM: 언어 64층 = 16 x (Gated DeltaNet 3 + gated 전체 어텐션 1), hidden 5,120, FFN 17,408, 어휘 248,320, Apache-2.0 |
+| 구조 L32Q | 앞 32층(50%, 선형 24 + 전체 8), LoRA r16 q·k·v·o + in_proj_qkv·in_proj_z·out_proj 104개, 학습 파라미터 20,611,090, 깊이 [2, 5, 7, 9, 14, 19, 24, 32] |
+| A100 셈 (추정) | bf16 P3 약 30.3GiB, GPU 합 12.8 ~ 13.9h(fla) / 18h(torch 대체 길 → 코드 한도 14.0h로 BUDGET STOP). N 36 33.4GiB, N 40 P3 OOM, nf4 64층 Stage 1 25h+, L4 불가 |
+| Kaggle 셈 (추정) | T4 x 2 fp16: N 32만(임베딩 CPU + 토큰 예산 5,120, 장당 13.5 / 13.0GiB), 0.48 ~ 0.66초/행·fold, fold 3 x 4,000행 1.6 ~ 2.2h → 공개 스택 A의 q14v5 칸과 바꾸면 시간 중립(a) / +0.4 ~ +0.95h(b) |
+| 코드 | `make_h8x_run.py`(H11 2판 → `train_h8x_run.py` md5 188aa236…), `prep_text_ckpt.py`(앞 N층 텍스트 몸통), `colab/`(조각 1~9번 27.8GB만 받기·sha256·fla 설치) |
+| smoke | CPU smoke 통과 PASS 18 / FAIL 0(키 꼴·뽑기·T2·예산 멈춤·R1′·R23·발산, 66.6분) |
+| 멈춤(결과 전) | R1 발산(2판), R1′ 점 4 BA < 점 1 + 0.04, R23 점 5 BA < 0.5307, 예산 14.0h. 커널 조건: 단독 OOF ≥ 0.6376 |
+
+### 배운 것
+
+- "Qwen3.8-27B dense"는 Qwen3-14B 같은 순수 어텐션 몸통이 아니라 선형 어텐션 하이브리드 VLM입니다. 토론 0.711도 Base가 없으니 post-trained 판에서 나온 값입니다(추정).
+- 27B를 우리 줄에 넣는 한계는 A100 학습(N ≤ 36)보다 **Kaggle T4 x 2 fp16 추론**(N ≤ 32, 임베딩 CPU·예산 반)입니다. 공개 27B 설정(전체 64층)은 A100 40GB bf16에 들어가지 않아 R2 묶음으로 옮길 수 없습니다.
+
+파일: 설계 [design.md](analysis_v18/H8_27b/design.md), 결과 [result.md](analysis_v18/H8_27b/result.md), 셈 `calc_mem_time.py`·`hf_meta.py`·`tok_len.py`, 로그 `analysis_v18/H8_27b/logs/`, 요청서 `req/s4_request_main.md`(커밋만).
