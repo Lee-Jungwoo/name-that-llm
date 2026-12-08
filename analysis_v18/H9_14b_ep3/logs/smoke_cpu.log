@@ -181,3 +181,118 @@ PASS B2 fp16 점검 줄 ['H8 fp16 추론 점검 (fold 0 540행, 얼린 백본 �
 	Signals delivered: 0
 	Page size (bytes): 4096
 	Exit status: 0
+===== expq v18_h9_smoke-2 시작 2026-12-08 22:31:05 =====
+### 2026-12-08 22:31:05 v18-H9 CPU smoke 시작 (d85d3e2)
+out/v18/H9/smoke/run/train_h6c_run.py | md5 faf7c2fcccf6a8b21b4e0f50eaf618f6 | 원본 md5 7c8af11147252cca169f40826e4bffd7 | 'H6c' 줄 41개
+out/v18/H9/smoke/run/train_h8_run.py 저장: md5 f2a4da4177f2e144846d6b16df537617 | 'H8' 들어간 줄 60개 | 원본 md5 faf7c2fcccf6a8b21b4e0f50eaf618f6
+out/v18/H9/smoke/run/train_h8b_run.py 저장: md5 76c7cdf22010314fbd25359c717de80f | 원본 md5 f2a4da4177f2e144846d6b16df537617
+out/v18/H9/smoke/run/train_h11_run.py 저장: md5 b50e700c87f06a29bde497f464ecc349 | 원본 md5 76c7cdf22010314fbd25359c717de80f
+만듦 out/v18/H9/smoke/run/train_v17h1_run.py 5139221fcc9449a5afb1a3c74b1f77f1
+만듦 out/v18/H9/smoke/run/train_v18h9_run.py d65e0d9a4e91910550af6f7669039e6e
+저장소의 train_v18h9_run.py = 지금 만든 사본
+PASS S 실행 사본 기본 설정 v17_init_path="out/v17/H1/run_main/ntl_lora_v17h1_stage1.pt" 
+PASS S 실행 사본 기본 설정 v17_init_md5="2870ce631362d9044d1a2746fd5719e4" 
+PASS S 실행 사본 기본 설정 v17_init_expect={"loss": 1.0191, "ba": 0.6222, "tol": 0.02} 
+PASS S 실행 사본 기본 설정 v17_probe_path="out/v17/H1/run_main/probe.json" 
+PASS S 실행 사본 기본 설정 v17_probe_md5="a6b4f076b4d1a776f3c314eb58e21993" 
+PASS S 실행 사본 기본 설정 v17_stage1_batch_seed=44, 
+PASS S 실행 사본 기본 설정 v17_stage1_end_max_loss=1.0191, 
+PASS S 실행 사본 기본 설정 stage1_lr=5e-5, 
+PASS S 실행 사본 기본 설정 h8b_stage1_warmup_frac=0.05, 
+PASS S 실행 사본 기본 설정 stage1_budget_h=8.0, 
+PASS S 실행 사본 기본 설정 lora_file_tag="v18h9", 
+PASS S 실행 사본 기본 설정 str(ROOT / "out/v18/H9/run_main") 
+PASS S 실행 사본 기본 설정 OUT_DIR / "v18h9_gpu_main.json" 
+PASS S 실행 사본 기본 설정 v18_order_bs=8, 
+PASS S 실행 사본 기본 설정 v18_l4={"cands": ["P2"], "max_gib": 21.0, "budget_mult": 1.2, "probe_file": "probe_l4.json"}, 
+PASS S 실행 사본 기본 설정 v18_force_gpu=None, 
+PASS 토크나이저 tokenizer.json md5 = H6 PC 설계 2.1절 3f99a313c3754208a7f3acfccadc53cd
+PASS 토크나이저 tokenizer_config.json md5 = H6 PC 설계 2.1절 5a655ca7878bcd7dd398020de8f7df9b
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 43.98it/s]
+작은 모델 hidden 32, 층 40 -> 앞 27층, 기대 학습 파라미터 101,906, 남는 키 143(lm_head 없음)
+--- A_init_endstop: 종료 코드 6, 645초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H9/smoke/work/A_init_endstop.log
+    == H8 시작 (v18-H9 셋째 epoch) (v17-H1: 시작 가중치 None, Stage 1 배치 seed 44, Stage 1 끝 검증 손실 상한 -1.0) (H11: 14B 앞 27층 깊이 [2, 4, 6, 8, 12, 16, 20, 27], 곡선은 기록만·발산 멈춤, 예산 9.0시간) (
+    T2 백본 config: 몸통 Qwen3Model / layer_types 27개 / model_type qwen3 / hidden 32 / 원래 층 40 / 남긴 층 27 / Linear4bit 0 / LoRA 층 108 / 학습 파라미터 101,906 / 누락 키 0 / 남는 키 143 (예 ['layers.27.input_layernorm.weight', 'layers.27.mlp.down_proj.weight']) | 어텐션 sdpa | 임베딩 torch.float32 cpu | 기대 {'model_type': 'qwen3'
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 | 행 md5 = H3m 58d29eed… True -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10,513, gemin
+    v17-H1 Stage 1 끝 점검: fold 0 검증 손실 2.2 vs 앞 epoch 끝 -1.0 -> 멈춤 | BA 0.06481481481481481
+    H11 발산 점검 점 1/8 (1/8): 검증 손실 [2.9] -> 계속 | 학습 EMA 구간 평균 [(1, 2.2067)]
+    H11 발산 점검 점 2/8 (2/8): 검증 손실 [2.9, 2.8] -> 계속 | 학습 EMA 구간 평균 [(1, 2.2067), (2, 2.2263)]
+    H11 발산 점검 점 3/8 (3/8): 검증 손실 [2.9, 2.8, 2.7] -> 계속 | 학습 EMA 구간 평균 [(1, 2.2067), (2, 2.2263), (3, 2.2356)]
+    H11 발산 점검 점 4/8 (4/8): 검증 손실 [2.9, 2.8, 2.7, 2.6] -> 계속 | 학습 EMA 구간 평균 [(1, 2.2067), (2, 2.2263), (3, 2.2356), (4, 2.2466)]
+    H11 발산 점검 점 5/8 (5/8): 검증 손실 [2.9, 2.8, 2.7, 2.6, 2.5] -> 계속 | 학습 EMA 구간 평균 [(1, 2.2067), (2, 2.2263), (3, 2.2356), (4, 2.2466), (5, 2.2575)]
+    H11 발산 점검 점 6/8 (6/8): 검증 손실 [2.9, 2.8, 2.7, 2.6, 2.5, 2.4] -> 계속 | 학습 EMA 구간 평균 [(1, 2.2067), (2, 2.2263), (3, 2.2356), (4, 2.2466), (5, 2.2575), (6, 2.2753)]
+    H11 발산 점검 점 7/8 (7/8): 검증 손실 [2.9, 2.8, 2.7, 2.6, 2.5, 2.4, 2.3] -> 계속 | 학습 EMA 구간 평균 [(1, 2.2067), (2, 2.2263), (3, 2.2356), (4, 2.2466), (5, 2.2575), (6, 2.2753), (7, 2.3016)]
+    H11 발산 점검 점 8/8 (8/8): 검증 손실 [2.9, 2.8, 2.7, 2.6, 2.5, 2.4, 2.3, 2.2] -> 계속 | 학습 EMA 구간 평균 [(1, 2.2067), (2, 2.2263), (3, 2.2356), (4, 2.2466), (5, 2.2575), (6, 2.2753), (7, 2.3016), (8, 2.3274)]
+    == H8 시작 (v18-H9 셋째 epoch) (v17-H1: 시작 가중치 None, Stage 1 배치 seed 44, Stage 1 끝 검증 손실 상한 -1.0) (H11: 14B 앞 27층 깊이 [2, 4, 6, 8, 12, 16, 20, 27], 곡선은 기록만·발산 멈춤, 예산 9.0시간) (H8b: Stage 1 lr 5e-05, warmup 5%) (Colab 실행 사본, 백본 bf16, NTL_STOP_AT None): stage main | 구조 L27A | 작업 폴더 /home/ubuntu/develop/jungw
+    == H8 CURVE STOP == v17-H1 Stage 1 끝 검증 손실 2.2 > 앞 epoch 끝 -1.0: Stage 2를 하지 않습니다(design.md 5장, Stage 1 가중치는 남김). | 10.7분
+    [stage1-val] 1/8 (12%) | fold 0 검증 손실 2.9000 | BA 0.0685 | 0.5분 걸림 | 6.9분
+    [stage1-val] 2/8 (25%) | fold 0 검증 손실 2.8000 | BA 0.0630 | 0.5분 걸림 | 7.4분
+    [stage1-val] 3/8 (38%) | fold 0 검증 손실 2.7000 | BA 0.0593 | 0.5분 걸림 | 8.0분
+    [stage1-val] 4/8 (50%) | fold 0 검증 손실 2.6000 | BA 0.0630 | 0.5분 걸림 | 8.5분
+    [stage1-val] 5/8 (62%) | fold 0 검증 손실 2.5000 | BA 0.0648 | 0.5분 걸림 | 9.0분
+    [stage1-val] 6/8 (75%) | fold 0 검증 손실 2.4000 | BA 0.0648 | 0.5분 걸림 | 9.5분
+    [stage1-val] 7/8 (88%) | fold 0 검증 손실 2.3000 | BA 0.0648 | 0.5분 걸림 | 10.1분
+    [stage1-val] 8/8 (100%) | fold 0 검증 손실 2.2000 | BA 0.0648 | 0.5분 걸림 | 10.7분
+    H6c 배치
+    고른 설정
+PASS A 종료 코드 6, Stage 1 끝 점검 멈춤 줄, CURVE STOP v17-H1 줄 rc 6
+PASS A 탐침을 함([probe] 고른 설정), 시작 가중치 줄 없음 
+PASS A Stage 1 가중치·probe.json 있음, fold 가중치 0개 
+PASS A gpu json V17_end ok False {'val_loss': 2.2, 'max_loss': -1.0, 'ok': False, 'ba': 0.06481481481481481}
+PASS A 탐침이 P2 4 x 2를 고름(순서 배치 8로 처음부터) ('P2', 4, 2)
+A 끝 점 BA 0.0648(실제) -> 시작 가중치 md5 6f0a77fd0076516885ceea234331dc10, probe md5 186fbae38ac0f163c2e4ece0ae682d72
+--- E_init_mismatch: 종료 코드 1, 56초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H9/smoke/work/E_init_mismatch.log
+    == H8 시작 (v18-H9 셋째 epoch) (v17-H1: 시작 가중치 out/v17/H1/run_main/ntl_lora_v17h1_stage1.pt, Stage 1 배치 seed 44, Stage 1 끝 검증 손실 상한 1.0191) (H11: 14B 앞 27층 깊이 [2, 4, 6, 8, 1
+    T2 백본 config: 몸통 Qwen3Model / layer_types 27개 / model_type qwen3 / hidden 32 / 원래 층 40 / 남긴 층 27 / Linear4bit 0 / LoRA 층 108 / 학습 파라미터 101,906 / 누락 키 0 / 남는 키 143 (예 ['layers.27.input_layernorm.weight', 'layers.27.mlp.down_proj.weight']) | 어텐션 sdpa | 임베딩 torch.float32 cpu | 기대 {'model_type': 'qwen3'
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 | 행 md5 = H3m 58d29eed… True -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10,513, gemin
+    v17-H1 시작 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H9/smoke/work/root/out/v17/H1/run_main/ntl_lora_v17h1_stage1.pt (md5 6f0a77fd0076516885ceea234331dc10): fold 0 540행 검증 손실 2.9959 | BA 0.0648 | 기대 {'ba': 0.999, 'tol': 1e-06} -> False | 0.5분 | 0.9분
+    탐침 결과를 씁니다(/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H9/smoke/work/E_init_mismatch_work/probe.json): P3 마이크로 배치 8 x 누적 1, checkpointing True
+    == H8 시작 (v18-H9 셋째 epoch) (v17-H1: 시작 가중치 out/v17/H1/run_main/ntl_lora_v17h1_stage1.pt, Stage 1 배치 seed 44, Stage 1 끝 검증 손실 상한 1.0191) (H11: 14B 앞 27층 깊이 [2, 4, 6, 8, 12, 16, 20, 27], 곡선은 기록만·발산 멈춤, 예산 9.0시간) (H8b: Stage 1 lr 5e-05, warmup 5%) (Colab 실행 사본, 백본 bf16, NTL_STOP_AT None): stage main | 
+    == H8 FAIL == AssertionError: v17-H1 시작 점검 실패: 손실 2.9959 BA 0.0648, 기대 {'ba': 0.999, 'tol': 1e-06}
+    Traceback (most recent call last):
+    AssertionError: v17-H1 시작 점검 실패: 손실 2.9959 BA 0.0648, 기대 {'ba': 0.999, 'tol': 1e-06}
+PASS E 종료 코드 != 0, 시작 가중치 줄 -> False, AssertionError v17-H1 시작 점검 실패, Stage 1 스텝 줄 없음 rc 1
+--- C_r17: 종료 코드 6, 179초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H9/smoke/work/C_r17.log
+    == H8 시작 (v18-H9 셋째 epoch) (v17-H1: 시작 가중치 out/v17/H1/run_main/ntl_lora_v17h1_stage1.pt, Stage 1 배치 seed 44, Stage 1 끝 검증 손실 상한 1.0191) (H11: 14B 앞 27층 깊이 [2, 4, 6, 8, 1
+    T2 백본 config: 몸통 Qwen3Model / layer_types 27개 / model_type qwen3 / hidden 32 / 원래 층 40 / 남긴 층 27 / Linear4bit 0 / LoRA 층 108 / 학습 파라미터 101,906 / 누락 키 0 / 남는 키 143 (예 ['layers.27.input_layernorm.weight', 'layers.27.mlp.down_proj.weight']) | 어텐션 sdpa | 임베딩 torch.float32 cpu | 기대 {'model_type': 'qwen3'
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 | 행 md5 = H3m 58d29eed… True -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10,513, gemin
+    v17-H1 시작 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H9/smoke/work/root/out/v17/H1/run_main/ntl_lora_v17h1_stage1.pt (md5 6f0a77fd0076516885ceea234331dc10): fold 0 540행 검증 손실 2.9959 | BA 0.0648 | 기대 {'ba': 0.06481481481481481, 'tol': 1e-06} -> True | 0.5분 | 0.9분
+    탐침 결과를 씁니다(/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H9/smoke/work/C_r17_work/probe.json): P3 마이크로 배치 8 x 누적 1, checkpointing True
+    H11 발산 점검 점 1/8 (1/8): 검증 손실 [2.5] -> 계속 | 학습 EMA 구간 평균 [(1, 1.0)]
+    H11 발산 점검 점 2/8 (2/8): 검증 손실 [2.5, 2.6] -> 계속 | 학습 EMA 구간 평균 [(1, 1.0), (2, 2.0)]
+    H11 발산 점검 점 3: 검증 손실 조건은 맞지만 학습 EMA가 내려가 기록만 하고 계속 (H11 2판): 검증 손실 두 점 연속 오름 2.5000 -> 2.6000 -> 2.7000 (v17-H1 R17: 점 3 < 4, 50% 전은 기록만)
+    H11 발산 점검 점 3/8 (3/8): 검증 손실 [2.5, 2.6, 2.7] -> 계속 | 학습 EMA 구간 평균 [(1, 1.0), (2, 2.0), (3, 3.0)]
+    H11 발산 점검 점 4/8 (4/8): 검증 손실 [2.5, 2.6, 2.7, 2.8] -> 멈춤: 검증 손실 두 점 연속 오름 2.6000 -> 2.7000 -> 2.8000 | 학습 EMA 점 2 2.0 -> 점 4 4.0; 50% 점 검증 손실 2.8000 > 25% 점 2.6000 | 학습 EMA 점 2 2.0 -> 점 4 4.0 | 학습 EMA 구간 평균 [(1, 1.0), (2, 2.0), (3, 3.0), (4, 4.0)]
+    == H8 시작 (v18-H9 셋째 epoch) (v17-H1: 시작 가중치 out/v17/H1/run_main/ntl_lora_v17h1_stage1.pt, Stage 1 배치 seed 44, Stage 1 끝 검증 손실 상한 1.0191) (H11: 14B 앞 27층 깊이 [2, 4, 6, 8, 12, 16, 20, 27], 곡선은 기록만·발산 멈춤, 예산 9.0시간) (H8b: Stage 1 lr 5e-05, warmup 5%) (Colab 실행 사본, 백본 bf16, NTL_STOP_AT None): stage main | 
+    == H8 CURVE STOP == H11 발산 점 4: 검증 손실 두 점 연속 오름 2.6000 -> 2.7000 -> 2.8000 | 학습 EMA 점 2 2.0 -> 점 4 4.0; 50% 점 검증 손실 2.8000 > 25% 점 2.6000 | 학습 EMA 점 2 2.0 -> 점 4 4.0. 이어 하지 않습니다(H11 design.md 10장). | 2.9분
+    [stage1-val] 1/8 (12%) | fold 0 검증 손실 2.5000 | BA 0.0630 | 0.5분 걸림 | 1.4분
+    [stage1-val] 2/8 (25%) | fold 0 검증 손실 2.6000 | BA 0.0648 | 0.5분 걸림 | 1.9분
+    [stage1-val] 3/8 (38%) | fold 0 검증 손실 2.7000 | BA 0.0630 | 0.5분 걸림 | 2.4분
+    [stage1-val] 4/8 (50%) | fold 0 검증 손실 2.8000 | BA 0.0630 | 0.5분 걸림 | 2.9분
+    H6c 배치
+PASS C 점 3: 두 점 연속 오름 -> '50% 전은 기록만' 줄, 점 3 계속 
+PASS C 점 4에서 CURVE STOP(두 점 연속 오름), 종료 코드 6 rc 6
+--- B1_init_cut4: 종료 코드 1, 178초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H9/smoke/work/B1_init_cut4.log
+    == H8 시작 (v18-H9 셋째 epoch) (v17-H1: 시작 가중치 out/v17/H1/run_main/ntl_lora_v17h1_stage1.pt, Stage 1 배치 seed 44, Stage 1 끝 검증 손실 상한 10.0) (H11: 14B 앞 27층 깊이 [2, 4, 6, 8, 12,
+    T2 백본 config: 몸통 Qwen3Model / layer_types 27개 / model_type qwen3 / hidden 32 / 원래 층 40 / 남긴 층 27 / Linear4bit 0 / LoRA 층 108 / 학습 파라미터 101,906 / 누락 키 0 / 남는 키 143 (예 ['layers.27.input_layernorm.weight', 'layers.27.mlp.down_proj.weight']) | 어텐션 sdpa | 임베딩 torch.float32 cpu | 기대 {'model_type': 'qwen3'
+    T3 Stage 1 데이터 (full): 230,950행 (기대 230,950) | 라벨별 최소 3,541 / 최대 23,537 | 18라벨 모두 있음 | 행 md5 = H3m 58d29eed… True -> True | 행 md5 58d29eeda2a767fca6fe003c90a3df50 | gpt-5.5 14,315, gpt-5.6-luna 18,874, gpt-5.6-sol 14,720, gpt-5.6-terra 15,697, gpt-6-astra 11,841, gemini-3.1-pro-preview 10,513, gemin
+    v17-H1 시작 가중치 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H9/smoke/work/root/out/v17/H1/run_main/ntl_lora_v17h1_stage1.pt (md5 6f0a77fd0076516885ceea234331dc10): fold 0 540행 검증 손실 2.9959 | BA 0.0648 | 기대 {'ba': 0.06481481481481481, 'tol': 1e-06} -> True | 0.5분 | 0.9분
+    탐침 결과를 씁니다(/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H9/smoke/work/B_work/probe.json): P3 마이크로 배치 8 x 누적 1, checkpointing True
+    H11 발산 점검 점 1/8 (1/8): 검증 손실 [2.9] -> 계속 | 학습 EMA 구간 평균 [(1, 1.9712)]
+    H11 발산 점검 점 2/8 (2/8): 검증 손실 [2.9, 2.8] -> 계속 | 학습 EMA 구간 평균 [(1, 1.9712), (2, 1.99)]
+    H11 발산 점검 점 3/8 (3/8): 검증 손실 [2.9, 2.8, 2.7] -> 계속 | 학습 EMA 구간 평균 [(1, 1.9712), (2, 1.99), (3, 2.0013)]
+    H11 발산 점검 점 4/8 (4/8): 검증 손실 [2.9, 2.8, 2.7, 2.6] -> 계속 | 학습 EMA 구간 평균 [(1, 1.9712), (2, 1.99), (3, 2.0013), (4, 2.0162)]
+    == H8 시작 (v18-H9 셋째 epoch) (v17-H1: 시작 가중치 out/v17/H1/run_main/ntl_lora_v17h1_stage1.pt, Stage 1 배치 seed 44, Stage 1 끝 검증 손실 상한 10.0) (H11: 14B 앞 27층 깊이 [2, 4, 6, 8, 12, 16, 20, 27], 곡선은 기록만·발산 멈춤, 예산 9.0시간) (H8b: Stage 1 lr 5e-05, warmup 5%) (Colab 실행 사본, 백본 bf16, NTL_STOP_AT None): stage main | 구조
+    == H8 FAIL == LoRA 학습을 마치지 못했습니다(STAGE1 미완료 또는 탐침 멈춤). | 2.9분
+    [stage1-val] 1/8 (12%) | fold 0 검증 손실 2.9000 | BA 0.0667 | 0.5분 걸림 | 1.4분
+    [stage1-val] 2/8 (25%) | fold 0 검증 손실 2.8000 | BA 0.0630 | 0.5분 걸림 | 1.9분
+    [stage1-val] 3/8 (38%) | fold 0 검증 손실 2.7000 | BA 0.0648 | 0.5분 걸림 | 2.4분
+    [stage1-val] 4/8 (50%) | fold 0 검증 손실 2.6000 | BA 0.0648 | 0.5분 걸림 | 2.9분
+    H6c 배치
+    체크포인트
+PASS B1 시작 줄 v18-H9·시작 가중치 V17H1·seed 44·lr 5e-05·warmup 5% 
+PASS B1 탐침 안 함: probe 복사 줄·탐침 결과 줄 있음, [probe] P 줄 없음 
+PASS B1 시작 가중치 md5 확인·시작 점검 BA = A 끝 BA -> True 
+PASS B1 Stage 1 배치 순서 seed 44, H11 smoke(seed 42) 5bfee905cb21·v17-H1 smoke(seed 43) 337df7d3b8dd 해시와 다름 [('44', 'db8005418ea0')]
+PASS B1 A100 길: probe.json P3 마이크로 배치 8 x 누적 1 
+PASS B1 종료 코드 1, 체크포인트 4/8 rc 1

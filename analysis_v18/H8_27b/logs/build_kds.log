@@ -1,0 +1,84 @@
+===== expq q20261208-162944-9d89 시작 2026-12-08 16:30:03 =====
+[16:30:05 +  0.0분] ### v18-H8 KDS 시작 (3bae13f) Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0 조각 ['p1', 'p2', 'p3'] | 디스크 빈 곳 42.8GB
+[16:30:08 +  0.1분] 작은 파일 ['config.json', 'tokenizer.json', 'tokenizer_config.json', 'vocab.json', 'merges.txt', 'chat_template.jinja', 'generation_config.json', 'LICENSE'] 받음, tokenizer.json sha256 = HF LFS, text config qwen3_5_text 층 64
+[16:30:08 +  0.1분] p1: 키 107개, 8.63GB, 원본 조각 ['model-00001-of-00018.safetensors', 'model-00002-of-00018.safetensors', 'model-00003-of-00018.safetensors'] -> ('dataset', 'blkbeansoymilk/ntl-qwen38-27b-t32-p1')
+[16:30:08 +  0.1분] p2: 키 159개, 9.13GB, 원본 조각 ['model-00004-of-00018.safetensors', 'model-00005-of-00018.safetensors', 'model-00006-of-00018.safetensors'] -> ('dataset', 'blkbeansoymilk/ntl-qwen38-27b-t32-p2')
+[16:30:08 +  0.1분] p3: 키 160개, 9.13GB, 원본 조각 ['model-00006-of-00018.safetensors', 'model-00007-of-00018.safetensors', 'model-00008-of-00018.safetensors', 'model-00009-of-00018.safetensors', 'model-00016-of-00018.safetensors'] -> ('model', 'blkbeansoymilk/ntl-qwen38-27b-t32/transformers/p3')
+[16:31:12 +  1.1분] 받음 model-00001-of-00018.safetensors 3.97GB, sha256 = HF LFS (64초)
+[16:32:47 +  2.7분] 받음 model-00002-of-00018.safetensors 3.04GB, sha256 = HF LFS (87초)
+[16:34:07 +  4.0분] 받음 model-00003-of-00018.safetensors 2.54GB, sha256 = HF LFS (39초)
+[16:36:59 +  6.9분] p1: 파일 3개, 키 107/107, 파라미터 4,315,547,968 (8.631GB), 다시 읽어 텐서 md5 대조 모두 같음
+[16:41:39 + 11.6분] p1: 올리기 명령 끝 4.7분 -> blkbeansoymilk/ntl-qwen38-27b-t32-p1
+[16:43:12 + 13.1분] p1: status ready
+[16:43:33 + 13.5분] p1: 올라간 파일 14 / 로컬 14 | 올리기 합 6.6분
+name                          size  creationDate                
+----------------------  ----------  --------------------------  
+LICENSE                      11544  2026-12-08 07:41:39.412000  
+NOTICE.txt                     687  2026-12-08 07:41:39.407000  
+chat_template.jinja           9004  2026-12-08 07:41:39.407000  
+config.json                   2513  2026-12-08 07:41:39.407000  
+generation_config.json         202  2026-12-08 07:41:39.468000  
+index_p1.json                 6854  2026-12-08 07:41:39.468000  
+manifest_p1.json              8245  2026-12-08 07:41:39.422000  
+merges.txt                 3353259  2026-12-08 07:41:39.563000  
+p1-00001.safetensors    2121375280  2026-12-08 07:42:14.277000  
+p1-00002.safetensors    2099349440  2026-12-08 07:42:14.179000  
+p1-00003.safetensors    4410382912  2026-12-08 07:42:48.511000  
+tokenizer.json            12809320  2026-12-08 07:41:39.669000  
+tokenizer_config.json         9984  2026-12-08 07:41:39.412000  
+vocab.json                 6722759  2026-12-08 07:41:39.568000
+[16:43:33 + 13.5분] p1: 올림 blkbeansoymilk/ntl-qwen38-27b-t32-p1, 로컬 out/v18/H8/kds/p1 지움 | 디스크 빈 곳 40.2GB
+[16:44:37 + 14.5분] 받음 model-00004-of-00018.safetensors 3.99GB, sha256 = HF LFS (64초)
+[16:45:29 + 15.4분] 받음 model-00005-of-00018.safetensors 2.10GB, sha256 = HF LFS (40초)
+[16:46:48 + 16.7분] 받음 model-00006-of-00018.safetensors 3.98GB, sha256 = HF LFS (65초)
+[16:49:37 + 19.5분] p2: 파일 5개, 키 159/159, 파라미터 4,566,224,352 (9.132GB), 다시 읽어 텐서 md5 대조 모두 같음
+[16:53:19 + 23.2분] 명령 실패 ['.venv/bin/kaggle', 'datasets', 'create', '-p', 'out/v18/H8/kds/p2']: MB/s]
+ 97%|█████████▋| 1.83G/1.89G [00:49<00:01, 36.6MB/s]
+ 97%|█████████▋| 1.83G/1.89G [00:49<00:01, 39.0MB/s]
+ 97%|█████████▋| 1.84G/1.89G [00:49<00:01, 40.7MB/s]
+ 98%|█████████▊| 1.84G/1.89G [00:49<00:01, 40.1MB/s]
+ 98%|█████████▊| 1.85G/1.89G [00:49<00:01, 38.1MB/s]
+ 98%|█████████▊| 1.85G/1.89G [00:50<00:01, 38.4MB/s]
+ 98%|█████████▊| 1.86G/1.89G [00:50<00:00, 38.2MB/s]
+ 99%|█████████▊| 1.86G/1.89G [00:50<00:00, 35.9MB/s]
+ 99%|█████████▊| 1.86G/1.89G [00:50<00:00, 33.5MB/s]
+ 99%|█████████▉| 1.87G/1.89G [00:50<00:00, 32.2MB/s]
+ 99%|█████████▉| 1.87G/1.89G [00:50<00:00, 28.9MB/s]
+ 99%|█████████▉| 1.87G/1.89G [00:50<00:00, 28.7MB/s]
+ 99%|█████████▉| 1.88G/1.89G [00:50<00:00, 32.4MB/s]
+100%|█████████▉| 1.88G/1.89G [00:51<00:00, 34.5MB/s]
+100%|██████████| 1.89G/1.89G [00:52<00:00, 38.8MB/s]
+== H8 KDS FAIL ==
+Command exited with non-zero status 1
+	Command being timed: "bash -c set -o pipefail; out/venv_torch/venv/bin/python -I analysis_v18/H8_27b/kds/build_kds.py"
+	User time (seconds): 143.52
+	System time (seconds): 88.87
+	Percent of CPU this job got: 16%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:16.80
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7110560
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 898
+	Minor (reclaiming a frame) page faults: 9301087
+	Voluntary context switches: 340283
+	Involuntary context switches: 7060
+	Swaps: 0
+	File system inputs: 76403296
+	File system outputs: 73105960
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+===== expq q20261208-165419-ebb7 시작 2026-12-08 16:54:21 =====
+[16:54:24 +  0.0분] ### v18-H8 KDS 시작 (90d2862) Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0 조각 ['p1', 'p2', 'p3'] | 디스크 빈 곳 33.5GB
+[16:54:24 +  0.0분] 작은 파일 ['config.json', 'tokenizer.json', 'tokenizer_config.json', 'vocab.json', 'merges.txt', 'chat_template.jinja', 'generation_config.json', 'LICENSE'] 받음, tokenizer.json sha256 = HF LFS, text config qwen3_5_text 층 64
+[16:54:24 +  0.0분] p1: 키 107개, 8.63GB, 원본 조각 ['model-00001-of-00018.safetensors', 'model-00002-of-00018.safetensors', 'model-00003-of-00018.safetensors'] -> ('dataset', 'blkbeansoymilk/ntl-qwen38-27b-t32-p1')
+[16:54:24 +  0.0분] p2: 키 159개, 9.13GB, 원본 조각 ['model-00004-of-00018.safetensors', 'model-00005-of-00018.safetensors', 'model-00006-of-00018.safetensors'] -> ('dataset', 'blkbeansoymilk/ntl-qwen38-27b-t32-p2')
+[16:54:24 +  0.0분] p3: 키 160개, 9.13GB, 원본 조각 ['model-00006-of-00018.safetensors', 'model-00007-of-00018.safetensors', 'model-00008-of-00018.safetensors', 'model-00009-of-00018.safetensors', 'model-00016-of-00018.safetensors'] -> ('model', 'blkbeansoymilk/ntl-qwen38-27b-t32/transformers/p3')
+[16:54:24 +  0.0분] p1: 이미 올림(out/v18/H8/kds/p1.uploaded) — 건너뜀
+[16:55:28 +  1.1분] 받음 model-00004-of-00018.safetensors 3.99GB, sha256 = HF LFS (64초)
+[16:56:13 +  1.8분] 받음 model-00005-of-00018.safetensors 2.10GB, sha256 = HF LFS (34초)
