@@ -1,0 +1,8 @@
+[12-08 22:27:42] $ r31_queue.sh watch A A2 --dry-run --simulate RUNNING   (로그 analysis_v18/H6_public/logs/r31_watch_1208-222742_dry.log)
+[12-08 22:27:42] watch A=blkbeansoymilk/ntl-v18-h6-a A2=blkbeansoymilk/ntl-v18-h6-a2-s : 20.0분, 60.0초마다  [dry-run, 흉내 상태 RUNNING]
+[12-08 22:27:42]   A blkbeansoymilk/ntl-v18-h6-a: RUNNING 
+[12-08 22:27:42] >> A(ntl-v18-h6-a)가 먼저 RUNNING입니다. 이것을 씁니다(R31 '먼저 도는 쪽').
+[12-08 22:27:42]    진 쪽 A2 지우기(S1): bash analysis_v18/H6_public/r31_queue.sh clean --only ntl-v18-h6-a2-s --yes
+[12-08 22:27:42]    주의: expq가 v18_h6_a_commit를 보고 있지 않습니다 → 끝나면 손으로 받기: .venv/bin/kaggle kernels output blkbeansoymilk/ntl-v18-h6-a -p out/v18/H6/kernel_out_A
+[12-08 22:27:42]    다음(S1, R31: A RUNNING 뒤): .venv/bin/python tools/exp_queue/expq.py submit --file analysis_v18/H6b_v17reader/req/b0_two.json  → B0 판정 뒤 B 또는 B′ .venv/bin/python tools/exp_queue/expq.py submit --file analysis_v18/H6b_v17reader/req/commit_Bp.json  (B′는 GPU라 expq에서 A 다음 차례로 기다렸다 push됨)
+[12-08 22:27:42] == R31 watch 끝 rc 0 ==

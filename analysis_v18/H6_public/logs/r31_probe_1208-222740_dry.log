@@ -1,0 +1,7 @@
+[12-08 22:27:40] $ r31_queue.sh probe --dry-run   (로그 analysis_v18/H6_public/logs/r31_probe_1208-222740_dry.log)
+[12-08 22:27:40] 탐침 틀: out/v18/H6/r31_dry/kernel_1208-2227  (blkbeansoymilk/ntl-r31-probe-1208-2227, NvidiaTeslaT4, enable_gpu True, 입력 0)
+[12-08 22:27:40] 요청서: out/v18/H6/r31_dry/r31_probe_1208-2227.json  (작업 id r31_probe_1208_2227, gpu 우회 없음, timeout_h 0.4)
+[12-08 22:27:40] expq validate: 오류 0
+[12-08 22:27:40] 주의: expq GPU 자리를 ['v19_h1_commit']가 들고 있어 탐침은 그 뒤에 push됩니다 → 먼저 clean --yes
+[12-08 22:27:40] [dry-run] 낼 명령: .venv/bin/python tools/exp_queue/expq.py submit --file out/v18/H6/r31_dry/r31_probe_1208-2227.json
+[12-08 22:27:40] == R31 probe 끝 rc 0 ==

@@ -1,0 +1,12 @@
+[12-08 22:27:19] $ r31_queue.sh clean --dry-run --yes   (로그 analysis_v18/H6_public/logs/r31_clean_1208-222719_dry.log)
+[12-08 22:27:21] 우리 계정 커널 67개 중 최근 3.0일에 돈 것 18개의 상태를 봅니다
+[12-08 22:27:37] == QUEUED·RUNNING(또는 상태 모름) 2개 (마지막 실행 UTC) ==
+[12-08 22:27:37]   blkbeansoymilk/ntl-v19h1-probe-t4                QUEUED    2026-12-08 11:05  지울 대상
+[12-08 22:27:37]   blkbeansoymilk/ntl-v19-h1-s                      QUEUED    2026-12-08 10:27  지울 대상
+[12-08 22:27:37] == expq가 들고 있는 Kaggle 작업 1개 ==
+[12-08 22:27:37]   v19_h1_commit                running  blkbeansoymilk/ntl-v19-h1-s  같이 cancel
+[12-08 22:27:37] == [dry-run] 지우려면 --yes. 낼 명령 ==
+[12-08 22:27:37]   .venv/bin/kaggle kernels delete -y blkbeansoymilk/ntl-v19h1-probe-t4
+[12-08 22:27:37]   .venv/bin/kaggle kernels delete -y blkbeansoymilk/ntl-v19-h1-s
+[12-08 22:27:37]   .venv/bin/python tools/exp_queue/expq.py cancel v19_h1_commit
+[12-08 22:27:37] == R31 clean 끝 rc 0 ==

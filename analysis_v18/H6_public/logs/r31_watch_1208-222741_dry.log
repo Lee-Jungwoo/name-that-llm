@@ -1,0 +1,8 @@
+[12-08 22:27:41] $ r31_queue.sh watch A --dry-run   (로그 analysis_v18/H6_public/logs/r31_watch_1208-222741_dry.log)
+[12-08 22:27:41] watch A=blkbeansoymilk/ntl-v18-h6-a : 20.0분, 60.0초마다  [dry-run, 흉내 상태 QUEUED]
+[12-08 22:27:41]   A blkbeansoymilk/ntl-v18-h6-a: QUEUED 
+[12-08 22:27:41] >> A가 20.0분 넘게 QUEUED입니다 — A2(ntl-v18-h6-a2-s)를 내라 (S1이 냄, 이 스크립트는 내지 않음):
+[12-08 22:27:41]    1) .venv/bin/python tools/exp_queue/expq.py cancel v18_h6_a_commit   # expq GPU 자리 비움(Kaggle 쪽 A는 QUEUED 그대로 둠)
+[12-08 22:27:41]    2) .venv/bin/python tools/exp_queue/expq.py submit --file analysis_v18/H6_public/req/commit_A2.json
+[12-08 22:27:41]    3) bash analysis_v18/H6_public/r31_queue.sh watch A A2   # 먼저 RUNNING이 되는 쪽을 씀
+[12-08 22:27:41] == R31 watch 끝 rc 1 ==
