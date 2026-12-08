@@ -213,7 +213,7 @@ def upload(p):
             sys.exit(1)
         files = ""
         for _ in range(180):
-            files = run([K, "models", "instances", "files", ref, "--page-size", "100"], check=False)
+            files = run([K, "models", "instances", "versions", "files", ref + "/1", "--page-size", "100"], check=False)  # instances files는 404(12-08)
             if sum(1 for ln in files.splitlines() if re.search(r"\.(safetensors|json|txt)\b|LICENSE", ln)) >= nfiles:
                 break
             time.sleep(30)

@@ -18,7 +18,7 @@ echo "instances create 종료 코드 $rc ($(( $(date +%s) - s ))초)"
 # 종료 코드 0이어도 서버 거절 문구("Model instance creation error: …")가 있으면 실패(12-08)
 echo "$out" | grep -qi "error" && { echo "== H8 KDS FAIL == instances create 오류 문구"; exit 1; }
 for i in $(seq 1 60); do
-  f=$($K models instances files $REF --page-size 100 2>&1)
+  f=$($K models instances versions files $REF/1 --page-size 100 2>&1)  # instances files는 404(12-08)
   m=$(echo "$f" | grep -cE '\.(safetensors|json|txt)\b|LICENSE')
   echo "[$(date +%T)] 올라간 파일 $m / $n"
   [ "$m" -ge "$n" ] && break
