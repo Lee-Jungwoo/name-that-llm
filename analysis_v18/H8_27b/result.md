@@ -71,6 +71,8 @@
 | 같은 커널 두 번째 읽기 | 순차 | 110.8 / 111.2 (캐시 효과 없음) | — |
 
 - **추정 첫 읽기 26.90GB: mmap 190.3MB/s → 2.4분, 순차 105.6MB/s → 4.2분, 병렬 64.2MB/s → 7.0분. 기준 ≤ 30분 통과**(design 11.4). 커널 경로 = 비공개 데이터셋 세 개(p1·p2·p3), `index_p*.json`을 합쳐 한 폴더(심볼릭 링크)로 from_pretrained.
+- **탐침 2차(확인, 커널 입력 그대로: 데이터셋 p1·p2·p3 26.90GB 전부, ntl-v18h8-probe-read v2, expq q20261208-183929-1326)**: 스크립트가 26.90GB를 실제로 다 읽는 데 **2.4분**(143.4초). 처음 읽힌 p3: mmap 1238.7MB/s, 순차 166.3MB/s, 4줄기 병렬 합 201.9MB/s. p1·p2(두 번째 커널): mmap 1370.7·1578.0, 순차 245.9·321.6, 병렬 합 144.1·304.4MB/s. 추정 26.90GB: mmap 0.3분, 순차 2.0분, 병렬 2.2분. (로그의 "model (['p3'])" 줄은 이름표 잘못입니다. p3는 데이터셋입니다.)
+- 붙는 경로가 둘로 갈립니다: p1·p2 `/kaggle/input/datasets/blkbeansoymilk/<slug>/`, p3 `/kaggle/input/<slug>/`. 추론 커널은 `/kaggle/input/**/index_p*.json`을 재귀로 찾아야 합니다(경로 고정 금지).
 - 앞 기록(Mistral 14.5GB 73.6분, Llama 16GB 4.82h)과 크게 다른 까닭은 모릅니다. 그 둘은 GPU 커널 안에서 잰 값이었습니다(추정: 머신·마운트 차이). T4 추론 커널에서 첫 읽기를 다시 기록합니다.
 - 고친 것(결과 전): `colab/vm_get_base.py`에 norm.weight가 든 16번 조각 추가(b274c5c). 없었으면 VM T0에서 prep 실패.
 - 운영 기록: Kaggle CLI OAuth access token 12시간 만료 + kagglesdk 2.2.5가 만료 30분 뒤에야 갱신 → 16:52~ p2 올리기 실패, SDK refresh로 갱신(새 만료 12-09 04:54 KST). Model 인스턴스는 `externalBaseModelUrl`을 주면 `modelInstanceType` ExternalVariant여야 함(Unspecified면 종료 코드 0으로 거절), 파일 확인은 `models instances versions files <ref>/1`.
