@@ -1,0 +1,42 @@
+===== expq v17_h1_pair_k 시작 2026-12-08 12:41:36 =====
+### 2026-12-08 12:41:36 v17-H1 짝 차이 (k) 시작 (3a94827)
+b274f039b35b8b527e5076551a4aadb6  tools/eval/ntl_eval.py
+0d628b5419fea7b498a7fe268d83c254  analysis_v15/R6_8b_seed3/pair2.py
+4475e068c1a13ede65f566b83f7c58fd  out/v15/H9/ntl_lora_v15h9_oof.npz
+cd7d461204410907a79f99fe59064681  out/v15/H11/oof.npz
+de3d29f3c5c2e81f261f60e542ab1105  out/v17/H1/oof.npz
+a5e2fd1e7c060f1b91122be6de866e53  out/v15/R12/s_avg3/xenc_scores_clean_avg3.parquet
+커널 구성 replace: 판독기 H9=out/v15/H9/ntl_lora_v15h9_oof.npz:oof,V17=out/v17/H1/oof.npz:oof 가중 0.3/0.7
+--- k
+  게이트 + Sinkhorn(SK): 0.6446 (기대 0.6446) 맞음
+  [판독기 H9 0.30 / V17 0.70 + X 슬롯 c3]
+  작은 묶음 경로 Δ (세 시나리오 평균) +0.0446 [+0.0341, +0.0553] P(Δ>0) 1.000
+--- 짝 차이 커널 구성 − v18 기준 (11.3 판정 입력 주), 커널 − V11, v18 − V11
+k - v18: +0.0126 [+0.0026, +0.0222] P 0.992 fold 5/5 fix 92/brk 58 | 다른 지문 208
+k - V11: +0.0456 [+0.0318, +0.0594] P 1.000 fold 5/5 fix 233/brk 110 | 다른 지문 491
+v18 - V11: +0.0330 [+0.0204, +0.0467] P 1.000 fold 5/5 fix 192/brk 103 | 다른 지문 445
+### R6 PAIR 끝
+### K PAIR 끝
+	Command being timed: "bash -c bash analysis_v17/H1_14b_ep2/kernel/run_pair_k.sh k"
+	User time (seconds): 11.24
+	System time (seconds): 0.39
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 479800
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 70923
+	Voluntary context switches: 51
+	Involuntary context switches: 514
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 392
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
