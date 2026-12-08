@@ -1,0 +1,67 @@
+===== expq q20261208-165424-a289 시작 2026-12-08 16:56:57 =====
+[16:57:00 +  0.0분] ### v18-H8 KDS 시작 (90d2862) Qwen/Qwen3.8-27B@37561816e66b5b9153b1b64c10968c18c1e6f4a0 조각 ['p1', 'p2', 'p3'] | 디스크 빈 곳 36.9GB
+[16:57:00 +  0.0분] 작은 파일 ['config.json', 'tokenizer.json', 'tokenizer_config.json', 'vocab.json', 'merges.txt', 'chat_template.jinja', 'generation_config.json', 'LICENSE'] 받음, tokenizer.json sha256 = HF LFS, text config qwen3_5_text 층 64
+[16:57:00 +  0.0분] p1: 키 107개, 8.63GB, 원본 조각 ['model-00001-of-00018.safetensors', 'model-00002-of-00018.safetensors', 'model-00003-of-00018.safetensors'] -> ('dataset', 'blkbeansoymilk/ntl-qwen38-27b-t32-p1')
+[16:57:00 +  0.0분] p2: 키 159개, 9.13GB, 원본 조각 ['model-00004-of-00018.safetensors', 'model-00005-of-00018.safetensors', 'model-00006-of-00018.safetensors'] -> ('dataset', 'blkbeansoymilk/ntl-qwen38-27b-t32-p2')
+[16:57:00 +  0.0분] p3: 키 160개, 9.13GB, 원본 조각 ['model-00006-of-00018.safetensors', 'model-00007-of-00018.safetensors', 'model-00008-of-00018.safetensors', 'model-00009-of-00018.safetensors', 'model-00016-of-00018.safetensors'] -> ('model', 'blkbeansoymilk/ntl-qwen38-27b-t32/transformers/p3')
+[16:57:00 +  0.0분] p1: 이미 올림(out/v18/H8/kds/p1.uploaded) — 건너뜀
+[16:58:13 +  1.2분] 받음 model-00004-of-00018.safetensors 3.99GB, sha256 = HF LFS (73초)
+[16:59:09 +  2.2분] 받음 model-00005-of-00018.safetensors 2.10GB, sha256 = HF LFS (39초)
+[17:00:20 +  3.3분] 받음 model-00006-of-00018.safetensors 3.98GB, sha256 = HF LFS (56초)
+[17:03:45 +  6.8분] p2: 파일 5개, 키 159/159, 파라미터 4,566,224,352 (9.132GB), 다시 읽어 텐서 md5 대조 모두 같음
+[17:08:24 + 11.4분] p2: 올리기 명령 끝 4.6분 -> blkbeansoymilk/ntl-qwen38-27b-t32-p2
+[17:09:26 + 12.4분] p2: status ready
+[17:09:48 + 12.8분] p2: 올라간 파일 9 / 로컬 9 | 올리기 합 6.0분
+name                        size  creationDate                
+--------------------  ----------  --------------------------  
+LICENSE                    11544  2026-12-08 08:08:24.428000  
+NOTICE.txt                   687  2026-12-08 08:08:24.494000  
+index_p2.json              10260  2026-12-08 08:08:24.487000  
+manifest_p2.json           12171  2026-12-08 08:08:24.508000  
+p2-00001.safetensors  2099339088  2026-12-08 08:09:04.275000  
+p2-00002.safetensors  2067900976  2026-12-08 08:09:01.838000  
+p2-00003.safetensors  2027004472  2026-12-08 08:08:57.849000  
+p2-00004.safetensors  2015441608  2026-12-08 08:08:58.590000  
+p2-00005.safetensors   922780064  2026-12-08 08:08:39.066000
+[17:09:48 + 12.8분] p2: 올림 blkbeansoymilk/ntl-qwen38-27b-t32-p2, 로컬 out/v18/H8/kds/p2 지움 | 디스크 빈 곳 38.6GB
+[17:10:19 + 13.3분] 받음 model-00007-of-00018.safetensors 2.11GB, sha256 = HF LFS (31초)
+[17:11:48 + 14.8분] 받음 model-00008-of-00018.safetensors 3.98GB, sha256 = HF LFS (63초)
+[17:13:13 + 16.2분] 받음 model-00009-of-00018.safetensors 2.11GB, sha256 = HF LFS (34초)
+[17:14:45 + 17.8분] 받음 model-00016-of-00018.safetensors 3.98GB, sha256 = HF LFS (70초)
+[17:16:39 + 19.7분] p3: 파일 5개, 키 160/160, 파라미터 4,566,229,472 (9.132GB), 다시 읽어 텐서 md5 대조 모두 같음
+[17:16:41 + 19.7분] models get blkbeansoymilk/ntl-qwen38-27b-t32: "403 client error: forbidden for url: https://api.kaggle.com/v1/models.modelapiservice/getmodel\n\nyou don't have access to"
+[17:16:42 + 19.7분] model create: Your model was created. Id=800778. Url=https://www.kaggle.com/models/blkbeansoymilk/ntl-qwen38-27b-t32
+[17:20:52 + 23.9분] p3: instances create 4.2분: %|█████████▉| 1.94G/1.96G [00:50<00:00, 38.7MB/s]
+ 99%|█████████▉| 1.94G/1.96G [00:50<00:00, 40.7MB/s]
+100%|█████████▉| 1.95G/1.96G [00:50<00:00, 44.8MB/s]
+100%|█████████▉| 1.95G/1.96G [00:50<00:00, 40.3MB/s]
+100%|██████████| 1.96G/1.96G [00:51<00:00, 40.5MB/s]
+
+  0%|          | 0.00/687 [00:00<?, ?B/s]
+100%|██████████| 687/687 [00:00<00:00, 6.68kB/s]
+100%|██████████| 687/687 [00:00<00:00, 835B/s]
+== H8 KDS FAIL ==
+Command exited with non-zero status 1
+	Command being timed: "bash -c set -o pipefail; out/venv_torch/venv/bin/python -I analysis_v18/H8_27b/kds/build_kds.py"
+	User time (seconds): 148.50
+	System time (seconds): 96.09
+	Percent of CPU this job got: 17%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:55.54
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5566016
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 990
+	Minor (reclaiming a frame) page faults: 9305446
+	Voluntary context switches: 274162
+	Involuntary context switches: 9090
+	Swaps: 0
+	File system inputs: 69957928
+	File system outputs: 76005784
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

@@ -1,0 +1,15 @@
+{
+ "title": "v14 H32 Kaggle 입력 데이터셋 ntl-v14h32-in 업로드 (Stage 1b 0.87GB + 증강 parquet + fold)",
+ "requester_name": "v14 실험 H32",
+ "requester_dispatch": "ctx_5179f8bfef82",
+ "kind": "cpu",
+ "job_id": "v14_h32_kds",
+ "cmd": "bash analysis_v14/H32_sent_aug/run_h32_p0.sh kds",
+ "log": "analysis_v14/H32_sent_aug/logs/kds.log",
+ "est_mem_gb": 1.5,
+ "est_cores": 1,
+ "timeout_h": 2,
+ "outputs": ["out/v14/H32/kaggle_in/h32_folds.npz"],
+ "done_marker": "### H32 kds 끝",
+ "fail_marker": "### H32 실패"
+}
