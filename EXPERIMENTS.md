@@ -7212,3 +7212,17 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v17/H1_14b_ep2/design.md), 결과 [result.md](analysis_v17/H1_14b_ep2/result.md), 코드 `make_v17h1_run.py`·`train_v17h1_run.py`·`colab/`·`kernel/`(make_k·select_k·smoke_k·check_real_k·run_pair_k), 로그 `analysis_v17/H1_14b_ep2/logs/`·`kernel/logs/`.
 - 삭제함: stage1_ckpt.pt 172M, kernel_smoke_standin 128M, v17ds 287M(하드 링크), .tmp 48K, work 700K; Kaggle 탐침 커널 5개·QUEUED 커널 2개.
+
+## 실험 19-H1. v19 커널의 V17H1 test 평균 fold 0·1·2 → fold 0~4 (학습 없음) — 제출 준비 끝, LB는 S1 (Kaggle T4 × 2 커밋 실행 0.67h)
+
+- 가설: V17H1(14B 둘째 epoch) test 로짓을 fold 5개로 평균하면 분산이 줄어 LB +0.001~+0.005(추정). 바꾼 것은 커널 설정 `r22_h17_folds` 3 → 5 한 줄(design 12c0814에 diff).
+- 시간: k3 채점 실측 1.68~2.27h(17:06 제출, 18:47 PENDING, 19:22 LB) + fold 2개 → 5 fold 숨은 test 약 2.45~3.43h < 8.0h → R22(넘칠 때만 fold 3) 안 씀.
+- 커널 `ntl-v19-h1-s2` v1: fp16 일치 0.9944, fold [0~4] 끝냄, fold 3·4 md5 = 올린 값, 커널 OOF SK 0.690186 = 기대(fold 수로 안 바뀜), fold 0~2 test 로짓 k3과 같음(차이 0.0). OOF Δ = 0이라 판정은 LB 띠(> 0.659 v20 출발점, ≥ 0.670 확실, ≤ 0.648 멈춤).
+- 첫 슬러그 `ntl-v19-h1-s`와 탐침이 6시간 QUEUED → 둘 다 지운 뒤 새 탐침 1분, 새 슬러그 바로 RUNNING(QUEUED 둘이 GPU 2자리를 막은 것으로 봄, 추정).
+
+### 배운 것
+
+- Kaggle에서 QUEUED 커널도 동시 GPU 2자리를 차지합니다. QUEUED 본 커널 옆에 탐침을 더 띄우면 둘이 자리를 다 잡아 원인 가르기가 안 됩니다. 먼저 지우고 탐침 하나만 띄워야 합니다.
+
+파일: 설계 [design.md](analysis_v19/H1_v17h1_5fold/design.md), 결과 [result.md](analysis_v19/H1_v17h1_5fold/result.md), 커널 `analysis_v19/H1_v17h1_5fold/kernel/kernel_s/`, 출력 `out/v19/H1/kernel_out/`.
+- 삭제함: Kaggle QUEUED 커널 1개·탐침 2개, 로컬 __pycache__.
