@@ -128,7 +128,7 @@ for p in sorted(parts):
 
 # 백엔드별 추정 첫 읽기(26.90GB 전체를 그 백엔드에 두었을 때)
 TOTAL = 26.896e9
-for be, ps in (("dataset", [p for p in parts if p in ("p1", "p2")]), ("model", [p for p in parts if p == "p3"])):
+for be, ps in (("dataset", [p for p in parts if p in ("p1", "p2", "p3")]), ("model", [p for p in parts if p == "p3"])):
     if not ps:
         continue
     best = {}
