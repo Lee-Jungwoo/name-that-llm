@@ -10,7 +10,9 @@ ALARM이 하나라도 있으면 종료 코드 1입니다.
   expq     큐 데몬이 살아 있는지, 대기 중인 작업의 가장 긴 대기 시간, 마지막 알림 실패
   s4       requests.md에 적힌 Colab 요청이 queue.md에 올랐는지 (12-03 04:43 S4 입력창 막힘),
            running 줄의 로그가 멈췄는지, chain 로그가 CHAIN DONE/STOP인데 15분 넘게 running인지,
-           queued만 있고 running이 없는지
+           queued만 있고 running이 없는지,
+           queue.md running 줄 수와 Colab ntl- 세션 수가 --s4-mismatch-min분 넘게 다른지
+           (12-08 16:29~18:4x ntl- 세션 0개로 2h18m 빔; `colab sessions` 조회만, 팀원 세션 [?]·pgv4-*는 안 셈)
   mail     S1이 자기 dispatch로 보낸 status (오케스트레이터가 못 받음, H13 위임 사고),
            답 없이 닫힌 ask, 오케스트레이터 메일함의 안 읽은 메일
   wsl      사용자 PC GPU가 비어 있는지 (--wsl을 줄 때만 ssh로 확인)
@@ -32,6 +34,10 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ORCH = os.path.join(ROOT, "out", "orchestration")
 ORCA = os.path.expanduser("~/.orca/cli/bin/orca")
+COLAB = os.path.expanduser("~/.local/bin/colab")
+MISMATCH_STATE = os.path.join(ORCH, ".ops_s4_mismatch.json")
+# `colab sessions` 한 줄: "[이름] endpoint | Hardware: X | Shape: Y | Variant: Z" (이름 없는 세션은 [?])
+SESSION_LINE_RE = re.compile(r"^\s*\[([^\]]*)\]\s+\S+.*\|\s*Hardware:", re.M)
 OUT = []
 
 
@@ -153,6 +159,71 @@ def check_extw_wsl(a, hours=48):
         say("OK", "extw", "최근 48시간 Colab 요청서·WSL 위임에 '외부 가중치:' 줄 있음 (요청서 쪽 WARN이 없으면)")
 
 
+def count_ntl_sessions(text):
+    """`colab sessions` 출력에서 이름이 ntl-로 시작하는 세션 수. 해석 못 하면 None.
+    [?](이름 없는 세션)·pgv4-* 등 팀원 세션은 세지 않음."""
+    names = SESSION_LINE_RE.findall(text)
+    if not names and "No active sessions" not in text:
+        return None
+    return sum(1 for n in names if n.strip().startswith("ntl-"))
+
+
+def colab_ntl_sessions(timeout=60):
+    """`colab sessions`로 ntl- 세션 수를 셈 (조회만; stop·exec는 쓰지 않음). 실패하면 (None, 이유)."""
+    env = dict(os.environ, PYTHONSAFEPATH="1")
+    try:
+        p = subprocess.run([COLAB, "sessions"], capture_output=True, text=True, timeout=timeout, env=env)
+    except subprocess.TimeoutExpired:
+        return None, f"{timeout}초 넘김"
+    except OSError as e:
+        return None, f"{type(e).__name__}: {e}"
+    text = (p.stdout or "") + "\n" + (p.stderr or "")
+    if p.returncode != 0:
+        return None, f"종료 코드 {p.returncode}: {text.strip()[-120:]}"
+    n = count_ntl_sessions(text)
+    if n is None:
+        return None, f"출력 해석 못 함: {text.strip()[-120:]}"
+    return n, ""
+
+
+def check_s4_sessions(a, run, now):
+    """queue.md running 줄 수 ≠ Colab ntl- 세션 수가 s4_mismatch_min분 넘게 이어지면 ALARM.
+    지속 시간은 MISMATCH_STATE에 기억(처음 어긋난 시각·두 수), 같아지면 지움.
+    running 상태에 'A100 대기'가 있고 세션 0개이면 WARN으로 낮춤(CHAIN STOP 예외와 같은 방식, S7 11회).
+    돌려주는 값: 세션 수(못 세면 None)."""
+    n_ses, why = colab_ntl_sessions()
+    if n_ses is None:
+        say("WARN", "s4", f"colab sessions 조회 실패({why}) → running·세션 수 비교 건너뜀")
+        return None
+    n_run = len(run)
+    if n_run == n_ses:
+        if os.path.exists(MISMATCH_STATE):
+            os.remove(MISMATCH_STATE)
+        return n_ses
+    st = {}
+    try:
+        st = json.load(open(MISMATCH_STATE, encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    first = st.get("first_ts") or now
+    st = {"first_ts": first, "first": dt.datetime.fromtimestamp(first).strftime("%Y-%m-%d %H:%M:%S"),
+          "running": n_run, "ntl_sessions": n_ses,
+          "checked": dt.datetime.fromtimestamp(now).strftime("%Y-%m-%d %H:%M:%S")}
+    with open(MISMATCH_STATE, "w", encoding="utf-8") as f:
+        json.dump(st, f, ensure_ascii=False)
+    dur = (now - first) / 60
+    a100 = n_ses == 0 and any("A100 대기" in r[4] for _, _, r in run)
+    if a100:
+        say("WARN", "s4", f"A100 재시도 중, Colab 빔 {dur:.0f}분 (running {n_run}개, ntl- 세션 0개)")
+    elif dur > a.s4_mismatch_min:
+        say("ALARM", "s4", f"queue.md running {n_run}개 ≠ Colab ntl- 세션 {n_ses}개, {dur:.0f}분째 "
+            f"(처음 {st['first'][11:16]}) → S4·Colab 세션 확인")
+    else:
+        say("WARN", "s4", f"queue.md running {n_run}개 ≠ Colab ntl- 세션 {n_ses}개, {dur:.0f}분째 "
+            f"({a.s4_mismatch_min:.0f}분 넘으면 경보)")
+    return n_ses
+
+
 def check_s4(a):
     req, que = rows(os.path.join(ORCH, "requests.md")), rows(os.path.join(ORCH, "queue.md"))
     now = time.time()
@@ -241,8 +312,10 @@ def check_s4(a):
             if not any(q2d == qd and q2t > qt and q2[4].startswith(("running", "done", "queued"))
                        for q2t, q2d, q2 in qrows):
                 say("WARN", "s4", f"failed {r[1][:40]}: {r[4][:60]} → 재시도 요청 확인")
+    n_ses = check_s4_sessions(a, run, now)
     if not miss:
-        say("OK", "s4", f"요청 누락 없음, running {len(run)}개, queued {len(queued)}개")
+        ses = "" if n_ses is None else f", Colab ntl- 세션 {n_ses}개"
+        say("OK", "s4", f"요청 누락 없음, running {len(run)}개, queued {len(queued)}개{ses}")
 
 
 def check_mail(a):
@@ -312,6 +385,8 @@ def main():
     ap.add_argument("--s4-min", type=float, default=20, help="요청 뒤 이 분 수가 지나도 queue.md에 없으면 경보")
     ap.add_argument("--s4-stale-min", type=float, default=45)
     ap.add_argument("--s4-done-min", type=float, default=15, help="chain 로그 CHAIN DONE 뒤 이 분 수가 지나도 running이면 경보")
+    ap.add_argument("--s4-mismatch-min", type=float, default=20,
+                    help="queue.md running 수와 Colab ntl- 세션 수가 이 분 수 넘게 다르면 경보")
     ap.add_argument("--mail-hours", type=float, default=6)
     ap.add_argument("--unread-min", type=float, default=15)
     ap.add_argument("--mail-limit", type=int, default=400)
