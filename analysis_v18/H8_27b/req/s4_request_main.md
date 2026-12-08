@@ -1,9 +1,9 @@
-**보내지 않음 — 커밋만(design.md 10장). S1이 R27(12-10 B0 Δ)·R20(기대 LB ÷ GPU 시간) 줄 순서를 보고 S4에 보냅니다. 보낼 때 S1이 이 줄을 지우고 보낸 시각을 적습니다.**
+**보냄 12-08 (T1 task_b02cb20cb227, dispatch ctx_52aa363212d6). 시작 조건 충족: R27 고침(반성 11회 4.1, 27B는 B0로 막지 않음) + R30 읽기 탐침 통과(비공개 데이터셋 첫 읽기 26.90GB 환산 2.4분, design 11장).**
 
-요청자: 실험 v18-H8 (dispatch:ctx_19d3ce388928, 상위 S1 ctx_e33261833b1a)
+요청자: 실험 v18-H8 실행 (dispatch:ctx_52aa363212d6, term_f1767389, 상위 S1 ctx_e33261833b1a; 앞 설계 T1 ctx_19d3ce388928)
 종류: colab
 외부 가중치: Qwen/Qwen3.8-27B 공식 원본(개발사 post-trained 범용 모델, Base 판 없음 — S1 msg_58b21b4b9578 승인), revision 37561816e66b5b9153b1b64c10968c18c1e6f4a0, Apache-2.0. 조각 1~9번과 16번(norm)만 받고 HF LFS sha256 대조. 처음부터 우리 데이터로 LoRA·머리 학습. 남이 학습한 가중치·어댑터·Kaggle 사본 없음.
-순서: S1이 정함(Colab 동시 1세션). 앞 일을 멈추지 않음.
+순서: **다음 A100 VM**(반성 11회 3.3(나): v18-H1 Nemo는 VM 5 뒤 멈춤, 다음 A100은 v18-H8). A100이 안 잡히는 동안 L4는 이 일에 쓰지 않음. Colab 동시 1세션(ntl- 하나). 팀원 세션(이름 없는 [?]·pgv4-*)은 절대 건드리지 않음.
 실행물: analysis_v18/H8_27b/train_h8x_run.py (md5 188aa2364785d499ceea0036dac3172f, make_h8x_run.py가 H11 2판 b50e700c…에서 만듦). 도구 analysis_v18/H8_27b/colab/ (get_gpu.sh, bootstrap.sh main, fetcher.sh, pinger.sh, vm_get_base.py, ../prep_text_ckpt.py), 절차 analysis_v18/H8_27b/colab/README.md
 GPU: **모든 VM A100만**(`GPUS="A100 A100"`). L4·T4 안 씀(design 4.1: 앞 32층 bf16 가중치 25.05GiB, P4도 26.0GiB > L4 한도 19.8GiB, R21 예외). 둘 다 거절이면 10~15분 뒤 다시(R7·R15), 세 번 연속 거절이면 요청자에게.
 STOP_H: 3.7 (VM마다). VM 이어 하기(`== H8 VM STOP ==`이면 README 5대로 새 A100 VM에서 같은 명령).

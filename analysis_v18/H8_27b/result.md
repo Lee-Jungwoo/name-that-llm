@@ -45,3 +45,32 @@
 - 끝나면 design 7장 V1~V4로 판정 입력.
 
 삭제함: out/v18/H8/smoke/ (259M, smoke 산출: 작은 모델·작업 폴더·실행 로그). 남김: out/v18/H8/tok/(공식 토크나이저 파일 23MB, smoke 재실행용)
+
+## 5. R30 Kaggle 읽기 탐침 (12-08, T1 task_b02cb20cb227) — 통과
+
+- 설계: design 11장 **b274c5c**(결과 전). GPU 0분. 로그: `logs/build_kds*.log`, `logs/upload_p3*.log`, 커널 출력 `out/v18/H8/probe_read_out/`(ntl-v18h8-probe-read v1, expq q20261208-182008-6fee).
+- (a) 공식 Kaggle Models: qwen-lm 아래 Qwen3.8 없음(12-08 재조회). 개인 사본(dangkhoa2016 등)은 12-10 전 쓰지 않음.
+- (b) 우리 비공개 몸통(공식 텐서 바이트 그대로, 원본 조각 sha256 = HF LFS, 텐서마다 쓴 뒤 다시 읽어 md5 같음):
+
+| 조각 | 키 | 크기 | 올린 곳 | 올리기 |
+|---|---|---|---|---|
+| p1 | 107 (embed + 층 0~7, config·토크나이저) | 8.631GB | 데이터셋 blkbeansoymilk/ntl-qwen38-27b-t32-p1 | 13.5분(받기·뽑기 포함), ready |
+| p2 | 159 (층 8~19) | 9.132GB | 데이터셋 blkbeansoymilk/ntl-qwen38-27b-t32-p2 | 12.8분, ready, 9파일 |
+| p3 | 160 (층 20~31 + norm) | 9.132GB | Model blkbeansoymilk/ntl-qwen38-27b-t32/transformers/p3 v1 (READY 17:49, 9파일) → expq 허용 목록 밖이라 데이터셋 ntl-qwen38-27b-t32-p3로 다시 올림(S1 답) | — |
+
+- 탐침 1차(CPU 커널, p1·p2 데이터셋 17.76GB, 커널 전체 252초). 입력은 gcsfuse(`/kaggle/input/datasets/<owner>/<slug>`), 컨테이너 시작 → 스크립트 1초.
+
+| 파일 | 길 | MB/s (첫 읽기) | 첫 바이트 |
+|---|---|---|---|
+| p1-00001 2.121GB | safetensors mmap(get_tensor 전부) | 188.8 | 0.85초 |
+| p1-00002 2.099GB | 64MB 순차 | 100.5 | 2.27초 |
+| p1-00003 4.410GB | 4줄기 병렬(파일 하나) | 44.4 | — |
+| p2-00001 2.099GB | safetensors mmap | 191.9 | 1.04초 |
+| p2-00002 2.068GB | 64MB 순차 | 111.4 | 1.94초 |
+| p2-00003~5 4.965GB | 4줄기 병렬 | 합 106.5 (벽시계 46.6초) | — |
+| 같은 커널 두 번째 읽기 | 순차 | 110.8 / 111.2 (캐시 효과 없음) | — |
+
+- **추정 첫 읽기 26.90GB: mmap 190.3MB/s → 2.4분, 순차 105.6MB/s → 4.2분, 병렬 64.2MB/s → 7.0분. 기준 ≤ 30분 통과**(design 11.4). 커널 경로 = 비공개 데이터셋 세 개(p1·p2·p3), `index_p*.json`을 합쳐 한 폴더(심볼릭 링크)로 from_pretrained.
+- 앞 기록(Mistral 14.5GB 73.6분, Llama 16GB 4.82h)과 크게 다른 까닭은 모릅니다. 그 둘은 GPU 커널 안에서 잰 값이었습니다(추정: 머신·마운트 차이). T4 추론 커널에서 첫 읽기를 다시 기록합니다.
+- 고친 것(결과 전): `colab/vm_get_base.py`에 norm.weight가 든 16번 조각 추가(b274c5c). 없었으면 VM T0에서 prep 실패.
+- 운영 기록: Kaggle CLI OAuth access token 12시간 만료 + kagglesdk 2.2.5가 만료 30분 뒤에야 갱신 → 16:52~ p2 올리기 실패, SDK refresh로 갱신(새 만료 12-09 04:54 KST). Model 인스턴스는 `externalBaseModelUrl`을 주면 `modelInstanceType` ExternalVariant여야 함(Unspecified면 종료 코드 0으로 거절), 파일 확인은 `models instances versions files <ref>/1`.
