@@ -12,7 +12,7 @@ while :; do
   [ -f $S/run/STOP_FETCH ] && exit 0
   for f in chain.log gpu.log daemon.log base.log; do dl /content/out/$f $D/vmlogs/$f; done
   dl /content/out/$MODE.log $D/$MODE.log
-  for f in $(timeout 60 $C ls -s $SES $V/run_$MODE 2>/dev/null | awk '{print $1}' | grep -E "^(probe\.json|ntl_lora_v18h9_(stage1_val\.jsonl|stage1_rows\.npz|stage1only_fold0\.npz|oof_fold[0-4]_s42\.npz))$"); do
+  for f in $(timeout 60 $C ls -s $SES $V/run_$MODE 2>/dev/null | awk '{print $1}' | grep -E "^(probe\.json|probe_l4\.json|ntl_lora_v18h9_(stage1_val\.jsonl|stage1_rows\.npz|stage1only_fold0\.npz|oof_fold[0-4]_s42\.npz))$"); do
     dl $V/run_$MODE/$f $D/run_$MODE/$f
   done
   for f in $(timeout 60 $C ls -s $SES $V 2>/dev/null | awk '{print $1}' | grep -E "^(v18h9_gpu_main\.json|h8_fp16_check\.npz|oof\.npz)$"); do

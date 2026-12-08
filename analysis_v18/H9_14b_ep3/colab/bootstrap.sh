@@ -64,7 +64,7 @@ if [ "${RESTORE:-1}" = 1 ]; then
     echo -n "init probe.json (V17H1): "; up $I/probe.json /content/repo/out/v17/H1/run_main/probe.json; echo
   fi
   for f in $fs $W/ntl_lora_${TAG}_fold*_s42.pt; do [ -s $f ] && { echo -n "resume $(basename $f): "; up_big $f $V/$(basename $f) || exit 1; }; done
-  for f in $W/probe.json $W/ntl_lora_${TAG}_stage1_val.jsonl $W/ntl_lora_${TAG}_stage1only_fold0.npz $W/ntl_lora_${TAG}_oof_fold*_s42.npz $D/v18h9_gpu_$MODE.json; do
+  for f in $W/probe.json $W/probe_l4.json $W/ntl_lora_${TAG}_stage1_val.jsonl $W/ntl_lora_${TAG}_stage1only_fold0.npz $W/ntl_lora_${TAG}_oof_fold*_s42.npz $D/v18h9_gpu_$MODE.json; do
     [ -s $f ] || continue
     if [ $f = $D/v18h9_gpu_$MODE.json ]; then dst=/content/repo/out/v18/H9/$(basename $f); else dst=$V/$(basename $f); fi
     echo -n "resume $(basename $f) ($(md5sum < $f | cut -c1-8)): "; up $f $dst; echo
