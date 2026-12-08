@@ -128,3 +128,13 @@ run_smoke.sh는 bootstrap과 같은 사슬(H8 → H8b → H11 → v17-H1 → v18
 - 배치 해시 seed 44 = 467e397f7d40. H11 smoke(42)·v17-H1 smoke(43)와 다릅니다.
 - expq가 'failed'로 적은 것은 E 경우가 일부러 낸 AssertionError의 Traceback 줄 탓입니다(v17-H1 smoke와 같음).
 - 로그 `logs/smoke_cpu.log`. smoke 산출(`out/v18/H9/smoke`)은 지웠습니다.
+
+## 11. 결과 전 덧붙임 (R18): 주 입력 비교 기준 = v19 기준 구성 (12-08 19시대, S1 msg_9bc77068fe4c, v18-H9 GPU 시작 전)
+
+- v19 기준(`out/orchestration/spec_v19.md`) = **v17-H1 커널 구성**: 판독기 **H9 0.3 / V17H1 0.7** 고정 가중, 게이트 입력 mix, clean3 X. OOF SK 0.690186(nested 바꾸기 0.6880), 커널 `ntl-v17-h1-k3-s` v1, ref 59534928, LB 0.659.
+- 6장의 두 번째 경우(기준의 14B 자리가 V17H1)에 해당합니다. **주 입력 = (H9 0.3 / V18H9 0.7 + X) − v19 기준(H9 0.3 / V17H1 0.7 + X).**
+  - 두 구성 모두 `--readers "4B,H3m2,H9,<14B>" --readers-w 0.0/0.0/0.3/0.7 --readers-gate mix --xslot c3`로 계산합니다(기준과 같은 고정 가중, 고르기 없음).
+  - `ntl_eval --save` 뒤 `analysis_v15/R6_8b_seed3/pair2.py`(v17-H1 `kernel/run_pair_k.sh`와 같은 식)를 씁니다.
+- 보조(참고): 6장 V1(단독 대 V17H1)·V2(교체)·V4(nested H9 + V18H9 + X, H9 + V17H1 + V18H9 + X).
+- 판정 기준(채택 Δ ≥ +0.007·아래 끝 > 0, 묶음 0 < Δ < +0.007, 기각 Δ ≤ 0)과 커널 문턱(단독 ≥ 0.6587)은 그대로입니다.
+- 이 장을 쓰는 때 v18-H9는 GPU를 아직 잡지 못했습니다(A100 Bad Gateway). `out/v18/H9`에 학습 산출은 없습니다.
