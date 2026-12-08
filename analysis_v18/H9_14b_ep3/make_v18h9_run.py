@@ -51,6 +51,13 @@ rep('print(f"== H8 시작 (v17-H1:', 'print(f"== H8 시작 (v18-H9 셋째 epoch)
 # ---- 줄 문구: 비교 대상 ----
 rep("vs H11 끝 {CFG['v17_stage1_end_max_loss']}", "vs 앞 epoch 끝 {CFG['v17_stage1_end_max_loss']}")
 rep("> H11 끝 {CFG['v17_stage1_end_max_loss']}", "> 앞 epoch 끝 {CFG['v17_stage1_end_max_loss']}")
+rep('''def predict_logits(model, tok, device, texts, tag="predict"):
+    model.eval()
+''', '''def predict_logits(model, tok, device, texts, tag="predict"):
+    model.eval()
+    if device.type == "cuda":  # v18-H9 12.6: 학습 중 곡선 점 추론 전에 캐시를 비움(L4 OOM)
+        torch.cuda.empty_cache()
+''')
 # ==== L4 판 (design.md 12장, S1 msg_2744da7c5b63·S8 반성 12회 4.1) ====
 # (1) 순서 배치: 데이터 순서·스텝 수를 GPU와 무관하게 고정. 배치 순서는 늘 8행 묶음(make_batches(8), A100 판과 같은 해시)으로 만들고,
 #     마이크로 배치 크기(A100 8, L4 4)로 나눠 누적. 손실은 행 수 비로 맞춰 갱신 하나 = 8행 평균(A100과 같음). 학습 손실 EMA도 8행 묶음마다.
@@ -58,7 +65,7 @@ rep("> H11 끝 {CFG['v17_stage1_end_max_loss']}", "> 앞 epoch 끝 {CFG['v17_sta
 # (3) L4 VM이면 L4 탐침(P2 = 4 x 2, 최대 21GiB 이하, probe_l4.json, 첫 L4 VM에서 한 번) → Stage 1 예산 = max(8.0, L4 예상 Stage 1 x 1.2).
 #     A100 VM은 그대로 V17H1 probe.json(P3 8 x 1). L4 첫 VM에서도 A100이 이어 받을 probe.json을 복사해 둠.
 rep('    h8_rows_md5=', '''    v18_order_bs=8,              # v18-H9 L4 판: 순서 배치(실효 배치) 8행. 배치 순서·스텝 수를 GPU와 무관하게 고정(A100 8 x 1, L4 4 x 2). None이면 원래대로
-    v18_l4={"cands": ["P2"], "max_gib": 21.0, "budget_mult": 1.2, "probe_file": "probe_l4.json"},  # v18-H9: L4 VM이면 이 탐침(P2 = 4 x 2 checkpointing, 최대 21GiB 이하). None이면 안 씀
+    v18_l4={"cands": ["P2"], "max_gib": 21.0, "budget_mult": 1.2, "probe_file": "probe_l4.json", "predict_bs": 4},  # v18-H9: L4 VM이면 이 탐침(P2 = 4 x 2 checkpointing, 최대 21GiB 이하), 추론 배치 4(design 12.6: 16이면 학습 중 곡선 점 추론 OOM). None이면 안 씀
     v18_force_gpu=None,          # v18-H9: CPU smoke 전용 GPU 이름(예 "L4"). 본 실행 None = torch가 알려 주는 이름
     h8_rows_md5=''')
 rep('''    accum = CFG["grad_accum"]
@@ -150,6 +157,9 @@ def v18_apply_gpu_probe(model, tok, device, texts, labels, weights):
             return False
     if not apply_probe(p, model):
         return False
+    if c.get("predict_bs") and CFG["predict_batch_size"] != c["predict_bs"]:  # v18-H9 12.6: L4는 추론 배치를 줄임(곡선 점·OOF·fp16 점검 모두)
+        print(f"v18-H9 L4: 추론 배치 {CFG['predict_batch_size']} -> {c['predict_bs']} (design 12.6)", flush=True)
+        CFG["predict_batch_size"] = c["predict_bs"]
     d = json.load(open(p))
     new_b = round(d["est_stage1_h"] * c["budget_mult"], 2)
     old_b = CFG["stage1_budget_h"]

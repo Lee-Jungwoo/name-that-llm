@@ -159,7 +159,7 @@ CFG = dict(
     v17_div_min_j=4,             # v17-H1(R17): '두 점 연속 오름' 발산 규칙은 점 4(50%)부터. NaN·inf는 모든 점
     v17_stage1_end_max_loss=1.0191,  # v18-H9 실패 기준: V17H1 끝 1.0191 (design.md 5장). v17-H1 실패 기준: Stage 1 끝 fold 0 검증 손실이 이보다 크면 Stage 2 안 함 (None이면 안 봄)
     v18_order_bs=8,              # v18-H9 L4 판: 순서 배치(실효 배치) 8행. 배치 순서·스텝 수를 GPU와 무관하게 고정(A100 8 x 1, L4 4 x 2). None이면 원래대로
-    v18_l4={"cands": ["P2"], "max_gib": 21.0, "budget_mult": 1.2, "probe_file": "probe_l4.json"},  # v18-H9: L4 VM이면 이 탐침(P2 = 4 x 2 checkpointing, 최대 21GiB 이하). None이면 안 씀
+    v18_l4={"cands": ["P2"], "max_gib": 21.0, "budget_mult": 1.2, "probe_file": "probe_l4.json", "predict_bs": 4},  # v18-H9: L4 VM이면 이 탐침(P2 = 4 x 2 checkpointing, 최대 21GiB 이하), 추론 배치 4(design 12.6: 16이면 학습 중 곡선 점 추론 OOM). None이면 안 씀
     v18_force_gpu=None,          # v18-H9: CPU smoke 전용 GPU 이름(예 "L4"). 본 실행 None = torch가 알려 주는 이름
     h8_rows_md5='58d29eeda2a767fca6fe003c90a3df50',  # H8: T3 Stage 1 행 md5 = H3m
     h8_probe_mem_frac=0.90,      # H8: 탐침 한도 = GPU 전체 메모리 x 이 값
@@ -843,6 +843,8 @@ BAD_LOGITS = {}  # T8: 예측마다 NaN/inf 행 수 (0으로 바꾸기 전)
 @torch.no_grad()
 def predict_logits(model, tok, device, texts, tag="predict"):
     model.eval()
+    if device.type == "cuda":  # v18-H9 12.6: 학습 중 곡선 점 추론 전에 캐시를 비움(L4 OOM)
+        torch.cuda.empty_cache()
     ids_list, starts = tokenize_all(tok, texts)
     lengths = np.array([len(s) for s in ids_list])
     out = np.zeros((len(texts), K), dtype=np.float32)
@@ -1297,6 +1299,9 @@ def v18_apply_gpu_probe(model, tok, device, texts, labels, weights):
             return False
     if not apply_probe(p, model):
         return False
+    if c.get("predict_bs") and CFG["predict_batch_size"] != c["predict_bs"]:  # v18-H9 12.6: L4는 추론 배치를 줄임(곡선 점·OOF·fp16 점검 모두)
+        print(f"v18-H9 L4: 추론 배치 {CFG['predict_batch_size']} -> {c['predict_bs']} (design 12.6)", flush=True)
+        CFG["predict_batch_size"] = c["predict_bs"]
     d = json.load(open(p))
     new_b = round(d["est_stage1_h"] * c["budget_mult"], 2)
     old_b = CFG["stage1_budget_h"]

@@ -54,7 +54,7 @@ for k, v in (('v17_init_path="out/v17/H1/run_main/ntl_lora_v17h1_stage1.pt"', No
              ('v17_probe_md5="a6b4f076b4d1a776f3c314eb58e21993"', None), ('v17_stage1_batch_seed=44,', None), ('v17_stage1_end_max_loss=1.0191,', None),
              ('stage1_lr=5e-5,', None), ('h8b_stage1_warmup_frac=0.05,', None), ('stage1_budget_h=8.0,', None), ('lora_file_tag="v18h9",', None),
              ('str(ROOT / "out/v18/H9/run_main")', None), ('OUT_DIR / "v18h9_gpu_main.json"', None), ('v18_order_bs=8,', None),
-             ('v18_l4={"cands": ["P2"], "max_gib": 21.0, "budget_mult": 1.2, "probe_file": "probe_l4.json"},', None), ('v18_force_gpu=None,', None)):
+             ('v18_l4={"cands": ["P2"], "max_gib": 21.0, "budget_mult": 1.2, "probe_file": "probe_l4.json", "predict_bs": 4},', None), ('torch.cuda.empty_cache()\n    ids_list, starts = tokenize_all(tok, texts)', None), ('v18_force_gpu=None,', None)):
     check(f"S 실행 사본 기본 설정 {k}", _src.count(k) == 1)
 TOK_MD5 = {"tokenizer.json": "3f99a313c3754208a7f3acfccadc53cd", "tokenizer_config.json": "5a655ca7878bcd7dd398020de8f7df9b"}  # H6 PC 설계 2.1절
 for f, m in TOK_MD5.items():
@@ -177,6 +177,8 @@ check("L1 L4 탐침: 후보 ['P2'] 21.0GiB, [probe] P2 줄만", "v18-H9 L4 탐�
 check("L1 probe_l4.json·probe.json(V17H1 자리 복사, md5) 둘 다 있음", (wl / "probe_l4.json").exists() and (wl / "probe.json").exists() and md5(wl / "probe.json") == M_PROBE)
 check("L1 'v18-H9 L4: P2 4 x 2' 줄·Stage 1 예산 줄", re.search(r"^v18-H9 L4: P2 4 x 2 \| .*Stage 1 예산 10\.0 -> 10\.0h \(x 1\.2\)", L1, re.M) is not None,
       re.findall(r"^v18-H9 L4: .{0,200}", L1, re.M)[:1])
+check("L1 L4 추론 배치 16 -> 4 줄(design 12.6), 시작 점검 전", "v18-H9 L4: 추론 배치 16 -> 4 (design 12.6)" in L1
+      and 0 <= L1.find("v18-H9 L4: 추론 배치 16 -> 4") < L1.find("v17-H1 시작 가중치"))
 check("L1 시작 가중치 읽음 -> True", re.search(rf"^v17-H1 시작 가중치 .*md5 {M_INIT}.*-> True", L1, re.M) is not None)
 HP = r"H6c 배치 순서 해시: seed (\d+) epoch 0, 마이크로 배치 (\d+) x 누적 (\d+), .* -> (\w+)"
 hl1 = re.findall(HP, L1)
@@ -195,6 +197,7 @@ hl2 = re.findall(HP, L2)
 check("L2 배치 순서 해시 = B1 해시, 종료 코드 1, 체크포인트 4/8", len(hl2) == 1 and hl2[0] == ("44", "8", "1", H_B) and rc == 1
       and re.search(r"^\[stage1\] 체크포인트 저장: 4/8", L2, re.M) is not None, (hl2, rc))
 rc, L3, _, _ = run("L3_l4_resume_done", dict(LC, v18_force_gpu="L4"), wd=wl, od=ol)
+check("L3 L4 추론 배치 16 -> 4 줄(이어 하는 L4 VM도)", "v18-H9 L4: 추론 배치 16 -> 4 (design 12.6)" in L3)
 check("L3 저장된 probe_l4.json 씀(탐침 다시 안 함)", "v18-H9 L4: 저장된 probe_l4.json를 씀" in L3 and re.search(r"^\[probe\] P\d", L3, re.M) is None)
 check("L3 체크포인트 4/8에서 이어 함, 순서 배치 4 -> 마이크로 배치 8 (4 x 2)", re.search(r"^\[stage1\] 체크포인트에서 이어 하기: 4/8", L3, re.M) is not None
       and "v18-H9 순서 배치 8: 체크포인트 순서 배치 4 -> 마이크로 배치 8부터 (마이크로 4 x 누적 2)" in L3)
