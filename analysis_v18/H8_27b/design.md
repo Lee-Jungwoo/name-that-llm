@@ -161,3 +161,40 @@ H11 실측(v16-H7 커널): 0.3219초/행·fold, 최대 할당 12.51 / 10.92GiB(�
 
 - GPU: **A100만, 합 16h 상한**(코드 14.0h), VM 4~5개(STOP_H 3.7, 체크포인트 이어 하기). T1 범위(3h)를 넘으므로 S1이 승인·순서(R20·R27)를 정합니다. 요청서는 `req/s4_request_main.md`에 커밋만 합니다.
 - CPU: smoke 약 30~40분(1코어, 약 1.5GB), 평가 약 1시간(expq).
+
+## 11. R30 Kaggle 읽기 탐침 (12-08 덧붙임, 결과 전) — T1 task_b02cb20cb227, dispatch ctx_52aa363212d6
+
+근거: S8 반성 11회 `reflection_20261208-1620.md` 3.3·4.1(R27 고침, R30). 시작 조건 = A100 확보 + R30 통과. 이 절은 탐침 결과보다 먼저 커밋합니다.
+
+### 11.1 경로 (a) 공식 Kaggle Models — 없음
+
+- 12-08 조회(`kaggle models list --owner qwen-lm`, `--search qwen3.8`): qwen-lm 아래 Qwen3.8 없음(qwen-3, qwen-3-5, qwen2.5 …). 검색에는 개인 사본만 있음(dangkhoa2016/qwen-qwen3-8-27b "Unofficial mirror", mikedan7 FP8, foysalemonshanto FP8 repacked, ugvfpdcuwfnh "Uncensored"). **12-10 전에는 쓰지 않습니다**(남의 계정 model_sources). 12-10 뒤 후보로만 적습니다(sha256 대조 조건).
+
+### 11.2 경로 (b) 우리 비공개 몸통 — 세 조각
+
+- 앞 32층 텍스트 몸통(키 `model.language_model.` 뗌, 텐서 바이트 그대로, md5 대조) **26.90GB**를 서버 디스크(빈 곳 40GB)를 넘지 않게 세 조각으로 나눠 올립니다(`kds/build_kds.py`, expq cpu). 원본 조각은 하나씩 받아 sha256(HF LFS) 대조 → 뽑기 → 바로 지움.
+
+| 조각 | 내용 | 원본 조각 | 크기 | 올릴 곳 (모두 우리 계정, 비공개) |
+|---|---|---|---|---|
+| p1 | embed_tokens + 층 0~7, config·토크나이저 | 1·2·3 | 약 8.6GB | 데이터셋 `blkbeansoymilk/ntl-qwen38-27b-t32-p1` |
+| p2 | 층 8~19 | 4·5·6 | 약 9.1GB | 데이터셋 `blkbeansoymilk/ntl-qwen38-27b-t32-p2` |
+| p3 | 층 20~31 + norm | 6·7·8·9·**16** | 약 9.2GB | **Kaggle Model** `blkbeansoymilk/ntl-qwen38-27b-t32` / transformers / p3 |
+
+- p3을 Model로 올리는 까닭: 공식 Models는 14B 첫 읽기 34초, 비공개 데이터셋은 14.5GB 73.6분·16GB 4.82h였습니다. 같은 커널에서 "우리 비공개 데이터셋 vs 우리 비공개 Model"을 같은 크기로 나란히 잽니다(올리기 추가 비용 0).
+- **고침(결과 전에 찾음)**: `norm.weight`는 원본 **16번 조각**(3.98GB)에 있습니다. 3장·`colab/vm_get_base.py`의 "조각 1~9번만"으로는 `prep_text_ckpt.py`가 16번 조각을 못 찾아 VM에서 T0 실패합니다(smoke는 조각 하나짜리 작은 모델이라 못 잡음). → `vm_get_base.py`에 16번 조각(sha256 73cb9a10…)을 더해 **조각 10개(31.8GB)** 를 받게 고칩니다.
+
+### 11.3 탐침 커널 (CPU, GPU 끔, 인터넷 끔) `kds/probe_read/`
+
+- 조각(p1·p2·p3)마다 safetensors 파일(약 2GB씩) 중: 첫 파일 = safetensors `safe_open` + `get_tensor` 전부(= from_pretrained mmap 길), 둘째 파일 = 64MB 블록 순차 읽기 → /dev/null(한 줄기), 나머지 = 4줄기 병렬 순차 읽기. 파일마다 바이트·초·MB/s, 조각마다 첫 바이트까지 시간, `mount`·`df`(입력 붙는 방식), 컨테이너 시작 → 스크립트 시작 시간을 로그에.
+- 파일 하나 20분, 전체 3h에서 끊고 그때까지 읽은 바이트로 속도를 셉니다.
+- **추정 첫 읽기(26.90GB)** = 26.90GB ÷ (가장 빠른 길의 MB/s), 백엔드별(데이터셋 p1·p2 / Model p3)로 따로.
+
+### 11.4 통과 기준 (결과 전 고정)
+
+| 결과 | 할 일 |
+|---|---|
+| 어느 한 백엔드에서 가장 빠른 길로 추정 첫 읽기 **≤ 30분** | **통과.** 그 백엔드·길을 커널 경로로 design에 적음(Model이 빠르면 p1·p2도 Model로 다시 올림). S4에 요청서 |
+| 둘 다 > 30분 | 축소판: 앞 32층 **nf4 미리 양자화**(약 8.6GB + 임베딩)와 그것도 넘으면 bf16 앞 N층으로 다시 잼. GPU 학습은 시작하지 않음 |
+| 축소판도 > 30분이고 bf16 32층이 > 1.5h | 반성 3.3 실패 기준: 27B는 GPU를 쓰지 않음 → S1에 "14B 셋째 epoch" 결정 요청 |
+
+- 첫 읽기 시간은 커널 9h 셈에 그대로 넣습니다(4.3 표 위에 더함).

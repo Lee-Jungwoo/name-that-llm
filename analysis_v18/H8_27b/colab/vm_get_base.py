@@ -1,5 +1,5 @@
 # VM 안에서 vm_chain.py가 부릅니다 (실험 v18-H8 design.md 3장): 공식 Qwen/Qwen3.8-27B(post-trained, Base 판 없음)를 revision 고정으로
-# 언어 몸통 앞 32층·임베딩이 든 조각 9개(1~9번, 27.8GB)만 받고 HF LFS sha256과 대조한 뒤(다르면 종료 코드 1),
+# 언어 몸통 앞 32층·임베딩이 든 조각 1~9번과 마지막 norm이 든 16번(조각 10개, 31.8GB)만 받고 HF LFS sha256과 대조한 뒤(다르면 종료 코드 1),
 # prep_text_ckpt.py로 앞 32층 텍스트 몸통 /content/models/Qwen3.8-27B-text32 를 만듭니다(텐서 바이트 복사·md5 대조).
 # 남이 학습한 가중치·Kaggle 사본은 받지 않습니다. 이미 만든 VM이면(.h8x_ok) 다시 하지 않습니다. 받은 원본 조각은 뽑은 뒤 지웁니다(VM 디스크).
 import hashlib, os, subprocess, sys, time
@@ -16,6 +16,8 @@ SHA = {  # analysis_v18/H8_27b/hf_meta/meta.json (= HF LFS 메타데이터, 12-0
     "model-00007-of-00018.safetensors": "80b0c49033e9a0d5762562aa12f4acdb7f54da586f3d0110f28c48d91cf07892",
     "model-00008-of-00018.safetensors": "7192c5b66185d3592927daabee1cc19e6f6e0ce75988ee20e824b624765fda79",
     "model-00009-of-00018.safetensors": "af3c48cc37af44f3db6ae0579baf019180d48d9c527caa0a1f03ff85813a56d8",
+    # 12-08 고침(design 11.2): 언어 몸통 마지막 norm.weight는 16번 조각에 있음. 없으면 prep_text_ckpt.py가 T0에서 실패.
+    "model-00016-of-00018.safetensors": "73cb9a1089fb6155cb648609478d6633be8a5c7d9ca5a05bc8925ce8a553cefe",
 }
 SHA_SMALL = {"tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3"}
 t = time.time()
@@ -40,6 +42,6 @@ rc = subprocess.run([sys.executable, "/content/run/prep_text_ckpt.py", RAW, OUT,
 if rc != 0:
     print(f"T0 실패: prep_text_ckpt.py 종료 코드 {rc} == H8 FAIL ==", flush=True)
     sys.exit(1)
-subprocess.run(["rm", "-rf", RAW])  # 원본 조각(27.8GB)은 뽑은 뒤 지움(VM 디스크만)
+subprocess.run(["rm", "-rf", RAW])  # 원본 조각(31.8GB)은 뽑은 뒤 지움(VM 디스크만)
 open(OUT + "/.h8x_ok", "w").write(REV)
 print(f"T0 몸통 {REPO} revision {REV}: 조각 {len(SHA)}개 sha256 같음, 앞 {N}층 텍스트 몸통 {OUT} 만듦(텐서 md5 대조) | 합 {(time.time() - t) / 60:.1f}분", flush=True)
