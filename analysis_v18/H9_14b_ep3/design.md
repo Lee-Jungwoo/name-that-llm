@@ -181,7 +181,7 @@ A100이 17:31부터 32번 연속 Bad Gateway라 L4에 먼저 올립니다. 곡�
 
 ### 12.4 L4 판 smoke 결과 (12-08 23:40)
 
-- expq `v18_h9_smoke-2` (d85d3e2, 68.6분, 최대 1.67GB): **고유 PASS 61개, FAIL 0, "### v18-H9 SMOKE 통과"**. 실행 사본 md5 d65e0d9a4e91910550af6f7669039e6e(재생성 = 저장소). expq 'failed'는 E 경우의 의도된 Traceback 탓.
+- expq `v18_h9_smoke-2` (d85d3e2, 68.6분, 최대 1.67GB): **PASS 57개(이 실행분, 로그 185줄부터; 앞 35개는 1판 smoke), FAIL 0, "### v18-H9 SMOKE 통과"**. 실행 사본 md5 d65e0d9a4e91910550af6f7669039e6e(재생성 = 저장소). expq 'failed'는 E 경우의 의도된 Traceback 탓.
 - 배치 순서 해시 seed 44 = db8005418ea0입니다. B1(A100 8 x 1), L1(L4 4 x 2), L2(A100 8 x 1로 이어 함) 모두 같습니다.
 - L4 → A100 → L4 사슬 대 A100 사슬:
   - Stage 1 가중치 최대 |차| 2.0e-07 (최대 갱신 1.1e-03)
