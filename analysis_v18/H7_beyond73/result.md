@@ -35,6 +35,10 @@
 2. `.venv/bin/python -I analysis_v18/H7_beyond73/make_kernel_cp.py` → `check_kernel_cp.py`(G1만 FAIL이면 정상: 해제 패치 뒤에는 G1이 FAIL로 바뀜 — 남의 출처가 허용되므로. 그 줄 말고 모두 PASS여야 함).
 3. `expq.py submit --file analysis_v18/H7_beyond73/req/commit_Cp.json` → 커밋 실행 로그에 `== H7 CP H11 READY ==`(fold 0 검증 일치 ≥ 0.98)와 `== H6 KERNEL DONE ==` 확인.
 4. 채점 뒤 로그를 받을 수 없으므로, 커밋 실행이 READY인 판만 제출합니다. 채점 실행에서 H11이 실패하면 infer.py가 h11 칸을 빼고(= A − q25_14 − deb) 그대로 냅니다 → LB가 낮으면 띠 해석 전에 이 가능성을 먼저 적습니다.
+5. **덧붙임 (12-08 17시, 결과 전 — S8 반성 11회 4.1 'B·C′ 판', v18-H6b가 씀. C′ 판정 띠는 바꾸지 않음)**: C″ 틀을 더합니다. 자세한 설계 `analysis_v18/H6b_v17reader/design.md` 4.3(커밋 089fe4a).
+   - **C″ = A − q14v5 + 우리 V17H1 fold 3(w 3.0)**: 공개에서 가장 무거운 판독기 칸 q14v5(같은 Qwen3-14B 앞 27층, w 3.0, twin 0.35, gauss 0.70)를 통째로 빼고 V17H1 plain 한 칸을 넣음. q14v5 출력이 가는 곳을 V22 코드에서 확인함: LP 세 칸 → 합 → Sinkhorn → `final-logits.npz` → V1 GLM(사전 분포)·후처리. q14v5 OOF로 학습한 뒤쪽 머리는 없음(PB-115는 자기 train 특징으로 커널 안에서 맞춤) → 머리 재학습 없이 바꿀 수 있음. 시간 규칙(V17H1 fold k ≤ 뺀 q14v5 + 0.25h, 네 경우) → k = 3, 커널 안 마감 노트북 시작 + 2.17h. 틀 `analysis_v18/H6b_v17reader/kernel_Cpp/`, 요청서 `req/commit_Cpp.json`, READY 표시 `== H6b CPP V17 READY ==`.
+   - 대체 틀 **C″w** = C′에서 H11만 V17H1로(`kernel_Cppw/`). C″ 커밋 실행이 q14v5를 빼서 생긴 구조 문제로 깨질 때만 씁니다.
+   - **판정 띠는 C′와 같음**(±0.012, design 4.2). C 자리는 C′와 C″ 중 하나만: v18-H6 design 10.4의 B0 두 판에서 Δ_V17 > Δ_H11(그리고 > 0)이면 C″, Δ_V17 ≤ Δ_H11이고 Δ_H11 > 0이면 C′ 그대로, 둘 다 ≤ 0이면 C″를 C′보다 먼저(B0는 C 자리에 참고로만).
 
 ## 4. 파일
 

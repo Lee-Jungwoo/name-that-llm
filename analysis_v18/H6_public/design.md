@@ -103,3 +103,9 @@
 3. `.venv/bin/python tools/exp_queue/expq.py submit --file analysis_v18/H6_public/req/commit_A.json` (A′·B는 `commit_Ap.json`·`commit_B.json`). 지금 가드로는 출처 1건 오류, 패치 + 해제 뒤 오류 0(`logs/req_validate.log`).
 4. 커밋 실행 끝(`== H6 KERNEL DONE ==`, submission 3행) → S1이 그날 남은 횟수 확인 뒤 제출(7장 띠).
 5. B0: `analysis_v18/H6_public/b0_fetch.sh` → 변환 → `ntl_eval.py` (10.1).
+
+### 10.4 덧붙임 (12-08 17시, 결과 전 — S8 반성 11회 4.1 'B·C′ 판', v18-H6b가 씀. B·B0 판정 띠는 바꾸지 않음)
+- 근거: v17-H1 V17H1(같은 Qwen3-14B-Base 앞 27층, 둘째 epoch) 단독 OOF 0.6587 > H11 0.6376(+0.0211 [+0.0103, +0.0330]). 자세한 설계: `analysis_v18/H6b_v17reader/design.md`(커밋 089fe4a).
+- **B′** = A + V17H1 fold 3, 로그 공간 w 0.10, B와 같은 자리(V1 GLM 셀 앞)·같은 가드(7.3h, 검증 일치 ≥ 0.98, 실패하면 A 그대로). 틀 `analysis_v18/H6b_v17reader/kernel_Bp/`(`blkbeansoymilk/ntl-v18-h6b-bp`), 요청서 `analysis_v18/H6b_v17reader/req/commit_Bp.json`. **판정 띠는 B와 같음**(7장: B′ − A ≥ +0.009 확실한 개선, ≤ −0.009 닫음).
+- **B0 두 판**: 6.2·10.1의 B0를 H11과 V17H1 둘로 잽니다(`analysis_v18/H6b_v17reader/b0_two.sh real`, 12-10 00:00 뒤, 이 문서 10.3의 5번 대신): Δ_H11 = nested(PUB + H11) − PUB, Δ_V17 = nested(PUB + V17H1) − PUB.
+- **B0에서 V17H1 Δ > H11 Δ(그리고 Δ_V17 > 0)이면 B 대신 B′를 먼저 냅니다**(7장의 2회째 자리). Δ_V17 ≤ Δ_H11이고 Δ_H11 > 0이면 B 그대로(B′ 안 냄). 둘 다 ≤ 0이면 6.2대로 B·B′ 모두 안 냄. B0가 00:00 뒤 2시간 안에 판정 입력을 못 내면 10.1의 "재현 안 됨" 길(w 0.10 LB 탐침 한 번)을 **B′로** 냅니다(기본값, S1이 바꿀 수 있음).
