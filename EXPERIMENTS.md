@@ -7192,3 +7192,23 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 이어 하기는 L4 VM 5개 사이에서 배치 순서 해시가 늘 같았습니다(f75eb368a648). 체크포인트로 언제든 다시 열 수 있습니다.
 
 파일: 설계 [design.md](analysis_v18/H1_nemo12b/design.md), 결과 [result.md](analysis_v18/H1_nemo12b/result.md), 로그 `analysis_v18/H1_nemo12b/logs/`, 체크포인트(서버) `out/v18/H1/ntl_lora_v18h1_stage1_ckpt.pt`.
+
+## 실험 17-H1. Qwen3-14B 앞 27층 둘째 epoch(V17H1, H11 Stage 1 끝에서 이어 lr 5e-5) + H9 0.3 / V17H1 0.7 + X 커널 — 채택, LB 0.659 → v19 기준 (Colab A100 8.36h, Kaggle T4 × 2 커밋 실행 0.68h, S1 제출 ref 59534928)
+
+- 가설: 14B L27A 판독기(H11)를 한 epoch 더 학습하면 단독 OOF가 오르고, 커널에서 H11을 바꾸면 앙상블도 오른다.
+- 학습: H11 stage1.pt에서 새 AdamW, lr 5e-5·warmup 5%·배치 seed 43, 탐침 안 함. VM 3개(3.58 + 3.56 + 1.22h). Stage 1 끝 fold 0 검증 손실 **1.0191**(H11 끝 1.0999, 실패 기준 통과), 끝까지 내려감. fp16 일치 0.9944.
+- **단독 OOF 0.6587**(H11 0.6376 대비 +0.0211 [+0.0103, +0.0330], fold 5/5). 교체 SK Δ +0.0312(H11 +0.0163).
+- 주 입력(R18, 결과 전 db429af): (H9 0.4 / V17H1 0.6 + X) − v18 기준 **+0.0089 [+0.0004, +0.0174]** P 0.978 fold 4/5 → 채택 후보.
+- E1(결과 전 규칙 42f9447): 더하기 nested 0.6876 vs 바꾸기 0.6880 → **바꾸기 H9 0.3 / V17H1 0.7**. 커널 구성 − v18 +0.0126 [+0.0026, +0.0222] P 0.992 fold 5/5.
+- 커널 `ntl-v17-h1-k3-s` v1: 커널 안 OOF SK 0.690186 = 기대, V17H1 fold 0·1·2(R22), 숨은 test 약 2.9h. 앞 슬러그 두 개는 Kaggle T4 대기열 멈춤으로 QUEUED(R14 지우고 새 슬러그).
+- **LB 0.659**(v18 0.655 대비 +0.004, LB 1회 SD 0.0069 안). S1: v19 기준.
+
+### 배운 것
+
+- 14B 둘째 epoch는 단독 +0.021(8B 2 epoch +0.0063의 3배). 검증 손실이 아직 내려가는 중이라 셋째 epoch 카드(v18-H9)를 만듦.
+- 같은 판독기의 epoch 판끼리는 대신할 뿐 더해지지 않습니다(더하기 nested가 H11에 0.1, 바꾸기보다 낮음).
+- OOF +0.0126이 LB로는 +0.004만 넘어왔습니다. 1회라 전이율 판단은 보류합니다.
+- Kaggle QUEUED 원인 가르기는 입력 없는 탐침을 대조군으로 다시 돌려야 맞습니다(한 번 정상이던 탐침도 10분 뒤 막힘).
+
+파일: 설계 [design.md](analysis_v17/H1_14b_ep2/design.md), 결과 [result.md](analysis_v17/H1_14b_ep2/result.md), 코드 `make_v17h1_run.py`·`train_v17h1_run.py`·`colab/`·`kernel/`(make_k·select_k·smoke_k·check_real_k·run_pair_k), 로그 `analysis_v17/H1_14b_ep2/logs/`·`kernel/logs/`.
+- 삭제함: stage1_ckpt.pt 172M, kernel_smoke_standin 128M, v17ds 287M(하드 링크), .tmp 48K, work 700K; Kaggle 탐침 커널 5개·QUEUED 커널 2개.
