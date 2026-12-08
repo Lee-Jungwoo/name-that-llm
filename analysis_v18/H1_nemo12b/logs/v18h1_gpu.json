@@ -1,0 +1,551 @@
+{
+ "stage": "main",
+ "cfg": {
+  "seed": 42,
+  "n_folds": 5,
+  "use_lora": true,
+  "force_lora": false,
+  "struct": "L27A",
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "head_lr_mult": 5,
+  "max_len": 384,
+  "batch_size": 8,
+  "grad_accum": 1,
+  "predict_batch_size": 16,
+  "bos_id": 1,
+  "pad_id": 2,
+  "echo_sep": "\n\n",
+  "lora_test": "folds",
+  "lora_pool_mode": "full",
+  "lora_pool_per_label": 2500,
+  "lora_pool_balance": true,
+  "lora_drop_train_prompt_ids": true,
+  "stage1_epochs": 1,
+  "stage1_lr": 0.0001,
+  "stage1_budget_h": 999999997.25,
+  "stage1_frac": 1.0,
+  "main_budget_h": 1000000000.0,
+  "h3_speed_ratio": 1.0,
+  "probe_max_stage1_h": null,
+  "stage1_ckpt_min": 30,
+  "stage2_epochs": 2,
+  "stage2_lr": 5e-05,
+  "stage2_budget_h": 1.5,
+  "lora_stage2_seed": 42,
+  "lora_stage2_seeds": [
+   42
+  ],
+  "lora_file_tag": "v18h1",
+  "lora_grad_ckpt": true,
+  "lora_mem_probe": true,
+  "lora_fold_subset": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "lora_stage1_eval_points": 8,
+  "pool_path": "data/open-pool/ntl_open_pool.parquet",
+  "pool_md5": "10d1c13b5a9f9a8c3c2cf64a1d4508b8",
+  "gpu_mem_cap_gib": null,
+  "stage1_skip_max": 0.01,
+  "quant_4bit": false,
+  "h3_expect_stage1_rows": 230950,
+  "h3_h6_rows": "out/v14/H6/run/ntl_lora_v14h6_stage1_rows.npz",
+  "h3_smoke_limit": null,
+  "h3_fake_probe": null,
+  "h3_fake_oom": null,
+  "h3_fake_s_per_step": null,
+  "h3_smoke_stop_step": null,
+  "keep_layers": 27,
+  "depths": [
+   2,
+   4,
+   6,
+   8,
+   12,
+   16,
+   20,
+   27
+  ],
+  "echo_input": true,
+  "lora_targets": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj"
+  ],
+  "h3_expect": {
+   "model_type": "mistral",
+   "hidden_size": 5120,
+   "num_hidden_layers": 40,
+   "keep": 27,
+   "n_linear4bit": 0,
+   "n_lora": 108,
+   "n_trainable": 14090258,
+   "missing": 0,
+   "unexpected": 118
+  },
+  "stage1_warmup_frac": 0.1,
+  "v18h1_smoke_total_gib": null,
+  "v18h1_smoke_fake_val_loss": null,
+  "v18h1_smoke_fake_val_ba": null,
+  "v18h1_smoke_fake_train_ema": null
+ },
+ "checks": {
+  "T1": {
+   "ids_v10": true,
+   "y_v10": true,
+   "y_v4": true,
+   "pid_v4": true,
+   "labels_v4": true,
+   "group_ok": true,
+   "fold0_rows_540": true,
+   "ok": true
+  },
+  "T7": {
+   "cap_set": true,
+   "cap_gib": null,
+   "total_gib": 22.03,
+   "free_gib": 21.84,
+   "peak_le_10": true,
+   "chosen": "P3",
+   "chosen_peak_gib": 18.80594539642334,
+   "ok": true
+  },
+  "T5b": {
+   "bos": true,
+   "pad": true,
+   "sep": true,
+   "hello": true,
+   "vocab": true,
+   "ok": true
+  },
+  "T2": {
+   "model_type": "mistral",
+   "hidden_size": 5120,
+   "num_hidden_layers": 40,
+   "keep": 27,
+   "n_linear4bit": 0,
+   "n_lora": 108,
+   "n_trainable": 14090258,
+   "missing": 0,
+   "unexpected": 118,
+   "ok": true,
+   "attn": "sdpa",
+   "emb_dtype": "torch.bfloat16",
+   "depths": [
+    2,
+    4,
+    6,
+    8,
+    12,
+    16,
+    20,
+    27
+   ],
+   "load_sec": 15.1,
+   "model_class": "MistralModel",
+   "layer_types_len": null,
+   "n_lora_by_type": {
+    "q_proj": 27,
+    "k_proj": 27,
+    "v_proj": 27,
+    "o_proj": 27
+   },
+   "weights_gib": 15.014,
+   "lora_device_dtype": [
+    "cuda:0/torch.float32"
+   ]
+  },
+  "T5": {
+   "train_trunc_le1pct": true,
+   "prefix_first": true,
+   "pool_mask_ok": true,
+   "prefix_inside_train": 0,
+   "ok": true,
+   "stage1_truncated": 28,
+   "stage1_prefix_first": true,
+   "stage1_prefix_inside": 0
+  },
+  "H9cfg": {
+   "stage1_epochs": 1,
+   "points": 8,
+   "quant": false,
+   "cap": null,
+   "lr1": 0.0001,
+   "lr2": 5e-05,
+   "head": 5,
+   "seeds": [
+    42
+   ],
+   "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "pool": "full",
+   "tag": "v18h1",
+   "keep": 27,
+   "echo": true,
+   "frac": 1.0,
+   "test": "folds",
+   "ep2": 2,
+   "depths": [
+    2,
+    4,
+    6,
+    8,
+    12,
+    16,
+    20,
+    27
+   ],
+   "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+   ],
+   "warm1": 0.1,
+   "probe": [
+    "P3",
+    "P2"
+   ],
+   "budget": 10.0,
+   "model_type": "mistral",
+   "bos": 1,
+   "pad": 2,
+   "ok": true
+  },
+  "T3": {
+   "rows": true,
+   "all_labels": true,
+   "n": 230950,
+   "min": 3541,
+   "max": 23537,
+   "per_label": {
+    "gpt-5.5": 14315,
+    "gpt-5.6-luna": 18874,
+    "gpt-5.6-sol": 14720,
+    "gpt-5.6-terra": 15697,
+    "gpt-6-astra": 11841,
+    "gemini-3.1-pro-preview": 10513,
+    "gemini-3.6-flash": 18447,
+    "gemini-3.7-flash": 3541,
+    "gemini-3.8-flash": 23537,
+    "claude-fable-5": 12764,
+    "claude-opus-4-6": 11168,
+    "claude-opus-4-8": 12158,
+    "claude-opus-5": 9880,
+    "claude-sonnet-5": 13218,
+    "qwen3.8-max": 4566,
+    "glm-5.3": 12450,
+    "glm-5.3-flash": 12745,
+    "kimi-k3": 10516
+   },
+   "ok": true
+  },
+  "T6": {
+   "stage1": {
+    "bf16_autocast": true,
+    "no_scaler": true,
+    "grad_ckpt": true,
+    "grad_norm_pos": true,
+    "attn_pos": true,
+    "mlp_pos": true,
+    "first_grad_norm": 6.64664888381958,
+    "grad_norm_attn": 6.64664888381958,
+    "grad_norm_mlp": null,
+    "ok": true
+   }
+  },
+  "V18H1_div": {
+   "1": {
+    "step": 3609,
+    "loss": 1.8260762691497803,
+    "ba": 0.37777777777777777,
+    "hist": [
+     1.8260762691497803
+    ],
+    "why": [],
+    "curve": [],
+    "record_only": [],
+    "train_ema": {
+     "1": 2.265014925439914
+    },
+    "ok": true
+   },
+   "2": {
+    "step": 7218,
+    "loss": 1.8610872030258179,
+    "ba": 0.4055555555555555,
+    "hist": [
+     1.8260762691497803,
+     1.8610872030258179
+    ],
+    "why": [],
+    "curve": [],
+    "record_only": [],
+    "train_ema": {
+     "1": 2.265014925439914,
+     "2": 1.774066177054027
+    },
+    "ok": true
+   }
+  }
+ },
+ "run": {
+  "v18h1_lr": {
+   "0": [
+    3.465003465003465e-08,
+    1.7325017325017326e-07
+   ],
+   "1": [
+    6.930006909490115e-08,
+    3.4650034547450576e-07
+   ],
+   "2885": [
+    9.755601945428562e-05,
+    0.0004877800972714281
+   ],
+   "2886": [
+    9.755433884479533e-05,
+    0.00048777169422397666
+   ]
+  },
+  "h9_speed": [
+   {
+    "gpu": "NVIDIA L4",
+    "s_per_step": 2.894089125264662,
+    "step": 577,
+    "total_h": 28.427283057591687,
+    "line": "H9 시간 예상 | NVIDIA L4 | Stage 1 2.894초/스텝 (이 실행 0->577) | 남은 Stage 1 28,292스텝 22.74h + Stage 2 2.42h + 곡선·T9 0.25h = 25.41h | 이 VM 남은 1.39h | 새 VM 8개(VM마다 준비 0.3h) | 앞 VM 합 0.00h + 이 VM 0.61h | GPU 합 예상 28.43h (예산 10.0h 넘음)"
+   },
+   {
+    "gpu": "NVIDIA L4",
+    "s_per_step": 2.8530420087663613,
+    "step": 2885,
+    "total_h": 28.000046721235456,
+    "line": "H9 시간 예상 | NVIDIA L4 | Stage 1 2.853초/스텝 (이 실행 2151->2885) | 남은 Stage 1 25,984스텝 20.59h + Stage 2 2.39h + 곡선·T9 0.25h = 23.23h | 이 VM 남은 1.29h | 새 VM 7개(VM마다 준비 0.3h) | 앞 VM 합 1.95h + 이 VM 0.71h | GPU 합 예상 28.00h (예산 10.0h 넘음)"
+   },
+   {
+    "gpu": "NVIDIA L4",
+    "s_per_step": 3.022170362663907,
+    "step": 4616,
+    "total_h": 29.525209935230322,
+    "line": "H9 시간 예상 | NVIDIA L4 | Stage 1 3.022초/스텝 (이 실행 4317->4616) | 남은 Stage 1 24,253스텝 20.36h + Stage 2 2.52h + 곡선·T9 0.25h = 23.13h | 이 VM 남은 1.62h | 새 VM 7개(VM마다 준비 0.3h) | 앞 VM 합 3.91h + 이 VM 0.38h | GPU 합 예상 29.53h (예산 10.0h 넘음)"
+   },
+   {
+    "gpu": "NVIDIA L4",
+    "s_per_step": 3.0778232455514454,
+    "step": 6924,
+    "total_h": 30.063167638795008,
+    "line": "H9 시간 예상 | NVIDIA L4 | Stage 1 3.078초/스텝 (이 실행 6467->6924) | 남은 Stage 1 21,945스텝 18.76h + Stage 2 2.56h + 곡선·T9 0.25h = 21.57h | 이 VM 남은 1.48h | 새 VM 7개(VM마다 준비 0.3h) | 앞 VM 합 5.87h + 이 VM 0.52h | GPU 합 예상 30.06h (예산 10.0h 넘음)"
+   },
+   {
+    "gpu": "NVIDIA L4",
+    "s_per_step": 2.859919250676887,
+    "step": 9232,
+    "total_h": 28.62669369762037,
+    "line": "H9 시간 예상 | NVIDIA L4 | Stage 1 2.860초/스텝 (이 실행 8605->9232) | 남은 Stage 1 19,637스텝 15.60h + Stage 2 2.39h + 곡선·T9 0.25h = 18.25h | 이 VM 남은 1.24h | 새 VM 6개(VM마다 준비 0.3h) | 앞 VM 합 7.82h + 이 VM 0.76h | GPU 합 예상 28.63h (예산 10.0h 넘음)"
+   }
+  ],
+  "stage1": {
+   "step": 10649,
+   "n_steps": 28869,
+   "n_steps_full": 28869,
+   "frac": 1.0,
+   "warmup": 2886,
+   "rows": 230950,
+   "skipped": 0,
+   "n_micro": 28869,
+   "done": false,
+   "minutes": 526.94,
+   "eval_minutes": 0.0,
+   "resumed_from": 8605,
+   "batch_size": 8,
+   "grad_accum": 1,
+   "grad_ckpt": true,
+   "grad_ckpt_active": true,
+   "s_per_step": 2.9175,
+   "prev_minutes": 427.55,
+   "lr": 0.0001,
+   "epochs": 1,
+   "batch_seed": 42,
+   "batch_hash": {},
+   "first_grad_norm": 6.64664888381958,
+   "scaler": false,
+   "amp": "torch.bfloat16",
+   "weights_sum": 230950.0,
+   "gpu_peak_gib": 18.945,
+   "final_loss": 1.6519523718785707
+  },
+  "resumes": [
+   "2026-12-07 12:31:02",
+   "2026-12-07 14:37:08",
+   "2026-12-07 16:42:37",
+   "2026-12-08 05:43:49"
+  ]
+ },
+ "tok": {
+  "train": {
+   "rows": 2699,
+   "truncated": 1,
+   "bos_first": true,
+   "prefix_inside_rows": 0,
+   "prefix_inside_tokens": 0,
+   "max_tokens": 768,
+   "echo": true,
+   "sep": [
+    1267
+   ]
+  },
+  "stage1_data": {
+   "rows": 230950,
+   "truncated": 28,
+   "bos_first": true,
+   "prefix_inside_rows": 0,
+   "prefix_inside_tokens": 0,
+   "max_tokens": 768,
+   "echo": true,
+   "sep": [
+    1267
+   ]
+  },
+  "probe": {
+   "rows": 230950,
+   "truncated": 28,
+   "bos_first": true,
+   "prefix_inside_rows": 0,
+   "prefix_inside_tokens": 0,
+   "max_tokens": 768,
+   "echo": true,
+   "sep": [
+    1267
+   ]
+  },
+  "stage1": {
+   "rows": 230950,
+   "truncated": 28,
+   "bos_first": true,
+   "prefix_inside_rows": 0,
+   "prefix_inside_tokens": 0,
+   "max_tokens": 768,
+   "echo": true,
+   "sep": [
+    1267
+   ]
+  }
+ },
+ "bad_logits": {},
+ "probe": {
+  "candidates": [
+   {
+    "name": "P3",
+    "batch_size": 8,
+    "grad_accum": 1,
+    "grad_ckpt": true,
+    "oom": false,
+    "error": null,
+    "peak_gib": 18.80594539642334,
+    "peak_all_gib": 18.80594539642334,
+    "s_per_step": 2.383858834995943,
+    "longest_tokens": 768
+   },
+   {
+    "name": "P2",
+    "batch_size": 4,
+    "grad_accum": 2,
+    "grad_ckpt": true,
+    "oom": false,
+    "error": null,
+    "peak_gib": 16.944769859313965,
+    "peak_all_gib": 16.95728826522827,
+    "s_per_step": 2.8039977690752815,
+    "longest_tokens": 768
+   }
+  ],
+  "chosen": "P3",
+  "reason": "P3 (가장 빠른 2.384 s/스텝의 5% 안 후보 ['P3'] 중 P3 → P2 순서상 처음)",
+  "n_rows": 230950,
+  "rule": "OOM 없고 최대 메모리 <= 21.0GiB 중 s/스텝 최소, 5% 안 동률이면 P2 > P3 > P1 > P4, 예상 본 학습 > 1000000000.0시간이면 멈춤",
+  "minutes": 2.224914026260376,
+  "stage": "main",
+  "struct": "L27A",
+  "gpu": "NVIDIA L4",
+  "mem_cap_gib": null,
+  "fake": false,
+  "l4_cap_gib": 21.0,
+  "l4_ok": true,
+  "cap_used_gib": 21.0,
+  "total_gib": 22.03,
+  "batch_size": 8,
+  "grad_accum": 1,
+  "lora_grad_ckpt": true,
+  "n_steps": 28869,
+  "est_stage1_h": 19.1165613076383,
+  "s_per_step": 2.383858834995943,
+  "peak_gib": 18.80594539642334,
+  "estimate": {
+   "stage1_steps": 28869,
+   "stage1_steps_run": 28869,
+   "stage1_h": 19.1165613076383,
+   "stage2_runs": 5,
+   "stage2_steps": 540,
+   "stage2_h": 1.7878941262469574,
+   "predict_rows": 16754,
+   "infer_rows_per_s": 10.067710238404635,
+   "infer_src": "학습 속도 x 3 (추정)",
+   "predict_h": 0.4622589227028012,
+   "total_h": 21.36671435658806
+  },
+  "stage1_budget_h": 999999997.25,
+  "stage1_frac": 1.0,
+  "h3_speed_ratio": 1.0,
+  "est_total_h_x_ratio": 21.36671435658806
+ },
+ "stage1_curve": [
+  {
+   "step": 3609,
+   "n_steps": 28869,
+   "frac_point": 0.125,
+   "val_loss": 1.8260762691497803,
+   "val_ba": 0.37777777777777777,
+   "n_rows": 540,
+   "train_ema_mean": 2.265014925439914,
+   "train_ema_n": 3,
+   "train_ema_from": 0,
+   "minutes": 74.51,
+   "eval_sec": 61.3
+  },
+  {
+   "step": 7218,
+   "n_steps": 28869,
+   "frac_point": 0.25,
+   "val_loss": 1.8610872030258179,
+   "val_ba": 0.4055555555555555,
+   "n_rows": 540,
+   "train_ema_mean": 1.774066177054027,
+   "train_ema_n": 1,
+   "train_ema_from": 3609,
+   "minutes": 41.0,
+   "eval_sec": 61.6
+  }
+ ],
+ "total_min": 101.57,
+ "peak_rss_gb": 16.325298309326172,
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3"
+ },
+ "gpu": "NVIDIA L4",
+ "base": "/content/models/Mistral-Nemo-Base-2407"
+}

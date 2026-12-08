@@ -7155,3 +7155,23 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 27B를 우리 줄에 넣는 한계는 A100 학습(N ≤ 36)보다 **Kaggle T4 x 2 fp16 추론**(N ≤ 32, 임베딩 CPU·예산 반)입니다. 공개 27B 설정(전체 64층)은 A100 40GB bf16에 들어가지 않아 R2 묶음으로 옮길 수 없습니다.
 
 파일: 설계 [design.md](analysis_v18/H8_27b/design.md), 결과 [result.md](analysis_v18/H8_27b/result.md), 셈 `calc_mem_time.py`·`hf_meta.py`·`tok_len.py`, 로그 `analysis_v18/H8_27b/logs/`, 요청서 `req/s4_request_main.md`(커밋만).
+
+## 실험 18-H1. Mistral-Nemo-Base-2407 12B 앞 27층 bf16 판독기(v16-H6 사본, Tekken 토크나이저, LoRA r16 q·k·v·o, 풀 1 epoch + 5 fold) — **멈춤(전달 위험, 체크포인트 남김)**, Stage 1 36.9%, 판정 입력 없음 (Colab L4 VM 5개, GPU 9.80h)
+
+| 항목 | 값 |
+|---|---|
+| 설계 | `design.md` 9be2471(결과 전). 결과 전 덧붙임: 11장(상한 14h, 9c6d996), 12장(R21′·R23, df04143), 13장(L4 한도 해제·24h, 6b58376), 14장(VM 5 뒤 멈춤, 96bf89b) |
+| 외부 가중치 | `mistralai/Mistral-Nemo-Base-2407` 공식 base rev a4477a2f(Apache-2.0)만, VM마다 safetensors 5개 sha256 같음 |
+| 코드·smoke | `make_v18h1_run.py` → `train_v18h1_run.py` md5 103d2880…(fc2d7d5). CPU smoke **34/34 PASS**(전체 크기 학습 파라미터 14,090,258, Kaggle용 줄인 index 읽힘) |
+| 메모리 | L4 탐침 P3(8x1 ckpt) **18.81GiB** 2.384초/스텝, P2 16.94GiB → P3, 상한 21GiB 안이라 L4에서도 학습 |
+| 학습 | A100 0번(모두 Bad Gateway). L4 VM 5개 각 약 1.95h, 실속도 2.89초/스텝, VM당 약 2,100스텝 → 10,649/28,869스텝, GPU 9.8009h |
+| 곡선 (기록만) | 점 1 손실 1.8261 BA 0.3778(H11 같은 점 0.3593), 점 2 1.8611 / 0.4056(H11 0.3352) |
+| 결론 | S1 결정(반성 11회 R21′ 고침·R30): 19.6GB 비공개 몸통의 Kaggle 첫 읽기 위험(14GB 73.6분, 16GB 4.82h 전례) + L4만으로 남은 약 15h+ → VM 5 뒤 멈춤. 다시 열 조건: R30 읽기 탐침 ≤ 30분(또는 축소판) + 계열 축 새 근거 |
+
+### 배운 것
+
+- 12B bf16 앞 27층(가중치 약 15GiB)은 checkpointing을 켜면 마이크로 배치 8이 L4 22GiB에 들어갑니다(18.8 ~ 18.9GiB). 하지만 L4는 A100 셈보다 약 4배 느려, 23만 행 1 epoch는 L4만으로 VM 13 ~ 14개 몫입니다.
+- 큰 판독기는 학습보다 전달(Kaggle에서 비공개 몸통 읽기)이 먼저 막힙니다. 학습 GPU를 쓰기 전에 읽기 시간을 재야 합니다(R30).
+- 이어 하기는 L4 VM 5개 사이에서 배치 순서 해시가 늘 같았습니다(f75eb368a648). 체크포인트로 언제든 다시 열 수 있습니다.
+
+파일: 설계 [design.md](analysis_v18/H1_nemo12b/design.md), 결과 [result.md](analysis_v18/H1_nemo12b/result.md), 로그 `analysis_v18/H1_nemo12b/logs/`, 체크포인트(서버) `out/v18/H1/ntl_lora_v18h1_stage1_ckpt.pt`.
