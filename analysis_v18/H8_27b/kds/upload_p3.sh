@@ -12,9 +12,12 @@ echo "### $(date '+%F %T') p3 Model 올리기 ($(git rev-parse --short HEAD))"
 cat $D/model-instance-metadata.json
 n=$(ls $D | grep -vc -- '-metadata.json')
 s=$(date +%s)
-$K models instances create -p $D -q 2>&1 | tr '\r' '\n' | grep -v '%|' ; rc=${PIPESTATUS[0]}
+out=$($K models instances create -p $D -q 2>&1 | tr '\r' '\n' | grep -v '%|'); rc=$?
+echo "$out"
 echo "instances create 종료 코드 $rc ($(( $(date +%s) - s ))초)"
-for i in $(seq 1 120); do
+# 종료 코드 0이어도 서버 거절 문구("Model instance creation error: …")가 있으면 실패(12-08)
+echo "$out" | grep -qi "error" && { echo "== H8 KDS FAIL == instances create 오류 문구"; exit 1; }
+for i in $(seq 1 60); do
   f=$($K models instances files $REF --page-size 100 2>&1)
   m=$(echo "$f" | grep -cE '\.(safetensors|json|txt)\b|LICENSE')
   echo "[$(date +%T)] 올라간 파일 $m / $n"

@@ -203,12 +203,12 @@ def upload(p):
                        "publishTime": "", "provenanceSources": f"https://huggingface.co/{REPO}"}, open(md / "model-metadata.json", "w"), indent=1)
             log("model create:", run([K, "models", "create", "-p", str(md)])[-300:])
         json.dump({"ownerSlug": owner, "modelSlug": model, "instanceSlug": inst, "framework": fw, "overview": f"part {p}, see NOTICE.txt",
-                   "usage": "", "licenseName": "Apache 2.0", "fineTunable": False, "trainingData": [], "modelInstanceType": "Unspecified",
+                   "usage": "", "licenseName": "Apache 2.0", "fineTunable": False, "trainingData": [], "modelInstanceType": "ExternalVariant",  # Unspecified + externalBaseModelUrl이면 서버가 거절(12-08)
                    "baseModelInstanceId": 0, "externalBaseModelUrl": f"https://huggingface.co/{REPO}"},
                   open(d / "model-instance-metadata.json", "w"), indent=1)
         out = run([K, "models", "instances", "create", "-q", "-p", str(d)], check=False)
         log(f"{p}: instances create {(time.time() - tu) / 60:.1f}분: {out[-400:]}")
-        if "error" in out.lower() and "already exists" not in out.lower():
+        if "error" in out.lower():  # 종료 코드 0이어도 "Model instance creation error: …"가 있으면 실패(12-08)
             print("== H8 KDS FAIL ==", flush=True)
             sys.exit(1)
         files = ""
