@@ -1,0 +1,120 @@
+===== expq h4c_smoke 시작 2026-12-09 03:52:06 =====
+### 2026-12-09 03:52:06 H4c CPU smoke 시작 (86bbabf)
+20360d933b999af5542fb006aba8b838  analysis_v18/H4_14b_data/train_h4v18.py
+5b5458f5e381c1e4e964f2a92702a3e4  analysis_v18/H4_14b_data/make_h4v18c_run.py
+69572c6d45ec82e8bb3358d6efbff679  analysis_v18/H4_14b_data/train_h4v18c_run.py
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/train_h4v18c_run.py | md5 69572c6d45ec82e8bb3358d6efbff679 | 원본 md5 20360d933b999af5542fb006aba8b838 | 'H4c' 줄 24개 
+PASS G0 make_h4v18c_run.py -> 저장소 train_h4v18c_run.py와 같음 69572c6d45ec82e8bb3358d6efbff679
+PASS 토크나이저 tokenizer.json md5 = PC 설계 2장 3f99a313c3754208a7f3acfccadc53cd
+PASS 토크나이저 tokenizer_config.json md5 = PC 설계 2장 5a655ca7878bcd7dd398020de8f7df9b
+작은 모델 hidden 64, 층 40, 헤드 4(KV 2, head_dim 16) -> 기대 학습 파라미터 203,794
+--- A_first: 종료 코드 1, 478초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/A_first.log
+    [stage1] H4c 배치 순서 해시: seed 42 epoch 0, 마이크로 배치 4 x 누적 2, 행 64 -> 3f65002c3f47 | 길이 md5 80bcb24b270b
+    == H4v18 시작 (H4c Colab 실행 사본, NTL_STOP_AT None): stage main | 구조 L27A-Q14 | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4/run_main | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4 | 백본 /home/ubuntu/devel
+    == H4v18 FAIL == LoRA 학습을 마치지 못했습니다(STAGE1 미완료 또는 탐침 멈춤). | 7.9분
+    [stage1] 체크포인트 저장: 3/8 스텝 | 1.8분
+    [stage1] 시간 예산 도달, 3/8 스텝에서 중단
+    [probe] 고른 설정: P2 (가장 빠른 4.000 s/스텝의 5% 안 후보 ['P2'] 중 P2 → P3 → P1 → P4 순서상 처음) | 48시간 규칙 (a): 예상 본 학습 3.46시간 (Stage 1 0.01 (stage1_frac 1.0) + Stage 2 3.00 + 예측 0.45) x 실측 비 1.166 = 4.03시간 <= 48.0시간 | 마이크로 배치 4 x 누적 2, checkpointing True | 4.000 s/스텝 x 8스텝 = 예상 Stage 1 0.01시간 (stage1_frac 1.0이면 0.0
+    T3 Stage 1 데이터 (풀 D): 137,473행 (기대 137,473) | 라벨별 최소 3,201 / 최대 11,763 | 18라벨 모두 있음 | 묶음 md5 16128deebd481d00200e990b8861ff0d = 16128deebd481d00200e990b8861ff0d True | train 본문 같음 0·test 0 | 대리 행 파일 겹침 {'out/v14/H41/proxy/h41_proxy.parquet': 0, 'out/v15/R7/proxy/r7_proxy.parquet': 0} (None = 파일 없음, 
+    [H4v18 곡선] 점 1/8 스텝 1/8 (12.5%) | 검증 손실 1.9000 | BA 0.0722 | 학습 EMA 구간 평균 5.2904 (1스텝) | H11 같은 점 손실 1.8613 / BA 0.3593 | 멈춤 규칙: 계속
+    [H4v18 곡선] 점 2/8 스텝 2/8 (25.0%) | 검증 손실 1.8000 | BA 0.0611 | 학습 EMA 구간 평균 5.2474 (1스텝) | H11 같은 점 손실 1.9877 / BA 0.3352 | 멈춤 규칙: 계속
+    [H4v18 곡선] 점 3/8 스텝 3/8 (37.5%) | 검증 손실 1.7000 | BA 0.0611 | 학습 EMA 구간 평균 5.1990 (1스텝) | H11 같은 점 손실 1.4338 / BA 0.4833 | 멈춤 규칙: 계속
+PASS A 종료 코드 1, FAIL 표시, 체크포인트 3/8 rc 1
+PASS A 배치 순서 해시 줄, 탐침 P2 (4 x 2) ['3f65002c3f47']
+PASS A T3 137,473행·묶음 md5 True, 대리 행 파일 2개 겹침 0 (None 아님) {'out/v14/H41/proxy/h41_proxy.parquet': 0, 'out/v15/R7/proxy/r7_proxy.parquet': 0}
+PASS A 시작 줄에 H4c 표시 
+--- B_mismatch: 종료 코드 4, 68초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/B_mismatch.log
+    H4c 이어 하기 점검: 체크포인트 스텝 3 가중치, fold 0 540행 검증 손실 3.0481 | BA 0.0611 | PC 62.5% 점(스텝 3) 100.0 / 0.5 | 차이 손실 -96.9519 / BA -0.4389 (허용 ±0.02) | 로짓 NaN·inf 행 0 | cpu | {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'pandas': '3.1.1'} | 0.6분 -> 어긋남
+    == H4v18 시작 (H4c Colab 실행 사본, NTL_STOP_AT None): stage main | 구조 L27A-Q14 | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4/run_main | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4 | 백본 /home/ubuntu/devel
+    == H4v18 RESUME MISMATCH == H4c 이어 하기 점검: 체크포인트 스텝 3 가중치, fold 0 540행 검증 손실 3.0481 | BA 0.0611 | PC 62.5% 점(스텝 3) 100.0 / 0.5 | 차이 손실 -96.9519 / BA -0.4389 (허용 ±0.02) | 로짓 NaN·inf 행 0 | cpu | {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'pandas': '3.1.1'} | 0.6분 -> 어긋남 | 체크포인트
+    탐침 결과를 씁니다(/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4/run_main/probe.json): P2 마이크로 배치 4 x 누적 2, checkpointing True | stage1_frac 1.0 (48시간 규칙 (a)) | Stage 1 시간 예산 44.049시간
+    T3 Stage 1 데이터 (풀 D): 137,473행 (기대 137,473) | 라벨별 최소 3,201 / 최대 11,763 | 18라벨 모두 있음 | 묶음 md5 16128deebd481d00200e990b8861ff0d = 16128deebd481d00200e990b8861ff0d True | train 본문 같음 0·test 0 | 대리 행 파일 겹침 {'out/v14/H41/proxy/h41_proxy.parquet': 0, 'out/v15/R7/proxy/r7_proxy.parquet': 0} (None = 파일 없음, 
+PASS B 종료 코드 4, RESUME MISMATCH, 체크포인트 그대로, json ok False rc 4 {'step': 3, 'val_loss': 3.0481255054473877, 'val_ba': 0.0611111111111111, 'd_loss': -96.95187449455261, 'd_ba': -0.4388888888888889, 'tol': 0.02, 'bad_rows': 0, 'gpu': 'cpu', 'versions': {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'pandas': '3.1.1'}, 'ok': False, 'time': '2026-12-09 04:01:12'}
+--- C_vmstop: 종료 코드 3, 34초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/C_vmstop.log
+    [stage1] H4c 배치 순서 해시: seed 42 epoch 0, 마이크로 배치 4 x 누적 2, 행 64 -> 3f65002c3f47 | 길이 md5 80bcb24b270b
+    [stage1] H4c VM 멈춤: NTL_STOP_AT까지 -0.6분 < 10분
+    H4c 이어 하기 점검 안 함: 체크포인트 스텝 3 != 10802 (첫 Colab VM이 아님)
+    == H4v18 시작 (H4c Colab 실행 사본, NTL_STOP_AT 1796756472): stage main | 구조 L27A-Q14 | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4/run_main | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4 | 백본 /home/ubuntu
+    == H4v18 VM STOP == Stage 1 체크포인트 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4/run_main/ntl_lora_v18h4_stage1_ckpt.pt (있음 True). 다음 VM에서 같은 MODE로 이어 합니다. | 0.5분
+    [stage1] 체크포인트에서 이어 하기: 3/8 스텝 (epoch 0, 마이크로 배치 6부터), loss 5.199 | 이어 한 시각 2026-12-09 04:01:46
+    [stage1] 체크포인트 저장: 3/8 스텝 | 1.8분
+    [stage1] 시간 예산 도달, 3/8 스텝에서 중단
+    탐침 결과를 씁니다(/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4/run_main/probe.json): P2 마이크로 배치 4 x 누적 2, checkpointing True | stage1_frac 1.0 (48시간 규칙 (a)) | Stage 1 시간 예산 44.049시간
+    T3 Stage 1 데이터 (풀 D): 137,473행 (기대 137,473) | 라벨별 최소 3,201 / 최대 11,763 | 18라벨 모두 있음 | 묶음 md5 16128deebd481d00200e990b8861ff0d = 16128deebd481d00200e990b8861ff0d True | train 본문 같음 0·test 0 | 대리 행 파일 겹침 {'out/v14/H41/proxy/h41_proxy.parquet': 0, 'out/v15/R7/proxy/r7_proxy.parquet': 0} (None = 파일 없음, 
+PASS C 이어 하기 점검 안 함(스텝 3 != 10802) 
+PASS C 종료 코드 3, VM STOP, 체크포인트 3/8, 이어 하기·탐침 줄 rc 3
+--- D_resume_ok: 종료 코드 3, 245초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/D_resume_ok.log
+    [stage1] H4c 배치 순서 해시: seed 42 epoch 0, 마이크로 배치 4 x 누적 2, 행 64 -> 3f65002c3f47 | 길이 md5 80bcb24b270b
+    H4c 이어 하기 점검: 체크포인트 스텝 3 가중치, fold 0 540행 검증 손실 3.0481 | BA 0.0611 | PC 62.5% 점(스텝 3) 100.0 / 0.5 | 차이 손실 -96.9519 / BA -0.4389 (허용 ±1000.0) | 로짓 NaN·inf 행 0 | cpu | {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'pandas': '3.1.1'} | 0.6분 -> 맞음
+    == H4v18 시작 (H4c Colab 실행 사본, NTL_STOP_AT 1796756808): stage main | 구조 L27A-Q14 | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4/run_main | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4 | 백본 /home/ubuntu
+    == H4v18 VM STOP == seed 42 fold 0 시작 전: NTL_STOP_AT까지 1분 < 필요 1000.0분. 끝난 fold []. 다음 VM에서 같은 MODE로 이어 합니다. | 4.0분
+    [stage1] 체크포인트에서 이어 하기: 3/8 스텝 (epoch 0, 마이크로 배치 6부터), loss 5.199 | 이어 한 시각 2026-12-09 04:02:53
+    탐침 결과를 씁니다(/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4/run_main/probe.json): P2 마이크로 배치 4 x 누적 2, checkpointing True | stage1_frac 1.0 (48시간 규칙 (a)) | Stage 1 시간 예산 44.049시간
+    T3 Stage 1 데이터 (풀 D): 137,473행 (기대 137,473) | 라벨별 최소 3,201 / 최대 11,763 | 18라벨 모두 있음 | 묶음 md5 16128deebd481d00200e990b8861ff0d = 16128deebd481d00200e990b8861ff0d True | train 본문 같음 0·test 0 | 대리 행 파일 겹침 {'out/v14/H41/proxy/h41_proxy.parquet': 0, 'out/v15/R7/proxy/r7_proxy.parquet': 0} (None = 파일 없음, 
+    [H4v18 곡선] 점 4/8 스텝 4/8 (50.0%) | 검증 손실 1.6000 | BA 0.0611 | 학습 EMA 구간 평균 5.1055 (1스텝) | H11 같은 점 손실 1.3436 / BA 0.5019 | 멈춤 규칙: 계속
+    [H4v18 곡선] 점 5/8 스텝 5/8 (62.5%) | 검증 손실 1.5000 | BA 0.6000 | 학습 EMA 구간 평균 5.0166 (1스텝) | H11 같은 점 손실 1.2424 / BA 0.5407 | 62.5% 문턱 0.5307 | 멈춤 규칙: 계속
+    [H4v18 곡선] 점 6/8 스텝 6/8 (75.0%) | 검증 손실 1.4000 | BA 0.0648 | 학습 EMA 구간 평균 4.9182 (1스텝) | H11 같은 점 손실 1.1690 / BA 0.5593 | 멈춤 규칙: 계속
+    [H4v18 곡선] 점 7/8 스텝 7/8 (87.5%) | 검증 손실 1.3000 | BA 0.0667 | 학습 EMA 구간 평균 4.8065 (1스텝) | H11 같은 점 손실 1.1056 / BA 0.5796 | 멈춤 규칙: 계속
+    [H4v18 곡선] 점 8/8 스텝 8/8 (100.0%) | 검증 손실 1.2000 | BA 0.0667 | 학습 EMA 구간 평균 4.7007 (1스텝) | H11 같은 점 손실 1.0999 / BA 0.5741 | 멈춤 규칙: 계속
+PASS D 이어 하기 점검 맞음, Stage 1 완료, fold 0 앞 VM STOP(3) rc 3
+PASS D 곡선 8점 (스텝 1..8, D가 낸 점 4~8 모두 계속), 배치 순서 해시 A와 같음 (['3f65002c3f47'], ['3f65002c3f47'])
+--- E_done: 종료 코드 0, 591초, 로그 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/E_done.log
+    H4c seed 42 fold 0 시작: 남은 inf분 >= 필요 0.0분 | 0.1분
+    H4c seed 42 fold 1 시작: 남은 inf분 >= 필요 0.0분 | 2.0분
+    H4c seed 42 fold 2 시작: 남은 inf분 >= 필요 0.0분 | 3.9분
+    H4c seed 42 fold 3 시작: 남은 inf분 >= 필요 0.0분 | 5.9분
+    H4c seed 42 fold 4 시작: 남은 inf분 >= 필요 0.0분 | 7.9분
+    == H4v18 시작 (H4c Colab 실행 사본, NTL_STOP_AT None): stage main | 구조 L27A-Q14 | 작업 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4/run_main | 산출 폴더 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4 | 백본 /home/ubuntu/devel
+    == H4v18 MAIN GPU DONE == | 9.8분
+    탐침 결과를 씁니다(/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4/run_main/probe.json): P2 마이크로 배치 4 x 누적 2, checkpointing True | stage1_frac 1.0 (48시간 규칙 (a)) | Stage 1 시간 예산 44.049시간
+    합친 OOF BA 0.0571 | fold별 0.0685 0.0556 0.0630 0.0446 0.0537 | 저장: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H4/smoke_h4c/root/out/v18/H4/oof.npz md5 bd7eba151dfa86a20fd4bea656a7b93d | H11 단독 OOF 0.6376, fold별 0.6352 0.6407 0.6370 0.6416 0.6333 | H3m 0.6164
+PASS E MAIN DONE, oof (2699 x 18), test (3 x 18), fold = oof_v4, fold 5개 시작 줄 rc 0
+PASS E gpu json에 H4c_resume 점검(D, ok True)이 남음 {'step': 3, 'val_loss': 3.0481255054473877, 'val_ba': 0.0611111111111111, 'd_loss': -96.95187449455261, 'd_ba': -0.4388888888888889, 'tol': 1000.0, 'bad_rows': 0, 'gpu': 'cpu', 'versions': {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'numpy': '2.5.5', 'pandas': '3.1.1'}, 'ok': True, 'time': '2026-12-09 04:02:53'}
+PASS G colab/*.py py_compile, colab/*.sh bash -n []
+### H4c SMOKE 통과 | 1418초
+	Command being timed: "out/venv_torch/venv/bin/python -I -W ignore analysis_v18/H4_14b_data/smoke_cpu_h4c.py out/v18/H4/smoke_h4c"
+	User time (seconds): 2405.25
+	System time (seconds): 95.32
+	Percent of CPU this job got: 176%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:38.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1225316
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7
+	Minor (reclaiming a frame) page faults: 38527440
+	Voluntary context switches: 394328
+	Involuntary context switches: 71612
+	Swaps: 0
+	File system inputs: 19368
+	File system outputs: 356448
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+	Command being timed: "bash -c bash analysis_v18/H4_14b_data/run_smoke_h4c.sh"
+	User time (seconds): 2405.26
+	System time (seconds): 95.34
+	Percent of CPU this job got: 176%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:38.33
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1225316
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7
+	Minor (reclaiming a frame) page faults: 38528779
+	Voluntary context switches: 394344
+	Involuntary context switches: 72252
+	Swaps: 0
+	File system inputs: 19368
+	File system outputs: 356448
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
