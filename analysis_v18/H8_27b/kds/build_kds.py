@@ -44,7 +44,8 @@ def run(cmd, check=True):
     r = subprocess.run(cmd, capture_output=True, text=True)
     out = (r.stdout + r.stderr).strip()
     if check and r.returncode != 0:
-        log(f"명령 실패 {cmd}: {out[-800:]}")
+        msg = "\n".join(ln for ln in out.splitlines() if "%|" not in ln and "MB/s]" not in ln)
+        log(f"명령 실패 {cmd} (종료 코드 {r.returncode}): {msg[-1500:]}")
         print("== H8 KDS FAIL ==", flush=True)
         sys.exit(1)
     return out
