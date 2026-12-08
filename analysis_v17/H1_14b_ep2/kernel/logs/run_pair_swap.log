@@ -1,0 +1,43 @@
+===== expq v17_h1_pair_swap 시작 2026-12-08 12:35:21 =====
+### 2026-12-08 12:35:21 v17-H1 짝 차이 (swap) 시작 (5ef72ee)
+b274f039b35b8b527e5076551a4aadb6  tools/eval/ntl_eval.py
+0d628b5419fea7b498a7fe268d83c254  analysis_v15/R6_8b_seed3/pair2.py
+4475e068c1a13ede65f566b83f7c58fd  out/v15/H9/ntl_lora_v15h9_oof.npz
+cd7d461204410907a79f99fe59064681  out/v15/H11/oof.npz
+de3d29f3c5c2e81f261f60e542ab1105  out/v17/H1/oof.npz
+a5e2fd1e7c060f1b91122be6de866e53  out/v15/R12/s_avg3/xenc_scores_clean_avg3.parquet
+--- v18
+  게이트 + Sinkhorn(SK): 0.6446 (기대 0.6446) 맞음
+  [판독기 H9 0.40 / H11 0.60 + X 슬롯 c3]
+--- swap
+  게이트 + Sinkhorn(SK): 0.6446 (기대 0.6446) 맞음
+  [판독기 H9 0.40 / V17 0.60 + X 슬롯 c3]
+  작은 묶음 경로 Δ (세 시나리오 평균) +0.0424 [+0.0326, +0.0525] P(Δ>0) 1.000
+--- 짝 차이 H11 자리 바꾸기 − v18 기준 (10장 가설 판정 입력 주), 바꾸기 − V11
+swap - v18: +0.0089 [+0.0004, +0.0174] P 0.978 fold 4/5 fix 76/brk 52 | 다른 지문 177
+swap - V11: +0.0419 [+0.0293, +0.0556] P 1.000 fold 5/5 fix 221/brk 108 | 다른 지문 480
+### R6 PAIR 끝
+### K PAIR 끝
+	Command being timed: "bash -c bash analysis_v17/H1_14b_ep2/kernel/run_pair_k.sh swap"
+	User time (seconds): 17.59
+	System time (seconds): 0.84
+	Percent of CPU this job got: 39%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:46.67
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 480276
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 131192
+	Voluntary context switches: 49
+	Involuntary context switches: 8090
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 792
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
