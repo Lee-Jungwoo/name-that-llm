@@ -7012,7 +7012,7 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 파일: 설계 [design.md](analysis_v18/H3_llama_ep2/design.md)(3d486b1, 5dd0ee7), 코드 `train_v18h3.py`·`run_v18h3_gpu.sh`·`smoke_cpu.py`, S3 스펙 `spec_S3.md`, 로그 `logs/smoke_cpu.log`·`logs/v18h3_gpu_main_cancelled.log`. 다시 할 때 같은 코드와 같은 명령을 씁니다.
 - 삭제함: `out/v18/H3/run_main/` 30M(Stage 1 행 md5 npz·probe.json 사본), `out/v18/H3/smoke/` 426M. 남김: `out/v18/H3/v18h3_gpu_main.log`·`v18h3_gpu_main.json`.
 
-## 실험 18-H2. (가) H11 가중 탐침 H9 0.2 / H11 0.8 커널 (LB 0.647 → R24 버림) + (나) Llama(v16-H5) 넣은 판독기 앙상블 커널 H9 / H5 / H11 1/3 (짝 차이 +0.0059 묶음 후보, 커밋 실행 통과, 몸통 첫 읽기 4.82h로 제출 보류 권함)
+## 실험 18-H2. (가) H11 가중 탐침 H9 0.2 / H11 0.8 커널 (LB 0.647 → R24 버림) + (나) Llama(v16-H5) 넣은 판독기 앙상블 커널 H9 / H5 / H11 1/3 (짝 차이 +0.0059 묶음 후보, 커밋 실행 통과, 몸통 첫 읽기 4.82h로 제출 보류 — S1 마감, 다시 열 길: 앞 24층·nf4 미리 양자화 사본)
 
 - 설계·결과: `analysis_v18/H2_probe_w08/design.md`, `result.md`. 제출은 S1.
 - (가) `ntl-v18-h2-w08-s` = ntl-v16-h7-s의 설정 넷 줄만 (check_real 5/5), 커널 안 OOF SK 0.673149 일치, 42.7분. LB 0.647 (< 0.651) → 띠대로 R24 버림. OOF 짝 차이 탐침 − v18 −0.0044 [−0.0107, +0.0023].
