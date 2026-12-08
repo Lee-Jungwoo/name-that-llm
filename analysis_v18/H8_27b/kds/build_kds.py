@@ -28,7 +28,8 @@ FILE_B = 2.0e9  # 출력 safetensors 파일 하나 크기(탐침이 파일마다
 PARTS = {  # 이름: (층 범위, 다른 키, 올릴 곳)
     "p1": (range(0, 8), {"embed_tokens.weight"}, ("dataset", f"{OWNER}/ntl-qwen38-27b-t32-p1")),
     "p2": (range(8, 20), set(), ("dataset", f"{OWNER}/ntl-qwen38-27b-t32-p2")),
-    "p3": (range(20, 32), {"norm.weight"}, ("model", f"{OWNER}/{MODEL}/transformers/p3")),
+    # 12-08: 탐침 1차에서 비공개 데이터셋 첫 읽기 26.90GB 환산 2.4분 → S1 답대로 p3도 데이터셋(앞 판 Model p3 v1은 남겨 둠, expq 허용 목록 밖)
+    "p3": (range(20, 32), {"norm.weight"}, ("dataset", f"{OWNER}/ntl-qwen38-27b-t32-p3")),
 }
 SMALL = ["config.json", "tokenizer.json", "tokenizer_config.json", "vocab.json", "merges.txt", "chat_template.jinja",
          "generation_config.json", "LICENSE"]
