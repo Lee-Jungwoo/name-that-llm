@@ -7,7 +7,7 @@ import glob, json, os, subprocess, sys, time
 
 T0 = time.time()
 OUT = "/kaggle/working"
-DEADLINE_S = float(os.environ.get("R9_DEADLINE_S", 2.6 * 3600))
+DEADLINE_S = float(os.environ.get("R9_DEADLINE_S", 1.3 * 3600))  # 2회(12-09): 1.3h
 TRUNK = "/kaggle/tmp/t32"
 
 
@@ -108,7 +108,7 @@ def worker(path, n_rows, budget, res_file):
         if n == "layers":
             dm.update({f"layers.{i}": (0 if i <= split else 1) for i in range(keep)})
         elif n == "embed_tokens":
-            dm[n] = "cpu"
+            dm[n] = 1  # 2회: 올릴 때만 GPU 1(오프로드 훅 없음) → CPU로 옮긴 뒤 몸통에서 뺌
         elif n == "norm":
             dm[n] = 1
         else:
@@ -117,6 +117,13 @@ def worker(path, n_rows, budget, res_file):
     trunk, linfo = AutoModel.from_pretrained(TRUNK, config=cfg, dtype=torch.float16, device_map=dm, attn_implementation="sdpa", output_loading_info=True)
     R["load_s"] = time.time() - t
     trunk.norm = nn.Identity()  # 학습 코드와 같음
+    # 2회: 임베딩은 몸통 밖 CPU nn.Embedding(fp16)으로 직접 찾음(1회: device_map "cpu"를 accelerate가 오프로드로 보고 forward마다 2.37GiB를 GPU 0으로 옮겨 OOM)
+    emb_w = trunk.embed_tokens.weight.detach().to("cpu", torch.float16)
+    emb = nn.Embedding.from_pretrained(emb_w, freeze=True)
+    trunk.embed_tokens = nn.Identity()
+    with torch.cuda.device(1):
+        torch.cuda.empty_cache()
+    R["emb"] = dict(shape=list(emb_w.shape), dtype=str(emb_w.dtype), device="cpu")
     unexpected = [k for k in linfo["unexpected_keys"] if not (re.search(r"layers\.(\d+)\.", k) and int(re.search(r"layers\.(\d+)\.", k).group(1)) >= keep)]
     R["load"] = dict(missing=len(linfo["missing_keys"]), unexpected=len(unexpected), children=names, device_map={k: str(v) for k, v in dm.items() if not k.startswith("layers.")},
                      model_class=type(trunk).__name__, n_orig=n_orig, keep=len(trunk.layers), split_last_gpu0=split)
@@ -171,7 +178,7 @@ def worker(path, n_rows, budget, res_file):
             mask[r_, :len(s)] = 1
             pool[r_, starts[i]:len(s)] = 1
         with torch.autocast("cuda", dtype=torch.float16):
-            out = trunk(input_ids=ids, attention_mask=mask, output_hidden_states=True, use_cache=False)
+            out = trunk(inputs_embeds=emb(ids).to("cuda:0"), attention_mask=mask, output_hidden_states=True, use_cache=False)
         feats = []
         for j, (d, nm) in enumerate(zip(depths, norms)):
             h = out.hidden_states[d]
@@ -261,8 +268,7 @@ log("nvidia-smi:\n" + sh("nvidia-smi --query-gpu=name,memory.total --format=csv"
 log("python", sys.version.split()[0], "| 처음 판:", sh(f"{sys.executable} -c 'import torch,transformers;print(torch.__version__, torch.version.cuda, transformers.__version__)'")[1].strip())
 res = dict(install={})
 for name, cmd, to in (("transformers", f"{sys.executable} -m pip install -q 'transformers==5.24.1'", 900),
-                      ("fla", f"{sys.executable} -m pip install -q flash-linear-attention", 600),
-                      ("causal_conv1d", f"{sys.executable} -m pip install -q causal-conv1d --no-build-isolation", 900)):
+                      ("fla", f"{sys.executable} -m pip install -q flash-linear-attention", 600)):  # 2회: causal-conv1d는 1회에 빌드 900초 시간 초과 → 안 깖
     t = time.time()
     rc, out = sh(cmd, timeout=to)
     res["install"][name] = dict(rc=rc, s=round(time.time() - t, 1), tail=out[-400:])
@@ -272,22 +278,32 @@ for name, cmd, to in (("transformers", f"{sys.executable} -m pip install -q 'tra
 t = time.time()
 idx = sorted(glob.glob("/kaggle/input/**/index_p*.json", recursive=True))
 os.makedirs(TRUNK, exist_ok=True)
-wm, tot = {}, 0
+wm, tot, COPY = {}, 0, []
 for ix in idx:
     d = os.path.dirname(ix)
     j = json.load(open(ix))
     wm.update(j["weight_map"])
     tot += j["metadata"]["total_size"]
-    for f in glob.glob(os.path.join(d, "*.safetensors")):
+    for f in glob.glob(os.path.join(d, "*.safetensors")):  # 2회: 지역 디스크로 순차 복사(1회 from_pretrained가 gcsfuse에서 2.49h)
         dst = os.path.join(TRUNK, os.path.basename(f))
         if not os.path.exists(dst):
-            os.symlink(f, dst)
+            COPY.append((f, dst))
     if os.path.exists(os.path.join(d, "config.json")):
         for f in os.listdir(d):
             if f.endswith((".json", ".txt", ".jinja")) and not f.startswith(("index_", "manifest_", "dataset-")):
                 dst = os.path.join(TRUNK, f)
                 if not os.path.exists(dst):
                     os.symlink(os.path.join(d, f), dst)
+tc = time.time()
+from concurrent.futures import ThreadPoolExecutor
+def _cp(a):
+    rc_, out_ = sh(f"dd if='{a[0]}' of='{a[1]}' bs=64M status=none")
+    return rc_
+with ThreadPoolExecutor(4) as ex:
+    rcs = list(ex.map(_cp, COPY))
+res["copy"] = dict(files=len(COPY), s=time.time() - tc, rc=rcs, df=sh("df -h /kaggle/tmp")[1])
+log(f"지역 복사 {len(COPY)}개 {sum(os.path.getsize(b) for _, b in COPY) / 1e9:.2f}GB {res['copy']['s']:.1f}초 rc {set(rcs)} | {res['copy']['df'].splitlines()[-1]}")
+assert set(rcs) == {0}, rcs
 json.dump({"metadata": {"total_size": tot}, "weight_map": wm}, open(os.path.join(TRUNK, "model.safetensors.index.json"), "w"))
 res["trunk"] = dict(index=idx, keys=len(wm), bytes=tot, files=len(glob.glob(TRUNK + "/*.safetensors")))
 log(f"몸통 폴더 {TRUNK}: index {idx}, 키 {len(wm)}, {tot / 1e9:.2f}GB, safetensors {res['trunk']['files']}개 ({time.time() - t:.1f}초)")
