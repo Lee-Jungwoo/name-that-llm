@@ -7116,6 +7116,23 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v16/H5_llama8b_l24/design.md), 결과 [result.md](analysis_v16/H5_llama8b_l24/result.md), 코드 `train_h5.py`·`run_h5_gpu.sh`·`smoke_cpu.py`, 로그 `analysis_v16/H5_llama8b_l24/logs/`.
 
+## 실험 18-H6b. 12-10 B·B0·C′의 우리 판독기 H11 → V17H1 — B′·C″ 커널 틀, B0 두 판 명령, 결과 전 덧붙임 (CPU만, GPU 0분, push·실행·제출 0)
+
+| 항목 | 값 |
+|---|---|
+| 설계 | `design.md` 089fe4a(결과 전). 근거 S8 반성 11회 4.1: V17H1 단독 OOF 0.6587 > H11 0.6376(+0.0211 [+0.0103, +0.0330]) |
+| B′ | A + V17H1 fold 3, 로그 공간 w 0.10, B와 같은 자리·가드. `kernel_Bp/` 점검 PASS(H6 kernel_B와 다른 셀 = 판독기·실행·끝 셋). 띠 = B(±0.009) |
+| C″ | A − q14v5(plain w 3.0·twin·gauss) + V17H1 fold 3(w 3.0). q14v5 OOF로 학습한 뒤쪽 머리 없음(V22 코드) → 머리 재학습 불필요. 시간 규칙 k = 3(가장 빠듯한 경우 −0.00h), 커널 안 마감 2.17h. `kernel_Cpp/` PASS, 대체 `kernel_Cppw/`(C′의 H11 → V17H1). 띠 = C′(±0.012) |
+| B0 두 판 | `b0_two.sh real`(12-10 00:00 뒤): 공개 fold OOF → `b0_convert.py` → ntl_eval 5회 → `b0_decide.py`. 규칙: **Δ_V17 > Δ_H11(그리고 > 0)이면 B 대신 B′, C 자리는 C″**; Δ_V17 ≤ Δ_H11이면 B·C′ 그대로; B0 2시간 실패면 B′로 w 0.10 탐침 |
+| smoke | `smoke_v17.py` 19/19(가짜 V17H1·H11 데이터셋, 작은 40층: H11 파일을 읽지 않음, V17H1 없으면 skip, B′ 섞기 값 = 공식, C″ READY/DEGENERATE), `smoke_b0.py` 8/8(공개 OOF 형식 셋·멈춤 넷), `b0_two.sh standin` 끝까지 돎(대역, 숫자 안 씀) |
+
+### 배운 것
+
+- 공개 스택에서 q14v5는 plain·twin·gauss 세 칸이고, 그 뒤 단계(V1 GLM·PB-115)는 최종 로짓만 받습니다. 그래서 같은 몸통의 더 강한 판독기로 그 칸을 바꾸는 일은 머리 재학습 없이 되지만, twin·gauss 머리는 잃습니다.
+- V17H1 커널 칸은 V17H1 데이터셋 말고도 H11 데이터셋(학습 토크나이저 파일)이 있어야 합니다.
+
+파일: 설계 [design.md](analysis_v18/H6b_v17reader/design.md), 결과 [result.md](analysis_v18/H6b_v17reader/result.md), 코드·틀 `analysis_v18/H6b_v17reader/`, 로그 `analysis_v18/H6b_v17reader/logs/`.
+
 ## 실험 18-H7. "0.73 → 0.76" — 토론·공개 판 조사, C′(공개 약한 칸 q25_14·DeBERTa → 우리 H11) 커널 틀, GLM 우도 커버리지 셈 (CPU만, GPU 0분, push·실행·제출 0)
 
 | 항목 | 값 |

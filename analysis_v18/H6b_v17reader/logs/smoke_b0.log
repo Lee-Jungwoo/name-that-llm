@@ -1,0 +1,10 @@
+PASS F1 한 배열·확률·공개 순서·섞은 행 → 우리 순서·train 순서 log 확률(원본과 같음) == B0 CONVERT OK == /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H6b/smoke_b0/o1.npz (덮은 행 2699/2699, 단독 
+PASS F2 판독기별 배열 q14v5·q8v5·ll8v5 → Σ w·log_softmax(3·2·1) 정규화 == B0 CONVERT OK == /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H6b/smoke_b0/o2.npz (덮은 행 2699/2699, 단독 
+PASS F3 parquet id + 라벨 열 → 같은 값 == B0 CONVERT OK == /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H6b/smoke_b0/o3.npz (덮은 행 2699/2699, 단독 
+PASS E1 labels 없음 → 멈춤, --labels-sorted면 통과 
+PASS E2 train 행을 다 덮지 못함 → 멈춤, --allow-partial이면 빠진 행 NaN 
+PASS E3 이름 모르는 (N,18) 배열 둘 → 멈춤(내용 목록 찍음), --key로 고르면 통과 
+PASS E4 라벨 집합 다름 → 멈춤 
+PASS S 대역 PUB(우리 OOF로 만든 가짜) → out/v18/H6b/b0_standin/pub.npz 
+### smoke_b0: 8/8 PASS (/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v18/H6b/smoke_b0)
+[9.08초, 최대 134184KB]

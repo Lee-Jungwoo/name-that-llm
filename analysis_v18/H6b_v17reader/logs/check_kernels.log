@@ -1,0 +1,51 @@
+PASS K1 원본 셀 수 그대로 36 / 36
+PASS K2 판독기 스크립트 셀 = h6b_v17.py 그대로(make_v17_reader.py 출력) 
+PASS K3 끝 셀 = H6 정리·완료 표시(== H6 KERNEL DONE ==) 
+PASS K4 원본 셀 중 바뀐 셀 0 []
+PASS K5 H6 kernel_B와 다른 셀 = 판독기·실행·끝 셀 셋뿐, 셀 수 같음 [27, 29, 39]
+PASS K6 셀 셋이 첫 V1 셀 바로 앞 [27, 28, 29]
+PASS K7 섞기 셀 = H6 h6_mix.py 그대로 
+PASS K8 실행 셀 = H6 B 실행 셀에서 스크립트·npz 이름(머리 주석 빼고)만 다름, 상수 w 0.10·fold 3·7.3h 
+PASS M1 id 우리 계정·새 slug blkbeansoymilk/ntl-v18-h6b-bp
+PASS M2 비공개·인터넷 끔·GPU·T4 
+PASS M3 docker_image·id_no 없음 
+PASS M4 출처 = 원본 + 우리 데이터셋 둘(ntl-v15-h11-weights 토크나이저, ntl-v17-h1-weights), 빈 slug 0 {'dataset_sources': 29, 'kernel_sources': 10, 'model_sources': 9, 'competition_sources': 1}
+PASS M5 14B 몸통 = 공식 Kaggle Models qwen-lm/qwen-3 14b-base 
+PASS G1 지금 expq 가드로는 push가 막힘(남의 출처 > 0; 12-10 00:00 전 안전장치), 우리 출처는 막힘 목록에 없음 남의 출처 41개
+판정: PASS (Bp, blkbeansoymilk/ntl-v18-h6b-bp, 셀 36 -> 40)
+PASS K1 원본 셀 수 그대로 36 / 36
+PASS K2 판독기 스크립트 셀 = h6b_v17.py 그대로(make_v17_reader.py 출력) 
+PASS K3 끝 셀 = H6 정리·완료 표시(== H6 KERNEL DONE ==) 
+PASS K4 원본 셀 중 바뀐 셀 = infer.py·MODELS 둘 [22, 25]
+PASS K5 바뀐 infer.py 셀 = H7 kernel_Cp의 것과 같은 글자(ext 칸) 
+PASS K6 MODELS: ['q14v5'] 빠짐, 나머지 칸 원문 그대로, v17h1 ext 한 칸 w 3.0 경로 /kaggle/temp/h6b_v17.npz ['v17h1', 'q8v5', 'll8v5', 'n14b_clean', 'q25_14', 'deb']
+PASS K7 판독기 plain 가중 합 그대로(10.5) 10.5 → 10.5
+PASS K8 MODELS 셀의 다른 줄(infer 명령 인자 등) 원문 그대로 
+PASS K9 ext 셀 = H7 h7_ext.py 그대로 
+PASS K10 실행 셀 상수 CPP_FOLDS 3·CPP_STOP_H 2.17·CPP_W 3.0, 표시 READY/DEGENERATE, h6b_v17.py 
+PASS K11 실행 셀 코드 = H7 C′ 실행 셀에서 이름·표시·상수만 다름 
+PASS M1 id 우리 계정·새 slug blkbeansoymilk/ntl-v18-h6b-cpp
+PASS M2 비공개·인터넷 끔·GPU·T4 
+PASS M3 docker_image·id_no 없음 
+PASS M4 출처 = 원본 + 우리 데이터셋 둘(ntl-v15-h11-weights 토크나이저, ntl-v17-h1-weights), 빈 slug 0 {'dataset_sources': 29, 'kernel_sources': 10, 'model_sources': 9, 'competition_sources': 1}
+PASS M5 14B 몸통 = 공식 Kaggle Models qwen-lm/qwen-3 14b-base 
+PASS G1 지금 expq 가드로는 push가 막힘(남의 출처 > 0; 12-10 00:00 전 안전장치), 우리 출처는 막힘 목록에 없음 남의 출처 41개
+판정: PASS (Cpp, blkbeansoymilk/ntl-v18-h6b-cpp, 셀 36 -> 40)
+PASS K1 원본 셀 수 그대로 36 / 36
+PASS K2 판독기 스크립트 셀 = h6b_v17.py 그대로(make_v17_reader.py 출력) 
+PASS K3 끝 셀 = H6 정리·완료 표시(== H6 KERNEL DONE ==) 
+PASS K4 원본 셀 중 바뀐 셀 = infer.py·MODELS 둘 [22, 25]
+PASS K5 바뀐 infer.py 셀 = H7 kernel_Cp의 것과 같은 글자(ext 칸) 
+PASS K6 MODELS: ['q25_14', 'deb'] 빠짐, 나머지 칸 원문 그대로, v17h1 ext 한 칸 w 2.0 경로 /kaggle/temp/h6b_v17.npz ['q14v5', 'q8v5', 'll8v5', 'n14b_clean', 'v17h1']
+PASS K7 판독기 plain 가중 합 그대로(10.5) 10.5 → 10.5
+PASS K8 MODELS 셀의 다른 줄(infer 명령 인자 등) 원문 그대로 
+PASS K9 ext 셀 = H7 h7_ext.py 그대로 
+PASS K10 실행 셀 상수 CPP_FOLDS 1·CPP_STOP_H 1.5·CPP_W 2.0, 표시 READY/DEGENERATE, h6b_v17.py 
+PASS K11 실행 셀 코드 = H7 C′ 실행 셀에서 이름·표시·상수만 다름 
+PASS M1 id 우리 계정·새 slug blkbeansoymilk/ntl-v18-h6b-cppw
+PASS M2 비공개·인터넷 끔·GPU·T4 
+PASS M3 docker_image·id_no 없음 
+PASS M4 출처 = 원본 + 우리 데이터셋 둘(ntl-v15-h11-weights 토크나이저, ntl-v17-h1-weights), 빈 slug 0 {'dataset_sources': 29, 'kernel_sources': 10, 'model_sources': 9, 'competition_sources': 1}
+PASS M5 14B 몸통 = 공식 Kaggle Models qwen-lm/qwen-3 14b-base 
+PASS G1 지금 expq 가드로는 push가 막힘(남의 출처 > 0; 12-10 00:00 전 안전장치), 우리 출처는 막힘 목록에 없음 남의 출처 41개
+판정: PASS (Cppw, blkbeansoymilk/ntl-v18-h6b-cppw, 셀 36 -> 40)
