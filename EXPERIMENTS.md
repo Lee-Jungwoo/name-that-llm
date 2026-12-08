@@ -7226,6 +7226,7 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 삭제함: stage1_ckpt.pt 172M, kernel_smoke_standin 128M, v17ds 287M(하드 링크), .tmp 48K, work 700K; Kaggle 탐침 커널 5개·QUEUED 커널 2개.
 
 ## 실험 19-H1. v19 커널의 V17H1 test 평균 fold 0·1·2 → fold 0~4 (학습 없음) — 제출 준비 끝, LB는 S1 (Kaggle T4 × 2 커밋 실행 0.67h)
+- **S1 판정(12-09)**: 제출 59558760 **Public LB 0.658**(v19 0.659 대비 −0.001, 미리 적은 띠 0.649~0.659 잡음 안) → 기록만. 14B test fold 3 → 5 평균은 LB를 움직이지 않음. 기준은 v19(3 fold) 그대로.
 
 - 가설: V17H1(14B 둘째 epoch) test 로짓을 fold 5개로 평균하면 분산이 줄어 LB +0.001~+0.005(추정). 바꾼 것은 커널 설정 `r22_h17_folds` 3 → 5 한 줄(design 12c0814에 diff).
 - 시간: k3 채점 실측 1.68~2.27h(17:06 제출, 18:47 PENDING, 19:22 LB) + fold 2개 → 5 fold 숨은 test 약 2.45~3.43h < 8.0h → R22(넘칠 때만 fold 3) 안 씀.
