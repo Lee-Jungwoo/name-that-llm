@@ -121,3 +121,10 @@ run_smoke.sh는 bootstrap과 같은 사슬(H8 → H8b → H11 → v17-H1 → v18
 ## 9. 요청서
 
 `req/s4_request_main.md`(종류 colab, A100만, GPU 10h, 외부 가중치 줄)와 `req/smoke_cpu.json`(expq cpu)입니다. S4에는 S1이 보냅니다. 시작 조건은 smoke 통과입니다.
+
+## 10. smoke 결과 (12-08 17:30)
+
+- expq `v18_h9_smoke` (4aeace2, 44.9분, 최대 1.55GB): **35개 모두 PASS, FAIL 0, "### v18-H9 SMOKE 통과"**, 종료 코드 0. 재생성 사본 = 저장소(md5 fe6750bb…).
+- 배치 해시 seed 44 = 467e397f7d40. H11 smoke(42)·v17-H1 smoke(43)와 다릅니다.
+- expq가 'failed'로 적은 것은 E 경우가 일부러 낸 AssertionError의 Traceback 줄 탓입니다(v17-H1 smoke와 같음).
+- 로그 `logs/smoke_cpu.log`. smoke 산출(`out/v18/H9/smoke`)은 지웠습니다.
