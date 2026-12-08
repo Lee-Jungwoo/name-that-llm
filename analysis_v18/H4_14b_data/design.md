@@ -216,3 +216,41 @@ S1 inbox `H4v18_v19_baseline.md`(12-08 19:2x, W팀장 전달)대로 덧붙입니
 - 카드 번호는 v18-H4 그대로입니다.
 - 층 수: S1 문장에는 "25층"이라 적혔지만, 실제 실행은 **27층(L27A-Q14)**입니다. 탐침 P2 7.95GiB로 25층 분기(4.2절)를 타지 않았습니다(S3 시작 보고, 12-08 06:39). 설계는 27층 그대로 둡니다.
 - 이 PC가 내는 판정 재료(9장 1~4)는 바뀌지 않습니다. `ntl_eval.py --mode replace --slot lora`는 이 PC의 참고값이며, v19 구성 위의 Δ가 아닙니다.
+
+## 덧붙임 (12-09, 결과 전): PC → Colab 이어 하기 (T1 "실험 v18-H4 이어 하기", task task_1f1a3dd80776)
+
+사용자가 12-09 03:3x에 PC(WSL)를 내렸고, Stage 1은 10,802/17,185스텝 체크포인트(md5 `32d74760…`)에서 멈췄습니다(`out/orchestration/wsl/outbox/H4v18_stopped.md`). S1 지시(`out/orchestration/spec_T1_v18_H4colab.md`)대로 **같은 실험을 Colab에서 이어** 끝냅니다. 이 절은 Colab VM을 띄우기 전, 점 6 이후 결과를 보기 전에 씁니다. 3장 데이터, 6장 시간 규칙(Stage 1 예산 41.822h는 누적 train_sec), 7장 멈춤(점 6·7·8의 (a)(b), fold 0 문턱 0.6252), 9장 판정 재료(주 입력 = 위 R18 v19 기준 덧붙임 3a78d2a)는 그대로입니다.
+
+### 바뀌지 않는 것 (S1 12-09)
+- **nf4 그대로**(bitsandbytes `quant_4bit=True`, double quant, compute bf16, 임베딩 bf16, LoRA fp32). U3(Colab bf16)는 새 학습 대상 규칙이고, 이어 하기는 그 예외입니다. bf16 백본으로 바꾸면 새 실험이므로 하지 않습니다.
+- probe.json은 다시 재지 않습니다(PC 값 P2 4 x 2, md5 `10c5f26f…`, `apply_probe` assert). 배치 4 x 2·stage1_frac 1.0·행 137,473·스텝 17,185는 체크포인트 assert가 봅니다. NTL_CFG는 쓰지 않습니다(늘 `{}`).
+- 외부 가중치: 없음. 공식 `Qwen/Qwen3-14B-Base` revision 0b0bd373(VM이 받고 sha256 8개를 2장 값과 대조)과 우리 LoRA 체크포인트만.
+
+### 실행 사본 (`make_h4v18c_run.py` → `train_h4v18c_run.py`, v15-H6c 틀, 원본 train_h4v18.py md5 `20360d93…`는 고치지 않음)
+| 바꾼 것 | 내용 |
+|---|---|
+| 경로 | `H4C_ROOT`(VM `/content/repo`), 백본 기본 `/content/models/Qwen3-14B-Base`. 산출 `out/v18/H4/`, 작업 `run_main/`, tag v18h4 그대로 |
+| VM 멈춤 | `NTL_STOP_AT`(VM_START + STOP_H) − 10분이면 Stage 1은 갱신 경계에서 체크포인트 저장 후 `== H4v18 VM STOP ==`(종료 코드 3). Stage 2는 fold 시작 전에 남은 분 < 필요 분(마지막 초/스텝 × 540 ÷ 60 × 1.15 + 8분, 없으면 60분)이면 VM STOP. 끝난 fold는 다음 VM에서 읽기만 |
+| 이어 하기 점검 (S1 12-09) | 체크포인트 스텝이 10,802일 때(첫 Colab VM) 학습을 잇기 전에 그 가중치로 fold 0 540행 검증 손실·BA를 한 번 재서 **PC 62.5% 점(스텝 10,741) 1.2032 / 0.5426**과 비교. **손실 또는 BA의 |차이| > 0.02(추정 허용)**이거나 로짓 NaN·inf 행이 있으면 `== H4v18 RESUME MISMATCH ==`(종료 코드 4), 체크포인트를 새로 쓰지 않고 멈춘 뒤 S1에 알림(이어 하지 않음). 결과는 `run_main/H4c_resume_check.json`, gpu json `checks.H4c_resume`. bitsandbytes·torch 판 차이(nf4 커널)를 보는 점검입니다. 점 5와 61스텝 차이는 허용 안에 든다고 봄(추정) |
+| 기록 줄 | 정밀도 줄(GPU·capability), Stage 1 배치 순서 해시(VM마다 같아야 함), 시작 줄의 NTL_STOP_AT |
+
+### GPU
+- **L4**(sm 8.9, 22.5GB; A100도 같은 bf16 경로라 됨). 최대 메모리 8.11GiB·상한 10.5GiB 그대로.
+- **T4는 쓰지 않습니다**(S1 문장 "L4나 T4"와 다름): PC 코드가 bf16 autocast(sm ≥ 8)를 assert하고, T4에서 돌리려면 fp16 autocast + GradScaler로 바꿔야 해 nf4 compute dtype이 바뀝니다(bf16 → fp16, 마지막 norm을 쓰지 않는 은닉 상태라 넘침 위험). 그것은 "nf4 그대로 이어 하기"가 아니라 정밀도 변경이므로 하지 않습니다. 실행 사본은 T4에서 시작 assert로 멈춥니다.
+- 세션: S4 **대기 4**. 12-12 00:00 전에는 ntl- 1세션(v18-H9 L4가 씀). 그 세션이 비면(H9 끝) 같은 L4 VM을 `vm_handover.py`로 넘겨 받으면 14B 베이스를 다시 받지 않아도 됩니다.
+- VM: `STOP_H` 기본 **2.0h**(S1 "VM 2h 단위"). S4가 더 긴 VM(최대 3.7h)을 줄 수 있으면 그만큼 준비 몫이 줄어듭니다.
+
+### 시간 추정과 GPU 상한 (VM 전 추정; 첫 VM 실측으로 다시 셈해 결과 전에 덧붙임)
+- L4 초/스텝(추정): v15-H6c(14B 18층 nf4 4 x 2, L4) 실측 약 2.7 s/스텝 × 27/18 ≈ **4.05 s/스텝**(PC 3060 6.58의 0.62배).
+- 남은 일: Stage 1 6,383스텝 × 4.05 ≈ 7.2h, 곡선 점 6·7·8 예측, Stage 2 5 fold × 540스텝 × 4.05 ≈ 3.0h, 예측 약 0.4h → **계산 약 10.6h**.
+- VM 2h마다 준비(GPU·올리기·베이스 29.5GB 받기·sha256) 약 0.4h + 멈춤 여유 10분 → 쓸 수 있는 몫 약 1.4h. Stage 2는 fold 하나 약 50분이라 VM 하나에 fold 하나(추정). → VM 약 11개 × 2h ≈ **22h**, × 1.2 = **약 26h**(추정, 30h 안). 3.7h VM이면 약 5개 ≈ 18.5h(추정).
+- 규칙: 첫 VM의 실측 초/스텝(로그 `[stage1] … 분`과 스텝 차이)으로 같은 식을 다시 셈하고 **셈 × 1.2를 GPU 상한**으로 이 절 아래에 결과 전에 덧붙입니다. 30h를 넘으면 S1에 status "결정 요청"(기본값: 계속).
+- Stage 1 예산(설계 6장 (d)) 41.822h는 누적 train_sec(PC 20.577h)로 셉니다. Colab 몫은 남은 21.2h 안이라 걸리지 않습니다(추정).
+
+### 데이터 확인 (12-09, 학습 결과와 무관)
+- 대리 행 파일(3.3절의 남은 틈)은 서버에 있어 VM에 올립니다. 서버에서 미리 셈: 풀 D 본문(정규화)과 `out/v14/H41/proxy/h41_proxy.parquet` 2,700행 겹침 **0**, `out/v15/R7/proxy/r7_proxy.parquet` 3,595행 겹침 **0**. VM의 T3도 같은 값을 assert합니다.
+
+### 산출·삭제 (8·11장에 더함)
+- Colab 로그 `out/v18/H4/main.log`(VM마다 `vmlogs/main_vm<n>.log`), `vmlogs/`, `fetch.log`. PC 로그 `h4v18_gpu_main.log`는 그대로 둡니다.
+- 첫 VM 전에 PC 파일(체크포인트·곡선·probe·gpu json)을 `out/v18/H4/pc_backup/`에 복사해 둡니다. 판정 입력 뒤 체크포인트와 함께 지웁니다(`pc_backup/`의 체크포인트, `out/v18/H4/smoke_h4c/`, `out/v18/H4/work/`). 미결·멈춤이면 남깁니다.
+- CPU smoke: `smoke_cpu_h4c.py`(작은 무작위 Qwen3, 실제 풀 D T3, 이어 하기·어긋남·VM STOP·fold 앞 VM STOP·끝까지), 로그 `logs/smoke_cpu_h4c.log`, expq.
