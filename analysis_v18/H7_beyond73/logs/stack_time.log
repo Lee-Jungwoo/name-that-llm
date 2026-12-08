@@ -1,0 +1,50 @@
+### v18-H7 공개 스택 시간 모형 (추정)
+
+N 4000 | a: 우리 실측 속도
+   q14v5        2.42 h
+   q8v5         0.68 h
+   ll8v5        0.62 h
+   n14b_clean   0.78 h
+   q25_14       0.43 h
+   deb          0.09 h
+   setup+판독기 합  5.17 h → GSQ 시작 마감 4.5h 넘음(GSQ 건너뜀)
+   C′ H11 fold 1: 0.49 h − 뺀 q25_14·deb 0.52 h = Stage 1 끝 -0.03 h → 규칙(≤ +0.25h) 통과
+   C′ H11 fold 2: 0.85 h − 뺀 q25_14·deb 0.52 h = Stage 1 끝 +0.33 h → 규칙(≤ +0.25h) 넘음
+   C′ H11 fold 3: 1.21 h − 뺀 q25_14·deb 0.52 h = Stage 1 끝 +0.69 h → 규칙(≤ +0.25h) 넘음
+
+N 4000 | b: 공개 경로 2배 빠름
+   q14v5        1.25 h
+   q8v5         0.38 h
+   ll8v5        0.35 h
+   n14b_clean   0.43 h
+   q25_14       0.26 h
+   deb          0.09 h
+   setup+판독기 합  2.90 h → GSQ 시작 마감 4.5h 안
+   C′ H11 fold 1: 0.49 h − 뺀 q25_14·deb 0.35 h = Stage 1 끝 +0.14 h → 규칙(≤ +0.25h) 통과
+   C′ H11 fold 2: 0.85 h − 뺀 q25_14·deb 0.35 h = Stage 1 끝 +0.50 h → 규칙(≤ +0.25h) 넘음
+   C′ H11 fold 3: 1.21 h − 뺀 q25_14·deb 0.35 h = Stage 1 끝 +0.87 h → 규칙(≤ +0.25h) 넘음
+
+N 6000 | a: 우리 실측 속도
+   q14v5        3.47 h
+   q8v5         0.95 h
+   ll8v5        0.89 h
+   n14b_clean   1.13 h
+   q25_14       0.61 h
+   deb          0.10 h
+   setup+판독기 합  7.28 h → GSQ 시작 마감 4.5h 넘음(GSQ 건너뜀)
+   C′ H11 fold 1: 0.66 h − 뺀 q25_14·deb 0.70 h = Stage 1 끝 -0.04 h → 규칙(≤ +0.25h) 통과
+   C′ H11 fold 2: 1.20 h − 뺀 q25_14·deb 0.70 h = Stage 1 끝 +0.50 h → 규칙(≤ +0.25h) 넘음
+   C′ H11 fold 3: 1.74 h − 뺀 q25_14·deb 0.70 h = Stage 1 끝 +1.03 h → 규칙(≤ +0.25h) 넘음
+
+N 6000 | b: 공개 경로 2배 빠름
+   q14v5        1.77 h
+   q8v5         0.51 h
+   ll8v5        0.48 h
+   n14b_clean   0.61 h
+   q25_14       0.34 h
+   deb          0.10 h
+   setup+판독기 합  3.97 h → GSQ 시작 마감 4.5h 안
+   C′ H11 fold 1: 0.66 h − 뺀 q25_14·deb 0.44 h = Stage 1 끝 +0.22 h → 규칙(≤ +0.25h) 통과
+   C′ H11 fold 2: 1.20 h − 뺀 q25_14·deb 0.44 h = Stage 1 끝 +0.76 h → 규칙(≤ +0.25h) 넘음
+   C′ H11 fold 3: 1.74 h − 뺀 q25_14·deb 0.44 h = Stage 1 끝 +1.30 h → 규칙(≤ +0.25h) 넘음
+### stack_time 끝

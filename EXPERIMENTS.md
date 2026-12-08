@@ -7108,3 +7108,23 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - nf4 8B 앞 24층도 3060 12GB에서 마이크로 배치 8로 6.8GiB 안에 들었고, 실측 속도는 탐침 × 1.16으로 예상과 맞았습니다.
 
 파일: 설계 [design.md](analysis_v16/H5_llama8b_l24/design.md), 결과 [result.md](analysis_v16/H5_llama8b_l24/result.md), 코드 `train_h5.py`·`run_h5_gpu.sh`·`smoke_cpu.py`, 로그 `analysis_v16/H5_llama8b_l24/logs/`.
+
+## 실험 18-H7. "0.73 → 0.76" — 토론·공개 판 조사, C′(공개 약한 칸 q25_14·DeBERTa → 우리 H11) 커널 틀, GLM 우도 커버리지 셈 (CPU만, GPU 0분, push·실행·제출 0)
+
+| 항목 | 값 |
+|---|---|
+| 설계 | `design.md` b6ce83a(결과 전), 판정 기준 design 4장 |
+| (가) 조사 | 대회 토론 166주제·682글 전부, 공개 노트북 25판(코드만), V22 셀별 시간 모형. 요소 15줄 중 **채택 가능(할 수 있음 + GPU ≤ 10h + 근거 ≥ +0.005) 0개** → 실패 기준대로면 12-10 뒤 첫 주 = A·B·C′, 카드 닫음(판정 S1) |
+| 기준 밖 가장 큰 근거 | Qwen3.8-27B dense LoRA 판독기: 토론 fold 0 단독 **0.711**(약 250k 글 먼저) vs 같은 설정 29k 0.596, 우리 H11 fold 0 0.6352. A100 40GB에서 약 13 ~ 18h(추정) → 10h 넘음 |
+| 0.731 ~ 0.735 공개 판 | 모두 V22와 같은 판독기·입력 46개, 결정 층 상수만 다름(형제 odds 0.6, Sinkhorn 0.35, 따옴표 마스크(다른 사람 LB −0.005 두 번), PB-115 C·LGB). 검증 LB 최고 0.730 |
+| (나) C′ 틀 | `kernel_Cp/` = A − q25_14 − DeBERTa + H11 fold 1(w 2.0, 시간 규칙 셈값). 점검 PASS, smoke 14/14. 공개 근거로 기대를 −0.010 ~ +0.002로 낮춤(q25_14를 더 강한 판으로 바꿔 0.651 → 0.647, 자체 판독기 넣기·바꾸기 22번 모두 바탕 아래) |
+| (다) 커버리지 | 우리 v18 OOF: GLM 질량 상위 40% 안 진짜 GLM 행 **R(0.40) = 1.0000**(30% 0.9900) → 40% 위 추가 이득 +0.0000 → 커버리지 축 닫음. 공개 근거도 같음(정직 OOF 20% ≥ 100%, LB 40% vs 50% 같음) |
+| 묶음 후보 | segrun `--seq-batch 8` 버그(2×T4에서 글 2.6%의 토큰 점수가 깨짐; 54특징 머리 OOF +0.010 ~ +0.012, PB-115 +0.000, `--pack`이 1.4배 빠름), 320토큰, 결정 층 후처리 |
+
+### 배운 것
+
+- 공개 노트북 줄(0.716 → 0.730)은 결정 층 상수로 한 걸음 +0.001 ~ +0.003씩 올랐고, 지금은 재실행 흔들림(±0.002) 안입니다. 0.76+ 팀의 방법은 공개 노트북에 없습니다.
+- 토론의 숫자 근거는 "더 큰 dense 판독기 + 많은 데이터" 쪽을 가리킵니다(27B fold 0 0.711, 단독 LB 0.681). 같은 크기 판독기를 공개 스택에 넣거나 바꾸는 일은 22번 모두 바탕 아래였습니다.
+- GLM 우도 단계는 커버리지 20 ~ 30%에서 이미 거의 다 얻습니다. 40% 상한 위로 시간을 쓰는 것은 의미가 없고, 거꾸로 상한을 내려 판독기 시간을 살 수 있습니다(참고, 요소 둘).
+
+파일: 설계 [design.md](analysis_v18/H7_beyond73/design.md), 결과 [result.md](analysis_v18/H7_beyond73/result.md), 조사 [survey.md](analysis_v18/H7_beyond73/survey.md), 커버리지 [coverage.md](analysis_v18/H7_beyond73/coverage.md), 코드 `fetch_disc.sh`·`nb_diff.py`·`coverage.py`·`stack_time.py`·`make_kernel_cp.py`·`check_kernel_cp.py`·`smoke_cp.py`·`h7_ext.py`, 커널 틀 `kernel_Cp/`, 로그 `analysis_v18/H7_beyond73/logs/`. 원자료는 `out/v18/H7/`(git 제외).
