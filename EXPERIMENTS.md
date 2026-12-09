@@ -7267,3 +7267,15 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v19/TPU/design.md), 결과 [result.md](analysis_v19/TPU/result.md), 커널 `analysis_v19/TPU/kernel_cl6*/`, 탐침 `analysis_v19/TPU/probe_tpu*/`.
 - 삭제함: Kaggle QUEUED 커널 4개(ntl-v19-tpu-cl6, -cl6b, -probe-v6-2140, -probe-v5-2157). 서버 산출물 없음.
+
+## 실험 19-H7. V1 `--pack` 속도 실측 탐침 — ApackDc 넘침 없음, 제안 "ApackDc 그대로" (Kaggle T4 × 2, 쿼터 1.81h)
+
+- 가설: 2×T4에서 V1 `ntl-segrun --pack`이 seq-batch 8보다 1.047배 넘게 빨라서 ApackDc(V1_COST 행 비용 ×0.83, 약 984글)가 GLM-5.3 예산을 넘지 않는다.
+- 방법: train 200글(seed 0, 실제 토큰 행 29,087)을 A′ V1 payload의 `run_pipeline.py` 그대로 GLM-5.3·Flash × 없음/pack 네 판, `ntl-segrun` 호출마다 올리기("context ready"까지)·계산을 나눠 잼. 커널 `ntl-v19-h7-v1probe2`(첫 슬러그 QUEUED 20분 뒤 지움).
+- 결과: 행당 초(ready 나눔) GLM-5.3 0.036315 → 0.018836(**1.928배**), Flash 0.024971 → 0.021772(**1.147배**), 합친 s 1.509. GPU 사용률로 나누면 GLM-5.3 1.290배, Flash 1.022배. 차이는 두 판 모두에 나오는 segment 뒤 약 65 ~ 70초 GPU 멈춤 때문(행 비례 아님, 추정). 이 노드의 Flash는 glm689 상수보다 66% 느렸음(올리기 890 s).
+- ApackDc 모의: 미리 정한 (가) 여유 +21.3%(분기 s 1.047), (나) 절대 +10.5%(단 GLM-5.3 다시 계획 318글), 결과 뒤 엄한 읽기 A2 +8.2%(965글)·C +9.4%(769글). 모든 읽기에서 exit 3 없음.
+- 덧붙임: 두 판의 토큰 log p가 넓게 다름(|Δ| > 0.5 GLM-5.3 8.9%, Flash 4.9% 토큰). 공개 train 특징과 비교하면 Flash pack이 sd의 2 ~ 8% 어긋남(없음 판은 거의 같음).
+- 제안: **ApackDc 그대로**(판정은 S1). 위험: pack 이득은 GLM-5.3 디코드 약 1.3배뿐이고, pack test Flash 특징이 train과 조금 어긋남(A′ LB로 확인).
+
+파일: 설계 [design.md](analysis_v19/H7_v1probe/design.md), 결과 [result.md](analysis_v19/H7_v1probe/result.md), 커널 `analysis_v19/H7_v1probe/kernel_v1probe2/`, 출력 `out/v19/H7/kernel_out_v1probe2/`, 로그 `analysis_v19/H7_v1probe/logs/`.
+- 삭제함: 탐침 점수 npz 4개·공개 특징 사본(합 2.7MB), Kaggle QUEUED 커널 1개(ntl-v19-h7-v1probe).

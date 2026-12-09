@@ -1,0 +1,32 @@
+== H7 analysis ==
+glm53_nopack {'code': 0, 'n_texts': 200, 'n_rows': 29087, 'total_s': 2015.2756316661835, 'tokenize_s': 243.88359475135803, 'sum_load_s': 701.8543448448181, 'sum_compute_s': 1056.3055984973907, 'fixed_s': 958.9700331687927, 'row_s': 0.0363153848281841, 'row_s_util': 0.02375027997205332, 'split': 'ready', 'gpu_max_mib': {'0': 8437.0, '1': 11617.0}, 'seq_batch_reduced_to': None, 'skipped': None}
+glm53_pack {'code': 0, 'n_texts': 200, 'n_rows': 29087, 'total_s': 1294.7975769042969, 'tokenize_s': 8.578886985778809, 'sum_load_s': 724.9128179550171, 'sum_compute_s': 547.8809230327606, 'fixed_s': 746.9166538715363, 'row_s': 0.01883593780839415, 'row_s_util': 0.018414922978967685, 'split': 'ready', 'gpu_max_mib': {'0': 8437.0, '1': 11697.0}, 'seq_batch_reduced_to': None, 'skipped': None}
+flash_nopack {'code': 0, 'n_texts': 200, 'n_rows': 29087, 'total_s': 1625.7461178302765, 'tokenize_s': 6.344640731811523, 'sum_load_s': 889.7257177829742, 'sum_compute_s': 726.3239829540253, 'fixed_s': 899.4221348762512, 'row_s': 0.024970742357548915, 'row_s_util': 0.011700472967174285, 'split': 'ready', 'gpu_max_mib': {'0': 12837.0, '1': 12311.0}, 'seq_batch_reduced_to': None, 'skipped': None}
+flash_pack {'code': 0, 'n_texts': 200, 'n_rows': 29087, 'total_s': 1545.2121312618256, 'tokenize_s': 10.49625039100647, 'sum_load_s': 898.0152232646942, 'sum_compute_s': 633.2955112457275, 'fixed_s': 911.916620016098, 'row_s': 0.021772458873232974, 'row_s_util': 0.011450269509151055, 'split': 'ready', 'gpu_max_mib': {'0': 13009.0, '1': 12483.0}, 'seq_batch_reduced_to': None, 'skipped': None}
+ratio {'glm53': {'row': 1.927983899585839, 'row_util': 1.2897300737656805, 'total': 1.5564406881919426}, 'flash': {'row': 1.1468958330768926, 'row_util': 1.0218513160605753, 'total': 1.0521184016997631}, 'combined_row': 1.5091983972236296}
+s_flash 1.1469  s_glm53 1.9280  s(combined) 1.5092  real/plan rows 0.9808
+(A-line) ApackDc n=984 actual=5098 s of 6480 s -> margin +21.33% (breakeven s=1.0473)
+(A) ApackDc: c=0.83 n_plan=984 n_glm53=984 flash_s=2187 flash_budget=4957 glm53_s=2857 glm53_budget=4293 total_s=5044 margin=0.2215 glm53_margin=0.3344 status=applied why=
+(A) ApackD: c=1 n_plan=817 n_glm53=817 flash_s=1924 flash_budget=4930 glm53_s=2598 glm53_budget=4556 total_s=4522 margin=0.3022 glm53_margin=0.4299 status=applied why=
+(A) A': c=1 n_plan=987 n_glm53=987 flash_s=2192 flash_budget=5830 glm53_s=2862 glm53_budget=5188 total_s=5054 margin=0.3152 glm53_margin=0.4483 status=applied why=
+(A) c* (margin >= 5 %, LEFT 6480): c=0.7 n_plan=1167 n_glm53=1102 flash_s=2475 flash_budget=4978 glm53_s=3041 glm53_budget=4005 total_s=5516 margin=0.1487 glm53_margin=0.2407 status=applied why=
+(B) ApackDc: c=0.83 n_plan=984 n_glm53=318 flash_s=4148 flash_budget=4957 glm53_s=1652 glm53_budget=2332 total_s=5800 margin=0.105 glm53_margin=0.2918 status=applied why=
+(B) ApackD: c=1 n_plan=817 n_glm53=431 flash_s=3599 flash_budget=4930 glm53_s=1973 glm53_budget=2881 total_s=5572 margin=0.1401 glm53_margin=0.3152 status=applied why=
+(B) A': c=1 n_plan=987 n_glm53=534 flash_s=4158 flash_budget=5830 glm53_s=2266 glm53_budget=3222 total_s=6424 margin=0.1295 glm53_margin=0.2967 status=applied why=
+(B) c* (margin >= 5 %, LEFT 6480): c=0.8 n_plan=1021 n_glm53=284 flash_s=4270 flash_budget=4962 glm53_s=1555 glm53_budget=2210 total_s=5825 margin=0.1012 glm53_margin=0.2965 status=applied why=
+[after results] decode-only ratios: Flash 1.0219, GLM-5.3 1.2897, weighted s_u 1.1741; (A2-line) ApackDc actual=5992 s -> margin +7.53%
+[after results] (A2) ApackDc: c=0.83 n_plan=984 n_glm53=965 flash_s=2376 flash_budget=4957 glm53_s=3571 glm53_budget=4104 total_s=5948 margin=0.08214 glm53_margin=0.1297 status=applied why=
+[after results] (A2) ApackD: c=1 n_plan=817 n_glm53=817 flash_s=2081 flash_budget=4930 glm53_s=3227 glm53_budget=4399 total_s=5308 margin=0.1808 glm53_margin=0.2664 status=applied why=
+[after results] (A2) A': c=1 n_plan=987 n_glm53=987 flash_s=2382 flash_budget=5830 glm53_s=3623 glm53_budget=4998 total_s=6004 margin=0.1864 glm53_margin=0.2752 status=applied why=
+[after results] (A2) c* (margin >= 5 %): c=0.77 n_plan=1061 n_glm53=987 flash_s=2512 flash_budget=4967 glm53_s=3623 glm53_budget=3968 total_s=6135 margin=0.05325 glm53_margin=0.08697 status=applied why=
+[after results] (A2) c=0.83: final V1 texts 965 of plan 984, margin +8.21%, applied
+[after results] (A2) c=0.90: final V1 texts 907 of plan 907, margin +12.40%, applied
+[after results] (A2) c=1.00: final V1 texts 817 of plan 817, margin +18.08%, applied
+[after results] (C) ApackDc: c=0.83 n_plan=984 n_glm53=769 flash_s=2914 flash_budget=4957 glm53_s=2955 glm53_budget=3566 total_s=5869 margin=0.09424 glm53_margin=0.1712 status=applied why=
+[after results] (C) ApackD: c=1 n_plan=817 n_glm53=725 flash_s=2625 flash_budget=4930 glm53_s=2833 glm53_budget=3855 total_s=5458 margin=0.1577 glm53_margin=0.2651 status=applied why=
+[after results] (C) A': c=1 n_plan=987 n_glm53=909 flash_s=2919 flash_budget=5830 glm53_s=3345 glm53_budget=4461 total_s=6264 margin=0.1512 glm53_margin=0.2502 status=applied why=
+[after results] (C) c* (margin >= 5 %): c=0.74 n_plan=1104 n_glm53=777 flash_s=3122 flash_budget=4971 glm53_s=2978 glm53_budget=3358 total_s=6099 margin=0.05878 glm53_margin=0.1134 status=applied why=
+[after results] (C) c=0.83: final V1 texts 769 of plan 984, margin +9.42%, applied
+[after results] (C) c=0.90: final V1 texts 754 of plan 907, margin +12.12%, applied
+[after results] (C) c=1.00: final V1 texts 725 of plan 817, margin +15.77%, applied
+판정 입력: s=1.5092 (Flash 1.1469, GLM-5.3 1.9280) 여유(가)=+21.33% 모의(가)=applied +22.15% (나)=applied +10.50% 제안=ApackDc 그대로

@@ -57,7 +57,13 @@ def seg_model(run, mode, model, s_model=None):
     other = run['total_s'] - float(np.sum(run['seg_dt_s']))
     if mode == 'B':
         return (lambda rows: list(load + comp * rows / rows0)), other
+    if mode == 'C':   # added after the results (stricter): GPU-busy decode scales with rows, the idle pause after
+        util = np.array(run['seg_compute_util_s'], float)   # "context ready" (~65-70 s in many segments) does not
+        stall = np.clip(np.array(run['seg_compute_s'], float) - util, 0, None)
+        return (lambda rows: list(load + stall + util * rows / rows0)), other
     F, r = (CONST['Ff'], CONST['rf']) if model == 'flash' else (CONST['Fg'], CONST['rg'])
+    if mode == 'A2':   # added after the results: rows spread by GPU-busy (decode) shares, not by shares with the pauses
+        comp = np.array(run['seg_compute_util_s'], float)
     wl, wc = load / load.sum(), comp / comp.sum()
     return (lambda rows: list(wl * (F - other) + wc * r * rows / s_model)), other
 
@@ -131,6 +137,33 @@ def main():
                 break
         sims[(mode, 'cstar')] = cstar
         print(f'({mode}) c* (margin >= 5 %, LEFT {LEFT_DC:.0f}): ' + (fmt(cstar[1]) if cstar else 'none in 0.70..1.20'))
+
+    # ---- added after the results (stricter reading; not the pre-registered verdict input) ----
+    sfu, sgu = S['ratio']['flash']['row_util'], S['ratio']['glm53']['row_util']
+    s_u = (CONST['rf'] + CONST['rg']) / (CONST['rf'] / sfu + CONST['rg'] / sgu)
+    act_u = CONST['Ff'] + CONST['Fg'] + n_dc * per_text / s_u
+    print(f'[after results] decode-only ratios: Flash {sfu:.4f}, GLM-5.3 {sgu:.4f}, weighted s_u {s_u:.4f}; '
+          f'(A2-line) ApackDc actual={act_u:.0f} s -> margin {(LEFT_DC - act_u) / LEFT_DC:+.2%}')
+    for mode, sf_, sg_ in (('A2', sfu, sgu), ('C', None, None)):
+        m_ = mode
+        segf, of = seg_model(R['flash_pack'], m_, 'flash', sf_)
+        segg, og = seg_model(R['glm53_pack'], m_, 'glm53', sg_)
+        rr = rop if mode == 'C' else 1.0
+        for name, left, c in (('ApackDc', LEFT_DC, 0.83), ('ApackD', LEFT_DC, 1.0), ("A'", LEFT_A, 1.0)):
+            o = simulate(left, c, segf, segg, of, og, rr)
+            sims[(mode, name)] = o
+            print(f'[after results] ({mode}) {name}: {fmt(o)}')
+        best = None
+        for c in np.round(np.arange(0.70, 1.2001, 0.01), 2):
+            o = simulate(LEFT_DC, float(c), segf, segg, of, og, rr)
+            if o['status'] == 'applied' and o['margin'] >= 0.05:
+                best = (float(c), o)
+                break
+        print(f'[after results] ({mode}) c* (margin >= 5 %): ' + (fmt(best[1]) if best else 'none in 0.70..1.20'))
+        # cover V1 really gets = texts GLM-5.3 scores (Flash-only texts are dropped)
+        for c in (0.83, 0.90, 1.0):
+            o = simulate(LEFT_DC, c, segf, segg, of, og, rr)
+            print(f'[after results] ({mode}) c={c:.2f}: final V1 texts {o.get("n_glm53")} of plan {o["n_plan"]}, margin {o["margin"]:+.2%}, {o["status"]}')
 
     a, b = sims[('A', 'ApackDc')], sims[('B', 'ApackDc')]
     a_ok = a['status'] == 'applied'
