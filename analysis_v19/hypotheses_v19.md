@@ -35,7 +35,7 @@
 | 줄 | 진행 | 대기 |
 |---|---|---|
 | Colab | **접음(사용자 12-09 12:3x '코랩 끝났네 이제 접자')**. 08:55부터 GPU 거절(단위 소진 추정) 뒤 사용 끝. 재시도·감시 멈춤, 우리 ntl- 세션 내림, 팀원 [?] 세션은 건드리지 않음. 12-12 Colab 자유 사용 계획도 무효. 체크포인트는 서버에 보존 | 없음. 대기 카드 v18-H9·H8·H4·v16-H4·Nemo는 닫음(아래 근거 줄) |
-| Kaggle (동시 GPU 2, R36 expq 칸 2, docker_image 고정 금지) | **진행(S1 12-09 22:5x)**: v19-H8 as27 커밋 COMPLETE·as27w QUEUED(워커 ctx_14de97dfecaa), v20-T K0 탐침 ntl-v20-t-probe QUEUED(워커 ctx_f00d168423c2, ≤ 0.6h). v19-H7 끝(ApackDc 그대로). 채점 중 PENDING 3(Av20c 59590262, D″ 59594702, A′ 59595056), LB cron 00:29~03:29. 12-09 UTC 남은 2회(UTC 하루 5 − 팀 0 − 우리 3, 덧붙임 5). 쿼터 약 4.1h 남음(12-12 09:00 갱신, 추정). | LB 셋 뒤 06:07 R41: ApackDc3·ApackD·as27 중 조건대로 2회. 12-12 09:0x K2-s1 |
+| Kaggle (동시 GPU 2, R36 expq 칸 2, docker_image 고정 금지) | **진행(S1 12-10 03:2x)**: v20-T K0b 가벼운 학습 탐침 `ntl-v20-t-probe6` RUNNING(probe3·4·5는 QUEUED 60분 뒤 같은 바이트 새 슬러그, R40; 워커 ctx_f00d168423c2). 채점 중 PENDING 1(Av22c 59613880, 03:01). 나온 LB: Av20c 0.729, D″ 0.727, A′ 0.725(pack 닫음). 12-09 UTC 4회 씀, 남은 1회 비움(R41 끝). 쿼터 약 3.3h(12-12 09:00 갱신, 추정) | 10:43 Av22c LB 확인. 12-10 UTC 몫(09:00~) 후보 없음(새 카드 뒤). 12-12 09:0x K2-s1 |
 | Kaggle TPU v5e-8 (R39, 20h/주, 토 09:00 KST 갱신, 안 쓰면 사라짐) | **줄 닫힘(12-09 21:4x)**: cl6(3h)·cl6b(2h13m) QUEUED, 입력 없는 탐침 TpuV6E8·TpuV5E8 각 15분도 QUEUED(같은 시간 GPU는 COMPLETE). 계정당 TPU 세션 1개. 0.00h / 20h(12-12 09:00 갱신). 결과 analysis_v19/TPU/result.md(ef96427) | 12-10 09:3x 한산한 때 입력 없는 탐침 하나만 다시(S1). 돌면 둘째 단계 = stage 1 8칩 데이터 병렬 한 번(회당 약 2h, 추정) |
 | WSL 3060 | **내림(사용자 12-09 03:3x "WSL꺼 … 코랩으로 알아서")**. v18-H4는 체크포인트 저장 뒤 멈춤(inbox H4v18_stop_user.md) | v18-H4 → Colab 대기 4로 이음(서버 pull → T1 이식·smoke, nf4 그대로, 12-12 뒤 나란히) |
 

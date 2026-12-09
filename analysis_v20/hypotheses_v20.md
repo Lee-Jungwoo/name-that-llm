@@ -9,7 +9,7 @@
 | 줄 | 진행 | 대기 |
 |---|---|---|
 | Colab | **접음(사용자 12-09 12:3x)**. 팀원 [?] 세션은 건드리지 않음. 체크포인트 서버 보존 | 없음(v18-H9·H8·H4·v16-H4·Nemo 닫음) |
-| Kaggle (동시 GPU 2, R36 expq 칸 2, docker_image 고정 금지) | **진행(S1 12-10 02:3x)**: v20-T K0b 가벼운 학습 탐침 `ntl-v20-t-probe5` QUEUED(같은 바이트 probe3 60분·probe4 60분 QUEUED 뒤 지우고 새 슬러그, R40; K0 probe2는 00:10 COMPLETE r 3.251초/행, 워커 ctx_f00d168423c2). v19-H8 as27·as27w2 커밋 DONE. 채점 중 PENDING 1(A′ 59595056); Av20c 0.729, D″ 0.727. 12-09 UTC 남은 2회. 쿼터 약 3.5h(12-12 09:00 갱신, 추정) | 06:07 R41: ApackDc3(A′ ≥ Av20c − 0.002)·AS27(A′ − Av20c > −0.004) 중 조건대로. 12-12 09:0x K2-s1 |
+| Kaggle (동시 GPU 2, R36 expq 칸 2, docker_image 고정 금지) | **진행(S1 12-10 03:2x)**: v20-T K0b 가벼운 학습 탐침 `ntl-v20-t-probe6` RUNNING(probe3·4·5는 QUEUED 60분 뒤 같은 바이트 새 슬러그, R40; 워커 ctx_f00d168423c2). 채점 중 PENDING 1(Av22c 59613880, 03:01). 나온 LB: Av20c 0.729, D″ 0.727, A′ 0.725(pack 닫음). 12-09 UTC 4회 씀, 남은 1회 비움(R41 끝). 쿼터 약 3.3h(12-12 09:00 갱신, 추정) | 10:43 Av22c LB 확인. 12-10 UTC 몫(09:00~) 후보 없음(새 카드 뒤). 12-12 09:0x K2-s1 |
 | Kaggle TPU v5e-8 (R39, 20h/주, 토 09:00 KST 갱신, 안 쓰면 사라짐) | **줄 닫힘(12-09 21:4x)**: cl6·cl6b·v6e/v5e 탐침 모두 QUEUED, 0.00h / 20h, 계정당 TPU 세션 1개(analysis_v19/TPU/result.md) | 12-10 09:37 입력 없는 탐침 하나 다시(R42). 돌면 cl6c(v6e) |
 | WSL 3060 | **내림(사용자 12-09 03:3x)** | 없음 |
 
