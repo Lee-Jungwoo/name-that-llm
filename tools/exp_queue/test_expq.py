@@ -286,18 +286,20 @@ class TestSubmitGate(Base):
         self.assertTrue(self.wait(lambda: self.status(jid) == "failed"))
         self.assertIn("error", self.q.jobs[jid]["reason"])
 
-    def test_gpu_kernel_one_at_a_time(self):
+    def test_gpu_kernel_two_at_a_time(self):
         os.environ["FAKE_STATUS"] = "RUNNING"
         kd = self.kdir()
-        a = self.drop(kind="kaggle_kernel", kernel_dir=kd, download_dir="a", cmd=None, log=None,
-                      est_mem_gb=None, est_cores=None)
-        b = self.drop(kind="kaggle_kernel", kernel_dir=kd, download_dir="b", cmd=None, log=None,
-                      est_mem_gb=None, est_cores=None)
+        mk = lambda d: self.drop(kind="kaggle_kernel", kernel_dir=kd, download_dir=d, cmd=None, log=None,
+                                 est_mem_gb=None, est_cores=None)
+        a, b, c = mk("a"), mk("b"), mk("c")
         for _ in range(3):
             self.q.tick()
+        self.assertEqual(expq.KAGGLE_GPU_SLOTS, 2)
         self.assertEqual(self.status(a), "running")
-        self.assertEqual(self.status(b), "queued")
-        self.assertEqual(self.calls.read_text().count("kernels push"), 1)
+        self.assertEqual(self.status(b), "running")
+        self.assertEqual(self.status(c), "queued")
+        self.assertIn("동시에 2개", self.q.jobs[c]["wait_reason"])
+        self.assertEqual(self.calls.read_text().count("kernels push"), 2)
 
     def test_submit_flow_and_notification(self):
         jid = self.drop(kind="kaggle_submit", s1_decision=True, competition="name-that-llm",

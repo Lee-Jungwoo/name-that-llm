@@ -26,6 +26,8 @@ KINDS = ("cpu", "kaggle_kernel", "kaggle_submit")
 SAFETY_GB = 2.0
 HEAVY_MEM_GB = 6.0
 TOTAL_CORES = 4
+# Kaggle 계정의 GPU 커널 동시 실행 한도 (R36, 12-09). 3번째 GPU 커널부터는 대기합니다.
+KAGGLE_GPU_SLOTS = 2
 # 대회 "Name that LLM"의 하루 제출 한도. `kaggle competitions submission-limits name-that-llm`
 # (2026-11-29, 오늘 제출 수 + 오늘 남은 수)로 확인한 값입니다.
 DEFAULT_MAX_DAILY_SUBMITS = 5
@@ -1051,8 +1053,8 @@ class Queue:
         cfg = self.cfg
         run_cpu = [j for j in self.jobs.values() if j["status"] == "running" and j["kind"] == "cpu"]
         queued = [j for j in self.ordered() if j["status"] == "queued"]
-        gpu_busy = any(j["status"] == "running" and j["kind"] == "kaggle_kernel" and j.get("gpu")
-                       for j in self.jobs.values())
+        gpu_running = sum(1 for j in self.jobs.values()
+                          if j["status"] == "running" and j["kind"] == "kaggle_kernel" and j.get("gpu"))
         cpu_blocked = False
         rss = None
         for job in queued:
@@ -1061,13 +1063,13 @@ class Queue:
                 if job.get("retry_at", 0) > now_ts():
                     continue
                 if job["kind"] == "kaggle_kernel":
-                    if job.get("gpu") and gpu_busy:
-                        self.set_wait(job, "GPU 커널은 한 번에 하나만 실행합니다")
+                    if job.get("gpu") and gpu_running >= KAGGLE_GPU_SLOTS:
+                        self.set_wait(job, f"GPU 커널은 동시에 {KAGGLE_GPU_SLOTS}개까지 실행합니다 (Kaggle 계정 한도)")
                         continue
                     self.set_wait(job, "")
                     self.start_kernel(job)
                     if job["status"] == "running" and job.get("gpu"):
-                        gpu_busy = True
+                        gpu_running += 1
                 else:
                     self.try_submit(job)
                 continue

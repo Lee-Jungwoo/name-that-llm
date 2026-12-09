@@ -92,7 +92,7 @@ Colab은 다루지 않습니다. Colab은 S4가 계속 맡고, S4의 표 `out/or
 `kernel_dir`(kernel-metadata.json이 있는 폴더)와 `download_dir`(결과를 받을 폴더)가 필요합니다.
 메타데이터에 `"is_private": true`가 없으면 받아들이지 않습니다.
 `download_dir`는 없거나 빈 폴더여야 합니다. `kaggle kernels output`이 같은 이름의 파일을 덮어쓰기 때문입니다.
-`enable_gpu`가 true면 GPU 커널로 보고 한 번에 하나만 돌립니다.
+`enable_gpu`가 true면 GPU 커널로 보고 동시에 2개까지 돌립니다(Kaggle 계정 한도, `expq.py`의 `KAGGLE_GPU_SLOTS`). 3번째 GPU 커널은 앞의 하나가 끝날 때까지 대기합니다.
 `outputs`와 `done_marker`는 `download_dir`에 받은 파일과 `*.log` 기준으로 판정합니다.
 
 ```json
