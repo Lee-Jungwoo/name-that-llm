@@ -163,7 +163,7 @@ def make_k2(probe_path, n_sessions=2):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["probe", "probe2", "probe3", "probe4", "probe5", "probe6", "diag", "k2"])
+    ap.add_argument("what", choices=["probe", "probe2", "probe3", "probe4", "probe5", "probe6", "diag", "probe7", "k2"])
     ap.add_argument("--probe")
     ap.add_argument("--sessions", type=int, default=2)
     a = ap.parse_args()
@@ -181,5 +181,7 @@ if __name__ == "__main__":
         make_probe_lite("ntl-v20-t-probe6")
     elif a.what == "diag":
         make_diag()
+    elif a.what == "probe7":
+        make_probe_lite("ntl-v20-t-probe7")
     else:
         make_k2(a.probe, a.sessions)

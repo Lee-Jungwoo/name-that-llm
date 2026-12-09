@@ -117,6 +117,33 @@ def check_points(total, n=4):
 
 
 # ------------------------------------------------------------------------------------------------ torch parts
+def _l2n32(x, eps=1e-6):
+    x = x.float()
+    return x * torch.rsqrt((x * x).sum(dim=-1, keepdim=True) + eps)
+
+
+def train_chunk_gated_delta_rule(query, key, value, g, beta, chunk_size=64, initial_state=None, output_final_state=False,
+                                 use_qk_l2norm_in_kernel=False, **kwargs):
+    """d27b's T4 kernel with q/k L2-normalised in float32 first. d27b normalises the fp16 q/k, and the fp16 rsqrt backward
+    (-0.5 g rsqrt(s)^3) overflows for small-norm keys -> NaN LoRA grads in every row at any loss scale (K0c, 12-10)."""
+    dt = query.dtype
+    if use_qk_l2norm_in_kernel:
+        query, key = _l2n32(query), _l2n32(key)
+    out, st = d27b.triangular_chunk_gated_delta_rule(query, key, value, g, beta, chunk_size=chunk_size, initial_state=initial_state,
+                                                     output_final_state=output_final_state, use_qk_l2norm_in_kernel=False, **kwargs)
+    return out.to(dt), st
+
+
+def install_train_kernel(model):
+    n = 0
+    for layer in model.model.language_model.layers:
+        if hasattr(layer, "linear_attn"):
+            layer.linear_attn.chunk_gated_delta_rule = train_chunk_gated_delta_rule
+            n += 1
+    REC["train_kernel_layers"] = n
+    return n
+
+
 def gpu_load(input_root, temp, local):
     """d27b.main's load path: inputs check, sequential shard copy, wheels, NF4 base. Returns (model, tok, loc, staged)."""
     loc = d27b.locate(input_root)
@@ -358,6 +385,7 @@ def run_probe_lite(a):
     try:
         tr = read_train(find_comp(input_root))
         model, tok, loc, staged = gpu_load(input_root, temp, Path(a.local))
+        install_train_kernel(model)
         res["load_h"] = round(elapsed_h(t_start), 3)
         from safetensors.torch import load_file
         cfg = json.loads((loc["adapter"] / "adapter_config.json").read_text())
@@ -739,6 +767,7 @@ def run_train(a):
     assert len(f0) == cfgj["fold0_rows"], (len(f0), cfgj["fold0_rows"])
     chk = np.asarray(stratified_sample(tr.loc[f0], 10, "model", seed=0))   # 180 fixed fold-0 rows for the curve
     model, tok, loc, staged = gpu_load(input_root, temp, Path(a.local))
+    install_train_kernel(model)
     from safetensors.torch import load_file, save_file
     cfg = json.loads((loc["adapter"] / "adapter_config.json").read_text())
     lora = TrainLoRA(model, load_file(str(loc["adapter"] / "adapter_model.safetensors")), cfg)
@@ -811,7 +840,7 @@ def run_train(a):
             if k % 10 == 0 or k == len(ups) - 1:
                 log(f"{stage['name']} update {k + 1}/{len(ups)} loss {loss:.4f} rows {len(ups[k])} {t_upd * 3600:.1f} s "
                     f"({t_upd * 3600 / len(ups[k]):.2f} s/row) scale {trn.scaler.get_scale():.0f} skipped {trn.skipped}")
-            if trn.step_i >= 20 and trn.skipped > 0.5 * trn.step_i:
+            if trn.step_i >= 8 and trn.skipped > 0.5 * trn.step_i:
                 raise RuntimeError(f"fp16 overflow: {trn.skipped} of {trn.step_i} updates skipped")
             if k in cps:
                 cl, _ = eng.score([ids_cache.setdefault("_chk", eng.tokenize(tr.text.iloc[chk].tolist()))[j] for j in range(len(chk))],

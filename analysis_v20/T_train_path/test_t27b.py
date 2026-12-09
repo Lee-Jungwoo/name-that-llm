@@ -317,8 +317,30 @@ def test_train_session():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def test_train_kernel():
+    """K0c: d27b's kernel L2-normalises fp16 q/k; the fp16 rsqrt backward goes NaN for small-norm keys. The training kernel
+    normalises in float32: grads finite, forward equal to d27b within fp16 rounding, output dtype unchanged."""
+    def go(kernel, sc):
+        torch.manual_seed(0)
+        q = (torch.randn(1, 70, 4, 128) * sc).half().requires_grad_(True)
+        k = (torch.randn(1, 70, 4, 128) * sc).half().requires_grad_(True)
+        v = torch.randn(1, 70, 4, 128).half().requires_grad_(True)
+        g, beta = -torch.rand(1, 70, 4) * 0.5, torch.rand(1, 70, 4).half()
+        out, _ = kernel(q, k, v, g, beta, use_qk_l2norm_in_kernel=True)
+        out.float()[:, -1].pow(2).mean().backward()
+        return out.detach().float(), all(bool(torch.isfinite(x.grad).all()) for x in (q, k, v)), out.dtype
+    o0, f0, _ = go(d27b.triangular_chunk_gated_delta_rule, 1e-3)
+    o1, f1, dt = go(t27b.train_chunk_gated_delta_rule, 1e-3)
+    ok(not f0 and f1, "small-norm keys: d27b kernel grads NaN, training kernel grads finite")
+    a0, _, _ = go(d27b.triangular_chunk_gated_delta_rule, 1.0)
+    a1, _, _ = go(t27b.train_chunk_gated_delta_rule, 1.0)
+    ok(dt == torch.float16 and float((a0 - a1).abs().max()) < 1e-3 and float((o0 - o1).abs().max()) < 1e-3,
+       "training kernel forward = d27b within fp16 rounding, fp16 output")
+
+
 if __name__ == "__main__":
     test_pure()
+    test_train_kernel()
     test_wrapper()
     test_train_session()
     print(f"== T27B CPU TESTS PASS ({N_OK}) ==")

@@ -1,0 +1,113 @@
+{
+ "stage": "fail",
+ "lite": true,
+ "load_h": 0.047,
+ "updates": [
+  {
+   "u": 0,
+   "s": 52.57,
+   "loss": 0.0107,
+   "scale_before": 512.0,
+   "skipped": true
+  },
+  {
+   "u": 1,
+   "s": 42.78,
+   "loss": 0.1445,
+   "scale_before": 256.0,
+   "skipped": true
+  },
+  {
+   "u": 2,
+   "s": 49.7,
+   "loss": 0.0257,
+   "scale_before": 128.0,
+   "skipped": true
+  },
+  {
+   "u": 3,
+   "s": 41.04,
+   "loss": 0.3671,
+   "scale_before": 64.0,
+   "skipped": true
+  },
+  {
+   "u": 4,
+   "s": 46.44,
+   "loss": 0.74,
+   "scale_before": 32.0,
+   "skipped": true
+  },
+  {
+   "u": 5,
+   "s": 57.7,
+   "loss": 0.4594,
+   "scale_before": 16.0,
+   "skipped": true
+  },
+  {
+   "u": 6,
+   "s": 46.11,
+   "loss": 0.9773,
+   "scale_before": 8.0,
+   "skipped": true
+  },
+  {
+   "u": 7,
+   "s": 51.85,
+   "loss": 0.348,
+   "scale_before": 4.0,
+   "skipped": true
+  }
+ ],
+ "stepped": 0,
+ "skipped": 8,
+ "final_scale": 2.0,
+ "lora_A_delta": 0.0,
+ "head_delta": 0.0,
+ "r": 2.997,
+ "mb": 4,
+ "peak_gib": [
+  10.0,
+  8.42
+ ],
+ "total_h": 0.157,
+ "rec": {
+  "script": "t27b",
+  "check": {
+   "adapter_cfg": {
+    "r": 16,
+    "lora_alpha": 32.0,
+    "task_type": "SEQ_CLS",
+    "base_model_name_or_path": "Qwen/Qwen3.8-27B",
+    "target_modules": null
+   },
+   "adapter_bytes": 467431840,
+   "adapter_sha256": "6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229",
+   "adapter_sha_ok": true,
+   "shard_bytes": [
+    3967729345,
+    3973498935,
+    3992447327,
+    3177373561
+   ],
+   "shard_keys": 3331,
+   "wheels": [
+    "accelerate-1.15.0-py3-none-any.whl",
+    "bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl",
+    "huggingface_hub-1.32.0-py3-none-any.whl",
+    "safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "transformers-5.14.1-py3-none-any.whl"
+   ]
+  },
+  "stage": {
+   "total_gb": 15.111,
+   "free_gb": 2698.396,
+   "path": "copy",
+   "s": 69.5
+  },
+  "install_s": 21.8,
+  "load_s": 34.3
+ }
+}
