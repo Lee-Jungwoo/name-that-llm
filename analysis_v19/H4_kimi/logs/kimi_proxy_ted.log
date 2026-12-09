@@ -1,0 +1,97 @@
+{
+ "ba_sk_base": 0.6901864280387771,
+ "n_train": 2699,
+ "kimi_recall_sk": 0.58,
+ "kimi_precision_sk": 0.7310924369747899,
+ "kimi_misses_to": {
+  "gpt": 22,
+  "claude": 22,
+  "other": 19,
+  "total": 63
+ },
+ "cand_gc_frac": 0.07410151908114117,
+ "cand_any_frac": 0.09633197480548351,
+ "cand_gc_test_rows": 296,
+ "cand_any_test_rows": 385,
+ "cand_gc_kimi_rows": 81,
+ "cand_gc_pair_true": 165,
+ "kimi_rows_in_cand_gc_share": 0.54,
+ "ba_oracle_pair_all_rows": 0.6961148396718867,
+ "feat_cols": 24,
+ "feat_rows": 1934,
+ "feat_kimi_rows": 150,
+ "auc_kimi_vs_all": 0.5787668161434978,
+ "auc_kimi_vs_gpt_claude": 0.5568863049095607,
+ "auc_kimi_vs_gpt": 0.5705338541666667,
+ "auc_kimi_vs_claude": 0.543448717948718,
+ "cand_gc_with_feats_pair_rows": 134,
+ "auc_in_cand_pair": 0.4453761938038667,
+ "auc_reader_in_cand_pair": 0.9326811087817377,
+ "auc_reader_plus_kimi_w1_in_cand_pair": 0.9119496855345912,
+ "grid_best": [
+  {
+   "w": 0.0,
+   "b": 0.5,
+   "ba": 0.6883345761869252,
+   "d": -0.0018518518518518823,
+   "fix": 0,
+   "break": 5
+  },
+  {
+   "w": 0.5,
+   "b": 0.0,
+   "ba": 0.6879642058165548,
+   "d": -0.0022222222222222365,
+   "fix": 0,
+   "break": 6
+  },
+  {
+   "w": 0.0,
+   "b": 0.0,
+   "ba": 0.6879642058165548,
+   "d": -0.0022222222222222365,
+   "fix": 0,
+   "break": 6
+  },
+  {
+   "w": 0.0,
+   "b": -0.5,
+   "ba": 0.6879642058165548,
+   "d": -0.0022222222222222365,
+   "fix": 1,
+   "break": 7
+  },
+  {
+   "w": 0.25,
+   "b": 0.0,
+   "ba": 0.6875938354461845,
+   "d": -0.002592592592592591,
+   "fix": 0,
+   "break": 7
+  }
+ ],
+ "w1_b0": {
+  "w": 1.0,
+  "b": 0.0,
+  "ba": 0.6853716132239621,
+  "d": -0.004814814814814938,
+  "fix": 0,
+  "break": 13
+ },
+ "w0_b0_reader_only": {
+  "w": 0.0,
+  "b": 0.0,
+  "ba": 0.6879642058165548,
+  "d": -0.0022222222222222365,
+  "fix": 0,
+  "break": 6
+ },
+ "nested_ba": 0.6868530947054438,
+ "nested_d": -0.0033333333333332993,
+ "nested_fix": 0,
+ "nested_break": 9,
+ "feat_cover": 0.7165616895146351,
+ "nested_d_scaled_full_cover": -0.0046518441916580016,
+ "kimi_recall_nested": 0.5466666666666666
+}
+ANCHORED {"anchored_grid": [{"t": 0.5, "d": -0.009629629629629655, "fix": 3, "break": 29}, {"t": 1.0, "d": -0.004814814814814827, "fix": 0, "break": 13}, {"t": 1.5, "d": 0.0, "fix": 0, "break": 0}, {"t": 2.0, "d": 0.0, "fix": 0, "break": 0}, {"t": 2.5, "d": 0.0, "fix": 0, "break": 0}, {"t": 3.0, "d": 0.0, "fix": 0, "break": 0}, {"t": 99.0, "d": 0.0, "fix": 0, "break": 0}], "anchored_nested_d": 0.0, "anchored_nested_fix": 0, "anchored_nested_break": 0, "anchored_nested_d_scaled_full_cover": 0.0}
