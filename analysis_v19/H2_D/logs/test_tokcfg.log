@@ -1,0 +1,5 @@
+PASS 같은 내용(바이트 다름, 양자화 키 더함) → same {'config_diff': [], 'ids_same_rows': 40, 'tok_vocab_same': True, 'tok_merges_same': True}
+PASS config 층 수 다름 → DIFF, 키 이름 나옴 {'text_config.num_hidden_layers': [32, 64]}
+PASS 토크나이저 어휘 두 개 맞바꿈 → DIFF(ids 다름) 32
+PASS p1 안 붙음 → same None(UNKNOWN), 예외 없음 []
+== TOKCFG TEST PASS ==

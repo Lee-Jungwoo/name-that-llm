@@ -104,6 +104,9 @@ accuracy and the confusion pairs after mapping the head's alphabetical labels by
 About 4 in 5 of these rows were in the adapter's training folds, so the accuracy is a label-order check, not a score.
 Model code: tarunnn123/ntl-27b-reader-on-2x-t4-run-6a-closest (Apache 2.0).'''
 
+OFFICIAL_CONFIG_FILE = HERE / "official_qwen38_27b_config.json"   # HF Qwen/Qwen3.8-27B rev 37561816 (out/v18/H8/kds/small)
+OWN_TOKENIZER_DATASET = "blkbeansoymilk/ntl-qwen38-27b-t32-p1"     # our private copy: official tokenizer.json (HF LFS sha256)
+
 SMOKE_CELL = '''# === v19-H2 D smoke (ours) ===
 import collections, json, os, sys, time
 from pathlib import Path
@@ -164,6 +167,55 @@ else:
         fails.append('s/row after first batch %s > 1.3' % spr)
     if not res['order_same_argmax']:
         fails.append('name mapping changed an argmax')
+# S1 12-09: takasuh168 config/tokenizer vs the official Qwen/Qwen3.8-27B ones (HF rev 37561816; config embedded below,
+# tokenizer from our own private copy blkbeansoymilk/ntl-qwen38-27b-t32-p1, sha256 checked against HF LFS). Recorded only.
+def _tokcfg(texts):
+    import hashlib
+    out = {}
+    md5 = lambda p: hashlib.md5(open(p, 'rb').read()).hexdigest()
+    ref = next(r for r in ('/kaggle/input/datasets/takasuh168/qwen38-27b-nf4-name-that-llm/base', '/kaggle/input/qwen38-27b-nf4-name-that-llm/base') if os.path.isdir(r))
+    off = next((r for r in ('/kaggle/input/datasets/blkbeansoymilk/ntl-qwen38-27b-t32-p1', '/kaggle/input/ntl-qwen38-27b-t32-p1') if os.path.isfile(r + '/tokenizer.json')), None)
+    out['md5_takasuh'] = {f: md5(f'{ref}/{f}') for f in ('config.json', 'tokenizer.json', 'tokenizer_config.json')}
+    out['md5_official'] = dict(config_json=OFFICIAL_CONFIG_MD5, **({f: md5(f'{off}/{f}') for f in ('tokenizer.json', 'tokenizer_config.json')} if off else {}))
+    a = json.load(open(f'{ref}/config.json'))
+    b = json.loads(OFFICIAL_CONFIG)
+    ignore = {'quantization_config', 'torch_dtype', 'dtype', 'transformers_version', 'architectures', '_name_or_path'}
+    def flat(d, pre=''):
+        r = {}
+        for k, v in d.items():
+            if k in ignore:
+                continue
+            if isinstance(v, dict):
+                r.update(flat(v, pre + k + '.'))
+            else:
+                r[pre + k] = v
+        return r
+    fa, fb = flat(a), flat(b)
+    if 'text_config' not in a:                       # a text-only config: compare with the official text part
+        fb = {k[len('text_config.'):]: v for k, v in fb.items() if k.startswith('text_config.')}
+    out['config_diff'] = sorted(k for k in set(fa) | set(fb) if fa.get(k) != fb.get(k) and not k.startswith('vision_config.'))
+    out['config_diff_vals'] = {k: [fa.get(k), fb.get(k)] for k in out['config_diff'][:20]}
+    if off:
+        ta, tb = json.load(open(f'{ref}/tokenizer.json')), json.load(open(f'{off}/tokenizer.json'))
+        out['tok_json_same'] = {k: ta.get(k) == tb.get(k) for k in ('added_tokens', 'normalizer', 'pre_tokenizer', 'post_processor', 'decoder')}
+        out['tok_vocab_same'] = (ta.get('model') or {}).get('vocab') == (tb.get('model') or {}).get('vocab')
+        ma, mb = (ta.get('model') or {}).get('merges') or [], (tb.get('model') or {}).get('merges') or []
+        norm = lambda m: [' '.join(x) if isinstance(x, list) else x for x in m]
+        out['tok_merges_same'] = norm(ma) == norm(mb)
+        from tokenizers import Tokenizer
+        A, B = Tokenizer.from_file(f'{ref}/tokenizer.json'), Tokenizer.from_file(f'{off}/tokenizer.json')
+        out['ids_same_rows'] = int(sum(A.encode(t).ids == B.encode(t).ids for t in texts))
+        out['ids_rows'] = len(texts)
+        out['same'] = not out['config_diff'] and out['ids_same_rows'] == len(texts) and out['tok_vocab_same']
+    else:
+        out['same'] = None
+    return out
+try:
+    res['tokcfg'] = _tokcfg(rows.text.fillna('').astype(str).tolist())
+except Exception as _e:
+    res['tokcfg'] = dict(error=repr(_e)[:400])
+_tc = res['tokcfg']
+print('D TOKCFG', 'SAME' if _tc.get('same') else ('DIFF' if _tc.get('same') is False else 'UNKNOWN'), json.dumps(_tc, default=str)[:3000], flush=True)
 res['wall_s'] = round(time.time() - T0, 1)
 res['fails'] = fails
 Path('/kaggle/working/smoke_d.json').write_text(json.dumps(res, indent=1, default=str))
@@ -288,15 +340,17 @@ def main():
     check("D2 노트북 = D 노트북(셀 전부)", json.dumps(built["D2"]["cells"]) == json.dumps(built["D"]["cells"]))
 
     # smoke kernel
+    oc = OFFICIAL_CONFIG_FILE.read_text()
+    smoke_src = (f"OFFICIAL_CONFIG = {oc!r}\nOFFICIAL_CONFIG_MD5 = {hashlib.md5(oc.encode()).hexdigest()!r}\n" + SMOKE_CELL)
+    compile(smoke_src, "SMOKE_CELL", "exec")
     d = HERE / "kernel_Dsmoke"
     d.mkdir(exist_ok=True)
     nb = {"metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                        "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 4,
-          "cells": [md_cell(SMOKE_MD), code_cell("%%writefile d27b.py\n" + d27b), code_cell("%%writefile d_blend.py\n" + blend), code_cell(SMOKE_CELL)]}
-    compile(SMOKE_CELL, "SMOKE_CELL", "exec")
+          "cells": [md_cell(SMOKE_MD), code_cell("%%writefile d27b.py\n" + d27b), code_cell("%%writefile d_blend.py\n" + blend), code_cell(smoke_src)]}
     meta = {"id": f"{OWNER}/{SMOKE_SLUG}", "title": SMOKE_SLUG, "code_file": f"{SMOKE_SLUG}.ipynb", "language": "python", "kernel_type": "notebook",
             "is_private": True, "enable_gpu": True, "enable_tpu": False, "enable_internet": False, "keywords": [],
-            "dataset_sources": [WHEEL_DATASET] + NEW_DATASETS, "kernel_sources": [], "competition_sources": ["name-that-llm"],
+            "dataset_sources": [WHEEL_DATASET] + NEW_DATASETS + [OWN_TOKENIZER_DATASET], "kernel_sources": [], "competition_sources": ["name-that-llm"],
             "model_sources": [], "machine_shape": "NvidiaTeslaT4"}
     for old in d.glob("*.ipynb"):
         old.unlink()

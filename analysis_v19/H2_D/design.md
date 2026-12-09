@@ -159,3 +159,19 @@
 4. 커밋 끝(`== D CHECK OK ==`, `== H6 KERNEL DONE ==`, `out/v19/H2/kernel_out_D/submission.parquet` 3행) → S1에 커널 ref·버전과 함께 알림. **제출은 S1.**
 5. `commit_D30.json`은 D 결과가 −0.002 < Δ < +0.005일 때 S1이 정하면 냄.
 6. 12-10 06:00까지 smoke가 통과하지 못하면 멈추고 status(하루 미룸, R31′).
+
+## 11. 덧붙임: config·토크나이저 공식판 대조 (S1 msg_c6e3eba3d3ee, 12-09, 결과 전)
+
+- S1 요청: takasuh168 config·토크나이저가 공식 Qwen3.8-27B와 같은지 smoke 로그에 한 줄. **통과 기준에는 넣지 않고 기록만** 합니다(D 판정 띠는 그대로).
+- 공식판: HF `Qwen/Qwen3.8-27B` rev `37561816`. config.json(4,312 B)은 `official_qwen38_27b_config.json`으로 smoke 셀에 박아 넣습니다(md5 `0ecc077f…`). tokenizer.json(12,809,320 B, HF LFS sha256 `0997f410…`)은 **우리 비공개 데이터셋** `blkbeansoymilk/ntl-qwen38-27b-t32-p1`의 사본입니다. 이 데이터셋을 smoke 입력에만 더했습니다(우리 계정, 12-08 업로드).
+- takasuh168 쪽은 크기가 다릅니다(config 5,227 B, tokenizer 19,989,339 B). 그래서 md5는 기록만 하고, **내용**을 비교합니다:
+  - config: 양자화 키(`quantization_config`·`torch_dtype`·`dtype`·`transformers_version`·`architectures`)와 vision_config를 뺀 모든 키.
+  - tokenizer.json: vocab, merges, added_tokens, normalizer·pre_tokenizer·post_processor·decoder.
+  - smoke 40행을 두 토크나이저(`tokenizers` 라이브러리)로 인코딩한 id가 같은지.
+- 로그 줄: `D TOKCFG SAME|DIFF|UNKNOWN {…}`(`smoke_d.json`의 `tokcfg`).
+- CPU 시험 `test_tokcfg.py`(`logs/test_tokcfg.log`, 4 PASS): 빌드한 smoke 노트북의 셀 코드를 그대로 씁니다. 결과는 다음과 같습니다.
+  - 공식 파일을 다시 직렬화하고 양자화 키를 더함 → SAME(config 차이 0, 40/40 id 같음).
+  - 층 수를 바꿈 → DIFF, `text_config.num_hidden_layers` 키가 나옴.
+  - 어휘 두 개를 맞바꿈 → DIFF(id 32/40 같음).
+  - p1이 안 붙음 → UNKNOWN, 예외 없음.
+- 다시 돌린 점검: make 42 PASS, CPU 56 PASS. D·D2·D30 노트북은 바뀌지 않았습니다(smoke 노트북만 바뀜).
