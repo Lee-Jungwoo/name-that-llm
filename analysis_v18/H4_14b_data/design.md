@@ -257,3 +257,26 @@ S1 inbox `H4v18_v19_baseline.md`(12-08 19:2x, W팀장 전달)대로 덧붙입니
 - Colab 로그 `out/v18/H4/main.log`(VM마다 `vmlogs/main_vm<n>.log`), `vmlogs/`, `fetch.log`. PC 로그 `h4v18_gpu_main.log`는 그대로 둡니다.
 - 첫 VM 전에 PC 파일(체크포인트·곡선·probe·gpu json)을 `out/v18/H4/pc_backup/`에 복사해 둡니다. 판정 입력 뒤 체크포인트와 함께 지웁니다(`pc_backup/`의 체크포인트, `out/v18/H4/smoke_h4c/`, `out/v18/H4/work/`). 미결·멈춤이면 남깁니다.
 - CPU smoke: `smoke_cpu_h4c.py`(작은 무작위 Qwen3, 실제 풀 D T3, 이어 하기·어긋남·VM STOP·fold 앞 VM STOP·끝까지), 로그 `logs/smoke_cpu_h4c.log`, expq.
+
+## 실행 기록 (멈춤 R20‴, 12-09 10:3x; 판정 기준과 무관)
+S1 msg_cdc2c150f9f5(spec_v19 R20‴·R34, S8 반성 14회): Colab이 12-09 08:55부터 GPU를 거절해 held 카드는 S1이 다시 고를 때까지 **멈춘 채, 체크포인트 보존**. Colab 이어 하기는 **시작하지 않았습니다**(S4 대기 4, VM 0개, Colab GPU 0분, 이어 하기 점검·곡선 점 6 이후 결과 없음). 판정 입력이 없으므로 아무것도 지우지 않았습니다.
+
+**체크포인트·입력 (서버, 그대로 둠)**
+| 파일 | 바이트 | md5 |
+|---|---|---|
+| `out/v18/H4/run_main/ntl_lora_v18h4_stage1_ckpt.pt` (Stage 1 10,802/17,185, 옵티마이저·스케줄러·RNG·EMA·train_sec 20.577h) | 180,128,779 | `32d747608853b335ec9f31fbd4cebd27` |
+| `out/v18/H4/run_main/ntl_lora_v18h4_stage1_rows.npz` | 18,696,830 | `d5cc19d5d8765143ae1f45290898fa48` |
+| `out/v18/H4/run_main/ntl_lora_v18h4_stage1_val.jsonl` (곡선 점 1–5) | 1,419 | — |
+| `out/v18/H4/run_main/probe.json` (P2 4 x 2) | 2,582 | `10c5f26fabff072a598990e1b4f363e5` |
+| `out/v18/H4/h4v18_stage1_pool.parquet` (풀 D 137,473행) | 70,785,719 | `a489cd3999c571696dd9f0e0e7344757` |
+| `out/v18/H4/h4v18_gpu_main.json` (PC) / `h4v18_gpu_main.log` | 5,854 / 20,299 | `144ac91871a86c8f8c2bfa9441de2c57` / — |
+| 실행 사본 `analysis_v18/H4_14b_data/train_h4v18c_run.py` | — | `69572c6d45ec82e8bb3358d6efbff679` |
+| smoke 산출 `out/v18/H4/smoke/`(작은 모델, smoke_h4c가 씀) · `out/v18/H4/smoke_h4c/` | 390,803,524 · 123,222,105 | 남김(판정 입력 뒤 지울 목록) |
+
+**다시 고르면 이을 명령 (새 워커)**
+1. S4에 `analysis_v18/H4_14b_data/req/s4_request_colab.md`(md5 `3832282f…`, 커밋 1863268)를 그대로 다시 냄: L4(A100도 됨, T4 안 됨), `GPUS="L4 L4"`, `STOP_H` 2.0(최대 3.7), NTL_CFG 없음, "외부 가중치: 없음". 절차는 `analysis_v18/H4_14b_data/colab/README.md`(`get_gpu.sh` → `bootstrap.sh` → `fetcher.sh`·`pinger.sh`, 같은 VM 넘겨받기 `vm_handover.py`).
+2. `bootstrap.sh`가 실행 사본을 다시 만들어 대조하고, 첫 VM 전에 PC 파일을 `out/v18/H4/pc_backup/`에 복사(체크포인트 md5 `32d74760…` 확인)한 뒤 VM에서 `python -u /content/repo/analysis_v18/H4_14b_data/train_h4v18c_run.py --stage main --struct L27A-Q14`(H4C_ROOT=/content/repo)를 돌립니다. VM이 끝나면 `vm_chain.py`가 같은 명령으로 이어 갑니다(종료 코드 3 VM STOP → 다음 VM, 4 어긋남·6 곡선 멈춤·1 실패 → 멈추고 S1).
+3. 첫 VM: `H4c 이어 하기 점검 … -> 맞음/어긋남` 줄(PC 62.5% 점 1.2032 / 0.5426, 허용 ±0.02)과 vm_setup의 판 줄을 읽고, 실측 초/스텝으로 위 덧붙임의 식을 다시 셈해 **GPU 상한 = 셈 × 1.2**를 결과 전에 덧붙임(30h 넘으면 S1 결정 요청, 기본 계속).
+4. 이후 덧붙임의 곡선 점 6·7·8, Stage 2 5 fold(fold 0 문턱 0.6252 기록만), OOF → `tools/eval/ntl_eval.py`(주 입력 = R18 v19 기준 3a78d2a), result.md·EXPERIMENTS.md "실험 18-H4", 삭제(`pc_backup/` 체크포인트, `run_main/` 체크포인트, `smoke/`, `smoke_h4c/`).
+
+**남은 GPU 셈 (추정, 실측 아님)**: Stage 1 6,383스텝 + 곡선 점 6·7·8 + Stage 2 5 fold × 540스텝 + 예측. L4 약 4.05 s/스텝(추정)이면 계산 약 10.6h, 2h VM 약 11개 ≈ 22h → × 1.2 ≈ **26h**; 3.7h VM이면 약 18.5h. 쓴 GPU: PC 3060 약 1,247분, Colab 0분. Stage 1 예산 41.822h 중 누적 train_sec 20.577h 씀.
