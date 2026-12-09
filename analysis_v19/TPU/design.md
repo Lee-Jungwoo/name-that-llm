@@ -74,3 +74,18 @@ expq 출처 가드: `kernel_sources`의 남의 커널은 `open_sources_from` 202
 
 - TPU: 약 4h(저자 3.9h) + 대기. 이번 주 20h 중. GPU 0. CPU: 서버에서 읽기·셈만(몇 분).
 - 실패하면 두 번째 push까지(합 TPU 8h 안).
+
+## 8. 덧붙임: R14 TPU 대기 원인 탐침 (12-09 21:30, 결과 보기 전 — 아직 COMPLETE 없음)
+
+경과: 1회 `ntl-v19-tpu-cl6` 16:27 push → QUEUED 3h → 19:27 지움(설계 4장 기준). 2회 `ntl-v19-tpu-cl6b` 19:27 push(커밋 68a9e12) → 21:30에 QUEUED 2h. 오류 문구는 없다. 같은 시간 GPU 커널 `ntl-v19-h3-av20c`·`ntl-v19-h2-dsmoke`는 COMPLETE였다. 그래서 TPU는 GPU 2칸과 다른 줄이다.
+
+| 점검 | 결과 |
+|---|---|
+| (4) machine_shape 이름 | Kaggle CLI 2.2.5 `kaggle_api_extended.py` 488~489줄: 은퇴한 `tpuv38`·`tpu1vmv38`은 "Sessions run on the default TPU (**TpuV5E8**) instead". `cli.py` 3040줄 도움말 예도 `'TpuV5E8' for TPU v5e-8`. 이 이름은 맞다. 다른 자료: 제3자 스크립트 https://huggingface.co/spaces/cuilabs/bee/blob/main/scripts/push_kaggle_tpu_kernel.py 는 `--accelerator TpuV6E8`을 쓰고 "2026-05 기준 Kaggle TPU는 v6e-8"이라고 적었다(로그인이 필요해 원문은 못 읽음, 검색 요약만). 공개 저자는 12-08에 TpuV5E8로 3.9h를 돌렸다(노트북 머리말). |
+| 쿼터 | `kaggle quota`(21:3x): TPU used 0.00h / remaining 20.00h / total 20.00h, refreshAt 2026-12-12T00:00Z. GPU used 23.29h / remaining 6.71h / 30h. 쿼터 부족은 아니다. |
+| (2) 입력 없는 탐침 | `analysis_v19/TPU/probe_tpu`(슬러그 `ntl-v19-tpu-probe-2130`, script, TpuV5E8, 입력·internet 없음). expq job `v19_tpu_probe_2130`의 push가 거절됐다: **"Kernel push error: Maximum batch TPU session count of 1 reached."** 그래서 **계정당 TPU 세션은 1개이고, QUEUED인 cl6b가 그 1칸을 잡고 있다.** cl6b를 둔 채 탐침을 같이 세울 수는 없다. expq job은 취소했다(CLI 종료 코드가 0이라 expq는 running으로 적었다). |
+| (1) 웹 | Kaggle 공식 자료에서 v5e-8 대기 시간은 찾지 못했다. 개인 글(https://chloechiaw.github.io/two-weeks)은 해커톤 막바지에 "50~60명 줄"이 자주 있었다고 적었다. 오래된 일반 안내(https://publish.obsidian.md/eriktuck/base/enable+GPU+or+TPU+in+Kaggle)는 "몇 분 대기"다. 지금 대회 막바지에 TPU 수요가 몰렸을 수 있다(추정). |
+
+다음(기본값, S1 답이 없으면): 22:27(cl6b 3h)까지 그대로 기다린다. 그때도 QUEUED면 cl6b를 지우고 **같은 TpuV5E8 탐침만 혼자** push해 15분 본다.
+- 탐침이 RUNNING이 되면 cl6b 쪽 문제(공개 커널 입력·internet)로 본다. 입력을 우리 비공개 데이터셋 사본으로 바꾼 cl6c를 내고, 이것을 2회째 실제 시도로 친다.
+- 탐침도 QUEUED면 TPU 용량 문제로 보고 줄을 닫는다. 이름 시험(TpuV6E8 탐침) 한 번은 S1이 원할 때만 한다.
