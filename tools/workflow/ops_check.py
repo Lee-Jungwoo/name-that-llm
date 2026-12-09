@@ -13,6 +13,9 @@ ALARM이 하나라도 있으면 종료 코드 1입니다.
            queued만 있고 running이 없는지,
            queue.md running 줄 수와 Colab ntl- 세션 수가 --s4-mismatch-min분 넘게 다른지
            (12-08 16:29~18:4x ntl- 세션 0개로 2h18m 빔; `colab sessions` 조회만, 팀원 세션 [?]·pgv4-*는 안 셈)
+           Colab 접음(out/orchestration/colab_closed 표지 파일, 또는 queue.md에 '접음' 줄이 있고 running·queued 없음):
+           빔·queued-no-running·세션 비교(`colab sessions` 호출 포함)를 건너뛰고 'OK s4 Colab 접음(사용자 12-09)'만 냄
+           (사용자 12-09 12:3x "코랩 끝났네 이제 접자"; 요청 누락·외부 가중치 검사는 그대로)
   mail     S1이 자기 dispatch로 보낸 status (오케스트레이터가 못 받음, H13 위임 사고),
            답 없이 닫힌 ask, 오케스트레이터 메일함의 안 읽은 메일
   wsl      사용자 PC GPU가 비어 있는지 (--wsl을 줄 때만 ssh로 확인)
@@ -36,6 +39,8 @@ ORCH = os.path.join(ROOT, "out", "orchestration")
 ORCA = os.path.expanduser("~/.orca/cli/bin/orca")
 COLAB = os.path.expanduser("~/.local/bin/colab")
 MISMATCH_STATE = os.path.join(ORCH, ".ops_s4_mismatch.json")
+CLOSED_MARK = "colab_closed"  # ORCH 안 표지 파일 (사용자 12-09 Colab 접음)
+CLOSED_RE = re.compile(r"접음")
 # `colab sessions` 한 줄: "[이름] endpoint | Hardware: X | Shape: Y | Variant: Z" (이름 없는 세션은 [?])
 SESSION_LINE_RE = re.compile(r"^\s*\[([^\]]*)\]\s+\S+.*\|\s*Hardware:", re.M)
 OUT = []
@@ -224,6 +229,43 @@ def check_s4_sessions(a, run, now):
     return n_ses
 
 
+def colab_closed(run, queued):
+    """Colab을 접었으면 True: ORCH/colab_closed 표지 파일이 있거나,
+    queue.md에 '접음' 줄이 있고 running·queued 줄이 없음(다시 열어 S4가 줄을 올리면 검사가 돌아옴)."""
+    if os.path.exists(os.path.join(ORCH, CLOSED_MARK)):
+        return True
+    if run or queued:
+        return False
+    qp = os.path.join(ORCH, "queue.md")
+    if not os.path.exists(qp):
+        return False
+    return any(CLOSED_RE.search(line) for line in open(qp, encoding="utf-8"))
+
+
+END_IN_TEXT_RE = re.compile(r"(?:(20\d\d)-)?(\d\d)-(\d\d)[ T](\d\d):(\d\d)")
+
+
+def end_ts(r, qt):
+    """queue 줄의 끝 시각. '끝난 시각' 칸을 먼저 보고, cancelled 줄이 그 칸을 비웠으면
+    상태 칸 안의 'MM-DD HH:MM' 시각(연도는 요청 시각에서)을 씀. 못 찾으면 None."""
+    try:
+        return ts(r[7])
+    except (ValueError, IndexError):
+        pass
+    if not r[4].startswith("cancelled"):
+        return None
+    best = None
+    year = dt.datetime.fromtimestamp(qt).year
+    for m in END_IN_TEXT_RE.finditer(r[4]):
+        y, mo, d, h, mi = m.groups()
+        try:
+            t = dt.datetime(int(y or year), int(mo), int(d), int(h), int(mi)).timestamp()
+        except ValueError:
+            continue
+        best = t if best is None else max(best, t)
+    return best
+
+
 def check_s4(a):
     req, que = rows(os.path.join(ORCH, "requests.md")), rows(os.path.join(ORCH, "queue.md"))
     now = time.time()
@@ -257,6 +299,12 @@ def check_s4(a):
     check_extw_req(req, now)
     run = [q for q in qrows if q[2][4].startswith("running")]
     queued = [q for q in qrows if q[2][4].startswith("queued")]
+    if colab_closed(run, queued):
+        # 사용자 12-09 Colab 접음: 빔·queued-no-running·세션 비교(colab CLI 호출)·running/failed 검사를 건너뜀
+        if os.path.exists(MISMATCH_STATE):  # 다시 열 때 옛 불일치 시각으로 바로 ALARM 나지 않게
+            os.remove(MISMATCH_STATE)
+        say("OK", "s4", "Colab 접음(사용자 12-09)")
+        return
     for qt, qd, r in run:
         logs = [os.path.join(ROOT, p.strip()) for p in r[6].split(",")]
         mt = [os.path.getmtime(p) for p in logs if os.path.isfile(p)]
@@ -282,13 +330,13 @@ def check_s4(a):
         if (now - oldest) / 60 > a.s4_min:
             say("ALARM", "s4", f"queued {len(queued)}개인데 running이 없음 ({(now - oldest) / 60:.0f}분째) → Colab GPU가 놀고 있음")
     # Colab 빔: running·queued가 없고 마지막 끝난 시각에서 s4_min분 넘음 (12-05 S7: R6b 뒤 빔)
+    # cancelled 줄의 끝 시각도 셈 (12-09 S7 20회: cancelled를 안 세서 '마지막 끝 2577분 전')
     ends = []
     for qt, qd, r in qrows:
-        if len(r) > 7 and r[4].startswith(("done", "failed")):
-            try:
-                ends.append(ts(r[7]))
-            except ValueError:
-                pass
+        if len(r) > 4 and r[4].startswith(("done", "failed", "cancelled")):
+            te = end_ts(r, qt)
+            if te is not None:
+                ends.append(te)
     if not run and not queued and ends:
         idle = (now - max(ends)) / 60
         if idle > a.s4_min:
