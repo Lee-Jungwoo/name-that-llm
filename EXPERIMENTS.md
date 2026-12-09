@@ -7258,3 +7258,12 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v19/H6_apackd/design.md), 결과 [result.md](analysis_v19/H6_apackd/result.md), 커널 `analysis_v19/H6_apackd/kernel_ApackD/`, 출력 `out/v19/H6/kernel_out_ApackD/`.
 - 삭제함: Kaggle QUEUED 커널 2개(ntl-v19-h6-apackdc, -apackdc2).
+
+## 실험 19-TPU. Kaggle TPU v5e-8 학습 줄 열기 (R39) — 닫힘: TPU 할당 안 됨 (TPU 0.00h / 20h, 실행 0)
+
+- 가설: 공개 TPU 노트북 `aikhmelnytskyy/name-that-llm-cl6-llama3b-lora24-tpu-public`(Llama-3.2-3B LoRA24, 레시피 `elevenp1gff/name-that-llm-research` MIT, 저자 OOF 0.5934·3.9h)의 비공개 사본이 우리 계정에서 2번 안에 돌아 TPU 학습 줄이 생긴다. 외부 가중치: 없음(베이스 unsloth/Llama-3.2-3B를 커널 안에서 받음).
+- 결과: cl6(16:27~19:27 QUEUED 3h), cl6b(19:27~21:40 QUEUED 2h13m), 입력 없는 탐침 TpuV6E8(15분 QUEUED), TpuV5E8(15분 QUEUED). 모두 RUNNING이 되지 않았다. 같은 시간 GPU 커널은 COMPLETE였다. push 거절 문구 "Maximum batch TPU session count of 1 reached"로 계정당 TPU 세션이 1개(QUEUED 포함)임을 확인했다. expq는 TPU 커널을 낼 수 있다(push 오류도 종료 코드 0이라 running으로 적는 문제는 있음).
+- 둘째 단계 셈(추정): 같은 틀로 Qwen3-8B 24층 + Open Pool v22 348k를 fold마다 학습하면 칩당 약 12h라 9h 세션을 넘는다. stage 1을 8칩 데이터 병렬로 한 번만 하면 회당 약 2h라 20h 안에 든다.
+
+파일: 설계 [design.md](analysis_v19/TPU/design.md), 결과 [result.md](analysis_v19/TPU/result.md), 커널 `analysis_v19/TPU/kernel_cl6*/`, 탐침 `analysis_v19/TPU/probe_tpu*/`.
+- 삭제함: Kaggle QUEUED 커널 4개(ntl-v19-tpu-cl6, -cl6b, -probe-v6-2140, -probe-v5-2157). 서버 산출물 없음.
