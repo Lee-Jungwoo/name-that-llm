@@ -7248,3 +7248,13 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v19/H3_pool20/design.md), 결과 [result.md](analysis_v19/H3_pool20/result.md), 커널 `analysis_v19/H3_pool20/kernel_Av20/`·`kernel_Dv20/`, 요청서 `analysis_v19/H3_pool20/req/`.
 - 삭제함: `out/v19/H3/dl20/`(하드링크, 0 B).
+
+## 실험 19-H6. A′+D″ = ApackD(Dv20pr + V1 `--pack` 한 줄) 커밋 실행 — 제출 준비 끝, LB는 S1 (Kaggle T4 × 2 커밋 실행 5분)
+
+- 가설: D″(27B 0.25h를 V1 앞에, 여백 작은 비GLM 행 몫 0.15)의 V1을 H5처럼 `--pack`으로 돌리면 test 토큰 깨짐이 없어지고 V1이 빨라짐.
+- 바꾼 것: `kernel_Dv20pr` 셀 31(Av20c의 셀 28) `V1_PACK` False → True 한 줄 + 메타 id/title/code_file. 빌드 점검 27/27 PASS, 입력 48, docker_image 없음. 커밋 실행 `ntl-v19-h6-apackd` v1 DONE(입력 36, pool v20 assert, D27B/D CHECK OK, H6 KERNEL DONE).
+- 결과 전에 찾은 것: V1 단계는 시작 때 한 번 `V1_COST`와 남은 시간으로 글 수를 정하고 뒤 다시 계획은 줄이기만 함. 그래서 `--pack`이 빨라도 ApackD의 V1 덮개는 D″와 같은 약 817글(20.4%, 추정)이고, 카드의 "약 980글"은 한 줄 바꿈으로 나오지 않음. A 수준 덮개는 대안 ApackDc(V1_COST 행 비용 ×0.83, `--pack` 속도 < 1.05배면 fallback 위험)인데, Kaggle QUEUED 63분이라 지움(바이트는 저장소에 남김).
+- 띠(결과 전): 기준 max(A′, Av20c) LB 대비 Δ ≥ +0.005 채택 후보, ≤ −0.004 닫음.
+
+파일: 설계 [design.md](analysis_v19/H6_apackd/design.md), 결과 [result.md](analysis_v19/H6_apackd/result.md), 커널 `analysis_v19/H6_apackd/kernel_ApackD/`, 출력 `out/v19/H6/kernel_out_ApackD/`.
+- 삭제함: Kaggle QUEUED 커널 2개(ntl-v19-h6-apackdc, -apackdc2).
