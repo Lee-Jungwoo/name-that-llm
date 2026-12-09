@@ -682,24 +682,27 @@ def main():
         title=(f"v19-H2 Dv20pp(D″): Av20(A + Open Pool v20 우리 사본, 245,586행 assert) + 공개 27B Run 6A-closest 몫 0.15를 고른 행에만 — 27B를 V1 앞에서 "
                f"예산 {DPP['budget']}h(시작부터, 올리기 포함)로 돌리고, V1이 고를 GLM 후보를 빼고 A 스택 top1−top2 여백 작은 행부터 채점, 나머지 행 = A. 커밋 실행 — "
                f"FAST_COMMIT 짧은 경로(A 입력 점검 + pool 판 assert + 27B 입력 점검 + 섞기 selftest), 제출은 S1"))
-    # Dv20pq: byte copy of Dv20pp under a fresh slug (S1 msg_eff2f24e30d0: a fresh slug ran at once while av20b sat QUEUED)
-    src_d, dst_d = HERE / "kernel_Dv20pp", HERE / "kernel_Dv20pq"
-    dst_d.mkdir(exist_ok=True)
-    m_pp = json.loads((src_d / "kernel-metadata.json").read_text())
-    m_pq = dict(m_pp, id=f"{OWNER}/ntl-v19-h2-dv20pq", title="ntl-v19-h2-dv20pq", code_file="ntl-v19-h2-dv20pq.ipynb")
-    for old in dst_d.glob("*.ipynb"):
-        old.unlink()
-    (dst_d / m_pq["code_file"]).write_bytes((src_d / m_pp["code_file"]).read_bytes())
-    (dst_d / "kernel-metadata.json").write_text(json.dumps(m_pq, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    check("Dv20pq 노트북 = Dv20pp 바이트 그대로", (dst_d / m_pq["code_file"]).read_bytes() == (src_d / m_pp["code_file"]).read_bytes())
-    check("Dv20pq 메타 차이 = id·title·code_file", sorted(k for k in m_pq if m_pq[k] != m_pp[k]) == ["code_file", "id", "title"])
-    r_pp = json.loads((HERE / "req/commit_Dv20pp.json").read_text())
-    r_pq = dict(r_pp, job_id="v19_h2_dv20pq_commit", kernel_dir="analysis_v19/H2_D/kernel_Dv20pq", download_dir="out/v19/H2/kernel_out_Dv20pq",
-                outputs=["out/v19/H2/kernel_out_Dv20pq/submission.parquet"], title=r_pp["title"].replace("Dv20pp(D″)", "Dv20pq(D″, Dv20pp 바이트 사본·새 슬러그)"))
-    (HERE / "req/commit_Dv20pq.json").write_text(json.dumps(r_pq, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    check("Dv20pq download_dir 비었거나 없음", not expq.dir_nonempty(ROOT / r_pq["download_dir"]))
-    en, eo = validate_both(r_pq)
-    check("Dv20pq 지금 validate 오류 0", en == [], en[:1])
+    # Dv20pq / Dv20pr: byte copies of Dv20pp under fresh slugs (S1 msg_eff2f24e30d0, msg_0eb1be8b4ba4: a fresh slug ran at once
+    # while another sat QUEUED; dv20pp was deleted on Kaggle 12-09 18:26 after 77 min QUEUED)
+    for suf in ("pq", "pr"):
+        V = "Dv20" + suf
+        src_d, dst_d = HERE / "kernel_Dv20pp", HERE / f"kernel_{V}"
+        dst_d.mkdir(exist_ok=True)
+        m_pp = json.loads((src_d / "kernel-metadata.json").read_text())
+        m_pq = dict(m_pp, id=f"{OWNER}/ntl-v19-h2-dv20{suf}", title=f"ntl-v19-h2-dv20{suf}", code_file=f"ntl-v19-h2-dv20{suf}.ipynb")
+        for old in dst_d.glob("*.ipynb"):
+            old.unlink()
+        (dst_d / m_pq["code_file"]).write_bytes((src_d / m_pp["code_file"]).read_bytes())
+        (dst_d / "kernel-metadata.json").write_text(json.dumps(m_pq, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        check(f"{V} 노트북 = Dv20pp 바이트 그대로", (dst_d / m_pq["code_file"]).read_bytes() == (src_d / m_pp["code_file"]).read_bytes())
+        check(f"{V} 메타 차이 = id·title·code_file", sorted(k for k in m_pq if m_pq[k] != m_pp[k]) == ["code_file", "id", "title"])
+        r_pp = json.loads((HERE / "req/commit_Dv20pp.json").read_text())
+        r_pq = dict(r_pp, job_id=f"v19_h2_dv20{suf}_commit", kernel_dir=f"analysis_v19/H2_D/kernel_{V}", download_dir=f"out/v19/H2/kernel_out_{V}",
+                    outputs=[f"out/v19/H2/kernel_out_{V}/submission.parquet"], title=r_pp["title"].replace("Dv20pp(D″)", f"{V}(D″, Dv20pp 바이트 사본·새 슬러그)"))
+        (HERE / f"req/commit_{V}.json").write_text(json.dumps(r_pq, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        check(f"{V} download_dir 비었거나 없음", not expq.dir_nonempty(ROOT / r_pq["download_dir"]))
+        en, eo = validate_both(r_pq)
+        check(f"{V} 지금 validate 오류 0", en == [], en[:1])
 
     # smoke kernel
     oc = OFFICIAL_CONFIG_FILE.read_text()
