@@ -26,12 +26,13 @@
 | v19-H4 | Kimi-K3 우도 단계 | 원천 모델 우도(새 신호) | **닫음(S1 12-09 18:5x, design 44126d1)**: 카드의 두 저장 403, 쓸 수 있는 `xerneas/kimik3-q1-ntl-segs-a/b/c`(UD-Q1_0, 466GB, kimi-k3 아키텍처라 A의 segrun으로 못 돎). 공개 실측 글당 10.8초 + 고정 0.44h → A′ 남는 0.37h 안 0글, 후보 296글 전부 1.33h, 입력 51 > 50. 이득: 공개 train 특징으로 v19 위 nested +0.0004, 상한 +0.0059 < +0.005 문턱. 다시 열 조건: design 7절. |
 | v19-H5 | **A′ = Av20 + V1 segrun `--seq-batch` 경합 고침**(토론 765688: 깨진 토큰 약 2.6% 없앰, V1 약 1.4배 빠름) | 공개 스택 버그 고치기 + 커널 시간 만들기 | **18:4x 제출 59595056**(셀 28 V1_PACK 한 줄, train 특징 고정 입력이라 다시 셈 없음, 커밋 DONE a32ceeb·d8e4dcd, 12-09 UTC 하루 셋째). 띠: Δ(A′−Av20c) ≥ +0.005 채택 후보, ≤ −0.004 닫음. 위험: --pack이면 안 shrink 꺼짐 → 넘치면 V1 없이 A. 기대 A 위 +0.000~+0.004(추정), 값은 V1 덮개·27B·Kimi 자리. 실패 기준: train 특징 다시 세기 GPU > 2h면 미룸. |
 | v19-H6 | **A′+D″ = Apack + 27B 0.25h**(여백 작은 비GLM 행 0.15): pack이 남긴 약 0.37h 안에 27B가 들어가 V1 덮개 손실 없음(추정) | 시간 만들기 + 공개 27B 더하기 | 준비(워커 ctx_a23e10c29e5f, 커밋까지). 12-10 UTC 하루 후보, A′·D″·Av20c LB 뒤 S1이 기준·제출 판단. 기대 max(A′,Av20c) 위 +0.000~+0.005(추정). **19:5x 갱신(design feabb1e)**: V1은 시작 때 V1_COST로 글 수를 정해 ApackD(커밋 DONE apackd v1) 덮개는 D″와 같은 약 817글 → 980글은 **ApackDc**(행 비용 ×0.83, 약 984글, 단 pack 속도 < 1.05배면 GLM 예산 넘쳐 V1 전부 잃음). ApackDc3 새 슬러그로 커밋 실행(50d497a). 대리 ApackDc − A′ = −0.0007(27B 몫만). 제출 판단은 A′·D″ LB 뒤: A′ ≤ Av20c(pack 위험)이거나 D″ ≤ Av20c(27B 몫 없음)면 안 냄. |
+| v19-H7 | V1 `--pack` 속도 실측(train 글, T4×2, pack 없음/있음) | 위험 줄이기(ApackDc 넘침 판정) | 진행(워커 ctx_3ad22645fe50). 판정: 비율 ≥ 1.05×(여유 포함)면 ApackDc 그대로, 아니면 계수 조정 또는 안 냄. |
 
 ## GPU 줄별 대기
 | 줄 | 진행 | 대기 |
 |---|---|---|
 | Colab | **접음(사용자 12-09 12:3x '코랩 끝났네 이제 접자')**. 08:55부터 GPU 거절(단위 소진 추정) 뒤 사용 끝. 재시도·감시 멈춤, 우리 ntl- 세션 내림, 팀원 [?] 세션은 건드리지 않음. 12-12 Colab 자유 사용 계획도 무효. 체크포인트는 서버에 보존 | 없음. 대기 카드 v18-H9·H8·H4·v16-H4·Nemo는 닫음(아래 근거 줄) |
-| Kaggle (동시 GPU 2, R36 expq 칸 2, docker_image 고정 금지) | **진행(S1 12-09 18:5x)**: v19-H6 `ntl-v19-h6-apackd` COMPLETE, `ntl-v19-h6-apackdc` QUEUED(H6 워커 ctx_a23e10c29e5f). 12-09 UTC 하루 우리 몫 셋 다 씀(채점 중 PENDING 3: Av20c 59590262, D″ 59594702, A′ 59595056; 남은 2는 팀원 몫). 쿼터 7.50h에서 커밋 짧은 길(각 약 5분)만 씀. | 12-10 UTC 하루(09:00 KST~) 몫 3: A′+D″(H6) 등, LB 셋 나온 뒤 S1 판단 |
+| Kaggle (동시 GPU 2, R36 expq 칸 2, docker_image 고정 금지) | **진행(S1 12-09 20:2x)**: v19-H7 V1 `--pack` 속도 탐침(워커 ctx_3ad22645fe50, 쿼터 ≤ 2h) — ApackDc(커밋 DONE apackdc3 v1)를 낼지 정함. 채점 중 PENDING 3(Av20c 59590262, D″ 59594702, A′ 59595056), LB cron 00:13~. 12-09 UTC 우리 몫 셋 다 씀. 쿼터 7.50h(12-12 09:00 갱신). | 12-10 UTC 몫(09:00 KST~): LB 셋 + 탐침 뒤 ApackDc 등 |
 | Kaggle TPU v5e-8 (R39, 20h/주, 토 09:00 KST 갱신, 안 쓰면 사라짐) | **열기(12-09 16:3x)**: 워커 v19-TPU ctx_84ae0b98615d가 공개 `aikhmelnytskyy/name-that-llm-cl6-llama3b-lora24-tpu-public`(레시피 MIT) 사본을 한 번 그대로 돌림. 0.00h / 20h | 돌면 Open Pool v22 전부로 큰 판독기 학습 설계 |
 | WSL 3060 | **내림(사용자 12-09 03:3x "WSL꺼 … 코랩으로 알아서")**. v18-H4는 체크포인트 저장 뒤 멈춤(inbox H4v18_stop_user.md) | v18-H4 → Colab 대기 4로 이음(서버 pull → T1 이식·smoke, nf4 그대로, 12-12 뒤 나란히) |
 
