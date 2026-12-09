@@ -20,6 +20,10 @@ ALARM이 하나라도 있으면 종료 코드 1입니다.
            답 없이 닫힌 ask, 오케스트레이터 메일함의 안 읽은 메일
   wsl      사용자 PC GPU가 비어 있는지 (--wsl을 줄 때만 ssh로 확인)
   extw     최근 48시간 Colab 요청서(requests.md 본문)·wsl/inbox 위임에 "외부 가중치:" 줄이 있는지 (S7 12-05)
+  lb       `kaggle competitions submissions name-that-llm` 최근 8개를 '== 제출(최근 8)' 아래 한 줄씩
+           (ref status publicScore 설명 앞 40자). 기준 LB는 spec_v19.md에서 읽음(못 읽으면 0.659 + WARN).
+           PENDING으로 본 제출(또는 상태 파일이 있은 뒤 처음 본 제출)이 COMPLETE이고 publicScore > 기준이면
+           'ALARM lb <ref> <score> > 기준 <base>' 한 번만 (상태 out/orchestration/ops_lb_seen.json, S7 21회)
 
 사용 예
   .venv/bin/python tools/workflow/ops_check.py --run run_bb6f3b4598af --s1 ctx_e33261833b1a --wsl
@@ -420,6 +424,94 @@ def check_wsl(a):
         say("OK", "wsl", f"PC GPU 사용 중 (사용률 {util:.0f}%, 메모리 {mem:.0f}MiB)")
 
 
+COMP = "name-that-llm"
+KAGGLE = os.path.join(ROOT, ".venv", "bin", "kaggle")
+LB_SEEN = "ops_lb_seen.json"  # ORCH 안
+LB_BASE_DEFAULT = 0.659
+LB_SPEC = "spec_v19.md"
+LB_BASE_RES = [re.compile(r"기준 LB는\s*\**\s*(0\.\d+)"), re.compile(r"Public LB\s*(0\.\d+)")]
+
+
+def lb_base():
+    """spec_v19.md의 기준 LB. 못 읽으면 (0.659, 이유)."""
+    p = os.path.join(ORCH, LB_SPEC)
+    try:
+        text = open(p, encoding="utf-8").read()
+    except OSError as e:
+        return LB_BASE_DEFAULT, f"{LB_SPEC} 못 읽음 ({type(e).__name__})"
+    for rx in LB_BASE_RES:
+        m = rx.search(text)
+        if m:
+            return float(m.group(1)), ""
+    return LB_BASE_DEFAULT, f"{LB_SPEC}에 기준 LB 줄 없음"
+
+
+def kaggle_submissions(n=8, timeout=90):
+    """최근 제출 n개 [{ref,status,score,desc}]. 실패하면 (None, 이유). 키·환경은 출력하지 않음."""
+    import csv
+    import io
+    try:
+        p = subprocess.run([KAGGLE, "competitions", "submissions", COMP, "--csv", "--page-size", str(max(n, 20))],
+                           capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None, f"{timeout}초 넘김"
+    except OSError as e:
+        return None, f"{type(e).__name__}"
+    if p.returncode != 0 or not p.stdout.startswith("ref,"):
+        last = ((p.stderr or p.stdout or "").strip().splitlines() or [""])[-1]
+        return None, f"종료 코드 {p.returncode}: {last[:80]}"
+    out = []
+    for r in csv.DictReader(io.StringIO(p.stdout)):
+        sc = (r.get("publicScore") or "").strip()
+        try:
+            score = float(sc) if sc and sc.lower() != "none" else None
+        except ValueError:
+            score = None
+        out.append({"ref": (r.get("ref") or "").strip(),
+                    "status": (r.get("status") or "").replace("SubmissionStatus.", "").strip(),
+                    "score": score, "desc": " ".join((r.get("description") or "").split())})
+    return out[:n], ""
+
+
+def check_lb(a, fetch=None):
+    """최근 제출 8개 블록 + 기준 위 새 COMPLETE면 ALARM lb 한 번 (S7 21회)."""
+    base, why = lb_base()
+    if why:
+        say("WARN", "lb", f"기준 LB를 못 읽어 {base} 씀: {why}")
+    subs, err = (fetch or kaggle_submissions)()
+    if subs is None:
+        say("WARN", "lb", f"kaggle 제출 목록 못 읽음: {err}")
+        return
+    print("== 제출(최근 8)")
+    for s in subs:
+        sc = "-" if s["score"] is None else f"{s['score']:.3f}"
+        print(f"  {s['ref']} {s['status']} {sc} {s['desc'][:40]}")
+    sp = os.path.join(ORCH, LB_SEEN)
+    had = os.path.exists(sp)
+    st = {}
+    if had:
+        try:
+            st = json.load(open(sp, encoding="utf-8"))
+        except (OSError, ValueError):
+            st = {}
+    pending, complete, alarmed = (set(st.get(k, [])) for k in ("pending", "complete", "alarmed"))
+    for s in subs:
+        ref = s["ref"]
+        if s["status"] == "PENDING":
+            pending.add(ref)
+        elif s["status"] == "COMPLETE":
+            fresh = ref in pending or (had and ref not in complete)
+            if fresh and s["score"] is not None and s["score"] > base and ref not in alarmed:
+                say("ALARM", "lb", f"{ref} {s['score']:.3f} > 기준 {base} ({s['desc'][:40]})")
+                alarmed.add(ref)
+            complete.add(ref)
+            pending.discard(ref)
+    st = {"pending": sorted(pending), "complete": sorted(complete), "alarmed": sorted(alarmed),
+          "base": base, "checked": dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
+    with open(sp, "w", encoding="utf-8") as f:
+        json.dump(st, f, ensure_ascii=False)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", help="오케스트레이터 Run id (메일 점검)")
@@ -439,7 +531,7 @@ def main():
     ap.add_argument("--unread-min", type=float, default=15)
     ap.add_argument("--mail-limit", type=int, default=400)
     a = ap.parse_args()
-    for fn in (check_disk, check_expq, check_s4, check_extw_wsl, check_mail):
+    for fn in (check_disk, check_expq, check_s4, check_extw_wsl, check_mail, check_lb):
         try:
             fn(a)
         except Exception as e:  # 점검 하나가 죽어도 나머지는 계속

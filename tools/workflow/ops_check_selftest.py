@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """ops_check 시험 (colab을 실제로 부르지 않음; 출력 흉내 문자열·임시 폴더만).
-  count_ntl_sessions, check_s4의 Colab 접음 표지·cancelled 끝 시각(12-09 S7 20회).
+  count_ntl_sessions, check_s4의 Colab 접음 표지·cancelled 끝 시각(12-09 S7 20회),
+  check_lb의 '== 제출' 블록·ALARM lb 한 번(12-09 S7 21회; kaggle을 부르지 않음).
 
   .venv/bin/python tools/workflow/ops_check_selftest.py
 """
@@ -100,6 +101,49 @@ def s4_cases():
     return out
 
 
+def sub(ref, status, score, desc="x"):
+    return {"ref": ref, "status": status, "score": score, "desc": desc}
+
+
+def lb_cases():
+    """임시 ORCH에서 check_lb를 차례로 돌림 (상태 파일이 회차 사이에 이어짐)."""
+    out = []
+    with tempfile.TemporaryDirectory() as d:
+        open(os.path.join(d, "spec_v19.md"), "w", encoding="utf-8").write("- 기준 LB는 0.659 한 번.\n")
+        old = ops_check.ORCH
+        ops_check.ORCH = d
+
+        def run(subs):
+            ops_check.OUT.clear()
+            ops_check.check_lb(argparse.Namespace(), fetch=lambda: (subs, ""))
+            return [(lv, t) for lv, c, t in ops_check.OUT if c == "lb"]
+        try:
+            # 1회: 처음(상태 없음) — 이미 COMPLETE인 옛 제출(0.700)은 알리지 않음, PENDING 둘 기억
+            got = run([sub("101", "PENDING", None), sub("102", "PENDING", None), sub("90", "COMPLETE", 0.700)])
+            out.append(("처음 실행: 옛 COMPLETE 기준 위 → 알림 없음", got == [], f"{got}"))
+            # 2회: 101이 COMPLETE 0.662 > 0.659 → ALARM 한 번, 102는 COMPLETE 0.655(기준 아래) → 없음
+            got = run([sub("101", "COMPLETE", 0.662, "v19-H5 A'"), sub("102", "COMPLETE", 0.655), sub("90", "COMPLETE", 0.700)])
+            al = [t for lv, t in got if lv == "ALARM"]
+            out.append(("PENDING→COMPLETE 기준 위 → ALARM 한 번",
+                        len(al) == 1 and al[0].startswith("101 0.662 > 기준 0.659"), f"{got}"))
+            out.append(("PENDING→COMPLETE 기준 아래 → 없음", not any("102" in t for _, t in got), f"{got}"))
+            # 3회: 같은 ref 두 번째 → 없음
+            got = run([sub("101", "COMPLETE", 0.662), sub("102", "COMPLETE", 0.655)])
+            out.append(("같은 ref 두 번째 → 없음", got == [], f"{got}"))
+            # 4회: 기준과 같음(0.659) → 없음(초과만), 상태 파일 뒤 처음 본 COMPLETE 0.670 → ALARM
+            got = run([sub("103", "COMPLETE", 0.659), sub("104", "COMPLETE", 0.670)])
+            al = [t for lv, t in got if lv == "ALARM"]
+            out.append(("기준과 같음 → 없음, 처음 본 COMPLETE 기준 위 → ALARM",
+                        len(al) == 1 and al[0].startswith("104 "), f"{got}"))
+            # 5회: spec 없음 → 0.659 + WARN
+            os.remove(os.path.join(d, "spec_v19.md"))
+            got = run([])
+            out.append(("spec 못 읽음 → WARN·0.659", any(lv == "WARN" and "0.659" in t for lv, t in got), f"{got}"))
+        finally:
+            ops_check.ORCH = old
+    return out
+
+
 def main():
     bad = 0
     for name, text, want in CASES:
@@ -110,6 +154,9 @@ def main():
     for name, ok, info in s4_cases():
         bad += not ok
         print(f"{'ok ' if ok else 'BAD'} s4 {name}" + ("" if ok else f": {info}"))
+    for name, ok, info in lb_cases():
+        bad += not ok
+        print(f"{'ok ' if ok else 'BAD'} lb {name}" + ("" if ok else f": {info}"))
     print("모두 통과" if not bad else f"실패 {bad}개")
     return 1 if bad else 0
 
