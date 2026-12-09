@@ -187,6 +187,14 @@ class TestSubmitGate(Base):
                                       cmd=None, log=None, est_mem_gb=None, est_cores=None), self.cfg)[0]
 
     def test_sources_allowlist(self):
+        # 해제 전(닫힌) 규칙을 시험한다: 실제 파일의 open_sources_from과 상관없게 미래 시각 사본을 쓴다(12-09 14:2x 앞당김)
+        old_file = expq.ALLOW_FILE
+        a = json.loads(old_file.read_text(encoding="utf-8"))
+        a["open_sources_from"] = "2999-01-01T00:00:00+09:00"
+        f = self.root / "allow_closed.json"
+        f.write_text(json.dumps(a))
+        expq.ALLOW_FILE = f
+        self.addCleanup(setattr, expq, "ALLOW_FILE", old_file)
         # 같은 계정·대회·베이스 모델·공개 데이터 목록은 통과
         self.assertEqual(self.kmeta(dataset_sources=["me/w", "crtproduction/name-that-llm-open-pool"],
                                     kernel_sources=["me/k"], competition_sources=["name-that-llm"],
