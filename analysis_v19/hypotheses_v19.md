@@ -33,7 +33,7 @@
 |---|---|---|
 | Colab | **접음(사용자 12-09 12:3x '코랩 끝났네 이제 접자')**. 08:55부터 GPU 거절(단위 소진 추정) 뒤 사용 끝. 재시도·감시 멈춤, 우리 ntl- 세션 내림, 팀원 [?] 세션은 건드리지 않음. 12-12 Colab 자유 사용 계획도 무효. 체크포인트는 서버에 보존 | 없음. 대기 카드 v18-H9·H8·H4·v16-H4·Nemo는 닫음(아래 근거 줄) |
 | Kaggle (동시 GPU 2, R36 expq 칸 2, docker_image 고정 금지) | **진행(S1 12-09 20:2x)**: v19-H7 V1 `--pack` 속도 탐침(워커 ctx_3ad22645fe50, 쿼터 ≤ 2h) — ApackDc(커밋 DONE apackdc3 v1)를 낼지 정함. 채점 중 PENDING 3(Av20c 59590262, D″ 59594702, A′ 59595056), LB cron 00:13~. 12-09 UTC 우리 몫 셋 다 씀. 쿼터 7.50h(12-12 09:00 갱신). | 12-10 UTC 몫(09:00 KST~): LB 셋 + 탐침 뒤 ApackDc 등 |
-| Kaggle TPU v5e-8 (R39, 20h/주, 토 09:00 KST 갱신, 안 쓰면 사라짐) | **열기(12-09 16:3x)**: 워커 v19-TPU ctx_84ae0b98615d가 공개 `aikhmelnytskyy/name-that-llm-cl6-llama3b-lora24-tpu-public`(레시피 MIT) 사본을 한 번 그대로 돌림. 0.00h / 20h | 돌면 Open Pool v22 전부로 큰 판독기 학습 설계 |
+| Kaggle TPU v5e-8 (R39, 20h/주, 토 09:00 KST 갱신, 안 쓰면 사라짐) | **줄 닫힘(12-09 21:4x)**: cl6(3h)·cl6b(2h13m) QUEUED, 입력 없는 탐침 TpuV6E8·TpuV5E8 각 15분도 QUEUED(같은 시간 GPU는 COMPLETE). 계정당 TPU 세션 1개. 0.00h / 20h(12-12 09:00 갱신). 결과 analysis_v19/TPU/result.md(ef96427) | 12-10 09:3x 한산한 때 입력 없는 탐침 하나만 다시(S1). 돌면 둘째 단계 = stage 1 8칩 데이터 병렬 한 번(회당 약 2h, 추정) |
 | WSL 3060 | **내림(사용자 12-09 03:3x "WSL꺼 … 코랩으로 알아서")**. v18-H4는 체크포인트 저장 뒤 멈춤(inbox H4v18_stop_user.md) | v18-H4 → Colab 대기 4로 이음(서버 pull → T1 이식·smoke, nf4 그대로, 12-12 뒤 나란히) |
 
 ## 근거 줄
