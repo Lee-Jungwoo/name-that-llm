@@ -7310,3 +7310,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v20/H1_k2mount/design.md)(8c4f4c3), 결과 [result.md](analysis_v20/H1_k2mount/result.md), 커널 `analysis_v20/H1_k2mount/kernel_*/`, 요청서 `analysis_v20/H1_k2mount/req/`.
 - 삭제함: 없음.
+
+## 실험 19-H9 LB (2026-12-10 08:3x KST)
+
+- Av22c(Av20c + Open Pool 판 22, 348,023행) 제출 59613880: **LB 0.629**. 기준 Av20c 0.729보다 −0.100입니다.
+- 판정: 판 20 고정 확정. 원인 (추정): 판 22에 붙은 코딩 도구 생성 54k행으로 SVC·extra 특징이 A의 고정 뒤쪽 층과 어긋났습니다. 스키마·라벨·weight 분포는 같았습니다. 자세한 내용은 `analysis_v19/H9_av22/result.md`.
