@@ -1,0 +1,233 @@
+{
+ "stage": "pass",
+ "load_h": 0.054,
+ "fold_ident": {
+  "method": "fallback_top30",
+  "cand": null,
+  "fold": null,
+  "prompts": [
+   "p000",
+   "p003",
+   "p009",
+   "p014",
+   "p022",
+   "p035",
+   "p037",
+   "p060",
+   "p074",
+   "p079",
+   "p081",
+   "p085",
+   "p088",
+   "p089",
+   "p093",
+   "p104",
+   "p109",
+   "p111",
+   "p112",
+   "p114",
+   "p115",
+   "p119",
+   "p121",
+   "p124",
+   "p132",
+   "p134",
+   "p137",
+   "p138",
+   "p139",
+   "p145"
+  ]
+ },
+ "fold_ident_table": {
+  "gkf_shuf0": {
+   "fold": 0,
+   "nll_fold": 0.4102,
+   "nll_others": 0.3078,
+   "gap": 0.1024,
+   "hit_top30": 0.2,
+   "by_fold": {
+    "0": 0.4102,
+    "1": 0.2579,
+    "2": 0.3857,
+    "3": 0.209,
+    "4": 0.3786
+   }
+  },
+  "gkf_plain": {
+   "fold": 3,
+   "nll_fold": 0.4151,
+   "nll_others": 0.3066,
+   "gap": 0.1085,
+   "hit_top30": 0.133,
+   "by_fold": {
+    "0": 0.3454,
+    "1": 0.3749,
+    "2": 0.2117,
+    "3": 0.4151,
+    "4": 0.2944
+   }
+  },
+  "sgkf_shuf0": {
+   "fold": 0,
+   "nll_fold": 0.9529,
+   "nll_others": 0.1722,
+   "gap": 0.7807,
+   "hit_top30": 0.567,
+   "by_fold": {
+    "0": 0.9529,
+    "1": 0.466,
+    "2": 0.0756,
+    "3": 0.0616,
+    "4": 0.0854
+   }
+  },
+  "sgkf_plain": {
+   "fold": 1,
+   "nll_fold": 0.4151,
+   "nll_others": 0.3066,
+   "gap": 0.1085,
+   "hit_top30": 0.133,
+   "by_fold": {
+    "0": 0.2944,
+    "1": 0.4151,
+    "2": 0.2117,
+    "3": 0.3749,
+    "4": 0.3454
+   }
+  },
+  "perm_rs0_first": {
+   "fold": 3,
+   "nll_fold": 0.3886,
+   "nll_others": 0.3132,
+   "gap": 0.0754,
+   "hit_top30": 0.233,
+   "by_fold": {
+    "0": 0.3047,
+    "1": 0.308,
+    "2": 0.2665,
+    "3": 0.3886,
+    "4": 0.3736
+   }
+  },
+  "perm_rng0_sorted": {
+   "fold": 2,
+   "nll_fold": 0.7214,
+   "nll_others": 0.23,
+   "gap": 0.4913,
+   "hit_top30": 0.3,
+   "by_fold": {
+    "0": 0.1306,
+    "1": 0.1721,
+    "2": 0.7214,
+    "3": 0.2206,
+    "4": 0.3968
+   }
+  },
+  "perm_rng0_first": {
+   "fold": 1,
+   "nll_fold": 0.447,
+   "nll_others": 0.2986,
+   "gap": 0.1484,
+   "hit_top30": 0.2,
+   "by_fold": {
+    "0": 0.3057,
+    "1": 0.447,
+    "2": 0.2992,
+    "3": 0.2859,
+    "4": 0.3037
+   }
+  },
+  "mod5_sorted": {
+   "fold": 1,
+   "nll_fold": 0.3959,
+   "nll_others": 0.3114,
+   "gap": 0.0846,
+   "hit_top30": 0.1,
+   "by_fold": {
+    "0": 0.3067,
+    "1": 0.3959,
+    "2": 0.2186,
+    "3": 0.3749,
+    "4": 0.3454
+   }
+  }
+ },
+ "fold0_rows": 540,
+ "fold0_prompts": 30,
+ "fold0_ba": 0.7315,
+ "fold0_acc": 0.7315,
+ "sample_ba_in": 0.9918,
+ "infer_s_per_row": 0.8588,
+ "gc_layers": 65,
+ "lora_layers": 496,
+ "trainable_params": 116819968,
+ "step0_maxdiff": 0.0,
+ "mb_tries": [
+  {
+   "mb": 4,
+   "oom": false,
+   "update_s": [
+    55.12,
+    55.37,
+    48.65
+   ],
+   "s_per_row": 3.251,
+   "peak_gib": [
+    9.79,
+    8.2
+   ],
+   "losses": [
+    0.205,
+    0.082,
+    0.0122
+   ],
+   "finite": true,
+   "scale": 512.0,
+   "skipped": 3,
+   "mean_tokens": 149.9
+  }
+ ],
+ "mb": 4,
+ "r": 3.251,
+ "ckpt_mb": 446.0,
+ "roundtrip_maxdiff": 0.0,
+ "total_h": 0.35,
+ "rec": {
+  "script": "t27b",
+  "check": {
+   "adapter_cfg": {
+    "r": 16,
+    "lora_alpha": 32.0,
+    "task_type": "SEQ_CLS",
+    "base_model_name_or_path": "Qwen/Qwen3.8-27B",
+    "target_modules": null
+   },
+   "adapter_bytes": 467431840,
+   "adapter_sha256": "6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229",
+   "adapter_sha_ok": true,
+   "shard_bytes": [
+    3967729345,
+    3973498935,
+    3992447327,
+    3177373561
+   ],
+   "shard_keys": 3331,
+   "wheels": [
+    "accelerate-1.15.0-py3-none-any.whl",
+    "bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl",
+    "huggingface_hub-1.32.0-py3-none-any.whl",
+    "safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "transformers-5.14.1-py3-none-any.whl"
+   ]
+  },
+  "stage": {
+   "total_gb": 15.111,
+   "free_gb": 2698.396,
+   "path": "copy",
+   "s": 74.3
+  },
+  "install_s": 22.0,
+  "load_s": 41.1
+ }
+}

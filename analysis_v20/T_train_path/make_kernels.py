@@ -135,7 +135,7 @@ def make_k2(probe_path, n_sessions=2):
     pr = json.loads(Path(probe_path).read_text())
     assert pr.get("stage") == "pass", pr.get("stage")
     fi = pr["fold_ident"]
-    base = dict(mb=int(pr["mb"]), stop_h=8.3, fold0_prompts=fi["prompts"], fold0_rows=int(pr["fold0_rows"]),
+    base = dict(mb=int(pr["mb"]), stop_h=8.3, init_scale=float(pr.get("init_scale", 512.0)), fold0_prompts=fi["prompts"], fold0_rows=int(pr["fold0_rows"]),
                 fold_ident=dict(method=fi["method"], cand=fi["cand"], fold=fi["fold"]), eval_fold0=True, final_export=False,
                 stages=k2_stages())
     prev = []
@@ -152,7 +152,7 @@ def make_k2(probe_path, n_sessions=2):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["probe", "probe2", "probe3", "k2"])
+    ap.add_argument("what", choices=["probe", "probe2", "probe3", "probe4", "k2"])
     ap.add_argument("--probe")
     ap.add_argument("--sessions", type=int, default=2)
     a = ap.parse_args()
@@ -162,5 +162,7 @@ if __name__ == "__main__":
         make_probe("ntl-v20-t-probe2")
     elif a.what == "probe3":
         make_probe_lite()
+    elif a.what == "probe4":
+        make_probe_lite("ntl-v20-t-probe4")
     else:
         make_k2(a.probe, a.sessions)
