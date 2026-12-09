@@ -7295,3 +7295,7 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 ## 실험 19-H2 LB. D″ = Av20 + 공개 27B Run 6A-closest(0.25h, 여백 작은 비GLM 약 1,100행, 몫 0.15) — LB 0.727, Av20c 대비 −0.002
 
 - 제출 59594702(`ntl-v19-h2-dv20pr` v1) → **LB 0.727**(12-10 02:2x 확인). Av20c 0.729 대비 Δ = −0.002. R31′ 띠로 채택 후보·몫 0.30 다시 모두 아님. 흔들림 ±0.002 안. 27B 계열은 v19-H8 AS27로 한 번 더. 자세한 것은 [result.md](analysis_v19/H2_D/result.md).
+
+## 실험 19-H5 LB. A′ = Av20 + V1 `--pack` — LB 0.725, Av20c 대비 −0.004 → pack 계열 닫음
+
+- 제출 59595056(`ntl-v19-h5-apack` v1) → **LB 0.725**(12-10 03:0x 확인). Av20c 0.729 대비 Δ = −0.004(띠 ≤ −0.004 닫음). 원인 추정: pack 특징이 공개 train 특징(pack 없이 계산)과 어긋남(v19-H7 sd 2~8%). pack을 쓰는 ApackDc3·ApackD·AS27·AS27w2는 내지 않음. [result.md](analysis_v19/H5_apack/result.md).
