@@ -12,7 +12,7 @@
 |---|---|---|
 | v18-H9 | 14B 셋째 epoch(V17H1에서 이어) (Colab A100) | **멈춤 R20‴(12-09 10:26)**: Colab 08:55부터 거절. Stage 1 ckpt 6793/28869(md5 255f8a80, 서버), 8.05h/48h, 남은 약 27h. 곡선 점 12.5% 하나(기록만), 판정 없음. 이을 명령은 `analysis_v18/H9_14b_ep3/design.md` 13장(67ade53). 워커 놓음 |
 | v18-H8 | Qwen3.8-27B 앞 32층 판독기 (Colab A100) | **멈춤 R20‴(12-09 10:26, 학습 전)**: A100 학습 0h, ckpt 없음. 커널 경로 실측만(R30 통과, R9 T4 fla 0.6705초/행·fold, design 4.5). 다시 고르면 `req/s4_request_main.md` 그대로 S4에. 이을 명령 `analysis_v18/H8_27b/result.md` 7장(fb5db6e). 공개 Run 6A-closest(v19-H2) 먼저. 워커 놓음 |
-| v18-H4 | Qwen3-14B 25층 nf4 데이터 축(풀 D 137,473행) (PC → Colab) | PC 46%(12-08 22:1x)에서 사용자 지시로 멈춤 → Colab L4 nf4로 이어 함(대기 4). 62.5% 멈춤 BA < 0.5307. 판정은 v19 기준 위 |
+| v18-H4 | Qwen3-14B 25층 nf4 데이터 축(풀 D 137,473행) (PC → Colab) | **멈춤 R20‴(12-09 10:3x, Colab 시작 전)**: Stage 1 ckpt 10,802/17,185(md5 32d74760), 남은 L4 약 26h(추정). 이을 명령 `analysis_v18/H4_14b_data/design.md` 마지막 절(f5d11da), 요청서 `req/s4_request_colab.md`. 판정 입력 없음. 워커 놓음 |
 | v18-H6 / H6b / H7 | 12-10 00:00 공개 A·B′·C″·B0 두 판 | 준비 끝. 순서는 메모 public-open-1210-steps대로. **B′·C″는 이미 V17H1을 씀**(오케스트레이터: 이 판 바탕) |
 | v16-H4 | 14B 둘째 시드 (Colab A100) | 대기 3(R19·R20 시드 전이 0) |
 | v18-H1 | Nemo 12B | 멈춤(체크포인트 남김). 12-09 06:00에 Colab 가뭄이면 L4 2h VM으로 다시 봄(8bf1591) |
