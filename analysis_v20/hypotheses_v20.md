@@ -9,7 +9,7 @@
 | 줄 | 진행 | 대기 |
 |---|---|---|
 | Colab | **접음(사용자 12-09 12:3x)**. 팀원 [?] 세션은 건드리지 않음. 체크포인트 서버 보존 | 없음(v18-H9·H8·H4·v16-H4·Nemo 닫음) |
-| Kaggle (동시 GPU 2, R36 expq 칸 2, docker_image 고정 금지) | **진행(S1 12-10 03:2x)**: v20-T K0b 가벼운 학습 탐침 `ntl-v20-t-probe6` RUNNING(probe3·4·5는 QUEUED 60분 뒤 같은 바이트 새 슬러그, R40; 워커 ctx_f00d168423c2). 채점 중 PENDING 1(Av22c 59613880, 03:01). 나온 LB: Av20c 0.729, D″ 0.727, A′ 0.725(pack 닫음). 12-09 UTC 4회 씀, 남은 1회 비움(R41 끝). 쿼터 약 3.3h(12-12 09:00 갱신, 추정) | 10:43 Av22c LB 확인. 12-10 UTC 몫(09:00~) 후보 없음(새 카드 뒤). 12-12 09:0x K2-s1 |
+| Kaggle (동시 GPU 2, R36 expq 칸 2, docker_image 고정 금지) | **진행(S1 12-10 04:4x)**: v20-T K2-s1 `ntl-v20-t-s1` RUNNING 04:38~(stop 3.9h → 약 08:3x 저장·종료, 사라질 쿼터 4.74h, R46; 워커 ctx_2588c5c4662f). 채점 중 PENDING 1(Av22c 59613880). 12-09 UTC 4회 씀 | 10:43 Av22c LB. 12-12 09:0x K2-s2(s1 체크포인트에서) + gsqf0 나란히. 12-10·11 UTC 몫은 R47로 비움(K2 판 전) |
 | Kaggle TPU v5e-8 (R39, 20h/주, 토 09:00 KST 갱신, 안 쓰면 사라짐) | **줄 닫힘(12-09 21:4x)**: cl6·cl6b·v6e/v5e 탐침 모두 QUEUED, 0.00h / 20h, 계정당 TPU 세션 1개(analysis_v19/TPU/result.md) | 12-10 09:37 입력 없는 탐침 하나 다시(R42). 돌면 cl6c(v6e) |
 | WSL 3060 | **내림(사용자 12-09 03:3x)** | 없음 |
 
@@ -27,7 +27,7 @@
 
 | H | 이름 | 기대(Av20c 위) | 상태 |
 |---|---|---|---|
-| v20-T (K2) | 공개 27B Run 6A-closest를 Open Pool 판 22 새 행 5k + 다시 보기 3k → 공식 fold 1~4 → P0(fold 0 BA Δ ≥ +0.015, 구간 아래 > 0) → 공식 2,699 끝으로 더 학습, A-slim 27B 칸 어댑터만 바꿈 | +0.000 ~ +0.015(추정) | K0 PASS(probe2: 3.251초/행, mb 4, closest-fold0 fold0 23프롬프트 BA 0.6618), K2 합 12.2h(R8″ 15.6h). 행 목록 8,000 → `blkbeansoymilk/ntl-v20t-data`. K0b FAIL: d27b T4 커널 fp16 l2norm 역전파 NaN → t27b fp32 l2norm으로 고침(CPU 30 PASS). **K0d probe7 GPU 확인 승인(03:4x, ≤ 0.2h)**. K2-s1·s2 req 커밋만(12-12 09:0x 냄). ad0f959 |
+| v20-T (K2) | 공개 27B Run 6A-closest를 Open Pool 판 22 새 행 5k + 다시 보기 3k → 공식 fold 1~4 → P0(fold 0 BA Δ ≥ +0.015, 구간 아래 > 0) → 공식 2,699 끝으로 더 학습, A-slim 27B 칸 어댑터만 바꿈 | +0.000 ~ +0.015(추정) | K0 PASS(probe2: 3.251초/행, mb 4, closest-fold0 fold0 23프롬프트 BA 0.6618), K2 합 12.2h(R8″ 15.6h). 행 목록 8,000 → `blkbeansoymilk/ntl-v20t-data`. K0b FAIL: d27b T4 커널 fp16 l2norm 역전파 NaN → t27b fp32 l2norm으로 고침(CPU 30 PASS). **K0d probe7 GPU 확인 승인(03:4x, ≤ 0.2h)**. K2-s1·s2 req 커밋만(12-12 09:0x 냄). ad0f959. **K0d probe8 PASS(7/8 스텝, LoRA 변화 0.363, r 2.758초/행) → K2-s1 `ntl-v20-t-s1` 04:38 RUNNING(R46 짧은 세션 stop 3.9h, hard 4.2h), 9128100** |
 | v20-H1 | K2 어댑터를 A에 넣는 판 + K2b(새 풀 N 20k) 미리 빌드 | K2 P0 PASS 뒤 같은 날 LB | **끝(8c4f4c3·d5544bc, 05:xx)**: A의 27B 칸 GSQ-27B는 GSQ 3비트 몸통 + LoRA 56~63층 + 8깊이 풀링 머리, K2는 NF4 + LoRA 64층 + 마지막 토큰 머리 → **구조 다름, 바꾸기 판(AK2) 없음**. GSQ는 공식 2,699 전부로 학습(OOF 없음) → R47 비교는 "K2 fold0 BA > GSQ 같은 414행 BA(학습 안 점수, GSQ에 유리한 보수 비교)": 커널 `ntl-v20-h1-gsqf0`(≤ 0.3h) 빌드만, **12-12 09:0x s2와 나란히 냄(S1)**. K2b: 행 20,000(앞 8,000 = K2 그대로) → ntl-v20t-data 새 판, k2b-s1·s2·fin 빌드(안 냄, 내기 직전 다시 빌드). 새 주 장부 K2 + K2b = 27.93h ≤ 30h(R8″ 35.13h). |
 | (TPU) | 입력 없는 TPU 탐침 재시도 | — | 12-10 09:37 한 번(R42). 돌면 cl6c(v6e) |
 
