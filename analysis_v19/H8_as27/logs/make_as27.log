@@ -1,0 +1,45 @@
+c = 0.83 | source: 판정 입력: s=1.5092 (Flash 1.1469, GLM-5.3 1.9280) 여유(가)=+21.33% 모의(가)=applied +22.15% (나)=applied +10.50% 제안=ApackDc 그대로 — analysis_v19/H7_v1probe/analyze_v1probe.py out/v19/H7/kernel_out_v1probe2/h7/summary.json (ntl-v19-h7-v1probe2 v1 done 22:42, 읽기만)
+[PASS] c in (0.5, 1.0]
+[PASS] ApackD notebook = the bytes that ran (make_record ipynb_sha256): 763ad9b4a702
+---- AS27 (blkbeansoymilk/ntl-v19-h8-as27, D_W 0.15, c 0.83) ----
+[PASS] cell 29 is d_blend.py with V1_SEL, v1_candidates, softmax
+[PASS] cell 30 is the D'' stage with D27_BUDGET_H = 0.25
+[PASS] cell 31 holds the original V1_COST line once
+[PASS] cell 37 holds 'D_W = 0.15' once
+[PASS] same cell count and types: 42 cells
+[PASS] changed cells = exactly [29, 30, 31]: [29, 30, 31]
+[PASS] notebook metadata unchanged
+[PASS] cell 29 = ApackD d_blend.py text + as27_plan only
+[PASS] cell 31: only the V1_COST line changes (or nothing when c = 1.0): ['V1_COST = dict(fixed_s_flash=638.4, row_s_flash=0.009728, fixed_s_glm53=1325.7, row_s_glm53=0.016176)   # ours (v19-H8 A']
+[PASS] stage constants: floor 0.20, tail 240 s, min 400 s, D27_ROW_C = V1_COST factor (cell 31): D27_ROW_C 0.83, V1_COST x 0.830034 / 0.830007, fixed 638.4 / 1325.7
+[PASS] V1 constants the stage copies: V1_DEADLINE_H 8.8, fixed costs 638.4 / 1325.7, V1_PACK True
+[PASS] d_blend V1_SEL = the notebook's V1 rule (fixed 638.4 + 1325.7, rows 0.01172 + 0.019489, reserve 180, safety 1.1, cap 0.40)
+[PASS] blend cell: D_W line
+[PASS] GLM mount names fixed (fix_glm_names.py rule: no mirror name left in any _SLUGS list; jinghengwu x3 attached): _SLUGS cells [2, 5, 6], mirror left []
+[PASS] metadata differs only in id/title/code_file: ['code_file', 'id', 'title']
+[PASS] no docker_image, private, GPU, no internet, inputs <= 50, 27B bundle attached: inputs 48
+[expq] 남의 출처 41개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations, dataset_sources zbigniewkirchner/ntl-qwen3-8b-lora-claude-head, dataset_sources dhruvtibarewal/nlm-matched-clean, dataset_sources dhruvtibarewal/nlm-offline-wheels …
+[PASS] expq.validate: []
+{"variant": "AS27", "slug": "blkbeansoymilk/ntl-v19-h8-as27", "w": 0.15, "c": 0.83, "base": "analysis_v19/H6_apackd/kernel_ApackD", "base_ipynb_sha256": "763ad9b4a70256d213f6dcab517a7e6e5212d8aab2e44fb593980cdadbc1690f", "base_recorded_sha256": "763ad9b4a70256d213f6dcab517a7e6e5212d8aab2e44fb593980cdadbc1690f", "ipynb_sha256": "b8b860482c7562170502c2a18205db59f0594be5b8151e20888ee68a78d221c3", "changed_cells": [29, 30, 31], "inputs": 48}
+---- AS27w (blkbeansoymilk/ntl-v19-h8-as27w, D_W 0.3, c 0.83) ----
+[PASS] cell 29 is d_blend.py with V1_SEL, v1_candidates, softmax
+[PASS] cell 30 is the D'' stage with D27_BUDGET_H = 0.25
+[PASS] cell 31 holds the original V1_COST line once
+[PASS] cell 37 holds 'D_W = 0.15' once
+[PASS] same cell count and types: 42 cells
+[PASS] changed cells = exactly [29, 30, 31, 37]: [29, 30, 31, 37]
+[PASS] notebook metadata unchanged
+[PASS] cell 29 = ApackD d_blend.py text + as27_plan only
+[PASS] cell 31: only the V1_COST line changes (or nothing when c = 1.0): ['V1_COST = dict(fixed_s_flash=638.4, row_s_flash=0.009728, fixed_s_glm53=1325.7, row_s_glm53=0.016176)   # ours (v19-H8 A']
+[PASS] stage constants: floor 0.20, tail 240 s, min 400 s, D27_ROW_C = V1_COST factor (cell 31): D27_ROW_C 0.83, V1_COST x 0.830034 / 0.830007, fixed 638.4 / 1325.7
+[PASS] V1 constants the stage copies: V1_DEADLINE_H 8.8, fixed costs 638.4 / 1325.7, V1_PACK True
+[PASS] d_blend V1_SEL = the notebook's V1 rule (fixed 638.4 + 1325.7, rows 0.01172 + 0.019489, reserve 180, safety 1.1, cap 0.40)
+[PASS] blend cell: D_W line
+[PASS] GLM mount names fixed (fix_glm_names.py rule: no mirror name left in any _SLUGS list; jinghengwu x3 attached): _SLUGS cells [2, 5, 6], mirror left []
+[PASS] metadata differs only in id/title/code_file: ['code_file', 'id', 'title']
+[PASS] no docker_image, private, GPU, no internet, inputs <= 50, 27B bundle attached: inputs 48
+[expq] 남의 출처 41개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations, dataset_sources zbigniewkirchner/ntl-qwen3-8b-lora-claude-head, dataset_sources dhruvtibarewal/nlm-matched-clean, dataset_sources dhruvtibarewal/nlm-offline-wheels …
+[PASS] expq.validate: []
+{"variant": "AS27w", "slug": "blkbeansoymilk/ntl-v19-h8-as27w", "w": 0.3, "c": 0.83, "base": "analysis_v19/H6_apackd/kernel_ApackD", "base_ipynb_sha256": "763ad9b4a70256d213f6dcab517a7e6e5212d8aab2e44fb593980cdadbc1690f", "base_recorded_sha256": "763ad9b4a70256d213f6dcab517a7e6e5212d8aab2e44fb593980cdadbc1690f", "ipynb_sha256": "f5508c62b84e82f97c20bb9a956d034fd0fa39a4c304dc3e1f64c8b2970217da", "changed_cells": [29, 30, 31, 37], "inputs": 48}
+[PASS] AS27 vs AS27w: one line (D_W 0.15 -> 0.3): [(37, 'D_W = 0.15', 'D_W = 0.3')]
+== MAKE AS27 PASS (37/37) ==

@@ -1,0 +1,40 @@
+## AS27: c 0.83, D_W 0.15
+## 1. as27_plan = ledger.py (N 4,000, 글당 154 row)
+PASS S10 6.7h: need·budget = ledger (c 0.83) need 5670.9 vs 5670.9, budget 1469.1 vs 1469.1, 27B 행 약 2069 (ledger 2069)
+PASS S10 7.0h: need·budget = ledger (c 0.83) need 5670.9 vs 5670.9, budget 389.1 vs 389.1, 27B 행 약 394 (ledger 394)
+PASS S10 5.2h: need·budget = ledger (c 0.83) need 5670.9 vs 5670.9, budget 6869.1 vs 6869.1, 27B 행 약 3200 (ledger 3200)
+PASS floor 20% → 800글 제외, 27B 목록 3,200 
+PASS 27B 목록: V1 바닥(GLM 질량 위 800)과 겹치지 않고 합치면 전부 
+PASS 27B 목록: 여백 오름차순 
+PASS 실제 글 길이: need = 1.1 × (고정 + c × row_s × 바닥 글 누적 row) (손 계산) 
+PASS V1 자기 규칙(행 비용 × c)이 need 시간으로 바닥 800글을 고름(1초 모자라면 799) (800, 799)
+## 2. 빌드한 노트북의 27B 단계 셀 + 섞기 셀을 CPU에서 실행(d27b --dry-run, 가짜 입력)
+PASS 적용 길(경과 5.0h): '== D27 DONE ==' → '== D APPLIED ==', 예외 없음 {"budget_h": 3.082, "rc": 0, "npz": true}
+PASS 적용 길: 바닥 6행 빼고 24행 전부 채점, 예산 = left − need − 240 s {"n": 30, "floor": 0.2, "v1_floor_texts": 6, "row_c": 0.83, "left_v1_s": 13500.0, "v1_need_s": 2166.5, "tail_s": 240.0, "budget_s": 11093.5, "priority": 24, "est_rows_at_0645": 24, "margin_q": [0.0166, 0.0427, 0.0684, 0.1337]}
+PASS 적용 길: OUT = 손 계산(1 − 0.15) A + 0.15 27B(채점한 행), 바닥 행 = A 바뀐 행 2
+PASS 적용 길: 로컬 샤드 폴더 지움 
+PASS 시간 없음(경과 8.4h): 27B 안 돎(skip 사유 기록), 섞기 SKIPPED, OUT = A, 예외 없음 budget -1147 s < 400 s after V1 floor 20% (need 2166 s): no 27B, A kept
+PASS 27B exit 3 → SKIPPED, OUT = A 
+PASS FAST_COMMIT: '== D CHECK OK ==' + 섞기 셀 아무것도 안 함 
+PASS FAST_COMMIT 점검 실패 → '== D FAIL' + 예외(커밋 실패) 
+== AS27 CPU CHECKS (AS27) PASS ==
+## AS27w: c 0.83, D_W 0.3
+## 1. as27_plan = ledger.py (N 4,000, 글당 154 row)
+PASS S10 6.7h: need·budget = ledger (c 0.83) need 5670.9 vs 5670.9, budget 1469.1 vs 1469.1, 27B 행 약 2069 (ledger 2069)
+PASS S10 7.0h: need·budget = ledger (c 0.83) need 5670.9 vs 5670.9, budget 389.1 vs 389.1, 27B 행 약 394 (ledger 394)
+PASS S10 5.2h: need·budget = ledger (c 0.83) need 5670.9 vs 5670.9, budget 6869.1 vs 6869.1, 27B 행 약 3200 (ledger 3200)
+PASS floor 20% → 800글 제외, 27B 목록 3,200 
+PASS 27B 목록: V1 바닥(GLM 질량 위 800)과 겹치지 않고 합치면 전부 
+PASS 27B 목록: 여백 오름차순 
+PASS 실제 글 길이: need = 1.1 × (고정 + c × row_s × 바닥 글 누적 row) (손 계산) 
+PASS V1 자기 규칙(행 비용 × c)이 need 시간으로 바닥 800글을 고름(1초 모자라면 799) (800, 799)
+## 2. 빌드한 노트북의 27B 단계 셀 + 섞기 셀을 CPU에서 실행(d27b --dry-run, 가짜 입력)
+PASS 적용 길(경과 5.0h): '== D27 DONE ==' → '== D APPLIED ==', 예외 없음 {"budget_h": 3.082, "rc": 0, "npz": true}
+PASS 적용 길: 바닥 6행 빼고 24행 전부 채점, 예산 = left − need − 240 s {"n": 30, "floor": 0.2, "v1_floor_texts": 6, "row_c": 0.83, "left_v1_s": 13500.0, "v1_need_s": 2166.5, "tail_s": 240.0, "budget_s": 11093.5, "priority": 24, "est_rows_at_0645": 24, "margin_q": [0.0166, 0.0427, 0.0684, 0.1337]}
+PASS 적용 길: OUT = 손 계산(1 − 0.3) A + 0.3 27B(채점한 행), 바닥 행 = A 바뀐 행 9
+PASS 적용 길: 로컬 샤드 폴더 지움 
+PASS 시간 없음(경과 8.4h): 27B 안 돎(skip 사유 기록), 섞기 SKIPPED, OUT = A, 예외 없음 budget -1147 s < 400 s after V1 floor 20% (need 2166 s): no 27B, A kept
+PASS 27B exit 3 → SKIPPED, OUT = A 
+PASS FAST_COMMIT: '== D CHECK OK ==' + 섞기 셀 아무것도 안 함 
+PASS FAST_COMMIT 점검 실패 → '== D FAIL' + 예외(커밋 실패) 
+== AS27 CPU CHECKS (AS27w) PASS ==

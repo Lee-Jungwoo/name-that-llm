@@ -98,3 +98,9 @@
 
 ## 8. 파일
 - `ledger.py`, `logs/ledger.log`(장부), `make_as27.py`(빌드 + 점검), `logs/make_as27.log`, `test_as27.py`(CPU 실행 점검), `kernel_AS27/`·`kernel_AS27w/`, `req/commit_AS27.json`·`req/commit_AS27w.json`(requester T1 v19-H8 ctx_14de97dfecaa).
+
+## 9. 덧붙임: c 정함 (12-09 22:4x, 커밋 실행 전·LB 전)
+- H7 탐침 `ntl-v19-h7-v1probe2` v1 done(22:42). 그 결과를 H7의 `analyze_v1probe.py`로 읽기만 해서 얻은 줄: `판정 입력: s=1.5092 (Flash 1.1469, GLM-5.3 1.9280) 여유(가)=+21.33% 모의(가)=applied +22.15% (나)=applied +10.50% 제안=ApackDc 그대로`. H7의 공식 판정·결과 커밋은 H7 워커가 냄.
+- 4장 규칙대로 **c = 0.83**. 장부 1.2의 c 0.83 줄을 씀: S10 6.7h에서 27B 약 2,070행(V1 밖 65%), V1 20.0%; 7.0h에서 약 390행; 5.2h에서 3,200행 전부.
+- 빌드 `logs/make_as27.log` **== MAKE AS27 PASS (37/37) ==**(AS27는 셀 29·30·31, AS27w는 거기에 37), CPU 점검 `logs/test_as27.log` 두 커널 모두 PASS(as27_plan = ledger 숫자, 바닥 제외·여백 순, 적용·시간 없음·27B 실패·FAST_COMMIT 길).
+- 주의(기록만, 판정 바꾸지 않음): H7 (나) 절대 모의는 탐침 노드의 Flash 행 시간이 상수보다 느려 GLM-5.3이 계획보다 적게 끝남(ApackDc 계획 984글 → GLM-5.3 318글, A′ 987 → 534, 모두 applied). 우리 바닥 20%는 "계획" 덮개이고, 실제 두 모델이 다 끝낸 글은 그보다 적을 수 있음(A′도 같음, 추정).
