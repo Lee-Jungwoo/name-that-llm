@@ -29,3 +29,7 @@
 - r2 `ntl-v19-h2-dv20pp` v1은 Kaggle QUEUED가 이어짐(17:00 → 17:36). S1 지시로 바이트 사본 **`ntl-v19-h2-dv20pq`**(노트북 바이트 같음, 메타는 id·title·code_file만 다름)를 job `v19_h2_dv20pq_commit`으로 17:28:52에 둘째 칸에 냄. 먼저 RUNNING이 되는 쪽을 쓰고, 다른 쪽은 expq cancel + kernels delete.
 - 12-09 17:2x S1이 디스크 89% 경고로 `out/v19/H2/bundle_up`(15GB)을 지움(묶음은 Kaggle에서 ready).
 - 18:26 S1 결정(msg_0eb1be8b4ba4): dv20pp(77분 QUEUED)는 expq cancel + `kaggle kernels delete -y`로 지움. 같은 바이트 새 슬러그 **`ntl-v19-h2-dv20pr`**(job `v19_h2_dv20pr_commit`)를 18:26:32에 냄. dv20pq는 그대로 둠.
+- **dv20pr: 18:27 RUNNING → COMPLETE(약 1분), expq done 18:32.** dv20pq(QUEUED 59분)는 expq cancel + kernels delete.
+  - 로그 표식: `H3 Open Pool files: [.../blkbeansoymilk/ntl-open-pool-v20/ntl_open_pool.parquet] rows: [245586]`, `== D27B CHECK OK ==`(묶음에서 어댑터 467,431,840 B·sha 맞음, 샤드 4개 바이트 맞음, 키 3,331), `D27 record {"budget_h": 0.25, "check_rc": 0, "selftest": {"ok": true, ...}}`, `== D CHECK OK ==`, `== H6 KERNEL DONE ==`.
+  - `out/v19/H2/kernel_out_Dv20pr/submission.parquet`: 3행 × [id, model](공개 샘플).
+  - 커널 `blkbeansoymilk/ntl-v19-h2-dv20pr` v1. 제출은 S1.
