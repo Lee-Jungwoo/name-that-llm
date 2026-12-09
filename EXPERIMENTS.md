@@ -7291,3 +7291,7 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v19/H8_as27/design.md)(e243c78), 결과 [result.md](analysis_v19/H8_as27/result.md), 커널 `analysis_v19/H8_as27/kernel_AS27*/`.
 - 삭제함: Kaggle QUEUED 커널 ntl-v19-h8-as27w(돌지 않음).
+
+## 실험 19-H2 LB. D″ = Av20 + 공개 27B Run 6A-closest(0.25h, 여백 작은 비GLM 약 1,100행, 몫 0.15) — LB 0.727, Av20c 대비 −0.002
+
+- 제출 59594702(`ntl-v19-h2-dv20pr` v1) → **LB 0.727**(12-10 02:2x 확인). Av20c 0.729 대비 Δ = −0.002. R31′ 띠로 채택 후보·몫 0.30 다시 모두 아님. 흔들림 ±0.002 안. 27B 계열은 v19-H8 AS27로 한 번 더. 자세한 것은 [result.md](analysis_v19/H2_D/result.md).

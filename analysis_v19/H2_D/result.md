@@ -33,3 +33,9 @@
   - 로그 표식: `H3 Open Pool files: [.../blkbeansoymilk/ntl-open-pool-v20/ntl_open_pool.parquet] rows: [245586]`, `== D27B CHECK OK ==`(묶음에서 어댑터 467,431,840 B·sha 맞음, 샤드 4개 바이트 맞음, 키 3,331), `D27 record {"budget_h": 0.25, "check_rc": 0, "selftest": {"ok": true, ...}}`, `== D CHECK OK ==`, `== H6 KERNEL DONE ==`.
   - `out/v19/H2/kernel_out_Dv20pr/submission.parquet`: 3행 × [id, model](공개 샘플).
   - 커널 `blkbeansoymilk/ntl-v19-h2-dv20pr` v1. 제출은 S1.
+
+## LB 판정 (S1, 12-10 02:2x)
+
+- D″(`blkbeansoymilk/ntl-v19-h2-dv20pr` v1) 제출 59594702 → **LB 0.727**. 비교 Av20c 59590262 = 0.729 → **Δ = −0.002**.
+- R31′ 띠(결과 전): Δ ≥ +0.005 채택 후보, −0.002 < Δ < +0.005 몫 0.30 다시, 두 번 다 ≤ A면 계열 닫음 → 채택 후보도 다시도 아님. D30은 내지 않음.
+- 흔들림(±0.002) 안이고 대리 셈(−0.0014)과 맞음. 27B 1,100행 × 0.15의 효과는 이 LB로 가릴 수 없음. 27B 계열은 v19-H8 AS27(탄력 약 2,070행, 몫 0.15) 한 번으로 마지막 판정(조건 D″ − Av20c ≥ −0.002 충족). AS27w2(D″ − Av20c > 0 조건)·ApackD(D″ ≥ Av20c 조건)는 내지 않음.
