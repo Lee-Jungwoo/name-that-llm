@@ -1,0 +1,90 @@
+PASS k2b_s1: d27b/t27b/k2b_launch cells are byte copies
+PASS k2b_s1: every code cell compiles
+PASS k2b_s1: private, no internet, no docker pin, 5 inputs, our kernel_sources
+PASS k2b_s1: launcher takes rows order >= 8000 of rows_k2b md5 8d084809742e02f2025430de41297568
+PASS k2b_s1: K2's fold 0 (23 prompts, 414 rows), mb 4, 8.3 h self-stop, 8.9 h hard limit
+PASS k2b_s2: d27b/t27b/k2b_launch cells are byte copies
+PASS k2b_s2: every code cell compiles
+PASS k2b_s2: private, no internet, no docker pin, 5 inputs, our kernel_sources
+PASS k2b_s2: launcher takes rows order >= 8000 of rows_k2b md5 8d084809742e02f2025430de41297568
+PASS k2b_s2: K2's fold 0 (23 prompts, 414 rows), mb 4, 8.3 h self-stop, 8.9 h hard limit
+PASS k2b_fin: d27b/t27b/k2b_launch cells are byte copies
+PASS k2b_fin: every code cell compiles
+PASS k2b_fin: private, no internet, no docker pin, 5 inputs, our kernel_sources
+PASS k2b_fin: launcher takes rows order >= 8000 of rows_k2b md5 8d084809742e02f2025430de41297568
+PASS k2b_fin: K2's fold 0 (23 prompts, 414 rows), mb 4, 8.3 h self-stop, 8.9 h hard limit
+PASS rows_k2b: 20,000 rows, order 0..19,999, unique ids
+PASS rows_k2b: first 8,000 rows = K2's rows_v20t (values and order)
+PASS rows_k2b: extra 12,000 ids md5 matches the summary, all 18 labels present
+[t27b 04:33:24 |    0.0 min] stage pool: 64 rows, 8 updates (from 0), mb 4
+[t27b 04:33:24 |    0.0 min] pool update 1/8 loss 3.4328 rows 8 0.0 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:24 |    0.0 min] pool update 8/8 loss 3.1194 rows 8 0.0 s (0.00 s/row) scale 1 skipped 0
+== T STAGE DONE pool ==
+[t27b 04:33:24 |    0.0 min] exported ckpt_pool sha256 8d63ee28daeae3bcc77a6e9093b21f61589309a74fc422421ea238db695acb80
+[t27b 04:33:24 |    0.0 min] checkpoint after pool saved in 0 s (0.00 GiB)
+== T SESSION END ==
+PASS k2b-s1 CONFIG: resume off, start from K2 ckpt_pool (kernel source ntl-v20-t-s2), stages pool2 -> off14
+K2B ROWS {"src": "/tmp/tmpu5tcyfvw/input/ntl-v20t-data/rows_k2b.parquet", "src_md5": "ae595adfeb9c16db4815ccd9a93cb3fe", "min_order": 64, "max_order": 1000000000, "rows": 96, "ids_md5": "dfa4ee0781ced9040e0d16a112ffd5bb", "by_part": {"new": 96}}
+[t27b 04:33:24 |    0.0 min] started from /tmp/tmpu5tcyfvw/input/ntl-v20-t-s2/ckpt_pool/adapter_model.safetensors
+[t27b 04:33:24 |    0.0 min] stage pool2: 96 rows, 12 updates (from 0), mb 4
+[t27b 04:33:24 |    0.0 min] checkpoint pool2@0 saved in 0 s (0.00 GiB)
+== T CKPT SAVED pool2 0/12 ==
+== T SESSION END ==
+PASS k2b-s1 starts from K2's ckpt_pool, ignores K2's state.pt
+PASS launcher hands t27b only the extra rows (order >= 64 here, >= 8000 in the kernel)
+PASS k2b-s1 checkpoint weights = K2 ckpt_pool (nothing trained before the stop)
+PASS k2b-s1 stops with a resumable checkpoint at pool2 update 0
+PASS k2b-s2 CONFIG: resume from ntl-v20-h1-k2b-s1
+K2B ROWS {"src": "/tmp/tmpu5tcyfvw/input/ntl-v20t-data/rows_k2b.parquet", "src_md5": "ae595adfeb9c16db4815ccd9a93cb3fe", "min_order": 64, "max_order": 1000000000, "rows": 96, "ids_md5": "dfa4ee0781ced9040e0d16a112ffd5bb", "by_part": {"new": 96}}
+[t27b 04:33:24 |    0.0 min] resumed from /tmp/tmpu5tcyfvw/input/ntl-v20-h1-k2b-s1/ckpt/state.pt: stage 0 update 0
+[t27b 04:33:24 |    0.0 min] stage pool2: 96 rows, 12 updates (from 0), mb 4
+[t27b 04:33:24 |    0.0 min] pool2 update 1/12 loss 3.5075 rows 8 0.0 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:24 |    0.0 min] curve pool2 3: 54/54 rows in 0 s (0.000 s/row)
+[t27b 04:33:24 |    0.0 min] CURVE pool2 3/12 fold0-180 BA 0.0556
+[t27b 04:33:25 |    0.0 min] curve pool2 6: 54/54 rows in 0 s (0.000 s/row)
+[t27b 04:33:25 |    0.0 min] CURVE pool2 6/12 fold0-180 BA 0.0648
+[t27b 04:33:25 |    0.0 min] curve pool2 9: 54/54 rows in 0 s (0.000 s/row)
+[t27b 04:33:25 |    0.0 min] CURVE pool2 9/12 fold0-180 BA 0.0648
+[t27b 04:33:25 |    0.0 min] pool2 update 11/12 loss 3.0295 rows 8 0.0 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:25 |    0.0 min] pool2 update 12/12 loss 3.0883 rows 8 0.0 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:25 |    0.0 min] curve pool2 12: 54/54 rows in 0 s (0.000 s/row)
+[t27b 04:33:25 |    0.0 min] CURVE pool2 12/12 fold0-180 BA 0.0648
+== T STAGE DONE pool2 ==
+[t27b 04:33:25 |    0.0 min] exported ckpt_pool sha256 f0462adf1cfcdfd6f31fd02bca640db0fd8322c50b587dba801b700308445005
+[t27b 04:33:25 |    0.0 min] checkpoint after pool2 saved in 0 s (0.00 GiB)
+[t27b 04:33:25 |    0.0 min] stage off14: 2645 rows, 42 updates (from 0), mb 4
+[t27b 04:33:25 |    0.0 min] off14 update 1/42 loss 3.8307 rows 64 0.1 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:26 |    0.0 min] off14 update 11/42 loss 3.0477 rows 64 0.1 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:27 |    0.0 min] off14 update 21/42 loss 2.9836 rows 64 0.1 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:28 |    0.1 min] off14 update 31/42 loss 3.0669 rows 64 0.1 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:29 |    0.1 min] off14 update 41/42 loss 2.9518 rows 64 0.1 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:29 |    0.1 min] off14 update 42/42 loss 2.9976 rows 21 0.0 s (0.00 s/row) scale 1 skipped 0
+== T STAGE DONE off14 ==
+[t27b 04:33:29 |    0.1 min] checkpoint after off14 saved in 0 s (0.00 GiB)
+[t27b 04:33:29 |    0.1 min] fold0 eval: 54/54 rows in 0 s (0.000 s/row)
+== T EVAL fold0 BA=0.0139 ==
+== T SESSION END ==
+PASS k2b-s2 resumes from s1's state.pt, pool2 stage has the 96 extra rows
+PASS k2b-s2 finishes pool2 + off14 with 4 curve points
+PASS k2b-s2 exports ckpt_pool, writes the fold-0 npz, records the row pick
+PASS k2b-fin CONFIG: from K2b ckpt_pool (ntl-v20-h1-k2b-s2), all 2,699 official rows, EMA 0.95, final export
+K2B ROWS {"src": "/tmp/tmpu5tcyfvw/input/ntl-v20t-data/rows_k2b.parquet", "src_md5": "ae595adfeb9c16db4815ccd9a93cb3fe", "min_order": 64, "max_order": 1000000000, "rows": 96, "ids_md5": "dfa4ee0781ced9040e0d16a112ffd5bb", "by_part": {"new": 96}}
+[t27b 04:33:29 |    0.0 min] started from /tmp/tmpu5tcyfvw/input/ntl-v20-h1-k2b-s2/ckpt_pool/adapter_model.safetensors
+[t27b 04:33:29 |    0.0 min] stage all: 2699 rows, 43 updates (from 0), mb 4
+[t27b 04:33:29 |    0.0 min] all update 1/43 loss 3.3525 rows 64 0.1 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:30 |    0.0 min] all update 11/43 loss 3.0613 rows 64 0.1 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:31 |    0.0 min] all update 21/43 loss 2.9748 rows 64 0.1 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:32 |    0.1 min] all update 31/43 loss 2.8879 rows 64 0.1 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:33 |    0.1 min] all update 41/43 loss 3.0441 rows 64 0.1 s (0.00 s/row) scale 1 skipped 0
+[t27b 04:33:33 |    0.1 min] all update 43/43 loss 2.9287 rows 11 0.0 s (0.00 s/row) scale 1 skipped 0
+== T STAGE DONE all ==
+[t27b 04:33:33 |    0.1 min] checkpoint after all saved in 0 s (0.00 GiB)
+== T FINAL SAVED sha256=6d97c7ab84d7eed3879ba6df1bb85ac3d04e552e0fc5214654b8af89ff5e0946 ==
+== T SESSION END ==
+PASS k2b-fin exports the final adapter in the PEFT key layout
+PASS launcher refuses a rows_k2b.parquet with another md5
+PASS gsqf0: GSQ cells are Av20c cells 16-21 byte for byte
+PASS gsqf0: private, no internet, 2 inputs
+PASS gsqf0 run cell: finds assets + competition train.csv (not the decoy), scores fold-0 rows with prompt groups, writes npz
+== K2B BUILD TESTS PASS (33) ==
+518928 KB 13.84 s

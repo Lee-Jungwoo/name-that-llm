@@ -1,0 +1,15 @@
+{
+  "title": "v20-H1 K2b 행 목록 20,000행(앞 8,000 = K2 rows_v20t 그대로 + 같은 거름·2.5배 규칙으로 12,000 더), CPU 약 2GB·1분",
+  "requester_name": "T1 v20-H1",
+  "requester_dispatch": "ctx_2d6afaa7bf8f",
+  "kind": "cpu",
+  "job_id": "v20_h1_rows_k2b",
+  "cmd": "set -e; /usr/bin/time -v .venv/bin/python analysis_v20/H1_k2mount/rows_k2b.py out/v20/H1/rows",
+  "log": "analysis_v20/H1_k2mount/logs/rows_k2b.log",
+  "est_mem_gb": 3,
+  "est_cores": 1,
+  "outputs": ["out/v20/H1/rows/rows_k2b.parquet", "out/v20/H1/rows/rows_k2b_summary.json"],
+  "done_marker": "== K2B ROWS DONE ==",
+  "fail_marker": "Traceback",
+  "timeout_h": 0.5
+}

@@ -7299,3 +7299,14 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 ## 실험 19-H5 LB. A′ = Av20 + V1 `--pack` — LB 0.725, Av20c 대비 −0.004 → pack 계열 닫음
 
 - 제출 59595056(`ntl-v19-h5-apack` v1) → **LB 0.725**(12-10 03:0x 확인). Av20c 0.729 대비 Δ = −0.004(띠 ≤ −0.004 닫음). 원인 추정: pack 특징이 공개 train 특징(pack 없이 계산)과 어긋남(v19-H7 sd 2~8%). pack을 쓰는 ApackDc3·ApackD·AS27·AS27w2는 내지 않음. [result.md](analysis_v19/H5_apack/result.md).
+
+## 실험 20-H1. K2 어댑터를 A에 넣는 판(AK2) + K2b(새 풀 N 20k) 미리 빌드 — 구조 다름 → AK2 없음, K2b 빌드 PASS (CPU만, GPU 0, push·제출 없음)
+
+- 구조 확인: A의 27B 칸(GSQ-27B)은 GSQ 3비트 몸통, 끝 8층 LoRA, 8깊이 평균 풀링 머리(40,960 → 18) 두 개입니다. K2(Run 6A-closest → v20t)는 NF4 몸통, 64층 LoRA, 마지막 토큰 머리입니다. 같은 것은 라벨 순서뿐이라 **칸 바꾸기 판 `kernel_AK2`는 만들지 않았습니다.** 블렌드 판도 없습니다(R47).
+- GSQ는 공식 2,699행을 모두 2 epoch 학습했습니다(`official_holdout_rows 0`, `official_OOF_available false`). 그래서 R47 비교 "K2 단독 fold 0 BA > A 27B 칸 같은 행 BA"는 GSQ 학습 안 점수(치우침이 GSQ 쪽이라 보수적)로 합니다. 채점 커널 `ntl-v20-h1-gsqf0`(GPU ≤ 0.3h, 추정)은 빌드만 했습니다.
+- K2b 행 목록: 20,000행 = K2 8,000행(값·순서 같음) + 같은 거름·2.5배 규칙으로 12,000행 더(새 12,500 / 다시 보기 7,500). md5 `8d084809742e02f2025430de41297568`. `blkbeansoymilk/ntl-v20t-data` 새 판에 더했고, `rows_v20t.parquet`·`folds_cand.csv`는 바이트 그대로입니다(다시 받아 md5 확인).
+- K2b 커널: `ntl-v20-h1-k2b-s1`·`-s2`·`-fin`. 기본 판은 K2 ckpt_pool에서 이어 뒤 12,000행 → off14 → fold 0 414행 평가입니다. CPU 점검 33 PASS. 내지 않았습니다.
+- 시간: r = 3.251 s/행. K2b-c P0 13.28h(R8″ 15.68h)입니다. 새 주 장부 K2 P0 + 끝 + K2b-c P0 + 끝은 27.93h로 30h 안에 듭니다(R8″ 35.13h). 처음부터 20k로 학습하는 판은 35.21h라 들지 않습니다.
+
+파일: 설계 [design.md](analysis_v20/H1_k2mount/design.md)(8c4f4c3), 결과 [result.md](analysis_v20/H1_k2mount/result.md), 커널 `analysis_v20/H1_k2mount/kernel_*/`, 요청서 `analysis_v20/H1_k2mount/req/`.
+- 삭제함: 없음.
