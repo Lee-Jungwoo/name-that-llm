@@ -26,3 +26,5 @@
   - 올리기 12-09 16:52 → 17:00, Kaggle ready, `base/` 폴더가 그대로 풀린 것 확인.
   - d27b `locate()`는 묶음이 붙어 있으면 묶음을, 없으면 공개 6개를 씁니다(smoke·D·Dv20p는 그대로).
 - 2차(job `v19_h2_dv20pp_commit_r2`, 17:00:37): push 됨(v1).
+- r2 `ntl-v19-h2-dv20pp` v1은 Kaggle QUEUED가 이어짐(17:00 → 17:36). S1 지시로 바이트 사본 **`ntl-v19-h2-dv20pq`**(노트북 바이트 같음, 메타는 id·title·code_file만 다름)를 job `v19_h2_dv20pq_commit`으로 17:28:52에 둘째 칸에 냄. 먼저 RUNNING이 되는 쪽을 쓰고, 다른 쪽은 expq cancel + kernels delete.
+- 12-09 17:2x S1이 디스크 89% 경고로 `out/v19/H2/bundle_up`(15GB)을 지움(묶음은 Kaggle에서 ready).
