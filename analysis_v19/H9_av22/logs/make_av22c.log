@@ -1,0 +1,33 @@
+changed line groups: 4
+  - "    _SLUGS = [\"ntl-glm53-iq3xxs-segs-a\", \"ntl-glm53-iq3xxs-segs-b\", \"ntl-flash-iq3xxs-segs\", \"nlm-l24-adapters\", \"ntl-olmo2-native24-final-inference-a
+  + "    _SLUGS = [\"ntl-glm53-iq3xxs-segs-a\", \"ntl-glm53-iq3xxs-segs-b\", \"ntl-flash-iq3xxs-segs\", \"nlm-l24-adapters\", \"ntl-olmo2-native24-final-inference-a
+  - "     \"ntl-open-pool-v20\",\n",
+  + "     \"name-that-llm-open-pool\",\n",
+  - "    _SLUGS = [\"ntl-flash-iq3xxs-segs\", \"ntl-glm53-iq3xxs-segs-a\", \"ntl-glm53-iq3xxs-segs-b\", \"name-that-llm-desklib-weights\", \"name-that-llm-electra-l
+  + "    _SLUGS = [\"ntl-flash-iq3xxs-segs\", \"ntl-glm53-iq3xxs-segs-a\", \"ntl-glm53-iq3xxs-segs-b\", \"name-that-llm-desklib-weights\", \"name-that-llm-electra-l
+  - "# === v19-H3 (our cell): the Open Pool must be our private copy of Kaggle version 20 (245,586 rows) and the only one attached ===\n",
+  + "# === v19-H9 (our cell): the Open Pool must be the public crtproduction/name-that-llm-open-pool, Kaggle version 22 (348,023 rows), and the only one attached ==
+  - "import glob as _h3_glob, pyarrow.parquet as _h3_pq; _h3_pool = sorted(_h3_glob.glob('/kaggle/input/**/ntl_open_pool.parquet', recursive=True)); _h3_rows = [_h3
+  + "import glob as _h3_glob, pyarrow.parquet as _h3_pq; _h3_pool = sorted(_h3_glob.glob('/kaggle/input/**/ntl_open_pool.parquet', recursive=True)); _h3_rows = [_h3
+  - "assert _h3_rows == [245586], ('H3 FAIL: Open Pool is not exactly one v20 file', _h3_pool, _h3_rows)\n"
+  + "assert _h3_rows == [348023] and 'name-that-llm-open-pool' in _h3_pool[0], ('H9 FAIL: Open Pool is not exactly one v22 file from name-that-llm-open-pool', _h3_p
+PASS N1 셀 수 같음 38
+PASS N2 바뀐 줄은 slug 이름 줄과 assert 셀(7)뿐 []
+PASS N3 셀 2·5·6·7 말고 같음 []
+PASS N4 노트북 metadata 같음 
+PASS M1 메타 차이 = id·title·code_file·dataset_sources ['code_file', 'dataset_sources', 'id', 'title']
+PASS M2 dataset_sources 한 칸만 
+PASS M3 입력 ≤ 50 47
+PASS M4 docker_image 없음·비공개·GPU·인터넷 끔 
+H9 Open Pool files: ['/tmp/tmpy_qwj4ui/datasets/crtproduction/name-that-llm-open-pool/ntl_open_pool.parquet'] rows: [348023] (v22 = 348,023)
+PASS S1 판 22 한 파일 통과 
+H9 Open Pool files: ['/tmp/tmppio6fxf0/name-that-llm-open-pool/ntl_open_pool.parquet'] rows: [245586] (v22 = 348,023)
+PASS S2 행 수 245,586 실패 
+H9 Open Pool files: ['/tmp/tmpb8s6nv55/ntl-open-pool-v20/ntl_open_pool.parquet'] rows: [348023] (v22 = 348,023)
+PASS S3 다른 경로 실패 
+H9 Open Pool files: ['/tmp/tmpqb3521ve/name-that-llm-open-pool/ntl_open_pool.parquet', '/tmp/tmpqb3521ve/x/ntl_open_pool.parquet'] rows: [348023, 348023] (v22 = 348,023)
+PASS S4 두 파일 실패 
+[expq] 남의 출처 41개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations, dataset_sources zbigniewkirchner/ntl-qwen3-8b-lora-claude-head, dataset_sources dhruvtibarewal/nlm-matched-clean, dataset_sources dhruvtibarewal/nlm-offline-wheels …
+PASS R1 expq.validate []
+{"variant": "Av22c", "slug": "blkbeansoymilk/ntl-v19-h9-av22c", "base": "analysis_v19/H3_pool20/kernel_Av20c", "base_ipynb_sha256": "9f4574d043392b73064ec4c58cb3fe8c2af006a6425edad6c196131a18dc58bb", "ipynb_sha256": "1af8a8d53d11b933e81f0b3ca1e838b99dabbc3301c3c2603db9dbe8f47bc4fc", "renamed_cells": [2, 5, 6], "assert_cell": 7, "pool_old": "blkbeansoymilk/ntl-open-pool-v20", "pool_new": "crtproduction/name-that-llm-open-pool (no version = Kaggle version 22)", "pool_rows": 348023, "pool_origin": "crtproduction/name-that-llm-open-pool Kaggle version 22 (CC BY-SA 4.0)"}
+== MAKE AV22C PASS ==
