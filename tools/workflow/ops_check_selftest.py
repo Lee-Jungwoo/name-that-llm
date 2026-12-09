@@ -2,6 +2,7 @@
 """ops_check 시험 (colab을 실제로 부르지 않음; 출력 흉내 문자열·임시 폴더만).
   count_ntl_sessions, check_s4의 Colab 접음 표지·cancelled 끝 시각(12-09 S7 20회),
   check_lb의 '== 제출' 블록·ALARM lb 한 번(12-09 S7 21회; kaggle을 부르지 않음).
+  최신 spec_v<N>.md 고르기(12-10 S7 22회): spec_v20 0.729를 고르고 0.725는 ALARM 없음.
 
   .venv/bin/python tools/workflow/ops_check_selftest.py
 """
@@ -139,6 +140,29 @@ def lb_cases():
             os.remove(os.path.join(d, "spec_v19.md"))
             got = run([])
             out.append(("spec 못 읽음 → WARN·0.659", any(lv == "WARN" and "0.659" in t for lv, t in got), f"{got}"))
+        finally:
+            ops_check.ORCH = old
+    # 최신 spec 고르기 (S7 22회): v9·v19·v20·초안 → spec_v20.md 0.729, 0.725는 ALARM 없음, 0.735는 ALARM
+    with tempfile.TemporaryDirectory() as d:
+        for n, t in (("spec_v9.md", "- 기준 LB는 0.600.\n"), ("spec_v19.md", "- 기준 LB는 0.659 한 번.\n"),
+                     ("spec_v20.md", "- **기준 LB는 0.729**(Av20c 한 번).\n"),
+                     ("spec_v15_workflow_draft.md", "- 기준 LB는 0.999.\n")):
+            open(os.path.join(d, n), "w", encoding="utf-8").write(t)
+        old = ops_check.ORCH
+        ops_check.ORCH = d
+        try:
+            got = ops_check.lb_base()
+            out.append(("최신 spec_v20.md → 0.729", got == (0.729, "", "spec_v20.md"), f"{got}"))
+            ops_check.OUT.clear()
+            ops_check.check_lb(argparse.Namespace(), fetch=lambda: ([sub("201", "PENDING", None), sub("202", "PENDING", None)], ""))
+            ops_check.OUT.clear()
+            ops_check.check_lb(argparse.Namespace(), fetch=lambda: (
+                [sub("201", "COMPLETE", 0.725, "D''"), sub("202", "COMPLETE", 0.735, "A'")], ""))
+            got = [(lv, t) for lv, c, t in ops_check.OUT if c == "lb"]
+            al = [t for lv, t in got if lv == "ALARM"]
+            out.append(("기준 0.729: 0.725 → 없음, 0.735 → ALARM",
+                        len(al) == 1 and al[0].startswith("202 0.735 > 기준 0.729")
+                        and not any(lv == "WARN" for lv, _ in got), f"{got}"))
         finally:
             ops_check.ORCH = old
     return out

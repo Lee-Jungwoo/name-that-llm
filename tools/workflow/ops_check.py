@@ -21,7 +21,8 @@ ALARM이 하나라도 있으면 종료 코드 1입니다.
   wsl      사용자 PC GPU가 비어 있는지 (--wsl을 줄 때만 ssh로 확인)
   extw     최근 48시간 Colab 요청서(requests.md 본문)·wsl/inbox 위임에 "외부 가중치:" 줄이 있는지 (S7 12-05)
   lb       `kaggle competitions submissions name-that-llm` 최근 8개를 '== 제출(최근 8)' 아래 한 줄씩
-           (ref status publicScore 설명 앞 40자). 기준 LB는 spec_v19.md에서 읽음(못 읽으면 0.659 + WARN).
+           (ref status publicScore 설명 앞 40자). 기준 LB는 out/orchestration/spec_v<N>.md 중 N이 가장 큰 파일
+           (숫자 정렬 v9 < v10 < v20)에서 읽음(못 읽으면 0.659 + WARN, 이유에 파일 이름; S7 22회).
            PENDING으로 본 제출(또는 상태 파일이 있은 뒤 처음 본 제출)이 COMPLETE이고 publicScore > 기준이면
            'ALARM lb <ref> <score> > 기준 <base>' 한 번만 (상태 out/orchestration/ops_lb_seen.json, S7 21회)
 
@@ -428,22 +429,34 @@ COMP = "name-that-llm"
 KAGGLE = os.path.join(ROOT, ".venv", "bin", "kaggle")
 LB_SEEN = "ops_lb_seen.json"  # ORCH 안
 LB_BASE_DEFAULT = 0.659
-LB_SPEC = "spec_v19.md"
+LB_SPEC_RE = re.compile(r"^spec_v(\d+)\.md$")  # spec_v15_workflow_draft.md 같은 것은 안 셈
 LB_BASE_RES = [re.compile(r"기준 LB는\s*\**\s*(0\.\d+)"), re.compile(r"Public LB\s*(0\.\d+)")]
 
 
-def lb_base():
-    """spec_v19.md의 기준 LB. 못 읽으면 (0.659, 이유)."""
-    p = os.path.join(ORCH, LB_SPEC)
+def lb_spec():
+    """ORCH 안 spec_v<N>.md 중 N이 가장 큰 파일 이름 (숫자 정렬). 없으면 None."""
     try:
-        text = open(p, encoding="utf-8").read()
+        names = os.listdir(ORCH)
+    except OSError:
+        return None
+    found = [(int(m.group(1)), n) for n in names for m in [LB_SPEC_RE.match(n)] if m]
+    return max(found)[1] if found else None
+
+
+def lb_base():
+    """최신 spec_v<N>.md의 기준 LB. (값, 이유, 파일 이름); 못 읽으면 (0.659, 이유, 파일 이름)."""
+    name = lb_spec()
+    if name is None:
+        return LB_BASE_DEFAULT, "spec_v*.md 없음", "spec_v*.md"
+    try:
+        text = open(os.path.join(ORCH, name), encoding="utf-8").read()
     except OSError as e:
-        return LB_BASE_DEFAULT, f"{LB_SPEC} 못 읽음 ({type(e).__name__})"
+        return LB_BASE_DEFAULT, f"{name} 못 읽음 ({type(e).__name__})", name
     for rx in LB_BASE_RES:
         m = rx.search(text)
         if m:
-            return float(m.group(1)), ""
-    return LB_BASE_DEFAULT, f"{LB_SPEC}에 기준 LB 줄 없음"
+            return float(m.group(1)), "", name
+    return LB_BASE_DEFAULT, f"{name}에 기준 LB 줄 없음", name
 
 
 def kaggle_submissions(n=8, timeout=90):
@@ -475,7 +488,7 @@ def kaggle_submissions(n=8, timeout=90):
 
 def check_lb(a, fetch=None):
     """최근 제출 8개 블록 + 기준 위 새 COMPLETE면 ALARM lb 한 번 (S7 21회)."""
-    base, why = lb_base()
+    base, why, _ = lb_base()
     if why:
         say("WARN", "lb", f"기준 LB를 못 읽어 {base} 씀: {why}")
     subs, err = (fetch or kaggle_submissions)()
