@@ -202,3 +202,39 @@ def selftest(seed=0):
 
 if __name__ == "__main__":
     print(json.dumps(selftest()))
+
+
+# ---- D'' (v19-H2, S1 msg_0320b70fbb53): which rows the 27B scores when it runs before V1 on a time budget ----
+# V1's own selection rule (A cell 27 V1_COST, cell 30 --max-cover 0.40, v1_stage.py defaults reserve 180 s, ll_model.json
+# tok_per_char / max_text_tokens / prefix_rows); make_kernel_d.py checks these against the notebook text.
+V1_SEL = dict(glm=("glm-5.3", "glm-5.3-flash"), max_cover=0.40, deadline_h=8.8, reserve_s=180.0, safety=1.1,
+              fixed_s=638.4 + 1325.7, row_s=0.01172 + 0.019489, tok_per_char=0.19383936500423704, max_text_tokens=160,
+              prefix_rows=30)
+
+
+def v1_candidates(z, labels, text_len, left_s, p=V1_SEL):
+    """The texts V1 would pick if it started with left_s seconds before its deadline (v1_stage.py's rule): the top of the
+    GLM-mass ranking that fits the time left, at most max_cover of the test. Returns (order by GLM mass, n picked)."""
+    z = np.asarray(z, np.float64)
+    zl = z - z.max(1, keepdims=True)
+    zl = zl - np.log(np.exp(zl).sum(1, keepdims=True))
+    mass = np.exp(zl[:, [list(labels).index(c) for c in p["glm"]]]).sum(1)
+    order = np.argsort(-mass, kind="stable")
+    rows = np.minimum(np.asarray(text_len, np.float64) * p["tok_per_char"] * 1.05, p["max_text_tokens"]) + p["prefix_rows"]
+    cum = np.cumsum(rows[order])
+    fits = p["safety"] * (p["fixed_s"] + p["row_s"] * cum) <= left_s
+    return order, int(min(fits.sum(), int(p["max_cover"] * len(z))))
+
+
+def dpp_priority(z, labels, text_len, left_s, p=V1_SEL):
+    """Rows for the 27B, most important first: not among V1's candidates (counted as if V1 started now, an upper bound:
+    V1 really starts after the 27B and picks fewer), then smallest A top1 - top2 margin first."""
+    order, n_v1 = v1_candidates(z, labels, text_len, left_s, p)
+    P = softmax(np.asarray(z, np.float64))
+    s = np.sort(P, 1)
+    margin = s[:, -1] - s[:, -2]
+    rest = order[n_v1:]
+    pri = rest[np.argsort(margin[rest], kind="stable")]
+    info = dict(n=len(P), v1_excluded=n_v1, priority=len(pri), left_v1_s=round(float(left_s), 1),
+                margin_q=[round(float(x), 4) for x in np.quantile(margin[pri], [0.05, 0.1, 0.25, 0.5])] if len(pri) else None)
+    return pri, info

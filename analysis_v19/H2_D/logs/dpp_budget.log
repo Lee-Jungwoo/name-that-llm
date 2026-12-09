@@ -1,0 +1,20 @@
+stand-in: 2699 train rows | A BA 0.6532 acc 0.6532 | second reader BA 0.6072
+V1 candidates excluded: top 0.245 by GLM mass (661 rows); blend 0.15 on all 2038 other rows: BA -0.0007, acc -0.0007, changed 41
+
+| budget h | 27B rows (of 4,000) | share | V1 texts | V1 cover | R(c) | V1 loss G=0.010 | G=0.030 | 27B BA gain (stand-in) | acc gain | changed | share of all-rows gain |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.25 | 520 | 0.130 | 810 | 0.203 | 0.8967 (A 0.9633) | -0.0007 | -0.0020 | -0.0007 | -0.0007 | 41 | 1.00 |
+| 0.40 | 1,120 | 0.280 | 708 | 0.177 | 0.8700 (A 0.9633) | -0.0009 | -0.0028 | -0.0007 | -0.0007 | 41 | 1.00 |
+
+curve: 27B rows share -> stand-in BA gain (lowest margin first, V1 candidates excluded)
+  0.050: BA -0.0011 acc -0.0011 changed 35
+  0.100: BA -0.0007 acc -0.0007 changed 41
+  0.150: BA -0.0007 acc -0.0007 changed 41
+  0.200: BA -0.0007 acc -0.0007 changed 41
+  0.250: BA -0.0007 acc -0.0007 changed 41
+  0.300: BA -0.0007 acc -0.0007 changed 41
+  0.400: BA -0.0007 acc -0.0007 changed 41
+  0.500: BA -0.0007 acc -0.0007 changed 41
+  0.755: BA -0.0007 acc -0.0007 changed 41
+net (stand-in 27B gain - V1 loss, G_V1 = 0.01): 0.25 h -0.0014, 0.40 h -0.0017 -> 0.25 h
+net (stand-in 27B gain - V1 loss, G_V1 = 0.03): 0.25 h -0.0027, 0.40 h -0.0035 -> 0.25 h

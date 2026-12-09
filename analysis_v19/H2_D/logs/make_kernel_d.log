@@ -68,6 +68,29 @@ PASS Dv20p download_dir 비었거나 없음 out/v19/H2/kernel_out_Dv20p
 [expq] 남의 출처 47개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations, dataset_sources zbigniewkirchner/ntl-qwen3-8b-lora-claude-head, dataset_sources dhruvtibarewal/nlm-matched-clean, dataset_sources dhruvtibarewal/nlm-offline-wheels …
 [expq] 남의 출처 47개를 해제 시각(2020-01-01 00:00:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations, dataset_sources zbigniewkirchner/ntl-qwen3-8b-lora-claude-head, dataset_sources dhruvtibarewal/nlm-matched-clean, dataset_sources dhruvtibarewal/nlm-offline-wheels …
 PASS Dv20p 지금 validate 오류 0 []
+PASS V1 규칙: V1_COST(셀 27) = V1_SEL 고정·글줄 비용 [638.4, 0.01172, 1325.7, 0.019489]
+PASS V1 규칙: 마감 8.8h(셀 27)·NB_T0 기준(셀 30) 
+PASS V1 규칙: --max-cover 0.40(셀 30) = V1_SEL 
+PASS V1 규칙: 셀 28 식(GLM 두 라벨 질량 순, 1.1 × 시간, 상한, 예비 180초 기본값) 
+PASS V1 규칙: ll_model.json tok_per_char·max_text_tokens·prefix_rows = V1_SEL (0.19383936500423704, 160, 30)
+PASS Dv20pp pool 이름 바꾼 셀 = 2·5·6 [2, 5, 6]
+PASS Dv20pp V1 셀·미리보기 셀 하나씩 ([28], [34])
+PASS Dv20pp V1 셀 = V1_DEADLINE_H 8.8·바로 앞 셀 = 리더 스택 제출 점검 
+PASS Dv20pp APEX(P_final) 셀 = 미리보기 바로 앞 
+PASS Dv20pp 우리 셀 4개 컴파일됨 
+PASS Dv20pp 우리 셀 4개 빼면 = A(GLM 고침 + pool v20) 셀 전부 바이트 같음 (38, 38)
+PASS Dv20pp 메타: pool 칸 하나 
+PASS Dv20pp 우리 셀 4개 빼면 = S1 kernel_Av20b 셀 source 전부 (38, 38)
+PASS Dv20pp dataset_sources = Av20b + 새 6개 
+PASS Dv20pp dataset_sources 집합 = S1 kernel_Dv20 
+PASS Dv20pp 우리 셀 4개 빼고 셀 순서만 다른 S1 kernel_Dv20(D 셀 3개 뺀 것)과 같음 
+PASS Dv20pp d27b·d_blend 셀 = kernel_D의 셀 
+PASS Dv20pp 메타: docker_image 없음·비공개·인터넷 끔·T4 
+PASS Dv20pp 요청서 차이 키(commit_A 대비, requester는 둘 다 S1) ['download_dir', 'fail_marker', 'job_id', 'kernel_dir', 'outputs', 'title']
+PASS Dv20pp download_dir 비었거나 없음 out/v19/H2/kernel_out_Dv20pp
+[expq] 남의 출처 47개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations, dataset_sources zbigniewkirchner/ntl-qwen3-8b-lora-claude-head, dataset_sources dhruvtibarewal/nlm-matched-clean, dataset_sources dhruvtibarewal/nlm-offline-wheels …
+[expq] 남의 출처 47개를 해제 시각(2020-01-01 00:00:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations, dataset_sources zbigniewkirchner/ntl-qwen3-8b-lora-claude-head, dataset_sources dhruvtibarewal/nlm-matched-clean, dataset_sources dhruvtibarewal/nlm-offline-wheels …
+PASS Dv20pp 지금 validate 오류 0 []
 PASS Dsmoke 끼운 두 %%writefile 셀 = D의 셀과 같음 
 PASS smoke download_dir 비었거나 없음 out/v19/H2/smoke_out
 [expq] 남의 출처 7개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources tarunnn123/ntl-run6a-closest-fold0, dataset_sources nischaydnk/ntl-27b-nf4-shard1, dataset_sources nischaydnk/ntl-27b-nf4-shard2, dataset_sources nischaydnk/ntl-27b-nf4-shard3, dataset_sources nischaydnk/ntl-27b-nf4-shard4, dataset_sources takasuh168/qwen38-27b-nf4-name-that-llm

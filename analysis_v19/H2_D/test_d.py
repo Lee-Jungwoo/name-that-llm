@@ -331,6 +331,111 @@ def main():
         txt, err, sub, g = run_dp(fast=True, wrapper_text="import sys\nsys.exit(2)\n")
         check("D′ FAST_COMMIT 점검 실패 → '== D FAIL' + 예외(커밋 실패)", "== D FAIL" in txt and err is not None)
 
+        # 7. D-double-prime (Dv20pp): priority scoring, V1-candidate exclusion, the budget stage cell + blend cell ----------
+        print("## 7. D″: 우선순위 채점·V1 후보 빼기·예산 27B 단계 셀 + 섞기 셀")
+        check("priority_order: 묶음 순서 유지·묶음 안 긴 것 먼저", d27b.priority_order([5, 1, 3, 9, 2], [4, 0, 2], chunk=2).tolist() == [0, 4, 2])
+        rd = d27b.DryReader()
+        pri = [29, 3, 17, 8, 0, 12]
+        lg, sc, st = d27b.score(rd, rows.text.tolist(), time.time() + 600, batch=4, priority=pri, chunk=4)
+        check("score(priority): 고른 행만 채점", set(np.flatnonzero(sc)) == set(pri) and st["planned"] == len(pri) and st["scored"] == len(pri))
+        lg, sc, st = d27b.score(rd, rows.text.tolist(), time.time() - 1, batch=4, priority=pri, chunk=4)
+        check("score(priority): 마감 지남 → 0행", not sc.any() and st["deadline_hit"])
+        tick = iter(range(10**6))
+        lg, sc, st = d27b.score(rd, rows.text.tolist(), 6.5, batch=2, priority=pri, chunk=2, clock=lambda: float(next(tick)))
+        first = d27b.priority_order([len(str(t).split()) for t in rows.text], pri, 2)
+        check("score(priority): 마감이 우선순위 끝을 자름(앞쪽 묶음만 채점)", 0 < sc.sum() < len(pri) and set(np.flatnonzero(sc)) == set(first[:int(sc.sum())].tolist()),
+              (int(sc.sum()), first.tolist()))
+        (td / "pri.txt").write_text("\n".join(rows.id.iloc[pri]) + "\n")
+        rc = d27b.main(common + ["--rows-csv", str(td / "rows.csv"), "--out", str(td / "op.npz"), "--dry-run", "--deadline-epoch", repr(time.time() + 600),
+                                 "--priority-ids", str(td / "pri.txt")])
+        zp = np.load(td / "op.npz")
+        check("d27b --priority-ids: npz는 모든 행·채점은 고른 행만", rc == 0 and len(zp["ids"]) == 30 and set(np.flatnonzero(zp["scored"])) == set(pri))
+        (td / "pri_bad.txt").write_text("r1\nnope\n")
+        check("d27b --priority-ids: 모르는 id → 예외", raises(d27b.main, common + ["--rows-csv", str(td / "rows.csv"), "--out", str(td / "op2.npz"), "--dry-run",
+                                                                                "--priority-ids", str(td / "pri_bad.txt")]))
+        # V1 candidates
+        N = 400
+        zr = rng.normal(size=(N, 18)) * 2
+        tl = rng.integers(20, 3000, N)
+        P = d_blend.V1_SEL
+        order, nv = d_blend.v1_candidates(zr, comp, tl, 10 * 3600)
+        check("V1 후보: 시간 넉넉 → 40% 상한", nv == int(0.40 * N), nv)
+        order, nv = d_blend.v1_candidates(zr, comp, tl, 1.1 * P["fixed_s"] - 1)
+        check("V1 후보: 고정비도 안 들어감 → 0", nv == 0)
+        left = 1.1 * P["fixed_s"] + 1.1 * P["row_s"] * 30 * 190.0
+        order, nv = d_blend.v1_candidates(zr, comp, tl, left)
+        zl = zr - np.log(np.exp(zr).sum(1, keepdims=True))
+        mass = np.exp(zl[:, [comp.index("glm-5.3"), comp.index("glm-5.3-flash")]]).sum(1)
+        rows_i = np.minimum(tl * P["tok_per_char"] * 1.05, 160) + 30
+        cum = np.cumsum(rows_i[np.argsort(-mass, kind="stable")])
+        exp_n = int(min((1.1 * (P["fixed_s"] + P["row_s"] * cum) <= left).sum(), int(0.4 * N)))
+        check("V1 후보: 셀 28 식을 손으로 다시 계산한 수와 같음", nv == exp_n and 0 < nv < int(0.4 * N), (nv, exp_n))
+        pri2, info = d_blend.dpp_priority(zr, comp, tl, left)
+        Pz = d_blend.softmax(zr)
+        sz = np.sort(Pz, 1)
+        mg = sz[:, -1] - sz[:, -2]
+        check("D″ 우선순위: V1 후보(GLM 질량 위 nv개)와 겹치지 않고 합치면 전부", set(pri2).isdisjoint(set(order[:nv])) and len(pri2) + nv == N
+              and info["v1_excluded"] == nv)
+        check("D″ 우선순위: 여백 오름차순", bool(np.all(np.diff(mg[pri2]) >= 0)))
+        # the stage cell + the blend cell
+        flog = td / "final-logits.npz"
+        np.savez(flog, ids=np.asarray(rows.id.astype(str).tolist(), dtype="U"), labels=np.asarray(comp, dtype="U"), logits=np.log(pf).astype(np.float32))
+        dpp_src = make_kernel_d.DPP_STAGE_CELL.replace("@@BUDGET@@", "0.25")
+
+        def run_dpp(fast=False, budget=None, flog_path=None, wrapper_text=None):
+            pd.DataFrame({"id": rows.id, "model": apred}).to_parquet(out, index=False)
+            (work / "d27b.py").write_text(mk_local + (wrapper if wrapper_text is None else wrapper_text))
+            g = dict(FAST_COMMIT=fast, OUT=out, V1_TEST_CSV=str(test_csv), pd=pd, labels=list(comp), NB_T0=time.time() - 7 * 3600,
+                     FINAL_LOGITS=str(flog_path or flog))
+            src = dpp_src if budget is None else dpp_src.replace("D27_BUDGET_H = 0.25", f"D27_BUDGET_H = {budget}")
+            rep = lambda x: (x.replace("'/kaggle/temp/d27b_test.npz'", repr(str(td / "dpp_test.npz"))).replace("'/kaggle/tmp/d27b_nf4'", repr(str(local)))
+                             .replace("'/kaggle/temp/d27b_priority.txt'", repr(str(td / "dpp_pri.txt"))))
+            cwd = os.getcwd()
+            os.chdir(work)
+            from io import StringIO
+            import contextlib
+            buf = StringIO()
+            err = None
+            try:
+                with contextlib.redirect_stdout(buf):
+                    exec(compile(rep(src), "DPP_STAGE_CELL", "exec"), g)
+                    g["P_final"] = pf
+                    exec(compile(rep(blend_src), "DP_BLEND_CELL", "exec"), g)
+            except Exception as e:
+                err = e
+            finally:
+                os.chdir(cwd)
+                sys.modules.pop("d_blend", None)
+            return buf.getvalue(), err, pd.read_parquet(out), g
+
+        txt, err, sub, g = run_dpp()
+        sel = g["D27_REC"].get("select") or {}
+        zq = np.load(td / "dpp_test.npz")
+        scored_ids = set(np.asarray(zq["ids"])[zq["scored"]])
+        pri_ids = [x for x in (td / "dpp_pri.txt").read_text().split() if x]
+        check("D″ 정상: '== D27 DONE ==' → '== D APPLIED =='·예외 없음", "== D27 DONE ==" in txt and "== D APPLIED ==" in txt and err is None,
+              next((l for l in txt.splitlines() if l.startswith("D27 record")), "")[:300])
+        check("D″ 정상: 채점한 행 = 우선순위 목록 행(V1 후보 빠짐)", scored_ids == set(pri_ids) and sel.get("v1_excluded", -1) + len(pri_ids) == n2, sel)
+        PBq = d_blend.map_columns(d_blend.softmax(zq["logits"].astype(np.float64)), [str(x) for x in zq["labels"]], comp)
+        expq = np.asarray(comp)[d_blend.blend(d_blend.a_probs(pf, apred, comp)[0], PBq, 0.15, zq["scored"])[0].argmax(1)]
+        notsel = ~np.isin(rows.id.astype(str), list(scored_ids))
+        check("D″ 정상: OUT = 고른 행만 섞은 손 계산, 나머지 행 = A", (sub.model.values == expq).all() and (sub.model.values[notsel] == apred[notsel]).all())
+        check("D″ 정상: 로컬 샤드 폴더 지움", not local.exists())
+        txt, err, sub, g = run_dpp(budget=0.0)
+        check("D″ 예산 0 → 0행 채점·OUT = A·예외 없음", (sub.model.values == apred).all() and err is None and not np.load(td / "dpp_test.npz")["scored"].any())
+        bad = td / "final-bad.npz"
+        np.savez(bad, ids=np.asarray(rows.id.astype(str).tolist()[::-1], dtype="U"), labels=np.asarray(comp, dtype="U"), logits=np.log(pf).astype(np.float32))
+        txt, err, sub, g = run_dpp(flog_path=bad)
+        check("D″ final logits ids 순서 다름 → 27B 안 돎·SKIPPED·OUT = A", "skip" in g["D27_REC"] and "== D SKIPPED (A kept) ==" in txt and (sub.model.values == apred).all() and err is None)
+        txt, err, sub, g = run_dpp(flog_path=td / "missing.npz")
+        check("D″ final logits 없음 → 예외 잡힘·SKIPPED·OUT = A", "error" in g["D27_REC"] and "== D SKIPPED (A kept) ==" in txt and (sub.model.values == apred).all() and err is None)
+        txt, err, sub, g = run_dpp(wrapper_text="import sys\nsys.exit(3)\n")
+        check("D″ 27B exit 3 → SKIPPED·OUT = A·로컬 폴더 지움", "== D27 FAILED (A will be kept) ==" in txt and (sub.model.values == apred).all() and err is None and not local.exists())
+        txt, err, sub, g = run_dpp(fast=True)
+        check("D″ FAST_COMMIT: '== D CHECK OK ==' + 섞기 셀 아무것도 안 함", "== D CHECK OK ==" in txt and "nothing to blend" in txt and err is None)
+        txt, err, sub, g = run_dpp(fast=True, wrapper_text="import sys\nsys.exit(2)\n")
+        check("D″ FAST_COMMIT 점검 실패 → '== D FAIL' + 예외", "== D FAIL" in txt and err is not None)
+
     print("== D CPU CHECKS " + ("PASS" if ok else "FAIL") + " ==")
     return 0 if ok else 1
 

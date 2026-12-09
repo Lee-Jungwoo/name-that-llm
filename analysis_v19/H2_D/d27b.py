@@ -342,10 +342,24 @@ class DryReader:
         pass
 
 
-def score(reader, texts, deadline, batch=4, what="rows", clock=time.time):
-    """18 logits per text (head order) and which texts were scored before the deadline. Author's loop + deadline."""
+def priority_order(lengths, priority, chunk=64):
+    """Rows to score, in order: the priority list cut into chunks of `chunk` rows, longest first inside each chunk
+    (so a deadline leaves the end of the priority list unscored, and batches still have similar lengths)."""
+    out = []
+    for k in range(0, len(priority), chunk):
+        part = np.asarray(priority[k:k + chunk], dtype=np.int64)
+        out.append(part[np.argsort([-lengths[j] for j in part], kind="stable")])
+    return np.concatenate(out) if out else np.zeros(0, np.int64)
+
+
+def score(reader, texts, deadline, batch=4, what="rows", clock=time.time, priority=None, chunk=64):
+    """18 logits per text (head order) and which texts were scored before the deadline. Author's loop + deadline.
+    priority (D'' only): row indices to score, most important first; the other rows are never scored."""
     ids = reader.tokenize(texts)
-    order = np.argsort([-len(x) for x in ids], kind="stable")
+    if priority is None:
+        order = np.argsort([-len(x) for x in ids], kind="stable")
+    else:
+        order = priority_order([len(x) for x in ids], priority, chunk)
     logits = np.zeros((len(ids), 18), np.float32)
     scored = np.zeros(len(ids), bool)
     bs, i, t, shown = batch, 0, clock(), clock()
@@ -382,7 +396,7 @@ def score(reader, texts, deadline, batch=4, what="rows", clock=time.time):
         scored &= ~bad
         logits[bad] = 0
     st["score_s"] = clock() - t
-    st["rows"], st["scored"] = len(ids), int(scored.sum())
+    st["rows"], st["scored"], st["planned"] = len(ids), int(scored.sum()), int(len(order))
     st["max_tokens"] = int(max((len(x) for x in ids), default=0))
     st["mean_tokens"] = float(np.mean([len(x) for x in ids])) if ids else 0.0
     n_rest = st["scored"] - st["first_batch_rows"]
@@ -406,6 +420,8 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true", help="CPU test: no torch, random logits")
     ap.add_argument("--dry-sleep", type=float, default=0.0)
     ap.add_argument("--keep-local", action="store_true")
+    ap.add_argument("--priority-ids", default=None, help="D'': file of ids (one per line), most important first; only these are scored")
+    ap.add_argument("--chunk", type=int, default=64)
     a = ap.parse_args(argv)
     input_root, temp = Path(a.input_root), Path(a.temp)
     loc = locate(input_root)
@@ -417,6 +433,13 @@ def main(argv=None):
         return 0
     rows = pd.read_csv(a.rows_csv, dtype={a.id_col: str})
     texts = rows[a.text_col].fillna("").astype(str).tolist()
+    priority = None
+    if a.priority_ids:
+        pos = {x: i for i, x in enumerate(rows[a.id_col].astype(str))}
+        want = [x.strip() for x in Path(a.priority_ids).read_text().splitlines() if x.strip()]
+        assert len(set(want)) == len(want) and all(x in pos for x in want), "priority ids: duplicates or ids not in the rows"
+        priority = [pos[x] for x in want]
+        REC["priority_rows"] = len(priority)
     deadline = a.deadline_epoch if a.deadline_epoch is not None else T0 + 8.4 * 3600
     REC.update(rows=len(rows), deadline_epoch=deadline, deadline_in_h=round((deadline - time.time()) / 3600, 3))
     staged = []
@@ -446,7 +469,7 @@ def main(argv=None):
             for d in range(2):
                 torch.cuda.reset_peak_memory_stats(d)
             reader = Reader(model, head, tok)
-        logits, scored, st = score(reader, texts, deadline, batch=a.batch, what="d27b")
+        logits, scored, st = score(reader, texts, deadline, batch=a.batch, what="d27b", priority=priority, chunk=a.chunk)
         REC["score"] = st
         if not a.dry_run:
             REC["gpu_peak_alloc_gib"] = [round(torch.cuda.max_memory_allocated(d) / 2**30, 2) for d in range(2)]

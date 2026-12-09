@@ -29,55 +29,55 @@ PASS 경과 8.5h → 건너뜀
 PASS 가드 2.5h(R31′ 재시도 판): 6.49h 시작·6.50h 건너뜀 
 PASS t0 = NB_T0·프로세스 시작 중 이른 쪽 
 PASS t0 없으면 예외(→ 셀이 A 그대로) 
-PASS /proc 프로세스 시작 시각이 지금보다 앞·1일 안 1796801357.72
+PASS /proc 프로세스 시작 시각이 지금보다 앞·1일 안 1796801768.12
 PASS 하위 프로세스 timeout = 마감 − 지금 + 120초 
-[d27b 16:29:18 |   0.0 min] fake: deadline reached, 16 rows left unscored
+[d27b 16:36:08 |   0.0 min] fake: deadline reached, 16 rows left unscored
 PASS 가짜 시계: 마감에서 멈춤, 일부만 채점, 나머지 0 24
-[d27b 16:29:18 |   0.0 min] fake: out of GPU memory, batch size now 2
-[d27b 16:29:18 |   0.0 min] fake: out of GPU memory, batch size now 1
-[d27b 16:29:18 |   0.0 min] fake: 40/40 rows | 0.00 s each | about 0 min left
+[d27b 16:36:08 |   0.0 min] fake: out of GPU memory, batch size now 2
+[d27b 16:36:08 |   0.0 min] fake: out of GPU memory, batch size now 1
+[d27b 16:36:08 |   0.0 min] fake: 40/40 rows | 0.00 s each | about 0 min left
 PASS OOM 두 번 → 배치 4→2→1, 모두 채점 2
-[d27b 16:29:18 |   0.0 min] fake: out of GPU memory, batch size now 2
-[d27b 16:29:18 |   0.0 min] fake: out of GPU memory, batch size now 1
+[d27b 16:36:08 |   0.0 min] fake: out of GPU memory, batch size now 2
+[d27b 16:36:08 |   0.0 min] fake: out of GPU memory, batch size now 1
 PASS 배치 1에서 OOM이면 예외(치명) 
 ## 4. d27b.py 가짜 입력
-[d27b 16:29:18 |   0.0 min] ADAPTER SHA MISMATCH: 44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f != card 6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229 (continuing; recorded)
-[d27b 16:29:18 |   0.0 min] SHARD SIZE MISMATCH model-00001-of-00004.safetensors: 65769 != 3967729345
-[d27b 16:29:18 |   0.0 min] SHARD SIZE MISMATCH model-00002-of-00004.safetensors: 65660 != 3973498935
-[d27b 16:29:18 |   0.0 min] SHARD SIZE MISMATCH model-00003-of-00004.safetensors: 65660 != 3992447327
-[d27b 16:29:18 |   0.0 min] SHARD SIZE MISMATCH model-00004-of-00004.safetensors: 65725 != 3177373561
-[d27b 16:29:18 |   0.0 min] inputs ok: {"adapter_bytes": 1000, "adapter_sha_ok": false, "shard_bytes": [65769, 65660, 65660, 65725], "shard_keys": 6}
+[d27b 16:36:08 |   0.0 min] ADAPTER SHA MISMATCH: 44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f != card 6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229 (continuing; recorded)
+[d27b 16:36:08 |   0.0 min] SHARD SIZE MISMATCH model-00001-of-00004.safetensors: 65769 != 3967729345
+[d27b 16:36:08 |   0.0 min] SHARD SIZE MISMATCH model-00002-of-00004.safetensors: 65660 != 3973498935
+[d27b 16:36:08 |   0.0 min] SHARD SIZE MISMATCH model-00003-of-00004.safetensors: 65660 != 3992447327
+[d27b 16:36:08 |   0.0 min] SHARD SIZE MISMATCH model-00004-of-00004.safetensors: 65725 != 3177373561
+[d27b 16:36:08 |   0.0 min] inputs ok: {"adapter_bytes": 1000, "adapter_sha_ok": false, "shard_bytes": [65769, 65660, 65660, 65725], "shard_keys": 6}
 == D27B CHECK OK ==
 PASS check-only 통과(가짜 크기라 dry 모드) 
-[d27b 16:29:18 |   0.0 min] ADAPTER SHA MISMATCH: 44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f != card 6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229 (continuing; recorded)
-[d27b 16:29:18 |   0.0 min] SHARD SIZE MISMATCH model-00001-of-00004.safetensors: 65769 != 3967729345
+[d27b 16:36:08 |   0.0 min] ADAPTER SHA MISMATCH: 44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f != card 6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229 (continuing; recorded)
+[d27b 16:36:08 |   0.0 min] SHARD SIZE MISMATCH model-00001-of-00004.safetensors: 65769 != 3967729345
 PASS check-only 엄격 크기: 가짜 샤드 크기 다름 → 예외 
-[d27b 16:29:18 |   0.0 min] ADAPTER SHA MISMATCH: 44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f != card 6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229 (continuing; recorded)
-[d27b 16:29:18 |   0.0 min] SHARD SIZE MISMATCH model-00001-of-00004.safetensors: 65769 != 3967729345
-[d27b 16:29:18 |   0.0 min] SHARD SIZE MISMATCH model-00002-of-00004.safetensors: 65660 != 3973498935
-[d27b 16:29:18 |   0.0 min] SHARD SIZE MISMATCH model-00003-of-00004.safetensors: 65660 != 3992447327
-[d27b 16:29:18 |   0.0 min] SHARD SIZE MISMATCH model-00004-of-00004.safetensors: 65725 != 3177373561
-[d27b 16:29:18 |   0.0 min] inputs ok: {"adapter_bytes": 1000, "adapter_sha_ok": false, "shard_bytes": [65769, 65660, 65660, 65725], "shard_keys": 6}
-[d27b 16:29:18 |   0.0 min] copied 0.0 GB of NF4 shards to /tmp/tmp3wso_drk/local in 0.0 s (free was 38.52 GB)
-[d27b 16:29:18 |   0.0 min] d27b: 30/30 rows | 0.00 s each | about 0 min left
-[d27b 16:29:18 |   0.0 min] record {"script": "d27b", "labels_head": ["claude-fable-5", "claude-opus-4-6", "claude-opus-4-8", "claude-opus-5", "claude-sonnet-5", "gemini-3.1-pro-preview", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash", "glm-5.3", "glm-5.3-flash", "gpt-5.5", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astra", "kimi-k3", "qwen3.8-max"], "inputs": {"adapter": "/tmp/tmp3wso_drk/input/datasets/tarunnn123/ntl-run6a-closest-fold0", "shards": ["/tmp/tmp3wso_drk/input/datasets/nischaydnk/ntl-27b-nf4-shard1/model-00001-of-00004.safetensors", "/tmp/tmp3wso_drk/input/datasets/nischaydnk/ntl-27b-nf4-shard2/model-00002-of-00004.safetensors", "/tmp/tmp3wso_drk/input/datasets/nischaydnk/ntl-27b-nf4-shard3/model-00003-of-00004.safetensors", "/tmp/tmp3wso_drk/input/datasets/nischaydnk/ntl-27b-nf4-shard4/model-00004-of-00004.safetensors"], "reference": "/tmp/tmp3wso_drk/input/datasets/takasuh168/qwen38-27b-nf4-name-that-llm/base"}, "check": {"adapter_cfg": {"r": 16, "lora_alpha": 32, "task_type": "SEQ_CLS", "base_model_name_or_path": null, "target_modules": null}, "adapter_bytes": 1000, "adapter_sha256": "44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f", "adapter_sha_ok": false, "shard_bytes": [65769, 65660, 65660, 65725], "shard_keys": 6, "wheels": ["pkg0-1.0-py3-none-any.whl", "pkg1-1.0-py3-none-any.whl", "pkg2-1.0-py3-none-any.whl", "pkg3-1.0-py3-none-any.whl", "pkg4-1.0-py3-none-any.whl", "pkg5-1.0-py3-none-any.whl"]}, "rows": 30, "deadline_epoch": 1796801958.5791488, "deadline_in_h": 0.167, "stage": {"total_gb": 0.0, "free_gb": 38.52, "path": "copy", "s": 0.0}, "score": {"halvings": 0, "first_batch_s": 0.00019216537475585938, "first_batch_rows": 4, "deadline_hit": false, "nonfinite_rows": 0, "score_s": 0.0011713504791259766, "rows": 30, "scored": 30, "max_tokens": 30, "mean_tokens": 15.5, "s_per_row": 3.904501597086589e-05, "s_per_row_after_first": 3.766096555269681e-05}, "total_s": 0.1}
+[d27b 16:36:08 |   0.0 min] ADAPTER SHA MISMATCH: 44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f != card 6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229 (continuing; recorded)
+[d27b 16:36:08 |   0.0 min] SHARD SIZE MISMATCH model-00001-of-00004.safetensors: 65769 != 3967729345
+[d27b 16:36:08 |   0.0 min] SHARD SIZE MISMATCH model-00002-of-00004.safetensors: 65660 != 3973498935
+[d27b 16:36:08 |   0.0 min] SHARD SIZE MISMATCH model-00003-of-00004.safetensors: 65660 != 3992447327
+[d27b 16:36:08 |   0.0 min] SHARD SIZE MISMATCH model-00004-of-00004.safetensors: 65725 != 3177373561
+[d27b 16:36:08 |   0.0 min] inputs ok: {"adapter_bytes": 1000, "adapter_sha_ok": false, "shard_bytes": [65769, 65660, 65660, 65725], "shard_keys": 6}
+[d27b 16:36:08 |   0.0 min] copied 0.0 GB of NF4 shards to /tmp/tmpl2kbvk7l/local in 0.0 s (free was 38.518 GB)
+[d27b 16:36:08 |   0.0 min] d27b: 30/30 rows | 0.00 s each | about 0 min left
+[d27b 16:36:08 |   0.0 min] record {"script": "d27b", "labels_head": ["claude-fable-5", "claude-opus-4-6", "claude-opus-4-8", "claude-opus-5", "claude-sonnet-5", "gemini-3.1-pro-preview", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash", "glm-5.3", "glm-5.3-flash", "gpt-5.5", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astra", "kimi-k3", "qwen3.8-max"], "inputs": {"adapter": "/tmp/tmpl2kbvk7l/input/datasets/tarunnn123/ntl-run6a-closest-fold0", "shards": ["/tmp/tmpl2kbvk7l/input/datasets/nischaydnk/ntl-27b-nf4-shard1/model-00001-of-00004.safetensors", "/tmp/tmpl2kbvk7l/input/datasets/nischaydnk/ntl-27b-nf4-shard2/model-00002-of-00004.safetensors", "/tmp/tmpl2kbvk7l/input/datasets/nischaydnk/ntl-27b-nf4-shard3/model-00003-of-00004.safetensors", "/tmp/tmpl2kbvk7l/input/datasets/nischaydnk/ntl-27b-nf4-shard4/model-00004-of-00004.safetensors"], "reference": "/tmp/tmpl2kbvk7l/input/datasets/takasuh168/qwen38-27b-nf4-name-that-llm/base"}, "check": {"adapter_cfg": {"r": 16, "lora_alpha": 32, "task_type": "SEQ_CLS", "base_model_name_or_path": null, "target_modules": null}, "adapter_bytes": 1000, "adapter_sha256": "44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f", "adapter_sha_ok": false, "shard_bytes": [65769, 65660, 65660, 65725], "shard_keys": 6, "wheels": ["pkg0-1.0-py3-none-any.whl", "pkg1-1.0-py3-none-any.whl", "pkg2-1.0-py3-none-any.whl", "pkg3-1.0-py3-none-any.whl", "pkg4-1.0-py3-none-any.whl", "pkg5-1.0-py3-none-any.whl"]}, "rows": 30, "deadline_epoch": 1796802368.9661055, "deadline_in_h": 0.167, "stage": {"total_gb": 0.0, "free_gb": 38.518, "path": "copy", "s": 0.0}, "score": {"halvings": 0, "first_batch_s": 0.000179290771484375, "first_batch_rows": 4, "deadline_hit": false, "nonfinite_rows": 0, "score_s": 0.001163482666015625, "rows": 30, "scored": 30, "planned": 30, "max_tokens": 30, "mean_tokens": 15.5, "s_per_row": 3.8782755533854164e-05, "s_per_row_after_first": 3.785353440504808e-05}, "total_s": 0.1}
 == D27B DONE ==
 PASS dry 채점: npz 열쇠·모양·ids 순서 
-PASS 지역 복사 길 사용·끝나고 복사본 지움 {'total_gb': 0.0, 'free_gb': 38.52, 'path': 'copy', 's': 0.0}
+PASS 지역 복사 길 사용·끝나고 복사본 지움 {'total_gb': 0.0, 'free_gb': 38.518, 'path': 'copy', 's': 0.0}
 PASS 어댑터 sha 불일치는 기록만(계속) 
 PASS 입력 빠짐(adapter) → check-only 예외 
 PASS 입력 빠짐(shard3) → check-only 예외 
-[d27b 16:29:18 |   0.0 min] ADAPTER SHA MISMATCH: 44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f != card 6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229 (continuing; recorded)
-[d27b 16:29:18 |   0.0 min] SHARD SIZE MISMATCH model-00001-of-00004.safetensors: 65769 != 3967729345
-[d27b 16:29:18 |   0.0 min] SHARD SIZE MISMATCH model-00002-of-00004.safetensors: 65660 != 3973498935
-[d27b 16:29:18 |   0.0 min] SHARD SIZE MISMATCH model-00003-of-00004.safetensors: 65660 != 3992447327
-[d27b 16:29:18 |   0.0 min] SHARD SIZE MISMATCH model-00004-of-00004.safetensors: 65725 != 3177373561
+[d27b 16:36:08 |   0.0 min] ADAPTER SHA MISMATCH: 44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f != card 6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229 (continuing; recorded)
+[d27b 16:36:08 |   0.0 min] SHARD SIZE MISMATCH model-00001-of-00004.safetensors: 65769 != 3967729345
+[d27b 16:36:08 |   0.0 min] SHARD SIZE MISMATCH model-00002-of-00004.safetensors: 65660 != 3973498935
+[d27b 16:36:08 |   0.0 min] SHARD SIZE MISMATCH model-00003-of-00004.safetensors: 65660 != 3992447327
+[d27b 16:36:08 |   0.0 min] SHARD SIZE MISMATCH model-00004-of-00004.safetensors: 65725 != 3177373561
 PASS 휠 3개 → 예외 
 PASS adapter_config 라벨 순서 다르면 예외 
-[d27b 16:29:18 |   0.0 min] pre-read 0.0 GB in 0.0 s (free 38.52 GB < 0.0 + 1000000.0)
-PASS 디스크 여유 부족 → 미리 읽기 길 {'total_gb': 0.0, 'free_gb': 38.52, 'path': 'preread', 's': 0.0, 'read_gb': 0.0}
+[d27b 16:36:09 |   0.0 min] pre-read 0.0 GB in 0.0 s (free 38.517 GB < 0.0 + 1000000.0)
+PASS 디스크 여유 부족 → 미리 읽기 길 {'total_gb': 0.0, 'free_gb': 38.517, 'path': 'preread', 's': 0.0, 'read_gb': 0.0}
 ## 5. D 실행 셀을 CPU에서 그대로 실행
-PASS 적용 길: '== D APPLIED ==', 예외 없음 D record {"w": 0.15, "limit_h": 9.0, "guard_h": 1.6, "stop_h": 0.3, "applied": true, "t0": 1796801298.6335416, "elapsed_h": 0.017, "gpu_before": "FileNotFoundError(2, 'No such file or directory')", "rc": 0, "timed_out": false, "d27b": {"halvings": 0, "first_batch_s": 0.0002684593200683594, "first_ba
+PASS 적용 길: '== D APPLIED ==', 예외 없음 D record {"w": 0.15, "limit_h": 9.0, "guard_h": 1.6, "stop_h": 0.3, "applied": true, "t0": 1796801709.020134, "elapsed_h": 0.017, "gpu_before": "FileNotFoundError(2, 'No such file or directory')", "rc": 0, "timed_out": false, "d27b": {"halvings": 0, "first_batch_s": 0.0002951622009277344, "first_bat
 PASS 적용 길: OUT 3열 아님·id 순서·라벨 유효 
 PASS 적용 길: OUT 라벨 = 손으로 계산한 argmax(0.85 A + 0.15 27B) 바뀐 행 1/30
 PASS 가드(경과 7.45h): SKIPPED·OUT = A 
@@ -102,4 +102,45 @@ PASS D′ P_final 없음 → SKIPPED·OUT = A
 PASS D′ 27B 단계 기록 없음 → SKIPPED·OUT = A 
 PASS D′ FAST_COMMIT: '== D CHECK OK ==' + 섞기 셀은 아무것도 안 함 
 PASS D′ FAST_COMMIT 점검 실패 → '== D FAIL' + 예외(커밋 실패) 
+## 7. D″: 우선순위 채점·V1 후보 빼기·예산 27B 단계 셀 + 섞기 셀
+PASS priority_order: 묶음 순서 유지·묶음 안 긴 것 먼저 
+[d27b 16:36:15 |   0.1 min] rows: 6/6 rows | 0.00 s each | about 0 min left
+PASS score(priority): 고른 행만 채점 
+[d27b 16:36:15 |   0.1 min] rows: deadline reached, 6 rows left unscored
+PASS score(priority): 마감 지남 → 0행 
+[d27b 16:36:15 |   0.1 min] rows: deadline reached, 2 rows left unscored
+PASS score(priority): 마감이 우선순위 끝을 자름(앞쪽 묶음만 채점) (4, [29, 3, 17, 8, 12, 0])
+[d27b 16:36:15 |   0.1 min] ADAPTER SHA MISMATCH: 44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f != card 6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229 (continuing; recorded)
+[d27b 16:36:15 |   0.1 min] SHARD SIZE MISMATCH model-00001-of-00004.safetensors: 65769 != 3967729345
+[d27b 16:36:15 |   0.1 min] SHARD SIZE MISMATCH model-00002-of-00004.safetensors: 65660 != 3973498935
+[d27b 16:36:15 |   0.1 min] SHARD SIZE MISMATCH model-00003-of-00004.safetensors: 65660 != 3992447327
+[d27b 16:36:15 |   0.1 min] SHARD SIZE MISMATCH model-00004-of-00004.safetensors: 65725 != 3177373561
+[d27b 16:36:15 |   0.1 min] inputs ok: {"adapter_bytes": 1000, "adapter_sha_ok": false, "shard_bytes": [65769, 65660, 65660, 65725], "shard_keys": 6}
+[d27b 16:36:15 |   0.1 min] copied 0.0 GB of NF4 shards to /tmp/tmpl2kbvk7l/local in 0.0 s (free was 38.517 GB)
+[d27b 16:36:15 |   0.1 min] d27b: 6/6 rows | 0.00 s each | about 0 min left
+[d27b 16:36:15 |   0.1 min] record {"script": "d27b", "labels_head": ["claude-fable-5", "claude-opus-4-6", "claude-opus-4-8", "claude-opus-5", "claude-sonnet-5", "gemini-3.1-pro-preview", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash", "glm-5.3", "glm-5.3-flash", "gpt-5.5", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astra", "kimi-k3", "qwen3.8-max"], "inputs": {"adapter": "/tmp/tmpl2kbvk7l/input/datasets/tarunnn123/ntl-run6a-closest-fold0", "shards": ["/tmp/tmpl2kbvk7l/input/datasets/nischaydnk/ntl-27b-nf4-shard1/model-00001-of-00004.safetensors", "/tmp/tmpl2kbvk7l/input/datasets/nischaydnk/ntl-27b-nf4-shard2/model-00002-of-00004.safetensors", "/tmp/tmpl2kbvk7l/input/datasets/nischaydnk/ntl-27b-nf4-shard3/model-00003-of-00004.safetensors", "/tmp/tmpl2kbvk7l/input/datasets/nischaydnk/ntl-27b-nf4-shard4/model-00004-of-00004.safetensors"], "reference": "/tmp/tmpl2kbvk7l/input/datasets/takasuh168/qwen38-27b-nf4-name-that-llm/base"}, "check": {"adapter_cfg": {"r": 16, "lora_alpha": 32, "task_type": "SEQ_CLS", "base_model_name_or_path": null, "target_modules": null}, "adapter_bytes": 1000, "adapter_sha256": "44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f", "adapter_sha_ok": false, "shard_bytes": [65769, 65660, 65660, 65725], "shard_keys": 6, "wheels": ["pkg0-1.0-py3-none-any.whl", "pkg1-1.0-py3-none-any.whl", "pkg2-1.0-py3-none-any.whl", "pkg3-1.0-py3-none-any.whl", "pkg4-1.0-py3-none-any.whl", "pkg5-1.0-py3-none-any.whl"]}, "rows": 30, "deadline_epoch": 1796802375.04222, "deadline_in_h": 0.167, "stage": {"total_gb": 0.0, "free_gb": 38.517, "path": "copy", "s": 0.0}, "score": {"halvings": 0, "first_batch_s": 0.0002818107604980469, "first_batch_rows": 4, "deadline_hit": false, "nonfinite_rows": 0, "score_s": 0.0005877017974853516, "rows": 30, "scored": 6, "planned": 6, "max_tokens": 30, "mean_tokens": 15.5, "s_per_row": 9.795029958089192e-05, "s_per_row_after_first": 0.00015294551849365234}, "total_s": 6.1, "priority_rows": 6}
+== D27B DONE ==
+PASS d27b --priority-ids: npz는 모든 행·채점은 고른 행만 
+[d27b 16:36:15 |   0.1 min] ADAPTER SHA MISMATCH: 44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f != card 6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229 (continuing; recorded)
+[d27b 16:36:15 |   0.1 min] SHARD SIZE MISMATCH model-00001-of-00004.safetensors: 65769 != 3967729345
+[d27b 16:36:15 |   0.1 min] SHARD SIZE MISMATCH model-00002-of-00004.safetensors: 65660 != 3973498935
+[d27b 16:36:15 |   0.1 min] SHARD SIZE MISMATCH model-00003-of-00004.safetensors: 65660 != 3992447327
+[d27b 16:36:15 |   0.1 min] SHARD SIZE MISMATCH model-00004-of-00004.safetensors: 65725 != 3177373561
+[d27b 16:36:15 |   0.1 min] inputs ok: {"adapter_bytes": 1000, "adapter_sha_ok": false, "shard_bytes": [65769, 65660, 65660, 65725], "shard_keys": 6}
+PASS d27b --priority-ids: 모르는 id → 예외 
+PASS V1 후보: 시간 넉넉 → 40% 상한 160
+PASS V1 후보: 고정비도 안 들어감 → 0 
+PASS V1 후보: 셀 28 식을 손으로 다시 계산한 수와 같음 (35, 35)
+PASS D″ 우선순위: V1 후보(GLM 질량 위 nv개)와 겹치지 않고 합치면 전부 
+PASS D″ 우선순위: 여백 오름차순 
+PASS D″ 정상: '== D27 DONE ==' → '== D APPLIED =='·예외 없음 D27 record {"budget_h": 0.25, "rc": 0, "npz": true, "t0": 1796776575.0627015, "start_elapsed_h": 7.0, "gpu_before": "FileNotFoundError(2, 'No such file or directory')", "select": {"n": 30, "v1_excluded": 12, "priority": 18, "left_v1_s": 6300.0, "margin_q": [0.0044, 0.0073, 0.0221, 0.1298]}, "timed_o
+PASS D″ 정상: 채점한 행 = 우선순위 목록 행(V1 후보 빠짐) {'n': 30, 'v1_excluded': 12, 'priority': 18, 'left_v1_s': 6300.0, 'margin_q': [0.0044, 0.0073, 0.0221, 0.1298]}
+PASS D″ 정상: OUT = 고른 행만 섞은 손 계산, 나머지 행 = A 
+PASS D″ 정상: 로컬 샤드 폴더 지움 
+PASS D″ 예산 0 → 0행 채점·OUT = A·예외 없음 
+PASS D″ final logits ids 순서 다름 → 27B 안 돎·SKIPPED·OUT = A 
+PASS D″ final logits 없음 → 예외 잡힘·SKIPPED·OUT = A 
+PASS D″ 27B exit 3 → SKIPPED·OUT = A·로컬 폴더 지움 
+PASS D″ FAST_COMMIT: '== D CHECK OK ==' + 섞기 셀 아무것도 안 함 
+PASS D″ FAST_COMMIT 점검 실패 → '== D FAIL' + 예외 
 == D CPU CHECKS PASS ==
