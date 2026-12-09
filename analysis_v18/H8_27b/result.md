@@ -76,3 +76,25 @@
 - 앞 기록(Mistral 14.5GB 73.6분, Llama 16GB 4.82h)과 크게 다른 까닭은 모릅니다. 그 둘은 GPU 커널 안에서 잰 값이었습니다(추정: 머신·마운트 차이). T4 추론 커널에서 첫 읽기를 다시 기록합니다.
 - 고친 것(결과 전): `colab/vm_get_base.py`에 norm.weight가 든 16번 조각 추가(b274c5c). 없었으면 VM T0에서 prep 실패.
 - 운영 기록: Kaggle CLI OAuth access token 12시간 만료 + kagglesdk 2.2.5가 만료 30분 뒤에야 갱신 → 16:52~ p2 올리기 실패, SDK refresh로 갱신(새 만료 12-09 04:54 KST). Model 인스턴스는 `externalBaseModelUrl`을 주면 `modelInstanceType` ExternalVariant여야 함(Unspecified면 종료 코드 0으로 거절), 파일 확인은 `models instances versions files <ref>/1`.
+
+## 6. R9 Kaggle T4 추론 실측 (12-09) — 됨 (design 4.4·4.5)
+
+- 1회(v1, 2.79h): GPU 커널에서 gcsfuse 위 from_pretrained가 2.49h 걸렸고, 임베딩 CPU 오프로드 탓에 OOM이 났습니다. 초/행은 없습니다.
+- R30 GPU판 탐침: 같은 데이터셋 26.90GB 첫 읽기 1.9분(mmap 870MB/s). 따라서 원인은 읽기 방식입니다.
+- 2회(v2, 20분): 지역 복사 131.7초 + 올리기 104.9초. fla 0.6705초/행·fold → test 4,000 x fold3 2.23h(6,000 3.35h). 장당 최대 할당 13.33/13.75GiB. 풀링 |h| 94.8(fp16 한계의 0.0014). NaN·inf 0. torch 대체 길 1.4245초/행.
+
+## 7. 멈춤 상태 (12-09 10:3x, S1 msg_1ad0475e192c R20‴) — 학습 시작 전
+
+**멈춤 R20‴**: Colab GPU가 08:55부터 거절(A100 13번 "Backend rejected … quota or entitlement")해 A100 본 학습은 **한 번도 시작하지 못했습니다**. S1이 다시 고를 때까지 멈춥니다.
+
+- **체크포인트**: 없음. Colab에서 학습 단계까지 간 VM이 없어 서버 `out/v18/H8/work/`는 비어 있고, 이어 할 ckpt도 없습니다(처음부터 시작). 그래서 "삭제함"도 없습니다.
+- **남은 GPU 셈**: 본 학습 A100 16h 예산(design 4·s4_request_main.md)을 한 시간도 쓰지 않았습니다. Kaggle 쿼터는 이번 주 R9에 약 3.2h를 썼습니다(1회 2.79h + GPU 탐침 0.05h + 2회 0.34h).
+- **준비된 것 (그대로 다시 씀)**:
+  - 학습 코드 `train_h8x_run.py` md5 188aa2364785d499ceea0036dac3172f. 요청서 `req/s4_request_main.md` md5 b638dc7ba232e2bb4cc63118f324ee57. Colab 도구 `colab/`(vm_get_base.py md5 67b6bab0c9121cfbfc66fdf5e28c83ad: 공식 rev 37561816 10조각 31.8GB, shard 16 포함).
+  - Kaggle 몸통: 비공개 데이터셋 `blkbeansoymilk/ntl-qwen38-27b-t32-p1`·`-p2`·`-p3`(앞 32층 + embed + norm, 26.90GB). Model `blkbeansoymilk/ntl-qwen38-27b-t32/transformers/p3` v1은 안 씀(12-10 Model 경로 탐침용).
+  - 추론 커널 원형: `kernel_r9/probe_r9.py`(v2, md5 2247ba24c7abbbf33e3131688f433db8). 제출 판에서 고칠 것은 design 4.5의 "메모리 남은 일".
+- **이어 할 명령 (다시 고르면)**:
+  1. 학습: S4에 `req/s4_request_main.md` 그대로 다시 줄 세움(A100만, 세션 이름 ntl-v18h8). VM 쪽은 그 파일의 "명령" 1)~3)(get_gpu.sh → fetcher.sh·pinger.sh → `bootstrap.sh main`, STOP_H 3.7)을 쓰고, VM이 바뀌면 `colab/README.md` 5장대로 같은 명령으로 잇습니다. 감시 줄: `out/v18/H8/main.log`, `vmlogs/chain.log`.
+  2. 곡선 보고: 50%(R1′), 62.5%(R23 BA < 0.5307이면 멈춤), 끝.
+  3. 평가: design 12장(R18 v19 기준; `analysis_v15/R6_8b_seed3/pair2.py`, 판독기 경로 H8=`out/v18/H8/oof.npz:oof`).
+  4. 커널: design 4.5 경로(데이터셋 → `/kaggle/tmp` 복사 → from_pretrained, fla, fold 3). B′·C″ 묶음 제안은 12-10 뒤 S1에게.
