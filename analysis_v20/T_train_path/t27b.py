@@ -253,13 +253,13 @@ class Engine:
 class Trainer:
     """AdamW (LoRA lr, head lr), fp16 autocast-free (the base already runs fp16) + GradScaler, optional EMA."""
 
-    def __init__(self, eng, lr, head_lr, total_updates, wd=0.01, ema=None):
+    def __init__(self, eng, lr, head_lr, total_updates, wd=0.01, ema=None, init_scale=2.0 ** 12):
         self.eng, self.total, self.step_i = eng, total_updates, 0
         lp = eng.lora.lora_params()
         self.opt = torch.optim.AdamW([dict(params=lp, lr=lr), dict(params=[eng.lora.head], lr=head_lr)], weight_decay=wd,
                                      betas=(0.9, 0.999), eps=1e-8)
         self.base_lr = [lr, head_lr]
-        self.scaler = torch.amp.GradScaler(AMP_DEV, init_scale=2.0 ** 12, enabled=AMP_DEV == "cuda")
+        self.scaler = torch.amp.GradScaler(AMP_DEV, init_scale=init_scale, enabled=AMP_DEV == "cuda")
         self.ema_decay = ema
         self.ema = None
         if ema:
@@ -293,7 +293,8 @@ class Trainer:
         scale_before = self.scaler.get_scale()
         self.scaler.step(self.opt)
         self.scaler.update()
-        if self.scaler.get_scale() < scale_before:
+        self.last_skipped = self.scaler.get_scale() < scale_before
+        if self.last_skipped:
             self.skipped += 1
         if self.ema is not None:
             with torch.no_grad():
@@ -346,6 +347,61 @@ def find_comp(input_root):
 
 
 # ------------------------------------------------------------------------------------------------ K0 probe
+def run_probe_lite(a):
+    """K0b: no scoring. Trainable LoRA straight from the adapter, 8 real updates (16 rows, mb 4, LR 2.5e-5 / 1e-4) to check
+    that the optimizer actually steps (GradScaler skips), the speed, the memory and that the weights move."""
+    t_start = T0
+    input_root, temp, work = Path(a.input_root), Path(a.temp), Path(a.work)
+    work.mkdir(parents=True, exist_ok=True)
+    res = dict(stage="start", lite=True)
+    try:
+        tr = read_train(find_comp(input_root))
+        model, tok, loc, staged = gpu_load(input_root, temp, Path(a.local))
+        res["load_h"] = round(elapsed_h(t_start), 3)
+        from safetensors.torch import load_file
+        cfg = json.loads((loc["adapter"] / "adapter_config.json").read_text())
+        st0 = load_file(str(loc["adapter"] / "adapter_model.safetensors"))
+        lora = TrainLoRA(model, st0, cfg)
+        eng = Engine(model, tok, lora)
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        rows = np.random.default_rng(2).choice(len(tr), 16 * a.updates, replace=False)
+        ids_list = eng.tokenize(tr.text.iloc[rows].tolist())
+        labels = tr.y.values[rows].tolist()
+        trn = Trainer(eng, 2.5e-5, 1e-4, total_updates=a.updates, init_scale=a.init_scale)
+        trn.step_i = max(0, int(0.05 * a.updates))         # skip the warmup ramp: full LR from the first update
+        reset_peak()
+        ups = []
+        for u in range(a.updates):
+            torch.cuda.synchronize()
+            t = time.time()
+            sc = trn.scaler.get_scale()
+            loss, ntok = trn.update(ids_list, labels, list(range(16 * u, 16 * u + 16)), a.mb)
+            torch.cuda.synchronize()
+            ups.append(dict(u=u, s=round(time.time() - t, 2), loss=round(loss, 4), scale_before=sc, skipped=bool(trn.last_skipped)))
+            log(f"update {u}: {ups[-1]}")
+        delta = sum(float((lora.A[k].detach().cpu() - st0[k]).float().norm() ** 2) for k in lora.keys) ** 0.5
+        hd = float((lora.head.detach().cpu() - st0["base_model.model.score.weight"]).norm())
+        stepped = sum(not x["skipped"] for x in ups)
+        r = sum(x["s"] for x in ups[1:]) / (16 * (a.updates - 1))
+        res.update(updates=ups, stepped=stepped, skipped=trn.skipped, final_scale=trn.scaler.get_scale(), lora_A_delta=delta,
+                   head_delta=hd, r=round(r, 3), mb=a.mb, peak_gib=peak_gib(), total_h=round(elapsed_h(t_start), 3), stage="timed")
+        ok = stepped >= a.updates // 2 and delta > 0 and all(math.isfinite(x["loss"]) for x in ups)
+        res["stage"] = "pass" if ok else "fail"
+        res["rec"] = REC
+        (work / "probe_lite.json").write_text(json.dumps(res, indent=1, default=str))
+        if ok:
+            print(f"== T PROBE PASS r={res['r']} mb={a.mb} == " + json.dumps(dict(stepped=stepped, skipped=trn.skipped, final_scale=res["final_scale"])), flush=True)
+        else:
+            print(f"== T PROBE FAIL: stepped {stepped}/{a.updates}, delta {delta} ==", flush=True)
+        return 0
+    except Exception as e:
+        import traceback
+        res.update(error=repr(e)[:2000], trace=traceback.format_exc()[-4000:], total_h=round(elapsed_h(t_start), 3), rec=REC)
+        (work / "probe_lite.json").write_text(json.dumps(res, indent=1, default=str))
+        print(f"== T PROBE FAIL: {res['stage']}: {repr(e)[:300]} ==", flush=True)
+        return 0
+
+
 def run_probe(a):
     t_start = T0
     input_root, temp, work = Path(a.input_root), Path(a.temp), Path(a.work)
@@ -562,7 +618,8 @@ def run_train(a):
             ids_cache[stage["name"]] = rows_of(stage)
         ids_list, labels = ids_cache[stage["name"]]
         ups = plan_updates(len(ids_list), stage["eff_batch"], stage["epochs"], seed=stage.get("seed", 0))
-        trn = Trainer(eng, stage["lr"], stage["head_lr"], total_updates=len(ups), ema=stage.get("ema"))
+        trn = Trainer(eng, stage["lr"], stage["head_lr"], total_updates=len(ups), ema=stage.get("ema"),
+                      init_scale=float(cfgj.get("init_scale", 2.0 ** 12)))
         if trn_state is not None:
             trn.load(trn_state)
             trn_state = None
@@ -583,8 +640,8 @@ def run_train(a):
             if k % 10 == 0 or k == len(ups) - 1:
                 log(f"{stage['name']} update {k + 1}/{len(ups)} loss {loss:.4f} rows {len(ups[k])} {t_upd * 3600:.1f} s "
                     f"({t_upd * 3600 / len(ups[k]):.2f} s/row) scale {trn.scaler.get_scale():.0f} skipped {trn.skipped}")
-            if not math.isfinite(loss) and trn.skipped > max(5, 0.01 * len(ups)):
-                raise RuntimeError("too many non-finite updates")
+            if trn.step_i >= 20 and trn.skipped > 0.5 * trn.step_i:
+                raise RuntimeError(f"fp16 overflow: {trn.skipped} of {trn.step_i} updates skipped")
             if k in cps:
                 cl, _ = eng.score([ids_cache.setdefault("_chk", eng.tokenize(tr.text.iloc[chk].tolist()))[j] for j in range(len(chk))],
                                   what=f"curve {stage['name']} {k + 1}")
@@ -631,9 +688,15 @@ def main(argv=None):
     ap.add_argument("--work", default="/kaggle/working")
     ap.add_argument("--local", default="/kaggle/tmp/d27b_nf4")
     ap.add_argument("--stop-h", type=float, default=0.55)
+    ap.add_argument("--lite", action="store_true")
+    ap.add_argument("--updates", type=int, default=8)
+    ap.add_argument("--mb", type=int, default=4)
+    ap.add_argument("--init-scale", type=float, default=2.0 ** 9)
     a = ap.parse_args(argv)
     try:
-        return run_probe(a) if a.mode == "probe" else run_train(a)
+        if a.mode == "probe":
+            return run_probe_lite(a) if a.lite else run_probe(a)
+        return run_train(a)
     finally:
         shutil.rmtree(a.local, ignore_errors=True)
 

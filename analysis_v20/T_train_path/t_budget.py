@@ -4,6 +4,8 @@
 근거 숫자는 design.md 2장 표의 출처 그대로.
 """
 
+import sys  # noqa: E402
+
 # ---- 기준점 (실측·공개 기록) ----
 INF_27B_S_PER_ROW = 0.645      # v19-H2 smoke: 27B NF4, 2xT4, 배치 4, 길이순, 첫 배치 뺌
 LOAD_27B_H_MEASURED = (16 + 63.5 + 44.5) / 3600   # smoke: 휠 16s + 샤드 순차 복사 63.5s + 올리기 44.5s
@@ -97,5 +99,28 @@ def main():
     print(f"   A(27B 없음): V1 창 {a_win:.2f} h -> {(a_win - v1_fixed) * 3600 / v1_per:.0f}글 ({(a_win - v1_fixed) * 3600 / v1_per / 4000:.1%})")
 
 
+def measured(r, load_h, infer_s):
+    """K0 실측으로 K2 합 다시 셈 (r = 학습 초/행, load_h = 세션 시작 비용, infer_s = 추론 초/행)."""
+    stop = 8.3
+    ev = 540 * infer_s / 3600
+    curve = 4 * 180 * infer_s / 3600
+    print(f"== K0 실측: 학습 {r} s/row, 시작 {load_h:.3f} h, 추론 {infer_s} s/row ==")
+    for name, rows, extra in (("K2 P0 (풀 8,000 + 공식 fold1-4 2,159) + 곡선 4번 + fold0 평가", 8000 + 2159, ev + curve),
+                              ("K2 끝 (공식 2,699 1 epoch)", 2699, 0.0)):
+        th = rows * r / 3600
+        ns = max(1, -(-(th + extra) // stop))
+        print(f"   {name}: 학습 {th:.2f} h + 평가 {extra:.2f} h, 세션 {int(ns)}, 합 {th + extra + ns * load_h:.2f} h "
+              f"(R8 보수 {th + extra + ns * LOAD_27B_H_R8:.2f} h)")
+    tot = (8000 + 2159 + 2699) * r / 3600 + ev + curve
+    ns_all = max(1, -(-((8000 + 2159) * r / 3600 + ev + curve) // stop)) + 1
+    print(f"   K2 합: {tot + ns_all * load_h:.2f} h (R8 보수 {tot + ns_all * LOAD_27B_H_R8:.2f} h), 세션 {int(ns_all)}")
+    for cap in (22.0, 30.0):
+        n = cap * 3600 / r - 2159 - 2699
+        print(f"   {cap:.0f} h 안에 드는 새 풀 N ≈ {max(0, n):,.0f}행 (올리기·평가 빼기 전)")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1:
+        measured(float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]))
+    else:
+        main()

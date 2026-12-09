@@ -108,6 +108,16 @@ def make_probe(slug="ntl-v20-t-probe"):
     print("built", kdir, "req", r["job_id"])
 
 
+def make_probe_lite(slug="ntl-v20-t-probe3"):
+    kdir = build(slug, PROBE_MD + "\n**K0b (lite)**: no scoring; 8 real updates at LR 2.5e-5 to check the optimizer steps under fp16 GradScaler.\n",
+                 "probe", ["--lite", "--updates", "8", "--mb", "4", "--init-scale", "512"], hard_h=0.3)
+    tag = slug.replace("ntl-v20-t-", "")
+    r = req(f"{tag}.json", title=f"v20-T K0b 가벼운 탐침({slug}): 채점 없이 학습 8업데이트(16행, mb 4, LR 2.5e-5, GradScaler 시작 512) — 실제 스텝 수·초/행·메모리·가중치 움직임. 쿼터 ≤ 0.25h",
+            job_id=f"v20_t_{tag}", kernel_dir=str(kdir.relative_to(ROOT)), download_dir=f"out/v20/T/{tag}_out",
+            outputs=[f"out/v20/T/{tag}_out/probe_lite.json"], done_marker="== T PROBE PASS", fail_marker="T PROBE FAIL", timeout_h=1.0)
+    print("built", kdir, "req", r["job_id"])
+
+
 def k2_stages(n_pool_updates_rows=8000):
     return [dict(name="pool", data="pool", eff_batch=32, epochs=1, lr=5e-5, head_lr=1.5e-4, curve=True, save_as="ckpt_pool", seed=0),
             dict(name="off14", data="off14", eff_batch=16, epochs=1, lr=2.5e-5, head_lr=1e-4, ema=0.95, seed=100)]
@@ -142,7 +152,7 @@ def make_k2(probe_path, n_sessions=2):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["probe", "probe2", "k2"])
+    ap.add_argument("what", choices=["probe", "probe2", "probe3", "k2"])
     ap.add_argument("--probe")
     ap.add_argument("--sessions", type=int, default=2)
     a = ap.parse_args()
@@ -150,5 +160,7 @@ if __name__ == "__main__":
         make_probe()
     elif a.what == "probe2":
         make_probe("ntl-v20-t-probe2")
+    elif a.what == "probe3":
+        make_probe_lite()
     else:
         make_k2(a.probe, a.sessions)
