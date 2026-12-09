@@ -31,6 +31,13 @@ WHEEL_DATASET = "lightningv08/ntl-olmo2-native24-final-inference-assets"
 REQUESTER = dict(requester_name="실험 v19-H2", requester_dispatch="ctx_faf133d0b51f")
 VARIANTS = {"D": dict(slug="ntl-v19-h2-d", w=0.15), "D2": dict(slug="ntl-v19-h2-d2", w=0.15), "D30": dict(slug="ntl-v19-h2-d30", w=0.30)}
 SMOKE_SLUG = "ntl-v19-h2-dsmoke"
+# A's mount-check cells (2, 5, 6: the '_SLUGS' lists) still name the withdrawn jamesliebel GLM mirrors, while the metadata
+# attaches jinghengwu's datasets (mounted under other names), so the commit run stops at once. Same change as S1's
+# analysis_v19/H3_pool20/fix_glm_names.py: only list entries (followed by ',', ']' or a newline) in '_SLUGS' cells.
+GLM_MAP = {'"glm53-iq3xxs-segs-a-mirror"': '"ntl-glm53-iq3xxs-segs-a"',
+           '"glm53-iq3xxs-segs-b-mirror"': '"ntl-glm53-iq3xxs-segs-b"',
+           '"glm53-flash-iq3xxs-segs-mirror"': '"ntl-flash-iq3xxs-segs"'}
+GLM_SOURCES = ["jinghengwu/ntl-glm53-iq3xxs-segs-a", "jinghengwu/ntl-glm53-iq3xxs-segs-b", "jinghengwu/ntl-flash-iq3xxs-segs"]
 ANCHOR = "# Verify a real predictions file on Kaggle's visible sample."
 
 D_RUN_CELL = '''# === v19-H2 D (our cell, not part of the original notebook) ===
@@ -261,10 +268,44 @@ def validate_both(req):
     return errs_now, errs_open
 
 
+def fix_glm_names(nb):
+    """In place; returns the indices of the cells changed."""
+    changed = []
+    for i, c in enumerate(nb["cells"]):
+        src = "".join(c["source"])
+        if "_SLUGS" not in src:
+            continue
+        new = src
+        for k, v in GLM_MAP.items():
+            new = new.replace(k + ",", v + ",").replace(k + "]", v + "]").replace(k + "\n", v + "\n")
+        if new != src:
+            c["source"] = new.splitlines(keepends=True)
+            changed.append(i)
+    return changed
+
+
+def glm_left(nb):
+    return [i for i, c in enumerate(nb["cells"]) if "_SLUGS" in "".join(c["source"])
+            and any(k + x in "".join(c["source"]) for k in GLM_MAP for x in (",", "]", "\n"))]
+
+
 def main():
     meta_a = json.loads((A_DIR / "kernel-metadata.json").read_text(encoding="utf-8"))
     nb_bytes = (A_DIR / meta_a["code_file"]).read_bytes()
     nb_a = json.loads(nb_bytes)
+    nb_af = json.loads(nb_bytes)  # A with the GLM mount names fixed: the base of every D variant
+    glm_cells = fix_glm_names(nb_af)
+    check("A GLM 장착 이름 고침: 셀 2·5·6만", glm_cells == [2, 5, 6], glm_cells)
+    check("고친 A에 mirror 목록 이름 없음", glm_left(nb_af) == [], glm_left(nb_af))
+    check("A 메타에 jinghengwu GLM 셋 있음", all(x in meta_a["dataset_sources"] for x in GLM_SOURCES))
+    glm_diff = [(a, b) for x, y in zip(nb_a["cells"], nb_af["cells"])
+                for a, b in zip("".join(x["source"]).splitlines(), "".join(y["source"]).splitlines()) if a != b]
+    def _swap(line):
+        for k, v in GLM_MAP.items():
+            line = line.replace(k, v)
+        return line
+    check("고침 = 바뀐 줄마다 mirror 이름 → jinghengwu 이름만", len(glm_diff) >= 3 and all(_swap(a) == b for a, b in glm_diff),
+          len(glm_diff))
     req_a = json.loads(A_REQ.read_text(encoding="utf-8"))
     d27b = (HERE / "d27b.py").read_text()
     blend = (HERE / "d_blend.py").read_text()
@@ -277,7 +318,7 @@ def main():
     for v, cfg in VARIANTS.items():
         d = HERE / f"kernel_{v}"
         d.mkdir(exist_ok=True)
-        nb = json.loads(nb_bytes)
+        nb = json.loads(json.dumps(nb_af))
         add = [code_cell("%%writefile d27b.py\n" + d27b), code_cell("%%writefile d_blend.py\n" + blend), code_cell(D_RUN_CELL.format(w=cfg["w"]))]
         nb["cells"][pos:pos] = add
         meta = dict(meta_a)
@@ -296,12 +337,15 @@ def main():
                    model_code_origin="tarunnn123/ntl-27b-reader-on-2x-t4-run-6a-closest (Apache 2.0)")
         (d / "make_record.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-        # checks: A cells byte-identical, only our three inserted
-        a_src = ["".join(c["source"]) for c in nb_a["cells"]]
+        # checks: A cells byte-identical except the GLM-name fix in cells 2, 5, 6; only our three inserted
+        a_src = ["".join(c["source"]) for c in nb_af["cells"]]
         d_cells = nb["cells"]
         kept = d_cells[:pos] + d_cells[pos + 3:]
-        check(f"{v} A 셀 {len(nb_a['cells'])}개 바이트 같음(source·type·metadata·outputs)",
-              len(kept) == len(nb_a["cells"]) and all(json.dumps(x, sort_keys=True) == json.dumps(y, sort_keys=True) for x, y in zip(kept, nb_a["cells"])))
+        check(f"{v} A 셀 {len(nb_a['cells'])}개 바이트 같음(source·type·metadata·outputs, GLM 이름 고친 2·5·6 빼고)",
+              len(kept) == len(nb_a["cells"]) and all(json.dumps(x, sort_keys=True) == json.dumps(y, sort_keys=True)
+                                                      for i, (x, y) in enumerate(zip(kept, nb_a["cells"])) if i not in glm_cells))
+        check(f"{v} 셀 2·5·6 = A에 GLM 이름 고침만", all(kept[i]["source"] == nb_af["cells"][i]["source"] and kept[i]["cell_type"] == nb_a["cells"][i]["cell_type"]
+                                                    for i in glm_cells) and glm_left(nb) == [])
         check(f"{v} 끼운 셀 3개만 다름", len(d_cells) == len(nb_a["cells"]) + 3 and ["".join(c["source"]) for c in kept] == a_src)
         check(f"{v} 노트북 metadata A와 같음", nb["metadata"] == nb_a["metadata"])
         diff = sorted(k for k in set(meta) | set(meta_a) if meta.get(k) != meta_a.get(k))
@@ -329,7 +373,7 @@ def main():
               sorted(k for k in r if r[k] != req_a.get(k)))
         check(f"{v} download_dir 비었거나 없음", not expq.dir_nonempty(ROOT / r["download_dir"]), r["download_dir"])
         en, eo = validate_both(r)
-        check(f"{v} 지금 가드: 출처 오류만(12-10 00:00 전 안전장치)", len(en) >= 1 and all("허용 목록 밖" in e for e in en), en[:1])
+        check(f"{v} 지금 validate 오류 0(출처 잠금 12-09 14:20으로 당겨짐)", en == [], en[:1])
         check(f"{v} 해제 뒤 가정: 오류 0", eo == [], eo)
 
     # D vs D30: one line (D_W); D vs D2: identical notebook
@@ -365,7 +409,7 @@ def main():
     (HERE / "req/smoke_D.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     check("smoke download_dir 비었거나 없음", not expq.dir_nonempty(ROOT / r["download_dir"]), r["download_dir"])
     en, eo = validate_both(r)
-    check("smoke 지금 가드: 출처 오류만", len(en) >= 1 and all("허용 목록 밖" in e for e in en), en[:1])
+    check("smoke 지금 validate 오류 0(출처 잠금 12-09 14:20으로 당겨짐)", en == [], en[:1])
     check("smoke 해제 뒤 가정: 오류 0", eo == [], eo)
     print("== MAKE KERNEL D " + ("PASS" if ok else "FAIL") + " ==")
     return 0 if ok else 1

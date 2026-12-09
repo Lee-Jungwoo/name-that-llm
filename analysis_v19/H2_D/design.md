@@ -175,3 +175,10 @@
   - 어휘 두 개를 맞바꿈 → DIFF(id 32/40 같음).
   - p1이 안 붙음 → UNKNOWN, 예외 없음.
 - 다시 돌린 점검: make 42 PASS, CPU 56 PASS. D·D2·D30 노트북은 바뀌지 않았습니다(smoke 노트북만 바뀜).
+
+## 12. GLM 장착 이름 고침 (12-09 15:4x, S1 요청 msg_b68f03ebf55f)
+
+- 원인: Av20b v1이 1분 만에 ERROR. A의 장착 점검 셀 2(FAST_COMMIT)·5·6의 `_SLUGS` 목록에 철회된 jamesliebel `glm53-*-mirror` 이름이 남아 있는데, 메타는 jinghengwu/ntl-glm53-iq3xxs-segs-a·-b·ntl-flash-iq3xxs-segs를 붙임. D·D2·D30도 A 셀을 그대로 써서 같은 버그.
+- 고침: `make_kernel_d.py`에 S1의 `analysis_v19/H3_pool20/fix_glm_names.py`와 같은 바꿈(`GLM_MAP`, `_SLUGS` 셀의 목록 항목만)을 넣고, A 사본을 고친 뒤 D 셀 3개를 끼움. `_m={...}` 정렬용 사전 키(셀 7·23·29)는 순서만 정하므로 그대로(S1 도구와 같음).
+- 점검: 바꾼 셀 = 2·5·6만, 바뀐 줄마다 mirror 이름 → jinghengwu 이름만, 나머지 A 셀 바이트 같음. 새 kernel_D ipynb = 옛 kernel_D에 S1 도구를 돌린 결과와 바이트 같음(cmp). D2 = D. kernel_Dv20과 다른 곳은 여전히 셀 2·5–7(pool v20)뿐. Dsmoke는 A 셀이 없어 해당 없음.
+- expq 출처 잠금이 12-09 14:20으로 당겨져(b46591e) "지금 validate = 출처 오류만" 점검을 "지금 오류 0"으로 바꿈. make_kernel_d 49 PASS, CPU 점검 PASS.
