@@ -126,3 +126,36 @@
 - takasuh168 라이선스 미기재(1장).
 - 가드 건너뜀 → D = A(3.4).
 - 디스크: 채점 때 A가 `/tmp/llama-3.1/8b`(16GB) 등 남긴 파일 때문에 지역 복사를 못 하면 미리 읽기 길로 떨어집니다(저자 실측 올리기 약 4분).
+
+## 9. CPU 점검 결과 (12-09 11:xx KST, design 커밋 90f42c0 뒤, 외부 가중치·Kaggle push 0)
+
+로그: `logs/make_kernel_d.log`(42 PASS, `== MAKE KERNEL D PASS ==`), `logs/cpu_checks.log`(56 PASS, `== D CPU CHECKS PASS ==`).
+
+| 점검 | 결과 |
+|---|---|
+| A 부분 바이트 일치 | D·D2·D30: A 셀 37개가 source·type·metadata·outputs까지 같음, 끼운 셀은 33·34·35 세 개뿐, 노트북 metadata 같음 |
+| D vs D30 | 줄 하나만 다름: `D_W = 0.15` → `D_W = 0.3` |
+| D vs D2 | 노트북 셀 전부 같음(ipynb sha256 `86207cb2fd62…` 둘 다), 메타 id·title·code_file만 다름 |
+| 메타 차이(대 A) | `code_file`, `dataset_sources`(A 27개 + 새 6개 = 33), `id`, `title`. docker_image 없음·비공개·인터넷 끔·T4 |
+| 요청서 차이(대 commit_A) | `download_dir`, `fail_marker`(`D FAIL`), `job_id`, `kernel_dir`, `outputs`, `requester_*`, `title`. done_marker는 A와 같은 `== H6 KERNEL DONE ==` |
+| expq validate | 지금(12-10 00:00 잠금): 출처 오류 1건(맞음, 안전장치). 해제 가정(open 2020): 오류 0 — 4개 요청서 모두 |
+| 라벨 사상 | 머리 순서 = 알파벳 순 = A `labels`(sorted). 무작위 순열 5개·거꾸로 순서: 칸별 이름 일치·되돌림·argmax 이름 같음. 집합 다름·중복·칸 수 다름 → 예외 |
+| A 확률 맞추기 | 500행 중 라벨 ≠ argmax 60행 → 60행 맞바꿈, 모든 행 argmax = A 라벨, 질량 보존, 동률 행도 A 라벨 |
+| 섞기 | 몫 0 → D = A, 몫 0.15 = 0.85 A + 0.15(A 지지로 막은 27B), 막힌 칸 D에서도 0, 못 채점·비유한 행 = A |
+| 마감 가드(가짜 시계) | 7.39h 시작, 7.40h·8.5h·8.71h 건너뜀, 2.5h 판 6.49h 시작·6.50h 건너뜀, t0 = 이른 쪽, 하위 프로세스 timeout = 마감 − 지금 + 120초 |
+| 채점 루프(가짜 판독기) | 가짜 시계 마감 → 40행 중 24행에서 멈춤·나머지 0. OOM 두 번 → 배치 4 → 2 → 1, 모두 채점. 배치 1에서 OOM → 예외 |
+| d27b 가짜 입력 | check-only 통과, 엄격 크기에서 가짜 샤드 → 예외, dry 채점 npz 꼴·ids 순서 맞음, 지역 복사 길 → 끝나고 복사본 지움, 여유 부족 → 미리 읽기 길, 어댑터·샤드 빠짐·휠 3개·라벨 순서 다름 → 예외, sha 불일치는 기록만 |
+| **D 실행 셀을 CPU에서 그대로 실행**(가짜 OUT·P_final, d27b dry) | 적용 길: `== D APPLIED ==`, OUT 라벨 = 손 계산 argmax(0.85 A + 0.15 27B)(30행 중 1행 바뀜). 가드 7.45h·P_final 없음·labels 이상·27B exit 3·npz 없이 0·ids 순서 다름 → 모두 `== D SKIPPED (A kept) ==`, OUT = A, 예외 밖으로 안 나감. FAST_COMMIT: `== D CHECK OK ==`, 점검 실패 → `== D FAIL` + 예외(커밋 실패) |
+
+- 점검 중 고친 것 하나: 실행 셀이 27B 하위 프로세스 전에 옛 npz(`/kaggle/temp/d27b_test.npz`)를 지우게 함(남아 있으면 npz 없이 0으로 끝난 경우 옛 확률을 섞을 수 있었음, 시험 "npz 없이 0으로 끝남"이 잡음).
+- GPU 경로(NF4 올리기, hook, 초/행, 메모리)는 CPU로 잴 수 없습니다. smoke(4장)가 잽니다.
+
+## 10. 12-10 00:00 뒤 칠 명령 (S1이 "D smoke 내라" status를 보낸 뒤에만)
+
+저장소 루트에서, `Q=".venv/bin/python tools/exp_queue/expq.py"`.
+1. `$Q submit --file analysis_v19/H2_D/req/smoke_D.json` → 작업 id 기록, 1분 안 `out/orchestration/cpu_queue.md` 줄 확인.
+2. 끝나면 `out/v19/H2/smoke_out/smoke_d.json`·로그에서 `== D SMOKE PASS ==`, 4장 통과 기준 숫자를 result.md에 옮김.
+3. 통과 → `$Q submit --file analysis_v19/H2_D/req/commit_D.json`. push 뒤 20분 넘게 QUEUED면 `commit_D2.json`(같은 코드, 새 슬러그)을 나란히 냄(R31식), 먼저 RUNNING인 쪽을 씀.
+4. 커밋 끝(`== D CHECK OK ==`, `== H6 KERNEL DONE ==`, `out/v19/H2/kernel_out_D/submission.parquet` 3행) → S1에 커널 ref·버전과 함께 알림. **제출은 S1.**
+5. `commit_D30.json`은 D 결과가 −0.002 < Δ < +0.005일 때 S1이 정하면 냄.
+6. 12-10 06:00까지 smoke가 통과하지 못하면 멈추고 status(하루 미룸, R31′).
