@@ -31,7 +31,7 @@
 | 줄 | 진행 | 대기 |
 |---|---|---|
 | Colab | **접음(사용자 12-09 12:3x '코랩 끝났네 이제 접자')**. 08:55부터 GPU 거절(단위 소진 추정) 뒤 사용 끝. 재시도·감시 멈춤, 우리 ntl- 세션 내림, 팀원 [?] 세션은 건드리지 않음. 12-12 Colab 자유 사용 계획도 무효. 체크포인트는 서버에 보존 | 없음. 대기 카드 v18-H9·H8·H4·v16-H4·Nemo는 닫음(아래 근거 줄) |
-| Kaggle (동시 GPU 2, R36 expq 칸 2, docker_image 고정 금지) | **사용 중(S1 12-09 17:2x)**: Av20c(`ntl-v19-h3-av20c` v1) 16:40 push → 1분 COMPLETE → **16:46 제출 59590262**(12-09 UTC 하루 첫째, 채점 중, LB cron 00:13~). av20b는 QUEUED 60분으로 지움. D smoke(`ntl-v19-h2-dsmoke` v1) PASS 16:3x. D″ `ntl-v19-h2-dv20pp` v1(입력 48, 27B 묶음 `blkbeansoymilk/ntl-27b-run6a-bundle`) 17:00 push QUEUED → 새 슬러그 사본 `ntl-v19-h2-dv20pq`를 둘째 칸에 나란히(D 워커). 쿼터 7.50h에서 커밋 짧은 길만 씀. | D″ 커밋 DONE 나면 오늘 몫 둘째로 제출(정보용) |
+| Kaggle (동시 GPU 2, R36 expq 칸 2, docker_image 고정 금지) | **진행(S1 12-09 18:5x)**: v19-H6 `ntl-v19-h6-apackd` COMPLETE, `ntl-v19-h6-apackdc` QUEUED(H6 워커 ctx_a23e10c29e5f). 12-09 UTC 하루 우리 몫 셋 다 씀(채점 중 PENDING 3: Av20c 59590262, D″ 59594702, A′ 59595056; 남은 2는 팀원 몫). 쿼터 7.50h에서 커밋 짧은 길(각 약 5분)만 씀. | 12-10 UTC 하루(09:00 KST~) 몫 3: A′+D″(H6) 등, LB 셋 나온 뒤 S1 판단 |
 | Kaggle TPU v5e-8 (R39, 20h/주, 토 09:00 KST 갱신, 안 쓰면 사라짐) | **열기(12-09 16:3x)**: 워커 v19-TPU ctx_84ae0b98615d가 공개 `aikhmelnytskyy/name-that-llm-cl6-llama3b-lora24-tpu-public`(레시피 MIT) 사본을 한 번 그대로 돌림. 0.00h / 20h | 돌면 Open Pool v22 전부로 큰 판독기 학습 설계 |
 | WSL 3060 | **내림(사용자 12-09 03:3x "WSL꺼 … 코랩으로 알아서")**. v18-H4는 체크포인트 저장 뒤 멈춤(inbox H4v18_stop_user.md) | v18-H4 → Colab 대기 4로 이음(서버 pull → T1 이식·smoke, nf4 그대로, 12-12 뒤 나란히) |
 
