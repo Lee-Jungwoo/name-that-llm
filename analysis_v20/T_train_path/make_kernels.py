@@ -118,6 +118,17 @@ def make_probe_lite(slug="ntl-v20-t-probe3"):
     print("built", kdir, "req", r["job_id"])
 
 
+def make_diag(slug="ntl-v20-t-diag"):
+    kdir = build(slug, PROBE_MD + "\n**K0c (diagnosis)**: why every fp16 update overflowed in K0b — unscaled backward per case (mb 4 padded, mb 1, "
+                 "GC off, pad zeroing, anomaly mode) and the exact GradScaler path; no optimizer step.\n",
+                 "probe", ["--diag", "--stop-h", "0.07"], hard_h=0.085)
+    tag = slug.replace("ntl-v20-t-", "")
+    r = req(f"{tag}.json", title=f"v20-T K0c 진단({slug}): K0b 8업데이트 모두 건너뜀(스케일 512→2)의 원인 — 경우별 역전파 비유한 위치(mb4 패딩·mb1·GC 끔·패딩 0·anomaly)와 GradScaler 경로. 쿼터 ≤ 0.09h(K0 합 ≤ 0.6h)",
+            job_id=f"v20_t_{tag}", kernel_dir=str(kdir.relative_to(ROOT)), download_dir=f"out/v20/T/{tag}_out",
+            outputs=[f"out/v20/T/{tag}_out/probe_diag.json"], done_marker="== T DIAG DONE", fail_marker="T DIAG FAIL", timeout_h=2.0)
+    print("built", kdir, "req", r["job_id"])
+
+
 def k2_stages(n_pool_updates_rows=8000):
     return [dict(name="pool", data="pool", eff_batch=32, epochs=1, lr=5e-5, head_lr=1.5e-4, curve=True, save_as="ckpt_pool", seed=0),
             dict(name="off14", data="off14", eff_batch=16, epochs=1, lr=2.5e-5, head_lr=1e-4, ema=0.95, seed=100)]
@@ -143,7 +154,7 @@ def make_k2(probe_path, n_sessions=2):
         slug = f"ntl-v20-t-s{n}"
         cfg = dict(base, slug=slug, session=n)
         kdir = build(slug, K2_MD.format(n=n), "train", [], hard_h=8.9, config=cfg, kernel_sources=prev)
-        req(f"s{n}.json", title=f"v20-T K2 세션 {n}({slug}): closest-fold0 → 새 풀 8,000행 → 공식 fold1-4 1 epoch(EMA 0.95) → fold0 540행 평가, 8.3h 자체 저장·종료" + (f", 앞 세션 {prev[-1]} 이어감" if prev else "") + ". 12-12 09:0x 뒤에만",
+        req(f"s{n}.json", title=f"v20-T K2 세션 {n}({slug}): closest-fold0 → 새 풀 8,000행 → 공식 fold1-4 1 epoch(EMA 0.95) → fold0 23프롬프트 414행 평가, 8.3h 자체 저장·종료" + (f", 앞 세션 {prev[-1]} 이어감" if prev else "") + ". 12-12 09:0x 뒤에만",
             job_id=f"v20_t_s{n}", kernel_dir=str(kdir.relative_to(ROOT)), download_dir=f"out/v20/T/s{n}_out",
             outputs=[f"out/v20/T/s{n}_out/train.json"], done_marker="== T SESSION END ==", fail_marker="T FAIL", timeout_h=10.5)
         prev = prev + [slug]
@@ -152,7 +163,7 @@ def make_k2(probe_path, n_sessions=2):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["probe", "probe2", "probe3", "probe4", "k2"])
+    ap.add_argument("what", choices=["probe", "probe2", "probe3", "probe4", "probe5", "probe6", "diag", "k2"])
     ap.add_argument("--probe")
     ap.add_argument("--sessions", type=int, default=2)
     a = ap.parse_args()
@@ -164,5 +175,11 @@ if __name__ == "__main__":
         make_probe_lite()
     elif a.what == "probe4":
         make_probe_lite("ntl-v20-t-probe4")
+    elif a.what == "probe5":
+        make_probe_lite("ntl-v20-t-probe5")
+    elif a.what == "probe6":
+        make_probe_lite("ntl-v20-t-probe6")
+    elif a.what == "diag":
+        make_diag()
     else:
         make_k2(a.probe, a.sessions)

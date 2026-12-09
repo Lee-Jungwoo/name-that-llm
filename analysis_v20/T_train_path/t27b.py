@@ -12,6 +12,7 @@ tarunnn123/ntl-27b-reader-on-2x-t4-run-6a-closest, Apache 2.0). Training setting
 LoRA dropout 0.05, weight decay 0.01, gradient checkpointing).
 """
 import argparse
+import re
 import json
 import math
 import os
@@ -402,6 +403,176 @@ def run_probe_lite(a):
         return 0
 
 
+# ------------------------------------------------------------------------------------------------ K0c diagnosis
+def _layer_of(key):
+    m = re.search(r"layers\.(\d+)\.", key)
+    return int(m.group(1)) if m else -1
+
+
+def grad_report(lora):
+    """Which layers' LoRA grads (and the head grad) are non-finite, plus the overall finite grad norm."""
+    bad, nb, sq = {}, 0, 0.0
+    for k in lora.keys:
+        for p in (lora.A[k], lora.B[k]):
+            if p.grad is None:
+                continue
+            fin = torch.isfinite(p.grad)
+            if not bool(fin.all()):
+                nb += 1
+                bad[_layer_of(k)] = bad.get(_layer_of(k), 0) + 1
+            sq += float(p.grad[fin].float().pow(2).sum())
+    hg = lora.head.grad
+    head_ok = hg is not None and bool(torch.isfinite(hg).all())
+    lays = sorted(bad)
+    return dict(bad_tensors=nb, bad_layers=lays[:80], n_bad_layers=len(lays), top_bad_layer=lays[-1] if lays else None,
+                head_finite=head_ok, finite_grad_norm=round(sq ** 0.5, 6))
+
+
+def run_diag(a):
+    """K0c: why every update overflows. Unscaled fp32 loss, one backward per case, json after each case."""
+    t_start = T0
+    input_root, temp, work = Path(a.input_root), Path(a.temp), Path(a.work)
+    work.mkdir(parents=True, exist_ok=True)
+    res = dict(stage="start", diag=True, cases={})
+    out_path = work / "probe_diag.json"
+
+    def save():
+        res["total_h"] = round(elapsed_h(t_start), 3)
+        out_path.write_text(json.dumps(res, indent=1, default=str))
+
+    def late():
+        return elapsed_h(t_start) > a.stop_h
+
+    try:
+        tr = read_train(find_comp(input_root))
+        model, tok, loc, staged = gpu_load(input_root, temp, Path(a.local))
+        res["load_h"] = round(elapsed_h(t_start), 3)
+        from safetensors.torch import load_file
+        cfg = json.loads((loc["adapter"] / "adapter_config.json").read_text())
+        st0 = load_file(str(loc["adapter"] / "adapter_model.safetensors"))
+        lora = TrainLoRA(model, st0, cfg)
+        eng = Engine(model, tok, lora)
+        rows = np.random.default_rng(2).choice(len(tr), 16, replace=False)       # = probe6 update 0
+        ids_all = eng.tokenize(tr.text.iloc[rows].tolist())
+        lab_all = tr.y.values[rows].tolist()
+        layers = model.model.language_model.layers
+        cur = dict(rec=False, lens=None, fix=False, fwd={})
+
+        def fh(i):
+            def h(m, args, out):
+                o = out[0] if isinstance(out, tuple) else out
+                lens = cur["lens"]
+                if cur["rec"] and lens is not None:
+                    with torch.no_grad():
+                        real = torch.arange(o.shape[1], device=o.device)[None, :] < torch.tensor(lens, device=o.device)[:, None]
+                        fin = torch.isfinite(o)
+                        cur["fwd"][i] = (int((~fin[real]).sum()), int((~fin[~real]).sum()),
+                                         float(o[real].float().abs().max()) if bool(fin[real].all()) else float("inf"))
+                if cur["fix"] and lens is not None and len(lens) > 1:
+                    real = torch.arange(o.shape[1], device=o.device)[None, :] < torch.tensor(lens, device=o.device)[:, None]
+                    o = o.masked_fill(~real[..., None], 0)
+                    return (o, *out[1:]) if isinstance(out, tuple) else o
+                return None
+            return h
+
+        for i, lay in enumerate(layers):
+            lay.register_forward_hook(fh(i))
+
+        def case(name, idx, gc=True, fix=False, anomaly=False, trunc=None):
+            if late():
+                res["cases"][name] = "skipped: stop_h"
+                save()
+                return None
+            if gc:
+                model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            else:
+                model.gradient_checkpointing_disable()
+            eng.set_train(True)
+            for p in lora.lora_params() + [lora.head]:
+                p.grad = None
+            ids = [ids_all[j][:trunc] if trunc else ids_all[j] for j in idx]
+            cur.update(rec=True, lens=[len(x) for x in ids], fix=fix, fwd={})
+            torch.cuda.synchronize()
+            t = time.time()
+            rec = dict(rows=[int(j) for j in idx], lens=cur["lens"], gc=gc, fix=fix, anomaly=anomaly)
+            try:
+                with torch.autograd.set_detect_anomaly(anomaly, check_nan=True):
+                    lg = eng.logits(ids)
+                    y = torch.tensor([lab_all[j] for j in idx], device=lora.head.device)
+                    loss = F.cross_entropy(lg, y)
+                    cur["rec"] = False
+                    rec["loss"] = float(loss.detach())
+                    rec["logits_finite"] = bool(torch.isfinite(lg).all())
+                    loss.backward()
+            except Exception as e:
+                rec["error"] = repr(e)[:3000]
+            cur["rec"] = False
+            torch.cuda.synchronize()
+            rec["s"] = round(time.time() - t, 2)
+            fw = cur["fwd"]
+            rec["fwd_nonfinite_real_layers"] = [i for i, v in sorted(fw.items()) if v[0]][:20]
+            rec["fwd_nonfinite_pad_layers"] = [i for i, v in sorted(fw.items()) if v[1]][:20]
+            rec["fwd_max_abs_real"] = {i: round(v[2], 1) for i, v in sorted(fw.items()) if i % 8 == 7 or i < 2 or v[2] > 3e4}
+            rec.update(grad_report(lora))
+            rec["peak_gib"] = peak_gib()
+            res["cases"][name] = rec
+            log(f"diag {name}: " + json.dumps({k: rec.get(k) for k in ("lens", "loss", "s", "bad_tensors", "top_bad_layer", "head_finite",
+                                                                         "fwd_nonfinite_real_layers", "fwd_nonfinite_pad_layers", "error")}))
+            save()
+            return rec
+
+        reset_peak()
+        res["stage"] = "cases"
+        d1 = case("D1_mb4_pad_gc", [0, 1, 2, 3])
+        # D6: the exact Trainer path (GradScaler 512, mb 4) -> found_inf per device, grads after unscale
+        if not late():
+            model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            eng.set_train(True)
+            trn = Trainer(eng, 2.5e-5, 1e-4, total_updates=8, init_scale=512.0)
+            trn.opt.zero_grad(set_to_none=True)
+            ids = ids_all[:4]
+            cur.update(rec=False, lens=[len(x) for x in ids], fix=False, fwd={})
+            rec6 = dict(rows=[0, 1, 2, 3], lens=cur["lens"])
+            try:
+                lg = eng.logits(ids)
+                y = torch.tensor(lab_all[:4], device=lora.head.device)
+                loss = F.cross_entropy(lg, y, reduction="sum") / 4
+                trn.scaler.scale(loss).backward()
+                rec6["scaled"] = grad_report(lora)
+                trn.scaler.unscale_(trn.opt)
+                fi = getattr(trn.scaler, "_per_optimizer_states", {}).get(id(trn.opt), {}).get("found_inf_per_device", {})
+                rec6["found_inf_per_device"] = {str(k): float(v) for k, v in fi.items()}
+                rec6["unscaled"] = grad_report(lora)
+                rec6["param_devices"] = sorted({str(p.device) for p in lora.lora_params()} | {str(lora.head.device)})
+            except Exception as e:
+                rec6["error"] = repr(e)[:3000]
+            res["cases"]["D6_trainer_scaler_mb4"] = rec6
+            log("diag D6: " + json.dumps(rec6)[:1500])
+            save()
+        singles = []
+        for j in range(4):
+            singles.append(case(f"D2_mb1_row{j}_gc", [j]))
+        bad1 = [j for j, r in enumerate(singles) if r and (r["bad_tensors"] or not r["head_finite"] or "error" in r)]
+        res["mb1_bad_rows"] = bad1
+        res["mb1_s_per_row"] = round(sum(r["s"] for r in singles[1:] if r) / 3, 2) if all(singles) else None
+        save()
+        if d1 and (d1["bad_tensors"] or not d1["head_finite"]):
+            case("D4_mb4_pad_gc_fixzero", [0, 1, 2, 3], fix=True)
+        pick = min(bad1, key=lambda j: len(ids_all[j])) if bad1 else int(np.argmin([len(x) for x in ids_all[:4]]))
+        case("D3_mb1_nogc", [pick], gc=False, trunc=160)
+        case("D5_mb1_nogc_anomaly", [pick], gc=False, anomaly=True, trunc=160)
+        res["stage"] = "done"
+        save()
+        print(f"== T DIAG DONE == " + json.dumps(dict(mb1_bad_rows=bad1, d1_bad=d1 and d1["bad_tensors"])), flush=True)
+        return 0
+    except Exception as e:
+        import traceback
+        res.update(error=repr(e)[:2000], trace=traceback.format_exc()[-4000:], rec=REC)
+        save()
+        print(f"== T DIAG FAIL: {res['stage']}: {repr(e)[:300]} ==", flush=True)
+        return 0
+
+
 def run_probe(a):
     t_start = T0
     input_root, temp, work = Path(a.input_root), Path(a.temp), Path(a.work)
@@ -689,13 +860,14 @@ def main(argv=None):
     ap.add_argument("--local", default="/kaggle/tmp/d27b_nf4")
     ap.add_argument("--stop-h", type=float, default=0.55)
     ap.add_argument("--lite", action="store_true")
+    ap.add_argument("--diag", action="store_true")
     ap.add_argument("--updates", type=int, default=8)
     ap.add_argument("--mb", type=int, default=4)
     ap.add_argument("--init-scale", type=float, default=2.0 ** 9)
     a = ap.parse_args(argv)
     try:
         if a.mode == "probe":
-            return run_probe_lite(a) if a.lite else run_probe(a)
+            return run_diag(a) if a.diag else run_probe_lite(a) if a.lite else run_probe(a)
         return run_train(a)
     finally:
         shutil.rmtree(a.local, ignore_errors=True)
