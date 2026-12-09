@@ -7239,3 +7239,12 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 파일: 설계 [design.md](analysis_v19/H1_v17h1_5fold/design.md), 결과 [result.md](analysis_v19/H1_v17h1_5fold/result.md), 커널 `analysis_v19/H1_v17h1_5fold/kernel/kernel_s/`, 출력 `out/v19/H1/kernel_out/`.
 - 삭제함: Kaggle QUEUED 커널 1개·탐침 2개, 로컬 __pycache__.
+
+## 실험 19-H3. A·D의 Open Pool을 Kaggle 판 20(245,586행) 비공개 사본으로 고정한 Av20·Dv20 (GPU 0, push 없음) — 준비 끝, 쓰는 것은 S1
+
+- 가설: 공개 0.730은 Open Pool 판 20으로 계산됐고, 우리 A·D는 판 없이 붙여 판 22(348,023행)를 씁니다. Kaggle은 메타의 `/20` 판 표기를 무시하므로 판 20을 받아 우리 비공개 데이터셋 `blkbeansoymilk/ntl-open-pool-v20`(CC BY-SA 4.0, sha256 135ab360…)으로 올리고 그것만 붙였습니다.
+- 바꾼 것: dataset_sources 한 칸, 셀 2·5·6의 장착 점검 슬러그 이름(줄 3개), 셀 7 앞 assert 셀(`**/ntl_open_pool.parquet` 정확히 1개, 행 수 245,586; 커밋 실행에서도 돎). 점검 `check_v20.py --online` PASS, expq.validate 오류 0(두 판).
+- 쓰는 조건(결과 전 고정): A LB < 0.725이면 Av20을 다음 제출로, 아니면 보관. 기대 A 대비 −0.003~+0.005(추정).
+
+파일: 설계 [design.md](analysis_v19/H3_pool20/design.md), 결과 [result.md](analysis_v19/H3_pool20/result.md), 커널 `analysis_v19/H3_pool20/kernel_Av20/`·`kernel_Dv20/`, 요청서 `analysis_v19/H3_pool20/req/`.
+- 삭제함: `out/v19/H3/dl20/`(하드링크, 0 B).

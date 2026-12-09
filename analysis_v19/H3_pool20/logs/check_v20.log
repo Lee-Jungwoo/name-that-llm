@@ -1,0 +1,51 @@
+--- Av20: analysis_v18/H6_public/kernel_A (37 cells) -> kernel_Av20 (38 cells)
+PASS Av20 N1 셀 수 = 원본 + 1 37 -> 38
+PASS Av20 N2 새 셀 = assert 셀, 첫 pool 읽기 셀(7) 바로 앞 자리 7
+PASS Av20 N3 마크다운 셀 바뀜 0 []
+PASS Av20 N4 바뀐 코드 셀의 바뀐 줄 = 슬러그 이름 한 단어뿐 바뀐 셀 [2, 5, 6]; 어긋남 []
+PASS Av20 N5 바뀐 셀 = 셀 2·5·6(장착 점검), 줄 3개 줄 3
+PASS Av20 N6 옛 슬러그가 코드 셀에 남지 않음 
+PASS Av20 N7 노트북 metadata·nbformat 같음 
+PASS Av20 N8 assert 셀 컴파일됨, 실행 줄 2개 
+PASS Av20 M1 메타 차이 = code_file·dataset_sources·id·title ['code_file', 'dataset_sources', 'id', 'title']
+PASS Av20 M2 dataset_sources 한 칸만: crtproduction/name-that-llm-open-pool -> blkbeansoymilk/ntl-open-pool-v20 칸 [2], 27개
+PASS Av20 M3 id 우리 계정·새 슬러그 blkbeansoymilk/ntl-v19-h3-av20
+PASS Av20 M4 비공개·인터넷 끔·GPU·T4·docker_image·id_no 없음 
+PASS Av20 M5 code_file = 폴더의 노트북 하나 
+PASS Av20 R1 요청서 차이 키(원본 요청서 대비) ['download_dir', 'job_id', 'kernel_dir', 'outputs', 'title']
+PASS Av20 R2 requester = S1 ctx_e33261833b1a, kind kaggle_kernel 
+PASS Av20 R3 download_dir 비었거나 없음 out/v19/H3/kernel_out_Av20
+PASS Av20 R4 expq.validate 오류 0 []
+--- Dv20: analysis_v19/H2_D/kernel_D (40 cells) -> kernel_Dv20 (41 cells)
+PASS Dv20 N1 셀 수 = 원본 + 1 40 -> 41
+PASS Dv20 N2 새 셀 = assert 셀, 첫 pool 읽기 셀(7) 바로 앞 자리 7
+PASS Dv20 N3 마크다운 셀 바뀜 0 []
+PASS Dv20 N4 바뀐 코드 셀의 바뀐 줄 = 슬러그 이름 한 단어뿐 바뀐 셀 [2, 5, 6]; 어긋남 []
+PASS Dv20 N5 바뀐 셀 = 셀 2·5·6(장착 점검), 줄 3개 줄 3
+PASS Dv20 N6 옛 슬러그가 코드 셀에 남지 않음 
+PASS Dv20 N7 노트북 metadata·nbformat 같음 
+PASS Dv20 N8 assert 셀 컴파일됨, 실행 줄 2개 
+PASS Dv20 M1 메타 차이 = code_file·dataset_sources·id·title ['code_file', 'dataset_sources', 'id', 'title']
+PASS Dv20 M2 dataset_sources 한 칸만: crtproduction/name-that-llm-open-pool -> blkbeansoymilk/ntl-open-pool-v20 칸 [2], 33개
+PASS Dv20 M3 id 우리 계정·새 슬러그 blkbeansoymilk/ntl-v19-h3-dv20
+PASS Dv20 M4 비공개·인터넷 끔·GPU·T4·docker_image·id_no 없음 
+PASS Dv20 M5 code_file = 폴더의 노트북 하나 
+PASS Dv20 R1 요청서 차이 키(원본 요청서 대비) ['download_dir', 'job_id', 'kernel_dir', 'outputs', 'requester_dispatch', 'requester_name', 'title']
+PASS Dv20 R2 requester = S1 ctx_e33261833b1a, kind kaggle_kernel 
+PASS Dv20 R3 download_dir 비었거나 없음 out/v19/H3/kernel_out_Dv20
+PASS Dv20 R4 expq.validate 오류 0 []
+--- assert cell selftest
+H3 Open Pool files: ['/tmp/tmp60o7t8am/datasets/blkbeansoymilk/ntl-open-pool-v20/ntl_open_pool.parquet'] rows: [245586] (v20 = 245,586)
+PASS S1 v20 파일 하나 → 통과 
+H3 Open Pool files: ['/tmp/tmp7r68hg8y/datasets/blkbeansoymilk/ntl-open-pool-v20/ntl_open_pool.parquet', '/tmp/tmp7r68hg8y/datasets/crtproduction/name-that-llm-open-pool/ntl_open_pool.parquet'] rows: [245586, 245586] (v20 = 245,586)
+   (기대한 실패) ('H3 FAIL: Open Pool is not exactly one v20 file', ['/tmp/tmp7r68hg8y/datasets/blkbeansoymilk/ntl-open-pool-v20/ntl_open_pool.parquet', '/tmp/tmp7r68hg8y/datase
+PASS S2 v20 + 다른 pool 파일 하나 더 → 실패 
+H3 Open Pool files: ['/tmp/tmpi30_bbz3/datasets/x/y/ntl_open_pool.parquet'] rows: [1000] (v20 = 245,586)
+   (기대한 실패) ('H3 FAIL: Open Pool is not exactly one v20 file', ['/tmp/tmpi30_bbz3/datasets/x/y/ntl_open_pool.parquet'], [1000])
+PASS S3 행 수 다른 파일 하나 → 실패 
+--- online
+PASS O1 데이터셋 상태 ready ready
+PASS O2 파일 = ntl_open_pool.parquet 하나, 크기 = 판 20 {'ntl_open_pool.parquet': 122298391}
+PASS O3 목록에 있음, 라이선스 CC BY-SA 4.0 [('blkbeansoymilk/ntl-open-pool-v20', 'CC BY-SA 4.0', True)]
+   metadata: None
+== CHECK V20 PASS ==
