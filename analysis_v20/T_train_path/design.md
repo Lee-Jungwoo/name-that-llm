@@ -221,3 +221,30 @@
 ## 8. 삭제
 
 - 이 카드는 CPU 셈만 했습니다. 만든 산출물은 `logs/t_budget.log` 하나이고, 지울 체크포인트·캐시는 없습니다. Kaggle 메타데이터 조회 파일은 scratchpad에만 있습니다(커밋 안 함).
+
+## 9. 덧붙임: K2 채택 뒤 빌드 (S1 판정 12-09, task_6003a0bf0551, K0 결과 전)
+
+### 9.1 fold 0을 실측으로 찾음 (7.1 ⑥ 고침)
+- 저자 fold 0의 나눔 방법은 공개되지 않았습니다. 설명 글의 "5 prompt-grouped folds, seed 0"뿐입니다. Gemma Run 5A `config.json`에는 `n_folds 5`, `fold_seed 0`이 있습니다.
+- 그래서 `folds_cand.py`로 후보 나눔 8개를 만들었습니다. 겹치는 것을 빼고 남은 것은 GroupKFold(shuffle, rs 0)·GroupKFold·StratifiedGroupKFold ×2·permutation 3종·mod5입니다. 그중 4개는 fold 0이 540행·30프롬프트입니다. 파일은 `folds_cand.csv`(id·prompt_id만, 글 없음)입니다.
+- K0 ①: closest 어댑터(d27b 훅 그대로)로 프롬프트마다 4행, 모두 600행을 채점합니다. 후보·fold마다 진짜 라벨 NLL 평균을 내고, 한 fold의 평균이 나머지 fold 평균보다 0.4 이상 높으면 그 후보를 고릅니다. 이때 그 fold의 프롬프트가 NLL 상위 30프롬프트와 60% 이상 겹쳐야 합니다.
+- 맞는 후보가 없으면 NLL 상위 30프롬프트를 fold 0으로 씁니다(`fallback_top30`). 이 경우 정직성이 약하다고 기록합니다.
+- 그다음 그 fold의 나머지 행을 채점해 fold 0 540행 기준선 BA를 냅니다. 비용은 1,020행 × 0.645초 ≈ 0.18h입니다.
+- CPU 시험(가짜 NLL)에서 후보 셋(gkf_shuf0, perm_rng0_first, mod5_sorted)을 모두 맞혔습니다. 무작위 30프롬프트일 때는 fallback으로 가서 26/30을 맞혔습니다.
+
+### 9.2 행 목록 (7.2 그대로, `rows_v20t.py`)
+- 판 22에서 판 20 id를 뺀 새 행은 102,437행이고, 거름 뒤 99,877행입니다.
+- 고른 행: 새 행 5,000(panels 라벨당 ≤ 56, GPT·Claude는 라벨당 약 484, gpt-5.5는 250 전부) + 다시 보기 3,000(라벨당 166 ~ 167) = 8,000행.
+- 평균 749자(train 755자). 출처 61곳, 라이선스는 CC BY / CC BY-SA / CC0뿐입니다.
+- 새 kimi-k3 행은 0입니다. panels의 kimi 행은 `gen_reasoning`이 비어 있어 거름에서 빠졌습니다.
+- 파일 `rows_v20t.parquet` md5 `51b4b2fa6e8e8499710553c4fd0713b7`, ids md5 `0dd32bbc08ad3677a4b9ede2b87c5861`. `folds_cand.csv` md5 `5f9509f7571189705cb8abf16238eefa`.
+- 둘 다 우리 비공개 데이터셋 **`blkbeansoymilk/ntl-v20t-data`**(12-09 22:3x 올림, ready)에 넣었습니다.
+
+### 9.3 코드
+- `t27b.py`: probe / train 두 모드입니다. 불러오기는 d27b 그대로(묶음 순차 복사, NF4, T4 gated delta rule)입니다.
+  - 학습 LoRA는 fp32 파라미터 훅이고, PEFT 키를 그대로 둡니다(내보내면 d27b가 그대로 읽음).
+  - non-reentrant grad ckpt, AdamW(LoRA·머리 lr), GradScaler, EMA를 씁니다.
+  - 8.3h에 스스로 저장·종료하고, 앞 세션 `ckpt/state.pt`(kernel_sources)에서 이어 갑니다. 곡선은 25 / 50 / 75 / 100%에서 fold 0 180행으로 냅니다.
+  - `ckpt_pool`·`final_adapter`를 내보내고, fold 0 npz를 씁니다.
+- `test_t27b.py`(CPU, 가짜 작은 판독기): **28 PASS**. 다룬 것은 스텝 0 일치(d27b 훅 대 학습 훅, 차 0), 손실 감소, 몸통 기울기 없음, EMA, 저장 왕복, dropout, 세션 3번 이어 학습·곡선 점 4개·내보내기·fold 0 평가, ckpt_pool에서 끝 단계입니다.
+- `make_kernels.py probe` → `kernel_probe`(슬러그 `ntl-v20-t-probe`). 입력은 대회, 묶음, 휠, ntl-v20t-data로 4개입니다. 자체 멈춤 0.55h, 강제 종료 0.6h. 요청서는 `req/probe.json`입니다.
