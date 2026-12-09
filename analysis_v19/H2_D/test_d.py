@@ -331,6 +331,32 @@ def main():
         txt, err, sub, g = run_dp(fast=True, wrapper_text="import sys\nsys.exit(2)\n")
         check("D′ FAST_COMMIT 점검 실패 → '== D FAIL' + 예외(커밋 실패)", "== D FAIL" in txt and err is not None)
 
+        # 6b. our one-dataset bundle (Dv20pp): locate() prefers it, the six public datasets stay the fallback ----------
+        print("## 6b. 우리 묶음 데이터셋(blkbeansoymilk/ntl-27b-run6a-bundle)")
+        import shutil as _sh
+        inb = td / "input_bundle"
+        _sh.copytree(inp, inb)
+        bun = inb / "datasets" / "blkbeansoymilk" / "ntl-27b-run6a-bundle"
+        (bun / "base").mkdir(parents=True)
+        src_ad = inb / "datasets" / "tarunnn123" / "ntl-run6a-closest-fold0"
+        for f in ("adapter_config.json", "adapter_model.safetensors"):
+            _sh.copy(src_ad / f, bun / f)
+        for i in range(1, 5):
+            _sh.copy(inb / "datasets" / "nischaydnk" / f"ntl-27b-nf4-shard{i}" / f"model-{i:05d}-of-00004.safetensors", bun)
+        for f in ("config.json", "tokenizer.json", "tokenizer_config.json"):
+            _sh.copy(inb / "datasets" / "takasuh168" / "qwen38-27b-nf4-name-that-llm" / "base" / f, bun / "base" / f)
+        for d in ("tarunnn123", "nischaydnk", "takasuh168"):
+            _sh.rmtree(inb / "datasets" / d)
+        locb = d27b.locate(inb)
+        check("묶음: locate가 묶음 폴더를 씀(어댑터·샤드 4·base)", locb.get("bundle") == bun and locb["adapter"] == bun and locb["reference"] == bun / "base"
+              and all(x.parent == bun for x in locb["shards"]) and len(locb["wheels"]) == 6)
+        rc = d27b.main(["--input-root", str(inb), "--temp", str(td / "temp"), "--local", str(td / "local_b"), "--rows-csv", str(td / "rows.csv"),
+                        "--out", str(td / "ob.npz"), "--dry-run", "--deadline-epoch", repr(time.time() + 600)])
+        check("묶음: check + dry 채점 0으로 끝남", rc == 0 and np.load(td / "ob.npz")["scored"].all())
+        check("묶음 없으면 공개 6개로(기존 길)", "bundle" not in d27b.locate(inp))
+        (bun / "adapter_config.json").unlink()
+        check("묶음에 어댑터 설정 없음 → 예외", raises(d27b.locate, inb))
+
         # 7. D-double-prime (Dv20pp): priority scoring, V1-candidate exclusion, the budget stage cell + blend cell ----------
         print("## 7. D″: 우선순위 채점·V1 후보 빼기·예산 27B 단계 셀 + 섞기 셀")
         check("priority_order: 묶음 순서 유지·묶음 안 긴 것 먼저", d27b.priority_order([5, 1, 3, 9, 2], [4, 0, 2], chunk=2).tolist() == [0, 4, 2])

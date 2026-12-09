@@ -51,7 +51,20 @@ def dataset(input_root, owner, slug):
     raise FileNotFoundError(f"dataset {owner}/{slug} is not attached under {input_root}")
 
 
+BUNDLE = ("blkbeansoymilk", "ntl-27b-run6a-bundle")   # our private byte copy of the six 27B inputs (SOURCES.md in it)
+
+
 def locate(input_root):
+    """Our one-dataset bundle when it is attached (Dv20pp: the notebook input limit), else the six public datasets."""
+    try:
+        root = dataset(input_root, *BUNDLE)
+    except FileNotFoundError:
+        root = None
+    if root is not None:
+        wheels = sorted(map(str, dataset(input_root, "lightningv08", "ntl-olmo2-native24-final-inference-assets").glob("**/qwen38-offline-linux/*.whl")))
+        assert (root / "adapter_config.json").is_file(), f"no adapter_config.json in {root}"
+        return dict(adapter=root, shards=[root / f"model-{i:05d}-of-00004.safetensors" for i in range(1, 5)], reference=root / "base",
+                    wheels=wheels, bundle=root)
     ad_root = dataset(input_root, "tarunnn123", "ntl-run6a-closest-fold0")
     adapter = next((p for p in (ad_root, ad_root / "adapter") if (p / "adapter_config.json").is_file()), None)
     assert adapter is not None, f"no adapter_config.json in {ad_root}"

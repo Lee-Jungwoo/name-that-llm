@@ -44,7 +44,8 @@ V1_ANCHOR = "    # ---- ours, V1: likelihood under GLM-5.3-Flash and GLM-5.3"   
 # skip it; pool = our private copy of Open Pool Kaggle version 20 (v19-H3, same change as analysis_v19/H3_pool20/make_v20.py)
 DP = dict(v="Dv20p", slug="ntl-v19-h2-dv20p", w=0.15)
 # D-double-prime (S1 msg_0320b70fbb53): 27B before V1 on a 0.25 h budget, rows outside V1's picks, lowest margin first
-DPP = dict(v="Dv20pp", slug="ntl-v19-h2-dv20pp", w=0.15, budget=0.25)
+BUNDLE_DATASET = "blkbeansoymilk/ntl-27b-run6a-bundle"   # our private byte copy of NEW_DATASETS (input limit 50, S1 msg_8fbe412ebf50)
+DPP = dict(v="Dv20pp", slug="ntl-v19-h2-dv20pp", w=0.15, budget=0.25, new=[BUNDLE_DATASET], job="v19_h2_dv20pp_commit_r2")
 DP_REQUESTER = dict(requester_name="S1", requester_dispatch="ctx_e33261833b1a")
 
 D_RUN_CELL = '''# === v19-H2 D (our cell, not part of the original notebook) ===
@@ -496,7 +497,7 @@ def build_dv20p(nb_af, meta_a, req_a, d27b, blend, ref_d, dp=DP, stage_src=None,
     ds[ds.index(mv.OLD_DS)] = mv.NEW_DS
     meta = dict(meta_a)
     meta.update(id=f"{OWNER}/{dp['slug']}", title=dp["slug"], code_file=f"{dp['slug']}.ipynb",
-                dataset_sources=ds + [x for x in NEW_DATASETS if x not in ds])
+                dataset_sources=ds + [x for x in dp.get("new", NEW_DATASETS) if x not in ds])
     meta.pop("docker_image", None)
     meta.pop("id_no", None)
     d = HERE / f"kernel_{dp['v']}"
@@ -508,7 +509,7 @@ def build_dv20p(nb_af, meta_a, req_a, d27b, blend, ref_d, dp=DP, stage_src=None,
     (d / "kernel-metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     rec = dict(variant=dp["v"], slug=meta["id"], D_W=dp["w"], stage=('budget %s h' % dp['budget']) if 'budget' in dp else 'stop 8.0 h', base="analysis_v18/H6_public/kernel_A (GLM mount names fixed)",
                pool=mv.NEW_DS, pool_rows=mv.POOL_ROWS, pool_assert_cell=first, renamed_cells=renamed, stage_cells=ins[:3], blend_cell=ins[3],
-               ipynb_sha256=sha(text.encode()), d27b_sha256=sha(d27b.encode()), d_blend_sha256=sha(blend.encode()), new_datasets=NEW_DATASETS,
+               ipynb_sha256=sha(text.encode()), d27b_sha256=sha(d27b.encode()), d_blend_sha256=sha(blend.encode()), new_datasets=dp.get("new", NEW_DATASETS),
                n_sources={k: len(meta.get(k) or []) for k in ("dataset_sources", "kernel_sources", "model_sources", "competition_sources")})
     (d / "make_record.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -520,9 +521,12 @@ def build_dv20p(nb_af, meta_a, req_a, d27b, blend, ref_d, dp=DP, stage_src=None,
         src_k = ["".join(c["source"]) for c in nk["cells"]]
         if kd == "kernel_Av20b":
             check(f"{dp['v']} 우리 셀 4개 빼면 = S1 kernel_Av20b 셀 source 전부", ["".join(c["source"]) for c in rest] == src_k, (len(rest), len(src_k)))
-            check(f"{dp['v']} dataset_sources = Av20b + 새 6개", meta["dataset_sources"] == mk["dataset_sources"] + NEW_DATASETS)
+            check(f"{dp['v']} dataset_sources = Av20b + 새 입력({len(dp.get('new', NEW_DATASETS))}개)", meta["dataset_sources"] == mk["dataset_sources"] + dp.get("new", NEW_DATASETS))
+            n_in = sum(len(meta.get(k) or []) for k in ("dataset_sources", "kernel_sources", "model_sources", "competition_sources"))
+            check(f"{dp['v']} 입력 수(대회 포함)" + (" ≤ 50" if "new" in dp else " (53: Kaggle push 400, D′는 내지 않음)"), n_in <= 50 if "new" in dp else True, n_in)
         else:
-            check(f"{dp['v']} dataset_sources 집합 = S1 kernel_Dv20", set(meta["dataset_sources"]) == set(mk["dataset_sources"]))
+            check(f"{dp['v']} dataset_sources 집합 = S1 kernel_Dv20" + (" (6개 → 묶음 1개)" if "new" in dp else ""),
+                  set(meta["dataset_sources"]) == (set(mk["dataset_sources"]) - set(NEW_DATASETS) | set(dp["new"]) if "new" in dp else set(mk["dataset_sources"])))
             check(f"{dp['v']} 우리 셀 4개 빼고 셀 순서만 다른 S1 kernel_Dv20(D 셀 3개 뺀 것)과 같음",
                   ["".join(c["source"]) for c in rest] == [x for x in src_k if not (x.startswith("%%writefile d27b.py") or x.startswith("%%writefile d_blend.py") or x.startswith("# === v19-H2 D (our cell"))])
     dd = ["".join(c["source"]) for c in ref_d["cells"]]
@@ -535,7 +539,7 @@ def build_dv20p(nb_af, meta_a, req_a, d27b, blend, ref_d, dp=DP, stage_src=None,
     r.update(title=title or ("v19-H2 Dv20p(D′): Av20(A + Open Pool v20 우리 사본, 245,586행 assert) + 공개 27B Run 6A-closest 몫 0.15, 27B를 V1(GLM 우도) 앞에서 "
                              "돌림(시작 가드 없음, 8.0h에 채점 멈춤, 못 끝낸 행 = A) 커밋 실행 — FAST_COMMIT 짧은 경로(A 입력 점검 + pool 판 assert + 27B 입력 점검 + "
                              "섞기 selftest), 제출은 S1"),
-             job_id=f"v19_h2_{dp['v'].lower()}_commit", kernel_dir=f"analysis_v19/H2_D/kernel_{dp['v']}",
+             job_id=dp.get("job", f"v19_h2_{dp['v'].lower()}_commit"), kernel_dir=f"analysis_v19/H2_D/kernel_{dp['v']}",
              download_dir=f"out/v19/H2/kernel_out_{dp['v']}", outputs=[f"out/v19/H2/kernel_out_{dp['v']}/submission.parquet"],
              done_marker="== H6 KERNEL DONE ==", fail_marker="D FAIL", timeout_h=3.0)
     (HERE / f"req/commit_{dp['v']}.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -703,10 +707,14 @@ def main():
              outputs=["out/v19/H2/smoke_out/smoke_d.json", "out/v19/H2/smoke_out/d27b_smoke.npz"],
              done_marker="== D SMOKE PASS ==", fail_marker="D SMOKE FAIL", timeout_h=0.75)
     (HERE / "req/smoke_D.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    check("smoke download_dir 비었거나 없음", not expq.dir_nonempty(ROOT / r["download_dir"]), r["download_dir"])
     en, eo = validate_both(r)
-    check("smoke 지금 validate 오류 0(출처 잠금 12-09 14:20으로 당겨짐)", en == [], en[:1])
-    check("smoke 해제 뒤 가정: 오류 0", eo == [], eo)
+    if (ROOT / r["download_dir"] / "smoke_d.json").is_file():   # smoke v1 already ran (12-09 16:31, PASS): its output folder is full
+        only_dir = lambda e: all(x.startswith("download_dir") for x in e)
+        check("smoke 이미 돎(출력 있음): validate 오류는 download_dir뿐", only_dir(en) and only_dir(eo), en[:1])
+    else:
+        check("smoke download_dir 비었거나 없음", not expq.dir_nonempty(ROOT / r["download_dir"]), r["download_dir"])
+        check("smoke 지금 validate 오류 0(출처 잠금 12-09 14:20으로 당겨짐)", en == [], en[:1])
+        check("smoke 해제 뒤 가정: 오류 0", eo == [], eo)
     print("== MAKE KERNEL D " + ("PASS" if ok else "FAIL") + " ==")
     return 0 if ok else 1
 
