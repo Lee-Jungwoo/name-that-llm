@@ -28,7 +28,7 @@
 | H | 이름 | 기대(Av20c 위) | 상태 |
 |---|---|---|---|
 | v20-T (K2) | 공개 27B Run 6A-closest를 Open Pool 판 22 새 행 5k + 다시 보기 3k → 공식 fold 1~4 → P0(fold 0 BA Δ ≥ +0.015, 구간 아래 > 0) → 공식 2,699 끝으로 더 학습, A-slim 27B 칸 어댑터만 바꿈 | +0.000 ~ +0.015(추정) | K0 PASS(probe2: 3.251초/행, mb 4, closest-fold0 fold0 23프롬프트 BA 0.6618), K2 합 12.2h(R8″ 15.6h). 행 목록 8,000 → `blkbeansoymilk/ntl-v20t-data`. K0b FAIL: d27b T4 커널 fp16 l2norm 역전파 NaN → t27b fp32 l2norm으로 고침(CPU 30 PASS). **K0d probe7 GPU 확인 승인(03:4x, ≤ 0.2h)**. K2-s1·s2 req 커밋만(12-12 09:0x 냄). ad0f959 |
-| v20-H1 | K2 어댑터를 A에 넣는 판(AK2, 27B 칸 구조가 같을 때만 바꾸기) + K2b(새 풀 N 20k) 미리 빌드 | K2 P0 PASS 뒤 같은 날 LB | 진행(워커 ctx_2d6afaa7bf8f, CPU). 구조가 다르면 바꾸기 판 없음, K2 단독 BA > A 27B 칸일 때만 LB 길(R47) |
+| v20-H1 | K2 어댑터를 A에 넣는 판 + K2b(새 풀 N 20k) 미리 빌드 | K2 P0 PASS 뒤 같은 날 LB | **끝(8c4f4c3·d5544bc, 05:xx)**: A의 27B 칸 GSQ-27B는 GSQ 3비트 몸통 + LoRA 56~63층 + 8깊이 풀링 머리, K2는 NF4 + LoRA 64층 + 마지막 토큰 머리 → **구조 다름, 바꾸기 판(AK2) 없음**. GSQ는 공식 2,699 전부로 학습(OOF 없음) → R47 비교는 "K2 fold0 BA > GSQ 같은 414행 BA(학습 안 점수, GSQ에 유리한 보수 비교)": 커널 `ntl-v20-h1-gsqf0`(≤ 0.3h) 빌드만, **12-12 09:0x s2와 나란히 냄(S1)**. K2b: 행 20,000(앞 8,000 = K2 그대로) → ntl-v20t-data 새 판, k2b-s1·s2·fin 빌드(안 냄, 내기 직전 다시 빌드). 새 주 장부 K2 + K2b = 27.93h ≤ 30h(R8″ 35.13h). |
 | (TPU) | 입력 없는 TPU 탐침 재시도 | — | 12-10 09:37 한 번(R42). 돌면 cl6c(v6e) |
 
 ## 근거 줄
