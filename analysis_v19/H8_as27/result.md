@@ -22,8 +22,14 @@
 - 출력 d_blend.py에 `def as27_plan` 1개, submission.parquet 3행 × [id, model].
 - 27B·V1(`--pack`, c 0.83)은 채점 실행에서만 돎. 채점 실행 로그는 볼 수 없으므로 행 수·V1 덮개는 확인할 수 없음.
 
-### AS27w (몫 0.30)
-- job `v19_h8_as27w_commit`: AS27 뒤 push `blkbeansoymilk/ntl-v19-h8-as27w` **v1**(22:5x), Kaggle QUEUED(23:01 확인). R40: 60분 QUEUED면 같은 바이트 새 슬러그로 나란히 냄.
+### AS27w (몫 0.30) — **DONE (새 슬러그 as27w2)**
+- job `v19_h8_as27w_commit`: 22:49 push `ntl-v19-h8-as27w` v1 → Kaggle QUEUED 60분(23:49). expq Kaggle 칸 2개가 이 QUEUED 커널과 다른 워커의 `ntl-v20-t-probe2`로 차 있어, 새 슬러그가 나란히 들어갈 수 없었음. 그래서 Dv20pp 선례대로 expq cancel + `kaggle kernels delete`(23:51, 돌지 않음).
+- 같은 바이트(ipynb sha256 f5508c62…, 메타는 id·title·code_file만 다름) **`blkbeansoymilk/ntl-v19-h8-as27w2` v1**: job `v19_h8_as27w2_commit` 23:50 submit → 23:51 push → RUNNING → **done 23:57**(5분 18초).
+- 로그(`out/v19/H8/kernel_out_AS27w2/ntl-v19-h8-as27w2.log`) 그대로:
+  - `inputs checked: 36 absent: [] | models missing: []`, pool `rows: [245586]`
+  - `== D27B CHECK OK ==`, `D27 record {"floor": 0.2, "row_c": 0.83, "rc": null, "npz": false, "check_rc": 0, "selftest": {"ok": true, "swapped": 46}`
+  - `== D CHECK OK ==`, `== H6 KERNEL DONE ==`, Traceback 0
+- 출력 d_blend.py에 `as27_plan` 1개, submission 3행.
 
 ## 제출 제안 (S1 결정)
 - 조건(결과 전): D″ − Av20c ≥ −0.002이고 A′ − Av20c > −0.004일 때 **AS27**을 12-10 UTC 하루 몫(09:00 KST 뒤, LB 셋을 본 뒤)으로. **AS27w**는 D″ − Av20c > 0일 때만 같은 UTC 하루에 나란히.
@@ -34,4 +40,4 @@
 - 기준: (대기) / AS27: (대기) / AS27w: (대기) / Δ: (대기)
 
 ## 삭제함
-- 없음(체크포인트·캐시를 만들지 않음. 커밋 산출물 `out/v19/H8/kernel_out_AS27*` 약 0.3MB는 남김).
+- Kaggle QUEUED 커널 `blkbeansoymilk/ntl-v19-h8-as27w` v1(23:51, 돌지 않음; 바이트는 `kernel_AS27w/`에 남음). 그 밖에는 없음(체크포인트·캐시를 만들지 않음. 커밋 산출물 `out/v19/H8/kernel_out_AS27*` 약 0.3MB는 남김).

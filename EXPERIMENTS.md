@@ -7285,8 +7285,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 가설: A′ 위에서 공개 27B(Run 6A-closest)를 V1 밖 행 전부에 몫 0.15/0.30으로 섞으면 D″(약 1,100행)보다 27B 몫이 커져 LB가 오른다.
 - 시간 장부(R43, `ledger.py`): S10 6.7h 가정에서 "27B 4,000행 0.76h + V1 20%(c 0.83 1.63h)" = 2.39h > 남은 2.10h → **안 듦**. 그래서 27B 예산을 고정 0.25h에서 "V1 20% 바닥을 남기는 탄력 예산"(여백 작은 순)으로 바꿈. 6.7h에서 약 2,070행, 7.0h에서 약 390행, 5.2h에서 V1 밖 3,200행 전부(추정).
 - 빼기: ① pack(V1_COST 행 비용 ×0.83, H7 제안 "ApackDc 그대로")만 고름. ② train 패스 미리 세기·③ GSQ 빼기는 native 7.0h 마감에 묶이면 27B로 안 옮겨지고(②는 GSQ 4.5h 절벽 위험) 안 함.
-- 빌드 37/37·CPU 점검 PASS. `ntl-v19-h8-as27` v1 DONE(입력 36, pool v20, D27B/D CHECK OK, H6 KERNEL DONE). `ntl-v19-h8-as27w` v1은 Kaggle QUEUED(23:0x).
+- 빌드 37/37·CPU 점검 PASS. `ntl-v19-h8-as27` v1 DONE(입력 36, pool v20, D27B/D CHECK OK, H6 KERNEL DONE). `ntl-v19-h8-as27w` v1이 QUEUED 60분이라 지우고, 같은 바이트 `ntl-v19-h8-as27w2` v1을 냄 → DONE(23:57).
 - 띠(결과 전): 기준 max(A′, Av20c) LB 대비 Δ ≥ +0.005 채택 후보, ≤ −0.004 닫음. 제출 조건: D″ − Av20c ≥ −0.002(AS27w는 > 0).
 
 파일: 설계 [design.md](analysis_v19/H8_as27/design.md)(e243c78), 결과 [result.md](analysis_v19/H8_as27/result.md), 커널 `analysis_v19/H8_as27/kernel_AS27*/`.
-- 삭제함: 없음.
+- 삭제함: Kaggle QUEUED 커널 ntl-v19-h8-as27w(돌지 않음).
