@@ -1,0 +1,11 @@
+{
+ "variant": "Apack",
+ "slug": "blkbeansoymilk/ntl-v19-h5-apack",
+ "base": "analysis_v19/H3_pool20/kernel_Av20c",
+ "base_ipynb_sha256": "9f4574d043392b73064ec4c58cb3fe8c2af006a6425edad6c196131a18dc58bb",
+ "ipynb_sha256": "90a21a8a351b2c54230e8835ab4e2c87f64acfb6145d72bee880d338dc47654d",
+ "changed_cell": 28,
+ "old_line": "    V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = False, 1, 8, False\n",
+ "new_line": "    V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = True, 1, 8, False   # ours (v19-H5): --pack = one sub-batch per decode, no 2xT4 pipeline-parallel copy race (discussion 765688)\n",
+ "inputs": 47
+}

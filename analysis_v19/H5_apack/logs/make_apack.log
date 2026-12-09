@@ -1,0 +1,16 @@
+[PASS] cell 28 holds the old line exactly once
+[PASS] same cell count and types: 38 cells
+[PASS] exactly one changed line, in cell 28, old -> new: cell 28 line 6: 'V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = False, 1, 8, False' -> 'V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = True, 1, 8, False   # ours (v19-H5): --pack = one sub-batch per decode, no 2xT4 pipeline-parallel copy race (discussion 765688)'
+[PASS] notebook metadata unchanged
+[PASS] new constants: {'V1_PACK': True, 'V1_UBATCH_DIV': 1, 'V1_SEQ_BATCH': 8, 'V1_PREFETCH': False}
+[PASS] metadata differs only in id/title/code_file: ['code_file', 'id', 'title']
+[PASS] no docker_image, private, GPU, inputs <= 50: inputs 47
+[PASS] cell 31 appends --pack when V1_PACK and passes --ubatch-div V1_UBATCH_DIV
+[PASS] stage (cell 29, written as v1_stage.py) forwards --pack to run_pipeline.py
+[PASS] V1 payload sha pinned and unchanged: 8e955eb2ef80
+[PASS] run_pipeline.py forwards --pack to `ntl-segrun run`
+[PASS] note: with --pack run_pipeline turns its in-call shrink off (stage-level GLM-5.3 replan stays)
+[expq] 남의 출처 41개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations, dataset_sources zbigniewkirchner/ntl-qwen3-8b-lora-claude-head, dataset_sources dhruvtibarewal/nlm-matched-clean, dataset_sources dhruvtibarewal/nlm-offline-wheels …
+[PASS] expq.validate: []
+{"variant": "Apack", "slug": "blkbeansoymilk/ntl-v19-h5-apack", "base": "analysis_v19/H3_pool20/kernel_Av20c", "base_ipynb_sha256": "9f4574d043392b73064ec4c58cb3fe8c2af006a6425edad6c196131a18dc58bb", "ipynb_sha256": "90a21a8a351b2c54230e8835ab4e2c87f64acfb6145d72bee880d338dc47654d", "changed_cell": 28, "old_line": "    V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = False, 1, 8, False\n", "new_line": "    V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = True, 1, 8, False   # ours (v19-H5): --pack = one sub-batch per decode, no 2xT4 pipeline-parallel copy race (discussion 765688)\n", "inputs": 47}
+== MAKE APACK PASS (13/13) ==
