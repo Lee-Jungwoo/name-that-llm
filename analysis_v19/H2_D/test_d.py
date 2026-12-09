@@ -267,6 +267,70 @@ def main():
         txt, err, sub = run_cell(nb_t0=time.time() - 8.71 * 3600)
         check("경과 8.71h(마감 8.7h 지남) → 가드에서 먼저 건너뜀", "== D SKIPPED (A kept) ==" in txt and err is None)
 
+        # 6. D-prime (Dv20p): the 27B stage cell (before V1) + the blend cell (after APEX), both executed on CPU -----------
+        print("## 6. D′ 27B 단계 셀(V1 앞) + 섞기 셀(APEX 뒤)을 CPU에서 그대로 실행")
+        stage_src = make_kernel_d.DP_STAGE_CELL
+        blend_src = make_kernel_d.DP_BLEND_CELL.replace("@@W@@", "0.15")
+        local = td / "dp_local"
+        mk_local = f"import os\nos.makedirs({str(local)!r}, exist_ok=True)\nopen(os.path.join({str(local)!r}, 'shard.bin'), 'w').write('x')\n"
+
+        def run_dp(fast=False, nb_t0=None, p_final=True, wrapper_text=None, between=None):
+            pd.DataFrame({"id": rows.id, "model": apred}).to_parquet(out, index=False)
+            (work / "d27b.py").write_text(mk_local + (wrapper if wrapper_text is None else wrapper_text))
+            g = dict(FAST_COMMIT=fast, OUT=out, V1_TEST_CSV=str(test_csv), pd=pd, labels=list(comp),
+                     NB_T0=time.time() - 60 if nb_t0 is None else nb_t0)
+            rep = lambda x: x.replace("'/kaggle/temp/d27b_test.npz'", repr(str(td / "dp_test.npz"))).replace("'/kaggle/tmp/d27b_nf4'", repr(str(local)))
+            cwd = os.getcwd()
+            os.chdir(work)
+            from io import StringIO
+            import contextlib
+            buf = StringIO()
+            err = None
+            try:
+                with contextlib.redirect_stdout(buf):
+                    exec(compile(rep(stage_src), "DP_STAGE_CELL", "exec"), g)
+                    if between:
+                        between(g)
+                    if p_final:
+                        g["P_final"] = pf
+                    exec(compile(rep(blend_src), "DP_BLEND_CELL", "exec"), g)
+            except Exception as e:
+                err = e
+            finally:
+                os.chdir(cwd)
+                sys.modules.pop("d_blend", None)
+            return buf.getvalue(), err, pd.read_parquet(out), g
+
+        txt, err, sub, g = run_dp()
+        check("D′ 정상: '== D27 DONE ==' → '== D APPLIED =='", "== D27 DONE ==" in txt and "== D APPLIED ==" in txt and err is None,
+              next((l for l in txt.splitlines() if l.startswith("D record")), "")[:300])
+        z = np.load(td / "dp_test.npz")
+        PBx = d_blend.map_columns(d_blend.softmax(z["logits"].astype(np.float64)), [str(x) for x in z["labels"]], comp)
+        exp = np.asarray(comp)[d_blend.blend(d_blend.a_probs(pf, apred, comp)[0], PBx, 0.15)[0].argmax(1)]
+        check("D′ 정상: OUT 라벨 = 손 계산 argmax(0.85 A + 0.15 27B), 셀 5 D 실행 셀과 같은 답", (sub.model.values == exp).all())
+        check("D′ 정상: 로컬 샤드 복사 폴더 지움", not local.exists())
+        txt, err, sub, g = run_dp(nb_t0=time.time() - 7.45 * 3600)
+        check("D′ 경과 7.45h(옛 가드면 건너뜀) → 시작 가드 없이 돎·적용", "== D APPLIED ==" in txt and err is None and abs(g["D27_REC"]["start_elapsed_h"] - 7.45) < 0.01)
+        txt, err, sub, g = run_dp(nb_t0=time.time() - 8.2 * 3600)
+        check("D′ 경과 8.2h(채점 마감 8.0h 지남) → 0행 채점·OUT = A·예외 없음", (sub.model.values == apred).all() and err is None
+              and not np.load(td / "dp_test.npz")["scored"].any(), next((l for l in txt.splitlines() if l.startswith("D record")), "")[:200])
+        txt, err, sub, g = run_dp(wrapper_text="import sys\nprint('boom')\nsys.exit(3)\n")
+        check("D′ 27B exit 3 → '== D27 FAILED' → SKIPPED·OUT = A·로컬 폴더 지움", "== D27 FAILED (A will be kept) ==" in txt and "== D SKIPPED (A kept) ==" in txt
+              and (sub.model.values == apred).all() and err is None and not local.exists())
+        (td / "dp_test.npz").write_bytes(b"stale")
+        txt, err, sub, g = run_dp(wrapper_text="raise SystemExit(0)\n")
+        check("D′ 옛 npz 남음 + 27B가 npz 없이 0 → 옛 것 지워짐·SKIPPED·OUT = A", "== D SKIPPED (A kept) ==" in txt and not (td / "dp_test.npz").exists()
+              and (sub.model.values == apred).all() and err is None)
+        txt, err, sub, g = run_dp(p_final=False)
+        check("D′ P_final 없음 → SKIPPED·OUT = A", "== D27 DONE ==" in txt and "== D SKIPPED (A kept) ==" in txt and (sub.model.values == apred).all() and err is None)
+        txt, err, sub, g = run_dp(between=lambda g: g.pop("D27_REC"))
+        check("D′ 27B 단계 기록 없음 → SKIPPED·OUT = A", "== D SKIPPED (A kept) ==" in txt and (sub.model.values == apred).all() and err is None)
+        txt, err, sub, g = run_dp(fast=True)
+        check("D′ FAST_COMMIT: '== D CHECK OK ==' + 섞기 셀은 아무것도 안 함", "== D CHECK OK ==" in txt and "nothing to blend" in txt
+              and err is None and (sub.model.values == apred).all())
+        txt, err, sub, g = run_dp(fast=True, wrapper_text="import sys\nsys.exit(2)\n")
+        check("D′ FAST_COMMIT 점검 실패 → '== D FAIL' + 예외(커밋 실패)", "== D FAIL" in txt and err is not None)
+
     print("== D CPU CHECKS " + ("PASS" if ok else "FAIL") + " ==")
     return 0 if ok else 1
 

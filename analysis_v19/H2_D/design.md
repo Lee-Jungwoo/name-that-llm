@@ -182,3 +182,25 @@
 - 고침: `make_kernel_d.py`에 S1의 `analysis_v19/H3_pool20/fix_glm_names.py`와 같은 바꿈(`GLM_MAP`, `_SLUGS` 셀의 목록 항목만)을 넣고, A 사본을 고친 뒤 D 셀 3개를 끼움. `_m={...}` 정렬용 사전 키(셀 7·23·29)는 순서만 정하므로 그대로(S1 도구와 같음).
 - 점검: 바꾼 셀 = 2·5·6만, 바뀐 줄마다 mirror 이름 → jinghengwu 이름만, 나머지 A 셀 바이트 같음. 새 kernel_D ipynb = 옛 kernel_D에 S1 도구를 돌린 결과와 바이트 같음(cmp). D2 = D. kernel_Dv20과 다른 곳은 여전히 셀 2·5–7(pool v20)뿐. Dsmoke는 A 셀이 없어 해당 없음.
 - expq 출처 잠금이 12-09 14:20으로 당겨져(b46591e) "지금 validate = 출처 오류만" 점검을 "지금 오류 0"으로 바꿈. make_kernel_d 49 PASS, CPU 점검 PASS.
+
+## 13. D′ = Dv20p: 27B를 V1 앞에 (12-09 16:3x, S1 요청 msg_b10063e60ed4, S8 반성 15회 3.2)
+
+### 13.1 무엇이 다른가
+- 바탕: A(GLM 장착 이름 고친 판) → Open Pool만 우리 v20 사본(`blkbeansoymilk/ntl-open-pool-v20`, 셀 7 앞 245,586행 assert 셀; `analysis_v19/H3_pool20/make_v20.py`의 상수·ASSERT_CELL을 그대로 가져다 씀).
+- 우리 셀 4개: 리더 스택 제출 점검 셀(A 셀 26, `print('total', …)`) 바로 뒤·V1 상수 셀(A 셀 27) 바로 앞에 `%%writefile d27b.py`, `%%writefile d_blend.py`, **27B 단계 셀**; APEX(P_final) 셀 뒤·미리보기 셀 앞에 **섞기 셀**(D_W = 0.15).
+- 27B 단계 셀: **시작 가드 없음**. 언제나 시작하고, 커널 시작 + `D27_STOP_H = 8.0`h에 채점을 멈춤(못 간 행 = A). 하위 프로세스 timeout = 마감 − 지금 + 120초. 끝나면 성공·실패 상관없이 로컬 샤드 복사 폴더(`/kaggle/tmp/d27b_nf4`)를 지움(죽은 하위 프로세스가 15 GB를 남기지 않게), 앞뒤 nvidia-smi 기록. 예외는 모두 잡음(채점 실행), FAST_COMMIT에서는 `d27b --check-only` + selftest, 실패면 `== D FAIL` + 예외(D와 같음).
+- 섞기 셀: 27B 단계가 rc 0·npz 있음일 때만 `apply_to_submission`(D와 같은 함수). 아니면 `== D SKIPPED (A kept) ==`. 즉 가드는 "27B가 끝나지 않으면 A 출력"만 남음.
+- GPU: A의 리더 스택(셀 25)은 `infer.py` 하위 프로세스로 돌고 노트북 프로세스는 torch를 GPU에 올리지 않음(코드 grep: 셀 7·24·25·26에 in-process torch/cuda 없음). 그래서 셀 26 뒤에는 GPU가 비어 있음. 27B도 하위 프로세스라 끝나면 V1 앞에서 GPU를 돌려줌.
+- 슬러그 `blkbeansoymilk/ntl-v19-h2-dv20p`, 요청서 `req/commit_Dv20p.json`(requester S1, job `v19_h2_dv20p_commit`, 내려받기 `out/v19/H2/kernel_out_Dv20p`).
+
+### 13.2 V1이 자기 마감·40% 상한으로 멈추는가 — 코드 근거
+- 셀 30: `_deadline = time.monotonic() + (NB_T0 + V1_DEADLINE_H * 3600 - time.time())`, `V1_DEADLINE_H = 8.8`(셀 27) → **경과 시간(NB_T0 기준) 8.8h가 마감**. `--max-cover 0.40`, `--priority-order --shrink`(V1_ROBUST).
+- `v1_stage.py`(셀 29 V1_PAYLOAD 안, 우리가 풀어 읽음): `left() = deadline − now − reserve_s(180초)`. 고를 글 수 `n_sel = min(시간 추정으로 들어가는 글 수(10% 여유), int(0.40 × 전체))`. 50글(`--min-texts`) 미만이면 `fallback_s10`(S10 제출 그대로, exit 0).
+- Flash·GLM-5.3 각 단계에 `--budget-s = left() − reserve`를 줌. `run_pipeline.py`는 ntl-segrun 호출마다 남은 시간을 timeout으로 주고, 넘을 것 같으면 `--shrink-min 50`으로 상위 글만 남김. 예산 초과(exit 3)면 S10으로 돌아감(exit 0). GLM-5.3 단계 전에 `left()`로 다시 계획.
+- 그래서 V1은 27B가 시간을 먹어도 **자기 마감 안에서 덮는 글 수를 줄이거나 S10으로 돌아갈 뿐**, 9h를 넘기지 않습니다. 단 V1이 아닌 뒤 셀(APEX·섞기·감사)은 V1 마감 뒤 180초 예비 안에서 돎(A와 같음).
+
+### 13.3 시간 비용(추정) — V1 덮개가 줄어듦
+- V1 비용(셀 27 상수, train 길이로 계산): 고정 1.1 × (638 + 1,326) + 180 ≈ 0.65h, 글마다 1.1 × 0.0312 × 154행 ≈ 5.3초.
+- 시험 약 4,000글, S10 약 6.7h(v1_stage 설명 글). A: V1 창 8.8 − 6.7 = 2.1h → 약 980글(≈ 24%, 40% 상한 아래).
+- Dv20p: 27B 약 1.1h → S10 + 27B ≈ 7.8h → V1 창 1.0h → **약 240글(≈ 6%)**. 리더 스택이 7.0h까지 가면 27B가 8.0h에 멈추고(약 0.9h분 채점) V1 창 0.8h → 약 100글(≈ 2.5%).
+- 그래서 Dv20p − Av20 = 27B 몫 효과 − V1 덮개 감소. V1은 train OOF에서 15% 덮개가 +0.030(v1_stage 설명 글)이라 덮개가 크게 줄면 손해가 클 수 있습니다(추정). 판단은 S1.

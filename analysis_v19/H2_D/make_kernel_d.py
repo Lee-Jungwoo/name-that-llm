@@ -39,6 +39,11 @@ GLM_MAP = {'"glm53-iq3xxs-segs-a-mirror"': '"ntl-glm53-iq3xxs-segs-a"',
            '"glm53-flash-iq3xxs-segs-mirror"': '"ntl-flash-iq3xxs-segs"'}
 GLM_SOURCES = ["jinghengwu/ntl-glm53-iq3xxs-segs-a", "jinghengwu/ntl-glm53-iq3xxs-segs-b", "jinghengwu/ntl-flash-iq3xxs-segs"]
 ANCHOR = "# Verify a real predictions file on Kaggle's visible sample."
+V1_ANCHOR = "    # ---- ours, V1: likelihood under GLM-5.3-Flash and GLM-5.3"   # A cell 27: V1 constants (V1_DEADLINE_H)
+# D-prime (S1 msg_b10063e60ed4, S8 reflection 15 §3.2): the 27B runs before V1 instead of after APEX, so a slow A cannot
+# skip it; pool = our private copy of Open Pool Kaggle version 20 (v19-H3, same change as analysis_v19/H3_pool20/make_v20.py)
+DP = dict(v="Dv20p", slug="ntl-v19-h2-dv20p", w=0.15)
+DP_REQUESTER = dict(requester_name="S1", requester_dispatch="ctx_e33261833b1a")
 
 D_RUN_CELL = '''# === v19-H2 D (our cell, not part of the original notebook) ===
 # A's final probabilities (cell 32's P_final, made to agree with the labels A wrote) x (1 - D_W) + the public Qwen3.8-27B
@@ -99,6 +104,93 @@ else:
     except Exception as _d_e:
         _d_rec['error'] = repr(_d_e)[:600]
     _d_rec['end_elapsed_h'] = round((_d_time.time() - _d_rec.get('t0', _d_time.time())) / 3600, 3)
+    print('D record', _d_json.dumps(_d_rec, default=str)[:4000], flush=True)
+    print('== D APPLIED ==' if _d_rec.get('applied') else '== D SKIPPED (A kept) ==', flush=True)
+'''
+
+DP_STAGE_CELL = '''# === v19-H2 D-prime 27B stage (our cell, not part of the original notebook) ===
+# Scores the test with the public Qwen3.8-27B reader "Run 6A closest, fold 0" (tarunnn123, Apache 2.0) BEFORE V1 (GLM
+# likelihood), right after the reader stack wrote OUT (that stack ran in subprocesses, so the GPUs are free here).
+# No start guard: it always starts and stops scoring D27_STOP_H after the kernel started; rows it did not reach keep
+# A's answer. V1 then plans on the time left (its own deadline V1_DEADLINE_H = 8.8 h after NB_T0, at most 40 % of the
+# test, back to S10 when fewer than 50 texts fit). The blend itself happens after APEX (the D-prime blend cell).
+import json as _d_json, os as _d_os, shutil as _d_sh, subprocess as _d_sp, sys as _d_sys, time as _d_time
+D27_STOP_H = 8.0     # the 27B stops scoring this many hours after the kernel started (V1 keeps >= 0.8 h)
+D27_NPZ = '/kaggle/temp/d27b_test.npz'
+D27_LOCAL = '/kaggle/tmp/d27b_nf4'
+_d_sys.path.insert(0, _d_os.getcwd())
+import d_blend as _d_blend
+
+
+def _d_gpu():
+    try:
+        return _d_sp.run(['nvidia-smi', '--query-gpu=index,memory.used,memory.total', '--format=csv,noheader'],
+                         capture_output=True, text=True, timeout=60).stdout.strip()
+    except Exception as _e:
+        return repr(_e)[:200]
+
+
+D27_REC = dict(stop_h=D27_STOP_H, rc=None, npz=False)
+if FAST_COMMIT:
+    _d_rc, _d_to = _d_blend.run_stream([_d_sys.executable, 'd27b.py', '--check-only'], 1800)
+    D27_REC.update(check_rc=_d_rc, selftest=_d_blend.selftest())
+    print('D27 record', _d_json.dumps(D27_REC, default=str), flush=True)
+    if _d_rc != 0:
+        print('== D FAIL: 27B input check failed (exit %s) ==' % _d_rc, flush=True)
+        raise RuntimeError('D: 27B input check failed')
+    print('== D CHECK OK ==', flush=True)
+else:
+    try:
+        _d_t0 = _d_blend.kernel_t0(globals().get('NB_T0'), _d_blend.proc_start_epoch())
+        _d_dl = _d_t0 + D27_STOP_H * 3600
+        D27_REC.update(t0=_d_t0, start_elapsed_h=round((_d_time.time() - _d_t0) / 3600, 3), gpu_before=_d_gpu())
+        print('D27: 27B starts at %.2f h, scoring deadline %.2f h' % (D27_REC['start_elapsed_h'], D27_STOP_H), D27_REC['gpu_before'], flush=True)
+        if _d_os.path.exists(D27_NPZ):
+            _d_os.remove(D27_NPZ)
+        _d_rc, _d_to = _d_blend.run_stream([_d_sys.executable, 'd27b.py', '--rows-csv', V1_TEST_CSV, '--out', D27_NPZ,
+                                            '--deadline-epoch', repr(_d_dl), '--local', D27_LOCAL],
+                                           _d_blend.sub_timeout(_d_dl, _d_time.time()))
+        D27_REC.update(rc=_d_rc, timed_out=_d_to, npz=_d_os.path.exists(D27_NPZ))
+        if _d_rc == 0 and D27_REC['npz']:
+            import numpy as _d_np
+            with _d_np.load(D27_NPZ, allow_pickle=False) as _d_z:
+                D27_REC['d27b'] = _d_json.loads(str(_d_z['rec'])).get('score')
+    except Exception as _d_e:
+        D27_REC['error'] = repr(_d_e)[:600]
+    finally:
+        _d_sh.rmtree(D27_LOCAL, ignore_errors=True)   # a killed child would leave its local shard copy behind
+        D27_REC['gpu_after'] = _d_gpu()
+    D27_REC['end_elapsed_h'] = round((_d_time.time() - D27_REC.get('t0', _d_time.time())) / 3600, 3)
+    print('D27 record', _d_json.dumps(D27_REC, default=str)[:4000], flush=True)
+    print('== D27 DONE ==' if D27_REC['rc'] == 0 and D27_REC['npz'] else '== D27 FAILED (A will be kept) ==', flush=True)
+'''
+
+DP_BLEND_CELL = '''# === v19-H2 D-prime blend (our cell, not part of the original notebook) ===
+# A's final probabilities (APEX's P_final, made to agree with the labels A wrote) x (1 - D_W) + the 27B probabilities
+# from the D-prime 27B stage (run before V1) x D_W. A failed or missing 27B stage, unscored rows, any error: A's answer.
+import json as _d_json, os as _d_os, time as _d_time
+D_W = @@W@@
+if FAST_COMMIT:
+    print('D-prime blend: commit run, nothing to blend', flush=True)
+else:
+    _d_r27 = globals().get('D27_REC') or {}
+    _d_rec = dict(w=D_W, applied=False, d27_rc=_d_r27.get('rc'), d27_npz=_d_r27.get('npz'), d27_end_h=_d_r27.get('end_elapsed_h'))
+    try:
+        _d_pf = globals().get('P_final')
+        _d_labels = [str(_x) for _x in (globals().get('labels') or [])]
+        if not (_d_r27.get('rc') == 0 and _d_r27.get('npz') and _d_os.path.exists(D27_NPZ)):
+            _d_rec['skip'] = '27B stage did not finish: %r' % ({k: _d_r27.get(k) for k in ('rc', 'timed_out', 'npz', 'error')},)
+        elif _d_pf is None or not _d_os.path.exists(OUT):
+            _d_rec['skip'] = 'no P_final or OUT from APEX'
+        elif len(_d_labels) != 18 or _d_labels != sorted(set(_d_labels)):
+            _d_rec['skip'] = 'APEX labels not the 18 sorted labels: %r' % (_d_labels,)
+        else:
+            _d_ids = pd.read_csv(V1_TEST_CSV, dtype={'id': str}).id.astype(str).tolist()
+            _d_rec.update(_d_blend.apply_to_submission(OUT, _d_ids, _d_pf, _d_labels, D27_NPZ, D_W))
+    except Exception as _d_e:
+        _d_rec['error'] = repr(_d_e)[:600]
+    if 't0' in _d_r27:
+        _d_rec['end_elapsed_h'] = round((_d_time.time() - _d_r27['t0']) / 3600, 3)
     print('D record', _d_json.dumps(_d_rec, default=str)[:4000], flush=True)
     print('== D APPLIED ==' if _d_rec.get('applied') else '== D SKIPPED (A kept) ==', flush=True)
 '''
@@ -289,6 +381,96 @@ def glm_left(nb):
             and any(k + x in "".join(c["source"]) for k in GLM_MAP for x in (",", "]", "\n"))]
 
 
+def build_dv20p(nb_af, meta_a, req_a, d27b, blend, ref_d):
+    """Dv20p: GLM-fixed A -> Open Pool v20 (make_v20's change) -> 27B stage cells in front of V1, blend cell in front of ANCHOR."""
+    sys.path.insert(0, str(ROOT / "analysis_v19/H3_pool20"))
+    import make_v20 as mv
+    nb = json.loads(json.dumps(nb_af))
+    cells = nb["cells"]
+    renamed = []
+    for i, c in enumerate(cells):
+        if c["cell_type"] == "code" and mv.OLD_SLUG in "".join(c["source"]):
+            c["source"] = "".join(c["source"]).replace(mv.OLD_SLUG, mv.NEW_SLUG).splitlines(keepends=True)
+            renamed.append(i)
+    check("Dv20p pool 이름 바꾼 셀 = 2·5·6", renamed == [2, 5, 6], renamed)
+    first = next(i for i, c in enumerate(cells) if c["cell_type"] == "code" and mv.FIRST_READ in "".join(c["source"]))
+    cells[first:first] = [code_cell(mv.ASSERT_CELL)]
+    a_cells = json.loads(json.dumps(cells))        # A (GLM fix + pool v20), before our D-prime cells
+    v1 = [i for i, c in enumerate(cells) if "".join(c["source"]).startswith("if not FAST_COMMIT:\n" + V1_ANCHOR)]
+    anc = [i for i, c in enumerate(cells) if "".join(c["source"]).startswith(ANCHOR)]
+    check("Dv20p V1 셀·미리보기 셀 하나씩", len(v1) == 1 and len(anc) == 1 and v1[0] < anc[0], (v1, anc))
+    v1, anc = v1[0], anc[0]
+    check("Dv20p V1 셀 = V1_DEADLINE_H 8.8·바로 앞 셀 = 리더 스택 제출 점검", "V1_DEADLINE_H = 8.8" in "".join(cells[v1]["source"])
+          and "print('total', round(time.time() - NB_T0), 's')" in "".join(cells[v1 - 1]["source"]))
+    check("Dv20p APEX(P_final) 셀 = 미리보기 바로 앞", "P_final" in "".join(cells[anc - 1]["source"]) and "APEX" in "".join(cells[anc - 1]["source"]))
+    stage = [code_cell("%%writefile d27b.py\n" + d27b), code_cell("%%writefile d_blend.py\n" + blend), code_cell(DP_STAGE_CELL)]
+    blend_cell = code_cell(DP_BLEND_CELL.replace("@@W@@", repr(DP["w"])))
+    cells[anc:anc] = [blend_cell]
+    cells[v1:v1] = stage
+    for x in stage + [blend_cell]:
+        compile("".join(x["source"]).split("\n", 1)[1] if x is not stage[2] and x is not blend_cell else "".join(x["source"]), "dp", "exec")
+    check("Dv20p 우리 셀 4개 컴파일됨", True)
+    ins = [v1, v1 + 1, v1 + 2, anc + 3]
+    rest = [c for i, c in enumerate(cells) if i not in ins]
+    check("Dv20p 우리 셀 4개 빼면 = A(GLM 고침 + pool v20) 셀 전부 바이트 같음",
+          json.dumps(rest, sort_keys=True) == json.dumps(a_cells, sort_keys=True), (len(rest), len(a_cells)))
+    ds = list(meta_a["dataset_sources"])
+    check("Dv20p 메타: pool 칸 하나", ds.count(mv.OLD_DS) == 1 and mv.NEW_DS not in ds)
+    ds[ds.index(mv.OLD_DS)] = mv.NEW_DS
+    meta = dict(meta_a)
+    meta.update(id=f"{OWNER}/{DP['slug']}", title=DP["slug"], code_file=f"{DP['slug']}.ipynb",
+                dataset_sources=ds + [x for x in NEW_DATASETS if x not in ds])
+    meta.pop("docker_image", None)
+    meta.pop("id_no", None)
+    d = HERE / f"kernel_{DP['v']}"
+    d.mkdir(exist_ok=True)
+    for old in d.glob("*.ipynb"):
+        old.unlink()
+    text = json.dumps(nb, ensure_ascii=False, indent=1) + "\n"
+    (d / meta["code_file"]).write_text(text, encoding="utf-8")
+    (d / "kernel-metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    rec = dict(variant=DP["v"], slug=meta["id"], D_W=DP["w"], D27_STOP_H=8.0, base="analysis_v18/H6_public/kernel_A (GLM mount names fixed)",
+               pool=mv.NEW_DS, pool_rows=mv.POOL_ROWS, pool_assert_cell=first, renamed_cells=renamed, stage_cells=ins[:3], blend_cell=ins[3],
+               ipynb_sha256=sha(text.encode()), d27b_sha256=sha(d27b.encode()), d_blend_sha256=sha(blend.encode()), new_datasets=NEW_DATASETS,
+               n_sources={k: len(meta.get(k) or []) for k in ("dataset_sources", "kernel_sources", "model_sources", "competition_sources")})
+    (d / "make_record.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    # cross-checks against S1's v19-H3 kernels and our D
+    h3 = ROOT / "analysis_v19/H3_pool20"
+    for kd in ("kernel_Av20b", "kernel_Dv20"):
+        mk = json.loads((h3 / kd / "kernel-metadata.json").read_text())
+        nk = json.loads((h3 / kd / mk["code_file"]).read_text())
+        src_k = ["".join(c["source"]) for c in nk["cells"]]
+        if kd == "kernel_Av20b":
+            check("Dv20p 우리 셀 4개 빼면 = S1 kernel_Av20b 셀 source 전부", ["".join(c["source"]) for c in rest] == src_k, (len(rest), len(src_k)))
+            check("Dv20p dataset_sources = Av20b + 새 6개", meta["dataset_sources"] == mk["dataset_sources"] + NEW_DATASETS)
+        else:
+            check("Dv20p dataset_sources 집합 = S1 kernel_Dv20", set(meta["dataset_sources"]) == set(mk["dataset_sources"]))
+            check("Dv20p 우리 셀 4개 빼고 셀 순서만 다른 S1 kernel_Dv20(D 셀 3개 뺀 것)과 같음",
+                  ["".join(c["source"]) for c in rest] == [x for x in src_k if not (x.startswith("%%writefile d27b.py") or x.startswith("%%writefile d_blend.py") or x.startswith("# === v19-H2 D (our cell"))])
+    dd = ["".join(c["source"]) for c in ref_d["cells"]]
+    check("Dv20p d27b·d_blend 셀 = kernel_D의 셀", "".join(stage[0]["source"]) in dd and "".join(stage[1]["source"]) in dd)
+    check("Dv20p 메타: docker_image 없음·비공개·인터넷 끔·T4", "docker_image" not in meta and meta["is_private"] is True
+          and meta["enable_internet"] is False and meta["enable_gpu"] is True and meta["machine_shape"] == "NvidiaTeslaT4")
+
+    r = dict(req_a)
+    r.update(DP_REQUESTER)
+    r.update(title=("v19-H2 Dv20p(D′): Av20(A + Open Pool v20 우리 사본, 245,586행 assert) + 공개 27B Run 6A-closest 몫 0.15, 27B를 V1(GLM 우도) 앞에서 "
+                    "돌림(시작 가드 없음, 8.0h에 채점 멈춤, 못 끝낸 행 = A) 커밋 실행 — FAST_COMMIT 짧은 경로(A 입력 점검 + pool 판 assert + 27B 입력 점검 + "
+                    "섞기 selftest), 제출은 S1"),
+             job_id="v19_h2_dv20p_commit", kernel_dir=f"analysis_v19/H2_D/kernel_{DP['v']}",
+             download_dir=f"out/v19/H2/kernel_out_{DP['v']}", outputs=[f"out/v19/H2/kernel_out_{DP['v']}/submission.parquet"],
+             done_marker="== H6 KERNEL DONE ==", fail_marker="D FAIL", timeout_h=3.0)
+    (HERE / f"req/commit_{DP['v']}.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    check("Dv20p 요청서 차이 키(commit_A 대비, requester는 둘 다 S1)", r["requester_name"] == "S1" and sorted(k for k in r if r[k] != req_a.get(k)) ==
+          ["download_dir", "fail_marker", "job_id", "kernel_dir", "outputs", "title"],
+          sorted(k for k in r if r[k] != req_a.get(k)))
+    check("Dv20p download_dir 비었거나 없음", not expq.dir_nonempty(ROOT / r["download_dir"]), r["download_dir"])
+    en, eo = validate_both(r)
+    check("Dv20p 지금 validate 오류 0", en == [], en[:1])
+    return nb
+
+
 def main():
     meta_a = json.loads((A_DIR / "kernel-metadata.json").read_text(encoding="utf-8"))
     nb_bytes = (A_DIR / meta_a["code_file"]).read_bytes()
@@ -382,6 +564,8 @@ def main():
     dl = [(a, b) for x, y in zip(dd, d30) for a, b in zip(x.splitlines(), y.splitlines()) if a != b]
     check("D30 = D에서 D_W 한 줄만 다름", len(dd) == len(d30) and dl == [("D_W = 0.15", "D_W = 0.3")], dl)
     check("D2 노트북 = D 노트북(셀 전부)", json.dumps(built["D2"]["cells"]) == json.dumps(built["D"]["cells"]))
+
+    built["Dv20p"] = build_dv20p(nb_af, meta_a, req_a, d27b, blend, built["D"])
 
     # smoke kernel
     oc = OFFICIAL_CONFIG_FILE.read_text()
