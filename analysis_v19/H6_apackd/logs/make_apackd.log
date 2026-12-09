@@ -1,0 +1,34 @@
+---- ApackD (blkbeansoymilk/ntl-v19-h6-apackd) ----
+[PASS] cell 31 holds 'V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1' exactly once
+[PASS] same cell count and types: 42 cells
+[PASS] changed lines = exactly 1, all in cell 31: cell 31 line 6: 'V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = False, 1' -> 'V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = True, 1, 8, False   # ours ('
+[PASS] notebook metadata unchanged
+[PASS] new V1 constants: {'V1_PACK': True, 'V1_UBATCH_DIV': 1, 'V1_SEQ_BATCH': 8, 'V1_PREFETCH': False} V1_COST {'fixed_s_flash': 638.4, 'row_s_flash': 0.01172, 'fixed_s_glm53': 1325.7, 'row_s_glm53': 0.019489}
+[PASS] metadata differs only in id/title/code_file: ['code_file', 'id', 'title']
+[PASS] no docker_image, private, GPU, no internet, inputs <= 50: inputs 48
+[PASS] cell 34 appends --pack when V1_PACK, passes --ubatch-div V1_UBATCH_DIV and V1_COST
+[PASS] stage (cell 32) forwards --pack to run_pipeline.py; chooses texts once from row costs and time left
+[PASS] V1 payload sha pinned and unchanged: 8e955eb2ef80
+[PASS] run_pipeline.py forwards --pack to `ntl-segrun run`; with --pack the in-call shrink is off
+[PASS] 27B cells 28-30 and blend cell 37 byte-identical to Dv20pr; D27_BUDGET_H = 0.25
+[expq] 남의 출처 41개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations, dataset_sources zbigniewkirchner/ntl-qwen3-8b-lora-claude-head, dataset_sources dhruvtibarewal/nlm-matched-clean, dataset_sources dhruvtibarewal/nlm-offline-wheels …
+[PASS] expq.validate: []
+{"variant": "ApackD", "slug": "blkbeansoymilk/ntl-v19-h6-apackd", "base": "analysis_v19/H2_D/kernel_Dv20pr", "base_ipynb_sha256": "5c4c0790dac02e87b23555f4ff3e111fc82d7ebb56e08a30269607973713aaf4", "ipynb_sha256": "763ad9b4a70256d213f6dcab517a7e6e5212d8aab2e44fb593980cdadbc1690f", "changed_cell": 31, "lines": 1, "inputs": 48}
+---- ApackDc (blkbeansoymilk/ntl-v19-h6-apackdc) ----
+[PASS] cell 31 holds 'V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1' exactly once
+[PASS] cell 31 holds 'V1_COST = dict(fixed_s_flash=638.4, row_' exactly once
+[PASS] same cell count and types: 42 cells
+[PASS] changed lines = exactly 2, all in cell 31: cell 31 line 6: 'V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = False, 1' -> 'V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = True, 1, 8, False   # ours ('; cell 31 line 8: 'V1_COST = dict(fixed_s_flash=638.4, row_s_flash=0.01172, fix' -> 'V1_COST = dict(fixed_s_flash=638.4, row_s_flash=0.009728, fixed_s_glm53=1325.7, '
+[PASS] notebook metadata unchanged
+[PASS] new V1 constants: {'V1_PACK': True, 'V1_UBATCH_DIV': 1, 'V1_SEQ_BATCH': 8, 'V1_PREFETCH': False} V1_COST {'fixed_s_flash': 638.4, 'row_s_flash': 0.009728, 'fixed_s_glm53': 1325.7, 'row_s_glm53': 0.016176}
+[PASS] metadata differs only in id/title/code_file: ['code_file', 'id', 'title']
+[PASS] no docker_image, private, GPU, no internet, inputs <= 50: inputs 48
+[PASS] cell 34 appends --pack when V1_PACK, passes --ubatch-div V1_UBATCH_DIV and V1_COST
+[PASS] stage (cell 32) forwards --pack to run_pipeline.py; chooses texts once from row costs and time left
+[PASS] V1 payload sha pinned and unchanged: 8e955eb2ef80
+[PASS] run_pipeline.py forwards --pack to `ntl-segrun run`; with --pack the in-call shrink is off
+[PASS] 27B cells 28-30 and blend cell 37 byte-identical to Dv20pr; D27_BUDGET_H = 0.25
+[expq] 남의 출처 41개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations, dataset_sources zbigniewkirchner/ntl-qwen3-8b-lora-claude-head, dataset_sources dhruvtibarewal/nlm-matched-clean, dataset_sources dhruvtibarewal/nlm-offline-wheels …
+[PASS] expq.validate: []
+{"variant": "ApackDc", "slug": "blkbeansoymilk/ntl-v19-h6-apackdc", "base": "analysis_v19/H2_D/kernel_Dv20pr", "base_ipynb_sha256": "5c4c0790dac02e87b23555f4ff3e111fc82d7ebb56e08a30269607973713aaf4", "ipynb_sha256": "3ba1c4dd1ca67f47fb7eb3fd571b5899146ba4dd5160978f78bea71664880b5e", "changed_cell": 31, "lines": 2, "inputs": 48}
+== MAKE APACKD PASS (27/27) ==
