@@ -142,7 +142,8 @@ EMA 0.95; LoRA dropout 0.05, weight decay 0.01, gradient checkpointing). Rows: b
 """
 
 
-def make_k2(probe_path, n_sessions=2):
+def make_k2(probe_path, n_sessions=2, stop_hs=None):
+    stop_hs = list(stop_hs or []) + [8.3] * n_sessions   # R46: per-session self-stop (s1 short on the vanishing quota)
     pr = json.loads(Path(probe_path).read_text())
     assert pr.get("stage") == "pass", pr.get("stage")
     fi = pr["fold_ident"]
@@ -152,20 +153,22 @@ def make_k2(probe_path, n_sessions=2):
     prev = []
     for n in range(1, n_sessions + 1):
         slug = f"ntl-v20-t-s{n}"
-        cfg = dict(base, slug=slug, session=n)
-        kdir = build(slug, K2_MD.format(n=n), "train", [], hard_h=8.9, config=cfg, kernel_sources=prev)
-        req(f"s{n}.json", title=f"v20-T K2 세션 {n}({slug}): closest-fold0 → 새 풀 8,000행 → 공식 fold1-4 1 epoch(EMA 0.95) → fold0 23프롬프트 414행 평가, 8.3h 자체 저장·종료" + (f", 앞 세션 {prev[-1]} 이어감" if prev else "") + ". 12-12 09:0x 뒤에만",
+        sh = float(stop_hs[n - 1])
+        cfg = dict(base, slug=slug, session=n, stop_h=sh)
+        kdir = build(slug, K2_MD.format(n=n).replace("8.3 h", f"{sh} h"), "train", [], hard_h=round(sh + (0.3 if sh < 6 else 0.6), 2), config=cfg, kernel_sources=prev)
+        req(f"s{n}.json", title=f"v20-T K2 세션 {n}({slug}): closest-fold0 → 새 풀 8,000행 → 공식 fold1-4 1 epoch(EMA 0.95) → fold0 23프롬프트 414행 평가, {sh}h 자체 저장·종료" + (f", 앞 세션 {prev[-1]} 이어감" if prev else "") + (". 12-12 09:0x 뒤에만" if n > 1 or sh > 6 else ". R46 사라지는 쿼터 짧은 세션"),
             job_id=f"v20_t_s{n}", kernel_dir=str(kdir.relative_to(ROOT)), download_dir=f"out/v20/T/s{n}_out",
-            outputs=[f"out/v20/T/s{n}_out/train.json"], done_marker="== T SESSION END ==", fail_marker="T FAIL", timeout_h=10.5)
+            outputs=[f"out/v20/T/s{n}_out/train.json"], done_marker="== T SESSION END ==", fail_marker="T FAIL", timeout_h=round(sh + 1.5, 1))
         prev = prev + [slug]
         print("built", kdir)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["probe", "probe2", "probe3", "probe4", "probe5", "probe6", "diag", "probe7", "k2"])
+    ap.add_argument("what", choices=["probe", "probe2", "probe3", "probe4", "probe5", "probe6", "diag", "probe7", "probe8", "k2"])
     ap.add_argument("--probe")
     ap.add_argument("--sessions", type=int, default=2)
+    ap.add_argument("--stop-h", default="", help="comma list of per-session self-stop hours, e.g. 4.0,8.3")
     a = ap.parse_args()
     if a.what == "probe":
         make_probe()
@@ -183,5 +186,7 @@ if __name__ == "__main__":
         make_diag()
     elif a.what == "probe7":
         make_probe_lite("ntl-v20-t-probe7")
+    elif a.what == "probe8":
+        make_probe_lite("ntl-v20-t-probe8")
     else:
-        make_k2(a.probe, a.sessions)
+        make_k2(a.probe, a.sessions, [float(x) for x in a.stop_h.split(",") if x])

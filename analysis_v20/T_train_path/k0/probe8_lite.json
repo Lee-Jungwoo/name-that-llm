@@ -1,0 +1,114 @@
+{
+ "stage": "pass",
+ "lite": true,
+ "load_h": 0.062,
+ "updates": [
+  {
+   "u": 0,
+   "s": 51.93,
+   "loss": 0.0097,
+   "scale_before": 512.0,
+   "skipped": false
+  },
+  {
+   "u": 1,
+   "s": 40.53,
+   "loss": 0.1632,
+   "scale_before": 512.0,
+   "skipped": false
+  },
+  {
+   "u": 2,
+   "s": 45.5,
+   "loss": 0.0665,
+   "scale_before": 512.0,
+   "skipped": false
+  },
+  {
+   "u": 3,
+   "s": 36.24,
+   "loss": 0.3111,
+   "scale_before": 512.0,
+   "skipped": false
+  },
+  {
+   "u": 4,
+   "s": 42.37,
+   "loss": 0.9601,
+   "scale_before": 512.0,
+   "skipped": true
+  },
+  {
+   "u": 5,
+   "s": 53.15,
+   "loss": 0.4943,
+   "scale_before": 256.0,
+   "skipped": false
+  },
+  {
+   "u": 6,
+   "s": 42.55,
+   "loss": 1.2395,
+   "scale_before": 256.0,
+   "skipped": false
+  },
+  {
+   "u": 7,
+   "s": 48.52,
+   "loss": 0.3424,
+   "scale_before": 256.0,
+   "skipped": false
+  }
+ ],
+ "stepped": 7,
+ "skipped": 1,
+ "final_scale": 256.0,
+ "lora_A_delta": 0.3627447269941449,
+ "head_delta": 0.06224393844604492,
+ "r": 2.758,
+ "mb": 4,
+ "peak_gib": [
+  10.44,
+  8.91
+ ],
+ "total_h": 0.167,
+ "rec": {
+  "script": "t27b",
+  "check": {
+   "adapter_cfg": {
+    "r": 16,
+    "lora_alpha": 32.0,
+    "task_type": "SEQ_CLS",
+    "base_model_name_or_path": "Qwen/Qwen3.8-27B",
+    "target_modules": null
+   },
+   "adapter_bytes": 467431840,
+   "adapter_sha256": "6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229",
+   "adapter_sha_ok": true,
+   "shard_bytes": [
+    3967729345,
+    3973498935,
+    3992447327,
+    3177373561
+   ],
+   "shard_keys": 3331,
+   "wheels": [
+    "accelerate-1.15.0-py3-none-any.whl",
+    "bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl",
+    "huggingface_hub-1.32.0-py3-none-any.whl",
+    "safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "transformers-5.14.1-py3-none-any.whl"
+   ]
+  },
+  "stage": {
+   "total_gb": 15.111,
+   "free_gb": 2698.396,
+   "path": "copy",
+   "s": 119.7
+  },
+  "install_s": 11.1,
+  "load_s": 44.6,
+  "train_kernel_layers": 48
+ }
+}
