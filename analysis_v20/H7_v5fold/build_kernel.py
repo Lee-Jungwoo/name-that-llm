@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 A_NB = ROOT / 'analysis_v19/H3_pool20/kernel_Av20c/ntl-v19-h3-av20c.ipynb'
 A_SHA = '9f4574d043392b73064ec4c58cb3fe8c2af006a6425edad6c196131a18dc58bb'   # Av20c v1 (LB 0.729, git bbe99b0)
-SLUG = 'blkbeansoymilk/ntl-v20-h7-v5fold'
+SLUG = 'blkbeansoymilk/ntl-v20-h7-v5fold2'   # R45: v1 QUEUED 10분 → 새 슬러그(+ R30′ 로컬 복사)
 STOP_H = 0.70   # 첫 셀 기준. 컨테이너 시작·끝 정리 약 2~3분을 더해 쿼터 0.75h 안(design 시간 장부)
-KDIR = HERE / 'kernel_v5fold'
+KDIR = HERE / 'kernel_v5fold2'
 
 raw = A_NB.read_bytes()
 assert hashlib.sha256(raw).hexdigest() == A_SHA, 'A 노트북 바이트가 기록과 다름'

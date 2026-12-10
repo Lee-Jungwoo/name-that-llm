@@ -51,6 +51,10 @@ def adapter_dir(name):
 B8 = a.model_path or model_dir('/qwen-3/', '/8b-base/')
 AQ8V5F = a.adapters.split(',') if a.adapters else [adapter_dir(f'q8v5_f{k}') for k in range(5)]
 log('B8', B8); [log(f'  q8v5_f{k}', d) for k, d in enumerate(AQ8V5F)]
+if B8.startswith('/kaggle/input'):   # R30′(spec_v19): gcsfuse 위 from_pretrained 작은 읽기가 느림 → 로컬 디스크로 순차 복사 뒤 읽음(A는 Llama만 이렇게 함)
+    import shutil
+    _t = time.time(); shutil.copytree(B8, '/tmp/qwen-3/8b-base', dirs_exist_ok=True); B8 = '/tmp/qwen-3/8b-base'
+    log('B8 copied to local disk', B8, round(time.time() - _t), 's', round(sum(os.path.getsize(os.path.join(B8, f)) for f in os.listdir(B8)) / 1e9, 2), 'GB')
 SPEC = {"name": "q8v5", "type": "l24", "path": B8, "adapters": AQ8V5F, "keep": 24, "layers": [2, 4, 6, 8, 12, 16, 20, 24],
         "w": 2.0, "bs": 16, "max_len": 384, "twin": 0.35, "gauss": 0.44, "dp": True}   # A 셀 26 q8v5 줄(adapters만 f0..f4)
 
