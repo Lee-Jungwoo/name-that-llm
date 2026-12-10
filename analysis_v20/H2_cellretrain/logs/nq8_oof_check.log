@@ -1,0 +1,24 @@
+train.csv rows 2699 | our ids same order as train.csv: True
+native fold0: train 2159 val 540 official_oof_eligible True epochs 2
+native fold1: train 2159 val 540 official_oof_eligible True epochs 2
+native fold2: train 2159 val 540 official_oof_eligible True epochs 2
+native fold3: train 2160 val 539 official_oof_eligible True epochs 2
+native fold4: train 2159 val 540 official_oof_eligible True epochs 2
+fold crosstab (native x ours):
+ ours      0    1    2    3    4
+native                         
+0       540    0    0    0    0
+1         0  540    0    0    0
+2         0    0  540    0    0
+3         0    0    0  539    0
+4         0    0    0    0  540
+prompts shared between native folds (0 = grouped by prompt): 0
+native fold -> our fold: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4} | identical partition: True
+OOF plain: BA 0.6516 | per native fold 0.6259 / 0.6741 / 0.6407 / 0.6434 / 0.6741
+OOF centered(raw): BA 0.6439 | per native fold 0.6204 / 0.6611 / 0.6444 / 0.6304 / 0.6630
+calib fold0: plain_scale 1.1040 centered_scale 1.2175 w 0.5 rows 426 inner 0.6764
+calib fold1: plain_scale 1.1066 centered_scale 1.2325 w 0.35 rows 431 inner 0.6690
+calib fold2: plain_scale 1.0642 centered_scale 1.1618 w 0.35 rows 432 inner 0.6685
+calib fold3: plain_scale 1.0936 centered_scale 1.2003 w 0.35 rows 396 inner 0.6741
+calib fold4: plain_scale 1.0522 centered_scale 1.1975 w 0.5 rows 396 inner 0.6657
+saved /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v20/H2/nq8_oof_plain.npz (2699, 18)

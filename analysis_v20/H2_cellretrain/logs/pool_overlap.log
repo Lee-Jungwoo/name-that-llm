@@ -1,0 +1,26 @@
+pool v20 rows 245586 cols ['id', 'text', 'model', 'lab', 'prompt_group', 'source_dataset', 'source_file', 'source_license', 'origin_hint', 'n_words', 'also_in', 'n_sources', 'max_cos_train', 'max_sim_train_prompt', 'style_score', 'flag_kb_proxy', 'flag_gemini37_routing_risk', 'flag_near_train_prompt', 'flag_train_prompt_regen', 'prompt_canon']
+nlm_pool_v5 rows 119899 cols ['text', 'model', 'prompt_key', 'src', 'w_host'] | nlm_pool_v2 rows 37252 cols ['text', 'model', 'prompt_key', 'src']
+pool v20: in nlm_pool_v5 97315 | in nlm_pool_v2 29791 | in train.csv 0 | flag_train_prompt_regen 0
+pool v20 not in nlm_pool_v5 and not train: 148271 | also not flag_train_prompt_regen: 148271
+pool v20 not in nlm_pool_v2/v5 and not train (native lower bound of unseen): 147959
+unseen per model:
+model
+gemini-3.8-flash          19176
+gemini-3.6-flash          13007
+claude-sonnet-5           11331
+gpt-5.6-luna               9936
+claude-opus-4-8            9785
+claude-opus-4-6            9339
+claude-opus-5              8621
+gpt-5.6-terra              8048
+gemini-3.1-pro-preview     7572
+gpt-5.6-sol                7371
+gpt-5.5                    7354
+glm-5.3                    6712
+glm-5.3-flash              6507
+claude-fable-5             6485
+gpt-6-astra                5757
+gemini-3.7-flash           5751
+kimi-k3                    4700
+qwen3.8-max                 819
+saved /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v20/H2/pool20_unseen.parquet
