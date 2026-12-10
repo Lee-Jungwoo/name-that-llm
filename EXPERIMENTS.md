@@ -7300,6 +7300,17 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 - 제출 59595056(`ntl-v19-h5-apack` v1) → **LB 0.725**(12-10 03:0x 확인). Av20c 0.729 대비 Δ = −0.004(띠 ≤ −0.004 닫음). 원인 추정: pack 특징이 공개 train 특징(pack 없이 계산)과 어긋남(v19-H7 sd 2~8%). pack을 쓰는 ApackDc3·ApackD·AS27·AS27w2는 내지 않음. [result.md](analysis_v19/H5_apack/result.md).
 
+## 실험 20-H7. v5 어댑터 fold 확인 탐침(q8v5_f0..f4 × train 2,699행) — fold 다름 PASS(B0), 공식 fold 아님 (Kaggle T4×2 약 0.29h, 제출 0)
+
+- design 4df8c40(결과 전 판정 고정), 빌드 4025d04, R45 새 슬러그 b4a7772(v1 QUEUED 10분 → 지움, GPU 0).
+- 커널 `ntl-v20-h7-v5fold2`: A 셀 23 l24 코드로 공개 q8v5_f0..f4를 train 전체에 돌렸습니다. 쿼터 4 × 어댑터 5 단위, 20/20, 999 s.
+- **q8v5_f k가 뺀 행 = B0 분할 fold k**(정렬 → RandomState(0) 섞기 → i % 5). 짝 fold 정답 확률 0.549 ~ 0.562, 나머지 0.745 ~ 0.775. 차이 0.192 ~ 0.203(문턱 0.10), 순도 150/150.
+- 공식 fold는 아닙니다(차이 ≤ 0.032, 순도 0). GroupKFold도 아닙니다.
+- 공개 출력은 **B0 기준 정직 OOF**입니다(`out/v20/H7/judge/q8v5_oof_B0.npz`, 단독 BA 0.6142). 공식 fold 정직 OOF는 아니므로 공식 fold로 짠 카드에는 섞임 표시가 필요합니다.
+- ll8v5는 돌리지 않았습니다(가정). 공개 `kaushikkaushik/ntl-honest-oof-l24-readers` dump를 같은 judge에 넣어 ll8v5·q14v5도 B0(순도 1.000)임을 확인했습니다.
+- 우리 lp와 그 dump는 lp 상관 1.00000, argmax 일치 ≥ 0.9989입니다.
+- 남은 쿼터 약 0.55h로 gsqf0(`ntl-v20-h1-gsqf0`)를 이어서 냈습니다(23:09). [result.md](analysis_v20/H7_v5fold/result.md).
+
 ## 실험 20-H9. 12-26 ~ 01-09 빈 주 카드 조사 — K3 못 잼(공개 OOF 누수) → 닫음, TPU 카드 1장, 새 GPU 카드 3장, 갈래 B·D 그대로 모자람 (CPU만, GPU·TPU push 0, 제출 0)
 
 - K3: `amanatar/ntl-pb115-depth512-and-multifamily-oof-bank`(CC BY-SA 4.0, 12-09 판)의 Gemma-4-12B "5-fold OOF"는 단독 BA **0.7836**(공개 글 0.606)입니다. 공식 fold 다섯 곳 모두 0.76 ~ 0.82라 누수로 봅니다. NQ8 단독 대비 nested Δ +0.1049 [+0.0862, +0.1234]는 판정에 쓰지 않습니다. design 정합 점검 (c)에서 떨어져 **카드 #12는 닫습니다**.

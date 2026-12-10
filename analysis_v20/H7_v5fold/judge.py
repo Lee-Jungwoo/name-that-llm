@@ -20,7 +20,13 @@ ids = d['ids'].astype(str); pid = d['prompt_id'].astype(str)
 tr = pd.read_csv(ROOT / 'data/name-that-llm/train.csv')
 v4 = np.load(ROOT / 'analysis_v4/oof_v4.npz', allow_pickle=True)
 v10 = np.load(ROOT / 'analysis_v10/oof_v10.npz', allow_pickle=True)
-assert (tr.id.astype(str).values == ids).all() and (v10['ids'].astype(str) == ids).all() and (v4['y'] == y).all()
+A_LABELS = ['claude-fable-5','claude-opus-4-6','claude-opus-4-8','claude-opus-5','claude-sonnet-5','gemini-3.1-pro-preview','gemini-3.6-flash',
+ 'gemini-3.7-flash','gemini-3.8-flash','glm-5.3','glm-5.3-flash','gpt-5.5','gpt-5.6-luna','gpt-5.6-sol','gpt-5.6-terra','gpt-6-astra','kimi-k3','qwen3.8-max']
+labels = [str(x) for x in d['labels']] if 'labels' in d.files else A_LABELS      # 커널 출력 열 순서 = A 순서
+V4_LABELS = [str(x) for x in v4['labels']]                                        # ntl_eval 순서(다름!)
+PERM = [labels.index(l) for l in V4_LABELS]                                       # A 열 → ntl_eval 열
+assert (tr.id.astype(str).values == ids).all() and (v10['ids'].astype(str) == ids).all()
+assert (np.array(labels)[y] == np.array(V4_LABELS)[v4['y']]).all() and (np.array(labels)[y] == tr.model.values).all(), '정답 라벨이 다름'
 assert (tr.prompt_id.astype(str).values == pid).all()
 
 q_ok = [q for q in range(done.shape[1]) if done[:, q].all()]
@@ -90,8 +96,8 @@ if hit:
         sel = S == j
         oof[sel] = lp[k][sel]
     have = ~np.isnan(oof).any(1)
-    np.savez(out / f'q8v5_oof_{hit}.npz', logits=oof, ids=ids, y=y, fold=S, pair_fold_to_adapter=np.array([pair[j] for j in range(5)]),
-             note=f'q8v5 공개 fold 어댑터 출력, 분할 {hit} 짝 fold 행만(정직 OOF). 행 {have.sum()}/{len(y)} (끝난 쿼터만)')
+    np.savez(out / f'q8v5_oof_{hit}.npz', logits=oof[:, PERM], ids=ids, y=v4['y'], labels=np.array(V4_LABELS), fold=S, pair_fold_to_adapter=np.array([pair[j] for j in range(5)]),
+             note=f'열 = ntl_eval LABELS 순서(A 순서에서 바꿈). q8v5 공개 fold 어댑터 출력, 분할 {hit} 짝 fold 행만(정직 OOF). 행 {have.sum()}/{len(y)} (끝난 쿼터만)')
     pd.DataFrame({'id': ids, 'prompt_id': pid, 'fold': S}).to_csv(out / f'fold_{hit}.csv', index=False)
     res['oof_rows'] = int(have.sum())
     res['oof_plain_acc'] = float((oof[have].argmax(1) == y[have]).mean())
