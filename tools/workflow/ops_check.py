@@ -114,7 +114,12 @@ def check_expq(a):
             old = (time.time() - ts(str(s["last_notify_error"])[:19])) / 3600 > 6
         except ValueError:
             old = False
-        if not old:
+        fenced = "consumer_fenced" in str(s["last_notify_error"])
+        if fenced and not old:
+            # 수신자 워커를 이미 놓은 경우(v20-OPS5 전 남은 값): 받을 사람이 없을 뿐 경보 아님
+            say("INFO", "expq", f"마지막 알림 실패는 놓인 수신자(consumer_fenced), 경보 아님: "
+                                f"{str(s['last_notify_error'])[:19]}")
+        elif not old:
             say("WARN", "expq", f"마지막 알림 실패: {str(s['last_notify_error'])[:120]}")
 
 

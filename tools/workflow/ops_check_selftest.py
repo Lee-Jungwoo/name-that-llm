@@ -3,6 +3,7 @@
   count_ntl_sessions, check_s4의 Colab 접음 표지·cancelled 끝 시각(12-09 S7 20회),
   check_lb의 '== 제출' 블록·ALARM lb 한 번(12-09 S7 21회; kaggle을 부르지 않음).
   최신 spec_v<N>.md 고르기(12-10 S7 22회): spec_v20 0.729를 고르고 0.725는 ALARM 없음.
+  check_expq의 consumer_fenced 알림 실패는 WARN 아님, 다른 실패는 WARN(12-10 v20-OPS5).
 
   .venv/bin/python tools/workflow/ops_check_selftest.py
 """
@@ -168,6 +169,32 @@ def lb_cases():
     return out
 
 
+def expq_cases():
+    """임시 ORCH/queue의 state.json으로 check_expq 알림 실패 줄을 봄."""
+    import json
+    out = []
+    now = fmt(dt.datetime.now().timestamp())
+    for name, err, want in [
+            ("fenced는 INFO", f"{now} error: consumer_fenced: worker-start needs the coordinator bound to the Run",
+             "INFO"),
+            ("다른 실패는 WARN", f"{now} error: connection refused", "WARN")]:
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "queue"))
+            open(os.path.join(d, "queue", "daemon.pid"), "w").write(str(os.getpid()))
+            json.dump({"jobs": {}, "last_notify_error": err},
+                      open(os.path.join(d, "queue", "state.json"), "w", encoding="utf-8"))
+            old = ops_check.ORCH
+            ops_check.ORCH = d
+            ops_check.OUT.clear()
+            try:
+                ops_check.check_expq(argparse.Namespace(wait_warn_min=60))
+            finally:
+                ops_check.ORCH = old
+            got = [lv for lv, c, t in ops_check.OUT if c == "expq" and "알림 실패" in t]
+            out.append((name, got == [want], f"{got}"))
+    return out
+
+
 def main():
     bad = 0
     for name, text, want in CASES:
@@ -181,6 +208,9 @@ def main():
     for name, ok, info in lb_cases():
         bad += not ok
         print(f"{'ok ' if ok else 'BAD'} lb {name}" + ("" if ok else f": {info}"))
+    for name, ok, info in expq_cases():
+        bad += not ok
+        print(f"{'ok ' if ok else 'BAD'} expq {name}" + ("" if ok else f": {info}"))
     print("모두 통과" if not bad else f"실패 {bad}개")
     return 1 if bad else 0
 

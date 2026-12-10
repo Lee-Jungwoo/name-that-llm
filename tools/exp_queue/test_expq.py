@@ -557,6 +557,28 @@ class TestNotify(Base):
         self.assertIn("--subject A running", calls[3])
         self.assertEqual(q.state["outbox"], [])
 
+    def test_consumer_fenced_dropped_at_once(self):
+        fake = Path(self.tmp.name) / "fakeorca_fenced"
+        cnt = Path(self.tmp.name) / "orca_calls_fenced"
+        # 첫 호출만 consumer_fenced로 실패, 그 뒤는 성공
+        fake.write_text(f'#!/usr/bin/env bash\necho "$@" >> {cnt}\n'
+                        f'[ $(wc -l < {cnt}) -ge 2 ] && exit 0\n'
+                        'echo "error: consumer_fenced: worker-start needs the coordinator bound to the Run" >&2\n'
+                        'exit 1\n')
+        fake.chmod(0o755)
+        cfg = expq.Config(state_dir=str(self.state), repo_root=str(self.root), orca=str(fake),
+                          meminfo=str(self.meminfo), notify_backoff=0, orca_from="term_test")
+        cfg.notify_file = None
+        q = expq.Queue(cfg, log=lambda m: None)
+        q.notify_raw("ctx_gone", "K2 done", "1")
+        q.notify_raw("ctx_gone", "K2 after", "2")
+        q.flush_outbox()
+        self.assertEqual(q.state["outbox"], [])  # 버림 + 같은 수신자 뒤 알림은 막히지 않고 보냄
+        self.assertFalse(q.state.get("last_notify_error"))
+        self.assertEqual(q.state["dropped"][-1]["reason"], "consumer_fenced")
+        self.assertEqual(q.state["dropped"][-1]["subject"], "K2 done")
+        self.assertEqual(len(cnt.read_text().splitlines()), 2)
+
     def test_long_body_truncated(self):
         self.q.notify_raw("ctx_a", "s", "x" * 100000)
         self.assertLessEqual(len(self.q.state["outbox"][0]["body"]), expq.BODY_MAX + 50)

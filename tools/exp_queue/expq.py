@@ -606,6 +606,14 @@ class Queue:
             if ok:
                 self.log(f"알림 전송: {n['subject']} -> {self.target(n)} {err}")
                 continue
+            if "consumer_fenced" in (err or ""):
+                # 수신자(워커)를 S1이 이미 놓음: 다시 보내도 받을 사람이 없으니 바로 버립니다.
+                # last_notify_error는 건드리지 않고(ops_check 거짓 WARN 방지), 같은 수신자의 뒤 알림도 막지 않습니다.
+                self.log(f"알림 버림(수신자 놓임, consumer_fenced): {n['subject']} -> {self.target(n)}")
+                self.state["dropped"] = (self.state.get("dropped", []) + [
+                    {"ts": fmt_ts(now_ts()), "to": n["to"], "subject": n["subject"], "job_id": n.get("job_id"),
+                     "reason": "consumer_fenced"}])[-50:]
+                continue
             self.state["last_notify_error"] = f"{fmt_ts(now_ts())} {err[:200]}"
             self.log(f"알림 실패({n['attempts']}회): {n['subject']} -> {self.target(n)}: {err}")
             if n["attempts"] >= self.cfg.notify_max_attempts:
