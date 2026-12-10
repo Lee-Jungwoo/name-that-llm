@@ -7300,6 +7300,25 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 - 제출 59595056(`ntl-v19-h5-apack` v1) → **LB 0.725**(12-10 03:0x 확인). Av20c 0.729 대비 Δ = −0.004(띠 ≤ −0.004 닫음). 원인 추정: pack 특징이 공개 train 특징(pack 없이 계산)과 어긋남(v19-H7 sd 2~8%). pack을 쓰는 ApackDc3·ApackD·AS27·AS27w2는 내지 않음. [result.md](analysis_v19/H5_apack/result.md).
 
+## 실험 20-H3. native P0 뒤 깔기 + A 안 다시 학습 후보 넓히기 — 할 일 1 PASS, 새 통과 칸 0 (CPU만, GPU 0, push·제출 없음)
+
+- 데이터셋 `blkbeansoymilk/ntl-v20h2-data` **v1**을 비공개로 올렸습니다. `rows_nq8_p0.parquet` 5,004행(Open Pool 판 20 closest-first)이고, train.csv 글 키 겹침 0·완전 일치 0입니다. H2 P0 커널 `ntl-v20-h2-nq8f0`을 낼 수 있습니다.
+- fold 1 ~ 4 커널을 빌드했습니다(push 안 함).
+  - 한 fold 판: `ntl-v20-h2-nq8f1` ~ `f4`(stop 3.0h, hard 3.3h).
+  - 두 fold 판: `nq8f12`·`nq8f34`(합 hard 6.6h).
+  - 요청서는 `analysis_v20/H3_prep/req/`에 있습니다. 같은 빌더로 만든 f0은 H2 커널과 바이트가 같습니다.
+  - GPU 시간은 두 판 모두 6.8 ~ 10.0h(추정)입니다. 두 fold 판은 세션이 2개로 줄어 기본으로 권합니다.
+- AN8 `ntl-v20-h3-an8`: Av20c에서 셀 8 `NATIVE` 경로 문자열 한 곳(−19바이트)과 입력 한 줄(`blkbeansoymilk/ntl-native-q8-v20h2`)만 바꿨습니다. 입력은 47개입니다.
+- `check_swap.py`: 공개 native 폴더를 넣으면 PASS(키 524 = config에서 셈한 꼴, calibration assert OK)입니다. 망친 사본 4개는 모두 FAIL입니다. 조립·올리기는 `build_an8_ds.py`(5 fold 모두 공개와 바이트가 다를 때만 올림)로 합니다.
+- 주의: `infer.py`는 native 예외를 `NATIVE SKIPPED`로 삼킵니다. AN8 채점 로그에서 `native q8 at share 0.4`를 확인해야 합니다.
+- 정직 비교 위험: 추가 행과 train 글의 TF-IDF 최근접 cos는 최대 0.323입니다. fold k 검증 행 근접 중 cos ≥ 0.3은 0 ~ 6행이라 위험이 작다고 봅니다(추정).
+- R51 후보: A 셀 8이 읽는 12칸 중 **native만 통과**합니다. q8v5·ll8v5·q14v5는 공개 OOF가 없고 fold도 모릅니다. OQ4·N14B·q25_14·deb·GSQ는 전체 학습 하나뿐이고 공개 OOF가 없습니다. OQ1·prefit은 몫 0, PB-115는 커널 안에서 다시 맞춥니다. → **A 안 다시 학습 길은 native 하나**입니다.
+- 12-11 0.86h에 낼 H3 탐침은 없습니다. 규칙 밖 후보로 v5 fold 확인 탐침(0.45 ~ 0.64h, 추정)을 적어 두었지만 권고는 "내지 않음"입니다.
+- LB 띠(AN8): − 0.729 ≥ +0.005 채택 후보, ≤ −0.004 닫음.
+
+파일: 설계 [design.md](analysis_v20/H3_prep/design.md)(da4d8fc), 할 일 1 빌드(7fc3f65), 조사 [survey.md](analysis_v20/H3_prep/survey.md), 결과 [result.md](analysis_v20/H3_prep/result.md).
+- 삭제함: 대조용으로 받은 공개 fold 가중치 5개 857 MB(`out/v20/H3/pub/…/fold*/trainables.safetensors`)를 지웠습니다.
+
 ## 실험 20-H2. A 칸을 같은 구조·같은 출력 꼴로 다시 학습할 수 있나 — native Q8 통과(warm-start), q14v5 닫음 (CPU만, GPU 0, push·제출 없음)
 
 - native Q8(몫 0.40): 원 노트북 `concyclics/0-679` 안 싼 소스에서 학습 코드 4개가 공개 해시와 일치합니다(모델·2단계 레시피·lr·calibration 선택). 빠진 multi-depth worker는 다시 짰습니다. 공개 OOF가 있고 fold가 **공식 fold와 행 단위로 같습니다**(5×5 대각). 공개 OOF plain BA는 0.6516(fold 0 0.6259)입니다. A에서 바꾸려면 셀 8 문자열 한 곳 + 입력 1개(47 ≤ 50)면 됩니다.

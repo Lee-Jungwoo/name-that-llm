@@ -99,7 +99,10 @@ def check(ref, cand, finite=True, out=print):
     miss_req = [f for f in required if f not in cf]
     need(not miss_req, f'required files missing: {miss_req}')
     miss_opt = sorted(set(rf) - set(cf) - set(required))
-    extra = sorted(set(cf) - set(rf))
+    ref_weights = all((ref / f'fold{k}' / 'trainables.safetensors').is_file() for k in range(5))
+    extra = sorted(set(cf) - set(rf) - (set() if ref_weights else {f'fold{k}/trainables.safetensors' for k in range(5)}))
+    if not ref_weights:
+        out('ref has no fold weights: shapes from base/config.json, byte identity from ref manifest file_hashes')
     if miss_opt:
         warns.append(f'not-read files missing vs ref ({len(miss_opt)}): {miss_opt[:6]}')
     if extra:
@@ -127,8 +130,11 @@ def check(ref, cand, finite=True, out=print):
     # 4. fold 가중치 머리
     for k in range(5):
         p_r, p_c = ref / f'fold{k}' / 'trainables.safetensors', cand / f'fold{k}' / 'trainables.safetensors'
-        nr, hr = st_header(p_r)
         nc, hc = st_header(p_c)
+        if ref_weights:
+            nr, hr = st_header(p_r)
+        else:   # 공개 가중치를 지운 뒤: config에서 셈한 꼴이 공개 머리와 같음을 12-10 확인(logs/check_swap_public.log)
+            hr = {x: dict(shape=v, dtype='F32') for x, v in exp.items()}
         keys_ok = need(set(hc) == set(hr), f'fold{k} key set differs from ref: -{sorted(set(hr) - set(hc))[:2]} +{sorted(set(hc) - set(hr))[:2]}')
         need(set(hc) == set(exp), f'fold{k} key set differs from config-derived expected ({len(hc)} vs {len(exp)})')
         bad_shape = [x for x in hc if x in hr and (hc[x]['shape'] != hr[x]['shape'] or hc[x]['dtype'] != hr[x]['dtype'])]
@@ -137,7 +143,13 @@ def check(ref, cand, finite=True, out=print):
         need(not bad_exp, f'fold{k} shape/dtype differs from expected (fp32): {bad_exp[:3]}')
         nonfin = st_finite(p_c, nc, hc) if finite else []
         need(not nonfin, f'fold{k} non-finite tensors: {nonfin[:3]}')
-        eqb = p_r.stat().st_size == p_c.stat().st_size and sha(p_r) == sha(p_c)
+        if ref_weights:
+            eqb = p_r.stat().st_size == p_c.stat().st_size and sha(p_r) == sha(p_c)
+        else:
+            fh = mr.get('file_hashes', {}).get(f'fold{k}/trainables.safetensors')
+            fh = fh if isinstance(fh, str) else (fh or {}).get('sha256')
+            need(bool(fh), f'ref manifest has no file_hashes for fold{k}')
+            eqb = sha(p_c) == fh
         (same if eqb else warns).append(f'fold{k} trainables bytes ' + ('same as ref (not swapped)' if eqb else 'differ (= swapped weights)'))
         out(f'fold{k}: keys {len(hc)} (ref {len(hr)}, expected {len(exp)}) keyset {"same" if keys_ok else "DIFF"}, shape/dtype diffs {len(bad_shape)}, '
             f'vs expected {len(bad_exp)}, non-finite {len(nonfin) if finite else "skipped"}, size {p_c.stat().st_size}, bytes {"same" if eqb else "differ"}')

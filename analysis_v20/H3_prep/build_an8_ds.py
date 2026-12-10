@@ -2,7 +2,7 @@
 
     .venv/bin/python analysis_v20/H3_prep/build_an8_ds.py --folds out/v20/H2/nq8f0_out/nq8 out/v20/H2/nq8f12_out/nq8 out/v20/H2/nq8f34_out/nq8
     (한 fold 한 커널이면 nq8f1_out/nq8 … nq8f4_out/nq8를 넘김. 순서 상관없음: 각 폴더의 fold{k}/trainables.safetensors를 찾음)
-    --simulate: 공개 fold 가중치를 '우리 출력' 자리에 하드 링크로 넣어 조립·점검 경로만 시험(올리지 않음).
+    --simulate: (공개 fold 가중치가 있을 때만; 12-10 판정 뒤 지움 → out/v20/H3/dl_native.sh로 다시 받음) 공개 fold 가중치를 '우리 출력' 자리에 하드 링크로 넣어 조립·점검 경로만 시험(올리지 않음).
     --upload: check_swap PASS이고 다섯 fold 모두 공개와 바이트가 다를 때만 `blkbeansoymilk/ntl-native-q8-v20h2` 비공개로 올림.
 
 조립: manifest.json·base/·calibration/·그 밖 공개 파일 = 공개 폴더 하드 링크(바이트 그대로; manifest의 file_hashes는 공개 가중치 값으로 남지만
