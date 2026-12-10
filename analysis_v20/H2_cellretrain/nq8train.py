@@ -194,9 +194,8 @@ def first_window(tok, texts):
 
 # ----------------------------------------------------------------------------------------------- training
 def class_weights(labels, k=18, cap=CLASS_CAP):
-    counts = np.bincount(labels, minlength=k)
-    assert (counts > 0).all(), 'every class needed'
-    w = np.minimum(len(labels) / (k * counts), cap)
+    counts = np.bincount(labels, minlength=k)   # a class missing from a short run (probe) gets weight cap; never indexed
+    w = np.minimum(len(labels) / (k * np.maximum(counts, 1)), cap)
     return (w / w[labels].mean()).astype(np.float32)
 
 
