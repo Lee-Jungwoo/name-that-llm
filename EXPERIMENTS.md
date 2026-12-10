@@ -7303,9 +7303,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 ## 실험 20-H5. B안 A′-full 지어 둠 — train V1 특징 `--pack` 커널 2개·머리 다시 맞춤·test pack 커밋 커널 빌드 PASS, 기준 재현 PASS (CPU만, GPU push 0, 제출 0)
 
 - 왜: native P0(12-12) FAIL이면 그 칸에 낼 B안(R50 고침). A′ −0.004는 test만 pack이라 train에서 맞춘 머리와 어긋난 판(추정) → train 2,699행도 test와 같은 호출로 다시 세고 PB-115·54특징 머리를 다시 맞춤. 기대 +0.000 ~ +0.004, 성공 약 35%(추정).
-- (가) `ntl-v20-h5-trpack-g`(GLM-5.3, 가드 2.0h)·`-f`(Flash, 1.5h) 빌드 PASS 21/21, 요청서 `req/trpack_{g,f}.json`. (다) `ntl-v20-h5-apfull`(A′ + `blkbeansoymilk/ntl-v20h5-pbpack`, 입력 47) 빌드 PASS 21/21, `req/commit_Apfull.json`(데이터셋 올린 뒤에만 push).
+- (가) `ntl-v20-h5-trpack-g`(GLM-5.3, 가드 2.4h)·`-f`(Flash, 1.8h; S1 결정 합 4.2h로 다시 빌드) 빌드 PASS 21/21, 요청서 `req/trpack_{g,f}.json`. (다) `ntl-v20-h5-apfull`(A′ + `blkbeansoymilk/ntl-v20h5-pbpack`, 입력 47) 빌드 PASS 21/21, `req/commit_Apfull.json`(데이터셋 올린 뒤에만 push).
 - (나) 기준: 점검 0 셀 29와 최대 |Δp| 5.6e-17, **기준 재현 GroupKFold GLM 이진 BA 0.7690(공개 0.7694, ±0.005 PASS)**, 3-way 0.6971(공개 0.6974), 공식 fold V1 대리 BA 0.6950(v11 SK 0.6446 위, 덮개 0.25). payload 54특징 머리는 공개 특징표로 다시 맞춘 값과 coef 최대 차 0.34(보고만).
-- 문턱(4b95cba): 후보 V1 대리 BA Δ > 0 · 95% 구간 아래 > 0 · R54 가드 통과일 때만 제출 후보. 위험: (가) 쿼터 추정 2.9~3.9h, 가드 합 3.5h는 느린 노드면 모자람(가드 2.4·1.8h는 S1 결정).
+- 문턱(4b95cba): 후보 V1 대리 BA Δ > 0 · 95% 구간 아래 > 0 · R54 가드 통과일 때만 제출 후보. (가) 쿼터 추정 2.9~3.9h → S1 결정으로 가드 합 4.2h(2.4 + 1.8)로 다시 빌드(21/21).
 
 파일: 설계 [design.md](analysis_v20/H5_apfull/design.md)(4b95cba), 결과 [result.md](analysis_v20/H5_apfull/result.md), 코드 `analysis_v20/H5_apfull/`.
 - 삭제함: smoke 산출물(scratchpad) 17,163,232 바이트.

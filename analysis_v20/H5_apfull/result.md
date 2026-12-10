@@ -5,12 +5,12 @@
 
 ## (가) train `--pack` 커널 두 개 — 빌드 PASS, push 안 함
 - `make_trpack.py` → `logs/make_trpack.log` **== MAKE TRPACK PASS (21/21) ==**.
-  - `kernel_trpack_g/` = `blkbeansoymilk/ntl-v20-h5-trpack-g`(GLM-5.3, 입력 4: segs-a·segs-b·`estopadilla/ntl-glm-prefix-ab`·대회), ipynb sha256 앞 12자리 `ed902e5078b5`, 가드 2.0h, 요청서 `req/trpack_g.json`(job `v20_h5_trpack_g`, timeout 2.5h).
-  - `kernel_trpack_f/` = `blkbeansoymilk/ntl-v20-h5-trpack-f`(Flash, 입력 3), `bf0ba710caa4`, 가드 1.5h, `req/trpack_f.json`(job `v20_h5_trpack_f`, timeout 2.0h).
+  - `kernel_trpack_g/` = `blkbeansoymilk/ntl-v20-h5-trpack-g`(GLM-5.3, 입력 4: segs-a·segs-b·`estopadilla/ntl-glm-prefix-ab`·대회), ipynb sha256 앞 12자리 `5dea5ce3c7e8`, 가드 **2.4h**, 요청서 `req/trpack_g.json`(job `v20_h5_trpack_g`, timeout 2.9h).
+  - `kernel_trpack_f/` = `blkbeansoymilk/ntl-v20-h5-trpack-f`(Flash, 입력 3), `5143a946d69d`, 가드 **1.8h**, `req/trpack_f.json`(job `v20_h5_trpack_f`, timeout 2.3h).
   - 점검: payload base64가 A′ 셀 30 문자열 그대로(sha `8e955eb2ef80`), ntl-segrun pin `a9e071e1529b` = A′, 호출 인자 = A′ V1 단계(seq-batch 8, state auto, 160토큰, ll_model prefix·user_template, `--pack`; ubatch-div·shrink·prefetch 없음),
     비공개·GPU·인터넷 없음·docker_image 없음·machine_shape = A′, 입력 모두 A′도 붙이는 것, 두 노트북 차이는 `TAG`·`GUARD_H` 두 줄뿐, expq.validate 오류 없음.
   - 커널 끝 점검(돌 때): 2,699행·train 순서·공개 csv 열·유한·npz id 순서·pack True·state f32·seq-batch 줄임 없음 → `== H5 TRPACK <tag> DONE ==`.
-  - R45용 새 슬러그: `make_trpack.py --suffix 2`(같은 바이트, `-g2`/`-f2`). 가드 올리기: `--guard-glm 2.4 --guard-flash 1.8`(S1 결정; 아래 위험).
+  - **S1 결정(12-10, 결정 요청 해소)**: P0 FAIL이면 native 쪽 약 10h가 풀리므로 다시 내는 낭비보다 한 번에 끝내는 쪽 → `make_trpack.py --guard-glm 2.4 --guard-flash 1.8`(합 4.2h)로 다시 빌드, `logs/make_trpack.log` **== MAKE TRPACK PASS (21/21) ==**(design 3절의 가드 합 3.5h를 이 값으로 바꿈). R45용 새 슬러그: `make_trpack.py --guard-glm 2.4 --guard-flash 1.8 --suffix 2`(같은 바이트, `-g2`/`-f2`).
 - `build_pbpack.py`(두 출력 → 데이터셋 폴더, `--upload`로 비공개 `blkbeansoymilk/ntl-v20h5-pbpack` 만듦): 가짜 점수로 smoke **PASS (8/8)**(ll_model.json 포함).
   paired 61개는 A 셀 30의 `v1_token_features.py` 바이트 사본(sha16 `6c82f4e6cf4b8b1e`)으로 계산, 공개 열 순서·index `id`·float64. spec.json은 공개 바이트 그대로.
 
@@ -35,11 +35,11 @@
   - 요청서 `req/commit_Apfull.json`(requester S1, job `v20_h5_apfull_commit`, FAST_COMMIT, timeout 1h). **데이터셋이 올라간 뒤에만 push 가능.**
 
 ## 시간·위험 (결과 전 추정)
-- (가) 쿼터: 빠른 노드 약 2.9h, H7 노드 약 3.9h(design 3절 표). 가드 합 3.5h(GLM 2.0 + Flash 1.5)는 H7 노드면 둘 다 모자람 → run_pipeline이 조각마다 내다보고 일찍 exit 3(낭비 각 약 0.2~0.3h 추정) → 새 슬러그로 다시. 한 번에 끝내려면 가드 2.4h·1.8h(합 4.2h, 카드 3.5h 넘음 — S1 결정).
+- (가) 쿼터: 빠른 노드 약 2.9h, H7 노드 약 3.9h(design 3절 표). 가드 GLM 2.4h + Flash 1.8h = **4.2h**(S1 결정)는 H7 노드 추정(2.26h·1.64h)도 덮음. 그보다 느리면 run_pipeline이 조각마다 내다보고 일찍 exit 3 → 같은 바이트 새 슬러그로 다시.
 - 두 커널은 GPU 칸 2개에 나란히 → 벽시계 약 2.3h(추정). (다) 커밋 약 0.1h.
 
 ## 12-12 native P0 FAIL(또는 묶음) 때 낼 순서
-1. `expq submit --file analysis_v20/H5_apfull/req/trpack_g.json`, `…/trpack_f.json`(나란히). QUEUED 10분이면 `make_trpack.py --suffix 2` → `trpack_g2/f2`.
+1. `expq submit --file analysis_v20/H5_apfull/req/trpack_g.json`, `…/trpack_f.json`(나란히, 가드 2.4h·1.8h, 쿼터 상한 합 4.2h, 벽시계 약 2.3h 추정). QUEUED 10분이면 `make_trpack.py --guard-glm 2.4 --guard-flash 1.8 --suffix 2` → `trpack_g2/f2`.
 2. 둘 다 DONE → `refit_heads.py export --feat-dir out/v20/H5/pbpack_ds --ll-model-out out/v20/H5/pbpack_ds/ll_model.json`은 특징이 폴더에 있어야 하므로 먼저
    `build_pbpack.py --glm out/v20/H5/kernel_out_trpack_g/h5 --flash out/v20/H5/kernel_out_trpack_f/h5 --out out/v20/H5/pbpack_ds` → export → `build_pbpack.py … --ll-model out/v20/H5/pbpack_ds/ll_model.json`(점검 다시).
 3. `refit_heads.py cand --feat-dir out/v20/H5/pbpack_ds --base-npz out/v20/H5/refit/base_oof.npz --base-feat-dir out/v20/H5/pb115_public --out out/v20/H5/refit/cand_oof.npz`(expq CPU 약 7분) → "판정 입력" 줄.
