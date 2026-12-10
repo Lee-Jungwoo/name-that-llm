@@ -7300,6 +7300,15 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 - 제출 59595056(`ntl-v19-h5-apack` v1) → **LB 0.725**(12-10 03:0x 확인). Av20c 0.729 대비 Δ = −0.004(띠 ≤ −0.004 닫음). 원인 추정: pack 특징이 공개 train 특징(pack 없이 계산)과 어긋남(v19-H7 sd 2~8%). pack을 쓰는 ApackDc3·ApackD·AS27·AS27w2는 내지 않음. [result.md](analysis_v19/H5_apack/result.md).
 
+## 실험 20-H10. #4 q8v5 warm-start(B0 fold) — K0 PASS, P0 커널·요청서 지어 둠(stop 1.13h, 내지 않음) (Kaggle T4×2 약 0.10h, 제출 0)
+
+- 왜: v20-H7 PASS(q8v5_fk가 B0 fold k를 뺌) → f0에서 이어 학습하면 B0 fold 0이 정직한 채점 행. budget_5w #4 P0(12-12 주)의 커널이 없었으므로, 사라질 쿼터 0.46h로 코드 일치 K0를 냄(R46 고침 2).
+- K0 `ntl-v20-h10-q8wsk0`: (a) 업데이트 전 B0 fold 0 128행 vs 공개 정직 OOF 중심 cos 최소 **0.999993**(argmax 128/128), (b) 4업데이트 건너뜀 0, (c) LoRA·머리 변화 > 0, 저장 → 다시 읽기 키·shape·dtype·값 일치, A식(합침 fp16) cos 최소 0.999997, (d) 학습 0.345 s/행·추론 0.109 s/행 → **K0 PASS**.
+- P0(`ntl-v20-h10-q8wsp0`, 추가 행 5,004 + B0 fold 1~4 2,159행 각 1 epoch, 채점 B0 fold 0 540행): stop을 K0 실측으로 1.9 → **1.13h**로 고침(결과 뒤 고침, K0류). 예상 약 0.9h(추정). 판정(결과 전 고정): Δ ≥ +0.010 대 공개 OOF 0.6241, 구간 아래 > 0. FAIL이면 ll8v5(#5)도 멈춤.
+
+파일: 설계 [design.md](analysis_v20/H10_q8v5ws/design.md)(29c8335), 결과 [result.md](analysis_v20/H10_q8v5ws/result.md), 코드·커널 `analysis_v20/H10_q8v5ws/`(빌드 5d7496e), P0 요청서 `analysis_v20/H10_q8v5ws/req/q8ws_p0.json`.
+- 삭제함: 공개 q8v5_f0 사본 116 MB, smoke scratchpad 121 MB, 탐침 어댑터 사본(커널 안).
+
 ## 실험 20-H7. v5 어댑터 fold 확인 탐침(q8v5_f0..f4 × train 2,699행) — fold 다름 PASS(B0), 공식 fold 아님 (Kaggle T4×2 약 0.29h, 제출 0)
 
 - design 4df8c40(결과 전 판정 고정), 빌드 4025d04, R45 새 슬러그 b4a7772(v1 QUEUED 10분 → 지움, GPU 0).

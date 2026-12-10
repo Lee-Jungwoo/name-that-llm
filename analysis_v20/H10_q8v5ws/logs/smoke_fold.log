@@ -1,0 +1,34 @@
+[      0s] mode fold cfg {"adapter_lr": 0.001, "head_lr": 0.01, "micro": 3, "accum": 6, "init_scale": 256.0, "extra_epochs": 1, "official_epochs": 1, "checks_extra": 2, "checks_official": 3, "seed": 20261211, "eval_bs": 4, "stop_h": 0.5, "hard_h": 0.6, "skip_stop": 0.02, "probe_updates": 4, "probe_rows": 128, "astyle_rows": 32, "head_drop": 0.1, "reserve_s": 420}
+[      3s] base staged /tmp/claude-1001/s/365858441472/scratchpad/h10smoke/staged: 2/3 shards, 0.03 GB, 0 s
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 5136.62it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/365858441472/scratchpad/h10smoke/staged
+Key                                                                   | Status     |  | 
+----------------------------------------------------------------------+------------+--+-
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[      8s] net ready on cpu: 168 LoRA modules (r 16, scale 2.0), heads 20 tensors, load 5 s
+[     13s] CURVE start (public q8v5_f0) B0 fold 0 BA 0.0000 (10 rows, 0.532 s/row)
+[     13s] extra phase: 45 rows, 45 prompt groups, 45 micro batches
+[     41s] extra update 1/8 loss 3.9802 gnorm 45.227 skipped 0 4.605 s/row
+[     68s] extra update 2/8 loss 2.4061 gnorm 39.297 skipped 0 4.535 s/row
+[    118s] extra CURVE update 4/8 rows 24 fold BA 0.0000
+[    211s] extra CURVE update 8/8 rows 45 fold BA 0.0000
+[    211s] official phase: 35 rows (B0 fold != 0), 33 micro batches
+[    230s] official update 1/6 loss 6.3359 gnorm 46.645 skipped 0 3.211 s/row
+[    258s] official update 2/6 loss 6.3211 gnorm 35.850 skipped 0 3.933 s/row
+[    261s] official CURVE update 2/6 rows 12 fold BA 0.0000
+[    302s] official CURVE update 4/6 rows 25 fold BA 0.0000
+[    346s] official CURVE update 6/6 rows 35 fold BA 0.0000
+== Q8WS P0 DONE fold 0: BA 0.0000 (A-style) / 0.0000 (train form), start 0.0000, complete True, 0.10 h ==
