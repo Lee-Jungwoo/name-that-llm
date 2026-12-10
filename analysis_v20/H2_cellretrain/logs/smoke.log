@@ -1,0 +1,5 @@
+[      0s] mode smoke cfg {'adapter_lr': 5e-05, 'head_lr': 0.0005, 'micro': 3, 'accum': 6, 'init_scale': 256.0, 'extra_epochs': 1, 'official_epochs': 1, 'checks': 5, 'seed': 20261210, 'eval_batch': 4, 'stop_h': 0.0, 'skip_stop': 0.02}
+[      8s] smoke update 1/6 loss 6.4168 gnorm 29.509 skipped 0 0.288 s/row
+[     15s] smoke CURVE update 3/6 rows 18 fold BA 0.3889
+[     22s] smoke CURVE update 6/6 rows 36 fold BA 0.4722
+[     26s] == SMOKE OK: 6 updates, curve [0.389, 0.472], lora_B moved 18.0399, 524 tensors, 0.461 s/row (CPU tiny)

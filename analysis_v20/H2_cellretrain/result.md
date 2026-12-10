@@ -1,0 +1,24 @@
+# v20-H2 결과: A 칸 다시 학습 조사 (CPU만, GPU 0, push·제출 없음)
+
+design 80c9a38(문턱 먼저) → survey 8a0becf → 이 파일·다음 카드 초안·빌드. 자세한 근거는 `survey.md`, 다음 카드는 `next_gpu_card.md`.
+
+## 판정 제안
+- **native Q8: 통과**(warm-start 판). (a) 통과(공개 소스 65개 중 학습 코드 4개 해시 일치, multi-depth worker만 빠짐 → 다시 짬), (e) 통과(셀 8 문자열 한 곳 + 입력 1개, 47 ≤ 50).
+- **q14v5: 닫음**(이번 주 길). (a)·(e)는 통과지만 공개 OOF 없음·fold 모름(sklearn GroupKFold ≠ 공식 fold) → 정직 비교 전에 GPU 탐침 약 1h 필요, 레시피 stage 1은 T4 67 ~ 99h(사용자 결정 재료: 유료 컴퓨트 또는 TPU v5e-8 약 5 ~ 7h), 같은 계열 반대 근거(토론 753177: 같은 풀로 다시 학습한 칸 교체 LB 0.651 → 0.647).
+- 카드는 열린 채 다음 GPU 카드(native K0 → P0 → 5 fold)로. 둘 다 닫힌 경우가 아니므로 K2 B안 (나)는 native P0 FAIL 때.
+
+## 핵심 숫자 (로그 그대로)
+- `logs/nq8_oof_check.log`: native fold × 우리 fold 교차표 5×5 대각(540/540/540/539/540), 프롬프트 겹침 0, `identical partition: True`. 공개 OOF **plain BA 0.6516**(fold 0.6259 / 0.6741 / 0.6407 / 0.6434 / 0.6741), centered(원값) 0.6439. calibration plain_scale 1.0522 ~ 1.1066, centered 가중 0.5 / 0.35 / 0.35 / 0.35 / 0.5, inner 0.6657 ~ 0.6764.
+- `logs/pool_overlap.log`: 판 20 245,586행 중 nlm_pool_v5에 있음 97,315, nlm_pool_v2에 있음 29,791, train 0. v5에 없는 행 **148,271**, v2·v5 둘 다 없는 행 **147,959**(native 하한). `logs/pool_breakdown.log`: ystsuji 0행, cos ≥ 0.3 14행, kb_proxy 65,682행.
+- `logs/rows_nq8.log`: 후보(v2·v5·train 없음, kb_proxy 아님) 82,435행, 라벨 최소 809 → closest-first 라벨당 278 = **5,004행**, 묶음 1,756개(2행 넘는 묶음 846개 / 4,094행), max_sim 중앙 0.289, 최소 0.131. 출처 상위 drjcfmd 2,028.
+- `logs/smoke.log`: `== SMOKE OK: 6 updates, curve [0.389, 0.472], lora_B moved 18.0399, 524 tensors`.
+- 시간(추정): native warm-start K0 ≤ 0.2h, P0 1.7 ~ 2.5h, 5 fold 합 8.7 ~ 12.3h. 레시피 그대로(warmup W 20k) 15.6 ~ 23.0h. q14v5 레시피 67 ~ 99h, warm-start 11.8 ~ 17.2h.
+- 다시 매긴 기대(R50, 추정): native LB +0.002 ~ +0.008, P0 통과 약 30%, 카드 기대 약 +0.001.
+
+## 판정 입력
+판정 입력: native Q8 (a) 통과·(e) 통과·공개 OOF 0.6516(fold = 공식)·P0 1.7 ~ 2.5h(6h 안) / q14v5 (a) 통과·(e) 통과·OOF 없음·fold 모름·레시피 67 ~ 99h → native 통과, q14v5 닫음 제안.
+
+## 빌드한 것 (push·데이터셋 올리기 없음)
+- `nq8train.py`(probe / fold / smoke), `native_q8.py`(= A 셀 14 바이트 그대로), `rows_nq8.py`, `make_nq8_kernels.py` → `kernel_nq8probe/`(`ntl-v20-h2-nq8probe`, 입력 3), `kernel_nq8f0/`(`ntl-v20-h2-nq8f0`, 입력 4, `blkbeansoymilk/ntl-v20h2-data` 아직 없음).
+
+삭제함: `out/v20/H2/dl/q14v5/`(heads.pt·adapter_config 2개, 6.0 MB — q14v5 닫음), smoke 산출물(스크래치, 0 MB). 남김: `out/v20/H2/dl/nq8/`(작은 파일 18개, 약 20 MB, 다음 카드 비교용), `out/v20/H2/nq8_oof_plain.npz`, `out/v20/H2/rows_nq8_p0.parquet`, `out/v20/H2/pull/`(원 노트북·꺼낸 소스). 큰 가중치는 받지 않음.

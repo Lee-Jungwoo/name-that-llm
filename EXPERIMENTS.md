@@ -7300,6 +7300,16 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 - 제출 59595056(`ntl-v19-h5-apack` v1) → **LB 0.725**(12-10 03:0x 확인). Av20c 0.729 대비 Δ = −0.004(띠 ≤ −0.004 닫음). 원인 추정: pack 특징이 공개 train 특징(pack 없이 계산)과 어긋남(v19-H7 sd 2~8%). pack을 쓰는 ApackDc3·ApackD·AS27·AS27w2는 내지 않음. [result.md](analysis_v19/H5_apack/result.md).
 
+## 실험 20-H2. A 칸을 같은 구조·같은 출력 꼴로 다시 학습할 수 있나 — native Q8 통과(warm-start), q14v5 닫음 (CPU만, GPU 0, push·제출 없음)
+
+- native Q8(몫 0.40): 원 노트북 `concyclics/0-679` 안 싼 소스에서 학습 코드 4개가 공개 해시와 일치합니다(모델·2단계 레시피·lr·calibration 선택). 빠진 multi-depth worker는 다시 짰습니다. 공개 OOF가 있고 fold가 **공식 fold와 행 단위로 같습니다**(5×5 대각). 공개 OOF plain BA는 0.6516(fold 0 0.6259)입니다. A에서 바꾸려면 셀 8 문자열 한 곳 + 입력 1개(47 ≤ 50)면 됩니다.
+- q14v5(가중 3.0/10.5): 레시피 글은 있지만 `train_l24.py`는 공개되지 않았습니다(같은 구조의 8B 학습 코드는 lucasboesen에 있음). OOF가 없고 fold도 모릅니다(GroupKFold ≠ 공식 fold). 레시피 stage 1은 T4로 67 ~ 99h(추정)라 사용자 결정 재료로 두고 이번 주 길에서 닫습니다. 같은 계열 반대 근거: 토론 753177(같은 풀로 다시 학습한 칸 교체 시 LB 0.651 → 0.647).
+- 판 20 중 공개 칸 학습 풀에 없는 행: 147,959 ~ 148,271행. P0용 closest-first 5,004행(kb_proxy 뺌)을 골랐습니다.
+- 다음 GPU 카드(빌드만): `ntl-v20-h2-nq8probe`(≤ 0.2h) → `ntl-v20-h2-nq8f0`(공개 fold 0에서 이어 5,004 + 2,159행, 1.7 ~ 2.5h, 문턱 fold 0 BA Δ ≥ +0.010 vs 0.6259) → fold 1 ~ 4. 합 8.7 ~ 12.3h(추정). A 추론 시간 차는 0(칸 바꾸기)입니다.
+
+파일: 설계 [design.md](analysis_v20/H2_cellretrain/design.md)(80c9a38), 조사 [survey.md](analysis_v20/H2_cellretrain/survey.md)(8a0becf), 결과 [result.md](analysis_v20/H2_cellretrain/result.md), 다음 카드 [next_gpu_card.md](analysis_v20/H2_cellretrain/next_gpu_card.md), 커널 `analysis_v20/H2_cellretrain/kernel_nq8*/`.
+- 삭제함: `out/v20/H2/dl/q14v5/` 6.0 MB(q14v5 닫음). 큰 가중치는 받지 않았습니다.
+
 ## 실험 20-H1. K2 어댑터를 A에 넣는 판(AK2) + K2b(새 풀 N 20k) 미리 빌드 — 구조 다름 → AK2 없음, K2b 빌드 PASS (CPU만, GPU 0, push·제출 없음)
 
 - 구조 확인: A의 27B 칸(GSQ-27B)은 GSQ 3비트 몸통, 끝 8층 LoRA, 8깊이 평균 풀링 머리(40,960 → 18) 두 개입니다. K2(Run 6A-closest → v20t)는 NF4 몸통, 64층 LoRA, 마지막 토큰 머리입니다. 같은 것은 라벨 순서뿐이라 **칸 바꾸기 판 `kernel_AK2`는 만들지 않았습니다.** 블렌드 판도 없습니다(R47).
