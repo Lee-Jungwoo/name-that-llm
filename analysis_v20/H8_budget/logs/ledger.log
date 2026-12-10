@@ -1,0 +1,35 @@
+== A native PASS x H7 PASS
+  12-12: 22.09 ~ 26.59 h | native5, K2s2, gsqf0, K2fin, Apfull, q8v5P0 | B안: Apfull 그대로(이미 칸 안) | OK
+  12-19: 15.80 ~ 22.59 h | q8v5rest, native2P0, native2rest, ll8v5base, ll8v5P0, combo | B안: q8v5 P0 FAIL -> ll8v5도 멈춤, deb 앞당김 | OK
+  12-26: 10.75 ~ 15.85 h | ll8v5rest, deb, combo | B안: ATB(R47 예외) | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  01-02:  0.00 ~  0.00 h | (없음) | B안: - | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  01-09:  3.00 ~  3.00 h | final | B안: - | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  기대 LB 합(추정, 단순 합): +0.0089 -> 0.7379
+== B native PASS x H7 FAIL
+  12-12: 22.69 ~ 27.49 h | native5, K2s2, gsqf0, K2fin, Apfull, native2P0 | B안: native2 P0 대신 deb | OK
+  12-19: 12.30 ~ 18.10 h | native2rest, deb, combo | B안: native2 P0 FAIL -> ATB(R47 예외) | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  12-26:  0.00 ~  0.00 h | (없음) | B안: - | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  01-02:  0.00 ~  0.00 h | (없음) | B안: - | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  01-09:  3.00 ~  3.00 h | final | B안: - | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  기대 LB 합(추정, 단순 합): +0.0070 -> 0.7360
+== C native FAIL x H7 PASS
+  12-12: 18.39 ~ 21.18 h | nativeP0, K2s2, gsqf0, K2fin, Apfull, nativebP0, q8v5P0, ll8v5base, ll8v5P0 | B안: native-b P0 FAIL -> deb 앞당김 | OK
+  12-19: 17.95 ~ 25.75 h | q8v5rest, ll8v5rest, nativebrest, combo | B안: q8v5 P0 FAIL -> deb·ATB | OK
+  12-26:  5.20 ~  7.80 h | deb, combo | B안: ATB(R47 예외) | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  01-02:  0.00 ~  0.00 h | (없음) | B안: - | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  01-09:  3.00 ~  3.00 h | final | B안: - | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  기대 LB 합(추정, 단순 합): +0.0024 -> 0.7313
+== D native FAIL x H7 FAIL
+  12-12: 20.49 ~ 24.69 h | nativeP0, K2s2, gsqf0, K2fin, Apfull, nativebP0, deb | B안: native-b P0 FAIL -> ATB(R47 예외) | OK
+  12-19:  7.40 ~ 10.60 h | nativebrest, combo | B안: ATB(R47 예외) | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  12-26:  0.00 ~  0.00 h | (없음) | B안: - | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  01-02:  0.00 ~  0.00 h | (없음) | B안: - | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  01-09:  3.00 ~  3.00 h | final | B안: - | SHORT(<20h) -> 그 주 첫 CPU 일 = 카드 조사
+  기대 LB 합(추정, 단순 합): +0.0018 -> 0.7308
+== K2 PASS 덧붙임 (K2b 16.1h를 12-19 주에)
+  A native PASS x H7 PASS: 12-19 위 끝 38.69 h (30h 넘음 -> R53 뒤쪽을 12-26으로)
+  B native PASS x H7 FAIL: 12-19 위 끝 34.20 h (30h 넘음 -> R53 뒤쪽을 12-26으로)
+  C native FAIL x H7 PASS: 12-19 위 끝 41.85 h (30h 넘음 -> R53 뒤쪽을 12-26으로)
+  D native FAIL x H7 FAIL: 12-19 위 끝 26.70 h (듦)
+== 확률 가중(native P0 PASS 0.3, H7 PASS 0.5, 추정)
+  가중 기대 LB 합 +0.0038 -> 0.7328 (추정)
