@@ -7300,6 +7300,22 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 - 제출 59595056(`ntl-v19-h5-apack` v1) → **LB 0.725**(12-10 03:0x 확인). Av20c 0.729 대비 Δ = −0.004(띠 ≤ −0.004 닫음). 원인 추정: pack 특징이 공개 train 특징(pack 없이 계산)과 어긋남(v19-H7 sd 2~8%). pack을 쓰는 ApackDc3·ApackD·AS27·AS27w2는 내지 않음. [result.md](analysis_v19/H5_apack/result.md).
 
+## 실험 20-H9. 12-26 ~ 01-09 빈 주 카드 조사 — K3 못 잼(공개 OOF 누수) → 닫음, TPU 카드 1장, 새 GPU 카드 3장, 갈래 B·D 그대로 모자람 (CPU만, GPU·TPU push 0, 제출 0)
+
+- K3: `amanatar/ntl-pb115-depth512-and-multifamily-oof-bank`(CC BY-SA 4.0, 12-09 판)의 Gemma-4-12B "5-fold OOF"는 단독 BA **0.7836**(공개 글 0.606)입니다. 공식 fold 다섯 곳 모두 0.76 ~ 0.82라 누수로 봅니다. NQ8 단독 대비 nested Δ +0.1049 [+0.0862, +0.1234]는 판정에 쓰지 않습니다. design 정합 점검 (c)에서 떨어져 **카드 #12는 닫습니다**.
+- 같은 데이터셋의 `stage1_10model_oof_bank.npz`에서 q14v5·q8v5·ll8v5 정직 OOF로 보이는 출력을 찾았습니다(0.6346·0.6146·0.5968, 작성자 글과 맞음). → #4·#5·#13·#14의 기준 GPU 0. NQ8 위에 칸 하나를 더하면 q14v5 +0.0015, q8v5 +0.0022, ll8v5 −0.0037입니다(모두 구간이 0을 포함).
+- TPU: 공개 cl6 TPU 코드(LoRA24, apache-2.0)를 Qwen3-8B 24층으로 바꿔 베이스부터 학습하는 #14를 올립니다. 세션 1개 7 ~ 8.3h, GPU 0.3h, E +0.0002(추정). 위험: 우리 TPU RUNNING 0회, 대기열 400 ~ 500번.
+- 새 GPU 카드: #13 q14v5 warm-start(12.3 ~ 17.7h, E +0.0008), #15 native 3판(12.3 ~ 18.1h, +0.0003), #16 q8v5 2판(13.7 ~ 20.0h, +0.0003). 12-26 / 01-02 / 01-09 위 끝:
+  - A 22.6 / 29.1 / 23.0
+  - B 18.1 / 0.3 / 3
+  - C 25.5 / 20.0 / 3
+  - D 0.3 / 0 / 3
+  - H7 FAIL 갈래(B·D)는 L24 warm-start가 닫히고 베이스부터 T4는 R8에 걸려 **모자람**입니다.
+- 12-10 뒤(H6 조회 뒤) 새 공개 노트북·데이터셋은 0입니다.
+
+파일: 설계 [design.md](analysis_v20/H9_cards/design.md)(15c66a1), 결과 [result.md](analysis_v20/H9_cards/result.md)(budget_5w.md에 넣을 diff는 5장), 코드 `k3_prep.py`·`k3_paired.py`, 로그 `analysis_v20/H9_cards/logs/`.
+- 삭제함: 받은 공개 파일 중 쓰지 않은 것 4,832,915 B(pb115 diverse OOF, run6a fold0, zhurunda npz 3, cl7 job npz 5). 남김: gemma npz·bank npz(기준).
+
 ## 실험 20-H6. 12-08 06시 뒤 공개 노트북·토론 조사 + 셋째 수 카드 — 검증된 ≥ 0.731 0개, 셋째 수 후보 없음 (CPU만, GPU 0, push·제출 없음)
 
 - 왜: 마지막 공개 조사(v18-H6, 12-08 06시) 뒤 약 64h. 12-12 09:04 칸(native P0·K2-s2) 뒤 셋째 수 후보 찾기(R34).
