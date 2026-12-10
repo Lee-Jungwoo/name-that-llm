@@ -1,0 +1,72 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Writing native_q8.py
+Writing nq8train.py
+NATIVE /kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets/ntl-native-q8-multidepth-fivefold-0679 | BASE /kaggle/input/models/qwen-lm/qwen-3-embedding/transformers/8b/1 | ROWS 
+name, memory.used [MiB], memory.total [MiB]
+Tesla T4, 0 MiB, 15360 MiB
+Tesla T4, 0 MiB, 15360 MiB
+
+[      0s] mode probe cfg {'adapter_lr': 5e-05, 'head_lr': 0.0005, 'micro': 3, 'accum': 6, 'init_scale': 256.0, 'extra_epochs': 1, 'official_epochs': 1, 'checks': 5, 'seed': 20261210, 'eval_batch': 4, 'stop_h': 0.0, 'skip_stop': 0.02}
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/398 [00:08<55:23,  8.37s/it]
+Loading weights:  24%|██▍       | 97/398 [00:08<00:18, 15.93it/s]
+Loading weights:  31%|███▏      | 125/398 [00:10<00:16, 16.42it/s]
+Loading weights:  35%|███▌      | 141/398 [00:10<00:14, 17.98it/s]
+Loading weights:  38%|███▊      | 152/398 [00:11<00:13, 18.16it/s]
+Loading weights:  40%|████      | 160/398 [00:11<00:13, 17.59it/s]
+Loading weights:  42%|████▏     | 168/398 [00:12<00:13, 17.39it/s]
+Loading weights:  45%|████▍     | 179/398 [00:12<00:12, 18.06it/s]
+Loading weights:  48%|████▊     | 190/398 [00:13<00:11, 18.45it/s]
+Loading weights:  51%|█████     | 201/398 [00:14<00:10, 18.34it/s]
+Loading weights:  53%|█████▎    | 212/398 [00:14<00:09, 19.37it/s]
+Loading weights:  56%|█████▌    | 223/398 [00:15<00:09, 19.38it/s]
+Loading weights:  59%|█████▉    | 234/398 [00:15<00:08, 19.46it/s]
+Loading weights:  62%|██████▏   | 245/398 [00:16<00:07, 19.41it/s]
+Loading weights:  64%|██████▍   | 256/398 [00:16<00:06, 21.21it/s]
+Loading weights:  65%|██████▌   | 259/398 [00:16<00:06, 20.88it/s]
+Loading weights:  67%|██████▋   | 267/398 [00:17<00:06, 19.93it/s]
+Loading weights:  70%|██████▉   | 278/398 [00:17<00:06, 18.57it/s]
+Loading weights:  73%|███████▎  | 289/398 [00:18<00:05, 19.90it/s]
+Loading weights:  75%|███████▌  | 300/398 [00:18<00:04, 19.91it/s]
+Loading weights:  78%|███████▊  | 311/398 [00:19<00:04, 19.30it/s]
+Loading weights:  81%|████████  | 322/398 [00:20<00:03, 19.48it/s]
+Loading weights:  84%|████████▎ | 333/398 [00:20<00:03, 19.30it/s]
+Loading weights:  86%|████████▋ | 344/398 [00:21<00:02, 20.04it/s]
+Loading weights:  87%|████████▋ | 347/398 [00:21<00:02, 20.57it/s]
+Loading weights:  89%|████████▉ | 355/398 [00:21<00:02, 19.29it/s]
+Loading weights:  92%|█████████▏| 366/398 [00:22<00:01, 18.73it/s]
+Loading weights:  95%|█████████▍| 377/398 [00:22<00:01, 19.91it/s]
+Loading weights:  97%|█████████▋| 388/398 [00:23<00:00, 19.74it/s]
+Loading weights: 100%|██████████| 398/398 [00:23<00:00, 16.97it/s]
+[     62s] parity {'feature_cos_min': 0.9999564602111554, 'feature_maxabs': 0.33812808990478516, 'plain_maxabs': 0.0903249979019165, 'argmax_same': 0.9583333333333334}
+[     77s] probe update 1/4 loss 1.9936 gnorm 12.113 skipped 0 0.784 s/row
+/kaggle/working/nq8train.py:399: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  delta = sum(float((net.expected[k] - before[k]).float().norm() ** 2) for k in before) ** 0.5
+[    122s] train {'updates': 4, 'rows': 72, 'skipped': 0, 's_per_row': 0.81461587217119, 'lora_b_delta': 0.45113011651432877, 'loss': [1.9936, 1.8736, 2.1803, 1.9707], 'peak_gb': [7.7962493896484375, 8.151631355285645]}
+[    136s] == PROBE FAIL == {"load_s": 49.27900171279907, "parity": {"feature_cos_min": 0.9999564602111554, "feature_maxabs": 0.33812808990478516, "plain_maxabs": 0.0903249979019165, "argmax_same": 0.9583333333333334}, "save_reload_ok": true, "infer_s_per_row": 0.21567856147885323, "hours": 0.03784568442238702, "verdict": "FAIL"}
+child exit 0, killed by hard limit: False, notebook 0.041 h
+  out __notebook__.ipynb 0.1 MB
+  out __pycache__/native_q8.cpython-313.pyc 0.0 MB
+  out native_q8.py 0.0 MB
+  out nq8/probe.json 0.0 MB
+  out nq8_config.json 0.0 MB
+  out nq8train.py 0.0 MB
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 56298 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 541775 bytes to __results__.html

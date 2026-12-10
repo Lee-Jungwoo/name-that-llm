@@ -22,3 +22,10 @@ design 80c9a38(문턱 먼저) → survey 8a0becf → 이 파일·다음 카드 �
 - `nq8train.py`(probe / fold / smoke), `native_q8.py`(= A 셀 14 바이트 그대로), `rows_nq8.py`, `make_nq8_kernels.py` → `kernel_nq8probe/`(`ntl-v20-h2-nq8probe`, 입력 3), `kernel_nq8f0/`(`ntl-v20-h2-nq8f0`, 입력 4, `blkbeansoymilk/ntl-v20h2-data` 아직 없음).
 
 삭제함: `out/v20/H2/dl/q14v5/`(heads.pt·adapter_config 2개, 6.0 MB — q14v5 닫음), smoke 산출물(스크래치, 0 MB). 남김: `out/v20/H2/dl/nq8/`(작은 파일 18개, 약 20 MB, 다음 카드 비교용), `out/v20/H2/nq8_oof_plain.npz`, `out/v20/H2/rows_nq8_p0.parquet`, `out/v20/H2/pull/`(원 노트북·꺼낸 소스). 큰 가중치는 받지 않음.
+
+## K0 탐침 결과 (12-10 10:45 expq `v20_h2_nq8probe`, `ntl-v20-h2-nq8probe` v1, 커밋 79ed463)
+- 노트북 **0.041h**(자식 136초, 로드 49초), hard 0.25h 안. expq 판정 failed = 코드 verdict FAIL.
+- `logs/nq8probe_probe.json`: parity feature_cos_min **0.99996**, feature_maxabs 0.338, plain_maxabs **0.0903**, argmax_same **0.9583(23/24)**; train 4 업데이트 72행, skipped **0**, **0.815 s/행**(survey 추정 0.71 ~ 1.05 안), lora_b_delta 0.451, peak 7.80 / 8.15 GB; save_reload_ok **true**; 추론 **0.216 s/행**(추정 0.18 ~ 0.26 안).
+- next_gpu_card 2장 그대로 읽으면 **FAIL**: 본 기준 "argmax 일치 24/24"를 못 넘음(23/24). 예외 문장("cos 0.99 ~ 0.999면 ≥ 23/24로 PASS")은 cos가 0.999를 넘어 해당 구간 밖.
+- 원인(로그 숫자): 공개 plain 로짓의 top1 − top2 차가 가장 작은 행이 행 86 **0.0275**, 행 90 0.0635인데 우리 plain 차 최대가 0.0903 → fp16 반올림 수준 차이로 거의 동률인 행 하나가 뒤집힘(추정). 코드 쪽 고칠 곳은 없음(특징 cos 0.99996, 키·shape·학습·저장 모두 OK).
+- 다음: P0(nq8f0)는 내지 않음. "다시 탐침"은 같은 코드면 결과가 같을 것이라 돌리지 않았고, 기준을 어떻게 읽을지(동률 행 제외 또는 ≥ 23/24 허용)는 S1이 정함.
