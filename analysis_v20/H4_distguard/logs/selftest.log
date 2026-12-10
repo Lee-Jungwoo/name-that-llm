@@ -1,0 +1,73 @@
+
+--- (a) public fold0 as ours
+fold0: rows 540 (centered eligible 540), plain_scale 1.1040, centered_scale 1.2175
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6845  0.6845 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6259  0.6259 | ooo
+centered  raw    1.0000 |  0.7137  0.7137 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6926  0.6926 | ooo
+== DIST_GUARD fold0 PASS (public calibration as is) ==
+
+--- (a) public fold1 as ours
+fold1: rows 540 (centered eligible 540), plain_scale 1.1066, centered_scale 1.2325
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6949  0.6949 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6741  0.6741 | ooo
+centered  raw    1.0000 |  0.7285  0.7285 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.7019  0.7019 | ooo
+== DIST_GUARD fold1 PASS (public calibration as is) ==
+
+--- (a) public fold2 as ours
+fold2: rows 540 (centered eligible 540), plain_scale 1.0642, centered_scale 1.1618
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6863  0.6863 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6407  0.6407 | ooo
+centered  raw    1.0000 |  0.7182  0.7182 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.7074  0.7074 | ooo
+== DIST_GUARD fold2 PASS (public calibration as is) ==
+
+--- (a) public fold3 as ours
+fold3: rows 539 (centered eligible 539), plain_scale 1.0936, centered_scale 1.2003
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6777  0.6777 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6434  0.6434 | ooo
+centered  raw    1.0000 |  0.7194  0.7194 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.7082  0.7082 | ooo
+== DIST_GUARD fold3 PASS (public calibration as is) ==
+
+--- (a) public fold4 as ours
+fold4: rows 540 (centered eligible 540), plain_scale 1.0522, centered_scale 1.1975
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6739  0.6739 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6741  0.6741 | ooo
+centered  raw    1.0000 |  0.7251  0.7251 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.7370  0.7370 | ooo
+== DIST_GUARD fold4 PASS (public calibration as is) ==
+
+--- (b) public fold0 × 0.7
+fold0: rows 540 (centered eligible 540), plain_scale 1.1040, centered_scale 1.2175
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.5661  0.6845 -0.1184 |  0.593  0.627  0.770 |   0.0040 (16) |  0.6259  0.6259 | xxo
+centered  raw    1.0000 |  0.6041  0.7137 -0.1096 |  0.592  0.636  0.810 |   0.0023 (11) |  0.6926  0.6926 | xxo
+plain     temp   1.4286 |  0.6845  0.6845 +0.0000 |  1.000  1.000  1.000 |   0.0000 (10) |  0.6259  0.6259 | ooo
+centered  temp   1.4286 |  0.7137  0.7137 -0.0000 |  1.000  1.000  1.000 |   0.0000 (16) |  0.6926  0.6926 | ooo
+== DIST_GUARD fold0 TEMP t_plain 1.4286 t_centered 1.4286 → plain_scale 1.5772, centered_scale 1.7393 ==
+
+--- (c) public fold0 × 1.4
+fold0: rows 540 (centered eligible 540), plain_scale 1.1040, centered_scale 1.2175
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.7647  0.6845 +0.0802 |  1.531  1.364  1.100 |   0.0032 (16) |  0.6259  0.6259 | xxo
+centered  raw    1.0000 |  0.7870  0.7137 +0.0733 |  1.512  1.338  1.070 |   0.0016 ( 4) |  0.6926  0.6926 | xxo
+plain     temp   0.7143 |  0.6845  0.6845 +0.0000 |  1.000  1.000  1.000 |   0.0000 (10) |  0.6259  0.6259 | ooo
+centered  temp   0.7143 |  0.7137  0.7137 -0.0000 |  1.000  1.000  1.000 |   0.0000 (16) |  0.6926  0.6926 | ooo
+== DIST_GUARD fold0 TEMP t_plain 0.7143 t_centered 0.7143 → plain_scale 0.7886, centered_scale 0.8697 ==
+
+--- (d) public fold0 class0 +1.0
+fold0: rows 540 (centered eligible 540), plain_scale 1.1040, centered_scale 1.2175
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6903  0.6845 +0.0059 |  1.161  1.004  0.991 |   0.0469 ( 0) |  0.6222  0.6259 | oox
+centered  raw    1.0000 |  0.7137  0.7137 +0.0000 |  1.000  1.000  1.000 |   0.0000 (14) |  0.6926  0.6926 | ooo
+plain     temp   0.9799 |  0.6845  0.6845 -0.0000 |  1.131  0.980  0.980 |   0.0465 ( 0) |  0.6222  0.6259 | oox
+== DIST_GUARD fold0 FAIL (AN8 내지 않음, S1에 올림) t_plain 0.9799073243727991 t_centered 1.0 ==
+
+--- (e) form check: 24 rows of fold0/numeric_probes (not a verdict)
+probe rows in fold0 validation: 24/24; plain maxabs vs oof_reference 0.0000
+plain 24 rows: m 0.6658 vs 0.6658, gap ratio [1.0, 1.0, 1.0], max|Δc| 0.0000, ok {'m': True, 'g': True, 'c': True}
+
+(a) public fold0..4 PASS: OK
+(b) ×0.7 raw FAIL → TEMP: OK
+(c) ×1.4 raw FAIL → TEMP: OK
+(d) class shift → FAIL (reference): OK
+(b) t_plain 1.4285714285714284 t_centered 1.4285714285714284 (1/0.7 = 1.4286); (c) t_plain 0.7142857142857142 t_centered 0.7142857142857142 (1/1.4 = 0.7143)
+TEMP json: changed keys ['plain_scale', 'centered_scale'], rest identical True
+== SELFTEST PASS ((a)(b)(c) ok, (d) FAIL as expected) ==

@@ -1,0 +1,144 @@
+
+######## case temp: exit 0
+fold0 <- out/v20/H4/hooktest/temp/nq8/fold0/trainables.safetensors
+fold1 <- out/v20/H4/hooktest/temp/nq8/fold1/trainables.safetensors
+fold2 <- out/v20/H4/hooktest/temp/nq8/fold2/trainables.safetensors
+fold3 <- out/v20/H4/hooktest/temp/nq8/fold3/trainables.safetensors
+fold4 <- out/v20/H4/hooktest/temp/nq8/fold4/trainables.safetensors
+ref has no fold weights: shapes from base/config.json, byte identity from ref manifest file_hashes
+files: ref 37, cand 42, required 17 missing 0, not-read missing 0, extra 0
+manifest: classes same (18), bytes same
+base small files: 6/6 byte-identical
+fold0: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+fold1: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+fold2: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+fold3: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+fold4: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+calibration fold0: plain_scale 1.104047810508769, centered_scale 1.2175352485110282, w 0.5, A asserts ok, bytes same
+calibration fold1: plain_scale 1.1065862730413176, centered_scale 1.2325227987214715, w 0.35, A asserts ok, bytes same
+calibration fold2: plain_scale 1.064196523707017, centered_scale 1.1618269546198021, w 0.35, A asserts ok, bytes same
+calibration fold3: plain_scale 1.0936101638130704, centered_scale 1.2002630203223335, w 0.35, A asserts ok, bytes same
+calibration fold4: plain_scale 1.0522171528575188, centered_scale 1.1975155083145093, w 0.5, A asserts ok, bytes same
+WARN fold0 trainables bytes differ (= swapped weights)
+WARN fold1 trainables bytes differ (= swapped weights)
+WARN fold2 trainables bytes differ (= swapped weights)
+WARN fold3 trainables bytes differ (= swapped weights)
+WARN fold4 trainables bytes differ (= swapped weights)
+same-as-ref items: 6
+== CHECK_SWAP PASS (0 fails, 5 warns) ==
+swapped folds (bytes differ from public): [0, 1, 2, 3, 4]
+fold0: rows 540 (centered eligible 540), plain_scale 1.1040, centered_scale 1.2175
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6845  0.6845 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6259  0.6259 | ooo
+centered  raw    1.0000 |  0.7137  0.7137 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6926  0.6926 | ooo
+== DIST_GUARD fold0 PASS (public calibration as is) ==
+fold1: rows 540 (centered eligible 540), plain_scale 1.1066, centered_scale 1.2325
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.5735  0.6949 -0.1214 |  0.587  0.624  0.791 |   0.0031 (10) |  0.6741  0.6741 | xxo
+centered  raw    1.0000 |  0.6201  0.7285 -0.1084 |  0.598  0.639  0.840 |   0.0028 ( 2) |  0.7019  0.7019 | xxo
+plain     temp   1.4286 |  0.6949  0.6949 -0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6741  0.6741 | ooo
+centered  temp   1.4286 |  0.7285  0.7285 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 2) |  0.7019  0.7019 | ooo
+== DIST_GUARD fold1 TEMP t_plain 1.4286 t_centered 1.4286 → plain_scale 1.5808, centered_scale 1.7607 ==
+fold1: wrote TEMP calibration copy /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v20/H4/hooktest/temp/work/ntl-native-q8-v20h2/calibration/fold1.json
+fold2: rows 540 (centered eligible 540), plain_scale 1.0642, centered_scale 1.1618
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6863  0.6863 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6407  0.6407 | ooo
+centered  raw    1.0000 |  0.7182  0.7182 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.7074  0.7074 | ooo
+== DIST_GUARD fold2 PASS (public calibration as is) ==
+fold3: rows 539 (centered eligible 539), plain_scale 1.0936, centered_scale 1.2003
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6777  0.6777 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6434  0.6434 | ooo
+centered  raw    1.0000 |  0.7194  0.7194 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.7082  0.7082 | ooo
+== DIST_GUARD fold3 PASS (public calibration as is) ==
+fold4: rows 540 (centered eligible 540), plain_scale 1.0522, centered_scale 1.1975
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6739  0.6739 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6741  0.6741 | ooo
+centered  raw    1.0000 |  0.7251  0.7251 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.7370  0.7370 | ooo
+== DIST_GUARD fold4 PASS (public calibration as is) ==
+dist_guard verdicts: {0: 'PASS', 1: 'TEMP', 2: 'PASS', 3: 'PASS', 4: 'PASS'}
+ref has no fold weights: shapes from base/config.json, byte identity from ref manifest file_hashes
+files: ref 37, cand 42, required 17 missing 0, not-read missing 0, extra 0
+manifest: classes same (18), bytes same
+base small files: 6/6 byte-identical
+fold0: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+fold1: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+fold2: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+fold3: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+fold4: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+calibration fold0: plain_scale 1.104047810508769, centered_scale 1.2175352485110282, w 0.5, A asserts ok, bytes same
+calibration fold1: plain_scale 1.5808375329161672, centered_scale 1.7607468553163872, w 0.35, A asserts ok, bytes differ
+calibration fold2: plain_scale 1.064196523707017, centered_scale 1.1618269546198021, w 0.35, A asserts ok, bytes same
+calibration fold3: plain_scale 1.0936101638130704, centered_scale 1.2002630203223335, w 0.35, A asserts ok, bytes same
+calibration fold4: plain_scale 1.0522171528575188, centered_scale 1.1975155083145093, w 0.5, A asserts ok, bytes same
+WARN fold0 trainables bytes differ (= swapped weights)
+WARN fold1 trainables bytes differ (= swapped weights)
+WARN fold2 trainables bytes differ (= swapped weights)
+WARN fold3 trainables bytes differ (= swapped weights)
+WARN fold4 trainables bytes differ (= swapped weights)
+WARN calibration fold1 bytes differ
+same-as-ref items: 5
+== CHECK_SWAP PASS (0 fails, 6 warns) ==
+== DIST_GUARD OK (TEMP calibration written) ==
+== BUILD OK (not uploaded) == 
+
+######## case fail: exit 1
+fold0 <- out/v20/H4/hooktest/fail/nq8/fold0/trainables.safetensors
+fold1 <- out/v20/H4/hooktest/fail/nq8/fold1/trainables.safetensors
+fold2 <- out/v20/H4/hooktest/fail/nq8/fold2/trainables.safetensors
+fold3 <- out/v20/H4/hooktest/fail/nq8/fold3/trainables.safetensors
+fold4 <- out/v20/H4/hooktest/fail/nq8/fold4/trainables.safetensors
+ref has no fold weights: shapes from base/config.json, byte identity from ref manifest file_hashes
+files: ref 37, cand 42, required 17 missing 0, not-read missing 0, extra 0
+manifest: classes same (18), bytes same
+base small files: 6/6 byte-identical
+fold0: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+fold1: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+fold2: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+fold3: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+fold4: keys 524 (ref 524, expected 524) keyset same, shape/dtype diffs 0, vs expected 0, non-finite 0, size 179652320, bytes differ
+calibration fold0: plain_scale 1.104047810508769, centered_scale 1.2175352485110282, w 0.5, A asserts ok, bytes same
+calibration fold1: plain_scale 1.1065862730413176, centered_scale 1.2325227987214715, w 0.35, A asserts ok, bytes same
+calibration fold2: plain_scale 1.064196523707017, centered_scale 1.1618269546198021, w 0.35, A asserts ok, bytes same
+calibration fold3: plain_scale 1.0936101638130704, centered_scale 1.2002630203223335, w 0.35, A asserts ok, bytes same
+calibration fold4: plain_scale 1.0522171528575188, centered_scale 1.1975155083145093, w 0.5, A asserts ok, bytes same
+WARN fold0 trainables bytes differ (= swapped weights)
+WARN fold1 trainables bytes differ (= swapped weights)
+WARN fold2 trainables bytes differ (= swapped weights)
+WARN fold3 trainables bytes differ (= swapped weights)
+WARN fold4 trainables bytes differ (= swapped weights)
+same-as-ref items: 6
+== CHECK_SWAP PASS (0 fails, 5 warns) ==
+swapped folds (bytes differ from public): [0, 1, 2, 3, 4]
+fold0: rows 540 (centered eligible 540), plain_scale 1.1040, centered_scale 1.2175
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6845  0.6845 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6259  0.6259 | ooo
+centered  raw    1.0000 |  0.7137  0.7137 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6926  0.6926 | ooo
+== DIST_GUARD fold0 PASS (public calibration as is) ==
+fold1: rows 540 (centered eligible 540), plain_scale 1.1066, centered_scale 1.2325
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6949  0.6949 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6741  0.6741 | ooo
+centered  raw    1.0000 |  0.7285  0.7285 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.7019  0.7019 | ooo
+== DIST_GUARD fold1 PASS (public calibration as is) ==
+fold2: rows 540 (centered eligible 540), plain_scale 1.0642, centered_scale 1.1618
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6863  0.6863 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6407  0.6407 | ooo
+centered  raw    1.0000 |  0.7182  0.7182 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.7074  0.7074 | ooo
+== DIST_GUARD fold2 PASS (public calibration as is) ==
+fold3: rows 539 (centered eligible 539), plain_scale 1.0936, centered_scale 1.2003
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6814  0.6777 +0.0037 |  1.153  1.027  0.996 |   0.0471 ( 0) |  0.6400  0.6434 | oox
+centered  raw    1.0000 |  0.7194  0.7194 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.7082  0.7082 | ooo
+plain     temp   0.9875 |  0.6777  0.6777 +0.0000 |  1.136  1.013  0.989 |   0.0469 ( 0) |  0.6400  0.6434 | oox
+== DIST_GUARD fold3 FAIL (AN8 내지 않음, S1에 올림) t_plain 0.9875274130973208 t_centered 1.0 ==
+fold4: rows 540 (centered eligible 540), plain_scale 1.0522, centered_scale 1.1975
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.6739  0.6739 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.6741  0.6741 | ooo
+centered  raw    1.0000 |  0.7251  0.7251 +0.0000 |  1.000  1.000  1.000 |   0.0000 ( 0) |  0.7370  0.7370 | ooo
+== DIST_GUARD fold4 PASS (public calibration as is) ==
+dist_guard verdicts: {0: 'PASS', 1: 'PASS', 2: 'PASS', 3: 'FAIL', 4: 'PASS'}
+== DIST_GUARD FAIL: AN8 내지 않음, S1에 올림 == 
+
+temp case: fold1 plain_scale 1.106586 -> 1.580838 (×1.4286), centered_scale 1.232523 -> 1.760747 (×1.4286); fold1.json nlink 1; other folds = public bytes True
+public calibration bytes unchanged after both cases: True
+== HOOK TEST PASS ==
+removed /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v20/H4/hooktest

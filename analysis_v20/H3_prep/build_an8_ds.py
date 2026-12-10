@@ -70,6 +70,7 @@ def main():
     print(f'swapped folds (bytes differ from public): {swapped}')
     if verdict != 'PASS':
         sys.exit(1)
+    if not __import__('runpy').run_path(str(ROOT / 'analysis_v20/H4_distguard/dist_guard.py'))['an8_hook'](PUB, tgt, src, a.simulate): sys.exit(1)  # v20-H4 R54 분포 가드(fold 0~4, TEMP면 calibration 사본)
     if not a.upload:
         print('== BUILD OK (not uploaded) ==')
         return
