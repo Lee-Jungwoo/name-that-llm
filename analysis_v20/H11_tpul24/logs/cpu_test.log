@@ -1,0 +1,64 @@
+# run 1 (tiny model fp32: b FAIL 1.49e-02 = cut saved bf16 vs A reading fp32 original; real Qwen3-8B-Base is bf16)
+A folders ['q8v5', 'q8v5_f0', 'q8v5_f1', 'q8v5_f2', 'q8v5_f3', 'q8v5_f4']
+held-out rows compared 100 | A code fp32: max |dlogp| 1.49e-02, argmax agree 0.950 | A code as is (fp16): max |dlogp| 1.32e-02, argmax agree 0.950
+six adapters with groups + train_texts: plain (30, 18) centered (30, 18) features (30, 256) (12, 256) finite True
+control: A path with no_final_norm differs by 2.00e-01 (must be > 1e-3)
+adapter keys 336 e.g. ['base_model.model.layers.0.mlp.down_proj.lora_A.weight', 'base_model.model.layers.0.mlp.down_proj.lora_B.weight'] | r 16 alpha 32.0 targets ['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj'] | heads ['centered.bias', 'centered.weight', 'norms.0.bias'] ... 20
+CHECKS {'a_six_jobs': True, 'b_fp32_exact': False, 'c_fp16_close': True, 'd_full_and_six': True, 'e_labels': True, 'f_keys': True, 'g_final_norm_on': True}
+CPU TEST FAIL
+
+[exited with code 0]
+# run 2 (--skip-run, tiny model re-saved bf16)
+held-out rows compared 100 | A code fp32: max |dlogp| 1.19e-06, argmax agree 1.000 | A code as is (fp16): max |dlogp| 1.92e-03, argmax agree 1.000
+CHECKS {'a_six_jobs': True, 'b_fp32_exact': True, 'c_fp16_close': True, 'd_full_and_six': True, 'e_labels': True, 'f_keys': True, 'g_final_norm_on': True}
+CPU TEST PASS
+# main.log tail (quick run)
+A-format folders: ['q8v5', 'q8v5_f0', 'q8v5_f1', 'q8v5_f2', 'q8v5_f3', 'q8v5_f4']
+[0.35 h] done | output 0.0 GB: /tmp/claude-1001/s/994845709189/scratchpad/cpu1/working/ntl_h11_tpu (results, logs), /tmp/claude-1001/s/994845709189/scratchpad/cpu1/working/ntl_h11_weights (A-format weights) -> make a dataset from the output
+
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 266/266 [00:00<00:00, 9090.86it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/994845709189/scratchpad/cpu1/tinyq
+Key                                             | Status     |  | 
+------------------------------------------------+------------+--+-
+layers.{24, 25}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{24, 25}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 72.08it/s]
+# job f0 log
+[c0 qwen3_8b:f0 | 0.00 h] no torch_xla (No module named 'torch_xla'): CPU test mode
+[c0 qwen3_8b:f0 | 0.00 h] qwen3_8b on cpu | LoRA on layers 0..23 (168 modules, 0.2M) | fully trained layers 24..23 (0.0M) | heads 0.01M | final norm on | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[c0 qwen3_8b:f0 | 0.00 h] train: pool 360 rows | competition (training folds) 80 rows | held-out 20
+[c0 qwen3_8b:f0 | 0.00 h] stage 1 | rows 360 | groups 249 (singletons 181 = 73 %: plain head only) | epochs 1.00 | steps 24 | batch 15 | lr LoRA 1.0e-04, layers 5.0e-05, heads 1.0e-03 | class weights min/max 1.00/1.00 | evals at [6, 12, 18, 24]
+[c0 qwen3_8b:f0 | 0.01 h] stage 1 step 1 | chip memory: cpu | XLA compiles 0
+[c0 qwen3_8b:f0 | 0.01 h] stage 1 step 1 / 24 | loss nan | 0.9 rows/s | stage eta 0.11 h | chip memory: cpu | XLA compiles 0
+[c0 qwen3_8b:f0 | 0.01 h] stage 1 step 2 | chip memory: cpu | XLA compiles 0
+[c0 qwen3_8b:f0 | 0.01 h] stage 1 step 3 | chip memory: cpu | XLA compiles 0
+[c0 qwen3_8b:f0 | 0.03 h] stage 1 eval at step 6 / 24 | loss nan | held-out BA_zero 0.0833 | plain argmax BA 0.0833
+[c0 qwen3_8b:f0 | 0.05 h] stage 1 step 10 | chip memory: cpu | XLA compiles 0
+[c0 qwen3_8b:f0 | 0.06 h] stage 1 eval at step 12 / 24 | loss nan | held-out BA_zero 0.0833 | plain argmax BA 0.0000
+[c0 qwen3_8b:f0 | 0.09 h] stage 1 eval at step 18 / 24 | loss nan | held-out BA_zero 0.0833 | plain argmax BA 0.0000
+[c0 qwen3_8b:f0 | 0.09 h] stage 1 step 19 / 24 | loss nan | 0.9 rows/s | stage eta 0.02 h | chip memory: cpu | XLA compiles 0
+[c0 qwen3_8b:f0 | 0.12 h] stage 1 eval at step 24 / 24 | loss 5.7149 | held-out BA_zero 0.0833 | plain argmax BA 0.0000
+[c0 qwen3_8b:f0 | 0.12 h] stage 1 done | 0.12 h | held-out BA_zero ['0.0833', '0.0833', '0.0833', '0.0833'] | weights -> /tmp/claude-1001/s/994845709189/scratchpad/cpu1/work/stage1/qwen3_8b_f0_stage1.pt
+[c0 qwen3_8b:f0 | 0.12 h] stage 2 | rows 80 | groups 62 (singletons 47 = 76 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.37/3.33 | evals at [2]
+[c0 qwen3_8b:f0 | 0.12 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[c0 qwen3_8b:f0 | 0.12 h] stage 2 step 1 / 2 | loss nan | 1.0 rows/s | stage eta 0.00 h | chip memory: cpu | XLA compiles 0
+[c0 qwen3_8b:f0 | 0.13 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[c0 qwen3_8b:f0 | 0.13 h] stage 2 eval at step 2 / 2 | loss 4.5112 | held-out BA_zero 0.0833 | plain argmax BA 0.0417
+[c0 qwen3_8b:f0 | 0.13 h] A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/994845709189/scratchpad/cpu1/working/ntl_h11_weights/qwen3_8b/q8v5_f0
+[c0 qwen3_8b:f0 | 0.13 h] stage 2 done | 0.01 h | held-out BA_zero ['0.0833'] | weights -> /tmp/claude-1001/s/994845709189/scratchpad/cpu1/working/ntl_h11_weights/qwen3_8b/q8v5_f0
+[c0 qwen3_8b:f0 | 0.13 h] done | stage 1 BA_zero ['0.0833', '0.0833', '0.0833', '0.0833'] | stage 2 BA_zero ['0.0833'] | total 0.13 h | XLA compiles 0
