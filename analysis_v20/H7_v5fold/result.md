@@ -71,11 +71,20 @@ B0 분할 (판정 분할):
   - 노트북 끝 시각 1,008 s. 쿼터 사용 **약 0.29h**(push→COMPLETE 확인 상한 0.30h).
   - 단계: 베이스 복사 197 s(16.39 GB), 두 벌 적재 300 s(GPU당 10.5 GB), 단위 20개 각 31 ~ 37 s(0.045 ~ 0.056 s/행, bf16 다시 하기 0). 탐침 합 999 s. 시간 가드 발동 없음.
   - 추정 0.12 ~ 0.17 s/행보다 약 3배 빨랐습니다.
-- 남은 쿼터 약 0.85 − 0.30 = **0.55h ≥ 0.45h** → 할 일 3대로 **gsqf0를 이어서 냄**(23:09:43, expq `v20_h7_gsqf0`, 요청서 `req/gsqf0_h7.json`, 커널 `ntl-v20-h1-gsqf0` v1). 결과는 아래 "gsqf0" 칸.
+- 남은 쿼터 약 0.85 − 0.30 = **0.55h ≥ 0.45h** → 할 일 3대로 **gsqf0를 이어서 냄**. QUEUED 두 번 → R45 두 번 → `ntl-v20-h7-gsqf0c`로 돌았음(아래 "gsqf0" 칸).
 - CPU 약 0.7h(빌드·smoke 5분·judge·ntl_eval 5 s).
 
-## gsqf0
-(아래 칸은 gsqf0 끝난 뒤 채움)
+## gsqf0 (할 일 3, 결과 독립, 판정은 v20-H1·S1 몫)
+- 23:09:43 `ntl-v20-h1-gsqf0`(H1 요청서 사본 `req/gsqf0_h7.json`)를 냈지만 QUEUED 10분이라 R45로 지웠습니다.
+- 같은 노트북 바이트를 H7 폴더 `kernel_gsqf0b/`(`ntl-v20-h7-gsqf0b`)로 냈지만 이것도 QUEUED 10분이라 지웠습니다. 둘 다 GPU 0.
+- 셋째 `kernel_gsqf0c/`(`ntl-v20-h7-gsqf0c`, 바이트 `cmp` 같음): 23:30:56 push → 23:31:41 RUNNING → 23:38:40 이전 COMPLETE.
+  - 로그 `== GSQF0 DONE BA=0.7850 rows=414 h=0.108 ==`.
+  - `gsqf0.json` {"rows": 414, "ba": 0.785, "hours": 0.108, "in_sample": true}.
+- 산출물: `out/v20/H7/gsqf0c_out/gsq_fold0.npz`(+ 노트북 로그).
+  - H1 요청서의 원래 자리 `out/v20/H1/gsqf0_out/`가 아닙니다. H1 쪽에서 쓸 때 이 경로를 씁니다.
+  - BA는 **학습 안 점수**입니다(GSQ가 공식 2,699행을 모두 학습함, H1 result 9줄). K2 fold0 정직 점수와 바로 견주지 않습니다.
+- GPU 약 0.12h(RUNNING→COMPLETE 확인 상한).
+- 이번 주 합 약 0.29 + 0.12 = **0.41h**, 남은 쿼터 약 0.44h(추정, 12-12 09:00에 사라짐).
 
 ## 고친 것 (결과 전·코드 일치만, R55)
 - judge.py 라벨 순서(결과 전, 23:0x, 커널 출력 받기 전): A의 LABELS(claude-fable-5 …)와 `oof_v4`/ntl_eval LABELS(gpt-5.5 …)는 순서가 다릅니다.
@@ -83,11 +92,11 @@ B0 분할 (판정 분할):
   - 문턱은 그대로입니다. 자기 대조 6/6을 다시 통과했습니다(`judge_selftest.py`, 바꾼 OOF argmax = v4 y 1.0).
 - design 시간 장부 덧붙임(빌드 때, 결과 전): 스크립트 stop 0.70h(첫 셀 기준) + 컨테이너 ≈ 0.75h.
 
-판정 입력: fold 다름 PASS(B0) — q8v5_f0..f4 ↔ B0 fold 0..4 일대일, 차이 0.1923 ~ 0.2034(≥ 0.10), 순도 150/150(≥ 0.95), 공식 fold 아님(차이 ≤ 0.032, 순도 0), 2,699/2,699행 20/20 단위, GPU ≈ 0.29h; ll8v5·q14v5도 공개 dump 같은 judge로 B0(순도 1.000) — q8v5·ll8v5(·q14v5) 공개 출력은 B0 분할 정직 OOF(공식 fold OOF 아님), q8v5 단독 BA 0.6142.
+판정 입력: fold 다름 PASS(B0) — q8v5_f0..f4 ↔ B0 fold 0..4 일대일, 차이 0.1923 ~ 0.2034(≥ 0.10), 순도 150/150(≥ 0.95), 공식 fold 아님(차이 ≤ 0.032, 순도 0), 2,699/2,699행 20/20 단위, GPU ≈ 0.29h(+ gsqf0 0.12h, BA 0.7850 학습 안); ll8v5·q14v5도 공개 dump 같은 judge로 B0(순도 1.000) — q8v5·ll8v5(·q14v5) 공개 출력은 B0 분할 정직 OOF(공식 fold OOF 아님), q8v5 단독 BA 0.6142.
 
 삭제함:
 - 공개 대조 자료 `out/v20/H7/kaushik/`(2.6 MB: oof_dump × 3, README, 스크립트, 판정 뒤 지움). 다시 받으려면 `kaggle datasets download kaushikkaushik/ntl-honest-oof-l24-readers`.
 - 변환 사본 `out/v20/H7/kaushik_ref/{q8v5,ll8v5,q14v5}.npz`(3.6 MB).
-- 커널 출력의 `__pycache__`(12 KB). CPU smoke 재료(작은 무작위 Qwen3·가짜 어댑터, scratchpad, 약 25 MB).
+- 커널 출력의 `__pycache__`(12 KB + gsqf0c 47 KB). CPU smoke 재료(작은 무작위 Qwen3·가짜 어댑터, scratchpad, 약 25 MB).
 - 서버에 받은 공개 가중치는 없습니다(커널 안에서만 읽음).
 - 남김: `out/v20/H7/v5fold2_out/v5fold/v5fold_lp.npz`(1.2 MB)·run.log·노트북 로그, `out/v20/H7/judge/`(OOF·분할 표·M 표), `out/v20/H7/kaushik_ref/judge_*/`(공개 dump에서 만든 B0 OOF·판정).

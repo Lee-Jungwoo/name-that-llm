@@ -7309,7 +7309,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 공개 출력은 **B0 기준 정직 OOF**입니다(`out/v20/H7/judge/q8v5_oof_B0.npz`, 단독 BA 0.6142). 공식 fold 정직 OOF는 아니므로 공식 fold로 짠 카드에는 섞임 표시가 필요합니다.
 - ll8v5는 돌리지 않았습니다(가정). 공개 `kaushikkaushik/ntl-honest-oof-l24-readers` dump를 같은 judge에 넣어 ll8v5·q14v5도 B0(순도 1.000)임을 확인했습니다.
 - 우리 lp와 그 dump는 lp 상관 1.00000, argmax 일치 ≥ 0.9989입니다.
-- 남은 쿼터 약 0.55h로 gsqf0(`ntl-v20-h1-gsqf0`)를 이어서 냈습니다(23:09). [result.md](analysis_v20/H7_v5fold/result.md).
+- 남은 쿼터 약 0.55h로 gsqf0를 이어서 냈습니다. QUEUED 두 번 → R45 두 번 → `ntl-v20-h7-gsqf0c`로 돌았습니다(0.108h).
+  - 결과 BA 0.7850(414행, 학습 안 점수). 출력 `out/v20/H7/gsqf0c_out/gsq_fold0.npz`. 이번 주 GPU 합 약 0.41h. [result.md](analysis_v20/H7_v5fold/result.md).
 
 ## 실험 20-H9. 12-26 ~ 01-09 빈 주 카드 조사 — K3 못 잼(공개 OOF 누수) → 닫음, TPU 카드 1장, 새 GPU 카드 3장, 갈래 B·D 그대로 모자람 (CPU만, GPU·TPU push 0, 제출 0)
 
