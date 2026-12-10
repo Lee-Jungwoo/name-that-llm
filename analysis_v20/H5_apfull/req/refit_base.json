@@ -1,0 +1,15 @@
+{
+  "title": "v20-H5 (나) 기준 머리 다시 맞춤: 공개 PB-115 특징으로 점검 0(셀 29 동등) + 기준 재현(GroupKFold 이진 BA 0.7694±0.005) + 공식 fold OOF·V1 대리 BA, CPU 4코어 약 10분 / T1 v20-H5 (ctx_90bd7533bba1)",
+  "requester_name": "T1 v20-H5",
+  "requester_dispatch": "ctx_90bd7533bba1",
+  "kind": "cpu",
+  "job_id": "v20_h5_refit_base",
+  "cmd": "set -e; /usr/bin/time -v .venv/bin/python -I -W ignore analysis_v20/H5_apfull/refit_heads.py base --feat-dir out/v20/H5/pb115_public --out out/v20/H5/refit/base_oof.npz",
+  "log": "analysis_v20/H5_apfull/logs/refit_base.log",
+  "outputs": ["out/v20/H5/refit/base_oof.npz"],
+  "done_marker": "== REFIT BASE DONE ==",
+  "fail_marker": "== REFIT BASE FAIL ==",
+  "est_mem_gb": 2,
+  "est_cores": 4,
+  "timeout_h": 1
+}

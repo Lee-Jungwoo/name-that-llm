@@ -1,0 +1,28 @@
+[PASS] cell 2 holds the public input name once
+[PASS] cell 2 anchor once
+[PASS] cell 5 holds the public input name once
+[PASS] cell 6 holds the public input name once
+[PASS] cell 30 anchor once
+[PASS] metadata holds the public PB-115 dataset once
+[PASS] same cell count/types; changed cells exactly the planned ones: [2, 5, 6, 30]
+  cell 2: -1 +2 lines
+[PASS] cell 2 matches the plan
+  cell 5: -1 +1 lines
+[PASS] cell 5 matches the plan
+  cell 6: -1 +1 lines
+[PASS] cell 6 matches the plan
+  cell 30: -0 +1 lines
+[PASS] cell 30 matches the plan
+[PASS] notebook metadata unchanged
+[PASS] cell 2 compiles
+[PASS] cell 5 compiles
+[PASS] cell 6 compiles
+[PASS] cell 30 compiles
+[PASS] V1_PACK stays True (A')
+[PASS] cell 8 PB115_DIR = folder of the only paired_token_features.parquet
+[PASS] metadata differs only in id/title/code_file/dataset_sources: ['code_file', 'dataset_sources', 'id', 'title']
+[PASS] no docker_image, private, GPU, inputs <= 50 (= A'): inputs 47
+[expq] 남의 출처 40개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations, dataset_sources zbigniewkirchner/ntl-qwen3-8b-lora-claude-head, dataset_sources dhruvtibarewal/nlm-matched-clean, dataset_sources dhruvtibarewal/nlm-offline-wheels …
+[PASS] expq.validate: []
+{"variant": "Apfull", "slug": "blkbeansoymilk/ntl-v20-h5-apfull", "base": "analysis_v19/H5_apack/kernel_Apack", "base_ipynb_sha256": "90a21a8a351b2c54230e8835ab4e2c87f64acfb6145d72bee880d338dc47654d", "ipynb_sha256": "ed914eb992ebeb52257cd9ad97221a025598eda63f40671c4c57d5d1aacdfa65", "changed_cells": [2, 5, 6, 30], "pb_temp": 0.0, "inputs": 47}
+== MAKE APFULL PASS (21/21) ==

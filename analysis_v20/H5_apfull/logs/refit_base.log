@@ -1,0 +1,75 @@
+===== expq v20_h5_refit_base 시작 2026-12-10 16:35:26 =====
+v20-H5 refit_heads base | 특징 out/v20/H5/pb115_public (sha16 flash 35c2b383fb45d479, glm53 882b695788b06fdd, paired 55860b37a488c5a9, spec 8b9513abdd1c0749) | quick False
+사전 분포: ntl_eval v11 구성 OOF SK BA 0.6446 (기대 0.6446)
+
+== 점검 0: 코드 동등
+  점검 0 PB-115 (셀 29 fit_and_predict_pb115 vs 우리 함수, 300행): 최대 |Δp| 5.55e-17 → 같음
+  점검 0 54특징 레시피(공개 특징 전체 → payload ll_model.json): mean 최대 차 8.50e-02, scale 최대 상대 차 1.15e-02, coef 최대 차 3.442e-01 (coef 최대 |값| 0.663) — 보고만
+
+== 기준 재현: 공개 기록과 같은 나눔 GroupKFold(prompt_id, 5), PB-115 18클래스
+    fold 0: train 2159 / val 540 [83초]
+    fold 1: train 2159 / val 540 [113초]
+    fold 2: train 2159 / val 540 [138초]
+    fold 3: train 2159 / val 540 [220초]
+    fold 4: train 2160 / val 539 [257초]
+  GroupKFold: GLM 이진 BA 0.7690 (공개 0.7694, 차 -0.0004) → 재현 PASS (±0.005) | 3-way BA 0.6971 (공개 0.6974, 차 -0.0003, 판정 밖) | 18클래스 BA 0.2434
+
+== 기준: 공식 fold OOF (out/v20/H5/pb115_public) — 행 2699, X54 (2699, 54), X115 (2699, 115)
+    fold 0: train 2159 / val 540 [282초]
+    fold 1: train 2159 / val 540 [307초]
+    fold 2: train 2159 / val 540 [332초]
+    fold 3: train 2160 / val 539 [357초]
+    fold 4: train 2159 / val 540 [383초]
+  [기준] 머리 단독(공식 fold): 18클래스 BA 0.2416, GLM 이진 BA 0.7692, 3-way BA 0.6961, GLM 쌍 정답률 0.9567, NLL 2.2879 | 54특징 단독 BA 0.2049
+  [기준] V1 대리 덮개 0.25: BA 0.6950 (사전 SK 0.6446) | 고른 행 674, 바뀐 몫 0.0997, tp18 2.003, w18 0.749
+  [기준] V1 대리 덮개 0.40: BA 0.6972 (사전 SK 0.6446) | 고른 행 1079, 바뀐 몫 0.1093, tp18 2.003, w18 0.749
+  저장 out/v20/H5/refit/base_oof.npz
+
+기준 재현 입력: GLM 이진 BA 0.7690 vs 0.7694 (±0.005) → PASS | 점검 0 PASS | 기준 V1 대리 BA(덮개 0.25) 0.6950 [384초]
+== REFIT BASE DONE ==
+	Command being timed: ".venv/bin/python -I -W ignore analysis_v20/H5_apfull/refit_heads.py base --feat-dir out/v20/H5/pb115_public --out out/v20/H5/refit/base_oof.npz"
+	User time (seconds): 1225.52
+	System time (seconds): 10.87
+	Percent of CPU this job got: 321%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:25.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 311304
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 500642
+	Voluntary context switches: 1061039
+	Involuntary context switches: 158267
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2288
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+	Command being timed: "bash -c set -e; /usr/bin/time -v .venv/bin/python -I -W ignore analysis_v20/H5_apfull/refit_heads.py base --feat-dir out/v20/H5/pb115_public --out out/v20/H5/refit/base_oof.npz"
+	User time (seconds): 1225.52
+	System time (seconds): 10.87
+	Percent of CPU this job got: 321%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:25.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 311304
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 500859
+	Voluntary context switches: 1061041
+	Involuntary context switches: 158409
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2288
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
