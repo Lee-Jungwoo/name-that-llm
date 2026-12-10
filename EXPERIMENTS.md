@@ -7300,6 +7300,16 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 - 제출 59595056(`ntl-v19-h5-apack` v1) → **LB 0.725**(12-10 03:0x 확인). Av20c 0.729 대비 Δ = −0.004(띠 ≤ −0.004 닫음). 원인 추정: pack 특징이 공개 train 특징(pack 없이 계산)과 어긋남(v19-H7 sd 2~8%). pack을 쓰는 ApackDc3·ApackD·AS27·AS27w2는 내지 않음. [result.md](analysis_v19/H5_apack/result.md).
 
+## 실험 20-H6. 12-08 06시 뒤 공개 노트북·토론 조사 + 셋째 수 카드 — 검증된 ≥ 0.731 0개, 셋째 수 후보 없음 (CPU만, GPU 0, push·제출 없음)
+
+- 왜: 마지막 공개 조사(v18-H6, 12-08 06시) 뒤 약 64h. 12-12 09:04 칸(native P0·K2-s2) 뒤 셋째 수 후보 찾기(R34).
+- 새로 실행된 노트북 108개, 공개 커널 486개의 best LB 최고 0.730 → **검증된 ≥ 0.731 카드 0장**. 제목·첫 셀의 0.731~0.734는 모두 근거 없음(best 0.721~0.730). 새 수는 0.730 스택 위 결정·머리 층 한 값 바꾸기(작성자 A/B ±0.001, R47).
+- 리더보드 ≥ 0.731 158팀(12-08 06시 최소 39), 최고 0.835. 새 공개 판독기 가중치 없음. 공개 다시 학습(arbaazk) native plain OOF 0.5246·q14 0.5601로 A 칸보다 낮음.
+- 셋째 수: **없음**. 참고 1 ATB(cl6·cl5 형제 동률 깨기, 입력 49) 기대 × 확률 약 +0.0002, 참고 2 K3 공개 OOF CPU 측정. Open Pool 판 22는 옛 행 `match_weight`도 다시 계산(Av22c 원인 후보 추가, 추정).
+
+파일: 설계 [design.md](analysis_v20/H6_pubscan/design.md)(245ac41), 결과 [result.md](analysis_v20/H6_pubscan/result.md), 목록 [sources.md](analysis_v20/H6_pubscan/sources.md)·[sources_table.md](analysis_v20/H6_pubscan/sources_table.md), 카드 [third_move.md](analysis_v20/H6_pubscan/third_move.md), 도구 `scan_notebooks.py`·`web_versions.py`·`make_table.py`.
+- 삭제함: scratchpad 웹 응답·익명 쿠키 625,061 바이트.
+
 ## 실험 20-H5. B안 A′-full 지어 둠 — train V1 특징 `--pack` 커널 2개·머리 다시 맞춤·test pack 커밋 커널 빌드 PASS, 기준 재현 PASS (CPU만, GPU push 0, 제출 0)
 
 - 왜: native P0(12-12) FAIL이면 그 칸에 낼 B안(R50 고침). A′ −0.004는 test만 pack이라 train에서 맞춘 머리와 어긋난 판(추정) → train 2,699행도 test와 같은 호출로 다시 세고 PB-115·54특징 머리를 다시 맞춤. 기대 +0.000 ~ +0.004, 성공 약 35%(추정).
