@@ -7303,10 +7303,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 ## 실험 20-H4. AN8 확신도 분포 가드 + calibration 온도 규칙 (R54) — 자기 대조 PASS (CPU만, GPU 0, push·업로드·제출 없음)
 
 - `dist_guard.py`: native Q8 fold k 검증 행에서 우리 OOF(`oof_fold{k}.npz`)와 공개 `oof_reference.npz`를 A의 `native_q8.calibrate` 식(plain × plain_scale, centered − prompt 묶음 평균 + bias × centered_scale)으로 확률로 바꿔 견줍니다.
-- 문턱(design 763cbc3, 결과 전): 최대 확률 평균 |Δ| ≤ 0.03, top1−top2 차 25·50·75 분위 비 0.85~1.18, 클래스 평균 확률 최대 차 ≤ 0.02. 다 통과 PASS / 넘으면 넘은 분포 scale에 온도 하나([0.5, 2.0], m 맞춤) → 다시 통과면 TEMP(json 사본) / 아니면 FAIL(AN8 내지 않음).
+- 문턱(design 763cbc3, 결과 전): 최대 확률 평균 |Δ| ≤ 0.03, top1−top2 차 25·50·75 분위 비 0.85~1.18, 클래스 평균 확률 최대 차 ≤ 0.02 → **결과 전 S1 고침(12-10 17시, noise_ref 근거): g25 비 0.80~1.25, 클래스 ≤ 0.025**(g50·g75·|Δm| 그대로). 다 통과 PASS / 넘으면 넘은 분포 scale에 온도 하나([0.5, 2.0], m 맞춤) → 다시 통과면 TEMP(json 사본) / 아니면 FAIL(AN8 내지 않음).
 - 자기 대조: 공개 fold 0~4 PASS, ×0.7 사본 FAIL → TEMP t 1.4286, ×1.4 사본 FAIL → TEMP t 0.7143, 클래스 0 +1.0 사본 FAIL 유지.
 - H3 `build_an8_ds.py`에 한 줄(check_swap 다음, fold 0~4, TEMP면 calibration 하드 링크 끊고 사본 → check_swap 다시). 가짜 가중치로 끝까지 시험 PASS. P0·fold 커널 출력은 `oof_fold{k}.npz`도 함께 받아야 합니다.
-- 참고(판정 아님): 공개 OOF bootstrap에서 g25 비가 0.83~1.24로 흔들려, 성능이 좋아도 분포 문턱으로 AN8이 FAIL할 위험이 있습니다(추정).
+- 참고(판정 아님): 공개 OOF bootstrap에서 g25 비가 0.83~1.24로 흔들려 처음 문턱은 잡음만으로 8~30/200 넘었고, 고친 문턱에서는 1~14/200입니다. 고친 문턱으로 자기 대조·끝까지 시험을 다시 돌려 같은 결과(PASS)입니다.
 
 파일: 설계 [design.md](analysis_v20/H4_distguard/design.md)(763cbc3), 결과 [result.md](analysis_v20/H4_distguard/result.md), 코드 `analysis_v20/H4_distguard/`.
 - 삭제함: `out/v20/H4/pubw/` 공개 fold 가중치 0.90 GB(centered.bias만 뽑은 뒤), `out/v20/H4/hooktest/`.

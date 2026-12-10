@@ -28,10 +28,10 @@ PUB = ROOT / 'out/v20/H3/pub/ntl-native-q8-multidepth-fivefold-0679'
 PUB_BIAS = HERE / 'pub_centered_bias.npz'
 TRAIN = ROOT / 'data/name-that-llm/train.csv'
 MODEL = 'qwen8'
-# ---- 문턱 (design.md 3장, 결과 뒤 고치지 않음) ----
+# ---- 문턱 (design.md 3장, 결과 뒤 고치지 않음; 12-10 17시 결과 전 S1 고침: g25 0.80~1.25, 클래스 ≤ 0.025, noise_ref 근거) ----
 MAX_DM = 0.03            # |최대 확률 평균 차|
-GAP_RATIO = (0.85, 1.18)  # top1−top2 차 25·50·75 분위 비
-MAX_DC = 0.02            # 클래스 평균 확률 최대 차
+GAP_RATIO = ((0.80, 1.25), (0.85, 1.18), (0.85, 1.18))  # top1−top2 차 25·50·75 분위 비(분위마다 범위)
+MAX_DC = 0.025           # 클래스 평균 확률 최대 차
 QS = (25, 50, 75)
 T_RANGE = (0.5, 2.0)     # 온도 탐색 범위
 
@@ -66,7 +66,7 @@ def compare(so, sp):
     dm = so['m'] - sp['m']
     ratio = so['g'] / sp['g']
     dc = np.abs(so['c'] - sp['c'])
-    ok = dict(m=abs(dm) <= MAX_DM, g=bool(((ratio >= GAP_RATIO[0]) & (ratio <= GAP_RATIO[1])).all()), c=float(dc.max()) <= MAX_DC)
+    ok = dict(m=abs(dm) <= MAX_DM, g=all(lo <= r <= hi for r, (lo, hi) in zip(ratio, GAP_RATIO)), c=float(dc.max()) <= MAX_DC)
     return dict(dm=dm, ratio=ratio, dc_max=float(dc.max()), dc_arg=int(dc.argmax()), ok=ok, all=all(ok.values()))
 
 
