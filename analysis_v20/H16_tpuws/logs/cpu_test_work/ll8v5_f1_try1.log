@@ -1,0 +1,31 @@
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 3711.25it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/models/tinyl
+Key                                             | Status     |  | 
+------------------------------------------------+------------+--+-
+layers.{24, 25}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{24, 25}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[ws cpu ll8v5 f1 | 0.00 h] llama31_8b on cpu | backend cpu | devices 1, mesh None | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm True | fp32 | chunk 3 micros x 3 slots, 6 micros per update | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[ws cpu ll8v5 f1 | 0.00 h] job f1 | public /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/input/adapters/ll8v5_f1 -> 168 LoRA modules loaded (0 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 75 x 1
+[ws cpu ll8v5 f1 | 0.00 h] K0 ll8v5 f1 | cos median 1.000000 (min 1.000000, p05 1.000000) | argmax agree 1.0000 | BA ours 0.1250 vs public OOF 0.1250 | PASS (thr cos 0.9990, argmax 0.980) | 2 s
+[ws cpu ll8v5 f1 | 0.00 h] extra phase | 30 micros (75 rows) | 5 updates of 6 micros | warm-up 1 | checks at [2, 5] | chip memory: cpu
+[ws cpu ll8v5 f1 | 0.00 h] extra update 1 | bucket 320 | chip memory: cpu | XLA compiles 0
+[ws cpu ll8v5 f1 | 0.01 h] extra update 2 | bucket 320 | chip memory: cpu | XLA compiles 0
+[ws cpu ll8v5 f1 | 0.01 h] extra CURVE update 2 / 5 | rows 25 | fold BA 0.1250 | loss(last 10) -
+[ws cpu ll8v5 f1 | 0.01 h] extra update 3 | bucket 320 | chip memory: cpu | XLA compiles 0
+[ws cpu ll8v5 f1 | 0.02 h] extra CURVE update 5 / 5 | rows 75 | fold BA 0.2083 | loss(last 10) 11.7816
+[ws cpu ll8v5 f1 | 0.02 h] official phase | 61 micros (80 rows) | 11 updates of 6 micros | warm-up 2 | checks at [4, 7, 11] | chip memory: cpu
+[ws cpu ll8v5 f1 | 0.03 h] official CURVE update 4 / 11 | rows 30 | fold BA 0.2083 | loss(last 10) -
+[ws cpu ll8v5 f1 | 0.04 h] official CURVE update 7 / 11 | rows 58 | fold BA 0.1944 | loss(last 10) -
+[ws cpu ll8v5 f1 | 0.05 h] official CURVE update 11 / 11 | rows 80 | fold BA 0.1944 | loss(last 10) 9.2603
+[ws cpu ll8v5 f1 | 0.05 h] job f1 done | 0.05 h | start BA 0.1250 -> final BA 0.1944 | extra 1.41 rows/s 5/5 upd | official 0.76 rows/s 11/11 upd | XLA compiles 0
+[ws cpu ll8v5 f1 | 0.05 h] over | jobs done ['f1'] of ['f1'] | total 0.05 h | XLA compiles 0

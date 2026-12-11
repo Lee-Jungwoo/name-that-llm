@@ -1,0 +1,23 @@
+[      0s] train 2699 | weights /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/working_pos/ntl_h16_weights | stop at T0+ 3600 s
+[      2s] q8v5: 6 units (['q8v5']) | base /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/models/tinyq | keep 24 bs 16
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 11757.91it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/models/tinyq
+Key                                             | Status     |  | 
+------------------------------------------------+------------+--+-
+layers.{24, 25}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{24, 25}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.post_attention_layernorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[      7s]   l24 q8v5: 1 model copies loaded, 
+[    274s]   l24 q8v5: astyle_q8v5 adapter q8v5_f0 done 268s (540 rows, 0.496 s/row, bf16 redo batches 0) | mean correct-prob 0.0496 | BA 0.0463
+[    544s]   l24 q8v5: astyle_q8v5 adapter q8v5_f1 done 269s (539 rows, 0.500 s/row, bf16 redo batches 0) | mean correct-prob 0.0578 | BA 0.0612

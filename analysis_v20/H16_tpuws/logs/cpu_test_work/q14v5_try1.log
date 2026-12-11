@@ -1,0 +1,78 @@
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 3271.33it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/models/tinyq14
+Key                                                             | Status     |  | 
+----------------------------------------------------------------+------------+--+-
+layers.{24, 25, 26, 27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.00 h] qwen3_14b on cpu | backend cpu | devices 1, mesh None | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm False | fp32 | chunk 6 micros x 3 slots, 6 micros per update | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.00 h] job f0 | public /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/input/adapters/q14v5_f0 -> 168 LoRA modules loaded (42 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 75 x 1
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.00 h] K0 q14v5 f0 | cos median 1.000000 (min 1.000000, p05 1.000000) | argmax agree 1.0000 | BA ours 0.0000 vs public OOF 0.0000 | PASS (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.00 h] extra phase | 30 micros (75 rows) | 5 updates of 6 micros | warm-up 1 | checks at [2, 5] | chip memory: cpu
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.00 h] extra update 1 | bucket 320 | chip memory: cpu | XLA compiles 0
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.00 h] extra update 2 | bucket 320 | chip memory: cpu | XLA compiles 0
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.00 h] extra CURVE update 2 / 5 | rows 31 | fold BA 0.0000 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.00 h] extra update 3 | bucket 320 | chip memory: cpu | XLA compiles 0
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.01 h] extra CURVE update 5 / 5 | rows 75 | fold BA 0.0000 | loss(last 10) 14.2487
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.01 h] official phase | 62 micros (80 rows) | 11 updates of 6 micros | warm-up 2 | checks at [4, 7, 11] | chip memory: cpu
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.01 h] official CURVE update 4 / 11 | rows 33 | fold BA 0.0000 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.01 h] official CURVE update 7 / 11 | rows 57 | fold BA 0.0000 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.02 h] official CURVE update 11 / 11 | rows 80 | fold BA 0.0000 | loss(last 10) 10.8425
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.02 h] job f0 done | 0.02 h | start BA 0.0000 -> final BA 0.0000 | extra 4.02 rows/s 5/5 upd | official 2.31 rows/s 11/11 upd | XLA compiles 0
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.02 h] job f1 | public /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/input/adapters/q14v5_f1 -> 168 LoRA modules loaded (42 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 75 x 1
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.02 h] K0 q14v5 f1 | cos median 1.000000 (min 1.000000, p05 1.000000) | argmax agree 1.0000 | BA ours 0.0000 vs public OOF 0.0000 | PASS (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.02 h] extra phase | 30 micros (75 rows) | 5 updates of 6 micros | warm-up 1 | checks at [2, 5] | chip memory: cpu
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.02 h] extra CURVE update 2 / 5 | rows 25 | fold BA 0.0000 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.02 h] extra CURVE update 5 / 5 | rows 75 | fold BA 0.0000 | loss(last 10) 13.5185
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.02 h] official phase | 61 micros (80 rows) | 11 updates of 6 micros | warm-up 2 | checks at [4, 7, 11] | chip memory: cpu
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.03 h] official CURVE update 4 / 11 | rows 30 | fold BA 0.0000 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.03 h] official CURVE update 7 / 11 | rows 58 | fold BA 0.0000 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.04 h] official CURVE update 11 / 11 | rows 80 | fold BA 0.0000 | loss(last 10) 9.3054
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.04 h] job f1 done | 0.02 h | start BA 0.0000 -> final BA 0.0000 | extra 4.20 rows/s 5/5 upd | official 2.15 rows/s 11/11 upd | XLA compiles 0
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.04 h] job f2 | public /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/input/adapters/q14v5_f2 -> 168 LoRA modules loaded (42 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 75 x 1
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.04 h] K0 q14v5 f2 | cos median 1.000000 (min 1.000000, p05 1.000000) | argmax agree 1.0000 | BA ours 0.1333 vs public OOF 0.1333 | PASS (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.04 h] extra phase | 30 micros (75 rows) | 5 updates of 6 micros | warm-up 1 | checks at [2, 5] | chip memory: cpu
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.04 h] extra CURVE update 2 / 5 | rows 30 | fold BA 0.1333 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.04 h] extra CURVE update 5 / 5 | rows 75 | fold BA 0.1333 | loss(last 10) 13.0909
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.04 h] official phase | 59 micros (80 rows) | 10 updates of 6 micros | warm-up 1 | checks at [3, 7, 10] | chip memory: cpu
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.04 h] official CURVE update 3 / 10 | rows 22 | fold BA 0.1333 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.05 h] official CURVE update 7 / 10 | rows 57 | fold BA 0.1333 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.05 h] official CURVE update 10 / 10 | rows 80 | fold BA 0.1333 | loss(last 10) 9.5524
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.05 h] job f2 done | 0.02 h | start BA 0.1333 -> final BA 0.1333 | extra 4.38 rows/s 5/5 upd | official 2.51 rows/s 10/10 upd | XLA compiles 0
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.05 h] job f3 | public /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/input/adapters/q14v5_f3 -> 168 LoRA modules loaded (42 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 75 x 1
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.05 h] K0 q14v5 f3 | cos median 1.000000 (min 1.000000, p05 1.000000) | argmax agree 1.0000 | BA ours 0.0000 vs public OOF 0.0000 | PASS (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.05 h] extra phase | 30 micros (75 rows) | 5 updates of 6 micros | warm-up 1 | checks at [2, 5] | chip memory: cpu
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.05 h] extra CURVE update 2 / 5 | rows 29 | fold BA 0.0000 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.06 h] extra CURVE update 5 / 5 | rows 75 | fold BA 0.0000 | loss(last 10) 13.3084
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.06 h] official phase | 62 micros (80 rows) | 11 updates of 6 micros | warm-up 2 | checks at [4, 7, 11] | chip memory: cpu
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.06 h] official CURVE update 4 / 11 | rows 29 | fold BA 0.0000 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.06 h] official CURVE update 7 / 11 | rows 52 | fold BA 0.0417 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.07 h] official CURVE update 11 / 11 | rows 80 | fold BA 0.0417 | loss(last 10) 10.2452
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.07 h] job f3 done | 0.02 h | start BA 0.0000 -> final BA 0.0417 | extra 4.22 rows/s 5/5 upd | official 2.31 rows/s 11/11 upd | XLA compiles 0
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.07 h] job f4 | public /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/input/adapters/q14v5_f4 -> 168 LoRA modules loaded (42 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 75 x 1
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.07 h] K0 q14v5 f4 | cos median 1.000000 (min 1.000000, p05 1.000000) | argmax agree 1.0000 | BA ours 0.0357 vs public OOF 0.0357 | PASS (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.07 h] extra phase | 30 micros (75 rows) | 5 updates of 6 micros | warm-up 1 | checks at [2, 5] | chip memory: cpu
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.07 h] extra CURVE update 2 / 5 | rows 26 | fold BA 0.0357 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.07 h] extra CURVE update 5 / 5 | rows 75 | fold BA 0.0357 | loss(last 10) 13.5807
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.07 h] official phase | 60 micros (80 rows) | 10 updates of 6 micros | warm-up 1 | checks at [3, 7, 10] | chip memory: cpu
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.08 h] official CURVE update 3 / 10 | rows 25 | fold BA 0.0357 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.08 h] official CURVE update 7 / 10 | rows 54 | fold BA 0.0357 | loss(last 10) -
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.08 h] official CURVE update 10 / 10 | rows 80 | fold BA 0.0357 | loss(last 10) 10.0811
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.08 h] job f4 done | 0.02 h | start BA 0.0357 -> final BA 0.0357 | extra 4.24 rows/s 5/5 upd | official 2.40 rows/s 10/10 upd | XLA compiles 0
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.08 h] job full | public /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/input/adapters/q14v5 -> 168 LoRA modules loaded (42 public tensors above layer 23 kept as they are) | competition train 100 | held-out 0 | extra 75 x 1
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.08 h] K0 q14v5 full | fold K0 files 5, PASS 5 -> go
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.08 h] extra phase | 30 micros (75 rows) | 5 updates of 6 micros | warm-up 1 | checks at [] | chip memory: cpu
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.09 h] official phase | 76 micros (100 rows) | 13 updates of 6 micros | warm-up 2 | checks at [] | chip memory: cpu
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.10 h] job full done | 0.02 h | start BA - -> final BA - | extra 4.46 rows/s 5/5 upd | official 2.40 rows/s 13/13 upd | XLA compiles 0
+[ws cpu q14v5 f0,f1,f2,f3,f4,full | 0.10 h] over | jobs done ['f0', 'f1', 'f2', 'f3', 'f4', 'full'] of ['f0', 'f1', 'f2', 'f3', 'f4', 'full'] | total 0.10 h | XLA compiles 0

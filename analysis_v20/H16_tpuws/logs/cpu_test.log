@@ -1,0 +1,125 @@
+Writing model shards:   0%|          | 0/10 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 10/10 [00:00<00:00, 642.82it/s]
+Writing model shards:   0%|          | 0/10 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 10/10 [00:00<00:00, 758.35it/s]
+Writing model shards:   0%|          | 0/11 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 11/11 [00:00<00:00, 660.00it/s]
+fake public OOF q8v5 BA-ish acc 0.040
+fake public OOF ll8v5 BA-ish acc 0.040
+fake public OOF q14v5 BA-ish acc 0.030
+main.py (pos) exit 0, 1636 s
+==== q8v5 (cell q8v5, extra x 1) ====
+ job status                         k0                                                 curve hours                          speed
+  f0   done PASS cos 1.00000 arg 1.000 s:0.0833 e:0.0833 e:0.0833 o:0.0833 o:0.0833 o:0.0833  0.04 extra 2.1 r/s official 0.8 r/s
+  f1   done PASS cos 1.00000 arg 1.000 s:0.0833 e:0.0833 e:0.0833 o:0.0833 o:0.0833 o:0.0833  0.05 extra 1.4 r/s official 0.7 r/s
+  f2   done PASS cos 1.00000 arg 1.000 s:0.0833 e:0.0833 e:0.0833 o:0.0833 o:0.1167 o:0.1167  0.05 extra 1.3 r/s official 0.8 r/s
+  f3   done PASS cos 1.00000 arg 1.000 s:0.0000 e:0.0000 e:0.0000 o:0.0000 o:0.0000 o:0.0000  0.05 extra 1.9 r/s official 0.8 r/s
+  f4   done PASS cos 1.00000 arg 1.000 s:0.0000 e:0.0000 e:0.0000 o:0.0000 o:0.0000 o:0.0000  0.05 extra 1.4 r/s official 0.8 r/s
+full   done                         go                                                        0.05 extra 1.4 r/s official 0.8 r/s
+OOF q8v5 training form (bf16), 100 rows (folds [0, 1, 2, 3, 4]): plain BA 0.0502 vs public 0.0432 on the same rows -> delta +0.0069 | per fold f0 0.0833/0.0833 f1 0.0833/0.0833 f2 0.1167/0.0833 f3 0.0000/0.0000 f4 0.0000/0.0000
+A-format folders: ['q8v5', 'q8v5_f0', 'q8v5_f1', 'q8v5_f2', 'q8v5_f3', 'q8v5_f4']
+==== ll8v5 (cell ll8v5, extra x 1) ====
+ job status                         k0                                                 curve hours                          speed
+  f0   done PASS cos 1.00000 arg 1.000 s:0.0417 e:0.0417 e:0.0417 o:0.0417 o:0.0417 o:0.0417  0.05 extra 1.7 r/s official 0.8 r/s
+  f1   done PASS cos 1.00000 arg 1.000 s:0.1250 e:0.1250 e:0.2083 o:0.2083 o:0.1944 o:0.1944  0.05 extra 1.4 r/s official 0.8 r/s
+  f2   done PASS cos 1.00000 arg 1.000 s:0.0000 e:0.0000 e:0.0000 o:0.0000 o:0.0000 o:0.0000  0.05 extra 1.3 r/s official 0.8 r/s
+  f3   done PASS cos 1.00000 arg 1.000 s:0.0000 e:0.0278 e:0.0278 o:0.0278 o:0.0278 o:0.0278  0.05 extra 1.6 r/s official 0.9 r/s
+  f4   done PASS cos 1.00000 arg 1.000 s:0.0714 e:0.1429 e:0.1429 o:0.2143 o:0.1429 o:0.1429  0.05 extra 1.5 r/s official 0.9 r/s
+full   done                         go                                                        0.05 extra 1.4 r/s official 0.9 r/s
+OOF ll8v5 training form (bf16), 100 rows (folds [0, 1, 2, 3, 4]): plain BA 0.1145 vs public 0.0620 on the same rows -> delta +0.0525 | per fold f0 0.0417/0.0417 f1 0.1944/0.1250 f2 0.0000/0.0000 f3 0.0278/0.0000 f4 0.1429/0.0714
+A-format folders: ['ll8v5', 'll8v5_f0', 'll8v5_f1', 'll8v5_f2', 'll8v5_f3', 'll8v5_f4']
+==== q14v5 (cell q14v5, extra x 1) ====
+ job status                         k0                                                 curve hours                          speed
+  f0   done PASS cos 1.00000 arg 1.000 s:0.0000 e:0.0000 e:0.0000 o:0.0000 o:0.0000 o:0.0000  0.02 extra 4.0 r/s official 2.3 r/s
+  f1   done PASS cos 1.00000 arg 1.000 s:0.0000 e:0.0000 e:0.0000 o:0.0000 o:0.0000 o:0.0000  0.02 extra 4.2 r/s official 2.2 r/s
+  f2   done PASS cos 1.00000 arg 1.000 s:0.1333 e:0.1333 e:0.1333 o:0.1333 o:0.1333 o:0.1333  0.02 extra 4.4 r/s official 2.5 r/s
+  f3   done PASS cos 1.00000 arg 1.000 s:0.0000 e:0.0000 e:0.0000 o:0.0000 o:0.0417 o:0.0417  0.02 extra 4.2 r/s official 2.3 r/s
+  f4   done PASS cos 1.00000 arg 1.000 s:0.0357 e:0.0357 e:0.0357 o:0.0357 o:0.0357 o:0.0357  0.02 extra 4.2 r/s official 2.4 r/s
+full   done                         go                                                        0.02 extra 4.5 r/s official 2.4 r/s
+OOF q14v5 training form (bf16), 100 rows (folds [0, 1, 2, 3, 4]): plain BA 0.0321 vs public 0.0259 on the same rows -> delta +0.0062 | per fold f0 0.0000/0.0000 f1 0.0000/0.0000 f2 0.1333/0.1333 f3 0.0417/0.0000 f4 0.0357/0.0357
+A-format folders: ['q14v5', 'q14v5_f0', 'q14v5_f1', 'q14v5_f2', 'q14v5_f3', 'q14v5_f4']
+==== q8v5x2 (cell q8v5, extra x 2) ====
+ job status                         k0                                                 curve hours                          speed
+  f0   done PASS cos 1.00000 arg 1.000 s:0.0833 e:0.0833 e:0.0833 o:0.0833 o:0.1250 o:0.1250  0.06 extra 1.6 r/s official 0.7 r/s
+  f1   done PASS cos 1.00000 arg 1.000 s:0.0833 e:0.0833 e:0.0833 o:0.0833 o:0.0833 o:0.0833  0.07 extra 1.4 r/s official 0.7 r/s
+  f2   done PASS cos 1.00000 arg 1.000 s:0.0833 e:0.0833 e:0.0833 o:0.0833 o:0.0833 o:0.0833  0.07 extra 1.3 r/s official 0.8 r/s
+  f3   done PASS cos 1.00000 arg 1.000 s:0.0000 e:0.0000 e:0.0000 o:0.0000 o:0.0000 o:0.0000  0.07 extra 1.4 r/s official 0.7 r/s
+  f4   done PASS cos 1.00000 arg 1.000 s:0.0000 e:0.0000 e:0.0000 o:0.0000 o:0.0000 o:0.0000  0.06 extra 1.4 r/s official 1.0 r/s
+full   done                         go                                                        0.06 extra 1.4 r/s official 1.1 r/s
+OOF q8v5x2 training form (bf16), 100 rows (folds [0, 1, 2, 3, 4]): plain BA 0.0617 vs public 0.0432 on the same rows -> delta +0.0185 | per fold f0 0.1250/0.0833 f1 0.0833/0.0833 f2 0.0833/0.0833 f3 0.0000/0.0000 f4 0.0000/0.0000
+A-format folders: ['q8v5', 'q8v5_f0', 'q8v5_f1', 'q8v5_f2', 'q8v5_f3', 'q8v5_f4']
+[0.45 h] done | output 0.0 GB: /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/working_pos/ntl_h16_tpu (results, logs), /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/working_pos/ntl_h16_weights (A-format weights per run) -> next: kernel ntl-v20-h16-astyle (A-style fp16 OOF, design 6)
+CHECKS q8v5 {'a_done': True, 'k_k0': True, 'e_fileset': True, 'e_top_bytes': True, 'b_fp32': True, 'c_fp16': True, 'g_control': True, '_k0_cos_min_median': 1.0, '_k0_arg_min': 1.0, '_max_fp32': 1.1920928955078125e-05, '_max_fp16': 0.03137683868408203, '_curve_f0': [('start', 0.083), ('extra', 0.083), ('extra', 0.083), ('official', 0.083), ('official', 0.083), ('official', 0.083)], '_d_norm': None, '_extra_micros': [30, 62]}
+CHECKS ll8v5 {'a_done': True, 'k_k0': True, 'e_fileset': True, 'e_top_bytes': True, 'b_fp32': True, 'c_fp16': True, 'g_control': True, '_k0_cos_min_median': 1.0, '_k0_arg_min': 1.0, '_max_fp32': 1.1444091796875e-05, '_max_fp16': 0.032009124755859375, '_curve_f0': [('start', 0.042), ('extra', 0.042), ('extra', 0.042), ('official', 0.042), ('official', 0.042), ('official', 0.042)], '_d_norm': None, '_extra_micros': [30, 62]}
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v20/H16_tpuws/cpu_test.py", line 202, in <module>
+    main()
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v20/H16_tpuws/cpu_test.py", line 189, in main
+    Pn, _ = l24s(spec(cell, str(paths[cell]), [str(WS / rn / ('%s_f0' % cell))], keep=24), tr.text.values[ev]); d_norm = float(np.abs(Pn - G).max())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 109, in l24_predict
+KeyError: 'layers.24.mlp.down_proj'
+==== checks rerun (--skip-run, keep-24 control fix)
+CHECKS q8v5 {'a_done': True, 'k_k0': True, 'e_fileset': True, 'e_top_bytes': True, 'b_fp32': True, 'c_fp16': True, 'g_control': True, '_k0_cos_min_median': 1.0, '_k0_arg_min': 1.0, '_max_fp32': 1.1920928955078125e-05, '_max_fp16': 0.03137683868408203, '_curve_f0': [('start', 0.083), ('extra', 0.083), ('extra', 0.083), ('official', 0.083), ('official', 0.083), ('official', 0.083)], '_d_norm': None, '_extra_micros': [30, 62]}
+CHECKS ll8v5 {'a_done': True, 'k_k0': True, 'e_fileset': True, 'e_top_bytes': True, 'b_fp32': True, 'c_fp16': True, 'g_control': True, '_k0_cos_min_median': 1.0, '_k0_arg_min': 1.0, '_max_fp32': 1.1444091796875e-05, '_max_fp16': 0.032009124755859375, '_curve_f0': [('start', 0.042), ('extra', 0.042), ('extra', 0.042), ('official', 0.042), ('official', 0.042), ('official', 0.042)], '_d_norm': None, '_extra_micros': [30, 62]}
+CHECKS q14v5 {'a_done': True, 'k_k0': True, 'e_fileset': True, 'e_top_bytes': True, 'b_fp32': True, 'c_fp16': True, 'g_control': True, '_k0_cos_min_median': 1.0, '_k0_arg_min': 1.0, '_max_fp32': 1.430511474609375e-05, '_max_fp16': 0.020379066467285156, '_curve_f0': [('start', 0.0), ('extra', 0.0), ('extra', 0.0), ('official', 0.0), ('official', 0.0), ('official', 0.0)], '_d_norm': 1.7996876239776611, '_extra_micros': [30, 62]}
+CHECKS q8v5x2 {'a_done': True, 'k_k0': True, 'e_fileset': True, 'e_top_bytes': True, 'b_fp32': True, 'c_fp16': True, 'g_control': True, '_k0_cos_min_median': 1.0, '_k0_arg_min': 1.0, '_max_fp32': 1.239776611328125e-05, '_max_fp16': 0.029876708984375, '_curve_f0': [('start', 0.083), ('extra', 0.083), ('extra', 0.083), ('official', 0.083), ('official', 0.125), ('official', 0.125)], '_d_norm': None, '_extra_micros': [60, 62]}
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v20/H16_tpuws/cpu_test.py", line 205, in <module>
+    main()
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v20/H16_tpuws/cpu_test.py", line 155, in main
+    js = {f: json.load(open(OUT / 'q8v5' / ('job_%s.json' % f))) for f in ('f0', 'f1', 'f2', 'f3', 'f4', 'full')}
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1001/s/237040106206/scratchpad/h16cpu/working_neg/ntl_h16_tpu/q8v5/job_f0.json'
+==== neg run (--run-only neg)
+CHECKS q8v5 {'a_done': True, 'k_k0': True, 'e_fileset': True, 'e_top_bytes': True, 'b_fp32': True, 'c_fp16': True, 'g_control': True, '_k0_cos_min_median': 1.0, '_k0_arg_min': 1.0, '_max_fp32': 1.1920928955078125e-05, '_max_fp16': 0.03137683868408203, '_curve_f0': [('start', 0.083), ('extra', 0.083), ('extra', 0.083), ('official', 0.083), ('official', 0.083), ('official', 0.083)], '_d_norm': None, '_extra_micros': [30, 62]}
+CHECKS ll8v5 {'a_done': True, 'k_k0': True, 'e_fileset': True, 'e_top_bytes': True, 'b_fp32': True, 'c_fp16': True, 'g_control': True, '_k0_cos_min_median': 1.0, '_k0_arg_min': 1.0, '_max_fp32': 1.1444091796875e-05, '_max_fp16': 0.032009124755859375, '_curve_f0': [('start', 0.042), ('extra', 0.042), ('extra', 0.042), ('official', 0.042), ('official', 0.042), ('official', 0.042)], '_d_norm': None, '_extra_micros': [30, 62]}
+CHECKS q14v5 {'a_done': True, 'k_k0': True, 'e_fileset': True, 'e_top_bytes': True, 'b_fp32': True, 'c_fp16': True, 'g_control': True, '_k0_cos_min_median': 1.0, '_k0_arg_min': 1.0, '_max_fp32': 1.430511474609375e-05, '_max_fp16': 0.020379066467285156, '_curve_f0': [('start', 0.0), ('extra', 0.0), ('extra', 0.0), ('official', 0.0), ('official', 0.0), ('official', 0.0)], '_d_norm': 1.7996876239776611, '_extra_micros': [30, 62]}
+CHECKS q8v5x2 {'a_done': True, 'k_k0': True, 'e_fileset': True, 'e_top_bytes': True, 'b_fp32': True, 'c_fp16': True, 'g_control': True, '_k0_cos_min_median': 1.0, '_k0_arg_min': 1.0, '_max_fp32': 1.239776611328125e-05, '_max_fp16': 0.029876708984375, '_curve_f0': [('start', 0.083), ('extra', 0.083), ('extra', 0.083), ('official', 0.083), ('official', 0.125), ('official', 0.125)], '_d_norm': None, '_extra_micros': [60, 62]}
+main.py (neg) exit 0, 86 s
+[ws cpu q8v5 f1 | 0.00 h] job f1 | public /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/input_neg/adapters/q8v5_f1 -> 168 LoRA modules loaded (0 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 75 x 1
+[ws cpu q8v5 f1 | 0.00 h] K0 q8v5 f1 | cos median -0.185230 (min -0.573920, p05 -0.497517) | argmax agree 0.0000 | BA ours 0.0833 vs public OOF 0.1111 | FAIL (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q8v5 f1 | 0.00 h] !!! job f1 STOPPED by the K0 gate (no export)
+[ws cpu q8v5 f1 | 0.00 h] over | jobs done [] of ['f1'] | total 0.00 h | XLA compiles 0
+[0.01 h] END q8v5 exit 4 | 0.00 h | jobs {'f1': 'k0_fail'}
+[0.01 h] START q8v5:f2 on chip(s) [0] (try 1, backend cpu) | est 0.60 h | left 5.99 h | RAM free 16 GB | disk free 32 GB
+[ws cpu q8v5 f2 | 0.00 h] qwen3_8b on cpu | backend cpu | devices 1, mesh None | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm True | fp32 | chunk 3 micros x 3 slots, 6 micros per update | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[ws cpu q8v5 f2 | 0.00 h] job f2 | public /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/input_neg/adapters/q8v5_f2 -> 168 LoRA modules loaded (0 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 75 x 1
+[ws cpu q8v5 f2 | 0.00 h] K0 q8v5 f2 | cos median -0.038030 (min -0.279111, p05 -0.259303) | argmax agree 0.0000 | BA ours 0.0833 vs public OOF 0.0333 | FAIL (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q8v5 f2 | 0.00 h] !!! job f2 STOPPED by the K0 gate (no export)
+[ws cpu q8v5 f2 | 0.00 h] over | jobs done [] of ['f2'] | total 0.00 h | XLA compiles 0
+[0.01 h] END q8v5 exit 4 | 0.00 h | jobs {'f2': 'k0_fail'}
+[0.01 h] START q8v5:f3 on chip(s) [0] (try 1, backend cpu) | est 0.60 h | left 5.99 h | RAM free 16 GB | disk free 32 GB
+[ws cpu q8v5 f3 | 0.00 h] qwen3_8b on cpu | backend cpu | devices 1, mesh None | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm True | fp32 | chunk 3 micros x 3 slots, 6 micros per update | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[ws cpu q8v5 f3 | 0.00 h] job f3 | public /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/input_neg/adapters/q8v5_f3 -> 168 LoRA modules loaded (0 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 75 x 1
+[ws cpu q8v5 f3 | 0.00 h] K0 q8v5 f3 | cos median -0.063687 (min -0.513422, p05 -0.446052) | argmax agree 0.0000 | BA ours 0.0000 vs public OOF 0.0833 | FAIL (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q8v5 f3 | 0.00 h] !!! job f3 STOPPED by the K0 gate (no export)
+[ws cpu q8v5 f3 | 0.00 h] over | jobs done [] of ['f3'] | total 0.00 h | XLA compiles 0
+[0.02 h] END q8v5 exit 4 | 0.00 h | jobs {'f3': 'k0_fail'}
+[0.02 h] START q8v5:f4 on chip(s) [0] (try 1, backend cpu) | est 0.60 h | left 5.98 h | RAM free 16 GB | disk free 32 GB
+[ws cpu q8v5 f4 | 0.00 h] qwen3_8b on cpu | backend cpu | devices 1, mesh None | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm True | fp32 | chunk 3 micros x 3 slots, 6 micros per update | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[ws cpu q8v5 f4 | 0.00 h] job f4 | public /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/input_neg/adapters/q8v5_f4 -> 168 LoRA modules loaded (0 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 75 x 1
+[ws cpu q8v5 f4 | 0.00 h] K0 q8v5 f4 | cos median -0.115258 (min -0.425896, p05 -0.416718) | argmax agree 0.0000 | BA ours 0.0000 vs public OOF 0.0000 | FAIL (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q8v5 f4 | 0.00 h] !!! job f4 STOPPED by the K0 gate (no export)
+[ws cpu q8v5 f4 | 0.00 h] over | jobs done [] of ['f4'] | total 0.00 h | XLA compiles 0
+[0.02 h] END q8v5 exit 4 | 0.00 h | jobs {'f4': 'k0_fail'}
+[0.02 h] START q8v5:full on chip(s) [0] (try 1, backend cpu) | est 0.60 h | left 5.98 h | RAM free 16 GB | disk free 32 GB
+[ws cpu q8v5 full | 0.00 h] qwen3_8b on cpu | backend cpu | devices 1, mesh None | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm True | fp32 | chunk 3 micros x 3 slots, 6 micros per update | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[ws cpu q8v5 full | 0.00 h] job full | public /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/input_neg/adapters/q8v5 -> 168 LoRA modules loaded (0 public tensors above layer 23 kept as they are) | competition train 100 | held-out 0 | extra 75 x 1
+[ws cpu q8v5 full | 0.00 h] K0 q8v5 full | fold K0 files 5, PASS 0 -> STOP
+[ws cpu q8v5 full | 0.00 h] !!! job full STOPPED by the K0 gate (no export)
+[ws cpu q8v5 full | 0.00 h] over | jobs done [] of ['full'] | total 0.00 h | XLA compiles 0
+[0.02 h] END q8v5 exit 4 | 0.00 h | jobs {'full': 'k0_fail'}
+[0.02 h] queue over | done 0 [] | failed ['q8v5:f0 (k0_fail)', 'q8v5:f1 (k0_fail)', 'q8v5:f2 (k0_fail)', 'q8v5:f3 (k0_fail)', 'q8v5:f4 (k0_fail)', 'q8v5:full (k0_fail)'] | skipped [] | scale {}
+==== q8v5 (cell q8v5, extra x 1) ====
+ job  status                          k0 curve hours speed
+  f0 k0_fail FAIL cos -0.13647 arg 0.000         nan      
+  f1 k0_fail FAIL cos -0.18523 arg 0.000         nan      
+  f2 k0_fail FAIL cos -0.03803 arg 0.000         nan      
+  f3 k0_fail FAIL cos -0.06369 arg 0.000         nan      
+  f4 k0_fail FAIL cos -0.11526 arg 0.000         nan      
+full k0_fail                        stop         nan      
+A-format folders: []
+[0.02 h] done | output 0.0 GB: /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/working_neg/ntl_h16_tpu (results, logs), /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/working_neg/ntl_h16_weights (A-format weights per run) -> next: kernel ntl-v20-h16-astyle (A-style fp16 OOF, design 6)
+NEG: statuses {'f0': 'k0_fail', 'f1': 'k0_fail', 'f2': 'k0_fail', 'f3': 'k0_fail', 'f4': 'k0_fail', 'full': 'k0_fail'} | K0 f0 {'rows': 20, 'cos_median': -0.1365, 'cos_min': -0.3591, 'cos_p05': -0.3041, 'argmax_agree': 0.0, 'ba_ours': 0.0833, 'ba_public': 0.0833, 'thr_cos': 0.999, 'thr_arg': 0.98, 'seconds': 1.3872, 'pass': False} -> PASS
+CPU TEST PASS

@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 4523.87it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/models/tinyq
+Key                                             | Status     |  | 
+------------------------------------------------+------------+--+-
+layers.{24, 25}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{24, 25}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{24, 25}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25}.mlp.down_proj.weight            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[ws cpu q8v5x2 full | 0.00 h] qwen3_8b on cpu | backend cpu | devices 1, mesh None | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm True | fp32 | chunk 3 micros x 3 slots, 6 micros per update | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[ws cpu q8v5x2 full | 0.00 h] job full | public /tmp/claude-1001/s/237040106206/scratchpad/h16cpu/input/adapters/q8v5 -> 168 LoRA modules loaded (0 public tensors above layer 23 kept as they are) | competition train 100 | held-out 0 | extra 75 x 2
+[ws cpu q8v5x2 full | 0.00 h] K0 q8v5x2 full | fold K0 files 5, PASS 5 -> go
+[ws cpu q8v5x2 full | 0.00 h] extra phase | 60 micros (150 rows) | 10 updates of 6 micros | warm-up 1 | checks at [] | chip memory: cpu
+[ws cpu q8v5x2 full | 0.00 h] extra update 1 | bucket 320 | chip memory: cpu | XLA compiles 0
+[ws cpu q8v5x2 full | 0.01 h] extra update 2 | bucket 256 | chip memory: cpu | XLA compiles 0
+[ws cpu q8v5x2 full | 0.01 h] extra update 3 | bucket 192 | chip memory: cpu | XLA compiles 0
+[ws cpu q8v5x2 full | 0.03 h] official phase | 76 micros (100 rows) | 13 updates of 6 micros | warm-up 2 | checks at [] | chip memory: cpu
+[ws cpu q8v5x2 full | 0.06 h] job full done | 0.06 h | start BA - -> final BA - | extra 1.37 rows/s 10/10 upd | official 1.13 rows/s 13/13 upd | XLA compiles 0
+[ws cpu q8v5x2 full | 0.06 h] over | jobs done ['full'] of ['full'] | total 0.06 h | XLA compiles 0
