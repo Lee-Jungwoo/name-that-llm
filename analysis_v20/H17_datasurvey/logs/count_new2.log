@@ -1,0 +1,178 @@
+data/open-pool/ntl_open_pool.parquet 231036
+data/open-pool-v13/ntl_open_pool.parquet 245586
+out/v20/T/pool20/ntl_open_pool.parquet 245586
+rows 6263789 | 판 22 키 348023 | 옛 판에만 있던 키 0 | train+test 키 2702
+고유 키 886283 | 라벨 충돌 13536 | 충돌 뺀 뒤 872747 | 판 22 · train · test 키 겹침 뺀 뒤 562846 | 옛 판에서 빠진 키 0 뺀 뒤 562846
+앞 25단어 키가 판 22 · train · test와 같음(거의 같은 글) 4361
+TF-IDF cos ≥ 0.3 뺌 9455
+
+=== 새 데이터 행(모든 꼴) 549030
+wband              <30  30-300   >300
+style                                
+ntl              15897  289391     32
+oleg_all(범용 섞임)  16951  138390  88364
+oleg_quarantine      0       5      0
+
+=== 판정 셈(대회 꼴 = 대회용 생성 데이터, oleg all · quarantine 뺌): 305320 | 그중 30-300단어 289391 | 모음판에만 있음 77721
+라벨별(대회 꼴, 30-300단어 / 전체):
+                        30-300    all  oleg_all
+model                                          
+claude-fable-5           12569  13351      4711
+claude-opus-4-6          16365  17062     16169
+claude-opus-4-8          13263  14046     37469
+claude-opus-5            12359  13125      6027
+claude-sonnet-5          15985  16653      5708
+gemini-3.1-pro-preview   12176  13122      3611
+gemini-3.6-flash         15893  16785      2464
+gemini-3.7-flash         26451  27960      2510
+gemini-3.8-flash          7569   8462      2699
+glm-5.3                  13014  13774      2304
+glm-5.3-flash            16841  17637     24699
+gpt-5.5                  14933  15767      5925
+gpt-5.6-luna             21913  22876    105759
+gpt-5.6-sol              22282  23240      6577
+gpt-5.6-terra            24425  25302      5237
+gpt-6-astra              16391  17400      2712
+kimi-k3                  14028  14862      6795
+qwen3.8-max              12934  13896      2334
+
+출처별(대회 꼴):
+                                                                     n  w30_300  labels  agg_only
+origin                                                                                           
+adisak/name-that-llm-generated-passages-18-models               110837   110836      18         0
+abdelghanyrageh/ntl-extra-merged                                 22778    22778      18         0
+liuyihuileo/ntl-external-training-candidates-18                  18294     3060      18     18294
+coiland1/ntl-master-20k                                          17274    17274      18         0
+alisheryusufov/name-that-llm-13k-api-responses-with-provenance   13117    13091      18         0
+markbarney/ntl-matched-passages-five-models-1k                   12912    12912       8         0
+ayhampar/ntl-ft-olmo-pair                                        11405    11405      18     11405
+aboodps/ntl-top10-bundle                                         11173    11173      16     11173
+enaimaan/ntl-openai-generated-responses                           9634     9633       4         0
+riccapucho/gaggle-ntl-superset-v1                                 8587     8583      17      8587
+9mark9/ntl-train-pool                                             7868     7855      18      7868
+rijal028/ntl-balanced-80-20-comp-priority                         7684     7684      16         0
+hark99/name-that-llm-datasets                                     6842     6842       2         0
+mathleteutd/ntl-public-pool-v2                                    5833     5833      15      5833
+cyx061124/ntl-pool-v2                                             4927     4927      18      4927
+olegzholobov/name-that-llm-response-corpus                        4412     4412      18         0
+nulldata/ntl-bullshitbench-v2-paragraphs                          4092     4092      16         0
+nischaydnk/ntl-topic-synthetic-18llms                             4068     4064      18         0
+keisukefujiwara/nlm-extra-gen                                     3796     3796      12         0
+colajia/ntllm-vertex-gemini-aug                                   2251     2251       3      2251
+gtuli12/ntl-own-pool                                              2031     2031      18      2031
+jeevajoji/name-that-llm-extra-passages-226k                       1912     1912      14      1912
+coltondowning/ntl-panel-completion                                1743     1743       2         0
+ankiteshtiwari/ntl-curated-pool                                   1661     1661      17      1661
+supercontainer/ntl-self-generated-official-format-2026-12-09      1435     1435       7         0
+coltondowning/ntl-panel-completion-targets                        1275      649       2         0
+rushkiller/name-that-llm-v2-r22                                   1265     1265      18         0
+ghazarosbarseghyan91/ntl-host-gpt56-siblings                      1175     1175       3         0
+ankiteshtiwari/ntl-exact-corpus-v1                                 807      794      13       807
+prvsiyan/ntl-train-regen-normalised-v1                             773      773      18         0
+leotang09/name-that-llm-fleet-corpus                               734      734       3         0
+shakshamkarkiii/ntl-own-matched-b1                                 689      689      12         0
+c0nn1e/ntl-qwen38-max-thinking-passages                            469      469       1         0
+futbolsoka/ntl-master-balanced-pool                                357      357      12       357
+sambitpadhan/ntl-original-matched-regime-pilot                     348      348      12         0
+lourenswalters/ntl-community-vetted-05                             300      300      14       300
+markbarney/ntl-matched-passages-four-models                        230      230       4         0
+ahmedberatozer/ntl-pool-v4                                         159      159      16       159
+nguyenhuucongzz01/ntl-pool-nuri-v1                                 139      135       7       139
+tyz123456/ntl-compact-answer-provenance-20261017                    11        8       2         0
+fleongg/ntl-quality-selected-public-svc-pool                         8        8       3         8
+danilaswag/ntl-bullshitbench-v2-stress                               6        6       4         0
+ifuurh/name-that-llm-community-only-20261029                         4        4       1         4
+zibowang819/ntl-v1-artifacts                                         3        3       2         3
+sharipov7ar/ntl-same-prompt-passages-benchmarks-proxy                1        1       1         1
+gougou1/ntllm-709-extra                                              1        1       1         1
+
+데이터셋 표:
+                                                                  rows     p22    tt  oldpool  labels  raw_rows     out   aggr  new_final
+ds                                                                                                                                       
+olegzholobov/name-that-llm-response-corpus                      207355       0     0        0      18    563385  207355  False   173433.0
+adisak/name-that-llm-generated-passages-18-models               111480     488     0        0      18    222960  110992  False   110837.0
+olegzholobov/name-that-llm-response-corpus [quarantine_luna]     74693       0     0        0       1     74790   74693  False    74689.0
+abdelghanyrageh/ntl-extra-merged                                 30506    7716     0        0      18     30506   22790  False    22778.0
+liuyihuileo/ntl-external-training-candidates-18                  52659   32626     0        0      18     56488   20033   True    18294.0
+coiland1/ntl-master-20k                                          20000       0  2375        0      18     20000   17625  False    17274.0
+alisheryusufov/name-that-llm-13k-api-responses-with-provenance   13141       0     0        0      18     26282   13141  False    13117.0
+markbarney/ntl-matched-passages-five-models-1k                   12968       0     0        0       8     12968   12968  False    12912.0
+ayhampar/ntl-ft-olmo-pair                                       116371   85275     0        0      18    116371   31096   True    11405.0
+aboodps/ntl-top10-bundle                                        212300  184593  2699        0      18    212300   25008   True    11173.0
+enaimaan/ntl-openai-generated-responses                           9719       0     0        0       4     19438    9719  False     9634.0
+riccapucho/gaggle-ntl-superset-v1                               252849  195981     0        0      18    252849   56868   True     8587.0
+9mark9/ntl-train-pool                                            46614   32222  2699        0      18     46614   11693   True     7868.0
+rijal028/ntl-balanced-80-20-comp-priority                        20350    9754  2699        0      18     47337    7897  False     7684.0
+hark99/name-that-llm-datasets                                     6842       0     0        0       2      6842    6842  False     6842.0
+mathleteutd/ntl-public-pool-v2                                  233934  203768     0        0      18    233934   30166   True     5833.0
+cyx061124/ntl-pool-v2                                           220161  204569     0        0      18    220161   15592   True     4927.0
+nulldata/ntl-bullshitbench-v2-paragraphs                          4095       0     0        0      16      4114    4095  False     4092.0
+nischaydnk/ntl-topic-synthetic-18llms                             4137       0     0        0      18     12290    4137  False     4068.0
+keisukefujiwara/nlm-extra-gen                                     3840       0     0        0      12      3840    3840  False     3796.0
+colajia/ntllm-vertex-gemini-aug                                   5597    3290     0        0       3      9095    2307   True     2251.0
+gtuli12/ntl-own-pool                                            242586  215315     0        0      18    453237   27271   True     2031.0
+jeevajoji/name-that-llm-extra-passages-226k                     255013  228157     0        0      18    255013   26856   True     1912.0
+coltondowning/ntl-panel-completion                                1745       0     0        0       2      1745    1745  False     1743.0
+ankiteshtiwari/ntl-curated-pool                                  83756   56531     0        0      18     83848   27225   True     1661.0
+supercontainer/ntl-self-generated-official-format-2026-12-09      1470       0     0        0       7      1470    1470  False     1435.0
+coltondowning/ntl-panel-completion-targets                        1556       0     0        0       2      1835    1556  False     1275.0
+rushkiller/name-that-llm-v2-r22                                   2286       0     0        0      18      2286    2286  False     1265.0
+ghazarosbarseghyan91/ntl-host-gpt56-siblings                      1182       0     0        0       3      1182    1182  False     1175.0
+ankiteshtiwari/ntl-exact-corpus-v1                               17432   16591     0        0      14     17432     841   True      807.0
+prvsiyan/ntl-train-regen-normalised-v1                            2700     208     0        0      18      2700    2492  False      773.0
+leotang09/name-that-llm-fleet-corpus                               810       0     0        0       3       810     810  False      734.0
+shakshamkarkiii/ntl-own-matched-b1                                 701       0     0        0      12      1402     701  False      689.0
+c0nn1e/ntl-qwen38-max-thinking-passages                            469       0     0        0       1       469     469  False      469.0
+futbolsoka/ntl-master-balanced-pool                              34793   27226  2699        0      18     37475    4868   True      357.0
+sambitpadhan/ntl-original-matched-regime-pilot                     348       0     0        0      12       696     348  False      348.0
+lourenswalters/ntl-community-vetted-05                           20300   11741     0        0      17     20328    8559   True      300.0
+markbarney/ntl-matched-passages-four-models                        597       0     0        0       4       597     597  False      230.0
+ahmedberatozer/ntl-pool-v4                                       71925   62318     0        0      18     71925    9607   True      159.0
+nguyenhuucongzz01/ntl-pool-nuri-v1                              123265  101983     0        0      18    180600   21282   True      139.0
+tyz123456/ntl-compact-answer-provenance-20261017                   371       0     0        0      12       611     371  False       11.0
+fleongg/ntl-quality-selected-public-svc-pool                     40129   33630     0        0      18     40129    6499   True        8.0
+danilaswag/ntl-bullshitbench-v2-stress                             350       0     0        0      13       350     350  False        6.0
+ifuurh/name-that-llm-community-only-20261029                     81874   69529     0        0      18    163748   12345   True        4.0
+zibowang819/ntl-v1-artifacts                                     38267   35786     0        0      18     38268    2481   True        3.0
+gougou1/ntllm-709-extra                                          10044    9845     0        0      18     10044     199   True        1.0
+sharipov7ar/ntl-same-prompt-passages-benchmarks-proxy              751     715     0        0      12      2252      36   True        1.0
+ayhampar/ntl-ft-pair                                            116371   85275     0        0      18    116371   31096   True        0.0
+ayhampar/ntl-ft-rnd                                             116371   85275     0        0      18    116371   31096   True        0.0
+ayhampar/ntl-ft-sib                                             116371   85275     0        0      18    116371   31096   True        0.0
+ankiteshtiwari/ntl-curated-pool-routed                           83752   56528     0        0      18     83844   27224   True        0.0
+olegzholobov/name-that-llm-response-corpus [short]               24015       0     0        0      18     24025   24015  False        0.0
+ankiteshtiwari/ntl-curated-pool-80k                              70424   47896     0        0      18     70425   22528   True        0.0
+ozertuu/ntl-recovery-frozen-cv-20261025                          78482   65359  2699        0      18     78482   10424   True        0.0
+joannaciesielski/ntllm-external-v1                              127836  119690     0        0      18    137989    8146   True        0.0
+samarth1006/nthl-pool-v6                                         57795   49814     0        0      18     57795    7981   True        0.0
+anilmittal/ntl-clean-master-pool                                166346  160224     0        0      18    166346    6122   True        0.0
+prvsiyan/ntl-public-in-style-pool-v1                             38642   37087     0        0      18     38642    1555   True        0.0
+arnabkarmakar/ntl-pinned-060                                     13893   12785     0        0      18     13893    1108   True        0.0
+ankiteshtiwari/ntl-exact-extra-v1                                17419   16591     0        0      14     17419     828   True        0.0
+ankiteshtiwari/ntl-exact-corpus-v3                               17009   16236     0        0       9     17009     773   True        0.0
+aromalvk/ntl-extra-merged                                        15761   15156     0        0      18     15761     605   True        0.0
+samarth1006/nthl-pool-v10                                        54401   53946     0        0      18     54401     455   True        0.0
+hongjianhe/ntl-v16-public-input-snapshot                        190698  190304     0        0      18    195097     394   True        0.0
+morginalium/name-that-llm-clean-pool-v1                         190588  190304     0        0      18    420600     284   True        0.0
+chesteryuan/ntl-dataset-modify                                    2699       0  2498        0      18      2699     201  False        0.0
+ankiteshtiwari/ntl-exact-corpus-v2                                5358    5179     0        0      12      5358     179   True        0.0
+zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations         834     724     0        0       8       834     110   True        0.0
+harshitkmr/ntl-pool-s3                                           66052   66011     0        0      18     66052      41   True        0.0
+cosmorin/name-that-llm-audited-external-response-sample            180     162     0        0      18       180      18   True        0.0
+mohitnehete2005/ntl-external-clean                                3736    3720     0        0      18      3736      16   True        0.0
+HLDKNotFound/name-that-llm-dataset                               51600   49050  2550        0      18    146978       0   True        0.0
+adityashukla1908/ntl-q8pool                                     158551  155852  2699        0      18    158551       0   True        0.0
+arshianrax/name-that-llm-dataset                                  2699       0  2699        0      18      2699       0  False        0.0
+cdtmc/ntl                                                         2699       0  2699        0      18      2699       0  False        0.0
+mahapatraashok/name-that-llm                                      2699       0  2699        0      18      2699       0  False        0.0
+mansianilkadam/name-that-llm-data                                 2699       0  2699        0      18      2699       0  False        0.0
+mercurydust/ntllm-chatgpt-a-b                                     2699       0  2699        0      18     13495       0  False        0.0
+qiuzilang/ntl-dataset                                             2699       0  2699        0      18      2699       0  False        0.0
+rayanbabur/ntl-curated-pool                                      54000   54000     0        0      18     54000       0   True        0.0
+sangramrout/name-that-llm-halo-train                            121276  118577  2699        0      18    250648       0   True        0.0
+satoengineer/name-that-models                                     2699       0  2699        0      18      2699       0  False        0.0
+souhardyatalukdar/ntl-data                                        2699       0  2699        0      18      2699       0  False        0.0
+suyuchuan/name-that-llm-train-style-features-csv                  2699       0  2699        0      18      2699       0  False        0.0
+tensura911/ntl-v101-tpu-data                                    215809  215809     0        0      18    215809       0   True        0.0
+432 s
+### count_new2 끝

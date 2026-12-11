@@ -7483,3 +7483,14 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 - 제출 59630638(12-10 02:20 UTC, 설명 없음, 우리 git·expq 기록 없음): **LB 0.560**. 팀 제출로 봅니다(S7 24회).
 - 우리 판정에는 쓰지 않습니다. 12-10 UTC 몫 셈에 1회로 넣습니다(우리 0회, 팀 1회).
+
+## 실험 20-H17. 위쪽 무리 조사 — Open Pool 판 22 밖 공개 데이터 크기 표 — PASS 제안: 새 데이터 대회 꼴 305,320행(엄격 145,235, adisak 하나 110,836) ≥ 50,000 (CPU만, GPU · TPU 0, 제출 0)
+
+- 왜: S8 반성 25회 3.4. 남은 카드 위 끝 0.738, 0.76 무리 가설 0개. H11(tpul24 −0.0745)이 데이터 · 학습량 차이를 가리킴.
+- 한 것: Kaggle 검색어 37개(2,406 데이터셋) + HF 23개(651) → 대회용 표 데이터 147개 받아 라벨 18개로 맞춤(규칙은 survey.md 0장) → 판 22 · train · test 글 키, 앞 25단어 키, TF-IDF train cos ≥ 0.3 뺌.
+- 결과: 대회 꼴 새 행 305,320. 엄격 셈(모음판 · 라이선스 other · train 재생성 · proxy · train 글 든 것 뺌, 30 ~ 300단어) 145,235 — `adisak/name-that-llm-generated-passages-18-models`(CC BY 4.0, 유료 API로 올린 이가 생성, 111,480행) 110,836. 판 22와 cos ≥ 0.8 0.9 %. 판 22 출처 중 12-08 뒤 새 판 0개.
+- (b) 0.76 위 팀원 글 없음. 데이터 양 근거(764822: 27B 29k → 250k에서 fold 0 0.596 → 0.711)와 반대 근거(766982: train과 잘 갈리는 출처는 CV만 오름, 공개 sibling 데이터 LB 변화 없음)가 함께 있음.
+- (c) 공개 v5 = pool 119,899 × 2 epoch → 대회 × 2. tpul24 = 77,820 × 1 → 대회 × 2. 행 수 비 0.65 · epoch 비 0.5 · 학습량 비 0.32. 저자 곡선(38k → 0.57, 120k → 0.614)으로 보면 차이는 데이터 쪽이 큼(약 6 : 4, 추정).
+- 설계안(S1이 띄움): H16 코드에 추가 행만 adisak 약 109,060행으로, q8v5 6일, TPU 약 6.6h / 8.3h(추정). 관문: 출처별 train-vs-source AUC < 0.9.
+- 파일: [design.md](analysis_v20/H17_datasurvey/design.md)(b2d70fa, 덧붙임 b9767cb), [survey.md](analysis_v20/H17_datasurvey/survey.md), [result.md](analysis_v20/H17_datasurvey/result.md), 코드 `scan.py` · `scan_extra.py` · `count_new2.py` · `poolsim.py` · `tables.py`.
+- 삭제함: 받은 원본 dl 7.7 GB · hfdl 0.43 GB · rows 2.8 GB 등. 남김: `out/v20/H17/`(125 MB).
