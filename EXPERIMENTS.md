@@ -7300,6 +7300,18 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 - 제출 59595056(`ntl-v19-h5-apack` v1) → **LB 0.725**(12-10 03:0x 확인). Av20c 0.729 대비 Δ = −0.004(띠 ≤ −0.004 닫음). 원인 추정: pack 특징이 공개 train 특징(pack 없이 계산)과 어긋남(v19-H7 sd 2~8%). pack을 쓰는 ApackDc3·ApackD·AS27·AS27w2는 내지 않음. [result.md](analysis_v19/H5_apack/result.md).
 
+## 실험 20-H16(빌드). TPU warm-start 묶음 — 공개 v5 어댑터에서 A 칸 q8v5 · ll8v5 · q14v5 × (f0..f4 + full), 일마다 K0 문 — 빌드 · CPU 점검 PASS, S1이 TPU push(04:22) (CPU만, GPU · TPU 0, 제출 0)
+
+- 왜: v20-H11 FAIL(베이스부터 −0.0745) 뒤 다음 TPU 카드(R58 · R59). #4 레시피(H10 q8ws: 공개 `<칸>_fk` → 추가 행 5,004 × 1 → B0 fold ≠ k 대회 행 × 1)를 TPU 한 세션에 세 칸 18일 + x2 변형 18일로.
+- 실행 꼴: 8B 칸 = 칩 하나에 프로세스 하나(9행 조각 × 2, H11 실측 12.09GB), q14v5 = SPMD 메시 4 × 2(H13 주석, 20행 조각). 일마다 업데이트 전 fold k 예측 vs 공개 정직 OOF(cos 중앙값 ≥ 0.999 · argmax ≥ 0.98)를 못 넘으면 그 일만 멈춤. 내보내기는 공개 파일 셋 그대로(키 순서 · dtype · config 바이트, q14v5 24 ~ 26층 42개 공개 바이트). H11 "loss nan"은 로그 자리표시(무해).
+- 점검: CPU 시험(작은 몸통 3종 · 진짜 토크나이저 · 가짜 공개 어댑터) 24일 done, K0 PASS, A `l24_predict` fp32 일치 **≤ 1.4e-5**, fp16 ≤ 0.032, q14v5 keep 24 대조 1.80, 음성 대조(라벨 굴린 OOF) 6일 모두 k0_fail. **H10 식 일치**(fp32 · dropout 0, 첫 3 업데이트): 9행 × 2 · 6행 × 3 · 20행 × 1 모두 **≤ 1.8e-6**(문턱 1e-4). Kaggle CPU 점검(XLA 길 · 실가중치 적재, `ntl-v20-h16-chk` v2)은 T1 시간 안에 안 끝나 **대기** — 같은 일을 TPU 커널 안 K0 문이 함.
+- 판정 길(결과 전 고정, design 6장): GPU `ntl-v20-h16-astyle`(A 꼴 fp16, T4 약 0.5 ~ 0.9h)이 주 입력, TPU bf16 OOF는 1차 읽기. 칸마다 공개 B0 OOF(0.6142 / 0.5968 / 0.6346) 대비 Δ ≥ +0.010 · 구간 아래 > 0 → A 칸 바꾸기 후보. `judge_h16.py`.
+- 고친 것(결과 전): 큐 채우기 창을 SPMD 차례가 처음 기다린 때로 고정(x2가 q14v5를 밀어내지 않게), npz ids를 'U'로.
+- 데이터셋 `blkbeansoymilk/ntl-v20h16-data`(비공개): 공개 OOF A 순서 · fold_B0 · 추가 행.
+
+파일: 설계 [design.md](analysis_v20/H16_tpuws/design.md)(c0f05d1), 결과 [result.md](analysis_v20/H16_tpuws/result.md), 코드 `analysis_v20/H16_tpuws/`(빌드 23681b8), budget_5w 4장 1f9b199.
+- 삭제함: scratchpad 시험 산출물 약 156 MB(로그는 `logs/`로 옮김).
+
 ## 실험 20-H11. #14 TPU-L24 q8v5 칸 베이스부터(Open Pool 판 20 + cl6 레시피, B0 fold) — FAIL Δ −0.0745 (TPU v5e-8 3.34h, 제출 0)
 
 - 왜: A q8v5 칸(몫 약 0.19)을 TPU에서 베이스부터 다시 학습해 공개 q8v5보다 나은 칸을 얻을 수 있는지(R51, budget #14).
