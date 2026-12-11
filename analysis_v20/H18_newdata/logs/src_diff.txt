@@ -1,0 +1,36 @@
+--- H16/src/main_prep.py
++++ H18/main_prep.py
+@@ -15,6 +15,7 @@
+ #      public <cell>_fk -> extra rows (5,004, Open Pool v20) x 1 -> competition rows of B0 folds != k x 1; full: public <cell> -> extra -> all rows.
+ #      8B cells: one process per TPU chip (ntl_ws.py xla1); q14v5: one SPMD process over the 8 chips, mesh 4 data x 2 model (ntl_ws.py spmd).
+ #      Then the same cells with the extra rows x 2 (R58 filling). Design analysis_v20/H16_tpuws/design.md (c0f05d1); base code v20-H12 / H13) ----
++os.environ.setdefault('H16_RUNS', 'q8v5')   # v20-H18: the q8v5 cell only (baked)
+ ENV = os.environ.get
+ QUICK = ENV('H12_QUICK', '0') == '1'   # True = a few minutes on tiny models, only to check that everything runs
+ MODELS = {'qwen3_8b': dict(repos=['Qwen/Qwen3-8B-Base'], kaggle_parts=('/qwen-3/', '/8b-base/'), keep=24, final_norm=True, a_keep=24),
+@@ -27,7 +28,7 @@
+     v = ENV('H16_K0_' + cell, '')
+     return tuple(float(x) for x in v.split(',')) if v else K0_DEFAULT
+ RUNS = [  # priority order (design 4.1); est_h = one item (8B: one job on one chip; SPMD: all 6 jobs), before the measured scale
+-    dict(name='q8v5', cell='q8v5', model='qwen3_8b', a_name='q8v5', extra_epochs=1, mode='xla1', est_h=0.60),
++    dict(name='q8v5', cell='q8v5', model='qwen3_8b', a_name='q8v5', extra_epochs=1, mode='xla1', est_h=4.77),   # v20-H18 G3
+     dict(name='ll8v5', cell='ll8v5', model='llama31_8b', a_name='ll8v5', extra_epochs=1, mode='xla1', est_h=0.65),
+     dict(name='q14v5', cell='q14v5', model='qwen3_14b', a_name='q14v5', extra_epochs=1, mode='spmd', est_h=1.50),
+     dict(name='q8v5x2', cell='q8v5', model='qwen3_8b', a_name='q8v5', extra_epochs=2, mode='xla1', est_h=0.89),
+@@ -86,7 +87,7 @@
+ if N_TRAIN_ROWS: train = train.groupby(train.id.map(_fmap), group_keys=False).head(max(1, N_TRAIN_ROWS // 5)).reset_index(drop=True)
+ y = train.model.map(C2I).values; n_tr = len(train); FOLD = train.id.map(_fmap).values.astype(int)
+ print('B0 folds:', np.bincount(FOLD).tolist())
+-EX = pd.read_parquet(one('rows_nq8_p0.parquet', 'blkbeansoymilk/ntl-v20h16-data'), columns=['text', 'model', 'prompt_group'])
++EX = pd.read_parquet(one('rows_h18_adisak.parquet', 'blkbeansoymilk/ntl-v20h18-data'), columns=['text', 'model', 'prompt_group'])   # v20-H18: new data (adisak, CC BY 4.0) instead of the 5,004 Open Pool v20 rows
+ assert EX.model.isin(set(CLASSES)).all() and len(set(EX.text) & set(train.text)) == 0
+ if N_EXTRA_ROWS: EX = EX[EX.prompt_group.isin(EX.groupby('model').prompt_group.first())].groupby('model', group_keys=False).head(max(1, N_EXTRA_ROWS // 18)).reset_index(drop=True)   # CPU test: a few multi-row groups per class
+ print('extra rows %d | prompt groups %d | per class min %d max %d' % (len(EX), EX.prompt_group.nunique(), EX.model.value_counts().min(), EX.model.value_counts().max()))
+--- H16/src/main_results.py
++++ H18/main_results.py
+@@ -37,4 +37,4 @@
+ os.makedirs(OUT + '/logs', exist_ok=True)
+ for f in glob.glob(WORK + '/logs/*.log'): shutil.copy(f, OUT + '/logs/')
+ for f in glob.glob(WORK + '/runs/*.json') + glob.glob(WORK + '/models/*.json'): shutil.copy(f, OUT + '/logs/')
+-stage('done | output %.1f GB: %s (results, logs), %s (A-format weights per run) -> next: kernel ntl-v20-h16-astyle (A-style fp16 OOF, design 6)' % (du_gb(KW), OUT, WSTAGE))
++stage('done | output %.1f GB: %s (results, logs), %s (A-format weights per run) -> next: kernel ntl-v20-h18-astyle (A-style fp16 OOF, design 6)' % (du_gb(KW), OUT, WSTAGE))

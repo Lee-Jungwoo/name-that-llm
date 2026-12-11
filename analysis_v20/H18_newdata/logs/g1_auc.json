@@ -1,0 +1,103 @@
+{
+ "adisak/name-that-llm-generated-passages-18-models (H18 rows)": {
+  "rows": 109060,
+  "sampled": 8000,
+  "grouped": true,
+  "auc_word": 0.8355992034086699,
+  "auc_char": 0.8316645053723601,
+  "rule": "\uc500 (\u2264 0.9)"
+ },
+ "alisheryusufov/name-that-llm-13k-api-responses-with-provenance": {
+  "rows": 13091,
+  "sampled": 8000,
+  "grouped": false,
+  "auc_word": 0.9867001204149686,
+  "auc_char": 0.987075722489811,
+  "rule": "\ube8c (> 0.9)"
+ },
+ "markbarney/ntl-matched-passages-five-models-1k": {
+  "rows": 12912,
+  "sampled": 8000,
+  "grouped": false,
+  "auc_word": 0.8439942571322712,
+  "auc_char": 0.8295518247499074,
+  "rule": "\uc500 (\u2264 0.9)"
+ },
+ "nischaydnk/ntl-topic-synthetic-18llms": {
+  "rows": 4064,
+  "sampled": 4064,
+  "grouped": false,
+  "auc_word": 0.9630821637060096,
+  "auc_char": 0.9607335795118053,
+  "rule": "\ube8c (> 0.9)"
+ },
+ "rushkiller/name-that-llm-v2-r22": {
+  "rows": 1265,
+  "sampled": 1265,
+  "grouped": false,
+  "auc_word": 0.7404056838501158,
+  "auc_char": 0.7156988315098404,
+  "rule": "\uc500 (\u2264 0.9)"
+ },
+ "ghazarosbarseghyan91/ntl-host-gpt56-siblings": {
+  "rows": 1175,
+  "sampled": 1175,
+  "grouped": false,
+  "auc_word": 0.9558865773769639,
+  "auc_char": 0.9521376711626843,
+  "rule": "\ube8c (> 0.9)"
+ },
+ "leotang09/name-that-llm-fleet-corpus": {
+  "rows": 734,
+  "sampled": 734,
+  "grouped": false,
+  "auc_word": 0.9964559484641097,
+  "auc_char": 0.9941218515688018,
+  "rule": "\ube8c (> 0.9)"
+ },
+ "shakshamkarkiii/ntl-own-matched-b1": {
+  "rows": 689,
+  "sampled": 689,
+  "grouped": false,
+  "auc_word": 0.9981619811885389,
+  "auc_char": 0.9977812564025488,
+  "rule": "\ube8c (> 0.9)"
+ },
+ "c0nn1e/ntl-qwen38-max-thinking-passages": {
+  "rows": 469,
+  "sampled": 469,
+  "grouped": false,
+  "auc_word": 0.9270755732795293,
+  "auc_char": 0.9242466016395554,
+  "rule": "\ube8c (> 0.9)"
+ },
+ "(ref) rows_nq8_p0 = H16 extra, Open Pool v20": {
+  "rows": 5004,
+  "sampled": 5004,
+  "grouped": true,
+  "auc_word": 0.7288757360173366,
+  "auc_char": 0.7131030262858998,
+  "rule": "\ucc38\uace0"
+ },
+ "_adisak_by_label": {
+  "claude-fable-5": 0.9036062165069437,
+  "claude-opus-4-6": 0.9413818230005051,
+  "claude-opus-4-8": 0.9300271959923005,
+  "claude-opus-5": 0.9481131526873431,
+  "claude-sonnet-5": 0.9277247635517727,
+  "gemini-3.1-pro-preview": 0.9715996407917937,
+  "gemini-3.6-flash": 0.9564432164940584,
+  "gemini-3.7-flash": 0.9399493228567313,
+  "gemini-3.8-flash": 0.9293470516145581,
+  "glm-5.3": 0.888848096385976,
+  "glm-5.3-flash": 0.8841841422749167,
+  "gpt-5.5": 0.9434267379393619,
+  "gpt-5.6-luna": 0.9249733697665802,
+  "gpt-5.6-sol": 0.9154095498332716,
+  "gpt-5.6-terra": 0.9229604020007411,
+  "gpt-6-astra": 0.9467332345313079,
+  "kimi-k3": 0.8737866678214955,
+  "qwen3.8-max": 0.9363178862496548
+ },
+ "_verdict": "PASS (adisak AUC 0.8356 \u2264 0.9): adisak\ub85c \uc9c0\uc74c"
+}

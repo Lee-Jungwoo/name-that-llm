@@ -1,0 +1,67 @@
+transformers 5.24.1 | torch 2.15.0+cpu | TPU chips seen: 0 [] | TPU type env: ? | QUICK True | TIME_LIMIT_H 12.0 | runs ['q8v5'] | K0 {'q8v5': (0.999, 0.98), 'll8v5': (0.999, 0.98), 'q14v5': (0.999, 0.98)}
+B0 folds: [20, 20, 20, 20, 20]
+extra rows 87 | prompt groups 18 | per class min 2 max 5
+public q8v5 B0 OOF: plain BA 0.0497 on 100 rows (fold 0 0.0833)
+public ll8v5 B0 OOF: plain BA 0.0185 on 100 rows (fold 0 0.0417)
+public q14v5 B0 OOF: plain BA 0.0224 on 100 rows (fold 0 0.0000)
+public adapters: {'q8v5:f0': '/tmp/claude-1001/s/059256008100/scratchpad/h18/ct/input_neg/adapters/q8v5_f0', 'q8v5:full': '/tmp/claude-1001/s/059256008100/scratchpad/h18/ct/input_neg/adapters/q8v5', 'll8v5:f0': '/tmp/claude-1001/s/059256008100/scratchpad/h18/ct/input_neg/adapters/ll8v5_f0', 'll8v5:full': '/tmp/claude-1001/s/059256008100/scratchpad/h18/ct/input_neg/adapters/ll8v5', 'q14v5:f0': '/tmp/claude-1001/s/059256008100/scratchpad/h18/ct/input_neg/adapters/q14v5_f0', 'q14v5:full': '/tmp/claude-1001/s/059256008100/scratchpad/h18/ct/input_neg/adapters/q14v5'}
+competition 100 + extra 87 passages | runs ['q8v5'] | jobs per run ['f0', 'f1', 'f2', 'f3', 'f4', 'full']
+one-chip backend cpu on 3 chips | SPMD backend cpu over 3 | runs ['q8v5']
+[0.00 h] queue: 6 items | one-chip slots 3 | SPMD over 3 | time limit 12.00 h
+!!! qwen3_8b: disk free 31.3 GB < 0.0 + 8 GB -> read from the input mount (slower start)
+base qwen3_8b from /tmp/claude-1001/s/059256008100/scratchpad/h18/ct/models/tinyq -> /tmp/claude-1001/s/059256008100/scratchpad/h18/ct/models/tinyq: 10 shard(s), 0.0 GB (0 s)
+[0.00 h] READY qwen3_8b kaggle:/tmp/claude-1001/s/059256008100/scratchpad/h18/ct/models/tinyq | layers 26 (keep 24, A keep 24) | hidden 32 | depths [2, 4, 6, 8, 12, 16, 20, 24] | final norm True | first token BOS False | tokens 0.03M (max 384) | at the limit 0.00 % | weights 0.0 GB
+[0.00 h] START q8v5:f0 on chip(s) [0] (try 1, backend cpu) | est 4.77 h | left 12.00 h | RAM free 16 GB | disk free 31 GB
+[ws cpu q8v5 f0 | 0.00 h] qwen3_8b on cpu | backend cpu | devices 1, mesh None | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm True | fp32 | chunk 3 micros x 3 slots, 6 micros per update | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[ws cpu q8v5 f0 | 0.00 h] job f0 | public /tmp/claude-1001/s/059256008100/scratchpad/h18/ct/input_neg/adapters/q8v5_f0 -> 168 LoRA modules loaded (0 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 87 x 1
+[ws cpu q8v5 f0 | 0.00 h] K0 q8v5 f0 | cos median -0.136474 (min -0.359144, p05 -0.304133) | argmax agree 0.0000 | BA ours 0.0833 vs public OOF 0.0833 | FAIL (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q8v5 f0 | 0.00 h] !!! job f0 STOPPED by the K0 gate (no export)
+[ws cpu q8v5 f0 | 0.00 h] over | jobs done [] of ['f0'] | total 0.00 h | XLA compiles 0
+[0.01 h] END q8v5 exit 4 | 0.00 h | jobs {'f0': 'k0_fail'}
+[0.01 h] START q8v5:f1 on chip(s) [0] (try 1, backend cpu) | est 4.77 h | left 11.99 h | RAM free 16 GB | disk free 31 GB
+[ws cpu q8v5 f1 | 0.00 h] qwen3_8b on cpu | backend cpu | devices 1, mesh None | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm True | fp32 | chunk 3 micros x 3 slots, 6 micros per update | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[ws cpu q8v5 f1 | 0.00 h] job f1 | public /tmp/claude-1001/s/059256008100/scratchpad/h18/ct/input_neg/adapters/q8v5_f1 -> 168 LoRA modules loaded (0 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 87 x 1
+[ws cpu q8v5 f1 | 0.00 h] K0 q8v5 f1 | cos median -0.185230 (min -0.573920, p05 -0.497517) | argmax agree 0.0000 | BA ours 0.0833 vs public OOF 0.1111 | FAIL (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q8v5 f1 | 0.00 h] !!! job f1 STOPPED by the K0 gate (no export)
+[ws cpu q8v5 f1 | 0.00 h] over | jobs done [] of ['f1'] | total 0.00 h | XLA compiles 0
+[0.01 h] END q8v5 exit 4 | 0.00 h | jobs {'f1': 'k0_fail'}
+[0.01 h] START q8v5:f2 on chip(s) [0] (try 1, backend cpu) | est 4.77 h | left 11.99 h | RAM free 16 GB | disk free 31 GB
+[ws cpu q8v5 f2 | 0.00 h] qwen3_8b on cpu | backend cpu | devices 1, mesh None | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm True | fp32 | chunk 3 micros x 3 slots, 6 micros per update | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[ws cpu q8v5 f2 | 0.00 h] job f2 | public /tmp/claude-1001/s/059256008100/scratchpad/h18/ct/input_neg/adapters/q8v5_f2 -> 168 LoRA modules loaded (0 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 87 x 1
+[ws cpu q8v5 f2 | 0.00 h] K0 q8v5 f2 | cos median -0.038030 (min -0.279111, p05 -0.259303) | argmax agree 0.0000 | BA ours 0.0833 vs public OOF 0.0333 | FAIL (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q8v5 f2 | 0.00 h] !!! job f2 STOPPED by the K0 gate (no export)
+[ws cpu q8v5 f2 | 0.00 h] over | jobs done [] of ['f2'] | total 0.00 h | XLA compiles 0
+[0.01 h] END q8v5 exit 4 | 0.00 h | jobs {'f2': 'k0_fail'}
+[0.01 h] START q8v5:f3 on chip(s) [0] (try 1, backend cpu) | est 4.77 h | left 11.99 h | RAM free 16 GB | disk free 31 GB
+[ws cpu q8v5 f3 | 0.00 h] qwen3_8b on cpu | backend cpu | devices 1, mesh None | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm True | fp32 | chunk 3 micros x 3 slots, 6 micros per update | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[ws cpu q8v5 f3 | 0.00 h] job f3 | public /tmp/claude-1001/s/059256008100/scratchpad/h18/ct/input_neg/adapters/q8v5_f3 -> 168 LoRA modules loaded (0 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 87 x 1
+[ws cpu q8v5 f3 | 0.00 h] K0 q8v5 f3 | cos median -0.063687 (min -0.513422, p05 -0.446052) | argmax agree 0.0000 | BA ours 0.0000 vs public OOF 0.0833 | FAIL (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q8v5 f3 | 0.00 h] !!! job f3 STOPPED by the K0 gate (no export)
+[ws cpu q8v5 f3 | 0.00 h] over | jobs done [] of ['f3'] | total 0.00 h | XLA compiles 0
+[0.02 h] END q8v5 exit 4 | 0.00 h | jobs {'f3': 'k0_fail'}
+[0.02 h] START q8v5:f4 on chip(s) [0] (try 1, backend cpu) | est 4.77 h | left 11.98 h | RAM free 16 GB | disk free 31 GB
+[ws cpu q8v5 f4 | 0.00 h] qwen3_8b on cpu | backend cpu | devices 1, mesh None | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm True | fp32 | chunk 3 micros x 3 slots, 6 micros per update | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[ws cpu q8v5 f4 | 0.00 h] job f4 | public /tmp/claude-1001/s/059256008100/scratchpad/h18/ct/input_neg/adapters/q8v5_f4 -> 168 LoRA modules loaded (0 public tensors above layer 23 kept as they are) | competition train 80 | held-out 20 | extra 87 x 1
+[ws cpu q8v5 f4 | 0.00 h] K0 q8v5 f4 | cos median -0.115258 (min -0.425896, p05 -0.416718) | argmax agree 0.0000 | BA ours 0.0000 vs public OOF 0.0000 | FAIL (thr cos 0.9990, argmax 0.980) | 1 s
+[ws cpu q8v5 f4 | 0.00 h] !!! job f4 STOPPED by the K0 gate (no export)
+[ws cpu q8v5 f4 | 0.00 h] over | jobs done [] of ['f4'] | total 0.00 h | XLA compiles 0
+[0.02 h] END q8v5 exit 4 | 0.00 h | jobs {'f4': 'k0_fail'}
+[0.02 h] START q8v5:full on chip(s) [0] (try 1, backend cpu) | est 4.77 h | left 11.98 h | RAM free 16 GB | disk free 31 GB
+[ws cpu q8v5 full | 0.00 h] qwen3_8b on cpu | backend cpu | devices 1, mesh None | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm True | fp32 | chunk 3 micros x 3 slots, 6 micros per update | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[ws cpu q8v5 full | 0.00 h] job full | public /tmp/claude-1001/s/059256008100/scratchpad/h18/ct/input_neg/adapters/q8v5 -> 168 LoRA modules loaded (0 public tensors above layer 23 kept as they are) | competition train 100 | held-out 0 | extra 87 x 1
+[ws cpu q8v5 full | 0.00 h] K0 q8v5 full | fold K0 files 5, PASS 0 -> STOP
+[ws cpu q8v5 full | 0.00 h] !!! job full STOPPED by the K0 gate (no export)
+[ws cpu q8v5 full | 0.00 h] over | jobs done [] of ['full'] | total 0.00 h | XLA compiles 0
+[0.02 h] END q8v5 exit 4 | 0.00 h | jobs {'full': 'k0_fail'}
+[0.02 h] queue over | done 0 [] | failed ['q8v5:f0 (k0_fail)', 'q8v5:f1 (k0_fail)', 'q8v5:f2 (k0_fail)', 'q8v5:f3 (k0_fail)', 'q8v5:f4 (k0_fail)', 'q8v5:full (k0_fail)'] | skipped [] | scale {}
+
+==== q8v5 (cell q8v5, extra x 1) ====
+ job  status                          k0 curve hours speed
+  f0 k0_fail FAIL cos -0.13647 arg 0.000         nan      
+  f1 k0_fail FAIL cos -0.18523 arg 0.000         nan      
+  f2 k0_fail FAIL cos -0.03803 arg 0.000         nan      
+  f3 k0_fail FAIL cos -0.06369 arg 0.000         nan      
+  f4 k0_fail FAIL cos -0.11526 arg 0.000         nan      
+full k0_fail                        stop         nan      
+A-format folders: []
+[0.02 h] done | output 0.0 GB: /tmp/claude-1001/s/059256008100/scratchpad/h18/ct/working_neg/ntl_h16_tpu (results, logs), /tmp/claude-1001/s/059256008100/scratchpad/h18/ct/working_neg/ntl_h16_weights (A-format weights per run) -> next: kernel ntl-v20-h18-astyle (A-style fp16 OOF, design 6)

@@ -7494,3 +7494,14 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 설계안(S1이 띄움): H16 코드에 추가 행만 adisak 약 109,060행으로, q8v5 6일, TPU 약 6.6h / 8.3h(추정). 관문: 출처별 train-vs-source AUC < 0.9.
 - 파일: [design.md](analysis_v20/H17_datasurvey/design.md)(b2d70fa, 덧붙임 b9767cb), [survey.md](analysis_v20/H17_datasurvey/survey.md), [result.md](analysis_v20/H17_datasurvey/result.md), 코드 `scan.py` · `scan_extra.py` · `count_new2.py` · `poolsim.py` · `tables.py`.
 - 삭제함: 받은 원본 dl 7.7 GB · hfdl 0.43 GB · rows 2.8 GB 등. 남김: `out/v20/H17/`(125 MB).
+
+## 실험 20-H18(빌드). 새 데이터 warm-start 판(TPU) — H16 코드 그대로, q8v5 추가 행 5,004 → adisak 109,060행 — 관문 G1 · G2 · G3 PASS, CPU 시험 PASS, push 대기(S1, R59 고침) (CPU만, GPU · TPU 0, 제출 0)
+
+- 왜: v20-H17 PASS 제안(Open Pool 밖 새 데이터 ≥ 50,000행). 바꾸는 요소 하나 = stage 1 추가 행 파일. 판정 Δ ≥ +0.010 vs 공개 q8v5 B0 0.6142(A 꼴 fp16, 구간 아래 > 0).
+- G1(train-vs-source AUC, TF-IDF + LR, 프롬프트 묶음 CV): **adisak 0.8356 ≤ 0.9 → 씀**. 참고 판 20(H16 추가 행) 0.7289. 다른 출처 6개는 > 0.9(alisheryusufov 0.987 등), ≤ 0.9는 markbarney 0.844 · rushkiller 0.740(합 14,177행). adisak 라벨별 AUC는 0.87 ~ 0.97(라벨 차이까지 갈라 높게 나옴, 정보).
+- G2: 109,060행(reroute 1,776 뺌), 프롬프트 묶음 9,011. 라벨 최대 / 최소 70.8배(gemini-3.8-flash 130, 3.7-flash 2,644). class weight 없음(H16 그대로).
+- G3: 추가 118,014칸(H16 셈 재현 7,605 일치) → 일 4.77h, 세션 5.17h / 8.3h(≤ 7.47 PASS, 큐 규칙 PASS). R58 채움 62 % — q8v5 한 칸 · 6칩 동시라 까닭 적음.
+- 빌드: 데이터셋 `blkbeansoymilk/ntl-v20h18-data`(비공개, parquet 1개, 공개 글만), 커널 `ntl-v20-h18-tpunew`(sha256 3ed6c3f2…, H16 src에서 +/− 7줄만 다름, `cl6_load` · `ntl_ws` · `main_queue` 바이트 같음), astyle `ntl-v20-h18-astyle`, `judge_h18.py`. CPU 시험(H16 cpu_test import): 6일 done · K0 · fp32 1.1e-5 · 음성 대조 · 행 출처 (d) **PASS**.
+- 다음: H16 첫 결과(K0 · q8v5 1차) 뒤 TL ≥ 6.3h면 S1 push(이번 주 쿼터 약 3.9h 남음 추정 → 주 갱신 뒤). 장부 E 미정.
+- 파일: [design.md](analysis_v20/H18_newdata/design.md)(9ce1e92), [result.md](analysis_v20/H18_newdata/result.md), 코드 `make_data.py` · `g1_auc.py` · `g3_time.py` · `build_kernel.py` · `build_astyle.py` · `cpu_test_h18.py` · `judge_h18.py`.
+- 삭제함: scratchpad 시험 214 MB · 토크나이저 39 MB. 남김: `out/v20/H18/ds/`(60 MB) · `src_adisak/`(40 MB, 판정 뒤 지움).
