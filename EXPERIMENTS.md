@@ -7300,6 +7300,17 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 - 제출 59595056(`ntl-v19-h5-apack` v1) → **LB 0.725**(12-10 03:0x 확인). Av20c 0.729 대비 Δ = −0.004(띠 ≤ −0.004 닫음). 원인 추정: pack 특징이 공개 train 특징(pack 없이 계산)과 어긋남(v19-H7 sd 2~8%). pack을 쓰는 ApackDc3·ApackD·AS27·AS27w2는 내지 않음. [result.md](analysis_v19/H5_apack/result.md).
 
+## 실험 20-H11. #14 TPU-L24 q8v5 칸 베이스부터(Open Pool 판 20 + cl6 레시피, B0 fold) — FAIL Δ −0.0745 (TPU v5e-8 3.34h, 제출 0)
+
+- 왜: A q8v5 칸(몫 약 0.19)을 TPU에서 베이스부터 다시 학습해 공개 q8v5보다 나은 칸을 얻을 수 있는지(R51, budget #14).
+- 실행: `ntl-v20-h11-tpul24` 12-11 04:49 push → 23:22 RUNNING → 02:2x COMPLETE(3.34h). 일 6/6 done, failed 0, RECOMPILING 0.
+- 실측: 8B 24층 **7.3 rows/s/칩**(stage 1 77.8k행 2.8 ~ 2.9h), peak **12.09 / 16.91 GB**. 세션 8.3h의 40%(R58 미달).
+- 판정 입력(q8v5_oof_B0 대비 단독 BA): ours **0.5397** vs 공개 0.6142, **Δ −0.0745 [−0.0928, −0.0545]**, P(Δ>0) 0.000, 고침 245 / 망침 446, f 0.389 → **FAIL**. fold별 모두 음(−0.050 ~ −0.095).
+- 뜻(추정): 공개 q8v5는 우리가 모르는 데이터 · epoch로 학습됐고, 판 20 + cl6 레시피 베이스부터로는 못 따라감. 관문(< 0.580)에 걸려 TPU2 · TPU3(둘 다 베이스부터) push 안 함. 다음 TPU 카드는 공개 어댑터 warm-start(v20-H16).
+- 외부: 공개 cl6 TPU 코드(apache-2.0), Qwen3-8B-Base(Apache 2.0), Open Pool 판 20(`crtproduction`, CC BY-SA 4.0).
+- 파일: [result.md](analysis_v20/H11_tpul24/result.md) 5장, `out/v20/H11/run/ntl_h11_tpu/`(oof · 로그), `out/v20/H11/judge/h11_oof_ntl.npz`.
+- 삭제함: `out/v20/H11/run/ntl_h11_weights/` 1.4 GB(원 `.pt` + A 꼴 어댑터, FAIL).
+
 ## 실험 20-H15(빌드). #13 q14v5 warm-start PC판 — nf4 학습(R61), 판정은 fp16 A 꼴(층 묶음 스트리밍) — 빌드 · CPU 시험 PASS, PC 넣을 거리 준비(실행 안 함) (CPU만, GPU 0, Kaggle 0, 제출 0)
 
 - 왜: S8 반성 24회 3.2, R61. PC 3060 장부의 A 칸 카드는 #4 하나뿐입니다. #13 q14v5(A 몫 약 0.29, E +0.0008, 추정)는 Kaggle 12.3 ~ 17.7h 카드인데, PC로 옮기면 Kaggle 0h입니다.

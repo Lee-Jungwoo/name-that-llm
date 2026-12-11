@@ -40,3 +40,14 @@
 ## 삭제함
 - `out/v20/H11/dl/ntl_open_pool.parquet`(122,298,391 B, 우리 데이터셋 `ntl-open-pool-v20` 사본, 다시 받을 수 있음). 남김: `out/v20/H11/ds/`(43 MB, 다시 낼 때 씀).
 - CPU 시험 산출물은 세션 scratchpad에만 있었습니다(저장소 밖).
+
+## 5. 결과 (12-12 02:2x, S1)
+- 실행: COMPLETE 3.34h(12-11 23:0x 무렵 시작 추정 ~ 02:2x), 일 6/6 done, failed 0, RECOMPILING 멈춤 0, XLA 컴파일 18 ~ 28회. 세션 8.3h의 40%만 씀(R58 미달, 일 6개 · 칩 8개라 2칩 놂).
+- 속도 · 메모리 실측(8B 24층, v5e 칩 하나): stage 1 **7.3 rows/s/칩**(8,647 step, 2.77 ~ 2.94h), stage 2 7.3 ~ 8.2 rows/s, 0.15 ~ 0.18h. peak **12.09 / 16.91 GB**.
+- stage 1 held-out BA_zero(4점검): 0.27 ~ 0.35 → 0.44 ~ 0.47. stage 2 끝 0.52 ~ 0.56. stage 2 첫 step loss nan 5건(그 뒤 유한, skipped 처리 추정).
+- **판정 입력 (v20-H11, q8v5_oof_B0 대비 단독 BA): ours 0.5397 vs 공개 0.6142, Δ −0.0745 [−0.0928, −0.0545], P(Δ>0) 0.000, 고침 245 / 망침 446, f 0.3894 → FAIL**(design 4장). fold별 Δ −0.050 ~ −0.095, 모두 음.
+- 뜻: 베이스부터 Open Pool 판 20 + cl6 레시피로는 공개 q8v5(학습 데이터 · epoch 모름)에 0.075 못 미침. **TPU2(같은 베이스부터 q8v5, 관문 < 0.580) · TPU3(q14v5 베이스부터, 같은 관문) push 안 함.**
+- 다음(S1): TPU에서 **베이스부터가 아니라 공개 어댑터 warm-start**(#4 · #5 · #13 레시피)로 칸 전부를 한 세션에(v20-H16 설계).
+
+## 삭제함 (12-12 02:3x)
+- `out/v20/H11/run/ntl_h11_weights/`(stage 2 원 `.pt` 6개 + A 꼴 어댑터 6개, FAIL이라 A 꼴도 지움). 남김: `out/v20/H11/run/ntl_h11_tpu/`(oof.npz · job_*.npz · 로그), 커널 로그, `out/v20/H11/judge/h11_oof_ntl.npz`.
