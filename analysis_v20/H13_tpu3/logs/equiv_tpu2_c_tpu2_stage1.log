@@ -1,0 +1,34 @@
+[dp r0/1 eqc | 0.00 h] qwen3_14b on cpu | world 1 x accum 8 x batch 15 = global 120 | LoRA 168 modules 0.2M | heads 0.01M | final norm False | init broadcast: single | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[dp r0/1 eqc | 0.00 h] stage 1 (data parallel) | rows 720 | groups 418 (singletons 270) | bands [64, 96, 128, 160, 192, 256, 320, 384] (p [0.028, 0.091, 0.091, 0.283, 0.078, 0.223, 0.194, 0.012]) | epochs 2.000 | steps 12 | global batch 120 | lr LoRA 2.0e-04, heads 2.0e-03 | evals at [3, 6, 9, 12] on 100 rows | guard 1000000000..1000000000
+[dp r0/1 eqc | 0.00 h] stage 1 step 1 | bucket 160 | chip memory: cpu | XLA compiles 0
+[dp r0/1 eqc | 0.00 h] stage 1 step 1 / 12 | loss nan | 14.9 rows/s global | eta 0.02 h | chip memory: cpu | XLA compiles 0
+[dp r0/1 eqc | 0.00 h] stage 1 step 2 | bucket 64 | chip memory: cpu | XLA compiles 0
+[dp r0/1 eqc | 0.01 h] stage 1 step 3 | bucket 320 | chip memory: cpu | XLA compiles 0
+[dp r0/1 eqc | 0.01 h] stage 1 eval at step 3 / 12 | loss nan | 100 competition rows: BA_zero 0.0682 | plain argmax BA 0.0633
+[dp r0/1 eqc | 0.02 h] stage 1 eval at step 6 / 12 | loss nan | 100 competition rows: BA_zero 0.0676 | plain argmax BA 0.0867
+[dp r0/1 eqc | 0.03 h] stage 1 eval at step 9 / 12 | loss nan | 100 competition rows: BA_zero 0.0546 | plain argmax BA 0.0867
+[dp r0/1 eqc | 0.03 h] stage 1 step 10 | bucket 256 | chip memory: cpu | XLA compiles 0
+[dp r0/1 eqc | 0.04 h] stage 1 eval at step 12 / 12 | loss 5.7687 | 100 competition rows: BA_zero 0.0824 | plain argmax BA 0.0867
+[dp r0/1 eqc | 0.04 h] stage 1 done | 0.04 h | steps 12 / 12 | BA_zero ['0.0682', '0.0676', '0.0546', '0.0824'] | weights -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/work/stage1/eqc_s1.pt
+
+Loading weights:   0%|          | 0/265 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 265/265 [00:00<00:00, 3275.49it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/work/hf_qwen3_14b
+Key                                       | Status     | 
+------------------------------------------+------------+-
+layers.{24, 25}.self_attn.k_proj.weight   | UNEXPECTED | 
+layers.24.post_attention_layernorm.weight | UNEXPECTED | 
+layers.{24, 25}.self_attn.o_proj.weight   | UNEXPECTED | 
+layers.{24, 25}.self_attn.v_proj.weight   | UNEXPECTED | 
+layers.24.mlp.down_proj.weight            | UNEXPECTED | 
+layers.{24, 25}.self_attn.q_proj.weight   | UNEXPECTED | 
+layers.{24, 25}.mlp.gate_proj.weight      | UNEXPECTED | 
+layers.{24, 25}.self_attn.k_norm.weight   | UNEXPECTED | 
+layers.24.mlp.up_proj.weight              | UNEXPECTED | 
+layers.{24, 25}.self_attn.q_norm.weight   | UNEXPECTED | 
+layers.24.input_layernorm.weight          | UNEXPECTED | 
+norm.weight                               | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.

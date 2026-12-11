@@ -1,0 +1,550 @@
+A cell 26 q14v5 line: {"name": "q14v5", "type": "l24", "path": B14, "adapters": AQ14V5, "keep": 27, "layers": LAYERS, "w": 3.0, "bs": 8, "max_len": 384, "twin": 0.35, "gauss": 0.70},
+Writing model shards:   0%|          | 0/11 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 11/11 [00:00<00:00, 436.00it/s]
+main.py exit 0 419 s
+full           5.487380
+OOF q14v5 stage 1 (100 rows): plain argmax BA 0.0571 | BA_zero 0.0738 | per fold plain ['0.0833', '0.0278', '0.0500', '0.0833', '0.0000']
+OOF q14v5 stage 2 (100 rows): plain argmax BA 0.0571 | BA_zero 0.0830 | per fold plain ['0.0833', '0.0278', '0.0500', '0.0833', '0.0000']
+REFERENCE public q14v5 fold adapters, same B0 folds (out/v20/H7/kaushik_ref/judge_q14v5/q14v5_oof_B0.npz): plain argmax BA 0.6346
+A-format folders: ['q14v5', 'q14v5_f0', 'q14v5_f1', 'q14v5_f2', 'q14v5_f3', 'q14v5_f4']
+
+==== q14v5e2 stage 1 (SPMD, 8 slices x batch 15, 12 steps of 2.000 epochs, 8.2 rows/s): BA_zero on 100 competition rows 0.0407@3 0.0407@6 0.0657@9 0.0657@12 | plain BA 0.0557 0.0613 0.0677 0.0770 ====
+==== q14v5e2: held-out BA_zero per stage-2 job ====
+ job stage2  loss2_last
+  f0 0.0278    4.878380
+  f1 0.0000    3.890915
+  f2 0.0333    4.484296
+  f3 0.1389    5.393368
+  f4 0.0357    4.980735
+full           4.590102
+OOF q14v5e2 stage 1 (100 rows): plain argmax BA 0.0770 | BA_zero 0.0657 | per fold plain ['0.0694', '0.0833', '0.0333', '0.1389', '0.0357']
+OOF q14v5e2 stage 2 (100 rows): plain argmax BA 0.0747 | BA_zero 0.0616 | per fold plain ['0.0694', '0.0833', '0.0667', '0.0556', '0.0357']
+REFERENCE public q14v5 fold adapters, same B0 folds (out/v20/H7/kaushik_ref/judge_q14v5/q14v5_oof_B0.npz): plain argmax BA 0.6346
+A-format folders: ['q14v5e2', 'q14v5e2_f0', 'q14v5e2_f1', 'q14v5e2_f2', 'q14v5e2_f3', 'q14v5e2_f4']
+[0.12 h] done | output 0.0 GB: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_tpu (results, logs), /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights (A-format weights per run) -> make a dataset from the output
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+(i) shards: source 11 files / 332 tensors -> copied 9 files / 265 tensors (layers 0..23 + embeddings) True
+
+== q14v5 A folders ['q14v5', 'q14v5_f0', 'q14v5_f1', 'q14v5_f2', 'q14v5_f3', 'q14v5_f4'] | raw stage-2 weights ['f0_stage2.pt', 'f1_stage2.pt', 'f2_stage2.pt', 'f3_stage2.pt', 'f4_stage2.pt', 'full_stage2.pt']
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3161.87it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3152.82it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3012.24it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3052.51it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3142.56it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3185.44it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3062.19it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3090.04it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3390.10it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3077.38it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+held-out rows compared 100 | A code fp32 keep 27: max |dlogp| 9.54e-07, argmax agree 1.000 | A code as is (fp16): max |dlogp| 2.22e-03, argmax agree 1.000
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3191.02it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+six adapters with groups + train_texts: plain (30, 18) centered (30, 18) features (30, 256) (12, 256) finite True
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 3184.11it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                             | Status     |  | 
+----------------------------------------------------------------+------------+--+-
+layers.{24, 25, 26, 27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 3245.89it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                             | Status     |  | 
+----------------------------------------------------------------+------------+--+-
+layers.{24, 25, 26, 27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+control: A path keep 24 (final norm on hs[24]) differs by 1.66e-01 (must be > 1e-3) | keep 24 + no_final_norm 7.15e-07 (must be < 1e-3: same as keep 27)
+adapter keys 336 e.g. ['base_model.model.layers.0.mlp.down_proj.lora_A.weight'] | r 16 alpha 32.0 | heads 20 | meta stage1 {'steps': 6, 'total': 6, 'world': 8, 'batch': 15, 'bz': [0.061265432098765435, 0.05709876543209876, 0.06820987654320988, 0.07376543209876545], 'mesh': [1, 1]} | a_keep 27
+stage 1 (backend cpu, 8 slices x 15): evals 4 at [2, 3, 4, 6] on 100 rows, BA_zero [0.0613, 0.0571, 0.0682, 0.0738], 6/6 steps
+
+== q14v5e2 A folders ['q14v5e2', 'q14v5e2_f0', 'q14v5e2_f1', 'q14v5e2_f2', 'q14v5e2_f3', 'q14v5e2_f4'] | raw stage-2 weights ['f0_stage2.pt', 'f1_stage2.pt', 'f2_stage2.pt', 'f3_stage2.pt', 'f4_stage2.pt', 'full_stage2.pt']
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3135.76it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3138.57it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3129.85it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3293.85it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3165.62it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3136.36it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3036.60it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3037.30it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3025.17it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3226.60it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+held-out rows compared 100 | A code fp32 keep 27: max |dlogp| 9.54e-07, argmax agree 1.000 | A code as is (fp16): max |dlogp| 1.86e-03, argmax agree 1.000
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3148.91it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+six adapters with groups + train_texts: plain (30, 18) centered (30, 18) features (30, 256) (12, 256) finite True
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 3204.85it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                             | Status     |  | 
+----------------------------------------------------------------+------------+--+-
+layers.{24, 25, 26, 27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 3194.00it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14
+Key                                                             | Status     |  | 
+----------------------------------------------------------------+------------+--+-
+layers.{24, 25, 26, 27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{24, 25, 26, 27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+control: A path keep 24 (final norm on hs[24]) differs by 1.78e-01 (must be > 1e-3) | keep 24 + no_final_norm 9.54e-07 (must be < 1e-3: same as keep 27)
+adapter keys 336 e.g. ['base_model.model.layers.0.mlp.down_proj.lora_A.weight'] | r 16 alpha 32.0 | heads 20 | meta stage1 {'steps': 12, 'total': 12, 'world': 8, 'batch': 15, 'bz': [0.040740740740740744, 0.040740740740740744, 0.06574074074074074, 0.06574074074074074], 'mesh': [1, 1]} | a_keep 27
+stage 1 (backend cpu, 8 slices x 15): evals 4 at [3, 6, 9, 12] on 100 rows, BA_zero [0.0407, 0.0407, 0.0657, 0.0657], 12/12 steps
+CHECKS q14v5 {'a_six_jobs': True, 'b_fp32_exact': True, 'c_fp16_close': True, 'd_full_and_six': True, 'e_labels': True, 'f_keys': True, 'g_keep27_no_norm': True, 'h_stage1': True, '_max_fp32': 9.5367431640625e-07, '_max_fp16': 0.002215147018432617}
+CHECKS q14v5e2 {'a_six_jobs': True, 'b_fp32_exact': True, 'c_fp16_close': True, 'd_full_and_six': True, 'e_labels': True, 'f_keys': True, 'g_keep27_no_norm': True, 'h_stage1': True, '_max_fp32': 9.5367431640625e-07, '_max_fp16': 0.001855611801147461}
+q14v5e2 init /tmp/claude-1001/s/709558626753/scratchpad/cpu1/work/stage1/q14v5_s1.pt True
+CPU TEST PASS

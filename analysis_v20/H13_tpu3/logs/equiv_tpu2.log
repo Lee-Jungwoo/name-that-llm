@@ -1,0 +1,58 @@
+b_cpu: exit 0 (226 s)
+2] on 100 rows | guard 1000000000..1000000000
+[sp cpu eqb | 0.02 h] stage 1 eval at step 3 / 12 | loss nan | 100 competition rows: BA_zero 0.0682 | plain argmax BA 0.0633 | chip memory: cpu
+[sp cpu eqb | 0.04 h] stage 1 eval at step 6 / 12 | loss nan | 100 competition rows: BA_zero 0.0676 | plain argmax BA 0.0867 | chip memory: cpu
+[sp cpu eqb | 0.04 h] stage 1 eval at step 9 / 12 | loss nan | 100 competition rows: BA_zero 0.0546 | plain argmax BA 0.0867 | chip memory: cpu
+[sp cpu eqb | 0.05 h] stage 1 eval at step 12 / 12 | loss 5.7687 | 100 competition rows: BA_zero 0.0824 | plain argmax BA 0.0867 | chip memory: cpu
+[sp cpu eqb | 0.05 h] stage 1 done | 0.05 h | steps 12 / 12 | BA_zero ['0.0682', '0.0676', '0.0546', '0.0824'] | weights -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/work/stage1/eqb_s1.pt
+[sp cpu eqb | 0.05 h] job f0 stage 2 eval | loss 4.6927 | held-out BA_zero 0.0417 | plain argmax BA 0.0417
+[sp cpu eqb | 0.05 h] job f0 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/eq_weights/eqb/eqb_f0 | XLA compiles 0
+[sp cpu eqb | 0.05 h] job f1 stage 2 eval | loss 3.8433 | held-out BA_zero 0.0000 | plain argmax BA 0.0000
+[sp cpu eqb | 0.05 h] job f1 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/eq_weights/eqb/eqb_f1 | XLA compiles 0
+[sp cpu eqb | 0.06 h] job f2 stage 2 eval | loss 4.3804 | held-out BA_zero 0.0000 | plain argmax BA 0.0500
+[sp cpu eqb | 0.06 h] job f2 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/eq_weights/eqb/eqb_f2 | XLA compiles 0
+[sp cpu eqb | 0.06 h] job f3 stage 2 eval | loss 4.1897 | held-out BA_zero 0.1111 | plain argmax BA 0.1111
+[sp cpu eqb | 0.06 h] job f3 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/eq_weights/eqb/eqb_f3 | XLA compiles 0
+[sp cpu eqb | 0.06 h] job f4 stage 2 eval | loss 4.5129 | held-out BA_zero 0.0357 | plain argmax BA 0.0000
+[sp cpu eqb | 0.06 h] job f4 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/eq_weights/eqb/eqb_f4 | XLA compiles 0
+[sp cpu eqb | 0.06 h] job full done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/eq_weights/eqb/eqb | XLA compiles 0
+[sp cpu eqb | 0.06 h] stage 2 over | 0.01 h | jobs done ['f0', 'f1', 'f2', 'f3', 'f4', 'full'] | total 0.06 h | XLA compiles 0
+c_tpu2_stage1: exit 0 (139 s)
+[dp r0/1 eqc | 0.00 h] stage 1 (data parallel) | rows 720 | groups 418 (singletons 270) | bands [64, 96, 128, 160, 192, 256, 320, 384] (p [0.028, 0.091, 0.091, 0.283, 0.078, 0.223, 0.194, 0.012]) | epochs 2.000 | steps 12 | global batch 120 | lr LoRA 2.0e-04, heads 2.0e-03 | evals at [3, 6, 9, 12] on 100 rows | guard 1000000000..1000000000
+[dp r0/1 eqc | 0.01 h] stage 1 eval at step 3 / 12 | loss nan | 100 competition rows: BA_zero 0.0682 | plain argmax BA 0.0633
+[dp r0/1 eqc | 0.02 h] stage 1 eval at step 6 / 12 | loss nan | 100 competition rows: BA_zero 0.0676 | plain argmax BA 0.0867
+[dp r0/1 eqc | 0.03 h] stage 1 eval at step 9 / 12 | loss nan | 100 competition rows: BA_zero 0.0546 | plain argmax BA 0.0867
+[dp r0/1 eqc | 0.04 h] stage 1 eval at step 12 / 12 | loss 5.7687 | 100 competition rows: BA_zero 0.0824 | plain argmax BA 0.0867
+[dp r0/1 eqc | 0.04 h] stage 1 done | 0.04 h | steps 12 / 12 | BA_zero ['0.0682', '0.0676', '0.0546', '0.0824'] | weights -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/work/stage1/eqc_s1.pt
+c_tpu2_f0: exit 0 (13 s)
+[c0 eqc:f0 | 0.00 h] stage 2 | rows 80 | groups 62 (singletons 47 = 76 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.37/3.33 | evals at [2]
+[c0 eqc:f0 | 0.00 h] stage 2 eval at step 2 / 2 | loss 4.6927 | held-out BA_zero 0.0417 | plain argmax BA 0.0417
+[c0 eqc:f0 | 0.00 h] stage 2 done | 0.00 h | held-out BA_zero ['0.0417'] | weights -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/eq_weights/eqc/eqc_f0
+[c0 eqc:f0 | 0.00 h] done | run eqc | stage 2 BA_zero ['0.0417'] | total 0.00 h | XLA compiles 0
+c_tpu2_f1: exit 0 (13 s)
+[c0 eqc:f1 | 0.00 h] stage 2 | rows 80 | groups 61 (singletons 44 = 72 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.39/3.09 | evals at [2]
+[c0 eqc:f1 | 0.00 h] stage 2 eval at step 2 / 2 | loss 3.8433 | held-out BA_zero 0.0000 | plain argmax BA 0.0000
+[c0 eqc:f1 | 0.00 h] stage 2 done | 0.00 h | held-out BA_zero ['0.0000'] | weights -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/eq_weights/eqc/eqc_f1
+[c0 eqc:f1 | 0.00 h] done | run eqc | stage 2 BA_zero ['0.0000'] | total 0.00 h | XLA compiles 0
+c_tpu2_f2: exit 0 (12 s)
+[c0 eqc:f2 | 0.00 h] stage 2 | rows 80 | groups 59 (singletons 42 = 71 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.38/3.41 | evals at [2]
+[c0 eqc:f2 | 0.00 h] stage 2 eval at step 2 / 2 | loss 4.3804 | held-out BA_zero 0.0000 | plain argmax BA 0.0500
+[c0 eqc:f2 | 0.00 h] stage 2 done | 0.00 h | held-out BA_zero ['0.0000'] | weights -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/eq_weights/eqc/eqc_f2
+[c0 eqc:f2 | 0.00 h] done | run eqc | stage 2 BA_zero ['0.0000'] | total 0.00 h | XLA compiles 0
+c_tpu2_f3: exit 0 (13 s)
+[c0 eqc:f3 | 0.00 h] stage 2 | rows 80 | groups 62 (singletons 47 = 76 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.36/3.20 | evals at [2]
+[c0 eqc:f3 | 0.00 h] stage 2 eval at step 2 / 2 | loss 4.1897 | held-out BA_zero 0.1111 | plain argmax BA 0.1111
+[c0 eqc:f3 | 0.00 h] stage 2 done | 0.00 h | held-out BA_zero ['0.1111'] | weights -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/eq_weights/eqc/eqc_f3
+[c0 eqc:f3 | 0.00 h] done | run eqc | stage 2 BA_zero ['0.1111'] | total 0.00 h | XLA compiles 0
+c_tpu2_f4: exit 0 (12 s)
+[c0 eqc:f4 | 0.00 h] stage 2 | rows 80 | groups 60 (singletons 44 = 73 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.36/3.21 | evals at [2]
+[c0 eqc:f4 | 0.00 h] stage 2 eval at step 2 / 2 | loss 4.5129 | held-out BA_zero 0.0357 | plain argmax BA 0.0000
+[c0 eqc:f4 | 0.00 h] stage 2 done | 0.00 h | held-out BA_zero ['0.0357'] | weights -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/eq_weights/eqc/eqc_f4
+[c0 eqc:f4 | 0.00 h] done | run eqc | stage 2 BA_zero ['0.0357'] | total 0.00 h | XLA compiles 0
+c_tpu2_full: exit 0 (12 s)
+[c0 eqc:full | 0.00 h] stage 2 | rows 100 | groups 76 (singletons 56 = 74 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.45/2.24 | evals at [2]
+[c0 eqc:full | 0.00 h] stage 2 done | 0.00 h | held-out BA_zero [] | weights -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/eq_weights/eqc/eqc
+[c0 eqc:full | 0.00 h] done | run eqc | stage 2 BA_zero [] | total 0.00 h | XLA compiles 0
+TPU2 code (ntl_dp single accum 8 + ntl_tpu) vs ntl_spmd cpu (not split): stage 1 evals 4 max |dlogp| 9.54e-07 (last 9.54e-07) | stage 2 held-out 5 folds 9.54e-07 | full-job LoRA factors 1.37e-06
+sensitivity: stage 1 first -> last eval moved 1.21e+00
+EQUIVALENCE (tpu2) PASS (threshold 1e-2, design 9장)

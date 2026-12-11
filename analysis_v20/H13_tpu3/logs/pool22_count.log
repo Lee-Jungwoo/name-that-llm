@@ -1,0 +1,58 @@
+===== expq v20_h13_pool22 시작 2026-12-11 16:32:49 =====
+판 22 rows 348023 | train 2699 | test 3
+ystsuji rows 50103 | of them codex 35058 | claude_code 15045
+ystsuji source_file values: {'ntl_stage1_pool_union.parquet': 50103}
+① kb_proxy_after_ruling 22941 | train_prompt_regen 0 | served mismatch 1665 | union 24606 -> 323417
+② filter A drops 989 -> 322428
+③ filter B drops 1063 -> 321365 (cosmorin 노트북: 323,417 -> 321,365)
+우리 거르개: train·test 글 키 겹침 0, 빈 글 0, 18클래스 밖 0, 키 중복 뺀 뒤 -> 321365
+R52: ystsuji codex 34517 + claude_code 14930 행 → 뺀 판 271918 / 넣은 판 321365
+TPU2 판 20 거르개 155,836행과 겹침(키): 뺀 판 154100 / TPU2 행 중 판 22 정리판(뺀 판)에 있는 것 154100 / 155836
+kb_proxy(옛 깃발) 남은 행(뺀 판): 65765
+                         넣은 판  뺀 판(R52 기본)  TPU2(판 20)
+model                                                 
+claude-fable-5          22484        19506        9904
+claude-opus-4-6         21229        18259        7679
+claude-opus-4-8         22031        19035        8589
+claude-opus-5           17668        14674        6533
+claude-sonnet-5         24112        21120        8730
+gemini-3.1-pro-preview  11058        11058        6497
+gemini-3.6-flash        17159        17159       13216
+gemini-3.7-flash         7027         7027        6959
+gemini-3.8-flash        27073        27073       20016
+glm-5.3                 14632        14632        9977
+glm-5.3-flash           18356        18356       10371
+gpt-5.5                 12335        12335        6953
+gpt-5.6-luna            24816        16690        8411
+gpt-5.6-sol             21585        12865        6833
+gpt-5.6-terra           22241        13907        7335
+gpt-6-astra             19755        10418        6016
+kimi-k3                 12999        12999        7549
+qwen3.8-max              4805         4805        4268
+합 {'넣은 판': 321365, '뺀 판(R52 기본)': 271918, 'TPU2(판 20)': 155836}
+ystsuji 행 클래스(넣은 판): {'gpt-6-astra': 9337, 'gpt-5.6-sol': 8720, 'gpt-5.6-terra': 8334, 'gpt-5.6-luna': 8126, 'claude-opus-4-8': 2996, 'claude-opus-5': 2994, 'claude-sonnet-5': 2992, 'claude-fable-5': 2978, 'claude-opus-4-6': 2970}
+115 s
+### H13 pool22 끝
+	Command being timed: "bash -c .venv/bin/python -I analysis_v20/H13_tpu3/pool22_count.py"
+	User time (seconds): 103.10
+	System time (seconds): 8.39
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:55.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2605740
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 112
+	Minor (reclaiming a frame) page faults: 1796887
+	Voluntary context switches: 1125
+	Involuntary context switches: 13997
+	Swaps: 0
+	File system inputs: 495376
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

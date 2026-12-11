@@ -1,0 +1,166 @@
+transformers 5.24.1 | torch 2.15.0+cpu | TPU chips seen: 0 [] | TPU type env: ? | QUICK True | TIME_LIMIT_H 2.0
+B0 folds: [20, 20, 20, 20, 20] | fold file /tmp/claude-1001/s/709558626753/scratchpad/cpu1/input/ntl-v20h12-data/fold_B0.csv
+pool: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/input/ntl-v20h12-data/pool_h12.parquet | rows 155836 -> used 720
+model
+claude-fable-5            40
+claude-opus-4-6           40
+claude-opus-4-8           40
+claude-opus-5             40
+claude-sonnet-5           40
+gemini-3.1-pro-preview    40
+gemini-3.6-flash          40
+gemini-3.7-flash          40
+gemini-3.8-flash          40
+glm-5.3                   40
+glm-5.3-flash             40
+gpt-5.5                   40
+gpt-5.6-luna              40
+gpt-5.6-sol               40
+gpt-5.6-terra             40
+gpt-6-astra               40
+kimi-k3                   40
+qwen3.8-max               40
+pool groups: 418 for 720 rows | groups of 1: 270 (65 %) | rows in groups of >= 2: 62 % | largest group 18
+pool 720 + competition 100 passages | models ['qwen3_14b'] | runs ['q14v5', 'q14v5e2'] | jobs per run ['f0', 'f1', 'f2', 'f3', 'f4', 'full']
+backend cpu | TP 2 | chips seen 0
+[0.00 h] queue: runs ['q14v5', 'q14v5e2'], 6 jobs each | backend cpu, TP 2 | time limit 2.00 h
+base from /tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14 -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/work/hf_qwen3_14b: 9 shard(s) ['model-00001-of-00011.safetensors', 'model-00002-of-00011.safetensors', 'model-00003-of-00011.safetensors', 'model-00004-of-00011.safetensors', 'model-00005-of-00011.safetensors', 'model-00006-of-00011.safetensors', 'model-00007-of-00011.safetensors', 'model-00008-of-00011.safetensors', 'model-00009-of-00011.safetensors'], 0.0 GB (0 s)
+[0.00 h] READY qwen3_14b kaggle:/tmp/claude-1001/s/709558626753/scratchpad/cpu1/tinyq14 | layers 30 | hidden 32 | LoRA 0..23 | trained 24..23 | dropped 24..29 | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | final norm False (A keep 27) | tokens 0.1M (EOS False, max 384) | passages at the limit 0.00 % | weights on disk 0.0 GB
+[0.00 h] START q14v5: backend cpu, try 1, stage-1 epochs 1.000, lr x 2.00 | left 2.00 h | stage-1 stop at 1.70 h
+[sp cpu q14v5 | 0.00 h] qwen3_14b on cpu | backend cpu | devices 1, mesh None (data x model) | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm False | fp32 | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[sp cpu q14v5 | 0.00 h] stage 1 | try 1 | rows 720 | groups 418 (singletons 270) | bands [64, 96, 128, 160, 192, 256, 320, 384] (p [0.028, 0.091, 0.091, 0.283, 0.078, 0.223, 0.194, 0.012]) | epochs 1.000 | steps 6 | global batch 120 = 8 slices x 15 (120 per data group) | lr LoRA 2.0e-04, heads 2.0e-03 | evals at [2, 3, 4, 6] on 100 rows | guard 1000000000..1000000000
+[sp cpu q14v5 | 0.01 h] stage 1 step 1 | bucket 160 | chip memory: cpu | XLA compiles 0
+[sp cpu q14v5 | 0.01 h] stage 1 step 1 / 6 | loss nan | 6.8 rows/s global | eta 0.02 h | chip memory: cpu | XLA compiles 0
+[sp cpu q14v5 | 0.01 h] stage 1 step 2 | bucket 64 | chip memory: cpu | XLA compiles 0
+[sp cpu q14v5 | 0.01 h] stage 1 eval at step 2 / 6 | loss nan | 100 competition rows: BA_zero 0.0613 | plain argmax BA 0.0131 | chip memory: cpu
+[sp cpu q14v5 | 0.01 h] stage 1 step 3 | bucket 320 | chip memory: cpu | XLA compiles 0
+[sp cpu q14v5 | 0.02 h] stage 1 eval at step 3 / 6 | loss nan | 100 competition rows: BA_zero 0.0571 | plain argmax BA 0.0633 | chip memory: cpu
+[sp cpu q14v5 | 0.02 h] stage 1 eval at step 4 / 6 | loss nan | 100 competition rows: BA_zero 0.0682 | plain argmax BA 0.0633 | chip memory: cpu
+[sp cpu q14v5 | 0.03 h] stage 1 eval at step 6 / 6 | loss 5.8523 | 100 competition rows: BA_zero 0.0738 | plain argmax BA 0.0571 | chip memory: cpu
+[sp cpu q14v5 | 0.03 h] stage 1 done | 0.03 h | steps 6 / 6 | BA_zero ['0.0613', '0.0571', '0.0682', '0.0738'] | weights -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/work/stage1/q14v5_s1.pt
+[sp cpu q14v5 | 0.03 h] job f0 | stage 2 | rows 80 | groups 62 (singletons 47) | epochs 0.30 | steps 2 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 20 | 168 LoRA modules reset to stage 1
+[sp cpu q14v5 | 0.03 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[sp cpu q14v5 | 0.03 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[sp cpu q14v5 | 0.03 h] job f0 stage 2 eval | loss 4.7840 | held-out BA_zero 0.0833 | plain argmax BA 0.0833
+[sp cpu q14v5 | 0.03 h] job f0 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights/q14v5/q14v5_f0 | XLA compiles 0
+[sp cpu q14v5 | 0.03 h] job f1 | stage 2 | rows 80 | groups 61 (singletons 44) | epochs 0.30 | steps 2 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 20 | 168 LoRA modules reset to stage 1
+[sp cpu q14v5 | 0.03 h] job f1 stage 2 eval | loss 3.8617 | held-out BA_zero 0.0278 | plain argmax BA 0.0278
+[sp cpu q14v5 | 0.03 h] job f1 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights/q14v5/q14v5_f1 | XLA compiles 0
+[sp cpu q14v5 | 0.03 h] job f2 | stage 2 | rows 80 | groups 59 (singletons 42) | epochs 0.30 | steps 2 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 20 | 168 LoRA modules reset to stage 1
+[sp cpu q14v5 | 0.04 h] job f2 stage 2 eval | loss 4.3693 | held-out BA_zero 0.0500 | plain argmax BA 0.0500
+[sp cpu q14v5 | 0.04 h] job f2 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights/q14v5/q14v5_f2 | XLA compiles 0
+[sp cpu q14v5 | 0.04 h] job f3 | stage 2 | rows 80 | groups 62 (singletons 47) | epochs 0.30 | steps 2 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 20 | 168 LoRA modules reset to stage 1
+[sp cpu q14v5 | 0.04 h] job f3 stage 2 eval | loss 4.1983 | held-out BA_zero 0.1667 | plain argmax BA 0.0833
+[sp cpu q14v5 | 0.04 h] job f3 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights/q14v5/q14v5_f3 | XLA compiles 0
+[sp cpu q14v5 | 0.04 h] job f4 | stage 2 | rows 80 | groups 60 (singletons 44) | epochs 0.30 | steps 2 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 20 | 168 LoRA modules reset to stage 1
+[sp cpu q14v5 | 0.04 h] job f4 stage 2 eval | loss 4.5193 | held-out BA_zero 0.1071 | plain argmax BA 0.0000
+[sp cpu q14v5 | 0.04 h] job f4 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights/q14v5/q14v5_f4 | XLA compiles 0
+[sp cpu q14v5 | 0.04 h] job full | stage 2 | rows 100 | groups 76 (singletons 56) | epochs 0.30 | steps 2 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 0 | 168 LoRA modules reset to stage 1
+[sp cpu q14v5 | 0.04 h] job full done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights/q14v5/q14v5 | XLA compiles 0
+[sp cpu q14v5 | 0.04 h] stage 2 over | 0.01 h | jobs done ['f0', 'f1', 'f2', 'f3', 'f4', 'full'] | total 0.04 h | XLA compiles 0
+[0.05 h] RUN FINISHED q14v5 | stage 1 0.03 h (6 / 6 steps, 7.1 rows/s) | stage 2 0.01 h, jobs done 6 / 6 | output 0.0 GB | left 1.95 h
+[0.05 h] START q14v5e2: backend cpu, try 1, stage-1 epochs 2.000, lr x 1.00 | left 1.95 h | stage-1 stop at 1.82 h
+[sp cpu q14v5e2 | 0.00 h] init from /tmp/claude-1001/s/709558626753/scratchpad/cpu1/work/stage1/q14v5_s1.pt (168 LoRA modules)
+[sp cpu q14v5e2 | 0.00 h] qwen3_14b on cpu | backend cpu | devices 1, mesh None (data x model) | 0 tensors split | placed in 0 s | LoRA 168 modules 0.2M | heads 0.01M | final norm False | fp32 | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory: cpu
+[sp cpu q14v5e2 | 0.00 h] stage 1 | try 1 | rows 720 | groups 418 (singletons 270) | bands [64, 96, 128, 160, 192, 256, 320, 384] (p [0.028, 0.091, 0.091, 0.283, 0.078, 0.223, 0.194, 0.012]) | epochs 2.000 | steps 12 | global batch 120 = 8 slices x 15 (120 per data group) | lr LoRA 1.0e-04, heads 1.0e-03 | evals at [3, 6, 9, 12] on 100 rows | guard 1000000000..1000000000
+[sp cpu q14v5e2 | 0.00 h] stage 1 step 1 | bucket 96 | chip memory: cpu | XLA compiles 0
+[sp cpu q14v5e2 | 0.00 h] stage 1 step 1 / 12 | loss nan | 25.9 rows/s global | eta 0.01 h | chip memory: cpu | XLA compiles 0
+[sp cpu q14v5e2 | 0.01 h] stage 1 step 2 | bucket 256 | chip memory: cpu | XLA compiles 0
+[sp cpu q14v5e2 | 0.01 h] stage 1 step 3 | bucket 320 | chip memory: cpu | XLA compiles 0
+[sp cpu q14v5e2 | 0.01 h] stage 1 eval at step 3 / 12 | loss nan | 100 competition rows: BA_zero 0.0407 | plain argmax BA 0.0557 | chip memory: cpu
+[sp cpu q14v5e2 | 0.02 h] stage 1 eval at step 6 / 12 | loss nan | 100 competition rows: BA_zero 0.0407 | plain argmax BA 0.0613 | chip memory: cpu
+[sp cpu q14v5e2 | 0.03 h] stage 1 eval at step 9 / 12 | loss nan | 100 competition rows: BA_zero 0.0657 | plain argmax BA 0.0677 | chip memory: cpu
+[sp cpu q14v5e2 | 0.04 h] stage 1 step 10 | bucket 320 | chip memory: cpu | XLA compiles 0
+[sp cpu q14v5e2 | 0.05 h] stage 1 eval at step 12 / 12 | loss 5.6977 | 100 competition rows: BA_zero 0.0657 | plain argmax BA 0.0770 | chip memory: cpu
+[sp cpu q14v5e2 | 0.05 h] stage 1 done | 0.05 h | steps 12 / 12 | BA_zero ['0.0407', '0.0407', '0.0657', '0.0657'] | weights -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/work/stage1/q14v5e2_s1.pt
+[sp cpu q14v5e2 | 0.05 h] job f0 | stage 2 | rows 80 | groups 62 (singletons 47) | epochs 0.30 | steps 2 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 20 | 168 LoRA modules reset to stage 1
+[sp cpu q14v5e2 | 0.05 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[sp cpu q14v5e2 | 0.05 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[sp cpu q14v5e2 | 0.05 h] job f0 stage 2 eval | loss 4.8784 | held-out BA_zero 0.0278 | plain argmax BA 0.0694
+[sp cpu q14v5e2 | 0.05 h] job f0 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights/q14v5e2/q14v5e2_f0 | XLA compiles 0
+[sp cpu q14v5e2 | 0.05 h] job f1 | stage 2 | rows 80 | groups 61 (singletons 44) | epochs 0.30 | steps 2 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 20 | 168 LoRA modules reset to stage 1
+[sp cpu q14v5e2 | 0.05 h] job f1 stage 2 eval | loss 3.8909 | held-out BA_zero 0.0000 | plain argmax BA 0.0833
+[sp cpu q14v5e2 | 0.05 h] job f1 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights/q14v5e2/q14v5e2_f1 | XLA compiles 0
+[sp cpu q14v5e2 | 0.05 h] job f2 | stage 2 | rows 80 | groups 59 (singletons 42) | epochs 0.30 | steps 2 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 20 | 168 LoRA modules reset to stage 1
+[sp cpu q14v5e2 | 0.06 h] job f2 stage 2 eval | loss 4.4843 | held-out BA_zero 0.0333 | plain argmax BA 0.0667
+[sp cpu q14v5e2 | 0.06 h] job f2 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights/q14v5e2/q14v5e2_f2 | XLA compiles 0
+[sp cpu q14v5e2 | 0.06 h] job f3 | stage 2 | rows 80 | groups 62 (singletons 47) | epochs 0.30 | steps 2 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 20 | 168 LoRA modules reset to stage 1
+[sp cpu q14v5e2 | 0.06 h] job f3 stage 2 eval | loss 5.3934 | held-out BA_zero 0.1389 | plain argmax BA 0.0556
+[sp cpu q14v5e2 | 0.06 h] job f3 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights/q14v5e2/q14v5e2_f3 | XLA compiles 0
+[sp cpu q14v5e2 | 0.06 h] job f4 | stage 2 | rows 80 | groups 60 (singletons 44) | epochs 0.30 | steps 2 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 20 | 168 LoRA modules reset to stage 1
+[sp cpu q14v5e2 | 0.06 h] job f4 stage 2 eval | loss 4.9807 | held-out BA_zero 0.0357 | plain argmax BA 0.0357
+[sp cpu q14v5e2 | 0.06 h] job f4 done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights/q14v5e2/q14v5e2_f4 | XLA compiles 0
+[sp cpu q14v5e2 | 0.06 h] job full | stage 2 | rows 100 | groups 76 (singletons 56) | epochs 0.30 | steps 2 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 0 | 168 LoRA modules reset to stage 1
+[sp cpu q14v5e2 | 0.06 h] job full done | 0.00 h | A format: 168 LoRA modules + heads -> /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights/q14v5e2/q14v5e2 | XLA compiles 0
+[sp cpu q14v5e2 | 0.06 h] stage 2 over | 0.01 h | jobs done ['f0', 'f1', 'f2', 'f3', 'f4', 'full'] | total 0.06 h | XLA compiles 0
+[0.12 h] RUN FINISHED q14v5e2 | stage 1 0.05 h (12 / 12 steps, 8.2 rows/s) | stage 2 0.01 h, jobs done 6 / 6 | output 0.0 GB | left 1.88 h
+[0.12 h] queue over | jobs done 12 | failed [] | skipped []
+
+==== q14v5 stage 1 (SPMD, 8 slices x batch 15, 6 steps of 1.000 epochs, 7.1 rows/s): BA_zero on 100 competition rows 0.0613@2 0.0571@3 0.0682@4 0.0738@6 | plain BA 0.0131 0.0633 0.0633 0.0571 ====
+==== q14v5: held-out BA_zero per stage-2 job ====
+ job stage2  loss2_last
+  f0 0.0833    4.783982
+  f1 0.0278    3.861733
+  f2 0.0500    4.369312
+  f3 0.1667    4.198264
+  f4 0.1071    4.519305
+full           5.487380
+OOF q14v5 stage 1 (100 rows): plain argmax BA 0.0571 | BA_zero 0.0738 | per fold plain ['0.0833', '0.0278', '0.0500', '0.0833', '0.0000']
+OOF q14v5 stage 2 (100 rows): plain argmax BA 0.0571 | BA_zero 0.0830 | per fold plain ['0.0833', '0.0278', '0.0500', '0.0833', '0.0000']
+REFERENCE public q14v5 fold adapters, same B0 folds (out/v20/H7/kaushik_ref/judge_q14v5/q14v5_oof_B0.npz): plain argmax BA 0.6346
+A-format folders: ['q14v5', 'q14v5_f0', 'q14v5_f1', 'q14v5_f2', 'q14v5_f3', 'q14v5_f4']
+
+==== q14v5e2 stage 1 (SPMD, 8 slices x batch 15, 12 steps of 2.000 epochs, 8.2 rows/s): BA_zero on 100 competition rows 0.0407@3 0.0407@6 0.0657@9 0.0657@12 | plain BA 0.0557 0.0613 0.0677 0.0770 ====
+==== q14v5e2: held-out BA_zero per stage-2 job ====
+ job stage2  loss2_last
+  f0 0.0278    4.878380
+  f1 0.0000    3.890915
+  f2 0.0333    4.484296
+  f3 0.1389    5.393368
+  f4 0.0357    4.980735
+full           4.590102
+OOF q14v5e2 stage 1 (100 rows): plain argmax BA 0.0770 | BA_zero 0.0657 | per fold plain ['0.0694', '0.0833', '0.0333', '0.1389', '0.0357']
+OOF q14v5e2 stage 2 (100 rows): plain argmax BA 0.0747 | BA_zero 0.0616 | per fold plain ['0.0694', '0.0833', '0.0667', '0.0556', '0.0357']
+REFERENCE public q14v5 fold adapters, same B0 folds (out/v20/H7/kaushik_ref/judge_q14v5/q14v5_oof_B0.npz): plain argmax BA 0.6346
+A-format folders: ['q14v5e2', 'q14v5e2_f0', 'q14v5e2_f1', 'q14v5e2_f2', 'q14v5e2_f3', 'q14v5e2_f4']
+[0.12 h] done | output 0.0 GB: /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_tpu (results, logs), /tmp/claude-1001/s/709558626753/scratchpad/cpu1/working/ntl_h13_weights (A-format weights per run) -> make a dataset from the output
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
