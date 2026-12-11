@@ -7300,6 +7300,19 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 - 제출 59595056(`ntl-v19-h5-apack` v1) → **LB 0.725**(12-10 03:0x 확인). Av20c 0.729 대비 Δ = −0.004(띠 ≤ −0.004 닫음). 원인 추정: pack 특징이 공개 train 특징(pack 없이 계산)과 어긋남(v19-H7 sd 2~8%). pack을 쓰는 ApackDc3·ApackD·AS27·AS27w2는 내지 않음. [result.md](analysis_v19/H5_apack/result.md).
 
+## 실험 20-H12(빌드). TPU2 "세션 꽉 채우기" — q8v5 칸 베이스부터, stage 1 8칩 데이터 병렬 한 번(판 20 155,836행), 남는 시간 ll8v5·q8v5e2 — 빌드·CPU 점검 PASS, push 안 함 (CPU만, GPU·TPU 0, 제출 0)
+
+- 왜: S8 반성 22회 3.2·3.3, R58. tpul24는 6칩이 같은 stage 1(77,820행)을 6번 돌리고 2칩을 놀리며 약 3.5 ~ 4h만 씁니다. TPU는 동시 1세션, 대기 약 14h입니다.
+- 데이터: 판 20에서 kb_proxy 89,750행과 train·test 겹침 0행을 빼고 **155,836행**(tpul24 77,820행 전부 포함). 비공개 데이터셋 `blkbeansoymilk/ntl-v20h12-data`.
+- 코드: 새 `ntl_dp.py`(stage 1을 칩마다 프로세스로 한 번, 같은 전역 배치·길이 띠·같은 그래프, `reduce_gradients`, 가드·멈춤 `mesh_reduce`), 새 run 큐(q8v5 → ll8v5 ≥ 3h → q8v5e2 ≥ 1.5h, 실측 속도로 epoch 맞춤), stage 2는 tpul24 그대로(공유 stage 1 적재). 전역 배치 120, stage 1 lr × 2.
+- 점검: CPU 시험 길(작은 Qwen3·Llama, gloo world 2) 세 run 모두 A `l24_predict` 일치 fp32 **9.54e-07**, argmax 100 % PASS. **데이터 병렬 일치**: world 2 / 4 vs 칩 하나 + 누적 → **9.54e-07**(문턱 1e-2, 민감도 1.36 / 1.98) PASS. 시간 맞춤 갈래 PASS. Kaggle CPU(torch_xla 2.8.0, PJRT CPU) xla 코드 길 끝까지 PASS(world 1이라 다칩 all-reduce는 TPU가 첫 실측).
+- 시간 셈(추정): 8 rows/s/칩이면 약 4.6h(55 %), 4 rows/s/칩이면 약 8.2h(99 %). 70 % 못 채울 까닭: 칩 하나에 드는 A L24 칸은 q8v5·ll8v5뿐입니다(q14v5 24층은 2칩 나누기 = TPU3).
+- push 준비: 커널 `analysis_v20/H12_tpu2/kernel_tpu2`, 슬러그 `ntl-v20-h12-tpu2`. **S1이 tpul24 판정 뒤에** design 6장 문턱(≥ 0.600 또는 PASS → push, < 0.580·실패 → 안 냄)으로 냅니다.
+- budget_5w 4장 TPU 다시 셈(5f1b3d4): 주 1세션 × 5주(TPU2 → TPU3 ~ 6), 01-02·01-09에도 TPU 있음, tpul24가 12-12 09:00까지 안 돌면 주 0.5세션 판.
+
+파일: 설계 [design.md](analysis_v20/H12_tpu2/design.md)(7f56087), 결과 [result.md](analysis_v20/H12_tpu2/result.md), 코드 `analysis_v20/H12_tpu2/`(빌드 317e2af), 판정 `judge_h12.py`.
+- 삭제함: CPU 시험 scratchpad 245 MB, Kaggle CPU 점검 작은 모델 가중치 11 MB, 첫 시도 출력 168 KB.
+
 ## 실험 20-H10. #4 q8v5 warm-start(B0 fold) — K0 PASS, P0 커널·요청서 지어 둠(stop 1.13h, 내지 않음) (Kaggle T4×2 약 0.10h, 제출 0)
 
 - 왜: v20-H7 PASS(q8v5_fk가 B0 fold k를 뺌) → f0에서 이어 학습하면 B0 fold 0이 정직한 채점 행. budget_5w #4 P0(12-12 주)의 커널이 없었으므로, 사라질 쿼터 0.46h로 코드 일치 K0를 냄(R46 고침 2).
