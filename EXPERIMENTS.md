@@ -7300,6 +7300,23 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 - 제출 59595056(`ntl-v19-h5-apack` v1) → **LB 0.725**(12-10 03:0x 확인). Av20c 0.729 대비 Δ = −0.004(띠 ≤ −0.004 닫음). 원인 추정: pack 특징이 공개 train 특징(pack 없이 계산)과 어긋남(v19-H7 sd 2~8%). pack을 쓰는 ApackDc3·ApackD·AS27·AS27w2는 내지 않음. [result.md](analysis_v19/H5_apack/result.md).
 
+## 실험 20-H15(빌드). #13 q14v5 warm-start PC판 — nf4 학습(R61), 판정은 fp16 A 꼴(층 묶음 스트리밍) — 빌드 · CPU 시험 PASS, PC 넣을 거리 준비(실행 안 함) (CPU만, GPU 0, Kaggle 0, 제출 0)
+
+- 왜: S8 반성 24회 3.2, R61. PC 3060 장부의 A 칸 카드는 #4 하나뿐입니다. #13 q14v5(A 몫 약 0.29, E +0.0008, 추정)는 Kaggle 12.3 ~ 17.7h 카드인데, PC로 옮기면 Kaggle 0h입니다.
+- 설계(a70da26, 결과 전):
+  - 공개 q14v5_f0 → 추가 행 5,004 × 1 → B0 fold 1 ~ 4 × 1(#4와 같은 레시피). PC에서 베이스 nf4로 학습합니다.
+  - A q14v5 줄 keep 27 = keep 24 + final norm 끔이고, 24 ~ 26층 LoRA는 바이트 그대로 둡니다.
+  - **P0 판정은 fp16 A 꼴**(B0 fold 0 540행, 기준 bank `m_q14v5` **0.6278**, T1 다시 셈): Δ ≥ +0.010이고 구간 아래 > 0.
+  - K0-PC: (a) peak ≤ 11.3 GiB (b) fp16 cos 최소 ≥ 0.999 (b′) nf4 cos 중앙값 ≥ 0.999 · argmax ≥ 0.95 → 실패면 부록 B(#5 ll8v5 fp16).
+- 새 길: 14B 24층 fp16(약 17.4 GB)이 12GB에 안 들어가므로 fp16 A 꼴을 **층 6개 묶음 스트리밍**으로 셉니다.
+  - CPU 시험에서 A `l24_predict` 원문(keep 27)과 최대 |Δlp| **0.0**, 제자리 합침과 0.0, final norm 켠 판도 0.0이었습니다.
+  - nf4 길은 bitsandbytes 0.50.2 CPU 백엔드로 적재 · 학습 · 저장 · 스트리밍까지 돌았습니다. 키 378, keep 밖 42개 비트 같음입니다.
+- 준비: inbox `H15v20.md`(어댑터 q14v5 · f0..f4 + ll8v5_f0 1.2 GB, md5, PC 베이스 있음), `run_k0pc_h15.sh` · `run_p0pc_h15.sh` · ll8 판, Kaggle 확인 커널 `ntl-v20-h15-q14chk`(PC fp16 실패 때만, push 안 함).
+- 순서: #4 PASS → #4 나머지 → #13 K0 → P0. #4 FAIL · 묶음이면 바로 #13. 시간(추정): K0 0.15 ~ 0.25h, P0 1.8 ~ 2.4h, 나머지 9.2 ~ 12.2h.
+
+파일: 설계 [design.md](analysis_v20/H15_q14wspc/design.md)(a70da26), 결과 [result.md](analysis_v20/H15_q14wspc/result.md), 코드 `analysis_v20/H15_q14wspc/`, 판정 `judge_k0.py` · `judge_p0.py`.
+- 삭제함: CPU 시험 scratchpad 약 200 MB(작은 모델 · 출력 · smoke용 bnb · accelerate 사본).
+
 ## 실험 20-H13(빌드). TPU3 q14v5 칸(Qwen3-14B-Base 앞 24층) 베이스부터, 2칩 나누기(torch_xla SPMD 메시 4 데이터 × 2 모델) — 빌드·CPU·XLA 점검 PASS, push 안 함 (CPU만, GPU·TPU 0, 제출 0)
 
 - 왜: S8 반성 23회 3.1, R59(TPU 카드 줄 세우기: 앞 카드 COMPLETE 30분 안에 다음 카드 push → 주 2세션). q14v5 앞 24층 + 임베딩은 bf16 17.4GB라 칩 하나(16.9GB)에 안 듦.

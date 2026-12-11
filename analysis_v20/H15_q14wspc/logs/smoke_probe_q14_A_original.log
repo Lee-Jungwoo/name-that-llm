@@ -1,0 +1,26 @@
+[      0s] train 40 B0 fold 0 rows 9 stop at T0+ 720 s
+[      0s] B14 <scratch>/h15smoke/Qwen3-14B-Base
+[      0s]   adapter 0 <scratch>/h15smoke/adapters_v5/q14v5_f0
+[      0s]   adapter 1 <scratch>/h15smoke/probe_fp16c5/probe_adapter
+[transformers] [1mQwen3Model LOAD REPORT[0m from: <scratch>/h15smoke/Qwen3-14B-Base
+Key                                                       | Status     |  | 
+----------------------------------------------------------+------------+--+-
+model.layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+lm_head.weight                                            | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[      4s]   l24 q14v5: 1 model copies loaded, 
+[     14s]   l24 q14v5: quarter 0 adapter q14v5_f0 done 10s (9 rows, 1.064 s/row, bf16 redo batches 0) | mean correct-prob 0.0010
+[     24s]   l24 q14v5: quarter 0 adapter probe_adapter done 10s (9 rows, 1.061 s/row, bf16 redo batches 0) | mean correct-prob 0.0012
+== Q14CHK DONE 2/2

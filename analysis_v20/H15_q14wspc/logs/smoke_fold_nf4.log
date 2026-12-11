@@ -1,0 +1,40 @@
+[      0s] mode fold opt {"quant": "nf4", "keep": 24, "no_final_norm": 1, "embed_cpu": 0, "astyle_chunk": 7, "name": "q14v5"} cfg {"adapter_lr": 0.001, "head_lr": 0.01, "micro": 3, "accum": 6, "init_scale": 256.0, "extra_epochs": 1, "official_epochs": 1, "checks_extra": 2, "checks_official": 2, "seed": 20261211, "eval_bs": 4, "stop_h": 0.0, "hard_h": 0.0, "skip_stop": 0.02, "probe_updates": 4, "probe_rows": 128, "astyle_rows": 32, "head_drop": 0.1, "reserve_s": 420, "astyle_bs": 4}
+[transformers] [1mQwen3Model LOAD REPORT[0m from: <scratch>/h15smoke/Qwen3-14B-Base
+Key                                                                   | Status     |  | 
+----------------------------------------------------------------------+------------+--+-
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+lm_head.weight                                                        | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[      8s] net ready on cpu (nf4, keep 24, final norm off): 168 LoRA modules (r 16, scale 2.0), passive 42 tensors, heads 20 tensors, load 6 s
+[     14s] CURVE start (public q14v5_f0, train form nf4) B0 fold 0 BA 0.2500 (6 rows, 1.029 s/row)
+[     15s] extra phase: 30 rows, 30 prompt groups, 30 micro batches
+[     41s] extra update 1/5 loss 5.6051 gnorm 86.492 skipped 0 4.364 s/row
+[     67s] extra update 2/5 loss 2.4986 gnorm 50.970 skipped 0 4.342 s/row
+[     73s] extra CURVE update 2/5 rows 12 fold BA 0.2500
+[    155s] extra CURVE update 5/5 rows 30 fold BA 0.0000
+[    155s] official phase: 24 rows (B0 fold != 0), 23 micro batches
+[    181s] official update 1/4 loss 18.9388 gnorm 101.966 skipped 0 4.254 s/row
+[    211s] official update 2/4 loss 12.1911 gnorm 104.006 skipped 0 4.256 s/row
+[    217s] official CURVE update 2/4 rows 13 fold BA 0.0000
+[    270s] official CURVE update 4/4 rows 24 fold BA 0.0000
+[    276s] final train-form (nf4) BA 0.0000
+[    281s] astyle stream layers 0..6: 2 jobs, 4 s
+[    284s] astyle stream layers 7..13: 2 jobs, 4 s
+[    288s] astyle stream layers 14..20: 2 jobs, 4 s
+[    290s] astyle stream layers 21..23: 2 jobs, 2 s
+[    290s] astyle stream done: {'seconds': 13.212931394577026, 'rows': 12, 's_per_row': 1.101077715555827, 'peak_gib': 0.0, 'chunk': 7, 'bs': 4, 'params_loaded': 10612480, 'nonfinite': {'ours': 0, 'pub': 0}}
+== Q14WS P0 DONE fold 0: BA 0.0000 (fp16 A-style) / 0.0000 (train form nf4), public fp16 0.2500, complete True, 0.08 h ==

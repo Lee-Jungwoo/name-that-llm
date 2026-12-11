@@ -1,0 +1,7 @@
+작은 무작위 Qwen3 30층(hidden 64) · 가짜 27층 어댑터 · CPU · max_len 64, B0 fold 0 행(앞 40행 중 9행)
+1. 공개 f0: A l24_predict 원문(probe_q14.py, keep 27, final norm 켬, bs 8) vs q14ws 스트리밍(keep 24, final norm 끔, 5층 묶음, bs 4): max|dlp| 0.00e+00, cos min 0.9999999
+2. 탐침 어댑터(둘째 어댑터): A 원문 vs 스트리밍 max|dlp| 1.53e-02, cos min 0.9999990 (A 원문은 첫 어댑터 합침·뺌의 fp16 반올림이 남은 몸통에 합침)
+3. fp16 몸통 제자리 합침(chunk 0) vs 스트리밍(chunk 5): max|dlp| 0.00e+00
+4. final norm 켬(--no_final_norm 0, 부록 B 꼴) 제자리 vs 스트리밍: max|dlp| 0.00e+00
+5. nf4 학습 몸통 실행의 fp16 A 꼴 공개 lp vs fp16 실행: max|dlp| 0.00e+00 (스트리밍은 학습 몸통과 무관)
+6. nf4 학습 꼴 vs fp16 A 꼴(작은 무작위 몸통, 14B 값 아님): cos median 0.9313

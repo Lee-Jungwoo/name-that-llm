@@ -1,0 +1,26 @@
+[      0s] mode fold opt {"quant": "nf4", "keep": 24, "no_final_norm": 1, "embed_cpu": 0, "astyle_chunk": 6, "name": "q14v5"} cfg {"adapter_lr": 5e-05, "head_lr": 0.0005, "micro": 3, "accum": 6, "init_scale": 256.0, "extra_epochs": 1, "official_epochs": 1, "checks_extra": 2, "checks_official": 3, "seed": 20261211, "eval_bs": 4, "stop_h": 0.0, "hard_h": 0.0, "skip_stop": 0.02, "probe_updates": 4, "probe_rows": 128, "astyle_rows": 32, "head_drop": 0.1, "reserve_s": 420, "astyle_bs": 8}
+[transformers] [1mQwen3Model LOAD REPORT[0m from: <scratch>/h15smoke/Qwen3-14B-Base
+Key                                                                   | Status     |  | 
+----------------------------------------------------------------------+------------+--+-
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+lm_head.weight                                                        | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[      8s] net ready on cpu (nf4, keep 24, final norm off): 168 LoRA modules (r 16, scale 2.0), passive 42 tensors, heads 20 tensors, load 6 s
+[      8s] official phase: 12 rows (all), 11 micro batches
+[     34s] official update 1/2 loss 7.8638 gnorm 62.698 skipped 0 4.336 s/row
+[     60s] official update 2/2 loss 13.1951 gnorm 62.790 skipped 0 4.283 s/row
+== Q14WS FULL DONE: saved <scratch>/h15smoke/full_nf4/q14v5ws_full, complete True, 0.02 h ==

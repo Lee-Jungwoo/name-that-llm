@@ -1,0 +1,35 @@
+[      0s] mode probe opt {"quant": "fp16", "keep": 24, "no_final_norm": 1, "embed_cpu": 0, "astyle_chunk": 5, "name": "q14v5"} cfg {"adapter_lr": 5e-05, "head_lr": 0.0005, "micro": 3, "accum": 6, "init_scale": 256.0, "extra_epochs": 1, "official_epochs": 1, "checks_extra": 2, "checks_official": 3, "seed": 20261211, "eval_bs": 4, "stop_h": 0.0, "hard_h": 0.0, "skip_stop": 0.02, "probe_updates": 4, "probe_rows": 12, "astyle_rows": 6, "head_drop": 0.1, "reserve_s": 420, "astyle_bs": 4}
+[transformers] [1mQwen3Model LOAD REPORT[0m from: <scratch>/h15smoke/Qwen3-14B-Base
+Key                                                                   | Status     |  | 
+----------------------------------------------------------------------+------------+--+-
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+lm_head.weight                                                        | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[      6s] net ready on cpu (fp16, keep 24, final norm off): 168 LoRA modules (r 16, scale 2.0), passive 42 tensors, heads 20 tensors, load 4 s
+[     15s] (a') train-form (fp16) lp before updates: {'rows': 9, 'argmax_acc': 0.0, 'finite': True} infer 0.953 s/row
+[     43s] probe update 1/4 loss 12.0109 gnorm 58.943 skipped 0 3.963 s/row
+[     67s] probe update 2/4 loss 6.9792 gnorm 82.438 skipped 0 4.020 s/row
+[    116s] (a)(c) train: {'updates': 4, 'rows': 25, 'skipped': 0, 'loss': [12.0109, 6.9792, 9.776, 11.3419], 'train_s_per_row': 4.038938293457031, 'peak_gib': []}
+[    122s] (c) {'lora_b_delta': 0.04318287199594819, 'head_delta': 0.1085192161389724, 'files_ok': True, 'values_ok': True, 'config_bytes_same': True, 'n_lora_tensors': 378, 'n_head_tensors': 20, 'n_passive': 42, 'passive_same': True}
+[    126s] astyle stream layers 0..4: 2 jobs, 4 s
+[    129s] astyle stream layers 5..9: 2 jobs, 3 s
+[    132s] astyle stream layers 10..14: 2 jobs, 3 s
+[    135s] astyle stream layers 15..19: 2 jobs, 3 s
+[    138s] astyle stream layers 20..23: 2 jobs, 3 s
+[    138s] astyle stream done: {'seconds': 15.947012186050415, 'rows': 15, 's_per_row': 1.0631342252095541, 'peak_gib': 0.0, 'chunk': 5, 'bs': 4, 'params_loaded': 10612480, 'nonfinite': {'pub': 0, 'probe': 0}}
+[    138s] (b) fp16 A-style public: {'rows': 9, 'argmax_acc': 0.0, 'finite': True, 'cos_fp16_vs_train_median': 0.9999987472133482} | (c) probe adapter fp16 vs train form: {'astyle_cos_min': 0.9999977841301312, 'astyle_cos_median': 0.9999996006089285, 'astyle_argmax_same': 1.0}
+== Q14WS PROBE DONE (c) PASS; (a)(b)(b') judged by judge_k0.py, 0.038 h ==

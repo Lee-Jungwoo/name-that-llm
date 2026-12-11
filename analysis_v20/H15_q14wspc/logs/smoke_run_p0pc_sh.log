@@ -1,0 +1,44 @@
+[2026-12-11 23:23:22] run_p0pc_h15.sh q14 fold 0 시작 | stop 0.2 h hard 0.25 h timeout 1800 s | git dd24982 | jw-oracle | base <scratch>/h15smoke/Qwen3-14B-Base
+analysis_v20/H15_q14wspc/run_p0pc_h15.sh: line 34: nvidia-smi: command not found
+[      0s] mode fold opt {"quant": "nf4", "keep": 24, "no_final_norm": 1, "embed_cpu": 0, "astyle_chunk": 6, "name": "q14v5"} cfg {"adapter_lr": 5e-05, "head_lr": 0.0005, "micro": 3, "accum": 6, "init_scale": 256.0, "extra_epochs": 1, "official_epochs": 1, "checks_extra": 2, "checks_official": 3, "seed": 20261211, "eval_bs": 16, "stop_h": 0.2, "hard_h": 0.25, "skip_stop": 0.02, "probe_updates": 4, "probe_rows": 128, "astyle_rows": 32, "head_drop": 0.1, "reserve_s": 420, "astyle_bs": 8}
+[transformers] [1mQwen3Model LOAD REPORT[0m from: <scratch>/h15smoke/Qwen3-14B-Base
+Key                                                                   | Status     |  | 
+----------------------------------------------------------------------+------------+--+-
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+lm_head.weight                                                        | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[      9s] net ready on cpu (nf4, keep 24, final norm off): 168 LoRA modules (r 16, scale 2.0), passive 42 tensors, heads 20 tensors, load 7 s
+[     13s] CURVE start (public q14v5_f0, train form nf4) B0 fold 0 BA 0.0000 (4 rows, 1.017 s/row)
+[     13s] extra phase: 20 rows, 20 prompt groups, 20 micro batches
+[     39s] extra update 1/4 loss 11.6987 gnorm 79.273 skipped 0 4.395 s/row
+[     66s] extra update 2/4 loss 9.2927 gnorm 81.032 skipped 0 4.421 s/row
+[     70s] extra CURVE update 2/4 rows 12 fold BA 0.0000
+[    109s] extra CURVE update 4/4 rows 20 fold BA 0.0000
+[    109s] official phase: 16 rows (B0 fold != 0), 15 micro batches
+[    135s] official update 1/3 loss 6.6604 gnorm 67.209 skipped 0 4.321 s/row
+[    139s] official CURVE update 1/3 rows 6 fold BA 0.0000
+[    165s] official update 2/3 loss 9.0168 gnorm 60.164 skipped 0 4.314 s/row
+[    169s] official CURVE update 2/3 rows 12 fold BA 0.0000
+[    190s] official CURVE update 3/3 rows 16 fold BA 0.0000
+[    194s] final train-form (nf4) BA 0.0000
+[    197s] astyle stream layers 0..5: 2 jobs, 3 s
+[    199s] astyle stream layers 6..11: 2 jobs, 2 s
+[    201s] astyle stream layers 12..17: 2 jobs, 2 s
+[    203s] astyle stream layers 18..23: 2 jobs, 2 s
+[    203s] astyle stream done: {'seconds': 9.432068109512329, 'rows': 8, 's_per_row': 1.1790086328983307, 'peak_gib': 0.0, 'chunk': 6, 'bs': 8, 'params_loaded': 10612480, 'nonfinite': {'ours': 0, 'pub': 0}}
+== Q14WS P0 DONE fold 0: BA 0.0000 (fp16 A-style) / 0.0000 (train form nf4), public fp16 0.0000, complete True, 0.06 h ==
+== P0PC EXIT 0 2026. 12. 11. (금) 23:26:47 KST

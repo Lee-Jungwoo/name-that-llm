@@ -1,0 +1,46 @@
+[2026-12-11 23:20:46] run_k0pc_h15.sh q14 시작 | git a70da26 | jw-oracle | base <scratch>/h15smoke/Qwen3-14B-Base | data data/name-that-llm | PY /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/bin/python
+analysis_v20/H15_q14wspc/run_k0pc_h15.sh: line 29: nvidia-smi: command not found
+               total        used        free      shared  buff/cache   available
+Mem:              23           6           4           0          12          16
+/dev/sda1       193G  164G   30G  85% /
+[      0s] mode probe opt {"quant": "nf4", "keep": 24, "no_final_norm": 1, "embed_cpu": 0, "astyle_chunk": 6, "name": "q14v5"} cfg {"adapter_lr": 5e-05, "head_lr": 0.0005, "micro": 3, "accum": 6, "init_scale": 256.0, "extra_epochs": 1, "official_epochs": 1, "checks_extra": 2, "checks_official": 3, "seed": 20261211, "eval_bs": 4, "stop_h": 0.0, "hard_h": 0.3, "skip_stop": 0.02, "probe_updates": 4, "probe_rows": 12, "astyle_rows": 6, "head_drop": 0.1, "reserve_s": 420, "astyle_bs": 4}
+[transformers] [1mQwen3Model LOAD REPORT[0m from: <scratch>/h15smoke/Qwen3-14B-Base
+Key                                                                   | Status     |  | 
+----------------------------------------------------------------------+------------+--+-
+lm_head.weight                                                        | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[      8s] net ready on cpu (nf4, keep 24, final norm off): 168 LoRA modules (r 16, scale 2.0), passive 42 tensors, heads 20 tensors, load 6 s
+[     18s] (a') train-form (nf4) lp before updates: {'rows': 9, 'argmax_acc': 0.0, 'finite': True} infer 1.028 s/row
+[     47s] probe update 1/4 loss 11.7899 gnorm 61.869 skipped 0 4.198 s/row
+[     74s] probe update 2/4 loss 7.4800 gnorm 70.301 skipped 0 4.299 s/row
+[    125s] (a)(c) train: {'updates': 4, 'rows': 25, 'skipped': 0, 'loss': [11.7899, 7.48, 8.8455, 10.4866], 'train_s_per_row': 4.310189743041992, 'peak_gib': []}
+[    132s] (c) {'lora_b_delta': 0.04284587384974775, 'head_delta': 0.10920367848371766, 'files_ok': True, 'values_ok': True, 'config_bytes_same': True, 'n_lora_tensors': 378, 'n_head_tensors': 20, 'n_passive': 42, 'passive_same': True}
+[    137s] astyle stream layers 0..5: 2 jobs, 4 s
+[    140s] astyle stream layers 6..11: 2 jobs, 4 s
+[    144s] astyle stream layers 12..17: 2 jobs, 4 s
+[    148s] astyle stream layers 18..23: 2 jobs, 4 s
+[    148s] astyle stream done: {'seconds': 16.02460527420044, 'rows': 15, 's_per_row': 1.068307097752889, 'peak_gib': 0.0, 'chunk': 6, 'bs': 4, 'params_loaded': 10612480, 'nonfinite': {'pub': 0, 'probe': 0}}
+[    148s] (b) fp16 A-style public: {'rows': 9, 'argmax_acc': 0.0, 'finite': True, 'cos_fp16_vs_train_median': 0.931276989842899} | (c) probe adapter fp16 vs train form: {'astyle_cos_min': 0.8922269082919695, 'astyle_cos_median': 0.9344189213648137, 'astyle_argmax_same': 0.8333333333333334}
+== Q14WS PROBE DONE (c) PASS; (a)(b)(b') judged by judge_k0.py, 0.041 h ==
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v20/H15_q14wspc/judge_k0.py", line 31, in <module>
+    assert (ref['fold'][idx] == pj['fold']).all(), 'probe rows must be B0 fold rows of the probe fold'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: probe rows must be B0 fold rows of the probe fold
+judge_k0 실패(서버에서 다시 셈)
+== K0PC EXIT 0 2026. 12. 11. (금) 23:23:16 KST
