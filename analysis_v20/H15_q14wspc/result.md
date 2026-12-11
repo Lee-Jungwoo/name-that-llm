@@ -63,7 +63,7 @@ PC(6p-wsl)에는 손대지 않았습니다. 실행은 S1 · W팀장이 inbox `ou
 - fp16 A 꼴은 A의 bf16 다시 하기(hs 비유한 배치)를 따라 하지 않고 비유한 수만 셉니다(`astyle.nonfinite`). 0이 아니면 판정 전에 Kaggle 확인 커널로 봅니다.
 
 ## S1에 제안하는 hypotheses_v20 v20-H15 줄 (S1이 고침)
-> **빌드 PASS(design a70da26, 빌드 <이 커밋>)**: q14ws.py(nf4 학습, keep 24 + final norm 끔 = A keep 27, fp16 A 꼴 층 묶음 스트리밍 = A l24_predict 원문과 비트 일치 0.0), K0 (a) ≤ 11.3 GiB (b) fp16 cos 최소 ≥ 0.999 (b′) nf4 cos 중앙값 ≥ 0.999 · argmax ≥ 0.95, P0 Δ ≥ +0.010 vs **0.6278**(T1 다시 셈). inbox H15v20.md(어댑터 1.2 GB md5, PC 베이스 있음), run_k0pc_h15.sh · run_p0pc_h15.sh, 부록 B ll8v5 fp16 스크립트, Kaggle 확인 커널 `ntl-v20-h15-q14chk`(PC fp16 실패 때만, 데이터셋 ntl-v20h15-q14ws 필요, push 안 함). 넣는 때: #4 PASS → #4 나머지 뒤 / #4 FAIL · 묶음이면 바로.
+> **빌드 PASS(design a70da26, 빌드 06d2c5e)**: q14ws.py(nf4 학습, keep 24 + final norm 끔 = A keep 27, fp16 A 꼴 층 묶음 스트리밍 = A l24_predict 원문과 비트 일치 0.0), K0 (a) ≤ 11.3 GiB (b) fp16 cos 최소 ≥ 0.999 (b′) nf4 cos 중앙값 ≥ 0.999 · argmax ≥ 0.95, P0 Δ ≥ +0.010 vs **0.6278**(T1 다시 셈). inbox H15v20.md(어댑터 1.2 GB md5, PC 베이스 있음), run_k0pc_h15.sh · run_p0pc_h15.sh, 부록 B ll8v5 fp16 스크립트, Kaggle 확인 커널 `ntl-v20-h15-q14chk`(PC fp16 실패 때만, 데이터셋 ntl-v20h15-q14ws 필요, push 안 함). 넣는 때: #4 PASS → #4 나머지 뒤 / #4 FAIL · 묶음이면 바로.
 
 ## 삭제함
 - scratchpad CPU 시험 산출물 `h15smoke/`(작은 모델 · 가짜 어댑터 · 출력)와 `h15judge/`, smoke용 bitsandbytes · accelerate 사본(`bnbpkg/`, `bnbdl/`), 조각 파일 `h15parts/` — 합 **약 200 MB**(108 MB + 0.8 MB + 70 MB + 23 MB + 44 KB).
