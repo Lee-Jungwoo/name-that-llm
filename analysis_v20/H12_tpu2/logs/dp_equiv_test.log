@@ -1,0 +1,39 @@
+eq_dp2: backend gloo world 2 accum 1 -> exit 0 (73 s)
+| 0.00 h] qwen3_8b on cpu | world 2 x accum 1 x batch 15 = global 30 | LoRA 168 modules 0.2M | heads 0.01M | final norm True | init broadcast: gloo broadcast | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[dp r0/2 eq_dp2 | 0.00 h] stage 1 (data parallel) | rows 360 | groups 258 (singletons 193) | bands [64, 96, 128, 160, 192, 256, 320, 384] (p [0.046, 0.081, 0.119, 0.264, 0.113, 0.212, 0.151, 0.014]) | epochs 1.000 | steps 12 | global batch 30 | lr LoRA 2.0e-04, heads 2.0e-03 | evals at [3, 6, 9, 12] on 100 rows | guard 1000000000..1000000000
+[dp r0/2 eq_dp2 | 0.00 h] stage 1 step 1 / 12 | loss nan | 7.4 rows/s global | eta 0.01 h | chip memory: cpu | XLA compiles 0
+[dp r0/2 eq_dp2 | 0.01 h] stage 1 eval at step 3 / 12 | loss nan | 100 competition rows: BA_zero 0.1403 | plain argmax BA 0.1171
+[dp r0/2 eq_dp2 | 0.01 h] stage 1 eval at step 6 / 12 | loss nan | 100 competition rows: BA_zero 0.0838 | plain argmax BA 0.0830
+[dp r0/2 eq_dp2 | 0.01 h] stage 1 eval at step 9 / 12 | loss nan | 100 competition rows: BA_zero 0.0486 | plain argmax BA 0.0596
+[dp r0/2 eq_dp2 | 0.02 h] stage 1 eval at step 12 / 12 | loss 5.7827 | 100 competition rows: BA_zero 0.0486 | plain argmax BA 0.0596
+[dp r0/2 eq_dp2 | 0.02 h] stage 1 done | 0.02 h | steps 12 / 12 | BA_zero ['0.1403', '0.0838', '0.0486', '0.0486'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu1/work/stage1/eq_dp2_s1.pt
+eq_acc2: backend single world 1 accum 2 -> exit 0 (43 s)
+ 0.00 h] qwen3_8b on cpu | world 1 x accum 2 x batch 15 = global 30 | LoRA 168 modules 0.2M | heads 0.01M | final norm True | init broadcast: single | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[dp r0/1 eq_acc2 | 0.00 h] stage 1 (data parallel) | rows 360 | groups 258 (singletons 193) | bands [64, 96, 128, 160, 192, 256, 320, 384] (p [0.046, 0.081, 0.119, 0.264, 0.113, 0.212, 0.151, 0.014]) | epochs 1.000 | steps 12 | global batch 30 | lr LoRA 2.0e-04, heads 2.0e-03 | evals at [3, 6, 9, 12] on 100 rows | guard 1000000000..1000000000
+[dp r0/1 eq_acc2 | 0.00 h] stage 1 step 1 / 12 | loss nan | 15.8 rows/s global | eta 0.01 h | chip memory: cpu | XLA compiles 0
+[dp r0/1 eq_acc2 | 0.00 h] stage 1 eval at step 3 / 12 | loss nan | 100 competition rows: BA_zero 0.1403 | plain argmax BA 0.1171
+[dp r0/1 eq_acc2 | 0.01 h] stage 1 eval at step 6 / 12 | loss nan | 100 competition rows: BA_zero 0.0838 | plain argmax BA 0.0830
+[dp r0/1 eq_acc2 | 0.01 h] stage 1 eval at step 9 / 12 | loss nan | 100 competition rows: BA_zero 0.0486 | plain argmax BA 0.0596
+[dp r0/1 eq_acc2 | 0.01 h] stage 1 eval at step 12 / 12 | loss 5.7330 | 100 competition rows: BA_zero 0.0486 | plain argmax BA 0.0596
+[dp r0/1 eq_acc2 | 0.01 h] stage 1 done | 0.01 h | steps 12 / 12 | BA_zero ['0.1403', '0.0838', '0.0486', '0.0486'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu1/work/stage1/eq_acc2_s1.pt
+eq_dp4: backend gloo world 4 accum 1 -> exit 0 (62 s)
+/4 eq_dp4 | 0.00 h] qwen3_8b on cpu | world 4 x accum 1 x batch 15 = global 60 | LoRA 168 modules 0.2M | heads 0.01M | final norm True | init broadcast: gloo broadcast | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[dp r0/4 eq_dp4 | 0.00 h] stage 1 (data parallel) | rows 360 | groups 258 (singletons 193) | bands [64, 96, 128, 160, 192, 256, 320, 384] (p [0.046, 0.081, 0.119, 0.264, 0.113, 0.212, 0.151, 0.014]) | epochs 1.000 | steps 6 | global batch 60 | lr LoRA 2.0e-04, heads 2.0e-03 | evals at [2, 3, 4, 6] on 100 rows | guard 1000000000..1000000000
+[dp r0/4 eq_dp4 | 0.00 h] stage 1 step 1 / 6 | loss nan | 9.7 rows/s global | eta 0.01 h | chip memory: cpu | XLA compiles 0
+[dp r0/4 eq_dp4 | 0.01 h] stage 1 eval at step 2 / 6 | loss nan | 100 competition rows: BA_zero 0.0819 | plain argmax BA 0.1162
+[dp r0/4 eq_dp4 | 0.01 h] stage 1 eval at step 3 / 6 | loss nan | 100 competition rows: BA_zero 0.0708 | plain argmax BA 0.0653
+[dp r0/4 eq_dp4 | 0.01 h] stage 1 eval at step 4 / 6 | loss nan | 100 competition rows: BA_zero 0.0898 | plain argmax BA 0.0806
+[dp r0/4 eq_dp4 | 0.02 h] stage 1 eval at step 6 / 6 | loss 5.8397 | 100 competition rows: BA_zero 0.1014 | plain argmax BA 0.0773
+[dp r0/4 eq_dp4 | 0.02 h] stage 1 done | 0.01 h | steps 6 / 6 | BA_zero ['0.0819', '0.0708', '0.0898', '0.1014'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu1/work/stage1/eq_dp4_s1.pt
+eq_acc4: backend single world 1 accum 4 -> exit 0 (46 s)
+ eq_acc4 | 0.00 h] qwen3_8b on cpu | world 1 x accum 4 x batch 15 = global 60 | LoRA 168 modules 0.2M | heads 0.01M | final norm True | init broadcast: single | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[dp r0/1 eq_acc4 | 0.00 h] stage 1 (data parallel) | rows 360 | groups 258 (singletons 193) | bands [64, 96, 128, 160, 192, 256, 320, 384] (p [0.046, 0.081, 0.119, 0.264, 0.113, 0.212, 0.151, 0.014]) | epochs 1.000 | steps 6 | global batch 60 | lr LoRA 2.0e-04, heads 2.0e-03 | evals at [2, 3, 4, 6] on 100 rows | guard 1000000000..1000000000
+[dp r0/1 eq_acc4 | 0.00 h] stage 1 step 1 / 6 | loss nan | 15.6 rows/s global | eta 0.01 h | chip memory: cpu | XLA compiles 0
+[dp r0/1 eq_acc4 | 0.00 h] stage 1 eval at step 2 / 6 | loss nan | 100 competition rows: BA_zero 0.0819 | plain argmax BA 0.1162
+[dp r0/1 eq_acc4 | 0.01 h] stage 1 eval at step 3 / 6 | loss nan | 100 competition rows: BA_zero 0.0708 | plain argmax BA 0.0653
+[dp r0/1 eq_acc4 | 0.01 h] stage 1 eval at step 4 / 6 | loss nan | 100 competition rows: BA_zero 0.0898 | plain argmax BA 0.0806
+[dp r0/1 eq_acc4 | 0.01 h] stage 1 eval at step 6 / 6 | loss 5.8519 | 100 competition rows: BA_zero 0.1014 | plain argmax BA 0.0773
+[dp r0/1 eq_acc4 | 0.01 h] stage 1 done | 0.01 h | steps 6 / 6 | BA_zero ['0.0819', '0.0708', '0.0898', '0.1014'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu1/work/stage1/eq_acc4_s1.pt
+world 2 vs one chip accum 2: final max |dlogp| 9.54e-07 (all 4 evals 9.54e-07) | world 4 vs accum 4: final 9.54e-07 (all evals 9.54e-07)
+sensitivity: dp2 first->last eval moved 1.36e+00 | dp2 vs dp4 (other global batch) 1.98e+00
+DP EQUIVALENCE PASS (threshold 1e-2, design 7장)

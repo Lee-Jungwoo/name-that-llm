@@ -1,0 +1,331 @@
+transformers 5.24.1 | torch 2.15.0+cpu | TPU chips seen: 0 [] | TPU type env: ? | QUICK True | TIME_LIMIT_H 3.6
+B0 folds: [20, 20, 20, 20, 20] | fold file /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/input/ntl-v20h12-data/fold_B0.csv
+pool: /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/input/ntl-v20h12-data/pool_h12.parquet | rows 155836 -> used 360
+model
+claude-fable-5            20
+claude-opus-4-6           20
+claude-opus-4-8           20
+claude-opus-5             20
+claude-sonnet-5           20
+gemini-3.1-pro-preview    20
+gemini-3.6-flash          20
+gemini-3.7-flash          20
+gemini-3.8-flash          20
+glm-5.3                   20
+glm-5.3-flash             20
+gpt-5.5                   20
+gpt-5.6-luna              20
+gpt-5.6-sol               20
+gpt-5.6-terra             20
+gpt-6-astra               20
+kimi-k3                   20
+qwen3.8-max               20
+pool groups: 258 for 360 rows | groups of 1: 193 (75 %) | rows in groups of >= 2: 46 % | largest group 8
+pool 360 + competition 100 passages | models ['qwen3_8b', 'llama31_8b'] | runs ['q8v5', 'll8v5'] | jobs per run ['f0', 'f1', 'f2', 'f3', 'f4', 'full']
+stage 1 backend gloo, world 2 | stage 2 chips 1
+[0.00 h] queue: runs ['q8v5', 'll8v5'], 6 jobs each | stage 1 gloo x 2 | stage 2 on 1 chips | time limit 3.60 h
+base from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/tinyq -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/tinyq (0 s)
+[0.00 h] READY qwen3_8b kaggle:/tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/tinyq | layers 26 | hidden 32 | LoRA 0..23 | trained 24..23 | dropped 24..25 | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | final norm True | tokens 0.1M (EOS False, max 384) | passages at the limit 0.00 % | cut 0.0 GB
+base from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/tinyl -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/tinyl (0 s)
+[0.00 h] READY llama31_8b kaggle:/tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/tinyl | layers 26 | hidden 32 | LoRA 0..23 | trained 24..23 | dropped 24..25 | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | final norm True | tokens 0.1M (EOS False, max 384) | passages at the limit 0.00 % | cut 0.0 GB
+[0.00 h] START stage 1 q8v5: backend gloo, world 2, accum 1, try 1, epochs 1.000, lr x 2.00 | left 3.60 h | stage-1 stop at 3.37 h
+[dp r0/2 q8v5 | 0.00 h] qwen3_8b on cpu | world 2 x accum 1 x batch 15 = global 30 | LoRA 168 modules 0.2M | heads 0.01M | final norm True | init broadcast: gloo broadcast | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[dp r0/2 q8v5 | 0.00 h] stage 1 (data parallel) | rows 360 | groups 258 (singletons 193) | bands [64, 96, 128, 160, 192, 256, 320, 384] (p [0.046, 0.081, 0.119, 0.264, 0.113, 0.212, 0.151, 0.014]) | epochs 1.000 | steps 12 | global batch 30 | lr LoRA 2.0e-04, heads 2.0e-03 | evals at [3, 6, 9, 12] on 100 rows | guard 1000000000..1000000000
+[dp r0/2 q8v5 | 0.00 h] stage 1 step 1 | bucket 160 | chip memory: cpu | XLA compiles 0
+[dp r0/2 q8v5 | 0.00 h] stage 1 step 1 / 12 | loss nan | 3.6 rows/s global | eta 0.03 h | chip memory: cpu | XLA compiles 0
+[dp r0/2 q8v5 | 0.01 h] stage 1 step 2 | bucket 256 | chip memory: cpu | XLA compiles 0
+[dp r0/2 q8v5 | 0.01 h] stage 1 step 3 | bucket 256 | chip memory: cpu | XLA compiles 0
+[dp r0/2 q8v5 | 0.01 h] stage 1 eval at step 3 / 12 | loss nan | 100 competition rows: BA_zero 0.1403 | plain argmax BA 0.1102
+[dp r0/2 q8v5 | 0.02 h] stage 1 eval at step 6 / 12 | loss nan | 100 competition rows: BA_zero 0.0838 | plain argmax BA 0.0830
+[dp r0/2 q8v5 | 0.03 h] stage 1 eval at step 9 / 12 | loss nan | 100 competition rows: BA_zero 0.0542 | plain argmax BA 0.0596
+[dp r0/2 q8v5 | 0.03 h] stage 1 step 10 | bucket 256 | chip memory: cpu | XLA compiles 0
+[dp r0/2 q8v5 | 0.04 h] stage 1 eval at step 12 / 12 | loss 5.7823 | 100 competition rows: BA_zero 0.0486 | plain argmax BA 0.0651
+[dp r0/2 q8v5 | 0.04 h] stage 1 done | 0.04 h | steps 12 / 12 | BA_zero ['0.1403', '0.0838', '0.0542', '0.0486'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/q8v5_s1.pt
+[0.05 h] stage 1 q8v5 done: 0.04 h, 12 / 12 steps, 2.6 rows/s, BA_zero [0.1402777777777778, 0.0837962962962963, 0.05416666666666667, 0.04861111111111111]
+[0.05 h] START q8v5:f0 on chip 0 (try 1) | RAM free 12 GB | running 1
+[c0 q8v5:f0 | 0.00 h] no torch_xla (No module named 'torch_xla'): CPU test mode
+[c0 q8v5:f0 | 0.00 h] try 1 | batch 15
+[c0 q8v5:f0 | 0.00 h] qwen3_8b on cpu | LoRA on layers 0..23 (168 modules, 0.2M) | fully trained layers 24..23 (0.0M) | heads 0.01M | final norm on | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[c0 q8v5:f0 | 0.00 h] run q8v5 | stage 1 shared (data parallel: 12 / 12 steps, world 2, BA_zero ['0.1403', '0.0838', '0.0542', '0.0486'], 168 LoRA modules loaded from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/q8v5_s1.pt) | competition (training folds) 80 rows | held-out 20
+[c0 q8v5:f0 | 0.00 h] stage 2 | rows 80 | groups 62 (singletons 47 = 76 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.37/3.33 | evals at [2]
+[c0 q8v5:f0 | 0.00 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f0 | 0.00 h] stage 2 step 1 / 2 | loss nan | 2.0 rows/s | stage eta 0.00 h | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f0 | 0.01 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f0 | 0.01 h] stage 2 eval at step 2 / 2 | loss 4.3051 | held-out BA_zero 0.0000 | plain argmax BA 0.0000
+[c0 q8v5:f0 | 0.01 h] A format: 168 LoRA modules + heads -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/q8v5/q8v5_f0
+[c0 q8v5:f0 | 0.01 h] stage 2 done | 0.01 h | held-out BA_zero ['0.0000'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/q8v5/q8v5_f0
+[c0 q8v5:f0 | 0.01 h] done | run q8v5 | stage 2 BA_zero ['0.0000'] | total 0.01 h | XLA compiles 0
+[0.06 h] START q8v5:f1 on chip 0 (try 1) | RAM free 12 GB | running 1
+[c0 q8v5:f1 | 0.00 h] no torch_xla (No module named 'torch_xla'): CPU test mode
+[c0 q8v5:f1 | 0.00 h] try 1 | batch 15
+[c0 q8v5:f1 | 0.00 h] qwen3_8b on cpu | LoRA on layers 0..23 (168 modules, 0.2M) | fully trained layers 24..23 (0.0M) | heads 0.01M | final norm on | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[c0 q8v5:f1 | 0.00 h] run q8v5 | stage 1 shared (data parallel: 12 / 12 steps, world 2, BA_zero ['0.1403', '0.0838', '0.0542', '0.0486'], 168 LoRA modules loaded from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/q8v5_s1.pt) | competition (training folds) 80 rows | held-out 20
+[c0 q8v5:f1 | 0.00 h] stage 2 | rows 80 | groups 61 (singletons 44 = 72 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.39/3.09 | evals at [2]
+[c0 q8v5:f1 | 0.00 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f1 | 0.00 h] stage 2 step 1 / 2 | loss nan | 2.0 rows/s | stage eta 0.00 h | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f1 | 0.01 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f1 | 0.01 h] stage 2 eval at step 2 / 2 | loss 3.6159 | held-out BA_zero 0.0833 | plain argmax BA 0.1806
+[c0 q8v5:f1 | 0.01 h] A format: 168 LoRA modules + heads -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/q8v5/q8v5_f1
+[c0 q8v5:f1 | 0.01 h] stage 2 done | 0.01 h | held-out BA_zero ['0.0833'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/q8v5/q8v5_f1
+[c0 q8v5:f1 | 0.01 h] done | run q8v5 | stage 2 BA_zero ['0.0833'] | total 0.01 h | XLA compiles 0
+[0.07 h] START q8v5:f2 on chip 0 (try 1) | RAM free 12 GB | running 1
+[c0 q8v5:f2 | 0.00 h] no torch_xla (No module named 'torch_xla'): CPU test mode
+[c0 q8v5:f2 | 0.00 h] try 1 | batch 15
+[c0 q8v5:f2 | 0.00 h] qwen3_8b on cpu | LoRA on layers 0..23 (168 modules, 0.2M) | fully trained layers 24..23 (0.0M) | heads 0.01M | final norm on | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[c0 q8v5:f2 | 0.00 h] run q8v5 | stage 1 shared (data parallel: 12 / 12 steps, world 2, BA_zero ['0.1403', '0.0838', '0.0542', '0.0486'], 168 LoRA modules loaded from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/q8v5_s1.pt) | competition (training folds) 80 rows | held-out 20
+[c0 q8v5:f2 | 0.00 h] stage 2 | rows 80 | groups 59 (singletons 42 = 71 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.38/3.41 | evals at [2]
+[c0 q8v5:f2 | 0.00 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f2 | 0.00 h] stage 2 step 1 / 2 | loss nan | 1.7 rows/s | stage eta 0.00 h | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f2 | 0.00 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f2 | 0.01 h] stage 2 eval at step 2 / 2 | loss 4.2415 | held-out BA_zero 0.0000 | plain argmax BA 0.0000
+[c0 q8v5:f2 | 0.01 h] A format: 168 LoRA modules + heads -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/q8v5/q8v5_f2
+[c0 q8v5:f2 | 0.01 h] stage 2 done | 0.00 h | held-out BA_zero ['0.0000'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/q8v5/q8v5_f2
+[c0 q8v5:f2 | 0.01 h] done | run q8v5 | stage 2 BA_zero ['0.0000'] | total 0.01 h | XLA compiles 0
+[0.08 h] START q8v5:f3 on chip 0 (try 1) | RAM free 12 GB | running 1
+[c0 q8v5:f3 | 0.00 h] no torch_xla (No module named 'torch_xla'): CPU test mode
+[c0 q8v5:f3 | 0.00 h] try 1 | batch 15
+[c0 q8v5:f3 | 0.00 h] qwen3_8b on cpu | LoRA on layers 0..23 (168 modules, 0.2M) | fully trained layers 24..23 (0.0M) | heads 0.01M | final norm on | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[c0 q8v5:f3 | 0.00 h] run q8v5 | stage 1 shared (data parallel: 12 / 12 steps, world 2, BA_zero ['0.1403', '0.0838', '0.0542', '0.0486'], 168 LoRA modules loaded from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/q8v5_s1.pt) | competition (training folds) 80 rows | held-out 20
+[c0 q8v5:f3 | 0.00 h] stage 2 | rows 80 | groups 62 (singletons 47 = 76 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.36/3.20 | evals at [2]
+[c0 q8v5:f3 | 0.01 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f3 | 0.01 h] stage 2 step 1 / 2 | loss nan | 1.1 rows/s | stage eta 0.00 h | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f3 | 0.01 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f3 | 0.01 h] stage 2 eval at step 2 / 2 | loss 4.1486 | held-out BA_zero 0.1111 | plain argmax BA 0.1528
+[c0 q8v5:f3 | 0.01 h] A format: 168 LoRA modules + heads -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/q8v5/q8v5_f3
+[c0 q8v5:f3 | 0.01 h] stage 2 done | 0.00 h | held-out BA_zero ['0.1111'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/q8v5/q8v5_f3
+[c0 q8v5:f3 | 0.01 h] done | run q8v5 | stage 2 BA_zero ['0.1111'] | total 0.01 h | XLA compiles 0
+[0.09 h] START q8v5:f4 on chip 0 (try 1) | RAM free 12 GB | running 1
+[c0 q8v5:f4 | 0.00 h] no torch_xla (No module named 'torch_xla'): CPU test mode
+[c0 q8v5:f4 | 0.00 h] try 1 | batch 15
+[c0 q8v5:f4 | 0.00 h] qwen3_8b on cpu | LoRA on layers 0..23 (168 modules, 0.2M) | fully trained layers 24..23 (0.0M) | heads 0.01M | final norm on | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[c0 q8v5:f4 | 0.00 h] run q8v5 | stage 1 shared (data parallel: 12 / 12 steps, world 2, BA_zero ['0.1403', '0.0838', '0.0542', '0.0486'], 168 LoRA modules loaded from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/q8v5_s1.pt) | competition (training folds) 80 rows | held-out 20
+[c0 q8v5:f4 | 0.00 h] stage 2 | rows 80 | groups 60 (singletons 44 = 73 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.36/3.21 | evals at [2]
+[c0 q8v5:f4 | 0.00 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f4 | 0.00 h] stage 2 step 1 / 2 | loss nan | 4.1 rows/s | stage eta 0.00 h | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f4 | 0.00 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[c0 q8v5:f4 | 0.01 h] stage 2 eval at step 2 / 2 | loss 4.3125 | held-out BA_zero 0.0357 | plain argmax BA 0.0000
+[c0 q8v5:f4 | 0.01 h] A format: 168 LoRA modules + heads -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/q8v5/q8v5_f4
+[c0 q8v5:f4 | 0.01 h] stage 2 done | 0.00 h | held-out BA_zero ['0.0357'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/q8v5/q8v5_f4
+[c0 q8v5:f4 | 0.01 h] done | run q8v5 | stage 2 BA_zero ['0.0357'] | total 0.01 h | XLA compiles 0
+[0.11 h] START q8v5:full on chip 0 (try 1) | RAM free 12 GB | running 1
+[c0 q8v5:full | 0.00 h] no torch_xla (No module named 'torch_xla'): CPU test mode
+[c0 q8v5:full | 0.00 h] try 1 | batch 15
+[c0 q8v5:full | 0.00 h] qwen3_8b on cpu | LoRA on layers 0..23 (168 modules, 0.2M) | fully trained layers 24..23 (0.0M) | heads 0.01M | final norm on | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[c0 q8v5:full | 0.00 h] run q8v5 | stage 1 shared (data parallel: 12 / 12 steps, world 2, BA_zero ['0.1403', '0.0838', '0.0542', '0.0486'], 168 LoRA modules loaded from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/q8v5_s1.pt) | competition (training folds) 100 rows | held-out 0
+[c0 q8v5:full | 0.00 h] stage 2 | rows 100 | groups 76 (singletons 56 = 74 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.45/2.24 | evals at [2]
+[c0 q8v5:full | 0.00 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[c0 q8v5:full | 0.00 h] stage 2 step 1 / 2 | loss nan | 1.9 rows/s | stage eta 0.00 h | chip memory: cpu | XLA compiles 0
+[c0 q8v5:full | 0.01 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[c0 q8v5:full | 0.01 h] stage 2 checkpoint step 2 / 2 | loss 5.3519 (no held-out rows: full job)
+[c0 q8v5:full | 0.01 h] A format: 168 LoRA modules + heads -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/q8v5/q8v5
+[c0 q8v5:full | 0.01 h] stage 2 done | 0.00 h | held-out BA_zero [] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/q8v5/q8v5
+[c0 q8v5:full | 0.01 h] done | run q8v5 | stage 2 BA_zero [] | total 0.01 h | XLA compiles 0
+[0.12 h] RUN FINISHED q8v5 | stage 1 0.04 h | stage 2 0.07 h, jobs done 6 / 6 | output 0.0 GB | left 3.48 h
+[0.12 h] PLAN ll8v5: 3.33 h left, stage 1 1.000 epochs (0.04 h/epoch from q8v5 x 1.15), stage 2 about 0.08 h
+[0.12 h] START stage 1 ll8v5: backend gloo, world 2, accum 1, try 1, epochs 1.000, lr x 2.00 | left 3.48 h | stage-1 stop at 3.33 h
+[dp r0/2 ll8v5 | 0.00 h] llama31_8b on cpu | world 2 x accum 1 x batch 15 = global 30 | LoRA 168 modules 0.2M | heads 0.01M | final norm True | init broadcast: gloo broadcast | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[dp r0/2 ll8v5 | 0.00 h] stage 1 (data parallel) | rows 360 | groups 258 (singletons 193) | bands [64, 96, 128, 160, 192, 256, 320, 384] (p [0.049, 0.078, 0.107, 0.275, 0.116, 0.2, 0.159, 0.014]) | epochs 1.000 | steps 12 | global batch 30 | lr LoRA 2.0e-04, heads 2.0e-03 | evals at [3, 6, 9, 12] on 100 rows | guard 1000000000..1000000000
+[dp r0/2 ll8v5 | 0.00 h] stage 1 step 1 | bucket 160 | chip memory: cpu | XLA compiles 0
+[dp r0/2 ll8v5 | 0.00 h] stage 1 step 1 / 12 | loss nan | 3.2 rows/s global | eta 0.03 h | chip memory: cpu | XLA compiles 0
+[dp r0/2 ll8v5 | 0.01 h] stage 1 step 2 | bucket 160 | chip memory: cpu | XLA compiles 0
+[dp r0/2 ll8v5 | 0.01 h] stage 1 step 3 | bucket 256 | chip memory: cpu | XLA compiles 0
+[dp r0/2 ll8v5 | 0.01 h] stage 1 eval at step 3 / 12 | loss nan | 100 competition rows: BA_zero 0.0432 | plain argmax BA 0.0764
+[dp r0/2 ll8v5 | 0.02 h] stage 1 eval at step 6 / 12 | loss nan | 100 competition rows: BA_zero 0.0148 | plain argmax BA 0.0378
+[dp r0/2 ll8v5 | 0.03 h] stage 1 eval at step 9 / 12 | loss nan | 100 competition rows: BA_zero 0.0222 | plain argmax BA 0.0346
+[dp r0/2 ll8v5 | 0.03 h] stage 1 step 10 | bucket 160 | chip memory: cpu | XLA compiles 0
+[dp r0/2 ll8v5 | 0.04 h] stage 1 eval at step 12 / 12 | loss 5.7030 | 100 competition rows: BA_zero 0.0222 | plain argmax BA 0.0346
+[dp r0/2 ll8v5 | 0.04 h] stage 1 done | 0.04 h | steps 12 / 12 | BA_zero ['0.0432', '0.0148', '0.0222', '0.0222'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/ll8v5_s1.pt
+[0.16 h] stage 1 ll8v5 done: 0.04 h, 12 / 12 steps, 2.5 rows/s, BA_zero [0.043209876543209874, 0.014814814814814815, 0.022222222222222223, 0.022222222222222223]
+[0.16 h] START ll8v5:f0 on chip 0 (try 1) | RAM free 12 GB | running 1
+[c0 ll8v5:f0 | 0.00 h] no torch_xla (No module named 'torch_xla'): CPU test mode
+[c0 ll8v5:f0 | 0.00 h] try 1 | batch 15
+[c0 ll8v5:f0 | 0.00 h] llama31_8b on cpu | LoRA on layers 0..23 (168 modules, 0.2M) | fully trained layers 24..23 (0.0M) | heads 0.01M | final norm on | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[c0 ll8v5:f0 | 0.00 h] run ll8v5 | stage 1 shared (data parallel: 12 / 12 steps, world 2, BA_zero ['0.0432', '0.0148', '0.0222', '0.0222'], 168 LoRA modules loaded from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/ll8v5_s1.pt) | competition (training folds) 80 rows | held-out 20
+[c0 ll8v5:f0 | 0.00 h] stage 2 | rows 80 | groups 62 (singletons 47 = 76 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.37/3.33 | evals at [2]
+[c0 ll8v5:f0 | 0.01 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f0 | 0.01 h] stage 2 step 1 / 2 | loss nan | 1.0 rows/s | stage eta 0.00 h | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f0 | 0.01 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f0 | 0.01 h] stage 2 eval at step 2 / 2 | loss 4.8309 | held-out BA_zero 0.0833 | plain argmax BA 0.0417
+[c0 ll8v5:f0 | 0.01 h] A format: 168 LoRA modules + heads -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/ll8v5/ll8v5_f0
+[c0 ll8v5:f0 | 0.01 h] stage 2 done | 0.01 h | held-out BA_zero ['0.0833'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/ll8v5/ll8v5_f0
+[c0 ll8v5:f0 | 0.01 h] done | run ll8v5 | stage 2 BA_zero ['0.0833'] | total 0.01 h | XLA compiles 0
+[0.17 h] START ll8v5:f1 on chip 0 (try 1) | RAM free 15 GB | running 1
+[c0 ll8v5:f1 | 0.00 h] no torch_xla (No module named 'torch_xla'): CPU test mode
+[c0 ll8v5:f1 | 0.00 h] try 1 | batch 15
+[c0 ll8v5:f1 | 0.00 h] llama31_8b on cpu | LoRA on layers 0..23 (168 modules, 0.2M) | fully trained layers 24..23 (0.0M) | heads 0.01M | final norm on | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[c0 ll8v5:f1 | 0.00 h] run ll8v5 | stage 1 shared (data parallel: 12 / 12 steps, world 2, BA_zero ['0.0432', '0.0148', '0.0222', '0.0222'], 168 LoRA modules loaded from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/ll8v5_s1.pt) | competition (training folds) 80 rows | held-out 20
+[c0 ll8v5:f1 | 0.00 h] stage 2 | rows 80 | groups 61 (singletons 44 = 72 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.39/3.09 | evals at [2]
+[c0 ll8v5:f1 | 0.00 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f1 | 0.00 h] stage 2 step 1 / 2 | loss nan | 6.6 rows/s | stage eta 0.00 h | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f1 | 0.00 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f1 | 0.00 h] stage 2 eval at step 2 / 2 | loss 3.8559 | held-out BA_zero 0.0000 | plain argmax BA 0.0000
+[c0 ll8v5:f1 | 0.00 h] A format: 168 LoRA modules + heads -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/ll8v5/ll8v5_f1
+[c0 ll8v5:f1 | 0.00 h] stage 2 done | 0.00 h | held-out BA_zero ['0.0000'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/ll8v5/ll8v5_f1
+[c0 ll8v5:f1 | 0.00 h] done | run ll8v5 | stage 2 BA_zero ['0.0000'] | total 0.00 h | XLA compiles 0
+[0.18 h] START ll8v5:f2 on chip 0 (try 1) | RAM free 15 GB | running 1
+[c0 ll8v5:f2 | 0.00 h] no torch_xla (No module named 'torch_xla'): CPU test mode
+[c0 ll8v5:f2 | 0.00 h] try 1 | batch 15
+[c0 ll8v5:f2 | 0.00 h] llama31_8b on cpu | LoRA on layers 0..23 (168 modules, 0.2M) | fully trained layers 24..23 (0.0M) | heads 0.01M | final norm on | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[c0 ll8v5:f2 | 0.00 h] run ll8v5 | stage 1 shared (data parallel: 12 / 12 steps, world 2, BA_zero ['0.0432', '0.0148', '0.0222', '0.0222'], 168 LoRA modules loaded from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/ll8v5_s1.pt) | competition (training folds) 80 rows | held-out 20
+[c0 ll8v5:f2 | 0.00 h] stage 2 | rows 80 | groups 59 (singletons 42 = 71 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.38/3.41 | evals at [2]
+[c0 ll8v5:f2 | 0.00 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f2 | 0.00 h] stage 2 step 1 / 2 | loss nan | 5.6 rows/s | stage eta 0.00 h | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f2 | 0.00 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f2 | 0.00 h] stage 2 eval at step 2 / 2 | loss 4.5598 | held-out BA_zero 0.0000 | plain argmax BA 0.0000
+[c0 ll8v5:f2 | 0.00 h] A format: 168 LoRA modules + heads -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/ll8v5/ll8v5_f2
+[c0 ll8v5:f2 | 0.00 h] stage 2 done | 0.00 h | held-out BA_zero ['0.0000'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/ll8v5/ll8v5_f2
+[c0 ll8v5:f2 | 0.00 h] done | run ll8v5 | stage 2 BA_zero ['0.0000'] | total 0.00 h | XLA compiles 0
+[0.19 h] START ll8v5:f3 on chip 0 (try 1) | RAM free 15 GB | running 1
+[c0 ll8v5:f3 | 0.00 h] no torch_xla (No module named 'torch_xla'): CPU test mode
+[c0 ll8v5:f3 | 0.00 h] try 1 | batch 15
+[c0 ll8v5:f3 | 0.00 h] llama31_8b on cpu | LoRA on layers 0..23 (168 modules, 0.2M) | fully trained layers 24..23 (0.0M) | heads 0.01M | final norm on | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[c0 ll8v5:f3 | 0.00 h] run ll8v5 | stage 1 shared (data parallel: 12 / 12 steps, world 2, BA_zero ['0.0432', '0.0148', '0.0222', '0.0222'], 168 LoRA modules loaded from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/ll8v5_s1.pt) | competition (training folds) 80 rows | held-out 20
+[c0 ll8v5:f3 | 0.00 h] stage 2 | rows 80 | groups 62 (singletons 47 = 76 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.36/3.20 | evals at [2]
+[c0 ll8v5:f3 | 0.00 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f3 | 0.00 h] stage 2 step 1 / 2 | loss nan | 2.8 rows/s | stage eta 0.00 h | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f3 | 0.00 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f3 | 0.00 h] stage 2 eval at step 2 / 2 | loss 4.4475 | held-out BA_zero 0.0833 | plain argmax BA 0.0833
+[c0 ll8v5:f3 | 0.00 h] A format: 168 LoRA modules + heads -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/ll8v5/ll8v5_f3
+[c0 ll8v5:f3 | 0.00 h] stage 2 done | 0.00 h | held-out BA_zero ['0.0833'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/ll8v5/ll8v5_f3
+[c0 ll8v5:f3 | 0.00 h] done | run ll8v5 | stage 2 BA_zero ['0.0833'] | total 0.00 h | XLA compiles 0
+[0.20 h] START ll8v5:f4 on chip 0 (try 1) | RAM free 15 GB | running 1
+[c0 ll8v5:f4 | 0.00 h] no torch_xla (No module named 'torch_xla'): CPU test mode
+[c0 ll8v5:f4 | 0.00 h] try 1 | batch 15
+[c0 ll8v5:f4 | 0.00 h] llama31_8b on cpu | LoRA on layers 0..23 (168 modules, 0.2M) | fully trained layers 24..23 (0.0M) | heads 0.01M | final norm on | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[c0 ll8v5:f4 | 0.00 h] run ll8v5 | stage 1 shared (data parallel: 12 / 12 steps, world 2, BA_zero ['0.0432', '0.0148', '0.0222', '0.0222'], 168 LoRA modules loaded from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/ll8v5_s1.pt) | competition (training folds) 80 rows | held-out 20
+[c0 ll8v5:f4 | 0.00 h] stage 2 | rows 80 | groups 60 (singletons 44 = 73 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.36/3.21 | evals at [2]
+[c0 ll8v5:f4 | 0.00 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f4 | 0.00 h] stage 2 step 1 / 2 | loss nan | 5.5 rows/s | stage eta 0.00 h | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f4 | 0.00 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:f4 | 0.00 h] stage 2 eval at step 2 / 2 | loss 4.6167 | held-out BA_zero 0.0000 | plain argmax BA 0.0000
+[c0 ll8v5:f4 | 0.00 h] A format: 168 LoRA modules + heads -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/ll8v5/ll8v5_f4
+[c0 ll8v5:f4 | 0.00 h] stage 2 done | 0.00 h | held-out BA_zero ['0.0000'] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/ll8v5/ll8v5_f4
+[c0 ll8v5:f4 | 0.00 h] done | run ll8v5 | stage 2 BA_zero ['0.0000'] | total 0.00 h | XLA compiles 0
+[0.21 h] START ll8v5:full on chip 0 (try 1) | RAM free 15 GB | running 1
+[c0 ll8v5:full | 0.00 h] no torch_xla (No module named 'torch_xla'): CPU test mode
+[c0 ll8v5:full | 0.00 h] try 1 | batch 15
+[c0 ll8v5:full | 0.00 h] llama31_8b on cpu | LoRA on layers 0..23 (168 modules, 0.2M) | fully trained layers 24..23 (0.0M) | heads 0.01M | final norm on | depths [2, 4, 6, 8, 12, 16, 20, 24] | first token excluded True | checkpointing: torch.utils.checkpoint (reentrant, preserve_rng_state=False)
+[c0 ll8v5:full | 0.00 h] run ll8v5 | stage 1 shared (data parallel: 12 / 12 steps, world 2, BA_zero ['0.0432', '0.0148', '0.0222', '0.0222'], 168 LoRA modules loaded from /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/work/stage1/ll8v5_s1.pt) | competition (training folds) 100 rows | held-out 0
+[c0 ll8v5:full | 0.00 h] stage 2 | rows 100 | groups 76 (singletons 56 = 74 %: plain head only) | epochs 0.30 | steps 2 | batch 15 | lr LoRA 5.0e-05, layers 2.5e-05, heads 5.0e-04 | class weights min/max 0.45/2.24 | evals at [2]
+[c0 ll8v5:full | 0.00 h] stage 2 step 1 | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:full | 0.00 h] stage 2 step 1 / 2 | loss nan | 5.9 rows/s | stage eta 0.00 h | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:full | 0.00 h] stage 2 step 2 | chip memory: cpu | XLA compiles 0
+[c0 ll8v5:full | 0.00 h] stage 2 checkpoint step 2 / 2 | loss 5.8111 (no held-out rows: full job)
+[c0 ll8v5:full | 0.00 h] A format: 168 LoRA modules + heads -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/ll8v5/ll8v5
+[c0 ll8v5:full | 0.00 h] stage 2 done | 0.00 h | held-out BA_zero [] | weights -> /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights/ll8v5/ll8v5
+[c0 ll8v5:full | 0.00 h] done | run ll8v5 | stage 2 BA_zero [] | total 0.00 h | XLA compiles 0
+[0.22 h] RUN FINISHED ll8v5 | stage 1 0.04 h | stage 2 0.06 h, jobs done 6 / 6 | output 0.0 GB | left 3.38 h
+[0.22 h] queue over | done 12 | failed [] | skipped []
+
+==== q8v5 stage 1 (data parallel, world 2 x batch 15, 12 steps of 1.000 epochs, 2.6 rows/s): BA_zero on 100 competition rows 0.1403@3 0.0838@6 0.0542@9 0.0486@12 | plain BA 0.1102 0.0830 0.0596 0.0651 ====
+==== q8v5: held-out BA_zero per stage-2 job ====
+ job stage2  loss2_last
+  f0 0.0000    4.305125
+  f1 0.0833    3.615876
+  f2 0.0000    4.241537
+  f3 0.1111    4.148643
+  f4 0.0357    4.312511
+full           5.351875
+OOF q8v5 stage 1 (100 rows): plain argmax BA 0.0651 | BA_zero 0.0486 | per fold plain ['0.0000', '0.1528', '0.0000', '0.1528', '0.0000']
+OOF q8v5 stage 2 (100 rows): plain argmax BA 0.0713 | BA_zero 0.0542 | per fold plain ['0.0000', '0.1806', '0.0000', '0.1528', '0.0000']
+REFERENCE public q8v5 fold adapters, same B0 folds (out/v20/H7/judge/q8v5_oof_B0.npz): plain argmax BA 0.6142
+A-format folders: ['q8v5', 'q8v5_f0', 'q8v5_f1', 'q8v5_f2', 'q8v5_f3', 'q8v5_f4']
+
+==== ll8v5 stage 1 (data parallel, world 2 x batch 15, 12 steps of 1.000 epochs, 2.5 rows/s): BA_zero on 100 competition rows 0.0432@3 0.0148@6 0.0222@9 0.0222@12 | plain BA 0.0764 0.0378 0.0346 0.0346 ====
+==== ll8v5: held-out BA_zero per stage-2 job ====
+ job stage2  loss2_last
+  f0 0.0833    4.830906
+  f1 0.0000    3.855936
+  f2 0.0000    4.559827
+  f3 0.0833    4.447533
+  f4 0.0000    4.616721
+full           5.811105
+OOF ll8v5 stage 1 (100 rows): plain argmax BA 0.0346 | BA_zero 0.0222 | per fold plain ['0.0417', '0.0556', '0.0000', '0.0833', '0.0000']
+OOF ll8v5 stage 2 (100 rows): plain argmax BA 0.0222 | BA_zero 0.0333 | per fold plain ['0.0417', '0.0000', '0.0000', '0.0833', '0.0000']
+REFERENCE public ll8v5 (amanatar bank m_ll8v5, v5 author folds = B0 assumed): plain argmax BA 0.5968
+A-format folders: ['ll8v5', 'll8v5_f0', 'll8v5_f1', 'll8v5_f2', 'll8v5_f3', 'll8v5_f4']
+[0.22 h] done | output 0.0 GB: /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_tpu (results, logs), /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/working/ntl_h12_weights (A-format weights per run) -> make a dataset from the output
+
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 266/266 [00:00<00:00, 9257.64it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/tinyq
+Key                                             | Status     |  | 
+------------------------------------------------+------------+--+-
+layers.{24, 25}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{24, 25}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{24, 25}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25}.mlp.down_proj.weight            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 58.08it/s]
+
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 218/218 [00:00<00:00, 4771.63it/s]
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/0ab10e7a-cb3f-46e0-bbd6-c63b3ed7fc7d/scratchpad/cpu2/tinyl
+Key                                             | Status     |  | 
+------------------------------------------------+------------+--+-
+layers.{24, 25}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{24, 25}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{24, 25}.mlp.down_proj.weight            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 69.58it/s]
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
