@@ -7300,6 +7300,19 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 - 제출 59595056(`ntl-v19-h5-apack` v1) → **LB 0.725**(12-10 03:0x 확인). Av20c 0.729 대비 Δ = −0.004(띠 ≤ −0.004 닫음). 원인 추정: pack 특징이 공개 train 특징(pack 없이 계산)과 어긋남(v19-H7 sd 2~8%). pack을 쓰는 ApackDc3·ApackD·AS27·AS27w2는 내지 않음. [result.md](analysis_v19/H5_apack/result.md).
 
+## 실험 20-H13(빌드). TPU3 q14v5 칸(Qwen3-14B-Base 앞 24층) 베이스부터, 2칩 나누기(torch_xla SPMD 메시 4 데이터 × 2 모델) — 빌드·CPU·XLA 점검 PASS, push 안 함 (CPU만, GPU·TPU 0, 제출 0)
+
+- 왜: S8 반성 23회 3.1, R59(TPU 카드 줄 세우기: 앞 카드 COMPLETE 30분 안에 다음 카드 push → 주 2세션). q14v5 앞 24층 + 임베딩은 bf16 17.4GB라 칩 하나(16.9GB)에 안 듦.
+- 나누기: 프로세스 하나가 8칩을 SPMD로 씀. 주석만 단다(q·k·v·gate·up 출력 축, o·down 입력 축, 임베딩 어휘 축 'model'; 입력 'data'). 파라미터는 하나씩 올림. stage 1 = TPU2 수학(15행 조각 8개 = 전역 120, 조각별 손실 평균, lr × 2). stage 2 = 6일 차례로(15행 + 덧댐 1행, 일마다 stage 1 가중치로 되돌림). A q14v5 줄 keep 27은 END 24 + final norm 끔과 같음. 베이스는 shard 1 ~ 5(19.7GB)만 복사하고 index를 줄임. 데이터 = TPU2 155,836행(`ntl-v20h12-data`).
+- 점검: CPU 시험(작은 Qwen3 30층) A `l24_predict`(keep 27) 일치 **9.54e-07**, keep 24 대조 0.17. **TPU2 코드 일치**(ntl_dp single accum 8 + ntl_tpu vs 내 고리) **9.54e-07**. **나누기 일치**(Kaggle CPU torch_xla 2.8.0, 가상 장치 8, 메시 4×2 vs 나누지 않음, fp32) stage 1 **1.19e-06**, stage 2 **2.38e-06**(문턱 1e-2) → PASS, 대체 판(판 22 ll8v5·q8v5) 안 지음. XLA 노트북 셀 전부(bf16) 두 run A 폴더 12개·oof PASS.
+- 판 22 정리판(정보만): cosmorin 규칙 그대로 348,023 → 323,417 → 321,365행(노트북 숫자와 같음). R52로 ystsuji codex 34,517 + claude_code 14,930행을 뺀 판 = **271,918행**(TPU2의 1.74배). 단, 옛 kb_proxy 깃발 행 65,765가 남음(기준 차이). 쓸지는 S1.
+- 시간 셈(추정): 전역 28.6 rows/s면 약 6.7h(81 %), 반 속도면 약 7.6h(91 %)(q14v5 → q14v5e2 맞춤). 칩당 메모리 약 13.6GB / 16.9GB(추정).
+- push 준비: 커널 `analysis_v20/H13_tpu3/kernel_tpu3`, 슬러그 `ntl-v20-h13-tpu3`. 관문(결과 전): tpul24 OOF ≥ 0.600 → **TPU2 COMPLETE 30분 안 push**(TPU2 판정 안 기다림), < 0.580·실패 → 안 냄. 판정: 공개 q14v5 B0 0.6346 대비 Δ ≥ +0.010, 구간 아래 > 0.
+- budget_5w 4장(7f4b393): 주 1세션 → 주 2세션(카드 준비 조건), TPU3 = 12-12 주 둘째 세션.
+
+파일: 설계 [design.md](analysis_v20/H13_tpu3/design.md)(cf27694), 결과 [result.md](analysis_v20/H13_tpu3/result.md), 코드 `analysis_v20/H13_tpu3/`(빌드 52ae34a), 판정 `judge_h13.py`.
+- 삭제함: CPU 시험 scratchpad 89 MB, Kaggle CPU 점검 작은 모델 A 꼴 폴더 21 MB.
+
 ## 실험 20-H12(빌드). TPU2 "세션 꽉 채우기" — q8v5 칸 베이스부터, stage 1 8칩 데이터 병렬 한 번(판 20 155,836행), 남는 시간 ll8v5·q8v5e2 — 빌드·CPU 점검 PASS, push 안 함 (CPU만, GPU·TPU 0, 제출 0)
 
 - 왜: S8 반성 22회 3.2·3.3, R58. tpul24는 6칩이 같은 stage 1(77,820행)을 6번 돌리고 2칩을 놀리며 약 3.5 ~ 4h만 씁니다. TPU는 동시 1세션, 대기 약 14h입니다.

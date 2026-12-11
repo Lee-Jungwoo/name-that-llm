@@ -1,0 +1,40 @@
+b_cpu: exit 0 (53 s)
+h] stage 1 | try 1 | rows 360 | groups 258 (singletons 193) | bands [64, 128] (p [0.046, 0.954]) | epochs 2.000 | steps 6 | global batch 120 = 8 slices x 15 (120 per data group) | lr LoRA 2.0e-04, heads 2.0e-03 | evals at [2, 3, 4, 6] on 50 rows | guard 1000000000..1000000000
+[sp cpu eqb | 0.01 h] stage 1 eval at step 2 / 6 | loss nan | 50 competition rows: BA_zero 0.0646 | plain argmax BA 0.0490 | chip memory: cpu
+[sp cpu eqb | 0.01 h] stage 1 eval at step 3 / 6 | loss nan | 50 competition rows: BA_zero 0.0208 | plain argmax BA 0.0490 | chip memory: cpu
+[sp cpu eqb | 0.01 h] stage 1 eval at step 4 / 6 | loss nan | 50 competition rows: BA_zero 0.0417 | plain argmax BA 0.0490 | chip memory: cpu
+[sp cpu eqb | 0.01 h] stage 1 eval at step 6 / 6 | loss 5.7350 | 50 competition rows: BA_zero 0.0417 | plain argmax BA 0.0490 | chip memory: cpu
+[sp cpu eqb | 0.01 h] stage 1 done | 0.01 h | steps 6 / 6 | BA_zero ['0.0646', '0.0208', '0.0417', '0.0417'] | weights -> /kaggle/temp/ntl_h13_tpu/stage1/eqb_s1.pt
+[sp cpu eqb | 0.01 h] job f0 stage 2 eval | loss 3.9755 | held-out BA_zero 0.0000 | plain argmax BA 0.0000
+[sp cpu eqb | 0.01 h] job f0 done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/temp/eq/eq_weights/eqb/eqb_f0 | XLA compiles 0
+[sp cpu eqb | 0.01 h] job f1 stage 2 eval | loss 3.4824 | held-out BA_zero 0.0000 | plain argmax BA 0.1250
+[sp cpu eqb | 0.01 h] job f1 done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/temp/eq/eq_weights/eqb/eqb_f1 | XLA compiles 0
+[sp cpu eqb | 0.01 h] job f2 stage 2 eval | loss 4.4008 | held-out BA_zero 0.0000 | plain argmax BA 0.0000
+[sp cpu eqb | 0.01 h] job f2 done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/temp/eq/eq_weights/eqb/eqb_f2 | XLA compiles 0
+[sp cpu eqb | 0.01 h] job f3 stage 2 eval | loss 3.9956 | held-out BA_zero 0.2500 | plain argmax BA 0.2500
+[sp cpu eqb | 0.01 h] job f3 done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/temp/eq/eq_weights/eqb/eqb_f3 | XLA compiles 0
+[sp cpu eqb | 0.01 h] job f4 stage 2 eval | loss 3.2986 | held-out BA_zero 0.0000 | plain argmax BA 0.0000
+[sp cpu eqb | 0.01 h] job f4 done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/temp/eq/eq_weights/eqb/eqb_f4 | XLA compiles 0
+[sp cpu eqb | 0.01 h] job full done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/temp/eq/eq_weights/eqb/eqb | XLA compiles 0
+[sp cpu eqb | 0.01 h] stage 2 over | 0.00 h | jobs done ['f0', 'f1', 'f2', 'f3', 'f4', 'full'] | total 0.01 h | XLA compiles 0
+a_spmd: exit 0 (854 s)
+zero 0.0646 | plain argmax BA 0.0490 | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !)
+[sp spmd eqa | 0.13 h] stage 1 eval at step 3 / 6 | loss nan | 50 competition rows: BA_zero 0.0208 | plain argmax BA 0.0490 | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !)
+[sp spmd eqa | 0.13 h] stage 1 eval at step 4 / 6 | loss nan | 50 competition rows: BA_zero 0.0417 | plain argmax BA 0.0490 | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !)
+[sp spmd eqa | 0.18 h] stage 1 eval at step 6 / 6 | loss 5.7350 | 50 competition rows: BA_zero 0.0417 | plain argmax BA 0.0490 | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !)
+[sp spmd eqa | 0.18 h] stage 1 done | 0.18 h | steps 6 / 6 | BA_zero ['0.0646', '0.0208', '0.0417', '0.0417'] | weights -> /kaggle/temp/ntl_h13_tpu/stage1/eqa_s1.pt
+[sp spmd eqa | 0.23 h] job f0 stage 2 eval | loss 3.9755 | held-out BA_zero 0.0000 | plain argmax BA 0.0000
+[sp spmd eqa | 0.23 h] job f0 done | 0.05 h | A format: 168 LoRA modules + heads -> /kaggle/temp/eq/eq_weights/eqa/eqa_f0 | XLA compiles 513
+[sp spmd eqa | 0.23 h] job f1 stage 2 eval | loss 3.4824 | held-out BA_zero 0.0000 | plain argmax BA 0.1250
+[sp spmd eqa | 0.23 h] job f1 done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/temp/eq/eq_weights/eqa/eqa_f1 | XLA compiles 849
+[sp spmd eqa | 0.23 h] job f2 stage 2 eval | loss 4.4008 | held-out BA_zero 0.0000 | plain argmax BA 0.0000
+[sp spmd eqa | 0.23 h] job f2 done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/temp/eq/eq_weights/eqa/eqa_f2 | XLA compiles 1185
+[sp spmd eqa | 0.23 h] job f3 stage 2 eval | loss 3.9956 | held-out BA_zero 0.2500 | plain argmax BA 0.2500
+[sp spmd eqa | 0.23 h] job f3 done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/temp/eq/eq_weights/eqa/eqa_f3 | XLA compiles 1521
+[sp spmd eqa | 0.23 h] job f4 stage 2 eval | loss 3.2986 | held-out BA_zero 0.0000 | plain argmax BA 0.0000
+[sp spmd eqa | 0.23 h] job f4 done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/temp/eq/eq_weights/eqa/eqa_f4 | XLA compiles 1857
+[sp spmd eqa | 0.24 h] job full done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/temp/eq/eq_weights/eqa/eqa | XLA compiles 2193
+[sp spmd eqa | 0.24 h] stage 2 over | 0.06 h | jobs done ['f0', 'f1', 'f2', 'f3', 'f4', 'full'] | total 0.24 h | XLA compiles 2193
+SPMD split (backend spmd) vs ntl_spmd cpu (not split): stage 1 evals 4 max |dlogp| 1.19e-06 (last 1.19e-06) | stage 2 held-out 5 folds 2.38e-06 | full-job LoRA factors 2.40e-06
+sensitivity: stage 1 first -> last eval moved 7.69e-01
+EQUIVALENCE (spmd) PASS (threshold 1e-2, design 9장)

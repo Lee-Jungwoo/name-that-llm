@@ -1,0 +1,62 @@
+{
+ "spmd_env": {
+  "CPU_NUM_DEVICES": "8"
+ },
+ "A": {
+  "q14v5": [
+   "q14v5",
+   "q14v5_f0",
+   "q14v5_f1",
+   "q14v5_f2",
+   "q14v5_f3",
+   "q14v5_f4"
+  ],
+  "q14v5e2": [
+   "q14v5e2",
+   "q14v5e2_f0",
+   "q14v5e2_f1",
+   "q14v5e2_f2",
+   "q14v5e2_f3",
+   "q14v5e2_f4"
+  ]
+ },
+ "sp": [
+  "[sp spmd q14v5 | 0.00 h] qwen3_14b on xla:0 | backend spmd | devices 8, mesh 4x2 (data x model) | 337 tensors split | placed in 2 s | LoRA 168 modules 0.2M | heads 0.01M | final norm False | bf16 trunk + autocast | checkpointing: torch_xla.utils.checkpoint (reentrant, preserve_rng_state=False) | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !)",
+  "[sp spmd q14v5 | 0.00 h] stage 1 | try 1 | rows 360 | groups 258 (singletons 193) | bands [64, 128] (p [0.046, 0.954]) | epochs 1.000 | steps 3 | global batch 120 = 8 slices x 15 (30 per data group) | lr LoRA 2.0e-04, heads 2.0e-03 | evals at [1, 2, 3] on 50 rows | guard 1000000000..1000000000",
+  "[sp spmd q14v5 | 0.14 h] stage 1 step 1 | bucket 128 | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !) | XLA compiles 1",
+  "[sp spmd q14v5 | 0.14 h] stage 1 step 1 / 3 | loss nan | 0.2 rows/s global | eta 0.27 h | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !) | XLA compiles 1",
+  "[sp spmd q14v5 | 0.23 h] stage 1 eval at step 1 / 3 | loss nan | 50 competition rows: BA_zero 0.0125 | plain argmax BA 0.0125 | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !)",
+  "[sp spmd q14v5 | 0.41 h] stage 1 step 2 | bucket 128 | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !) | XLA compiles 3",
+  "[sp spmd q14v5 | 0.41 h] stage 1 step 2 / 3 | loss nan | 0.2 rows/s global | eta 0.20 h | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !) | XLA compiles 3",
+  "[sp spmd q14v5 | 0.41 h] stage 1 eval at step 2 / 3 | loss nan | 50 competition rows: BA_zero 0.0646 | plain argmax BA 0.0490 | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !)",
+  "[sp spmd q14v5 | 0.44 h] stage 1 step 3 | bucket 128 | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !) | XLA compiles 3",
+  "[sp spmd q14v5 | 0.44 h] stage 1 eval at step 3 / 3 | loss 5.8188 | 50 competition rows: BA_zero 0.0333 | plain argmax BA 0.0490 | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !)",
+  "[sp spmd q14v5 | 0.44 h] stage 1 done | 0.44 h | steps 3 / 3 | BA_zero ['0.0125', '0.0646', '0.0333'] | weights -> /kaggle/temp/ntl_h13_tpu/stage1/q14v5_s1.pt",
+  "[sp spmd q14v5 | 0.44 h] job f0 | stage 2 | rows 40 | groups 37 (singletons 34) | epochs 0.30 | steps 1 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 10 | 168 LoRA modules reset to stage 1",
+  "[sp spmd q14v5 | 0.59 h] stage 2 step 1 | chip memory n/a (torch_xla/csrc/runtime/pjrt_computation_client.cpp:1011 : Check failed: device !) | XLA compiles 174",
+  "[sp spmd q14v5 | 0.60 h] job f0 stage 2 eval | loss 3.9530 | held-out BA_zero 0.0000 | plain argmax BA 0.0000",
+  "[sp spmd q14v5e2 | 0.85 h] job f3 stage 2 eval | loss 3.8764 | held-out BA_zero 0.0000 | plain argmax BA 0.1250",
+  "[sp spmd q14v5e2 | 0.85 h] job f3 done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/working/ntl_h13_weights/q14v5e2/q14v5e2_f3 | XLA compiles 1521",
+  "[sp spmd q14v5e2 | 0.85 h] job f4 | stage 2 | rows 40 | groups 36 (singletons 32) | epochs 0.30 | steps 1 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 10 | 168 LoRA modules reset to stage 1",
+  "[sp spmd q14v5e2 | 0.85 h] job f4 stage 2 eval | loss 3.6344 | held-out BA_zero 0.0000 | plain argmax BA 0.1111",
+  "[sp spmd q14v5e2 | 0.85 h] job f4 done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/working/ntl_h13_weights/q14v5e2/q14v5e2_f4 | XLA compiles 1857",
+  "[sp spmd q14v5e2 | 0.85 h] job full | stage 2 | rows 50 | groups 46 (singletons 42) | epochs 0.30 | steps 1 | batch 15 (+ pad to 16) | lr LoRA 5.0e-05, heads 5.0e-04 | held-out 0 | 168 LoRA modules reset to stage 1",
+  "[sp spmd q14v5e2 | 0.86 h] job full done | 0.00 h | A format: 168 LoRA modules + heads -> /kaggle/working/ntl_h13_weights/q14v5e2/q14v5e2 | XLA compiles 2193",
+  "[sp spmd q14v5e2 | 0.86 h] stage 2 over | 0.19 h | jobs done ['f0', 'f1', 'f2', 'f3', 'f4', 'full'] | total 0.86 h | XLA compiles 2193"
+ ],
+ "equiv": [
+  "SPMD split (backend spmd) vs ntl_spmd cpu (not split): stage 1 evals 4 max |dlogp| 1.19e-06 (last 1.19e-06) | stage 2 held-out 5 folds 2.38e-06 | full-job LoRA factors 2.40e-06",
+  "sensitivity: stage 1 first -> last eval moved 7.69e-01",
+  "EQUIVALENCE (spmd) PASS (threshold 1e-2, design 9\uc7a5)"
+ ],
+ "checks": {
+  "spmd_8_devices": true,
+  "main_exit0": true,
+  "mesh_4x2": true,
+  "split_tensors": true,
+  "a_folders": true,
+  "oof": true,
+  "no_traceback": true,
+  "split_equivalence": true
+ }
+}
