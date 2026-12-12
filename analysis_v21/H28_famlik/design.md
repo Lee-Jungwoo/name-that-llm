@@ -39,3 +39,8 @@ test 약 4,000행 중 S로 가는 행만 잼(Gemini 약 4/18 → 약 900행, Qwe
 
 ## 6. 자원
 CPU만, 서버 `nice -n 10`, OMP/MKL 2, 추정 15분. GPU 0, 제출 0, 받기 0. 산출 `out/v21/H28/`, 로그 `analysis_v21/H28_famlik/logs/`.
+
+## 7. 덧붙임(05:2x, C1 ~ C5 결과 본 뒤 · 아래 결과 전) — 우도 "비" 판 R1 ~ R3, 모든 표 R4
+- C1 ~ C3 모두 FAIL, 같은 회사 head 단독 무리 안 BA가 Llama 대조보다 낮음. 가설 이름의 "비"(같은 회사 − 다른 회사)를 직접 재는 판을 더합니다(사후 덧붙임 표시, 문턱 3장 그대로).
+- R1 `gem_r`: Gemini 4, X = [Gemma 24, Gemma − Llama 24]. R2 `qwn_r`: qwen 짝, X = [Qwen3-8B, Qwen3-8B − Llama]. R3 `kim_r`: kimi 짝(2,394행), X = [Kimi-K3, Kimi-K3 − Llama]. R4 `allref`: 집합 넷(gem · qwn · kim · gpt)마다 X = 다섯 표 + Kimi 없음(120열).
+- 판정 = 3장 PASS 조건(대조 = 같은 S의 Llama 단독 Δ) + **사후 판이라 PASS여도 B1 분할(prompt 순서 시드 1) 재측정에서 Δ ≥ 2 SD일 때만 GPU 길**.
