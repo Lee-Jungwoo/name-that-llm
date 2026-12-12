@@ -1,0 +1,48 @@
+===== expq q20261213-065801-3045 시작 2026-12-13 06:58:04 =====
+load ok 7s
+auc glm53:top5 {'glm53_vs_rest': 0.766, 'flash_vs_rest': 0.6614, 'int4_nunique': 1}
+auc glm53:top20 {'glm53_vs_rest': 0.7336, 'flash_vs_rest': 0.6582, 'int4_nunique': 1}
+auc glm53:rank_ge100 {'glm53_vs_rest': 0.6699, 'flash_vs_rest': 0.6436, 'int4_nunique': 1}
+auc p:excl_t5_f {'glm53_vs_rest': 0.7593, 'flash_vs_rest': 0.7316, 'int4_nunique': 1}
+auc glm53:logrank_mean {'glm53_vs_rest': 0.7591, 'flash_vs_rest': 0.6633}
+auc glm53:logrk_hi_ent {'glm53_vs_rest': 0.7063, 'flash_vs_rest': 0.6494}
+auc d:logrank_mean {'glm53_vs_rest': 0.912, 'flash_vs_rest': 0.8421}
+auc p:dlrk_mean {'glm53_vs_rest': 0.9184, 'flash_vs_rest': 0.8566}
+auc p:dlrk_std {'glm53_vs_rest': 0.5225, 'flash_vs_rest': 0.5105}
+auc p:dlrk_tstat {'glm53_vs_rest': 0.9264, 'flash_vs_rest': 0.8594}
+auc p:excl_t5_g {'glm53_vs_rest': 0.7646, 'flash_vs_rest': 0.7842}
+auc p:excl_t5_diff {'glm53_vs_rest': 0.838, 'flash_vs_rest': 0.8282}
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H42_v1rank/p0_h42.py", line 200, in <module>
+    main(a.selftest)
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H42_v1rank/p0_h42.py", line 188, in main
+    allLL = r2b01(res, tr, logA, y, fold, cols, X_lumi, X_160, X_int4, LL36, selftest)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H42_v1rank/p0_h42.py", line 83, in r2b01
+    res['K0_int4_repro_fold0_maxabs'] = float(np.abs(rep - LL36['int4'][h]).max()); pr('K0 int4 repro maxabs', res['K0_int4_repro_fold0_maxabs'], flush=True)
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: pr() got an unexpected keyword argument 'flush'
+Command exited with non-zero status 1
+	Command being timed: "bash -c bash analysis_v21/H42_v1rank/run_p0.sh"
+	User time (seconds): 63.33
+	System time (seconds): 1.32
+	Percent of CPU this job got: 59%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:48.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 311424
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 101862
+	Voluntary context switches: 42
+	Involuntary context switches: 39431
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

@@ -80,7 +80,7 @@ def r2b01(res, tr, logA, y, fold, cols, X_lumi, X_160, X_int4, LL36, selftest):
         h = fold == k
         if k == 0:  # K0 재현 탐침: H36 int4 fold 0
             rep, = H.fit_pb115(X_int4[~h], y[~h], [X_int4[h]])
-            res['K0_int4_repro_fold0_maxabs'] = float(np.abs(rep - LL36['int4'][h]).max()); pr('K0 int4 repro maxabs', res['K0_int4_repro_fold0_maxabs'], flush=True)
+            res['K0_int4_repro_fold0_maxabs'] = float(np.abs(rep - LL36['int4'][h]).max()); pr('K0 int4 repro maxabs', res['K0_int4_repro_fold0_maxabs'])
         LL['int4_fill4'][h], = H.fit_pb115(X_fill4[~h], y[~h], [X_fill4[h]])
         LL['int4_fillr'][h], = H.fit_pb115(X_fillr[~h], y[~h], [X_fillr[h]])
         LL['iq3A_kill4'][h], = H.fit_pb115(X_lk[~h], y[~h], [X_160k[h]])
