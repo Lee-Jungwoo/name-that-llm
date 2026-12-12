@@ -8,9 +8,10 @@ from transformers import AutoConfig, AutoModel, AutoTokenizer
 
 ap = argparse.ArgumentParser(); ap.add_argument('--base', required=True); ap.add_argument('--adapters', required=True)
 ap.add_argument('--train', required=True); ap.add_argument('--out', required=True); ap.add_argument('--bs', type=int, default=4)
-ap.add_argument('--names', default='q8v5_f0,q8v5_f1,q8v5_f2,q8v5_f3,q8v5_f4,q8v5'); ap.add_argument('--limit', type=int, default=0)
+ap.add_argument('--names', default='q8v5_f0,q8v5_f1,q8v5_f2,q8v5_f3,q8v5_f4,q8v5'); ap.add_argument('--limit', type=int, default=0); ap.add_argument('--device', default='cuda:0')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = False
+torch.set_grad_enabled(False)   # 병합(W +=)이 leaf requires_grad 오류를 내지 않게(02:10 smoke FAIL 고침)
 KEEP, L, MAXLEN = 24, [2, 4, 6, 8, 12, 16, 20, 24], 384
 T0 = time.time()
 def log(*x): print(f'[{time.time() - T0:6.0f}s]', *x, flush=True)
@@ -21,11 +22,12 @@ if tok.pad_token is None: tok.pad_token = tok.eos_token
 cfg = AutoConfig.from_pretrained(a.base); tc = cfg.text_config if hasattr(cfg, 'text_config') else cfg
 tc.num_hidden_layers = KEEP; tc.use_cache = False
 if getattr(tc, 'layer_types', None) is not None: tc.layer_types = tc.layer_types[:KEEP]
-m = AutoModel.from_pretrained(a.base, config=cfg, dtype=torch.float16, device_map={'': 0}).eval()
+m = AutoModel.from_pretrained(a.base, config=cfg, dtype=torch.float16, device_map={'': a.device}).eval()
+m.requires_grad_(False)
 mods = dict(m.named_modules()); dev = next(m.parameters()).device
 enc = tok(texts, truncation=True, max_length=MAXLEN)['input_ids']
 order = np.argsort([len(x) for x in enc]); batches = [order[i:i + a.bs] for i in range(0, len(order), a.bs)]
-log('loaded', len(texts), 'texts', torch.cuda.memory_allocated() / 2**30, 'GiB')
+log('loaded', len(texts), 'texts', (torch.cuda.memory_allocated() / 2**30) if torch.cuda.is_available() else 0, 'GiB')
 
 def feats(b, norms, check=True):
     width = max(len(enc[j]) for j in b)
@@ -48,9 +50,9 @@ for name in a.names.split(','):
         if '.lora_A.' not in k: continue
         nmod = k.replace('base_model.model.', '', 1).split('.lora_A.')[0]
         if nmod not in mods and ('model.' + nmod) in mods: nmod = 'model.' + nmod
-        if nmod not in mods: continue   # keep 24 위 층의 LoRA(A에서도 해당 모듈이 없음) — A는 KeyError? 아래 셈
         B = sd[k.replace('.lora_A.', '.lora_B.')]; W = mods[nmod].weight
         W += ((B.to(W.device, torch.float32) @ v.to(W.device, torch.float32)) * scale).to(W.dtype); deltas.append((W, B, v))
+    assert len(deltas) == sum('.lora_A.' in k for k in sd) > 0, f'LoRA 병합 {len(deltas)} 모듈 — 키 이름 확인'
     H = torch.load(os.path.join(ad, 'heads.pt'), map_location='cpu') if os.path.exists(os.path.join(ad, 'heads.pt')) else dict(load_file(os.path.join(ad, 'heads.safetensors')))
     hid = H['norms.0.weight'].shape[0]; norms = [torch.nn.LayerNorm(hid) for _ in L]
     for i, nm in enumerate(norms): nm.load_state_dict({'weight': H[f'norms.{i}.weight'], 'bias': H[f'norms.{i}.bias']})
@@ -65,6 +67,7 @@ for name in a.names.split(','):
     np.save(os.path.join(a.out, f'Z_{name}.npy'), Z.astype(np.float16))
     np.savez(os.path.join(a.out, f'heads_{name}.npz'), **{k: v.float().numpy() for k, v in H.items() if k.startswith(('plain', 'centered'))})
     info[name] = dict(lora_modules=len(deltas), lora_keys=sum('.lora_A.' in k for k in sd), redo=redo, seconds=round(time.time() - t, 1), finite=bool(np.isfinite(Z).all()))
-    log(name, json.dumps(info[name])); del sd, deltas; gc.collect(); torch.cuda.empty_cache()
-json.dump(dict(info=info, n=len(texts), bs=a.bs, torch=torch.__version__, gpu=torch.cuda.get_device_name(0)), open(os.path.join(a.out, 'feats_info.json'), 'w'), indent=1)
+    log(name, json.dumps(info[name])); del sd, deltas; gc.collect()
+    if torch.cuda.is_available(): torch.cuda.empty_cache()
+json.dump(dict(info=info, n=len(texts), bs=a.bs, torch=torch.__version__, gpu=torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'cpu'), open(os.path.join(a.out, 'feats_info.json'), 'w'), indent=1)
 log('== FEATS DONE')
