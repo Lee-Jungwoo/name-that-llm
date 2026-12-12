@@ -96,3 +96,8 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
 ### ATLAS 8B fp16 PC판 (S1 07:5x; 결과 전 커밋)
 - `atlas_pc.py`: atlas_member2_q의 SourceLinear · Route 그대로, 층 0 ~ 17 / 18 ~ 35 두 묶음을 3060에 번갈아(fp16, 임베딩 CPU, lm_head GPU; chunk 64행의 모든 (행, source) 통과를 A로 → 중간 hidden CPU → B로 끝까지). 러너 `run_pc_atlas8.sh`(GPU 대기 · df < 75 % · sha256 · 관문 → 아니면 멈춤 · 하드 2h).
 - 나눔: Colab h = GPT 962행 낮은 확신부터 → Claude; PC = 관문 16행 → Claude 1,121행 → GPT 거꾸로(높은 확신 끝부터). 합칠 때 같은 행이 둘 다 있으면 **PC 값과 Colab 값의 평균**(둘 다 fp16 원본과 같은 셈이라 차는 관문 급), 판정은 합친 npy로 `judge_atlas.py` 그대로. 관문은 각 장비 따로(행 중심화 max|Δ| < 0.01).
+
+## 카드 ATLAS 8B Gemini source P0 (S1 08:4x 기본값; 결과 전 커밋)
+- 같은 atl8_stage1, source 5 ~ 8(원작자 `atl_fusion_avg14g_s1set4_t4.json`의 gemini sources; 원작자는 14B 특징만 씀 — 8B Gemini는 아직 아무도 안 잼). 러너 `vm_run_atlas8gem.sh`(fp16 · `--emb_cpu --head_stream`, 관문 = GPT · Claude 16행 재현으로 적재 확인 — Gemini 8B 참조값은 공개 안 됨).
+- 바탕 = B + q38r4 + ATLAS(GPT · Claude, judge_atlas.py PASS 판 그대로 다시 셈) BA 0.7398. 행 = 바탕 top-2에 Gemini 라벨 **609행**(낮은 확신 먼저), 609 × 4 ≈ 2.4k 통과(≈ 8분).
+- 판정(`atlas_gem.py judge`): 같은 fuse. **PASS** = Δ ≥ max(+0.006, 2 SD) ∧ 95 % 아래 > 0 ∧ Gemini 고침 > 1.5 × 망침; 묶음 0 < Δ; FAIL Δ ≤ 0. selftest(`logs/selftest_atlas_gem.log`): 무작위 Δ +0.0000 · 누설 +0.0570 PASS.
