@@ -12,6 +12,7 @@
 | Kaggle T4×2 (동시 GPU 세션 2 — QUEUED도 셈, 주 30h 토 09:00 갱신, 남은 약 15h 추정) | 칸1 = v21-H12 `gptp0e` RUNNING(01:5x~, stop 3.9h → 약 05:4x). 칸2 = v21-H19 `av734rcb` **QUEUED(03:04~)**(av734rc 02:54 ~ 03:04 QUEUED → 지움). 02:48 H18 커밋은 5분에 돎, 그 뒤 H2 iq46 · H19 rc · rcb 모두 QUEUED → Kaggle 쪽 대기 추정. 03:45에도 QUEUED면 (c) 메타 정리 판. 대기: H2 iq48 | H14 · H15 · H18 채점 중, H19 제출은 09:00 뒤 |
 | Kaggle TPU v5e-8 (20h/주) | **이번 주 빔(Kaggle 쪽)**: 22:53 H16 지움(QUEUED 18.5h) → TPU probe tprobe1도 30분 QUEUED → 23:25 지움. 새 TPU 카드 안 지음(S8 28회 3.3). 다음 주(12-19 09:00 갱신)에 probe 먼저 | 없음 |
 | WSL 3060 (PC) | H18 안정성 P0 02:56 ~ 03:16 **STABLE**(m3 W0.073 Δ +0.0032 [+0.0007, +0.0059], 반복 20 중 85 % ≥ 0, 네 조건 참; 특징 866MB 지움) → 빔 03:16 ~ 03:32 → **v21-H23 q8v5 plain 머리 OOF P0 03:32 시작**(GPU 98 %, 상한 2.5h, 문턱 a001c8e). 동시에 H21이 Qwen3-14B-Base 받는 중(df 68 %). H23 03:32 ~ 03:5x FAIL → **H22 DeBERTa adisak head 학습 03:55 시작**(마감 05:55, GPU 98 % · 11.3GB, 문턱 403bd3c); Qwen3-14B-Base 받기 끝(df 72 %). 다음: H21 | — |
+| Colab 무료 T4 (사용자 12-13 04:0x 다시: 1h 단위, 무료만, ntl- 세션만) | **v21-H24 Colab 줄 T1 ctx_c5e13e0d45ac 04:1x**: 첫 세션 05:00 전(H22 짝 판 또는 H17 GPU 판), 끝나면 바로 다음 1h 카드 | — |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
 
 ## 진행 중 (앞 번호로 끝냄, v21 0.734 위에서 판정)
@@ -50,3 +51,4 @@
 | v21-H21 | PC 카드: q14v5 OOF 특징을 PC에서(Qwen3-14B-Base fp16 층 나눠 올리기, 받기 약 28GB 승인), PC 대 T4 argmax ≥ 0.995 | — | **안 띄움(04:0x)**: H20 Kaggle 판이 먼저. 빌드는 끝(feats_q14 층 0-11 / 12-23 번갈아, PC CPU smoke 나눔 대 한 번 max_abs 0.0; design 23ee122 · build 80cbd0a · result 097bbb9) — H20 실패 때 run_pc21.sh로 바로. PC에 14B 29.5GB 남김(df 72 %) |
 | v21-H22 | PC 카드: H17 K1 adisak 신호 GPU판(작은 인코더를 adisak 무리 안 분류로 학습해 n-gram head 대신) | — | T1 ctx_60f094988888 03:2x |
 | v21-H23 | PC 카드: A의 다른 in-sample 머리 · 단계를 정직 OOF로 다시 맞추기(H16 카드 3 일반화) | — | **FAIL, 닫음(03:5x)**: q8v5 plain 머리 OOF LR 다시 맞춤 스택 Δ −0.0011 [−0.0096, +0.0074](2SD 0.0092, 고침 75 / 망침 78), 머리 단독 −0.0393, OOF 효과 +0.0015(잡음). PC 20분. L24 plain · twin 머리 다시 맞춤 계열 닫음. design a001c8e · result 52dfd9b |
+| v21-H24 | **Colab 1시간 줄**: 무료 T4 1h 카드를 쉬지 않고(첫: H22 DeBERTa 짝 판 · 시드, 문턱 결과 전) | — | T1 ctx_c5e13e0d45ac 04:1x |
