@@ -1,0 +1,30 @@
+DATA /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v20/H20/smoke/kroot/input/name-that-llm | BASE /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v20/H20/smoke/kroot/input/qwen-3/transformers/4b-base/1 | ROWS /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v20/H20/smoke/kroot/input/ntl-v20h20-data/rows_gem.parquet | GPUs 1
+nvidia-smi: FileNotFoundError(2, 'No such file or directory')
+[sib       0s] train 16 texts (seq 46), dev 8, world 1, device cpu, torch 2.15.0+cpu, tf 5.24.1
+[sib       0s] train per class [6.0, 5.0, 5.0, nan] | cands {'gemini-3.1-pro-preview|gemini-3.6-flash|gemini-3.7-flash': 7, 'gemini-3.1-pro-preview|gemini-3.6-flash|gemini-3.8-flash': 5, 'gemini-3.7-flash|gemini-3.8-flash': 3, 'gemini-3.1-pro-preview|gemini-3.6-flash|gemini-3.7-flash|gemini-3.8-flash': 1}
+[sib       3s] model torch.float32 + LoRA r16 scale 2.0 on 168 projections, 8.8M trainable, load 3s
+[sib       4s] steps 2 (texts/step 2), warmup 1, lr 0.0001, evals at [0, 2]
+[sib      23s] dev {"step": 0, "frac": 0.0, "dev_ba4": 0.5833, "dev_ce": 1.1328, "s": 19.4, "t": 23}
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  scaler.scale(loss).backward(); run_loss.append(float(loss) * a.accum)
+[sib      51s] step 2/2 loss 1.5518 gnorm 33.066 lr 0.00e+00 scale 1 0.01h
+[sib      71s] dev {"step": 2, "frac": 1.0, "dev_ba4": 0.25, "dev_ce": 1.334, "s": 19.6, "t": 71}
+[sib      71s] saved adapter (168 modules), steps 2/2, 0.020h
+train exit 0, killed False, 0.022 h
+[sibscore      4s] model fp16 on cpu + 168 LoRA projections merged in 3s
+[sibscore     32s] 56/216 sequences
+[sibscore     59s] 112/216 sequences
+[sibscore     86s] 168/216 sequences
+[sibscore    109s] 216/216 sequences
+[sibscore    109s] {"status": "done", "texts": 54, "ok": 54, "seconds": 105.32750344276428, "s_per_text": 1.9505093230141535, "device": "cpu", "gpu": "cpu"}
+train_feats: rows 54, ok 54, family rows 12, LM argmax acc on family rows 0.1667 (head 없이, 참고)
+notebook 0.053 h
+  out sib/adapter.safetensors 33.6 MB
+  out sib/curve.json 0.0 MB
+  out sib/meta.json 0.0 MB
+  out sib/score_0.json 0.0 MB
+  out sib/score_0.log 0.0 MB
+  out sib/train_feats.npz 0.0 MB
+  out sibscore.py 0.0 MB
+  out sibtrain.py 0.0 MB
+== H20 P0 DONE ==
