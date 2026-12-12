@@ -7730,3 +7730,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - D1 strict만 +0.0018 vs D0, D4 출처 AUC 거르기 vs D3 −0.0033(모든 출처 AUC ≥ 0.92), D5 kaanef 공식 API Claude: Claude head 단독 BA +0.040, vs D0 +0.0022(2 SD 0.0030) 묶음.
 - Gemini: 12k행/클래스로 건너뜀은 없어지나 고침 34 / 망침 35 → K5 닫음 그대로(양이 아닌 라벨 순도 문제, 추정).
 - 다음: C1 = H19 rcc 셀 head 자료 adisak → D2, P0 `measure_h26.py K1 D2`(CPU 30분).
+
+## 실험 21-H32. Gemini SynthID 흔적(K5) FAIL · 같은 class 예시 조건부 우도 ICL(K4) P0 FAIL — 둘 다 닫음 (서버 CPU 17분, PC 3060 20분, 제출 0)
+- design `56e3faa` · 덧붙임 `bd526b2`(결과 전). 자세한 것: [result.md](analysis_v21/H32_synthid_icl/result.md). 근거 R2 papers 카드 K5 · K4.
+- K5: pool 판 20 17라벨 × 6,900행을 Gemma 토큰으로 나눴습니다. 같은 4토큰 문맥 일치와, 문맥 맨 앞 토큰만 다른 쌍의 일치를 비교한 비 R을 썼습니다. Gemini 넷의 z(흔적 쪽 +)는 −0.71 ~ −2.05로 반대쪽이고, 판 사이 일치비도 Gemini 0.981 > 형제 0.934입니다. 키 없는 통계로는 흔적이 없고, 열쇠로 판을 가를 신호도 없습니다(selftest z 12.4).
+- K4: Qwen3-8B-Base NF4에 그 class train 글 4편(fold ≠ 0, TF-IDF 주제 맞춤)을 앞에 두고 대상 우도를 쟀습니다. fold 0 저마진 69행 Δ **−0.0093 [−0.0241, +0.0037]**(6 / 11, 2 SD 0.0153), 고정 예시 −0.0019, 전체 433행 −0.0148입니다. ICL로 우도는 +0.93 nat/tok 오르지만 class 판별 정확도는 0.215로 우연 수준입니다.
+
