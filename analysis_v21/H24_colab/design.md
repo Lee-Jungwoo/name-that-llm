@@ -27,3 +27,11 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
 
 ## 다음 카드
 `cards.md`(E × p 순)에서 차례로.
+
+## 카드 b (결과 전 덧붙임, 04:3x — 카드 a 결과 보기 전)
+- 가설 한 줄: 카드 a head(adisak만)를 B0 5 fold마다 train의 GPT · Claude · GLM 정답 행(학습 fold, 약 1,700행)으로 2 epoch 이어 학습하면 adisak ↔ train 글 차이가 줄어 대리 Δ가 a보다 +0.003 이상 오른다.
+- 바꾸는 요소: head 학습 자료에 train fold 행 더함(이어 학습). 코드 `ftfold.py`(enctrain_t4 함수 그대로 import): lr 1e-5, warmup 10 % · 선형 감소, fp16, AdamW, 토큰 4,096, 시드 0 + k. fold k 행은 그 fold 모델로만 읽음(정직 OOF; B0 분할은 `judge_h20.load_base` 식 그대로 — rt head의 fold 교차 맞춤과 같은 분할).
+- 점검: fold마다 이어 학습 전 · 1/4 · 2/4 · 3/4 · 끝 fold k 무리 안 BA(`curve_ft.json`, 판정에 안 씀).
+- 판정(`measure_h24.py <b> b`, H22 틀): **PASS** = H17 3장 ∧ Δ ≥ max(Δ_a + 0.003, +0.0149). **묶음** = 0 < Δ, PASS 아님. **FAIL** = Δ ≤ 0. 미결 길 없음(1h 안에 다 끝남; 5 fold 못 끝나면 판정 안 냄).
+- 띄우는 조건: 카드 a Δ > 0. a FAIL이면 b 안 띄우고 카드 c로.
+- 시간(추정): fold마다 ≈ 1,700행 × 2 epoch ≈ 125 step × 0.37 s ≈ 1분 + 읽기 → 5 fold ≈ 10분. 업로드: a 가중치 0.37GB(40MB × 10조각).
