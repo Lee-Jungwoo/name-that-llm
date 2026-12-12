@@ -49,3 +49,15 @@ P0 `ntl-v20-h10-q8wsp0`는 12-12 09:04 cron 뒤 S1이 칸을 줄 때 냅니다. 
 - CPU smoke 재료·출력 scratchpad `h10smoke/`(121 MB), judge 자기 점검 재료 `h10judge/`(212 KB).
 - 탐침 어댑터 사본 `probe_adapter/`(약 121 MB)는 커널 안에서 지움(받지 않음).
 - 남김: `out/v20/H10/k0_out/`(76 KB: probe.json, probe_lp.npz, probe_astyle.npz, run.log, 노트북 로그).
+
+## P0 결과 (12-12, T1 v20-GPU1212, expq `v20_h10_q8wsp0`, `ntl-v20-h10-q8wsp0` v1, 요청서 `req/q8ws_p0_g1212.json` = `q8ws_p0.json`에서 요청자만 바꿈, 노트북 sha256 8ae8adb0… 빌드 그대로)
+- 09:06 push → 10:11 done(expq 1시간 5분 44초), 노트북 안 **1.02h**, complete True, GradScaler 건너뜀 extra 0 / official 0, 학습 0.415(추가) · 0.430(공식) s/행.
+- 판정(`judge_p0.py`, design 5장 문턱 그대로, `logs/p0_judge.log`):
+  - `CURVE start 0.6241 extra@212 0.5444 extra@423 0.5926 official@40 0.5963 official@80 0.6056 official@120 0.6130`
+  - `== 판정 입력 (v20-H10 P0, B0 fold 0 540행, key lp): 단독 BA 0.6130 vs 공개 OOF 0.6241 | Δ -0.0111 [-0.0406, +0.0218] P(Δ>0) 0.249 | 고침 26 / 망침 32 | f 0.1611 | 완료 True | FAIL`
+  - key lp_train(학습 꼴, 참고)도 같은 수(Δ −0.0111, FAIL). A식 cos 최소 0.999995.
+  - R54 가드 값(판정 밖): maxprob 평균 차 +0.021, top1−top2 중앙 차 +0.047, 클래스 평균 최대 차 0.018 → pass True.
+- **판정 제안: FAIL**(Δ −0.0111 ≤ 0). 추가 행 단계에서 0.6241 → 0.5444로 떨어지고 공식 단계에서 0.6130까지만 돌아옴(마지막 구간 오름 +0.0074 < 문턱과의 차 0.0211 → 미결 아님).
+- PC v20-H14(같은 카드 PC판)는 R60으로 미시작이라 이 Kaggle 결과가 먼저 난 쪽. 다음 걸음(#13 q14v5 PC판 등)은 S1 몫.
+
+삭제함: P0 어댑터 `out/v20/H10/p0_out/q8ws/q8v5ws_f0/`(116 MB, FAIL이라 안 남김). 남김: `out/v20/H10/p0_out/`(240 KB: q8ws_f0_oof.npz, result_f0.json, run.log, judge_p0_lp.json, 노트북 로그), 사본 `logs/p0_run.log` · `logs/p0_judge.log` · `logs/p0_judge_lp.json`.

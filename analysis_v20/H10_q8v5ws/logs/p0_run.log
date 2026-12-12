@@ -1,0 +1,74 @@
+[      3s] mode fold cfg {"adapter_lr": 5e-05, "head_lr": 0.0005, "micro": 3, "accum": 6, "init_scale": 256.0, "extra_epochs": 1, "official_epochs": 1, "checks_extra": 2, "checks_official": 3, "seed": 20261211, "eval_bs": 16, "stop_h": 1.13, "hard_h": 1.23, "skip_stop": 0.02, "probe_updates": 4, "probe_rows": 128, "astyle_rows": 32, "head_drop": 0.1, "reserve_s": 420}
+[    220s] base staged /tmp/qwen3-8b-base-24: 4/5 shards, 15.14 GB, 210 s
+
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/266 [00:19<1:24:27, 19.12s/it]
+Loading weights:  36%|███▌      | 96/266 [00:19<00:24,  7.07it/s] 
+Loading weights:  61%|██████    | 161/266 [00:28<00:15,  6.97it/s]
+Loading weights:  71%|███████   | 189/266 [00:31<00:10,  7.30it/s]
+Loading weights:  77%|███████▋  | 205/266 [00:35<00:08,  6.86it/s]
+Loading weights:  81%|████████  | 215/266 [00:36<00:07,  6.88it/s]
+Loading weights:  84%|████████▍ | 223/266 [00:37<00:06,  6.62it/s]
+Loading weights:  88%|████████▊ | 234/266 [00:39<00:04,  6.87it/s]
+Loading weights:  89%|████████▉ | 238/266 [00:39<00:03,  7.09it/s]
+Loading weights:  92%|█████████▏| 245/266 [00:40<00:03,  6.75it/s]
+Loading weights:  96%|█████████▌| 256/266 [00:42<00:01,  6.86it/s]
+Loading weights: 100%|██████████| 266/266 [00:42<00:00,  6.25it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/qwen3-8b-base-24
+Key                                                    | Status     |  | 
+-------------------------------------------------------+------------+--+-
+model.layers.{24...35}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{24...35}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{24...35}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{24...35}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{24...35}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{24...35}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{24...35}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{24...35}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{24...35}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{24...35}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{24...35}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[    294s] net ready on cuda:0: 168 LoRA modules (r 16, scale 2.0), heads 20 tensors, load 68 s, gpu0 9.90 GiB
+[    340s] CURVE start (public q8v5_f0) B0 fold 0 BA 0.6241 (540 rows, 0.083 s/row)
+[    342s] extra phase: 5004 rows, 1756 prompt groups, 2535 micro batches
+[    348s] extra update 1/423 loss 1.9721 gnorm 18.228 skipped 0 0.461 s/row
+[    353s] extra update 2/423 loss 1.4909 gnorm 13.605 skipped 0 0.381 s/row
+[    439s] extra update 20/423 loss 2.0498 gnorm 14.117 skipped 0 0.420 s/row
+[    532s] extra update 40/423 loss 1.1922 gnorm 11.175 skipped 0 0.407 s/row
+[    629s] extra update 60/423 loss 3.0757 gnorm 13.111 skipped 0 0.403 s/row
+[    728s] extra update 80/423 loss 2.0875 gnorm 9.170 skipped 0 0.405 s/row
+[    821s] extra update 100/423 loss 2.4748 gnorm 12.801 skipped 0 0.407 s/row
+[    913s] extra update 120/423 loss 1.8279 gnorm 10.933 skipped 0 0.408 s/row
+[   1010s] extra update 140/423 loss 2.5386 gnorm 10.748 skipped 0 0.409 s/row
+[   1115s] extra update 160/423 loss 1.6592 gnorm 11.035 skipped 0 0.413 s/row
+[   1215s] extra update 180/423 loss 0.9239 gnorm 10.305 skipped 0 0.412 s/row
+[   1316s] extra update 200/423 loss 2.1097 gnorm 12.573 skipped 0 0.413 s/row
+[   1426s] extra CURVE update 212/423 rows 2507 fold BA 0.5444
+[   1462s] extra update 220/423 loss 1.7895 gnorm 12.348 skipped 0 0.413 s/row
+[   1557s] extra update 240/423 loss 2.2432 gnorm 10.138 skipped 0 0.414 s/row
+[   1654s] extra update 260/423 loss 1.9421 gnorm 12.339 skipped 0 0.414 s/row
+[   1749s] extra update 280/423 loss 1.6139 gnorm 8.974 skipped 0 0.415 s/row
+[   1848s] extra update 300/423 loss 1.3803 gnorm 8.944 skipped 0 0.414 s/row
+[   1953s] extra update 320/423 loss 1.6224 gnorm 12.189 skipped 0 0.415 s/row
+[   2048s] extra update 340/423 loss 1.2367 gnorm 7.370 skipped 0 0.414 s/row
+[   2155s] extra update 360/423 loss 2.7287 gnorm 12.492 skipped 0 0.414 s/row
+[   2252s] extra update 380/423 loss 1.9293 gnorm 13.238 skipped 0 0.415 s/row
+[   2355s] extra update 400/423 loss 1.6779 gnorm 12.092 skipped 0 0.415 s/row
+[   2450s] extra update 420/423 loss 1.4873 gnorm 9.596 skipped 0 0.414 s/row
+[   2511s] extra CURVE update 423/423 rows 5004 fold BA 0.5926
+[   2511s] official phase: 2159 rows (B0 fold != 0), 720 micro batches
+[   2518s] official update 1/120 loss 1.7845 gnorm 8.230 skipped 0 0.380 s/row
+[   2526s] official update 2/120 loss 0.9649 gnorm 8.553 skipped 0 0.398 s/row
+[   2665s] official update 20/120 loss 1.3342 gnorm 7.819 skipped 0 0.428 s/row
+[   2814s] official update 40/120 loss 1.1066 gnorm 10.951 skipped 0 0.422 s/row
+[   2862s] official CURVE update 40/120 rows 719 fold BA 0.5963
+[   3019s] official update 60/120 loss 1.4145 gnorm 18.005 skipped 0 0.427 s/row
+[   3176s] official update 80/120 loss 1.2729 gnorm 10.820 skipped 0 0.429 s/row
+[   3223s] official CURVE update 80/120 rows 1439 fold BA 0.6056
+[   3379s] official update 100/120 loss 2.0692 gnorm 17.317 skipped 0 0.430 s/row
+[   3534s] official update 120/120 loss 1.0588 gnorm 10.854 skipped 0 0.430 s/row
+[   3582s] official CURVE update 120/120 rows 2159 fold BA 0.6130
+== Q8WS P0 DONE fold 0: BA 0.6130 (A-style) / 0.6130 (train form), start 0.6241, complete True, 1.02 h ==

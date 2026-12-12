@@ -7505,3 +7505,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 다음: H16 첫 결과(K0 · q8v5 1차) 뒤 TL ≥ 6.3h면 S1 push(이번 주 쿼터 약 3.9h 남음 추정 → 주 갱신 뒤). 장부 E 미정.
 - 파일: [design.md](analysis_v20/H18_newdata/design.md)(9ce1e92), [result.md](analysis_v20/H18_newdata/result.md), 코드 `make_data.py` · `g1_auc.py` · `g3_time.py` · `build_kernel.py` · `build_astyle.py` · `cpu_test_h18.py` · `judge_h18.py`.
 - 삭제함: scratchpad 시험 214 MB · 토크나이저 39 MB. 남김: `out/v20/H18/ds/`(60 MB) · `src_adisak/`(40 MB, 판정 뒤 지움).
+
+## 실험 20-H10 P0. #4 q8v5 warm-start(B0 fold 0) — FAIL 제안: Δ −0.0111 [−0.0406, +0.0218] (Kaggle T4×2 1.02h, 제출 0)
+- 12-12 T1 v20-GPU1212가 냄(S1 09:04 cron, R53 · R60: PC H14 미시작). `ntl-v20-h10-q8wsp0` v1, 09:06 → 10:11, complete True, 건너뜀 0.
+- 곡선: start 0.6241 → 추가 행 뒤 0.5444 · 0.5926 → 공식 0.5963 · 0.6056 · **0.6130**.
+- `judge_p0.py`: 단독 BA 0.6130 vs 공개 OOF 0.6241, Δ −0.0111 [−0.0406, +0.0218], P(Δ>0) 0.249, 고침 26 / 망침 32, f 0.161 → **FAIL**(문턱 Δ ≥ +0.010 · 구간 아래 > 0, 결과 전 고정). R54 가드 값 pass(판정 밖).
+- 파일: [result.md](analysis_v20/H10_q8v5ws/result.md) "P0 결과", `logs/p0_judge.log` · `logs/p0_run.log`.
+- 삭제함: P0 어댑터 116 MB. 남김: `out/v20/H10/p0_out/`(240 KB).
