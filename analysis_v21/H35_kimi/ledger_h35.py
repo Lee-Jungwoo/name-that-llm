@@ -86,6 +86,18 @@ def main():
             print(f'| {name} (후보 {nk}) | {k_s:.0f} s | {g_s:.0f} s | {tot:.0f} s | {lefts[0]:.0f} / {lefts[1]:.0f} / {lefts[2]:.0f} s | '
                   f'{max(cs[0], 0):.3f} / {max(cs[1], 0):.3f} / {max(cs[2], 0):.3f} | {" / ".join(ok)} |')
     print('③ 입력: + Flash INT4 3 − Flash IQ3 조각 1 = +2 → 63; ④ +1. Moonlight 신호는 H35 P0에 없음(train Moonlight 특징 따로 필요).')
+    # 덧붙임 3(결과 전, S1 07:1x, R1 agy 0652 R1B-01): B안 = GLM+Flash 둘 다 INT4(V1 2.10h → 0.60h = 2,160 s, 덮개 0.3272 가정, 글당 2,160/1,326 s)
+    # + Kimi + q38r 늦은 칸(v21-H37 design: P0 상한 올리기 + 1,000행 ≤ 0.44h = 1,584 s로 셈, 추정).
+    V1C, Q38 = 2160.0, 1584.0; perc = V1C / (C36 * N_TEST)
+    print(f'\nB안 최종 꼴 "GLM+Flash INT4 + Kimi (+ q38r)": V1 {V1C:.0f} s, 남는 {WIN - V1C:.0f} s, q38r {Q38:.0f} s, V1 글당 {perc:.2f} s')
+    print('| 판 | Kimi+기준 몫 | + q38r | 합 | 덮개 | R43 |')
+    print('|---|---|---|---|---|---|')
+    for nk in (440, 811):
+        for name, k_s, g_s in (('B1 Kimi + GLM 기준(GLM 패스에 더함)', SETUP + P + nk, 1.09 * nk), ('B1′ GLM 둘째 패스', SETUP + P + nk, 1450.0),
+                               ('M Moonlight 후보만', SETUP + P + nk, 200 + 0.2 * nk), ('B2 probe만', SETUP + P * 70 / 93, 0.0)):
+            for q in (0.0, Q38):
+                tot = k_s + g_s + q; c = C36 - max(0.0, tot - (WIN - V1C)) / (perc * N_TEST)
+                print(f'| {name} (후보 {nk}){" + q38r" if q else ""} | {k_s + g_s:.0f} s | {q:.0f} s | {tot:.0f} s | {max(c, 0):.3f} | {"OK" if c >= 0.20 else "안 됨"} |')
     print('LEDGER_DONE')
 
 
