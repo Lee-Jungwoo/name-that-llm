@@ -1,0 +1,6 @@
+{"title": "v21-H32 K5 Gemini SynthID 흔적 키 없는 CPU 검사(pool 판 20, 17 라벨 × 6,900행 Gemma 토큰, h4 jackknife 20), design 56e3faa + bd526b2",
+ "requester_name": "T1 v21-H32", "requester_dispatch": "ctx_c660a3a0f9c6", "kind": "cpu",
+ "cmd": "set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1; nice -n 10 out/venv_torch/venv/bin/python -u analysis_v21/H32_synthid_icl/synthid_probe.py --n 6900 --jk 20 --out out/v21/H32/k5",
+ "log": "analysis_v21/H32_synthid_icl/logs/k5_run.log", "est_mem_gb": 4, "est_cores": 1,
+ "outputs": ["out/v21/H32/k5/k5_result.json", "out/v21/H32/k5/verdict_line.txt"],
+ "done_marker": "== H32 K5 DONE", "fail_marker": "== H32 K5 FAIL", "timeout_h": 1.5}
