@@ -1,0 +1,49 @@
+PASS fusion json labels = public source order (run_cell LABELS) = sorted
+PASS fusion sources = label positions (GPT 11..15, Claude 0..4)
+PASS ds atl8_stage1 / atlas_member2.py sha = fusion json
+PASS ds fusion json = analysis copy
+PASS ds q38r files = H37 ds bytes (hardlinks)
+PASS A base sha  [ceb96ea80f8d]
+PASS A changed cells = 3 · 6 · 7 (+ inserted 30)  [[3, 6, 7]]
+PASS A ATLAS cell after q38r cell, right before V1 setup
+PASS A pool v20 assert cell untouched (245586)
+PASS A scoring cell 27 untouched
+PASS A ipynb metadata.kaggle = 5-key block (no dockerImageVersionId / dataSources)  [{'dropped': ['dataSources', 'dockerImageVersionId']}]
+PASS A cells 3 · 6 · 7 · 30 compile
+PASS A B8 (Qwen3-8B-Base) defined in setup cell 9
+PASS A Qwen3-8B-Base attached (model_sources)
+PASS A inputs = 49  [49]
+A wrote analysis_v21/H49_q38atlas/kernel_Av734q38at sha 351bf1ec996b
+PASS A (a) ok: only selected rows change, only GPT · Claude columns, OUT = argmax, A table when q38r used  [["ATLAS used: GPT 2024/2024, Claude 2578/2578 rows scored (cover 1.000), weights x0.5 {'gpt': 0.15, 'claude': 0.2}, changed 160 (share of scored 0.046, cap 0.067), 0.0 min, V1 starts at 1.000 h"]]
+PASS A rows.csv = 16 reference train texts + selected test texts (byte round trip); first GPT chunk = 64 least confident
+PASS A (g) fusion maths = sklearn predict_proba path  [0.0e+00]
+PASS A (b) time guard: skipped, FINAL_LOGITS unchanged
+PASS A (c) reference check FAIL: skipped, unchanged
+PASS A (d) member crash: skipped, unchanged
+PASS A (e) budget stop mid-way: only the scored chunks (G0 C0 G1 C1) change  [(197, 197)]
+PASS A (f) R54: weights halved once on large scores
+PASS A (h) q38r not used -> plan_B table
+PASS B base sha  [1a7a4139b77e]
+PASS B changed cells = 3 · 6 · 7 (+ inserted 29)  [[3, 6, 7]]
+PASS B ATLAS cell after OUT check cell 28, right before V1 setup
+PASS B pool v20 assert cell untouched (245586)
+PASS B scoring cell 27 untouched
+PASS B ipynb metadata.kaggle = 5-key block (no dockerImageVersionId / dataSources)  [{'dropped': ['dataSources', 'dockerImageVersionId']}]
+PASS B cells 3 · 6 · 7 · 29 compile
+PASS B B8 (Qwen3-8B-Base) defined in setup cell 9
+PASS B Qwen3-8B-Base attached (model_sources)
+PASS B inputs = 49  [49]
+B wrote analysis_v21/H49_q38atlas/kernel_Av734tpat sha acf42edf5894
+PASS B (a) ok: only selected rows change, only GPT · Claude columns, OUT = argmax, A table when q38r used  [["ATLAS used: GPT 2024/2024, Claude 2578/2578 rows scored (cover 1.000), weights x1.0 {'gpt': 0.15, 'claude': 0.2}, changed 336 (share of scored 0.096, cap 0.110), 0.0 min, V1 starts at 1.000 h"]]
+PASS B rows.csv = 16 reference train texts + selected test texts (byte round trip); first GPT chunk = 64 least confident
+PASS B (g) fusion maths = sklearn predict_proba path  [0.0e+00]
+PASS B (b) time guard: skipped, FINAL_LOGITS unchanged
+PASS B (c) reference check FAIL: skipped, unchanged
+PASS B (d) member crash: skipped, unchanged
+PASS B (e) budget stop mid-way: only the scored chunks (G0 C0 G1 C1) change  [(197, 197)]
+PASS B (f) R54: weights halved once on large scores
+PASS B (h) q38r not used -> plan_B table
+[expq] 남의 출처 42개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq3xxs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq3xxs-segs-b-mirror2, dataset_sources tbn12321/glm53-flash-iq3xxs-segs-mirror2, dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations …
+[expq] 남의 출처 42개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq3xxs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq3xxs-segs-b-mirror2, dataset_sources tbn12321/glm53-flash-iq3xxs-segs-mirror2, dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations …
+PASS expq.validate 0 errors (4 requests)
+== MAKE H49 PASS ==
