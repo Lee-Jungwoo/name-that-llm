@@ -38,3 +38,9 @@
 - 현실 판: 프롬프트마다 m개(m ∈ {2, 3, 6})를 뽑아 150 × m행 가짜 test를 만들고, A infer.py와 같은 `capped_agglo`(TF-IDF sublinear · stop_words english · min_df 2 · max_df 0.05, thr 0.15, cap 18)로 묶음을 되찾은 뒤 묶음 안 Hungarian(log p). 대조 = 같은 행 argmax. 5번 반복, 반복마다 paired Δ · SD · 구간.
 - **PASS = m = 3에서 5번 합친 Δ ≥ +2 SD ∧ 구간 아래 끝 > 0 ∧ 5번 중 Δ < 0인 번이 1 이하.** 묶음 되찾기 순도(묶음 안 같은 프롬프트 쌍 비율)도 적음.
 - PASS여도 대리 A 근사(L24 세 칸)는 A의 gauss 단사 머리(n_exact 5)가 빠진 판이라 A 최종에서 이득은 더 작음(추정).
+
+## 5. 덧붙임 (12-12 22:5x, 현실 판 결과 뒤 · test 크기 판 결과 전)
+
+- 현실 판 m = 3: Δ +0.0050 [−0.0008, +0.0109], 2 SD 0.006 → FAIL(근소), m = 6 PASS +0.030. 대리 묶음 되찾기는 450행 안이라 test(약 4,000행)보다 쉬움. **test 크기 판(E2-4k)**을 결과 전에 정합니다:
+- 가짜 test = train 150 프롬프트 × m행(라벨 있음, 점수 대상) + Open Pool 판(`data/open-pool`, `flag_train_prompt_regen` · `flag_near_train_prompt` 아님) 프롬프트 묶음에서 m행씩 뽑은 방해 글(합 4,000행). 방해 글의 log p는 같은 라벨 train 행의 A 근사 OOF 하나를 무작위로 빌림(점수엔 안 셈, Hungarian 경쟁만). capped_agglo(thr 0.15) → 묶음 안 Hungarian. m ∈ {2, 3}, 3번.
+- **PASS = m = 3 합친 Δ ≥ +2 SD ∧ 구간 아래 끝 > 0 ∧ 라벨 행 쌍 정밀도 ≥ 0.90.** FAIL이면 E2는 "묶음 후보(잡음 안)"로 적고 LB 탐침을 권하지 않음.
