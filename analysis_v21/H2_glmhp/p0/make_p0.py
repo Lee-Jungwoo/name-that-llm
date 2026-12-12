@@ -36,6 +36,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--guard-iq3", type=float, default=1.2); ap.add_argument("--guard-iq4", type=float, default=1.4)
     ap.add_argument("--suffix", default="")
+    ap.add_argument("--patch-i32", action="store_true", help="iq4 arm only: run_pipeline header reader accepts int32 keys (S1)")
     a = ap.parse_args()
     meta_s = json.loads((SRC / "kernel-metadata.json").read_text())
     nb_s = json.loads((SRC / meta_s["code_file"]).read_text())
@@ -70,7 +71,7 @@ def main():
         for name, body in zip(parts[1::2], parts[2::2]):
             body = (body.replace("@@V1_PAYLOAD@@", payload).replace("@@PAYLOAD_SHA@@", pay_sha).replace("@@BIN_SHA@@", bin_sha)
                     .replace("@@ARM@@", arm).replace("@@SEG_PATTERN@@", A["pattern"]).replace("@@SEG_N@@", str(A["n"]))
-                    .replace("@@GUARD_H@@", repr(guard)).replace("@@IDS_JSON@@", ids_json))
+                    .replace("@@GUARD_H@@", repr(guard)).replace("@@PATCH_I32@@", repr(bool(a.patch_i32 and arm == "iq4"))).replace("@@IDS_JSON@@", ids_json))
             cells.append((name, body.rstrip("\n") + "\n"))
         check(f"4 {arm}: cells setup, keys, run, check; no placeholder", [n for n, _ in cells] == ["setup", "keys", "run", "check"]
               and not any("@@" in b for _, b in cells))
@@ -116,7 +117,7 @@ def main():
         (HERE / "req").mkdir(exist_ok=True)
         (HERE / "req" / f"p0_{arm}{a.suffix}.json").write_text(json.dumps(req, ensure_ascii=False, indent=2) + "\n")
     diff = [x for cx, cy in zip(built["iq3"], built["iq4"]) for x, y in zip(cx.splitlines(), cy.splitlines()) if x != y]
-    check("4 the two notebooks differ only in ARM / SEG_PATTERN / GUARD_H", diff and all(x.startswith(("ARM =", "SEG_PATTERN", "GUARD_H =")) for x in diff), str(diff))
+    check("4 the two notebooks differ only in ARM / SEG_PATTERN / GUARD_H", diff and all(x.startswith(("ARM =", "SEG_PATTERN", "GUARD_H =", "PATCH_I32 =")) for x in diff), str(diff))
     ok = all(results)
     print(f"== MAKE P0 {'PASS' if ok else 'FAIL'} ({sum(results)}/{len(results)}) ==", flush=True); sys.exit(0 if ok else 1)
 

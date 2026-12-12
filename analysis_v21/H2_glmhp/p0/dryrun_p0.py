@@ -3,7 +3,8 @@ segment headers (with / without ntl keys), fake run_pipeline outputs for the che
 import json, os, re, shutil, struct, sys, subprocess
 from pathlib import Path
 import numpy as np, pandas as pd
-nbp, root, with_keys = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3] == '1'
+nbp, root, with_keys = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3] in ('1', '5')
+KEY_T = 5 if sys.argv[3] == '5' else 4   # '5': ntl keys stored as int32, as in the real iq4xs2 segments
 ROOT = Path(__file__).resolve().parents[3]
 if root.exists(): shutil.rmtree(root)
 nb = json.loads(nbp.read_text()); cells = [c['source'] for c in nb['cells'] if c['cell_type'] == 'code']
@@ -15,7 +16,8 @@ b = inp / 'x/ntl-bin'; (b / 'lib').mkdir(parents=True); (b / 'ntl-segrun').write
 def gguf(path, kv):
     out = b'GGUF' + struct.pack('<IQQ', 3, 0, len(kv))
     for k, v in kv:
-        kb = k.encode(); out += struct.pack('<Q', len(kb)) + kb + struct.pack('<II', 4, v)
+        t = KEY_T if k.startswith('ntl.') else 4
+        kb = k.encode(); out += struct.pack('<Q', len(kb)) + kb + struct.pack('<II', t, v)
     path.write_bytes(out)
 step = 78 // n; edges = [i * step for i in range(n)] + [78]
 d = inp / 'segs'; d.mkdir()

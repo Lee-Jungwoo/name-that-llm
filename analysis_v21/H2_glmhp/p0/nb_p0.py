@@ -12,6 +12,7 @@ import pandas as pd
 T0 = time.time()
 ARM = '@@ARM@@'                 # 'iq3' (A's segments, control) or 'iq4' (IQ4_XS segments)
 SEG_PATTERN, SEG_N = '@@SEG_PATTERN@@', @@SEG_N@@
+PATCH_I32 = @@PATCH_I32@@
 GUARD_H = @@GUARD_H@@           # quota cap: run_pipeline --budget-s ends here (shrinks to the top texts, never below SHRINK_MIN)
 SHRINK_MIN = 450
 IDS = json.loads('@@IDS_JSON@@')
@@ -38,6 +39,13 @@ try:
     tarfile.open(fileobj=io.BytesIO(_raw), mode='r:gz').extractall(V1_DIR)
     MDL = json.loads((V1_DIR / 'll_model.json').read_text())
     assert MDL['format'] == 'ntl-v1-ll-model-1' and MDL['max_text_tokens'] == 160
+    if PATCH_I32:   # v21-H2 iq46 (S1 decision): the iq4xs2 segments store ntl.layer_start/end as int32 (GGUF type 5);
+        _rp = V1_DIR / 'run_pipeline.py'; _s = _rp.read_text()   # accept type 4 or 5 in the header reader, nothing else changes
+        _old = "                assert t == 4, (key, t)\n                return struct.unpack('<I', f.read(4))[0]\n"
+        _new = ("                assert t in (4, 5), (key, t)\n"
+                "                return struct.unpack('<I' if t == 4 else '<i', f.read(4))[0]\n")
+        assert _s.count(_old) == 1, 'H2: run_pipeline header reader not as expected'
+        _rp.write_text(_s.replace(_old, _new)); print('H2 PATCH_I32: run_pipeline gguf_kv_u32 accepts int32', flush=True)
     sys.path.insert(0, str(V1_DIR)); import run_pipeline as RP
 
     _cands = sorted(glob.glob('/kaggle/input/**/ntl-bin/ntl-segrun', recursive=True))
