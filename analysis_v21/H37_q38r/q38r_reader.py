@@ -324,10 +324,56 @@ def load_all(loc, temp, local):
     return model, tok, staged, time.time() - t
 
 
+def base_compare(loc, input_root, layers=(0, 3, 31, 62, 63)):
+    """v21-H37 덧붙임 2 (info only, not a gate): are lightningv08 qwen38-27b-nf4 (greghavens, Apache-2.0) packed NF4 tensors
+    byte-equal to our bundle's (nischaydnk)? Sampled language_model keys of a few layers + embed/norm; raw bytes, no torch."""
+    import hashlib
+    idx = sorted(glob.glob(f'{input_root}/**/qwen38-27b-nf4/model.safetensors.index.json', recursive=True))
+    if not idx:
+        return dict(found=False)
+    lv = Path(idx[0]).parent; wm = json.loads(Path(idx[0]).read_text())['weight_map']
+    def where(paths):
+        out = {}
+        for path in paths:
+            h = shard_header(path); off = 8 + struct.unpack('<Q', open(path, 'rb').read(8))[0]
+            for k, v in h.items():
+                if k != '__metadata__':
+                    out[k] = (path, off + v['data_offsets'][0], v['data_offsets'][1] - v['data_offsets'][0], v['dtype'], v['shape'])
+        return out
+    ours = where(loc['shards']); theirs = where(sorted({lv / f for f in wm.values()}))
+    keep = lambda k: k.startswith('model.language_model.') and (not '.layers.' in k or int(k.split('.layers.')[1].split('.')[0]) in layers)
+    keys = sorted(k for k in theirs if keep(k)); res = dict(found=True, dir=str(lv), n_lm_theirs=sum(k.startswith('model.language_model.') for k in theirs),
+                                                            n_lm_ours=sum(k.startswith('model.language_model.') for k in ours))
+    def digest(t):
+        h = hashlib.sha256()
+        with open(t[0], 'rb') as f:
+            f.seek(t[1]); n = t[2]
+            while n:
+                b = f.read(min(n, 1 << 24)); h.update(b); n -= len(b)
+        return h.hexdigest()
+    eq, diff, miss = 0, [], []
+    for k in keys:
+        if k not in ours:
+            miss.append(k); continue
+        a, b = ours[k], theirs[k]
+        if a[2:] == b[2:] and digest(a) == digest(b):
+            eq += 1
+        else:
+            diff.append(dict(key=k, ours=list(a[3:]) + [a[2]], theirs=list(b[3:]) + [b[2]]))
+    res.update(n_compared=len(keys), n_equal=eq, n_missing_in_ours=len(miss), missing=miss[:10], diff=diff[:10], n_diff=len(diff),
+               verdict='byte-equal' if keys and eq == len(keys) else 'different')
+    return res
+
+
 def p0(a):
     """design b9721e0 4장: R (stage1 reproduction, eos choice), C (check_l63), P (full probe), T (1,000-row timing)."""
     import torch
     loc = locate(a.input_root); REC['inputs'] = {k: str(v) for k, v in loc.items() if k not in ('shards', 'wheels')}
+    try:
+        _t = time.time(); REC['B76'] = base_compare(loc, a.input_root); REC['B76']['s'] = round(time.time() - _t, 1)
+    except Exception as e:
+        REC['B76'] = dict(error=repr(e)[:300])
+    log('B76 base compare (info only)', {k: v for k, v in REC['B76'].items() if k not in ('diff', 'missing')})
     comp = Path(sorted(glob.glob(f'{a.input_root}/**/train.csv', recursive=True), key=len)[0]).parent
     tr = pd.read_csv(comp / 'train.csv'); probe = tr.sample(32, random_state=1)
     rest = tr.drop(probe.index); timing = rest.sample(1000, random_state=2)

@@ -74,3 +74,10 @@
 - 관문: 단독 BA가 카드 값 0.6042 ± 0.002(행 = train.csv 순, 라벨 = meta 순)가 아니면 멈춤.
 - ① B 위 nested(격자 0 ~ 2 · 0.1) ② **B + q38r4(nested) 위 nested** ③ ②를 B의 낮은 확신 25 % 행에만. `judge_h20.paired`.
 - **판정**: ② Δ ≥ 2 SD ∧ 95 % 구간 아래 > 0 → "짝"(q38r 칸에 함께, 같은 베이스 · 어댑터만 바꿈 — 단 베이스가 48층 bnb-4bit라 R76 다시); ①만 통과 → "q38r FAIL 때의 대체"; 둘 다 아니면 FAIL. ③은 장부용 참고.
+
+## 덧붙임 2 (07:0x, S1 지시, 결과 전): R76 베이스 관문에 R3b-03 · R3b-05 반영
+- **R3b-03 베이스 후보** `lightningv08/ntl-olmo2-native24-final-inference-assets` 안 `name-that-llm-artifacts/qwen38-27b-nf4/`(Apache-2.0 LICENSE 동봉, 원 출처 `greghavens/Qwen3.8-27B-bnb-4bit` rev `26157380225e`(카드 값), 7 샤드 19.4 GB, `Qwen3_5ForConditionalGeneration` · visual · mtp 포함, NF4 · double quant · compute bf16, 키 `model.language_model.*` 3,330개). A와 P0 커널에 **이미 붙어 있음**(입력 +0).
+  - 확인 방법: P0에 정보용(관문 아님) `B76` 칸 — 우리 번들(nischaydnk) 샤드와 층 0 · 3 · 31 · 62 · 63 + embed/norm의 language_model 텐서를 dtype · 모양 · 바이트 sha256으로 대조. 로컬 가짜 샤드 시험 같음/다름 둘 다 맞음.
+  - 쓰임: 이번 빌드는 입력 50이 이미 맞아 **번들을 그대로 씀**(P0가 잰 길). `B76 = byte-equal`이면 다음 판(v22)에서 번들 입력을 빼고 이 판으로 바꿀 수 있음(입력 −1), `different`면 이 판은 q38r 베이스로 쓰지 않음(어댑터가 nischaydnk 양자화 위에서 재현됐는지만 R로 봄).
+  - `qwen38-nf4-119899-final`(무절단 64층) · `qwen38-27b-lora-tail8`은 다른 저자 판독기 — 이번 H37 범위 밖(새 멤버 = 별도 가설).
+- **R3b-05 `rusalmighty/qwen-3-8-27b-salsa-calibration-adapter-for-ntl-v0`** (Kaggle Models, v3, 2026-10-27, Apache-2.0(카드 값), 파일 3개: DATA_SOURCES.md 3,077 B · adapter_config.json 1,224 B · adapter_model.safetensors 1,740,746,608 B). CLI가 낱 파일 받기를 못 해(전체 1.74 GB 묶음만) 서버 디스크 88 %에서 받지 않음 → **이번 빌드에 넣지 않음**. 정직 OOF가 없어 판정 길(외부 패널 또는 holdout)이 따로 필요하고, 어댑터 크기(1.74 GB ≫ q38r 0.44 GB)로 보아 대상 모듈 · 머리가 다를 수 있음(추정). 별도 가설로 S1에게 넘김.
