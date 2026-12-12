@@ -16,7 +16,7 @@ BASE = ROOT / "analysis_v20/H19_av734/kernel_Av734p20"
 PF_OLD = "V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = False, 1, 8, False"   # H8 make_av734pf.py OLD/NEW, cell 29
 PF_NEW = "V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = False, 1, 8, True"
 OWNER = "blkbeansoymilk"
-K1, K2, DS = "ntl-v21-h11-trpre2", "ntl-v21-h11-trchk", "ntl-v21-h11-trpre-ds"
+K1, K2, DS = "ntl-v21-h11-trpre3", "ntl-v21-h11-trchk", "ntl-v21-h11-trpre-ds"
 DISPATCH = "ctx_43da29dc69e7"   # 12-12 23:0x S1 push dispatch (build was ctx_a11a4c5d140a)
 ok = True
 
