@@ -1,0 +1,26 @@
+['get_topic', 'list_benchmark_topics', 'list_comments', 'list_dataset_topics', 'list_forums', 'list_kernel_topics', 'list_model_topics', 'list_topics']
+== topic 752084 posts 19 keys0 ['authorName', 'content', 'id', 'postDate', 'replies', 'votes']
+2026-10-28T20:53 MartynaPlomecka |  Thanks for the questions! Here is some clarification on these points: Data generation: This is intended to be an ML prediction competition, not a data generation competition. Effectively "buying" more training data via token spend beyond the value of a possible prize ($5k) would be considered unreasonable. Kaggle Benchmarks quota: The Benchmarks proxy quota is reserved for benchmark evaluation runs, not for generating competition training data please see the answer below Winner license: Yes. An OSI-approved open source license for the write-up and documentation is acceptable. Existing public datasets: Existing public community datasets on Kaggle are fine to train on. 
+
+2026-10-29T15:52 MartynaPlomecka |  Adding a few clarifications regarding the competition: Kaggle Benchmarks proxy quota & public datasets: It is not the intent of the Benchmarks proxy quota to be used for non-benchmarking work; however, we will not penalize participants who have already used it (no action is needed on earlier submissions). Public community datasets on Kaggle (including those generated via the proxy) are fine to train on. Self-generated data: Self-generated training data (within reasonable cost, as noted earlier) does not need to be made public, so there is no publication deadline for it. Public pre-trained weights: Additionally, model weights (such as LoRA adapters) that are publicly available to all partici
+
+2026-11-03T17:06 Zbigniew Kirchner |  @martynaplomecka Thank you for clarifying this. I asked the same question earlier in this thread, but it didn't get an answer: https://www.kaggle.com/competitions/name-that-llm/discussion/750038 I generated some training passages with the Kaggle Benchmarks proxy before your clarification. My last run finished on October 27 (21:18 UTC), about a day before your first answer here. This data is not public, and I haven't generated anything with the proxy since then. I understand there is no objection to publishing such data, generated via the proxy before your clarification, as public Kaggle datasets. 
+
+2026-11-06T21:28 Ahmad Mahmoud |  @martynaplomecka — a follow-up on the Benchmarks proxy quota, because the earlier answers cover training data and I want to be sure about evaluation use. We would like to use the proxy only to test an already-trained 18-way classifier: generate fresh passages from the candidate models on new prompts, keep them private and sealed, and use them only for scoring (never as training rows, never published as training data). Is that within "benchmark evaluation runs"? If yes, we would do it through a Benchmarks task ( kaggle benchmarks tasks run ) rather than ad-hoc calls, keep the spend well under the daily quota, and say so in the write-up. If you would rather we avoid it entirely, we will use o
+
+2026-11-26T11:30 sawashi yuki |  Thanks for the earlier clarification that existing public community datasets (including proxy-generated passages) can be used for training. One follow-up: some passages in public datasets were generated through the Benchmarks proxy after your clarification was posted (the dataset authors flag them as such). Are those post-clarification rows also OK to train on, as long as the dataset is public and freely accessible to everyone? Or should they be excluded? I'm asking so that I can filter them out if needed. Thank you! 
+
+2026-11-26T13:17 MartynaPlomecka |  The gemini-3.7-flash passages were generated before 2026-10-08 and were not rerouted to gemini-3.8-flash . 
+
+2026-12-01T19:35 kuma-s |  Hi, a follow-up on the Benchmarks proxy: would it be acceptable to use the proxy quota only to generate a small, private, held-out evaluation set (new prompts, never used for training and never published) to evaluate our own models? We would like to confirm that this counts as a benchmark evaluation run before doing it. Thank you! 
+
+2026-12-01T23:13 AddyLifeapp |  Comment here. Be patient, be friendly, and focus on ideas. We're all here to learn and improve! 
+
+2026-12-03T20:19 Muhammad |  @martynaplomecka Do we use non-English AI-generated data? 
+
+2026-12-10T12:57 Muhammad |  @martynaplomecka waiting 
+
+== topic 750038 posts 2 keys0 ['authorName', 'content', 'id', 'postDate']
+2026-10-16T21:30 Rudraa |  Yes, I don't think they've denied the use of Kaggle AI quota :) feel free to use it. 
+
+== topic 750512 posts 1 keys0 ['authorName', 'content', 'id', 'postDate']

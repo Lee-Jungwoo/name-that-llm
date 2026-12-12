@@ -7754,6 +7754,12 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 자기 대조 K1_adisak +0.0133(74 / 38) · m 3 +0.0115(66 / 35) = H17 · H19 값과 같음. D2 head는 혼자서만 나음 — rt head와 합치면 겹침(추정). Av734rcd 짓지 않음, Av734rcc 그대로.
 - (06:1x 덧붙임) R2-03 ModernBERT SupCon + train k-NN 묶음 Δ +0.0030(head 0.417) · R2-04 Qwen3-4B SPO 3.7↔3.8 묶음 fold 0 +0.0037 / 5 fold −0.0019(head 0.593 < A 0.633). Colab 합 1.5h.
 
+## 실험 21-H47. Kaggle Benchmarks AI 할당량으로 다른 회사 모델 글 만들기 — 규칙으로 막힘, 멈춤 (AI 할당량 $0.0001, 서버 CPU 약 1분, GPU 0, 제출 0)
+- design `2130f8d`. 자세한 것: [result.md](analysis_v21/H47_kagglebench/result.md).
+- 규칙: 호스트가 #752084(10-28)에서 "The Benchmarks proxy quota is reserved for benchmark evaluation runs, not for generating competition training data"라고 답했습니다. 12-13에 다시 받아 봐도 뒤집는 답은 없습니다. 그래서 smoke와 본 생성을 하지 않았습니다.
+- 모델 표: Benchmarks task 목록에 같은 판이 12 / 18개 있습니다(gemini-3.8-flash · gpt-5.6 셋 · opus 4.6/4.8/5 등). 로컬 프록시 토큰으로는 2 / 18개(sonnet-5 · gemini-3.6-flash)만 됩니다. gemini-3.7-flash · glm 둘 · qwen3.8-max · fable-5는 없고, kimi는 k3.1-pro(근사)뿐입니다.
+- 할당량은 하루 $10 · 월 $100입니다. 글 1개는 약 $0.0006 ~ $0.004(추정)입니다.
+
 ## 실험 21-H38. V1 GLM 읽기 캡 160 → 384 — P0a ② FAIL(115열 대리 +0.0022 < 2SD 0.0039), 카드 닫음 (서버 CPU 약 20분, GPU 0, 제출 0)
 - design `244e218`(결과 전) + 덧붙임 1 ~ 3. 자세한 것: [result.md](analysis_v21/H38_v1cap/result.md).
 - ① 형식: prefix · 바이너리는 같고, **A의 PB-115 train 61 paired 열은 글 전체 길이, test는 160캡**(A 안의 어긋남). 대리 비용은 약 0입니다(lum160 0.6879 ≥ t160 0.6861).
