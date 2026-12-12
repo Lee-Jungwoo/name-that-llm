@@ -4,6 +4,8 @@
   check_lb의 '== 제출' 블록·ALARM lb 한 번(12-09 S7 21회; kaggle을 부르지 않음).
   최신 spec_v<N>.md 고르기(12-10 S7 22회): spec_v20 0.729를 고르고 0.725는 ALARM 없음.
   check_expq의 consumer_fenced 알림 실패는 WARN 아님, 다른 실패는 WARN(12-10 v20-OPS5).
+  check_pub(R64, 12-12 v20-OPS6): 6h +30 증가 WARN, 새 고득점 커널 WARN 한 번(두 번째는 말 없음),
+  kaggle 실패 WARN(가짜 CSV·가짜 kernels list 문자열, kaggle을 부르지 않음).
 
   .venv/bin/python tools/workflow/ops_check_selftest.py
 """
@@ -195,6 +197,94 @@ def expq_cases():
     return out
 
 
+def pub_lb_csv(n_high, n_low=50, ours=0.729):
+    """가짜 공개 LB CSV (BOM 포함): 0.740 팀 n_high개, 0.700 팀 n_low개, 우리 팀."""
+    lines = ["﻿Rank,TeamId,TeamName,LastSubmissionDate,Score,SubmissionCount,TeamMemberUserNames"]
+    k = 0
+    for sc, cnt in ((0.740, n_high), (0.700, n_low)):
+        for _ in range(cnt):
+            k += 1
+            lines.append(f'{k},{1000 + k},"team {k}","2026-12-11 21:59:32",{sc},3,"u{k}"')
+    lines.append(f'{k + 1},17263860,Blkbeansoymilk,"2026-12-10 02:20:08",{ours},45,"a,b"')
+    return "\n".join(lines) + "\n"
+
+
+KERNELS = ("ref,title,author,lastRunTime,totalVotes\n"
+           "x/ntl-0734-gating,NTL 0734 Residual Sibling Gating,X,2026-12-12 00:21:19.230000,0\n"
+           "y/better-call-pool,Better Call Pool | 0.730 Pinned,Y,2026-12-12 00:08:05.640000,89\n"
+           "z/ntl724a-abl5,ntl724a-abl5-gpt55,Z,2026-12-12 01:19:58.177000,0\n"
+           "w/icefire,IceFire v4 | The 0.734 Stack Mirrored,W,2026-12-11 21:31:54.930000,0\n")
+
+
+def pub_cases():
+    """임시 ORCH에서 check_pub를 차례로 돌림 (기준 0.729 → 문턱 0.731)."""
+    import json
+    out = []
+    now = dt.datetime.now().timestamp()
+    with tempfile.TemporaryDirectory() as d:
+        open(os.path.join(d, "spec_v20.md"), "w", encoding="utf-8").write("- **기준 LB는 0.729**(Av20c 한 번).\n")
+        sp = os.path.join(d, "ops_pub_seen.json")
+        # 6h 10분 전 179팀, 26h 전 1팀(24h 밖이라 버려야 함)
+        json.dump({"counts": [[now - 26 * 3600, 1], [now - (6 * 3600 + 600), 179]], "kernels_seen": []},
+                  open(sp, "w", encoding="utf-8"))
+        old = ops_check.ORCH
+        ops_check.ORCH = d
+
+        def run(lb, kern, t=now):
+            ops_check.OUT.clear()
+            ops_check.check_pub(argparse.Namespace(), fetch_lb=lambda: lb, fetch_kernels=lambda: kern, now=t)
+            return [(lv, x) for lv, c, x in ops_check.OUT if c == "pub"]
+        try:
+            # (i) 179 → 287 (+108) → 증가 WARN 한 번, (ii) 0.734 커널 둘 WARN (0.730 < 0.731·0.724 없음 아님)
+            got = run((pub_lb_csv(287), ""), (KERNELS, ""))
+            jump = [x for lv, x in got if lv == "WARN" and "+108" in x]
+            okl = [x for lv, x in got if lv == "OK"]
+            kw = [x for lv, x in got if lv == "WARN" and "새 공개 커널" in x]
+            out.append(("(i) 6h 179→287 → WARN pub +108 한 줄", len(jump) == 1 and "179 → 287" in jump[0], f"{got}"))
+            out.append(("OK 줄: 우리 0.729 338등·≥0.731 287팀",
+                        len(okl) == 1 and "우리 0.729 338등/338팀" in okl[0] and "≥0.731" in okl[0]
+                        and " 287팀" in okl[0], f"{okl}"))
+            out.append(("(ii) 새 고득점 커널 0734·0.734만 WARN",
+                        len(kw) == 2 and any("x/ntl-0734-gating" in x and "2026-12-12 00:21" in x for x in kw)
+                        and any("w/icefire" in x for x in kw), f"{kw}"))
+            st = json.load(open(sp, encoding="utf-8"))
+            out.append(("24h 밖 값 버림·이번 값 남김",
+                        [h[1] for h in st["counts"]] == [179, 287], f"{st['counts']}"))
+            # (ii) 두 번째 실행(10분 뒤, 같은 커널, +3팀): 커널 말 없음, 증가 WARN도 반복 안 함
+            got = run((pub_lb_csv(290), ""), (KERNELS, ""), t=now + 600)
+            out.append(("(ii) 두 번째 실행 → WARN 없음", not any(lv == "WARN" for lv, _ in got), f"{got}"))
+            # 늘지 않음: 문턱 바로 위 0.731 = 포함, 우리 팀 점수 그대로
+            out.append(("문턱 함수: 'Pool 0.730' 0.730, 'ntl724a' 없음, '0-731-x' 0.731",
+                        (ops_check.pub_title_score("Pool | 0.730 Pinned"), ops_check.pub_title_score("ntl724a-abl5"),
+                         ops_check.pub_title_score("0-731-x"), ops_check.pub_title_score("v 0.7345"))
+                        == (0.73, None, 0.731, 0.734), ""))
+            # (iii) kaggle 실패 → WARN pub 둘(이유 포함), 상태 파일 커널 목록 그대로
+            got = run((None, "leaderboard 종료 코드 1: 401 Unauthorized"), (None, "kernels list 90초 넘김"),
+                      t=now + 1200)
+            w = [x for lv, x in got if lv == "WARN"]
+            out.append(("(iii) kaggle 실패 → WARN pub 이유 두 줄",
+                        len(w) == 2 and "401" in w[0] and "90초" in w[1] and not any(lv == "ALARM" for lv, _ in got),
+                        f"{got}"))
+            st = json.load(open(sp, encoding="utf-8"))
+            out.append(("실패 뒤 seen 유지", len(st["kernels_seen"]) == 2, f"{st}"))
+        finally:
+            ops_check.ORCH = old
+    # 처음(상태 없음): 증가 비교 없음, OK 한 줄
+    with tempfile.TemporaryDirectory() as d:
+        open(os.path.join(d, "spec_v20.md"), "w", encoding="utf-8").write("- **기준 LB는 0.729**(Av20c 한 번).\n")
+        old = ops_check.ORCH
+        ops_check.ORCH = d
+        ops_check.OUT.clear()
+        try:
+            ops_check.check_pub(argparse.Namespace(), fetch_lb=lambda: (pub_lb_csv(100), ""),
+                                fetch_kernels=lambda: ("ref,title,author,lastRunTime,totalVotes\n", ""), now=now)
+        finally:
+            ops_check.ORCH = old
+        got = [(lv, x) for lv, c, x in ops_check.OUT if c == "pub"]
+        out.append(("처음 실행 → OK 한 줄, WARN 없음", len(got) == 1 and got[0][0] == "OK", f"{got}"))
+    return out
+
+
 def main():
     bad = 0
     for name, text, want in CASES:
@@ -211,6 +301,9 @@ def main():
     for name, ok, info in expq_cases():
         bad += not ok
         print(f"{'ok ' if ok else 'BAD'} expq {name}" + ("" if ok else f": {info}"))
+    for name, ok, info in pub_cases():
+        bad += not ok
+        print(f"{'ok ' if ok else 'BAD'} pub {name}" + ("" if ok else f": {info}"))
     print("모두 통과" if not bad else f"실패 {bad}개")
     return 1 if bad else 0
 

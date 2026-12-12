@@ -25,6 +25,12 @@ ALARM이 하나라도 있으면 종료 코드 1입니다.
            (숫자 정렬 v9 < v10 < v20)에서 읽음(못 읽으면 0.659 + WARN, 이유에 파일 이름; S7 22회).
            PENDING으로 본 제출(또는 상태 파일이 있은 뒤 처음 본 제출)이 COMPLETE이고 publicScore > 기준이면
            'ALARM lb <ref> <score> > 기준 <base>' 한 번만 (상태 out/orchestration/ops_lb_seen.json, S7 21회)
+  pub      공개 감시(R64, S8 26회): 공개 LB CSV를 받아 우리 팀(Blkbeansoymilk) 점수·등수와
+           '기준 LB(lb와 같은 spec) + 0.002 이상' 팀 수를 한 줄로. 상태 out/orchestration/ops_pub_seen.json에
+           시각별 팀 수(최근 24h)를 남기고 6시간 전보다 +30 넘게 늘면 'WARN pub'.
+           `kaggle kernels list --competition … --sort-by dateRun`의 제목 점수(0.7xx; 0-7xx·07xx도)가
+           기준 + 0.002 이상이고 처음 본 커널이면 'WARN pub' 한 번(ref·제목 앞 50자·lastRunTime).
+           kaggle 실패는 WARN pub 한 줄(종료 코드 안 바뀜). 받은 파일은 임시 폴더째 지움. --no-pub로 끔.
 
 사용 예
   .venv/bin/python tools/workflow/ops_check.py --run run_bb6f3b4598af --s1 ctx_e33261833b1a --wsl
@@ -530,6 +536,146 @@ def check_lb(a, fetch=None):
         json.dump(st, f, ensure_ascii=False)
 
 
+PUB_SEEN = "ops_pub_seen.json"  # ORCH 안
+PUB_TEAM = "Blkbeansoymilk"
+PUB_MARGIN = 0.002  # 우리 LB + 이만큼 이상이면 '위' 팀
+PUB_JUMP = 30  # 6시간에 이 수보다 많이 늘면 WARN
+PUB_WINDOW_H = 6
+PUB_KEEP_H = 24
+PUB_KERNEL_WARN_MAX = 6  # 한 번에 줄로 낼 새 커널 수 (나머지는 한 줄로 셈)
+# 제목 점수: 0.7xx(뒤 숫자 무시), 0-7xx·0_7xx·07xx (예: 'NTL 0734 …', '0-730-glm-…')
+PUB_TITLE_RE = re.compile(r"(?<![\d.])0(?:\.(7\d\d)\d*|[-_]?(7\d\d)(?!\d))")
+
+
+def pub_title_score(title):
+    m = PUB_TITLE_RE.search(title or "")
+    return None if m is None else int(m.group(1) or m.group(2)) / 1000
+
+
+def kaggle_pub_leaderboard(timeout=90):
+    """공개 LB CSV 본문. 실패하면 (None, 이유). 임시 폴더에 받고 끝에 폴더째 지움."""
+    import tempfile
+    import zipfile
+    with tempfile.TemporaryDirectory(prefix="ops_pub_") as d:
+        try:
+            p = subprocess.run([KAGGLE, "competitions", "leaderboard", COMP, "--download", "-p", d],
+                               capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return None, f"leaderboard {timeout}초 넘김"
+        except OSError as e:
+            return None, f"leaderboard {type(e).__name__}"
+        if p.returncode != 0:
+            last = ((p.stderr or p.stdout or "").strip().splitlines() or [""])[-1]
+            return None, f"leaderboard 종료 코드 {p.returncode}: {last[:80]}"
+        for n in sorted(os.listdir(d)):
+            fp = os.path.join(d, n)
+            try:
+                if n.endswith(".zip"):
+                    with zipfile.ZipFile(fp) as z:
+                        csvs = [m for m in z.namelist() if m.endswith(".csv")]
+                        if csvs:
+                            return z.read(csvs[0]).decode("utf-8-sig"), ""
+                elif n.endswith(".csv"):
+                    return open(fp, encoding="utf-8-sig").read(), ""
+            except (OSError, zipfile.BadZipFile, UnicodeDecodeError) as e:
+                return None, f"leaderboard 파일 못 읽음 ({type(e).__name__})"
+        return None, "leaderboard 받은 CSV 없음"
+
+
+def kaggle_pub_kernels(timeout=90):
+    """`kernels list` CSV 본문. 실패하면 (None, 이유)."""
+    try:
+        p = subprocess.run([KAGGLE, "kernels", "list", "--competition", COMP, "--sort-by", "dateRun",
+                            "--page-size", "40", "--csv"], capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None, f"kernels list {timeout}초 넘김"
+    except OSError as e:
+        return None, f"kernels list {type(e).__name__}"
+    if p.returncode != 0 or not p.stdout.lstrip("﻿").startswith("ref,"):
+        last = ((p.stderr or p.stdout or "").strip().splitlines() or [""])[-1]
+        return None, f"kernels list 종료 코드 {p.returncode}: {last[:80]}"
+    return p.stdout, ""
+
+
+def pub_parse_lb(text):
+    """[(rank, team, score)] (점수 없는 줄은 뺌)."""
+    import csv
+    import io
+    out = []
+    for r in csv.DictReader(io.StringIO(text.lstrip("﻿"))):
+        try:
+            out.append((int(r.get("Rank") or 0), (r.get("TeamName") or "").strip(), float(r.get("Score") or "")))
+        except ValueError:
+            continue
+    return out
+
+
+def check_pub(a, fetch_lb=None, fetch_kernels=None, now=None):
+    """공개 감시(R64): 우리 LB + 0.002 이상 팀 수와 6h 증가, 처음 본 고득점 공개 커널 (읽기만)."""
+    import csv
+    import io
+    now = time.time() if now is None else now
+    base, why, _ = lb_base()
+    if why:
+        say("WARN", "pub", f"기준 LB를 못 읽어 {base} 씀: {why}")
+    thr = round(base + PUB_MARGIN, 4)
+    sp = os.path.join(ORCH, PUB_SEEN)
+    st = {}
+    if os.path.exists(sp):
+        try:
+            st = json.load(open(sp, encoding="utf-8"))
+        except (OSError, ValueError):
+            st = {}
+    hist = [h for h in st.get("counts", []) if now - h[0] <= PUB_KEEP_H * 3600]
+    seen = set(st.get("kernels_seen", []))
+    warned = st.get("jump_warned")  # [시각, 팀 수] 마지막 증가 WARN
+    # (a)·(b) 공개 LB 팀 수
+    text, err = (fetch_lb or kaggle_pub_leaderboard)()
+    rows_ = pub_parse_lb(text) if text is not None else []
+    if text is None:
+        say("WARN", "pub", f"공개 LB 못 읽음: {err}")
+    elif not rows_:
+        say("WARN", "pub", "공개 LB CSV에 점수 줄 없음")
+    else:
+        n = sum(1 for _, _, sc in rows_ if sc >= thr - 1e-9)
+        ours = [(rk, sc) for rk, tm, sc in rows_ if tm == PUB_TEAM]
+        us = f"우리 {ours[0][1]:.3f} {ours[0][0]}등/{len(rows_)}팀" if ours else f"우리 팀 없음/{len(rows_)}팀"
+        top = max(sc for _, _, sc in rows_)
+        old = [h for h in hist if now - h[0] >= PUB_WINDOW_H * 3600]
+        ref = max(old) if old else (min(hist) if hist else None)  # 6h 전에 가장 가까운 값, 없으면 가장 옛 값
+        delta = ""
+        if ref is not None:
+            hrs = (now - ref[0]) / 3600
+            d = n - ref[1]
+            delta = f" · {hrs:.1f}h 전 {ref[1]} ({d:+d})"
+            if d > PUB_JUMP and (not warned or now - warned[0] >= PUB_WINDOW_H * 3600 or n - warned[1] > PUB_JUMP):
+                say("WARN", "pub", f"≥{thr:.3f} 팀 {ref[1]} → {n} (+{d}, {hrs:.1f}h) → 공개 사본 카드")
+                warned = [now, n]
+        say("OK", "pub", f"{us} · ≥{thr:.3f}(기준 {base}+{PUB_MARGIN}) {n}팀{delta} · 1위 {top:.3f}")
+        hist.append([now, n])
+    # (c) 공개 커널 제목 점수
+    ktext, kerr = (fetch_kernels or kaggle_pub_kernels)()
+    if ktext is None:
+        say("WARN", "pub", f"공개 커널 목록 못 읽음: {kerr}")
+    else:
+        new = []
+        for r in csv.DictReader(io.StringIO(ktext.lstrip("﻿"))):
+            ref_ = (r.get("ref") or "").strip()
+            title = " ".join((r.get("title") or "").split())
+            sc = pub_title_score(title)
+            if ref_ and sc is not None and sc >= thr - 1e-9 and ref_ not in seen:
+                new.append((ref_, title, (r.get("lastRunTime") or "").strip()[:16], sc))
+                seen.add(ref_)
+        for ref_, title, lrt, sc in new[:PUB_KERNEL_WARN_MAX]:
+            say("WARN", "pub", f"새 공개 커널 {sc:.3f}≥{thr:.3f}: {ref_} '{title[:50]}' {lrt}")
+        if len(new) > PUB_KERNEL_WARN_MAX:
+            say("WARN", "pub", f"새 공개 커널 {len(new) - PUB_KERNEL_WARN_MAX}개 더 (seen에 넣음)")
+    st = {"counts": hist, "kernels_seen": sorted(seen), "jump_warned": warned, "base": base, "thr": thr,
+          "checked": dt.datetime.fromtimestamp(now).strftime("%Y-%m-%d %H:%M:%S")}
+    with open(sp, "w", encoding="utf-8") as f:
+        json.dump(st, f, ensure_ascii=False)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", help="오케스트레이터 Run id (메일 점검)")
@@ -548,8 +694,12 @@ def main():
     ap.add_argument("--mail-hours", type=float, default=6)
     ap.add_argument("--unread-min", type=float, default=15)
     ap.add_argument("--mail-limit", type=int, default=400)
+    ap.add_argument("--no-pub", action="store_true", help="공개 LB·공개 커널 감시(pub, R64)를 끔")
     a = ap.parse_args()
-    for fn in (check_disk, check_expq, check_s4, check_extw_wsl, check_mail, check_lb):
+    checks = [check_disk, check_expq, check_s4, check_extw_wsl, check_mail, check_lb]
+    if not a.no_pub:
+        checks.append(check_pub)
+    for fn in checks:
         try:
             fn(a)
         except Exception as e:  # 점검 하나가 죽어도 나머지는 계속
