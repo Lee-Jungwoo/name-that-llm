@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # v21-H24 사본: siddhantrajhans/name-that-llm-pipeline-code atlas_member2.py(Apache-2.0, 12-12 07:39Z, ATLAS_LICENSE_apache2.txt)
-# 바꾼 곳: --quant int8(T4 1장에 Qwen3-8B fp16이 안 들어감 → bnb LLM.int8로 올림, lm_head · 임베딩은 fp16 그대로). 나머지 그대로.
+# 바꾼 곳: --quant int8(T4 1장에 Qwen3-8B fp16이 안 들어감 → bnb LLM.int8로 올림, lm_head · 임베딩은 fp16 그대로; 관문 FAIL 12-13 07:49).
+#          --head_stream: lm_head 가중치를 CPU pinned에 두고 vocab 조각(--vchunk)으로 GPU에 흘려 fp16 matmul → fp32 logsumexp(원본과 같은 값, fp16 층 전부 GPU). 나머지 그대로.
 # Scorer for the pool-trained ATLAS members (our implementation of the design in josephadamski91's public ATLAS
 # bundle ntl-atlas-qwen3-8b-v1): the mean token log-likelihood of each passage under a few sources (a frozen causal LM,
 # LoRA on q/k/v/o with a shared down projection A and one up projection B per source, and one learned prefix embedding per
@@ -40,7 +41,7 @@ class SourceLinear(nn.Module):
         bsel = self.b.index_select(0, self.route.lab[self.b.device])
         return y + (torch.bmm(h, bsel.transpose(1, 2)) * self.scaling).to(y.dtype)
 
-def build(base, n_src, rank, alpha, dtype, emb_cpu=False, quant=''):
+def build(base, n_src, rank, alpha, dtype, emb_cpu=False, quant='', head_cpu=False):
     from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
     from accelerate import init_empty_weights
     tok = AutoTokenizer.from_pretrained(base)
@@ -68,6 +69,8 @@ def build(base, n_src, rank, alpha, dtype, emb_cpu=False, quant=''):
         used += lay[i]
     dmap['model.norm'] = g
     dmap['lm_head'] = 0 if cfg.tie_word_embeddings else g
+    if head_cpu:
+        assert not cfg.tie_word_embeddings; dmap['lm_head'] = 'cpu'
     P('layers per gpu', [sum((1 for k, v in dmap.items() if k.startswith('model.layers.') and v == j)) for j in range(ngpu)])
     if quant == 'int8':
         from transformers import BitsAndBytesConfig
@@ -100,6 +103,8 @@ def main():
     ap.add_argument('--lchunk', type=int, default=64)
     ap.add_argument('--sync_each', action='store_true', help='v1 behaviour: wait for every pass')
     ap.add_argument('--quant', default='', choices=['', 'int8'])
+    ap.add_argument('--head_stream', action='store_true')
+    ap.add_argument('--vchunk', type=int, default=8192)
     a = ap.parse_args()
     t0 = time.time()
     dtype = {'fp16': torch.float16, 'bf16': torch.bfloat16}[a.dtype]
@@ -111,7 +116,7 @@ def main():
     from safetensors.torch import load_file
     sd = load_file(a.state)
     n_src = sd['control'].shape[0]
-    tok, lm, route = build(a.base, n_src, a.rank, a.alpha, dtype, a.emb_cpu, a.quant)
+    tok, lm, route = build(a.base, n_src, a.rank, a.alpha, dtype, a.emb_cpu, a.quant, a.head_stream)
     mods = dict(lm.named_modules())
     n_ab = 0
     with torch.no_grad():
@@ -172,6 +177,26 @@ def main():
         P(f'per-pass input mover on {nmv} layers away from {dev0}')
     head = lm.get_output_embeddings()
     hdev = head.weight.device
+    if a.head_stream:
+        import glob as _glob, json as _json
+        from safetensors import safe_open
+        ix = os.path.join(a.base, 'model.safetensors.index.json')
+        shard = os.path.join(a.base, _json.load(open(ix))['weight_map']['lm_head.weight'])
+        with safe_open(shard, framework='pt') as fh:
+            WH = fh.get_tensor('lm_head.weight').to('cpu', dtype).contiguous().pin_memory()
+        hdev = dev0
+        P(f'lm_head on CPU (pinned), streamed in {a.vchunk}-row vocab chunks: {tuple(WH.shape)}')
+
+        def stream_lp(hid, tgt):
+            lse = torch.full(tgt.shape, -float('inf'), device=hdev); tl = torch.zeros(tgt.shape, device=hdev)
+            for v0 in range(0, WH.shape[0], a.vchunk):
+                Wc = WH[v0:v0 + a.vchunk].to(hdev, non_blocking=True)
+                lg = torch.matmul(hid, Wc.t()).float()
+                lse = torch.logaddexp(lse, lg.logsumexp(-1))
+                rel = tgt - v0; inr = (rel >= 0) & (rel < Wc.shape[0])
+                tl = tl + torch.where(inr, lg.gather(-1, rel.clamp(0, Wc.shape[0] - 1)[..., None])[..., 0], torch.zeros_like(tl))
+                del lg, Wc
+            return tl - lse
     P(f'state loaded: {n_ab} LoRA tensors, {n_src} sources ({a.dtype}); load took {time.time() - t0:.0f} s')
     stop = False
     npass = 0
@@ -204,10 +229,10 @@ def main():
                         am = torch.cat([m.new_ones(n, 1), m], 1)
                         hid = lm.model(inputs_embeds=x, attention_mask=am, use_cache=False).last_hidden_state[:, 1:-1].to(hdev)
                         lp = []
-                        for c in range(0, hid.shape[1], a.lchunk):
+                        for c in (range(0) if a.head_stream else range(0, hid.shape[1], a.lchunk)):
                             lg = head(hid[:, c:c + a.lchunk]).float()
                             lp.append(-F.cross_entropy(lg.reshape(-1, lg.shape[-1]), tgt[:, c:c + a.lchunk].reshape(-1), reduction='none').reshape(lg.shape[:2]))
-                        lp = torch.cat(lp, 1)
+                        lp = stream_lp(hid, tgt) if a.head_stream else torch.cat(lp, 1)
                         pend.append((idx, j, (lp * v).sum(1) / v.sum(1).clamp_min(1)))
                         npass += n
                         if a.sync_each:

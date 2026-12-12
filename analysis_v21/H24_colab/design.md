@@ -88,3 +88,7 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
 - 행: 바탕 = H34 `B + q38r4` nested(BA 0.7309, `atlas_base.py`가 measure_h34 줄 그대로 B 0.7109 재현 assert). GPT 행 = 바탕 top-2에 GPT 라벨 **962행**, Claude 행 = top-3에 Claude **1,121행**, 낮은 확신(1 · 2위 차) 먼저 → 약 10.4k 통과. 50분 안에 못 끝나면 NaN(아직)을 받아 다음 세션에서 남은 행만(`SFX` b, c…).
 - 판정(`judge_atlas.py`, H34 R1 카드 문턱 그대로): 퓨전 규칙을 B0 바깥 fold로 다시 맞춤(특징 = source LL − 행 평균, 로지스틱 C 1.0, w는 안쪽 4 fold OOF로 고름, GPT 다음 Claude). **PASS** = 18-way Δ ≥ max(+0.006, 2 SD) ∧ 95 % 아래 > 0 ∧ Claude 고침 > 1.5 × 망침(8B 판은 Gemini source 없음). 묶음 0 < Δ, FAIL Δ ≤ 0, 점수 없는 행 남으면 미결(진행 중). selftest(`logs/selftest_atlas.log`): 무작위 점수 Δ +0.0011(2 SD 0.0029 안, 묶음) · 정답 누설 Δ +0.1157 PASS.
 - 시간: 세션마다 하드 50분(받기 16GB ≈ 3 ~ 5분 · 적재 · 관문 · 본판 budget 47분 − 경과). 14B(`atl14_stage1` 619MB)는 T4 1장엔 int8(≈ 15GB)도 빠듯 → 8B 결과 뒤 시간 보고.
+
+### ATLAS 8B P0 fp16 판 (int8 관문 FAIL 07:49 뒤, 결과 전 커밋)
+- int8 판 관문 FAIL(result.md). 바꾼 것은 적재 방식 하나: `--quant` 없이 fp16 그대로, 원본 `--emb_cpu`에 더해 **`--head_stream`**(lm_head 1.24GB를 CPU pinned에 두고 8,192행 vocab 조각으로 GPU에 흘려 fp16 matmul → fp32 logsumexp · 정답 logit; 원본 `head(hid).float()` + cross_entropy와 같은 셈). GPU = 층 12.9GiB + LoRA 0.4GiB(T4 14.7GiB 안). 러너 `vm_run_atlas8f.sh`(로그 `run_atlas8f.log`).
+- 관문 · 행 · 판정 · 문턱은 위 카드 그대로(행 중심화 max|Δ| < 0.01, 아니면 멈춤; PASS = Δ ≥ max(+0.006, 2 SD) ∧ 아래 > 0 ∧ Claude 고침 > 1.5 × 망침).
