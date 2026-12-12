@@ -11,7 +11,7 @@
 |---|---|---|
 | Kaggle T4×2 (동시 GPU 세션 2 — QUEUED도 셈, 주 30h 토 09:00 갱신, 남은 약 15h 추정) | 칸1 = v21-H12 `gptp0e` RUNNING(01:5x~, stop 3.9h → 약 05:4x). 칸2 = v21-H19 `av734rcb` **QUEUED(03:04~)**(av734rc 02:54 ~ 03:04 QUEUED → 지움). 02:48 H18 커밋은 5분에 돎, 그 뒤 H2 iq46 · H19 rc · rcb 모두 QUEUED → Kaggle 쪽 대기 추정. 03:45에도 QUEUED면 (c) 메타 정리 판. 대기: H2 iq48 | H14 · H15 · H18 채점 중, H19 제출은 09:00 뒤 |
 | Kaggle TPU v5e-8 (20h/주) | **이번 주 빔(Kaggle 쪽)**: 22:53 H16 지움(QUEUED 18.5h) → TPU probe tprobe1도 30분 QUEUED → 23:25 지움. 새 TPU 카드 안 지음(S8 28회 3.3). 다음 주(12-19 09:00 갱신)에 probe 먼저 | 없음 |
-| WSL 3060 (PC) | H18 안정성 P0 02:56 ~ 03:16 **STABLE**(m3 W0.073 Δ +0.0032 [+0.0007, +0.0059], 반복 20 중 85 % ≥ 0, 네 조건 참; 특징 866MB 지움) → 빔 03:16 ~ 03:32 → **v21-H23 q8v5 plain 머리 OOF P0 03:32 시작**(GPU 98 %, 상한 2.5h, 문턱 a001c8e). 동시에 H21이 Qwen3-14B-Base 받는 중(df 68 %). H22 DeBERTa adisak head 03:36 띄움(GPU · 다른 python 비면 시작, 상한 3h, 문턱 403bd3c). 다음: H21 | — |
+| WSL 3060 (PC) | H18 안정성 P0 02:56 ~ 03:16 **STABLE**(m3 W0.073 Δ +0.0032 [+0.0007, +0.0059], 반복 20 중 85 % ≥ 0, 네 조건 참; 특징 866MB 지움) → 빔 03:16 ~ 03:32 → **v21-H23 q8v5 plain 머리 OOF P0 03:32 시작**(GPU 98 %, 상한 2.5h, 문턱 a001c8e). 동시에 H21이 Qwen3-14B-Base 받는 중(df 68 %). H23 03:32 ~ 03:5x FAIL → **H22 DeBERTa adisak head 학습 03:55 시작**(마감 05:55, GPU 98 % · 11.3GB, 문턱 403bd3c); Qwen3-14B-Base 받기 끝(df 72 %). 다음: H21 | — |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
 
 ## 진행 중 (앞 번호로 끝냄, v21 0.734 위에서 판정)
