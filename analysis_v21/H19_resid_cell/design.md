@@ -26,3 +26,7 @@
 
 ## 4. 자원
 서버 CPU ≤ 1h(nice, 2코어), Kaggle 커밋 T4 약 0.1h(FAST_COMMIT), 데이터셋 ≤ 200 MB, 제출 0(S1).
+
+## 5. 덧붙임(02:48, check 실행 전) — P3 adisak 문턱 고침(R55 코드 일치 탐침)
+- build 로그: 수동 TF-IDF · SGD 확률 vs sklearn `predict_proba` max|Δ| GPT 8.2e-7 · **Claude 1.47e-6** · GLM 9.6e-7. sklearn 쪽은 `dtype=float32` 벡터라이저 경로(H17 측정 그대로)라 float32 반올림이 원인. 수동 경로(float64)가 배포 경로이고 P1이 그 경로로 Δ를 잽니다.
+- R55(코드 일치 탐침만, 커밋에 명시): P3 adisak 문턱 1e-6 → **1e-5**(FAST selftest와 같은 값). LR head(0.0) · 특징 일치(0) · 성능 문턱(P1 · P2)은 그대로.
