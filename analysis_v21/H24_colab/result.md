@@ -73,3 +73,13 @@
 - 판정 입력(`logs/measure_r203pc.log` 원문): `판정 입력 H22 g6(rt + GPU head, W 0.5): 묶음 — Δ +0.0007 [-0.0059, +0.0074] (2 SD 0.0076, f 0.0393), 고침 54 / 망침 52; 뒤섞음 Δ -0.0044; K1 대리 +0.0119 대비 -0.0112`
 - **판정 제안: 묶음.** 예산을 3.7배(785 → 2,877 step) 늘려 head는 0.4155 → 0.4546으로 올랐지만 대리 Δ는 +0.0030 → +0.0007로 오히려 내려감 — 대조 임베딩 k-NN은 rt head 위에 더할 신호가 거의 없음. 
 - 삭제 요청: PC `/home/linux/jw/models/ModernBERT-base`(0.6GB)는 seed 2 · 평균 판정 뒤 지움(W팀장 규칙상 S1이 ssh로; 임베딩 · 로그는 남김).
+
+## 카드 R2-03 seed 2 — 세션 소멸 (design f90aa92)
+- `ntl-v21h24f` 07:20:52 READY → 업로드 중 `RuntimeError: Connection was lost.` 두 번 → 07:28:10 띄움 → 07:40:2x `colab exec`에 `Session 'ntl-v21h24f' appears to be lost (404/401). Cleaning up.` 결과 없음(약 20분). 다시 안 함(R2-03 Colab · PC 두 판 다 묶음, 평균 이득 기대 ≈ 0).
+
+## 카드 ATLAS 8B P0 — 관문 FAIL, 멈춤 (design 292c4ca)
+- `ntl-v21h24g` 07:40:34 ~ 07:5x. Qwen3-8B-Base int8 적재 98 s, 16행 관문 0.26 s/통과.
+- 관문 원문(`logs/run_atlas8_g.log`): `GATE FAIL gpt raw 0.1567 centered 0.1305 claude raw 0.0598 centered 0.0517 → 멈춤`. 본판 0행.
+- 진단(결과 뒤, 판정 안 바꿈): source 순서는 맞음(Claude 항등 순열이 최소, GPT 순열 바꿔도 0.113). 차이는 int8 잡음 — source별 차 표준편차 0.015 ~ 0.045, 중심화 상관 GPT 0.869 · Claude 0.946, 행 argmax 일치 0.875 · 0.75. source 사이 차가 0.1 안팎이라 int8 잡음이 신호와 같은 급.
+- T4 1장 fp16은 못 올림: Qwen3-8B 16.4GB(임베딩 CPU여도 15.2GB) + source LoRA b(fp32, 약 0.7GB) > T4 14.7GiB. → **Colab 무료 T4 1장으로는 이 카드를 할 수 없음**. H34 설계대로 Kaggle 2×T4 fp16(split) 몫.
+- 판정 제안: **관문 FAIL(미결 — 장비 부족)**, ATLAS 자체의 기각 아님.
