@@ -102,4 +102,4 @@
 
 ## 삭제함
 
-- 없음. 재개용 체크포인트 · 캐시를 만들지 않았습니다. 남긴 것: OOF · 로짓 npz(0.4 MB 안), 로그, 머리 JSON. scratch(`/tmp/.../pylib` lightgbm, r76dl 20 MB)는 저장소 밖이며 세션이 끝나면 사라집니다.
+- 없음. 재개용 체크포인트 · 캐시를 만들지 않았습니다. 남긴 것: OOF · 로짓 npz(합 4.1 MB, `out/v21/H36/`), 로그, 머리 JSON. scratch(`/tmp/.../pylib` lightgbm, r76dl 20 MB)는 저장소 밖이며 세션이 끝나면 사라집니다.
