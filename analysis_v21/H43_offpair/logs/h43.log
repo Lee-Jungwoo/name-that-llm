@@ -1,0 +1,56 @@
+===== expq v21_h43_offpair 시작 2026-12-13 07:01:08 =====
+[    0.2s] inputs {'adisak': {'path': 'out/v20/H18/ds/rows_h18_adisak.parquet', 'sha256': '6cb36dfd25709672a933571f654080945ae34d216093ff562d0f2908ced93352'}, 'strict': {'path': 'out/v20/H17/strict_new_rows.parquet', 'sha256': 'f643afdb732f5bd64f04686b52966007c9c22359d4c93e862eddf4c61173e639'}}
+[    0.2s] 걸린 행 {'g1': {'rows': 171, 'A_right': 68, 'A_wrong_y_in': 65}, 'g2': {'rows': 117, 'A_right': 82, 'A_wrong_y_in': 24}, 'g3': {'rows': 16, 'A_right': 3, 'A_wrong_y_in': 3}, 'g4': {'rows': 75, 'A_right': 61, 'A_wrong_y_in': 9}}
+[   55.4s] K0 H19 단독(짝 단계 끔): Δ +0.0115 [+0.0048, +0.0185] (2 SD 0.0074, f 0.0374), 고침 66 / 망침 35 OK
+[   59.0s] == E1: 행 49852, 출처 7, 클래스 {'glm-5.3-flash': 10146, 'gpt-5.5': 9045, 'kimi-k3': 8701, 'claude-fable-5': 8533, 'qwen3.8-max': 8506, 'glm-5.3': 4921}
+[  193.9s]   head g1 ['claude-fable-5', 'glm-5.3', 'glm-5.3-flash'] rows 23600 counts [8533, 4921, 10146] (135s)
+[  275.3s]   head g2 ['gpt-5.5', 'kimi-k3'] rows 17746 counts [9045, 8701] (81s)
+[  357.0s]   head g3 ['kimi-k3', 'glm-5.3-flash'] rows 18847 counts [8701, 10146] (82s)
+[  440.8s]   head g4 ['gpt-5.5', 'qwen3.8-max'] rows 17551 counts [9045, 8506] (84s)
+[  440.9s] 자기 대조 W=0 Δ 0 OK
+[  506.2s] E1 {"pair_grp": {"g1": {"routed": 171, "changed": 0, "fix": 0, "brk": 0}, "g2": {"routed": 117, "changed": 15, "fix": 7, "brk": 5}, "g3": {"routed": 16, "changed": 0, "fix": 0, "brk": 0}, "g4": {"routed": 75, "changed": 5, "fix": 3, "brk": 2}}, "head_vs_A_pair_ba": {"g1": {"n": 133, "head": 0.3747, "A": 0.4353}, "g2": {"n": 106, "head": 0.7511, "A": 0.7698}, "g3": {"n": 6, "head": 0.3333, "A": 0.5}, "g4": {"n": 70, "head": 0.7276, "A": 0.8457}}, "pair_ref_w": {"0.25": {"delta": 0.003, "ci95": [-0.0004, 0.0063], "fix": 16, "brk": 8}, "1.0": {"delta": 0.0011, "ci95": [-0.0015, 0.0041], "fix": 11, "brk": 8}}, "comb_grp": {"g1": {"routed": 171, "changed": 0, "fix": 0, "brk": 0}, "g2": {"routed": 117, "changed": 15, "fix": 7, "brk": 5}, "g3": {"routed": 16, "changed": 0, "fix": 0, "brk": 0}, "g4": {"routed": 75, "changed": 5, "fix": 3, "brk": 2}}, "cond": {"c1_R74": false, "c2_card": false, "c3_shuf": true, "c4_nonV1": true}, "T": 0.0195}
+[  506.2s] E1 짝 단독 vs A: Δ +0.0011 [-0.0015, +0.0037] (2 SD 0.0031, f 0.0063), 고침 10 / 망침 7 Δ_shuf -0.0052, H17 꼴 묶음
+[  506.2s] E1 합친 vs A: Δ +0.0126 [+0.0056, +0.0200] (2 SD 0.0080, f 0.0437), 고침 76 / 망침 42
+[  506.2s] E1 합친 − H19: Δ +0.0011 [-0.0015, +0.0037] (2 SD 0.0031, f 0.0063), 고침 10 / 망침 7 Δ_shuf -0.0052
+[  506.2s] E1 합친 − H19 (V1 밖 2043행): Δ +0.0014 [-0.0015, +0.0046] (2 SD 0.0040, f 0.0083), 고침 10 / 망침 7
+[  506.2s] E1 (참고) H19 → 짝 순서 − H19: Δ +0.0011 [-0.0015, +0.0037] (2 SD 0.0031, f 0.0063), 고침 10 / 망침 7
+[  506.2s] 판정 입력 H43 E1(주) 합친(짝 → H19, R74): 묶음 — 합친 Δ +0.0126 [+0.0056, +0.0200] vs T 0.0195 (= max(H19 +0.0115, 짝 +0.0011) + 2 SD 0.0080); 합친 − H19 +0.0011 [-0.0015, +0.0037] (2 SD 0.0031), 고침 10 / 망침 7, Δ_shuf -0.0052, V1 밖 +0.0014; 조건 {'c1_R74': False, 'c2_card': False, 'c3_shuf': True, 'c4_nonV1': True}
+[  506.3s] == E0: 행 39500, 출처 1, 클래스 {'glm-5.3-flash': 9201, 'gpt-5.5': 7883, 'kimi-k3': 6930, 'qwen3.8-max': 6157, 'claude-fable-5': 5377, 'glm-5.3': 3952}
+[  583.7s]   head g1 ['claude-fable-5', 'glm-5.3', 'glm-5.3-flash'] rows 18530 counts [5377, 3952, 9201] (77s)
+[  701.5s]   head g2 ['gpt-5.5', 'kimi-k3'] rows 14813 counts [7883, 6930] (118s)
+[ 1120.8s]   head g3 ['kimi-k3', 'glm-5.3-flash'] rows 16131 counts [6930, 9201] (419s)
+[ 1178.0s]   head g4 ['gpt-5.5', 'qwen3.8-max'] rows 14040 counts [7883, 6157] (57s)
+[ 1178.1s] 자기 대조 W=0 Δ 0 OK
+[ 1267.2s] E0 {"pair_grp": {"g1": {"routed": 171, "changed": 7, "fix": 1, "brk": 1}, "g2": {"routed": 117, "changed": 13, "fix": 8, "brk": 4}, "g3": {"routed": 16, "changed": 0, "fix": 0, "brk": 0}, "g4": {"routed": 75, "changed": 3, "fix": 1, "brk": 2}}, "head_vs_A_pair_ba": {"g1": {"n": 133, "head": 0.3892, "A": 0.4353}, "g2": {"n": 106, "head": 0.7392, "A": 0.7698}, "g3": {"n": 6, "head": 0.3333, "A": 0.5}, "g4": {"n": 70, "head": 0.741, "A": 0.8457}}, "pair_ref_w": {"0.25": {"delta": 0.0015, "ci95": [-0.0011, 0.0041], "fix": 10, "brk": 6}, "1.0": {"delta": -0.0, "ci95": [-0.003, 0.003], "fix": 10, "brk": 10}}, "comb_grp": {"g1": {"routed": 171, "changed": 7, "fix": 1, "brk": 1}, "g2": {"routed": 117, "changed": 13, "fix": 8, "brk": 4}, "g3": {"routed": 16, "changed": 0, "fix": 0, "brk": 0}, "g4": {"routed": 75, "changed": 3, "fix": 1, "brk": 2}}, "cond": {"c1_R74": false, "c2_card": false, "c3_shuf": false, "c4_nonV1": true}, "T": 0.0195}
+[ 1267.2s] E0 짝 단독 vs A: Δ +0.0011 [-0.0015, +0.0041] (2 SD 0.0031, f 0.0063), 고침 10 / 망침 7 Δ_shuf +0.0004, H17 꼴 묶음
+[ 1267.2s] E0 합친 vs A: Δ +0.0126 [+0.0059, +0.0200] (2 SD 0.0080, f 0.0437), 고침 76 / 망침 42
+[ 1267.2s] E0 합친 − H19: Δ +0.0011 [-0.0015, +0.0041] (2 SD 0.0031, f 0.0063), 고침 10 / 망침 7 Δ_shuf +0.0004
+[ 1267.2s] E0 합친 − H19 (V1 밖 2043행): Δ +0.0014 [-0.0018, +0.0047] (2 SD 0.0038, f 0.0073), 고침 9 / 망침 6
+[ 1267.2s] E0 (참고) H19 → 짝 순서 − H19: Δ +0.0011 [-0.0015, +0.0041] (2 SD 0.0031, f 0.0063), 고침 10 / 망침 7
+[ 1267.2s] 판정 입력 H43 E0(참고) 합친(짝 → H19, R74): 묶음 — 합친 Δ +0.0126 [+0.0059, +0.0200] vs T 0.0195 (= max(H19 +0.0115, 짝 +0.0011) + 2 SD 0.0080); 합친 − H19 +0.0011 [-0.0015, +0.0041] (2 SD 0.0031), 고침 10 / 망침 7, Δ_shuf +0.0004, V1 밖 +0.0014; 조건 {'c1_R74': False, 'c2_card': False, 'c3_shuf': False, 'c4_nonV1': True}
+[ 1267.8s] E1 − E0 (합친, 자료 몫): Δ +0.0000 [-0.0019, +0.0022] (2 SD 0.0021, f 0.0030), 고침 4 / 망침 4
+[ 1268.3s] E1 − E0 (짝 단독, 자료 몫): Δ +0.0000 [-0.0019, +0.0022] (2 SD 0.0021, f 0.0030), 고침 4 / 망침 4
+[ 1268.3s] == H43 DONE
+	Command being timed: "bash -c set -e; OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 10 .venv/bin/python -I analysis_v21/H43_offpair/measure_h43.py"
+	User time (seconds): 607.88
+	System time (seconds): 23.14
+	Percent of CPU this job got: 49%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 21:12.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1469008
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 2891580
+	Voluntary context switches: 408
+	Involuntary context switches: 340732
+	Swaps: 0
+	File system inputs: 6136
+	File system outputs: 920
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

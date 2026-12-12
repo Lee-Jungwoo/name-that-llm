@@ -1,0 +1,15 @@
+{
+  "requester_name": "T1 v21-H43",
+  "requester_dispatch": "ctx_a75dbc1306d6",
+  "kind": "cpu",
+  "title": "v21-H43 R2b-02 무리 밖 혼동 짝 n-gram head(adisak + strict, 짝 넷) → 짝 단독 · H19 합친(R74) 대리, 2스레드 nice 10, 약 25분 / T1 v21-H43 (ctx_a75dbc1306d6)",
+  "job_id": "v21_h43_offpair",
+  "cmd": "set -e; OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 10 .venv/bin/python -I analysis_v21/H43_offpair/measure_h43.py",
+  "log": "analysis_v21/H43_offpair/logs/h43.log",
+  "est_mem_gb": 5,
+  "est_cores": 2,
+  "outputs": ["out/v21/H43/h43.json"],
+  "done_marker": "== H43 DONE",
+  "fail_marker": "== H43 FAIL",
+  "timeout_h": 1.0
+}

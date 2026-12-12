@@ -7710,6 +7710,12 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - q14_seth +0.0167 [+0.0059, +0.0270]이나 Gemini 3.7+3.8 재현율 −0.0133 → R1-04 FAIL. Ministral 540행 +0.0019 [−0.0093, +0.0130] → FAIL.
 - 다음: q38r 카드는 베이스(bf16/NF4 Qwen3.8-27B, 그쪽 사본 미공개) · R43 여유 0.275h가 관문 → 25 % 행 판 + H11 TRPRE로 Kaggle P0(약 0.5h GPU, S1 승인). R1-01 ATLAS는 GPU P0 설계만.
 
+## 실험 21-H43. 무리 밖 혼동 짝 n-gram head(R2b-02)를 H19 셀 앞에 — 묶음 +0.0011, fable-5 ↔ GLM 짝은 5 fold 모두 건너뜀 (서버 CPU 약 25분, GPU 0, 제출 0)
+- design `fce2a1d`(결과 전). 자세한 것: [result.md](analysis_v21/H43_offpair/result.md).
+- 짝 넷(fable-5 · glm-5.3 · flash / gpt-5.5 · kimi / kimi · flash / gpt-5.5 · qwen): A top-2가 회사가 다른 짝에 걸린 행(171 · 117 · 16 · 75)만 TF-IDF + SGD head(adisak + strict 49,852행)로 다시 고릅니다(W 0.5, MAXCH 0.25).
+- 합친(짝 → H19) **+0.0126 [+0.0056, +0.0200]** < T 0.0195, 합친 − H19 **+0.0011 [−0.0015, +0.0037]**(10 / 7, 2 SD 0.0031) → 묶음. 뒤섞음 −0.0052, V1 밖 +0.0014.
+- head 짝 안 BA < A 짝 안 BA(무리 넷 모두; g1 0.375 vs 0.435, g2 0.751 vs 0.770) → g1은 바뀜 27 ~ 48 %로 가드에 막힘. adisak만 판과 차이 +0.0000(4 / 4). H13(g2 head 0.800 vs A 0.847, 바뀐 행 0)과 같은 벽입니다.
+
 ## 실험 21-H33. R2 agy CPU 카드 둘 — R2-02 탈어휘 MKN 4-gram 문체 LM 묶음, R2-01 gauss v2 미결 (서버 CPU 약 9분, GPU 0, 제출 0)
 - design `62f5dce` · 덧붙임 `2c677e4`(결과 전). 자세한 것: [result.md](analysis_v21/H33_r2cpu/result.md).
 - R2-02: adisak + Open Pool 판 22 정리판 189,679글로 클래스별 내용어를 지운 MKN 4-gram LM을 만들었습니다(16클래스, 어휘 726).
