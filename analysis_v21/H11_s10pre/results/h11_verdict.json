@@ -1,0 +1,87 @@
+{
+ "runs": {
+  "live": {
+   "exit": 0,
+   "wall_s": 891.0,
+   "used_pre": 0,
+   "mismatch": [],
+   "failed": [
+    "none"
+   ]
+  },
+  "pre": {
+   "exit": 0,
+   "wall_s": 256.8,
+   "used_pre": 2,
+   "mismatch": [],
+   "failed": [
+    "none"
+   ]
+  }
+ },
+ "check": {
+  "q14v5": {
+   "name": "q14v5",
+   "train_featurize_s": 456.8330178260803,
+   "fit_s": 10.570620059967041,
+   "key_equal": true,
+   "pre_env": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "gpu": "Tesla T4"
+   },
+   "ztr_max_abs_diff": 0.0,
+   "ztr_rel_l2": 0.0,
+   "prm_max_abs_diff": {
+    "mx": 0.0,
+    "sx": 0.0,
+    "W": 0.0,
+    "m": 0.0,
+    "lam": 0.0
+   },
+   "argmax_agree_liveZ_prePrm": 1.0,
+   "argmax_agree_preZ_prePrm": 1.0,
+   "score_max_abs_diff": 0.0,
+   "test_gauss_argmax_equal": true,
+   "pass_a": true,
+   "pass_b": true
+  },
+  "q8v5": {
+   "name": "q8v5",
+   "train_featurize_s": 124.10166954994202,
+   "fit_s": 10.39501404762268,
+   "key_equal": true,
+   "pre_env": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "gpu": "Tesla T4"
+   },
+   "ztr_max_abs_diff": 0.0,
+   "ztr_rel_l2": 0.0,
+   "prm_max_abs_diff": {
+    "mx": 0.0,
+    "sx": 0.0,
+    "W": 0.0,
+    "m": 0.0,
+    "lam": 0.0
+   },
+   "argmax_agree_liveZ_prePrm": 1.0,
+   "argmax_agree_preZ_prePrm": 1.0,
+   "score_max_abs_diff": 0.0,
+   "test_gauss_argmax_equal": true,
+   "pass_a": true,
+   "pass_b": true
+  }
+ },
+ "lp_max_abs_diff": 0.0,
+ "lp_argmax_equal": 1.0,
+ "submission_equal": true,
+ "pass_a": true,
+ "pass_b": true,
+ "pass_c": true,
+ "PASS": true,
+ "saved_s": {
+  "q14v5": 467.4,
+  "q8v5": 134.5
+ }
+}

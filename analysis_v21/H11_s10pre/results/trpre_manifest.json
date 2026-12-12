@@ -1,0 +1,85 @@
+{
+ "format": "ntl-v21-h11-trpre-v1",
+ "readers": {
+  "q14v5": {
+   "key": "7a48c8d81d81be916d0834d5407c1f6b7440469d21d9e82270b3d7d69d8d2063",
+   "prm": "prm_q14v5.npz",
+   "prm_sha256": "2dc295ca5a981edffbbfb554eca794c72de01c06f785e50b6c7a62c420006762",
+   "ztr": "ztr_q14v5.npy",
+   "ztr_shape": [
+    2699,
+    40960
+   ],
+   "T1": 1.0,
+   "Tg": 1.0,
+   "info": {
+    "d": 128,
+    "a_e": 0.0396,
+    "a_p": 0.1181,
+    "lam_pct": [
+     0.044,
+     0.299,
+     3.093,
+     13.117
+    ]
+   },
+   "cfg": {
+    "red": "wpca",
+    "d": 128,
+    "se_shrink": "lw",
+    "sp_shrink": "lw",
+    "lam_floor": 0.0001,
+    "n_exact": 5,
+    "inj": true,
+    "iters": 5,
+    "repel": true,
+    "sp_scale": 1.0
+   },
+   "train_featurize_s": 438.6,
+   "fit_s": 9.5,
+   "torch": "2.11.0+cu130",
+   "transformers": "5.20.2",
+   "gpu": "Tesla T4"
+  },
+  "q8v5": {
+   "key": "c37ec26971333f7c52b9991ed3a1326a1598a49b125941ecb6a08f993d8aa899",
+   "prm": "prm_q8v5.npz",
+   "prm_sha256": "f6d6efd90f755844344a990989555b8af3c4d9f28bbb63f1111d7c93987fb482",
+   "ztr": "ztr_q8v5.npy",
+   "ztr_shape": [
+    2699,
+    32768
+   ],
+   "T1": 1.0,
+   "Tg": 1.0,
+   "info": {
+    "d": 128,
+    "a_e": 0.032,
+    "a_p": 0.1148,
+    "lam_pct": [
+     0.023,
+     0.244,
+     2.387,
+     10.982
+    ]
+   },
+   "cfg": {
+    "red": "wpca",
+    "d": 128,
+    "se_shrink": "lw",
+    "sp_shrink": "lw",
+    "lam_floor": 0.0001,
+    "n_exact": 5,
+    "inj": true,
+    "iters": 5,
+    "repel": true,
+    "sp_scale": 1.0
+   },
+   "train_featurize_s": 127.1,
+   "fit_s": 9.9,
+   "torch": "2.11.0+cu130",
+   "transformers": "5.20.2",
+   "gpu": "Tesla T4"
+  }
+ }
+}

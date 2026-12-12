@@ -48,3 +48,37 @@
 삭제함: 없음. 체크포인트 · 캐시를 만들지 않았고, test 임시 폴더는 test가 스스로 지웠습니다.
 
 판정 입력: 카드 3 빌드 · CPU 점검 PASS(test 21/21, make 21/21), GPU 판정은 K2 문턱(max|ΔZtr| ≤ 1e-3, gauss argmax ≥ 0.999, pre · live LP argmax 같음)으로 push 대기. 장부 카드 3 ΔBA 대리 nominal +0.0013 ~ +0.0023(prefetch 노드 +0.0002 ~ +0.0004), s 1.04 ~ 1.10에서 +0.003 ~ +0.011. 카드 2는 단독이면 여유 0.17 ~ 0.22h < 0.25h → 내지 않음, 카드 3과 함께면 OK지만 X 4.13 ~ 5.59h가 g · n 실측 없이는 정해지지 않음.
+
+## 4. 추가: K1 · K2 GPU 실행 (12-13 00:47 ~ 01:36, S1 23:0x 승인 · GPU 합 ≤ 0.8h)
+- **슬러그 변경(R45, 두 번).**
+  - 23:0x에 낸 K1 `ntl-v21-h11-trpre`가 Kaggle에서 12분 QUEUED였고 그동안 우리 다른 커널은 RUNNING이 아니었습니다. 그래서 같은 바이트로 `trpre2`를 냈습니다(`fa0596c`).
+  - `trpre2`의 첫 push는 GPU 세션 2개가 꽉 차서 거절됐습니다. 그 뒤 S1이 `trpre2`를 지우고 probe를 돌렸고, 다시 같은 바이트로 `trpre3`를 냈습니다(`7eec168`). 00:5x부터는 지우기와 새 슬러그를 S1만 다룹니다.
+  - 노트북 sha는 내내 `36874c7a…`로 같았습니다. K2 `kernel_sources`와 `make_ds.py`도 슬러그를 따라 고쳤습니다. expq `timeout_h`는 Kaggle 대기를 셈하므로 1.0h로 올렸습니다.
+- **K1 `ntl-v21-h11-trpre3`(expq v21_h11_k1-5, 16분 30초) COMPLETE**(`results/k1_summary.json`, `logs/k1_kernel.log`).
+  - train 패스: q14v5 438.6 s + fit 9.5 s, q8v5 127.1 s + fit 9.9 s.
+  - Ztr 꼴: (2699, 40960) / (2699, 32768).
+  - 판: torch 2.11.0+cu130, transformers 5.20.2, Tesla T4.
+- **K2 `ntl-v21-h11-trchk`(v21_h11_k2, 20분 20초) == H11 K2 DONE PASS ==**(`results/h11_verdict.json`, `logs/k2_kernel.log`). 문턱(design 1.3, 결과 전) 대비 결과:
+
+| 문턱 | q14v5 | q8v5 |
+|---|---|---|
+| (a) max\|Ztr_pre − Ztr_live\| ≤ 1e-3 | **0.0** | **0.0** |
+| prm 차(mx · sx · W · m · lam) | 모두 0.0 | 모두 0.0 |
+| (b) gauss argmax 일치 ≥ 0.999 (live Z / pre Z, 둘 다 pre prm) | **1.0 / 1.0** | **1.0 / 1.0** |
+| scores 최대 차 | 0.0 | 0.0 |
+
+  - (c) 가짜 test 72행: pre와 live의 LP 최대 차 0.0, argmax 일치 1.0, submission 바이트 같음. pre 런은 두 판독기 모두 미리 센 값을 썼고(`precomputed train pass + prm used`), MISMATCH · MISSING은 0입니다.
+  - **판정: PASS.** 같은 노드에서 비트까지 같았습니다.
+  - **아낀 시간(K2 노드 실측): q14v5 467.4 s + q8v5 134.5 s = 602 s = 0.167h.** 장부의 tr 0.148h(속도 b) 가정과 가깝습니다. 같은 72행에서 live 런은 891 s, pre 런은 257 s였습니다.
+- **데이터셋 `blkbeansoymilk/ntl-v21-h11-trpre-ds`(비공개, CC0-1.0) ready.**
+  - 파일: manifest + prm_q14v5.npz(42.9 MB) + prm_q8v5.npz(34.4 MB). Ztr는 없습니다.
+  - prm sha가 manifest와 같습니다(`logs/make_ds.log`).
+  - Av734tp · Av734pftp의 `dataset_sources`와 셀 27 TRPRE glob(`trpre_manifest.json`)이 이 데이터셋을 가리킵니다.
+- GPU 합: K1 0.275h + K2 0.339h = 0.61h(승인 ≤ 0.8h).
+- **남은 것(S1):** H8 P0 판정에 따라 `kernel_Av734pftp`(H8 PASS) 또는 `kernel_Av734tp`(H8 FAIL)를 FAST_COMMIT 하고, 제출을 정합니다.
+  - 주의: 채점 노드의 docker 판(torch · transformers)이나 GPU 이름이 K1과 다르면 `GAUSS PRE MISMATCH`를 찍고 live 길로 갑니다. 이 경우 점수는 원판과 같고 시간만 아끼지 못합니다.
+  - 채점 로그에서 `precomputed train pass + prm used` 2줄을 확인하세요.
+- 장부 고침: 카드 3의 tr 실측은 0.167h입니다(속도 b 가정 0.148h보다 조금 큼). 따라서 카드 3 ΔBA 대리는 위 표의 tr 0.148 줄과 0.297 줄 사이, 0.148 줄 쪽에 가깝습니다. 카드 2는 장부대로 단독으로 내지 않습니다.
+- 삭제함: 서버의 `out/v21/H11/kernel_out_k1/trpre/ztr_*.npy`(0.80 GB, Kaggle K1 출력에 남아 있음). 옛 Kaggle 커널 `ntl-v21-h11-trpre`(QUEUED, R45, 00:22, 내가 지움)와 `ntl-v21-h11-trpre2`(S1이 지움).
+
+판정 입력(추가): K2 PASS: max|ΔZtr| 0.0 · 0.0(≤ 1e-3), gauss argmax 1.0 · 1.0(≥ 0.999), pre · live LP · submission 바이트 같음. 아낀 시간 0.167h/런(K2 노드). 데이터셋 ntl-v21-h11-trpre-ds ready, Av734tp/pftp 커밋은 S1.

@@ -7598,6 +7598,7 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 고친 infer.py(`--gauss_pre/dump/check`, 키가 다르면 live 길) · K1 `ntl-v21-h11-trpre` · K2 `ntl-v21-h11-trchk` · Av734tp / Av734pftp 빌드. test 21/21, make 21/21 PASS. K2 문턱: max|ΔZtr| ≤ 1e-3, gauss argmax ≥ 0.999.
 - 장부: W20 여유 0.275h(S10의 4.1 %). 카드 3 ΔBA 대리 nominal +0.0013 ~ +0.0023, s 1.04 ~ 1.10에서 +0.003 ~ +0.011. 카드 2는 단독 여유 0.17 ~ 0.22h < 0.25h → 내지 않음. 카드 3과 함께면 OK지만, X 4.13 ~ 5.59h를 정하려면 단계 시간 실측이 필요.
 - 삭제함: 없음.
+- **추가(12-13 01:3x): K1 `trpre3` COMPLETE(16.5분) → K2 PASS(20.3분)**: max|ΔZtr| 0.0, gauss argmax 1.0, pre · live 출력 바이트 같음, 아낀 시간 0.167h/런. 비공개 데이터셋 `ntl-v21-h11-trpre-ds` ready. Av734tp/pftp 커밋은 S1(H8 P0 판정 뒤). R45로 슬러그 trpre → trpre2 → trpre3(바이트 같음). GPU 0.61h. 삭제함: 서버 Ztr 0.80 GB.
 
 ## 실험 21-H6. 아이디어 T1(R72) — 우리 판독기 · class LM 넓히기: 카드 4장, 첫 카드 = GPT class LM에 adisak 완전 패널 이어 학습 (CPU 약 24분, GPU 0, 제출 0)
 - design `a2e5b29`(결과 전), 결과 `56edc4e`. 자세한 것: [result.md](analysis_v21/H6_clmdata/result.md).
