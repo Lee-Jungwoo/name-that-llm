@@ -1,0 +1,167 @@
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 21.65it/s]
+tiny shards ['model.safetensors']
+PASS tiny state has the 815 real key names
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  30%|███       | 257/851 [00:00<00:00, 2568.86it/s]Loading weights:  60%|██████    | 514/851 [00:00<00:00, 2523.64it/s]Loading weights:  90%|█████████ | 767/851 [00:00<00:00, 2516.68it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 2544.17it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[q38r 07:50:22 |   0.2 min] rows: 6/6 | 0.239 s/row
+[q38r 07:50:26 |   0.2 min] rows: 6/6 | 0.167 s/row
+part 0 (0, 21) tensors 281 GB 0.07
+part 1 (21, 42) tensors 280 GB 0.0
+part 2 (42, 64) tensors 291 GB 0.0
+PASS 3 parts: part 1 layer 0 = source layer 21, no embed · score in part 1
+Loading weights:   0%|          | 0/281 [00:00<?, ?it/s]Loading weights: 100%|██████████| 281/281 [00:00<00:00, 3257.92it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /tmp/tmp43mzi844/parts3/part0
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 15), got 248044. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 15), got 248044. This may result in unexpected behavior.
+part 0 0-21 loaded 0s, gpu GiB 0
+part 0 on: 6 rows 0.4s
+part 0 off: 6 rows 0.2s
+Loading weights:   0%|          | 0/280 [00:00<?, ?it/s]Loading weights: 100%|██████████| 280/280 [00:00<00:00, 3174.00it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /tmp/tmp43mzi844/parts3/part1
+Key                                      | Status  | 
+-----------------------------------------+---------+-
+model.language_model.embed_tokens.weight | MISSING | 
+score.weight                             | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+part 1 21-42 loaded 0s, gpu GiB 0
+part 1 on: 6 rows 0.4s
+part 1 off: 6 rows 0.2s
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 3182.60it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /tmp/tmp43mzi844/parts3/part2
+Key                                      | Status  | 
+-----------------------------------------+---------+-
+model.language_model.embed_tokens.weight | MISSING | 
+score.weight                             | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+part 2 42-64 loaded 0s, gpu GiB 0
+part 2 on: 6 rows 0.4s
+part 2 off: 6 rows 0.3s
+PASS 3 parts == whole model, LoRA on (max |dlp| < 1e-4)  [0.00e+00]
+PASS 3 parts argmax equal
+PASS 3 parts pooled layer 63 (C input) equal, LoRA on  [1.43e-06]
+PASS 3 parts pooled layer 63 equal, LoRA off  [6.26e-07]
+PASS 3 parts LoRA matters (on != off)
+part 0 (0, 32) tensors 426 GB 0.07
+part 1 (32, 64) tensors 425 GB 0.0
+PASS 2 parts: part 1 layer 0 = source layer 32, no embed · score in part 1
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  69%|██████▉   | 294/426 [00:00<00:00, 2937.80it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 3146.75it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /tmp/tmp43mzi844/parts2/part0
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+part 0 0-32 loaded 0s, gpu GiB 0
+part 0 on: 6 rows 0.6s
+part 0 off: 6 rows 0.5s
+Loading weights:   0%|          | 0/425 [00:00<?, ?it/s]Loading weights:  60%|██████    | 256/425 [00:00<00:00, 2558.55it/s]Loading weights: 100%|██████████| 425/425 [00:00<00:00, 2654.71it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /tmp/tmp43mzi844/parts2/part1
+Key                                      | Status  | 
+-----------------------------------------+---------+-
+model.language_model.embed_tokens.weight | MISSING | 
+score.weight                             | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+part 1 32-64 loaded 0s, gpu GiB 0
+part 1 on: 6 rows 0.6s
+part 1 off: 6 rows 0.4s
+PASS 2 parts == whole model, LoRA on (max |dlp| < 1e-4)  [0.00e+00]
+PASS 2 parts argmax equal
+PASS 2 parts pooled layer 63 (C input) equal, LoRA on  [1.43e-06]
+PASS 2 parts pooled layer 63 equal, LoRA off  [6.26e-07]
+PASS 2 parts LoRA matters (on != off)
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 276/426 [00:00<00:00, 2747.02it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 2824.41it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /tmp/tmp43mzi844/parts2/part0
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+part 0 0-32 loaded 0s, gpu GiB 0
+part 0 on1: 6 rows 1.2s
+Loading weights:   0%|          | 0/425 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 283/425 [00:00<00:00, 2817.17it/s]Loading weights: 100%|██████████| 425/425 [00:00<00:00, 2886.81it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /tmp/tmp43mzi844/parts2/part1
+Key                                      | Status  | 
+-----------------------------------------+---------+-
+model.language_model.embed_tokens.weight | MISSING | 
+score.weight                             | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+part 1 32-64 loaded 0s, gpu GiB 0
+part 1 on1: 6 rows 1.6s
+PASS batch 1 == batch 4 (padding does not leak)  [1.29e-05]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  59%|█████▊    | 250/426 [00:00<00:00, 2437.31it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 2811.46it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /tmp/tmp43mzi844/parts2/part0
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[    0.3s] part 0 0-32 loaded 0s, gpu GiB 0
+[    1.5s] part 0 C|im_end_248046|off|train_head4: 4 rows 1.2s
+[    2.4s] part 0 C|im_end_248046|off|probe_first4: 4 rows 0.9s
+[    2.9s] part 0 C|endoftext_248044|off|train_head4: 4 rows 0.6s
+[    3.5s] part 0 C|endoftext_248044|off|probe_first4: 4 rows 0.6s
+[    4.4s] part 0 T|off: 8 rows 0.9s
+[    8.5s] part 0 P|im_end_248046: 32 rows 4.1s
+[    9.1s] part 0 C|im_end_248046|full|train_head4: 4 rows 0.5s
+[    9.7s] part 0 C|im_end_248046|full|probe_first4: 4 rows 0.6s
+[   13.0s] part 0 P|endoftext_248044: 32 rows 3.3s
+[   13.6s] part 0 C|endoftext_248044|full|train_head4: 4 rows 0.6s
+[   14.1s] part 0 C|endoftext_248044|full|probe_first4: 4 rows 0.5s
+[   15.1s] part 0 T|full: 8 rows 0.9s
+[   18.5s] part 0 R|im_end_248046: 32 rows 3.5s
+[   19.6s] part 0 C|im_end_248046|stage1|train_head4: 4 rows 1.0s
+[   20.5s] part 0 C|im_end_248046|stage1|probe_first4: 4 rows 1.0s
+[   24.0s] part 0 R|endoftext_248044: 32 rows 3.5s
+[   24.6s] part 0 C|endoftext_248044|stage1|train_head4: 4 rows 0.6s
+[   25.1s] part 0 C|endoftext_248044|stage1|probe_first4: 4 rows 0.4s
+Loading weights:   0%|          | 0/425 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 291/425 [00:00<00:00, 2878.14it/s]Loading weights: 100%|██████████| 425/425 [00:00<00:00, 3010.94it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /tmp/tmp43mzi844/parts2/part1
+Key                                      | Status  | 
+-----------------------------------------+---------+-
+model.language_model.embed_tokens.weight | MISSING | 
+score.weight                             | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[   25.6s] part 1 32-64 loaded 0s, gpu GiB 0
+[   26.0s] part 1 C|im_end_248046|off|train_head4: 4 rows 0.4s
+[   26.5s] part 1 C|im_end_248046|off|probe_first4: 4 rows 0.5s
+[   26.9s] part 1 C|endoftext_248044|off|train_head4: 4 rows 0.4s
+[   27.4s] part 1 C|endoftext_248044|off|probe_first4: 4 rows 0.4s
+[   28.4s] part 1 T|off: 8 rows 1.0s
+[   32.3s] part 1 P|im_end_248046: 32 rows 4.0s
+[   33.7s] part 1 C|im_end_248046|full|train_head4: 4 rows 1.3s
+[   34.2s] part 1 C|im_end_248046|full|probe_first4: 4 rows 0.5s
+[   37.5s] part 1 P|endoftext_248044: 32 rows 3.3s
+[   38.5s] part 1 C|endoftext_248044|full|train_head4: 4 rows 1.0s
+[   39.0s] part 1 C|endoftext_248044|full|probe_first4: 4 rows 0.5s
+[   40.7s] part 1 T|full: 8 rows 1.7s
+[   44.6s] part 1 R|im_end_248046: 32 rows 3.8s
+[   45.1s] part 1 C|im_end_248046|stage1|train_head4: 4 rows 0.6s
+[   45.6s] part 1 C|im_end_248046|stage1|probe_first4: 4 rows 0.5s
+[   49.2s] part 1 R|endoftext_248044: 32 rows 3.5s
+[   49.7s] part 1 C|endoftext_248044|stage1|train_head4: 4 rows 0.5s
+[   50.6s] part 1 C|endoftext_248044|stage1|probe_first4: 4 rows 0.9s
+{"R": {"cands": {"im_end_248046": {"eos_id": 248046, "agree": 0.0312, "med_maxabs": 21.9515, "max_maxabs": 30.7523, "acc": 0.0312}, "endoftext_248044": {"eos_id": 248044, "agree": 0.0312, "med_maxabs": 22.1132, "max_maxabs": 30.5043, "acc": 0.0312}}, "chosen": "im_end_248046", "eos_id": 248046, "pass_": false}, "P": {"acc": 0.0312, "mean_top": 0.8489, "pass_": false}}
+C unknown-inputs 0.2464 -0.0004
+== Q38R PC RCP FAIL ==
+PASS p0_pc smoke runs and writes R · C · P (verdicts meaningless on random weights)  [{'R': 'im_end_248046', 'C': 'unknown-inputs', 'P': 0.0312}]
+== TEST SPLIT PASS ==
