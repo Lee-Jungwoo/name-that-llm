@@ -1,0 +1,18 @@
+[    9.1s] selfcheck W=0 Δ 0 OK
+[   13.3s] adisak 109060 | strict 나머지 34399 {'alisheryusufov/name-that-llm-13k-api-responses-with-provenance': 13091, 'markbarney/ntl-matched-passages-five-models-1k': 12912, 'nischaydnk/ntl-topic-synthetic-18llms': 4064, 'rushkiller/name-that-llm-v2-r22': 1265, 'ghazarosbarseghyan91/ntl-host-gpt56-siblings': 1175, 'leotang09/name-that-llm-fleet-corpus': 734, 'shakshamkarkiii/ntl-own-matched-b1': 689, 'c0nn1e/ntl-qwen38-max-thinking-passages': 469}
+[   54.0s] 판 22 348023 → 깃발 · A · cos≥0.3 · 18클래스 · 빈 글 뒤 322409 → train/test/adisak/strict 키 · 중복 뺀 뒤 322409 (ystsuji 50103)
+[   55.7s] == D1: 행 143459, 출처 9, 클래스 {'gpt-5.6-luna': 11757, 'gpt-5.6-terra': 11697, 'gpt-5.6-sol': 10926, 'glm-5.3-flash': 10146, 'gpt-6-astra': 9256, 'gpt-5.5': 9045, 'kimi-k3': 8701, 'claude-fable-5': 8533, 'qwen3.8-max': 8506, 'claude-opus-5': 7805, 'claude-sonnet-5': 7805, 'claude-opus-4-8': 7681, 'claude-opus-4-6': 7107, 'gemini-3.6-flash': 6719, 'gemini-3.1-pro-preview': 6532, 'glm-5.3': 4921, 'gemini-3.7-flash': 4864, 'gemini-3.8-flash': 1458}
+[  461.1s]   head gpt rows 52681 counts [9045, 11757, 10926, 11697, 9256]
+[  788.9s]   head claude rows 38931 counts [8533, 7107, 7681, 7805, 7805]
+[  917.1s]   head gemini rows 19573 counts [6532, 6719, 4864, 1458]
+[  970.0s]   head glm rows 15067 counts [4921, 10146]
+[  973.6s] 판정 입력 D1 vs D0: 묶음 — Δ +0.0018 [-0.0052, +0.0092] (2 SD 0.0085), 고침 69 / 망침 64
+[  973.6s] 판정 입력 D1: 묶음 — Δ +0.0070 [-0.0022, +0.0167] (2 SD 0.0108, f 0.0789), 고침 116 / 망침 97; 뒤섞음 Δ -0.0082; W 0.25 +0.0107 · 1.0 -0.0026; 건너뜀 {'gpt': 0, 'claude': 0, 'gemini': 1, 'glm': 1}; Gemini 열림 False; 무리별 {'gpt': {'fix': 34, 'brk': 26}, 'claude': {'fix': 20, 'brk': 11}, 'gemini': {'fix': 40, 'brk': 51}, 'glm': {'fix': 22, 'brk': 9}}; head 단독 {'gpt': 0.5747, 'claude': 0.6354, 'gemini': 0.57, 'glm': 0.5367}
+[  974.3s] == D2: 행 215899, 출처 74, 클래스 {'glm-5.3': 12000, 'gpt-5.6-luna': 12000, 'gpt-5.6-terra': 12000, 'claude-opus-5': 12000, 'gemini-3.6-flash': 12000, 'claude-opus-4-6': 12000, 'qwen3.8-max': 12000, 'gpt-5.6-sol': 12000, 'kimi-k3': 12000, 'gpt-5.5': 12000, 'claude-sonnet-5': 12000, 'gpt-6-astra': 12000, 'claude-fable-5': 12000, 'claude-opus-4-8': 12000, 'glm-5.3-flash': 12000, 'gemini-3.1-pro-preview': 12000, 'gemini-3.8-flash': 12000, 'gemini-3.7-flash': 11899}
+[ 1417.3s]   head gpt rows 60000 counts [12000, 12000, 12000, 12000, 12000]
+[ 1798.5s]   head claude rows 60000 counts [12000, 12000, 12000, 12000, 12000]
+[ 2002.2s]   head gemini rows 47899 counts [12000, 12000, 11899, 12000]
+[ 2065.0s]   head glm rows 24000 counts [12000, 12000]
+[ 2067.7s] 판정 입력 D2 vs D0: 묶음 — Δ +0.0067 [-0.0022, +0.0152] (2 SD 0.0095), 고침 91 / 망침 73
+[ 2067.7s] 판정 입력 D2: PASS — Δ +0.0119 [+0.0022, +0.0215] (2 SD 0.0099, f 0.0660), 고침 105 / 망침 73; 뒤섞음 Δ -0.0081; W 0.25 +0.0067 · 1.0 +0.0030; 건너뜀 {'gpt': 0, 'claude': 0, 'gemini': 0, 'glm': 0}; Gemini 열림 False; 무리별 {'gpt': {'fix': 35, 'brk': 22}, 'claude': {'fix': 18, 'brk': 6}, 'gemini': {'fix': 34, 'brk': 35}, 'glm': {'fix': 18, 'brk': 10}}; head 단독 {'gpt': 0.58, 'claude': 0.662, 'gemini': 0.585, 'glm': 0.5267}
+[ 2067.7s] done

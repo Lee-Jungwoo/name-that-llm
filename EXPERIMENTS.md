@@ -7722,3 +7722,11 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - areebbb 0.735 · IceFire · sanpier v5 등 9판은 무게만 바꾼 판입니다(R69). 새 부품은 kirilltym(INT4 GLM → H36, 2^18 DP, 512 캡)과 siddhantrajhans(Kimi → H35)에 있습니다.
 - K5 V1 캡 160 → 384, 같은 토큰 예산(덮개 0.349): **+0.0067 [+0.0030, +0.0104]**(26 / 8, 2 SD 0.0043), 섞은 대조 −0.0052 → PASS. 다음은 P0a(115열 · prefix 일치)입니다.
 - K2 정확 DP − E2: +0.0004 [−0.0027, +0.0034] → 묶음, 닫음 제안. K4 단어 꼴 · leeyang1 crowding은 R75 0행입니다. K1 INT4 대리는 상한에 끊겼고 H36과 중복이라 다시 돌리지 않았습니다.
+
+## 실험 21-H26. 무리 안 n-gram head 자료 늘리기 — 자료 이득(vs adisak) 모두 묶음, 판 22 정리판 넣은 D2 절대 PASS (서버 CPU 약 1.9 코어시간, GPU 0, 제출 0)
+- design `274166c` · 덧붙임 `0408e02` · `696b759`(결과 전). 자세한 것: [result.md](analysis_v21/H26_adkdata/result.md).
+- 같은 head(H17 M3 TF-IDF + SGD) · 같은 결정(W 0.5)에 자료만 바꿈. D0 adisak 재현 +0.0052(M3와 같음).
+- D2 adisak + strict 34k + Open Pool 판 22 정리판(ystsuji 뺌): **+0.0119 [+0.0022, +0.0215]**(105 / 73, 2 SD 0.0099) PASS. vs D0 +0.0067(2 SD 0.0095) 묶음. D3(ystsuji 넣음) +0.0115 — ystsuji 필요 없음.
+- D1 strict만 +0.0018 vs D0, D4 출처 AUC 거르기 vs D3 −0.0033(모든 출처 AUC ≥ 0.92), D5 kaanef 공식 API Claude: Claude head 단독 BA +0.040, vs D0 +0.0022(2 SD 0.0030) 묶음.
+- Gemini: 12k행/클래스로 건너뜀은 없어지나 고침 34 / 망침 35 → K5 닫음 그대로(양이 아닌 라벨 순도 문제, 추정).
+- 다음: C1 = H19 rcc 셀 head 자료 adisak → D2, P0 `measure_h26.py K1 D2`(CPU 30분).
