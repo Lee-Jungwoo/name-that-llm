@@ -6,6 +6,9 @@
   check_expq의 consumer_fenced 알림 실패는 WARN 아님, 다른 실패는 WARN(12-10 v20-OPS5).
   check_pub(R64, 12-12 v20-OPS6): 6h +30 증가 WARN, 새 고득점 커널 WARN 한 번(두 번째는 말 없음),
   kaggle 실패 WARN(가짜 CSV·가짜 kernels list 문자열, kaggle을 부르지 않음).
+  check_pub R64′(12-12 v20-OPS7): 감시 저자 새 실행 WARN(판 번호·주장), 첫 markdown 셀 주장 WARN,
+  이미 본 판·실행은 다시 안 받음, 옛 꼴 ops_pub_seen.json 읽기, 한 번에 8개 받고 나머지 미룸, 실패 2번까지 다시
+  (가짜 pull 함수; kaggle을 부르지 않음).
 
   .venv/bin/python tools/workflow/ops_check_selftest.py
 """
@@ -232,8 +235,9 @@ def pub_cases():
 
         def run(lb, kern, t=now):
             ops_check.OUT.clear()
-            ops_check.check_pub(argparse.Namespace(), fetch_lb=lambda: lb, fetch_kernels=lambda: kern, now=t)
-            return [(lv, x) for lv, c, x in ops_check.OUT if c == "pub"]
+            ops_check.check_pub(argparse.Namespace(), fetch_lb=lambda: lb, fetch_kernels=lambda: kern, now=t,
+                                fetch_pull=lambda ref: ({"ver": 1, "source": nb_json("no claim")}, ""))
+            return [(lv, x) for lv, c, x in ops_check.OUT if c == "pub" and lv != "INFO"]
         try:
             # (i) 179 → 287 (+108) → 증가 WARN 한 번, (ii) 0.734 커널 둘 WARN (0.730 < 0.731·0.724 없음 아님)
             got = run((pub_lb_csv(287), ""), (KERNELS, ""))
@@ -277,11 +281,136 @@ def pub_cases():
         ops_check.OUT.clear()
         try:
             ops_check.check_pub(argparse.Namespace(), fetch_lb=lambda: (pub_lb_csv(100), ""),
-                                fetch_kernels=lambda: ("ref,title,author,lastRunTime,totalVotes\n", ""), now=now)
+                                fetch_kernels=lambda: ("ref,title,author,lastRunTime,totalVotes\n", ""), now=now,
+                                fetch_pull=lambda ref: (None, "부르면 안 됨"))
         finally:
             ops_check.ORCH = old
         got = [(lv, x) for lv, c, x in ops_check.OUT if c == "pub"]
         out.append(("처음 실행 → OK 한 줄, WARN 없음", len(got) == 1 and got[0][0] == "OK", f"{got}"))
+    return out
+
+
+def nb_json(*mds):
+    """가짜 노트북 본문: 코드 셀 하나 뒤 markdown 셀들."""
+    import json
+    cells = [{"cell_type": "code", "source": ["print('0.799')\n"]}]
+    cells += [{"cell_type": "markdown", "source": [m]} for m in mds]
+    return json.dumps({"cells": cells, "nbformat": 4})
+
+
+L1, L2 = "2026-12-11 21:22:54.157000", "2026-12-12 09:00:00.000000"
+WATCH_OLD = {"counts": [], "kernels_seen": ["areebbb/0-734-every-model-leaves-a-fingerprint"],
+             "jump_warned": None, "base": 0.729, "thr": 0.731, "checked": "2026-12-12 16:22:31"}  # v20-OPS6 꼴
+
+
+def watch_list(ice_lrt=L1, r_lrt=L1):
+    return ("ref,title,author,lastRunTime,totalVotes\n"
+            f"romanrozen/icefire-v4-ember-glm-0-55-class-lm-0-6,IceFire v4 Ember | GLM 0.55 + Class-LM 0.6,Roman Rozen,{ice_lrt},21\n"
+            f"areebbb/0-734-every-model-leaves-a-fingerprint,0.734 | Every Model Leaves a Fingerprint,Areeb Ali,{L1},141\n"
+            f"potterhan/ntl-0730-retry1,NTL 0730 GLM PB115 Qwen38 retry1,PotterHan,{L1},0\n"
+            f"q/plain-eda,Some EDA,Q,{L1},0\n"
+            f"r/low,Another one,R,{r_lrt},0\n"
+            f"s/titled,0.740 thing,S,{L1},0\n")
+
+
+def watch_cases():
+    """R64′: 감시 저자·첫 셀 주장·이미 본 판 건너뛰기·옛 꼴·미룸·실패 (기준 0.729 → 문턱 0.731)."""
+    import json
+    out = []
+    now = dt.datetime.now().timestamp()
+    srcs = {"romanrozen/icefire-v4-ember-glm-0-55-class-lm-0-6":
+            (1, nb_json("<p>The public 0.734 stack (GLM ramp) &middot; ember</p>", "LB 0.799 later cell")),
+            "potterhan/ntl-0730-retry1": (3, nb_json("retry of our 0.730")),
+            "q/plain-eda": (2, nb_json("# EDA\nscores **0.736** on public LB")),
+            "r/low": (5, nb_json("got 0.725")),
+            "s/titled": (1, nb_json("0.740"))}
+    calls = []
+
+    def pull(ref):
+        calls.append(ref)
+        v, src = srcs[ref]
+        return {"ver": v, "source": src}, ""
+
+    with tempfile.TemporaryDirectory() as d:
+        open(os.path.join(d, "spec_v20.md"), "w", encoding="utf-8").write("- **기준 LB는 0.729**(Av20c 한 번).\n")
+        sp = os.path.join(d, "ops_pub_seen.json")
+        json.dump(WATCH_OLD, open(sp, "w", encoding="utf-8"))
+        old = ops_check.ORCH
+        ops_check.ORCH = d
+
+        def run(kern, t=now, fp=pull):
+            calls.clear()
+            ops_check.OUT.clear()
+            ops_check.check_pub(argparse.Namespace(), fetch_lb=lambda: (pub_lb_csv(100), ""),
+                                fetch_kernels=lambda: (kern, ""), now=t, fetch_pull=fp)
+            return [(lv, x) for lv, c, x in ops_check.OUT if c == "pub"]
+        try:
+            got = run(watch_list())
+            w = [x for lv, x in got if lv == "WARN"]
+            ice = [x for x in w if "romanrozen · icefire-v4-ember" in x]
+            out.append(("(a)(b) 옛 꼴 파일 → romanrozen IceFire v4 Ember 감시 저자 WARN 주장 0.734≥0.731 · v1",
+                        len(ice) == 1 and "감시 저자 새 실행" in ice[0] and "주장 0.734≥0.731" in ice[0]
+                        and "· v1 " in ice[0] and "2026-12-11 21:22" in ice[0], f"{w}"))
+            out.append(("(b) 첫 markdown 셀만 봄 (뒤 셀 0.799·코드 셀 0.799 안 셈)",
+                        not any("0.799" in x for x in w), f"{w}"))
+            pot = [x for x in w if "potterhan" in x]
+            out.append(("(a) 감시 저자 문턱 아래(0.730)도 새 실행 WARN, '≥' 없음 · v3",
+                        len(pot) == 1 and "주장 0.730 ·" in pot[0] and "· v3 " in pot[0], f"{pot}"))
+            out.append(("옛 꼴: 이미 kernels_seen의 areebbb는 말 없음·안 받음",
+                        not any("areebbb" in x for x in w) and "areebbb/0-734-every-model-leaves-a-fingerprint"
+                        not in calls, f"{w} {calls}"))
+            q = [x for x in w if "q · plain-eda" in x]
+            out.append(("(b) 다른 저자 제목 점수 없음 → 첫 셀 주장 0.736 WARN · v2",
+                        len(q) == 1 and "첫 셀 주장" in q[0] and "0.736≥0.731" in q[0] and "· v2 " in q[0], f"{w}"))
+            out.append(("(b) 0.725 주장은 말 없음, 제목 점수 커널(s)은 안 받고 옛 줄로 WARN",
+                        not any("r · low" in x for x in w) and "s/titled" not in calls
+                        and any("새 공개 커널 0.740" in x and "s/titled" in x for x in w), f"{w} {calls}"))
+            out.append(("받은 수 4 (romanrozen·potterhan·q·r)",
+                        sorted(calls) == sorted(["romanrozen/icefire-v4-ember-glm-0-55-class-lm-0-6",
+                                                 "potterhan/ntl-0730-retry1", "q/plain-eda", "r/low"]), f"{calls}"))
+            st = json.load(open(sp, encoding="utf-8"))
+            out.append(("상태: 옛 키 유지 + watch_runs·pulled",
+                        "kernels_seen" in st and "counts" in st and
+                        st["watch_runs"].get("romanrozen/icefire-v4-ember-glm-0-55-class-lm-0-6") == L1
+                        and st["pulled"]["q/plain-eda"]["ver"] == 2, f"{st.get('watch_runs')}"))
+            # 이미 본 판: 같은 목록 다시 → WARN 없음, 받기 0
+            got = run(watch_list(), t=now + 600)
+            out.append(("이미 본 판·실행 → WARN 없음·받기 0",
+                        not any(lv == "WARN" for lv, _ in got) and calls == [], f"{got} {calls}"))
+            # 새 실행: romanrozen lrt 바뀜(v2, 0.737), r(다른 저자) lrt 바뀜 → romanrozen만 받음
+            srcs["romanrozen/icefire-v4-ember-glm-0-55-class-lm-0-6"] = (2, nb_json("now 0.737 public"))
+            got = run(watch_list(ice_lrt=L2, r_lrt=L2), t=now + 1200)
+            w = [x for lv, x in got if lv == "WARN"]
+            out.append(("(a) 감시 저자 새 lastRunTime → 다시 받아 WARN 0.737 · v2, 다른 저자 재실행은 안 받음",
+                        calls == ["romanrozen/icefire-v4-ember-glm-0-55-class-lm-0-6"] and len(w) == 1
+                        and "주장 0.737≥0.731" in w[0] and "· v2 " in w[0], f"{w} {calls}"))
+        finally:
+            ops_check.ORCH = old
+    # 미룸·실패
+    with tempfile.TemporaryDirectory() as d:
+        open(os.path.join(d, "spec_v20.md"), "w", encoding="utf-8").write("- **기준 LB는 0.729**(Av20c 한 번).\n")
+        old = ops_check.ORCH
+        ops_check.ORCH = d
+        many = "ref,title,author,lastRunTime,totalVotes\n" + "".join(
+            f"u{i}/k{i},Plain {i},U,{L1},0\n" for i in range(10))
+        try:
+            got = run(many, fp=lambda ref: (calls.append(ref) or ({"ver": 1, "source": nb_json("x")}, "")))
+            info = [x for lv, x in got if lv == "INFO"]
+            out.append(("한 번에 8개 받고 2개 미룸", len(calls) == 8 and info and "미룸 2" in info[0], f"{info} {calls}"))
+            got = run(many, t=now + 600, fp=lambda ref: (calls.append(ref) or ({"ver": 1, "source": nb_json("x")}, "")))
+            out.append(("다음 점검에 남은 2개만", sorted(calls) == ["u8/k8", "u9/k9"], f"{calls}"))
+            fails = []
+            one = f"ref,title,author,lastRunTime,totalVotes\nsanpier/new,Plain,S,{L1},0\n"
+            for k in range(3):
+                got = run(one, t=now + 1200 + k * 600,
+                          fp=lambda ref: (calls.append(ref) or (None, "pull 종료 코드 1: 429")))
+                fails.append((len(calls), [x for lv, x in got if lv == "WARN"]))
+            out.append(("실패: WARN 이유 포함, 2번까지 다시, 3번째는 안 부름",
+                        [f[0] for f in fails] == [1, 1, 0] and "429" in fails[0][1][0]
+                        and "감시 저자 새 실행: sanpier · new · 주장 ?" in fails[0][1][-1]
+                        and len(fails[1][1]) == 1 and fails[2][1] == [], f"{fails}"))
+        finally:
+            ops_check.ORCH = old
     return out
 
 
@@ -304,6 +433,9 @@ def main():
     for name, ok, info in pub_cases():
         bad += not ok
         print(f"{'ok ' if ok else 'BAD'} pub {name}" + ("" if ok else f": {info}"))
+    for name, ok, info in watch_cases():
+        bad += not ok
+        print(f"{'ok ' if ok else 'BAD'} pub R64′ {name}" + ("" if ok else f": {info}"))
     print("모두 통과" if not bad else f"실패 {bad}개")
     return 1 if bad else 0
 

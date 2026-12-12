@@ -31,6 +31,15 @@ ALARM이 하나라도 있으면 종료 코드 1입니다.
            `kaggle kernels list --competition … --sort-by dateRun`의 제목 점수(0.7xx; 0-7xx·07xx도)가
            기준 + 0.002 이상이고 처음 본 커널이면 'WARN pub' 한 번(ref·제목 앞 50자·lastRunTime).
            kaggle 실패는 WARN pub 한 줄(종료 코드 안 바뀜). 받은 파일은 임시 폴더째 지움. --no-pub로 끔.
+           R64′(S8 27회, 12-12; 제목에 점수 없는 romanrozen 'IceFire v4 Ember'를 놓친 뒤):
+           감시 저자(PUB_WATCH) 커널의 lastRunTime이 상태에 없으면 'WARN pub 감시 저자 새 실행' 한 줄
+           (저자 · slug · 주장 점수 · 판 번호 · lastRunTime). 새로 본 커널(감시 저자의 새 실행 + 제목 점수 없는
+           커널은 ref당 한 번)은 GetKernel 요청 한 번(`kaggle kernels pull -m`과 같은 요청; CLI는 판 번호를 안 줘서
+           kaggle 파이썬 API로 부름)으로 본문만 임시 폴더에 받아 첫 markdown 셀 · 제목의 0.7xx 주장 중 가장 큰 값을 봄
+           (실행하지 않음, 폴더째 지움). 주장 ≥ 기준 + 0.002면 감시 저자 줄에 '≥문턱', 다른 저자는
+           'WARN pub 첫 셀 주장' 한 줄(같은 판은 한 번). 한 번에 PUB_PULL_MAX개까지 받고 나머지는 다음 점검으로 미룸;
+           실패는 PUB_PULL_TRIES번까지 다시 해 봄. 상태는 ops_pub_seen.json의 watch_runs · pulled
+           (옛 꼴 파일은 그대로 읽고, 처음 고칠 때 이미 kernels_seen에 있던 감시 저자 커널은 말 없이 등록).
 
 사용 예
   .venv/bin/python tools/workflow/ops_check.py --run run_bb6f3b4598af --s1 ctx_e33261833b1a --wsl
@@ -545,6 +554,12 @@ PUB_KEEP_H = 24
 PUB_KERNEL_WARN_MAX = 6  # 한 번에 줄로 낼 새 커널 수 (나머지는 한 줄로 셈)
 # 제목 점수: 0.7xx(뒤 숫자 무시), 0-7xx·0_7xx·07xx (예: 'NTL 0734 …', '0-730-glm-…')
 PUB_TITLE_RE = re.compile(r"(?<![\d.])0(?:\.(7\d\d)\d*|[-_]?(7\d\d)(?!\d))")
+# R64′(S8 27회): 감시 저자 (ref 앞 소유자 slug, 소문자) — 목록은 여기 한 곳
+PUB_WATCH = ("lightningv08", "sanpier", "romanrozen", "areebbb", "alexchilton", "potterhan")
+PUB_PULL_MAX = 8  # 한 점검에 받을 커널 수 (요청 수 제한; 나머지는 다음 점검)
+PUB_PULL_TRIES = 2  # 받기 실패를 다시 해 볼 횟수 (같은 실행에 대해)
+PUB_PULL_KEEP_D = 14  # pulled 기록을 남기는 날 수 (지금 목록에 있으면 계속 남김)
+PUB_CLAIM_RE = re.compile(r"(?<![\d.])0\.(7\d\d)")  # 첫 markdown 셀의 점수 주장
 
 
 def pub_title_score(title):
@@ -597,6 +612,74 @@ def kaggle_pub_kernels(timeout=90):
     return p.stdout, ""
 
 
+# GetKernel 한 번 (kaggle kernels pull -m 과 같은 요청). argv: ref, 본문 쓸 경로. stdout: 판 번호 등 JSON 한 줄.
+# 키는 kaggle 설정에서 읽고 출력하지 않음. 받은 본문은 파일로만 쓰고 실행하지 않음.
+_PUB_PULL_PY = r"""
+import json, sys
+from kaggle.api.kaggle_api_extended import KaggleApi
+from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
+ref, out = sys.argv[1], sys.argv[2]
+owner, slug = ref.split("/", 1)
+api = KaggleApi()
+api.authenticate()
+with api.build_kaggle_client() as k:
+    req = ApiGetKernelRequest()
+    req.user_name = owner
+    req.kernel_slug = slug
+    resp = k.kernels.kernels_api_client.get_kernel(req)
+m, b = resp.metadata, resp.blob
+with open(out, "w", encoding="utf-8") as f:
+    f.write(b.source or "")
+print(json.dumps({"ver": m.current_version_number, "type": b.kernel_type or "", "title": m.title or ""}))
+"""
+
+
+def kaggle_pub_pull(ref, timeout=120):
+    """공개 커널 본문 하나 ({ver, type, title, source}, "") 또는 (None, 이유). 임시 폴더에 받고 폴더째 지움."""
+    import tempfile
+    py = os.path.join(ROOT, ".venv", "bin", "python")
+    with tempfile.TemporaryDirectory(prefix="ops_pub_pull_") as d:
+        dst = os.path.join(d, "kernel_source.txt")
+        try:
+            p = subprocess.run([py, "-I", "-c", _PUB_PULL_PY, ref, dst], capture_output=True, text=True,
+                               timeout=timeout, cwd=d)
+        except subprocess.TimeoutExpired:
+            return None, f"pull {timeout}초 넘김"
+        except OSError as e:
+            return None, f"pull {type(e).__name__}"
+        if p.returncode != 0:
+            last = ((p.stderr or p.stdout or "").strip().splitlines() or [""])[-1]
+            return None, f"pull 종료 코드 {p.returncode}: {last[:80]}"
+        try:
+            info = json.loads((p.stdout.strip().splitlines() or ["{}"])[-1])
+            info["source"] = open(dst, encoding="utf-8").read()
+        except (OSError, ValueError, UnicodeDecodeError) as e:
+            return None, f"pull 결과 못 읽음 ({type(e).__name__})"
+        return info, ""
+
+
+def pub_first_markdown(source):
+    """노트북 본문(JSON 문자열)의 첫 markdown 셀 글. 노트북이 아니거나 markdown이 없으면 ''."""
+    try:
+        nb = json.loads(source or "")
+    except ValueError:
+        return ""
+    for c in (nb.get("cells") or []) if isinstance(nb, dict) else []:
+        if isinstance(c, dict) and c.get("cell_type") == "markdown":
+            src = c.get("source") or ""
+            return "".join(src) if isinstance(src, list) else str(src)
+    return ""
+
+
+def pub_claim(title, markdown):
+    """제목·첫 markdown 셀의 0.7xx 주장 중 가장 큰 값 (없으면 None)."""
+    vals = [int(x) / 1000 for x in PUB_CLAIM_RE.findall(markdown or "")]
+    t = pub_title_score(title)
+    if t is not None:
+        vals.append(t)
+    return max(vals) if vals else None
+
+
 def pub_parse_lb(text):
     """[(rank, team, score)] (점수 없는 줄은 뺌)."""
     import csv
@@ -610,7 +693,7 @@ def pub_parse_lb(text):
     return out
 
 
-def check_pub(a, fetch_lb=None, fetch_kernels=None, now=None):
+def check_pub(a, fetch_lb=None, fetch_kernels=None, now=None, fetch_pull=None):
     """공개 감시(R64): 우리 LB + 0.002 이상 팀 수와 6h 증가, 처음 본 고득점 공개 커널 (읽기만)."""
     import csv
     import io
@@ -628,6 +711,10 @@ def check_pub(a, fetch_lb=None, fetch_kernels=None, now=None):
             st = {}
     hist = [h for h in st.get("counts", []) if now - h[0] <= PUB_KEEP_H * 3600]
     seen = set(st.get("kernels_seen", []))
+    seen0 = set(seen)  # 이번 점검 전 (R64′ 옛 꼴 옮기기용)
+    migrate = "watch_runs" not in st  # v20-OPS6 꼴 파일 (watch_runs·pulled 없음)
+    runs = dict(st.get("watch_runs") or {})  # 감시 저자 ref -> 마지막으로 본 lastRunTime
+    pulled = dict(st.get("pulled") or {})  # ref -> {lrt, t, ver, claim, tries, err, warned}
     warned = st.get("jump_warned")  # [시각, 팀 수] 마지막 증가 WARN
     # (a)·(b) 공개 LB 팀 수
     text, err = (fetch_lb or kaggle_pub_leaderboard)()
@@ -655,14 +742,18 @@ def check_pub(a, fetch_lb=None, fetch_kernels=None, now=None):
         hist.append([now, n])
     # (c) 공개 커널 제목 점수
     ktext, kerr = (fetch_kernels or kaggle_pub_kernels)()
+    krows = []
     if ktext is None:
         say("WARN", "pub", f"공개 커널 목록 못 읽음: {kerr}")
     else:
         new = []
+        krows = []
         for r in csv.DictReader(io.StringIO(ktext.lstrip("﻿"))):
             ref_ = (r.get("ref") or "").strip()
             title = " ".join((r.get("title") or "").split())
             sc = pub_title_score(title)
+            if ref_ and "/" in ref_:
+                krows.append((ref_, title, (r.get("lastRunTime") or "").strip(), sc))
             if ref_ and sc is not None and sc >= thr - 1e-9 and ref_ not in seen:
                 new.append((ref_, title, (r.get("lastRunTime") or "").strip()[:16], sc))
                 seen.add(ref_)
@@ -670,10 +761,83 @@ def check_pub(a, fetch_lb=None, fetch_kernels=None, now=None):
             say("WARN", "pub", f"새 공개 커널 {sc:.3f}≥{thr:.3f}: {ref_} '{title[:50]}' {lrt}")
         if len(new) > PUB_KERNEL_WARN_MAX:
             say("WARN", "pub", f"새 공개 커널 {len(new) - PUB_KERNEL_WARN_MAX}개 더 (seen에 넣음)")
+        pub_watch_pull(krows, runs, pulled, seen0, migrate, thr, now, fetch_pull or kaggle_pub_pull)
+    listed = {k[0] for k in krows} if ktext is not None else set()
+    pulled = {r: v for r, v in pulled.items() if r in listed or now - v.get("t", 0) <= PUB_PULL_KEEP_D * 86400}
     st = {"counts": hist, "kernels_seen": sorted(seen), "jump_warned": warned, "base": base, "thr": thr,
+          "watch_runs": runs, "pulled": pulled,
           "checked": dt.datetime.fromtimestamp(now).strftime("%Y-%m-%d %H:%M:%S")}
+    if migrate and ktext is None:  # 목록을 못 읽었으면 옛 꼴 옮기기를 다음 점검으로 미룸
+        del st["watch_runs"], st["pulled"]
     with open(sp, "w", encoding="utf-8") as f:
         json.dump(st, f, ensure_ascii=False)
+
+
+def pub_watch_pull(krows, runs, pulled, seen0, migrate, thr, now, fetch_pull):
+    """R64′: 감시 저자 새 실행 WARN + 새로 본 커널 첫 markdown 셀 주장 (runs·pulled를 고침)."""
+    if migrate:  # 옛 꼴: 이미 제목 점수로 WARN한 감시 저자 커널은 말 없이 등록
+        for ref_, _, lrt, _ in krows:
+            if ref_.split("/")[0].lower() in PUB_WATCH and ref_ in seen0:
+                runs[ref_] = lrt
+                pulled.setdefault(ref_, {"lrt": lrt, "t": now, "ver": None, "claim": None, "tries": 0,
+                                         "err": "옛 꼴에서 옮김(안 받음)"})
+    todo, newrun = [], {}
+    for ref_, title, lrt, sc in krows:
+        w = ref_.split("/")[0].lower() in PUB_WATCH
+        if w and runs.get(ref_) != lrt:
+            newrun[ref_] = (title, lrt)
+        p = pulled.get(ref_)
+        retry = p is not None and p.get("err") and not p.get("err", "").startswith("옛 꼴") \
+            and p.get("tries", 0) < PUB_PULL_TRIES and p.get("lrt") == lrt
+        if w:
+            need = p is None or p.get("lrt") != lrt or retry
+        else:
+            need = sc is None and (p is None or retry)
+        if need:
+            todo.append((0 if w else 1, ref_, title, lrt))
+    todo.sort(key=lambda x: x[0])  # 감시 저자 먼저, 그 안은 목록 순서(dateRun 새 것 먼저)
+    later = todo[PUB_PULL_MAX:]
+    got, hot = 0, 0
+    warns = []
+    for _, ref_, title, lrt in todo[:PUB_PULL_MAX]:
+        prev = pulled.get(ref_) or {}
+        info, err = fetch_pull(ref_)
+        tries = (prev.get("tries", 0) if prev.get("lrt") == lrt else 0) + 1
+        if info is None:
+            pulled[ref_] = {"lrt": lrt, "t": now, "ver": prev.get("ver"), "claim": prev.get("claim"),
+                            "tries": tries, "err": err, "warned": prev.get("warned")}
+            say("WARN", "pub", f"공개 커널 받기 실패 {ref_} ({tries}/{PUB_PULL_TRIES}): {err}")
+            continue
+        got += 1
+        ver = info.get("ver")
+        claim = pub_claim(title or info.get("title") or "", pub_first_markdown(info.get("source")))
+        ent = {"lrt": lrt, "t": now, "ver": ver, "claim": claim, "tries": 0, "warned": prev.get("warned")}
+        if claim is not None and claim >= thr - 1e-9:
+            hot += 1
+            key = f"v{ver}" if ver else lrt
+            if ref_ not in newrun and ent["warned"] != key:
+                warns.append(f"첫 셀 주장: {ref_.split('/')[0]} · {ref_.split('/', 1)[1]} · 주장 {claim:.3f}≥{thr:.3f}"
+                             f" · v{ver if ver else '?'} ({lrt[:16]}) '{title[:40]}'")
+            ent["warned"] = key
+        pulled[ref_] = ent
+    for ref_, (title, lrt) in newrun.items():
+        p = pulled.get(ref_) or {}
+        if p.get("lrt") == lrt and not p.get("err"):
+            c = p.get("claim")
+            cs = "주장 없음" if c is None else f"주장 {c:.3f}" + (f"≥{thr:.3f}" if c >= thr - 1e-9 else "")
+            vs = f"v{p['ver']}" if p.get("ver") else "v?"
+        else:
+            cs, vs = "주장 ?(받기 미룸·실패)", "v?"
+        say("WARN", "pub", f"감시 저자 새 실행: {ref_.split('/')[0]} · {ref_.split('/', 1)[1]} · {cs} · {vs}"
+                           f" ({lrt[:16]}) '{title[:40]}'")
+        runs[ref_] = lrt
+    for x in warns[:PUB_KERNEL_WARN_MAX]:
+        say("WARN", "pub", x)
+    if len(warns) > PUB_KERNEL_WARN_MAX:
+        say("WARN", "pub", f"첫 셀 주장 {len(warns) - PUB_KERNEL_WARN_MAX}개 더")
+    if todo:
+        say("INFO", "pub", f"공개 커널 받음 {got}/{min(len(todo), PUB_PULL_MAX)} (주장 ≥{thr:.3f} {hot})"
+                           f" · 다음 점검으로 미룸 {len(later)}")
 
 
 def main():
