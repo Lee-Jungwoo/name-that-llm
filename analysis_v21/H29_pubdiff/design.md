@@ -30,3 +30,7 @@ diff 결과(`logs/diff_pub.log`): areebbb 0.735 · 0.734, IceFire, sanpier v5, d
 - 갱신: A 근사 OOF(mean3) 위에 v1_stage `compute_hybrid_delta`(W 1.5, entropy_ref 0.5692, marg_w 1.2, marg_href 0.90, α 0.55, 30 ~ 40 % 구간 ramp +0.10) 를 GLM 질량 상위 40 % 행에만.
 - 주 비교: (b) − (a) 18-way BA. PASS = Δ ≥ 2√(f/2699)(f = (a) · (b) 예측이 다른 행 비율 기준 고침+망침) ∧ 묶음 bootstrap 아래 > 0 ∧ 고침 > 망침 × 1.3. 참고: 3-way log loss(kirilltym 0.20955 → 0.18079 재현 여부, ±0.005 안이면 재현).
 - LGBM은 서버에 없어 scratch에 lightgbm만 따로 깜(공유 .venv 안 건드림).
+
+### K4 대리(mzishran V7 단어 꼴 GPT 동점 깨기) — `proxy_k4_shape.py` (05:3x, 결과 전)
+- A 근사 OOF argmax가 GPT 넷(gpt-5.5 · luna · sol · terra)인 행만. 머리 = mzishran `style_reader(True)`(word_shape char 3–5 TF-IDF 22k + LR C 3 balanced) 그대로, B0 fold 밖 공식 GPT 넷 train 행으로 맞춤. 규칙 `nominate_gpt_siblings`(A 넷 안 log p 1·2위 차 ≤ 0.20 ∧ 머리 argmax = 2위 ∧ 2위 확률 ≥ 0.55 → 2위) 그대로.
+- PASS = 공통 문턱(Δ ≥ 2√(f/2699) ∧ 아래 > 0 ∧ 고침 > 망침 × 1.3, 섞은 라벨 대조 Δ ≤ 0). H19(진행 중)와 같은 행을 건드리므로 PASS여도 H19 LB 뒤에만 다음 단계(R48).
