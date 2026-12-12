@@ -68,3 +68,9 @@
 
 ## 7. 삭제 계획
 - 서버 `out/v21/H37/dl/w/*.pt`(872MB)는 데이터셋 올린 뒤 판정 입력이 나오면 지움(Kaggle 데이터셋에 남음). 커널 출력은 남김.
+
+## 덧붙임 1 (06:5x, S1 지시, 결과 전): R3b-01 둘째 27B `q27b_p2x` 정직 OOF — H34 틀, CPU
+- 자료: HF 데이터셋 `halley1812/name-that-llm-artifacts`(올린 이 halley1812, **라이선스 표기 없음 → 기록하고 비공개 사용만**, commit `9c28e46e3604cf210ae9bdf70136a4088192ca42`, 11-21) `artifacts/models/q27b_p2x/oof_logp.npy`(194,456 B, 2,699 × 18, 라벨 순서 = `full/meta.json` labels, 베이스 `greghavens/Qwen3.8-27B-bnb-4bit` 48층, eos 248046).
+- 관문: 단독 BA가 카드 값 0.6042 ± 0.002(행 = train.csv 순, 라벨 = meta 순)가 아니면 멈춤.
+- ① B 위 nested(격자 0 ~ 2 · 0.1) ② **B + q38r4(nested) 위 nested** ③ ②를 B의 낮은 확신 25 % 행에만. `judge_h20.paired`.
+- **판정**: ② Δ ≥ 2 SD ∧ 95 % 구간 아래 > 0 → "짝"(q38r 칸에 함께, 같은 베이스 · 어댑터만 바꿈 — 단 베이스가 48층 bnb-4bit라 R76 다시); ①만 통과 → "q38r FAIL 때의 대체"; 둘 다 아니면 FAIL. ③은 장부용 참고.
