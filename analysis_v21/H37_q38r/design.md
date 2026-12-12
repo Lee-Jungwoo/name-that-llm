@@ -89,3 +89,10 @@
 - 관문(앞 4장 그대로): R 일치 ≥ 0.90 ∧ P ≥ 0.5 ∧ C(≥ 0.99 PASS, 모두 < 0.9 입력 불명, 0.9~0.99 FAIL).
 - **T(결과 전 고정 환산)**: T4 1장에서 train 200행(32행 밖, random_state=2)을 full LoRA로 잰 GPU 시간(토막 둘의 forward 합, 올리기 뺌)/행 = s₁. 채점의 T4×2는 층을 두 장에 나눈 차례 실행(병렬 아님)이라 **T4×2 s/행 = s₁**(장 사이 옮김은 작음, 추정). 올리기는 600 s로 가정(추정, 보수; 통째 2장 올리기는 이 커널에서 못 잼). T 통과 = 600 + 1,000 × s₁ ≤ 1,584 s(⇔ s₁ ≤ 0.984). LoRA 끔 시간 · 비율 · 토막 올리기 시간은 기록만. T만 FAIL이면 앞 4장대로 S1 결정 요청.
 - 빌드의 est_h는 s₁과 600 s를 씀(셀의 시간 가드 · 하위 프로세스 timeout · 실패 시 A 그대로는 그대로).
+
+## 덧붙임 4 (08:2x, PC 관문 결과 뒤 · 빌드 전): 빌드 베이스를 PC에서 검증된 바이트로
+- 판정 입력(PC, `out/v21/H37/pc/p0_pc.json`, run_pc37 28a8a59): R 일치 1.000(eos 248046) ∧ P 0.969 ∧ C PASS(LoRA 끔 cos ≥ 0.9997) → **관문 R · C · P PASS**(S1: 먼저 나온 관문 결과로 판정). 이 바이트는 greghavens rev `26157380225e`(sha256 = HF lfs oid 7개) — A에 이미 붙은 `lightningv08/…/name-that-llm-artifacts/qwen38-27b-nf4`와 같은 판·같은 크기.
+- **빌드 베이스 = lightningv08 qwen38-27b-nf4**(번들 대신). 까닭: 관문을 통과한 것은 이 바이트이고, 번들(nischaydnk)은 한 번도 재현을 잰 적이 없음. 입력 `blkbeansoymilk/ntl-27b-run6a-bundle`는 빼서 입력 49. 설정 = 번들의 seq-cls config(fp16 compute, PC와 같음, 우리 ds에 `bundle_config.json`으로 넣음), 토크나이저 = lightningv08 폴더.
+- 올리기: language_model 키만 로컬 디스크로 바이트 복사(PC와 같은 `write_half`, 64층 한 토막) → 두 T4에 층 0~29 / 30~63. 디스크가 모자라면 붙은 샤드를 symlink하고 visual · mtp · lm_head를 unexpected로 허용(CPU 시험: LM 무게 그대로 올라감), score.weight 없음 허용.
+- est: s/행 = t41(T4 1장, 번들 바이트, LM 15.1 GB로 같은 크기) s₁이 있으면 그것, 없으면 K2 0.86 s/행(추정, 보수); 올리기 600 s(추정). 셀의 시간 가드 · timeout · 실패 시 A 그대로는 그대로. T 문턱(≤ 1,584 s)은 t41이 나오면 기록하고, FAIL이면 앞 4장대로 S1 결정 요청.
+- 나머지(25 % 행, w_A 1.2, c_proxy 0.4119, R54 가드, LB 문턱)는 그대로.
