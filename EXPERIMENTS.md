@@ -7675,3 +7675,6 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - adisak GPT · Claude · GLM 78,813행, 1 epoch 48.6분. 공식 무리 안 BA는 0.427 → 0.503 → 0.520 → 0.521로 올랐습니다(dev 0.554). n-gram head는 0.577입니다.
 - H17 M6 틀(코드 일치: n-gram이면 +0.0119 그대로)에서 g6 rt + GPU는 **+0.0033 [−0.0041, +0.0111]**입니다. 2 SD는 0.0082이고 고침 65 / 망침 56입니다. 문턱 +0.0149 아래라 **묶음**입니다. rt + GPU + n-gram 셋은 +0.0111(< K1)입니다. 닫음 제안. K1(H19)은 그대로입니다.
 - 삭제함: PC final 830MB · ckpt 1.76GB · smoke 830MB.
+
+## 실험 21-H24 Colab 무료 T4 1h 줄 (12-13 04:14 ~)
+- 카드 a(deberta-v3-base adisak 무리 안 head, H22 짝판) 묶음 Δ +0.0041 · 카드 b(train fold 이어 학습) 묶음 Δ +0.0015 · large+base 평균 +0.0045 — 모두 K1 n-gram 대리 +0.0119 아래. 인코더 head 길 접음. `analysis_v21/H24_colab/result.md`.
