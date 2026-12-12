@@ -1,0 +1,96 @@
+===== expq q20261213-053207-718f 시작 2026-12-13 05:32:15 =====
+05:32:31 selftest nowm0 {'R': 1.0003056009453575, 'n_suf': 11225, 'n_ctx': 72291, 'W': 0.12901439008428414, 'X': 0.1290538170038586, 'T': 0.3029406051452193, 'n_ctx_T': 10937, 'jk_sd': 0.014529143720504274}
+05:32:46 selftest nowm1 {'R': 0.9922134829248165, 'n_suf': 11229, 'n_ctx': 72271, 'W': 0.13028101153130467, 'X': 0.129266576210444, 'T': 0.30199213022584, 'n_ctx_T': 10957, 'jk_sd': 0.012663129966683236}
+05:33:00 selftest wm {'R': 0.7493761129850807, 'n_suf': 11473, 'n_ctx': 73919, 'W': 0.16358740489022353, 'X': 0.12258849360995228, 'T': 0.34358418070819896, 'n_ctx_T': 10821, 'jk_sd': 0.014161739906916626}
+05:33:00 SELFTEST PASS: z(wm) 12.37 (≥4), z(no-key seeds) 0.42 (|z|<3)
+05:33:08 excluded (pool rows < n) ['qwen3.8-max']
+05:33:11 corpora {'claude-fable-5': 7049, 'claude-opus-4-6': 7050, 'claude-opus-4-8': 7050, 'claude-opus-5': 7050, 'claude-sonnet-5': 7050, 'gemini-3.1-pro-preview': 7050, 'gemini-3.6-flash': 7050, 'gemini-3.7-flash': 7050, 'gemini-3.8-flash': 7050, 'glm-5.3': 7050, 'glm-5.3-flash': 7050, 'gpt-5.5': 7050, 'gpt-5.6-luna': 7050, 'gpt-5.6-sol': 7050, 'gpt-5.6-terra': 7050, 'gpt-6-astra': 7050, 'kimi-k3': 7050}
+05:34:06 tokenized; mean tok {'claude-fable-5': 137.6, 'claude-opus-4-6': 142.5, 'claude-opus-4-8': 142.8, 'claude-opus-5': 145.6, 'claude-sonnet-5': 150.7, 'gemini-3.1-pro-preview': 127.7, 'gemini-3.6-flash': 126.5, 'gemini-3.7-flash': 128.4, 'gemini-3.8-flash': 128.9, 'glm-5.3': 140.3, 'glm-5.3-flash': 144.2, 'gpt-5.5': 140.8, 'gpt-5.6-luna': 142.2, 'gpt-5.6-sol': 142.8, 'gpt-5.6-terra': 140.4, 'gpt-6-astra': 142.6, 'kimi-k3': 136.4}
+05:34:08 h3 claude-fable-5 {'R': 0.44175, 'n_suf': 10061, 'n_ctx': 44726, 'W': 0.35705, 'X': 0.15773, 'jk_sd': 0.0}
+05:34:13 h3 claude-opus-4-6 {'R': 0.47446, 'n_suf': 10683, 'n_ctx': 47100, 'W': 0.33811, 'X': 0.16042, 'jk_sd': 0.0}
+05:34:16 h3 claude-opus-4-8 {'R': 0.49981, 'n_suf': 9737, 'n_ctx': 44643, 'W': 0.29274, 'X': 0.14631, 'jk_sd': 0.0}
+05:34:20 h3 claude-opus-5 {'R': 0.47012, 'n_suf': 9188, 'n_ctx': 44631, 'W': 0.26372, 'X': 0.12398, 'jk_sd': 0.0}
+05:34:25 h3 claude-sonnet-5 {'R': 0.47886, 'n_suf': 9991, 'n_ctx': 45736, 'W': 0.27517, 'X': 0.13177, 'jk_sd': 0.0}
+05:34:30 h3 gemini-3.1-pro-preview {'R': 0.51846, 'n_suf': 8767, 'n_ctx': 40265, 'W': 0.27458, 'X': 0.14236, 'jk_sd': 0.0}
+05:34:35 h3 gemini-3.6-flash {'R': 0.57254, 'n_suf': 7736, 'n_ctx': 34916, 'W': 0.25515, 'X': 0.14608, 'jk_sd': 0.0}
+05:34:38 h3 gemini-3.7-flash {'R': 0.55888, 'n_suf': 6854, 'n_ctx': 31815, 'W': 0.20967, 'X': 0.11718, 'jk_sd': 0.0}
+05:34:42 h3 gemini-3.8-flash {'R': 0.58206, 'n_suf': 6889, 'n_ctx': 31524, 'W': 0.22527, 'X': 0.13112, 'jk_sd': 0.0}
+05:34:45 h3 glm-5.3 {'R': 0.47472, 'n_suf': 8560, 'n_ctx': 41290, 'W': 0.25609, 'X': 0.12157, 'jk_sd': 0.0}
+05:34:49 h3 glm-5.3-flash {'R': 0.48671, 'n_suf': 8764, 'n_ctx': 42441, 'W': 0.252, 'X': 0.12265, 'jk_sd': 0.0}
+05:34:53 h3 gpt-5.5 {'R': 0.46157, 'n_suf': 9384, 'n_ctx': 46038, 'W': 0.26884, 'X': 0.12409, 'jk_sd': 0.0}
+05:35:00 h3 gpt-5.6-luna {'R': 0.46341, 'n_suf': 9081, 'n_ctx': 44285, 'W': 0.27274, 'X': 0.12639, 'jk_sd': 0.0}
+05:35:05 h3 gpt-5.6-sol {'R': 0.4147, 'n_suf': 9116, 'n_ctx': 43444, 'W': 0.29891, 'X': 0.12396, 'jk_sd': 0.0}
+05:35:10 h3 gpt-5.6-terra {'R': 0.43745, 'n_suf': 8929, 'n_ctx': 42812, 'W': 0.28495, 'X': 0.12465, 'jk_sd': 0.0}
+05:35:14 h3 gpt-6-astra {'R': 0.40217, 'n_suf': 9488, 'n_ctx': 44328, 'W': 0.31255, 'X': 0.1257, 'jk_sd': 0.0}
+05:35:19 h3 kimi-k3 {'R': 0.4716, 'n_suf': 8380, 'n_ctx': 38988, 'W': 0.24971, 'X': 0.11776, 'jk_sd': 0.0}
+05:35:45 h4 claude-fable-5 {'R': 0.56847, 'n_suf': 2952, 'n_ctx': 8176, 'W': 0.45104, 'X': 0.2564, 'T': 0.46091, 'n_ctx_T': 760, 'jk_sd': 0.02335}
+05:36:11 h4 claude-opus-4-6 {'R': 0.60846, 'n_suf': 3239, 'n_ctx': 9093, 'W': 0.44099, 'X': 0.26833, 'T': 0.50306, 'n_ctx_T': 977, 'jk_sd': 0.01483}
+05:36:36 h4 claude-opus-4-8 {'R': 0.62748, 'n_suf': 2711, 'n_ctx': 7496, 'W': 0.39455, 'X': 0.24757, 'T': 0.47129, 'n_ctx_T': 754, 'jk_sd': 0.02195}
+05:37:11 h4 claude-opus-5 {'R': 0.5668, 'n_suf': 2442, 'n_ctx': 7366, 'W': 0.34029, 'X': 0.19288, 'T': 0.37867, 'n_ctx_T': 629, 'jk_sd': 0.02193}
+05:37:39 h4 claude-sonnet-5 {'R': 0.60439, 'n_suf': 2601, 'n_ctx': 7629, 'W': 0.36414, 'X': 0.22008, 'T': 0.40156, 'n_ctx_T': 742, 'jk_sd': 0.02206}
+05:38:04 h4 gemini-3.1-pro-preview {'R': 0.6137, 'n_suf': 2282, 'n_ctx': 6514, 'W': 0.32981, 'X': 0.2024, 'T': 0.3424, 'n_ctx_T': 544, 'jk_sd': 0.02689}
+05:38:29 h4 gemini-3.6-flash {'R': 0.64084, 'n_suf': 1886, 'n_ctx': 5350, 'W': 0.30175, 'X': 0.19337, 'T': 0.36659, 'n_ctx_T': 494, 'jk_sd': 0.01958}
+05:38:54 h4 gemini-3.7-flash {'R': 0.59287, 'n_suf': 1378, 'n_ctx': 3977, 'W': 0.22412, 'X': 0.13287, 'T': 0.26284, 'n_ctx_T': 353, 'jk_sd': 0.02687}
+05:39:16 h4 gemini-3.8-flash {'R': 0.67276, 'n_suf': 1503, 'n_ctx': 4224, 'W': 0.27384, 'X': 0.18423, 'T': 0.32621, 'n_ctx_T': 434, 'jk_sd': 0.03786}
+05:39:44 h4 glm-5.3 {'R': 0.54935, 'n_suf': 2167, 'n_ctx': 6433, 'W': 0.32953, 'X': 0.18103, 'T': 0.35802, 'n_ctx_T': 559, 'jk_sd': 0.03144}
+05:40:03 h4 glm-5.3-flash {'R': 0.55617, 'n_suf': 2231, 'n_ctx': 6705, 'W': 0.32394, 'X': 0.18016, 'T': 0.38258, 'n_ctx_T': 625, 'jk_sd': 0.01861}
+05:40:27 h4 gpt-5.5 {'R': 0.52596, 'n_suf': 2378, 'n_ctx': 6959, 'W': 0.35178, 'X': 0.18502, 'T': 0.35083, 'n_ctx_T': 515, 'jk_sd': 0.01424}
+05:40:45 h4 gpt-5.6-luna {'R': 0.52972, 'n_suf': 2238, 'n_ctx': 6524, 'W': 0.34996, 'X': 0.18538, 'T': 0.34119, 'n_ctx_T': 513, 'jk_sd': 0.03195}
+05:41:07 h4 gpt-5.6-sol {'R': 0.52424, 'n_suf': 2185, 'n_ctx': 6238, 'W': 0.38419, 'X': 0.20141, 'T': 0.36119, 'n_ctx_T': 475, 'jk_sd': 0.03096}
+05:41:39 h4 gpt-5.6-terra {'R': 0.51559, 'n_suf': 2178, 'n_ctx': 6287, 'W': 0.37083, 'X': 0.19119, 'T': 0.35576, 'n_ctx_T': 479, 'jk_sd': 0.03008}
+05:42:14 h4 gpt-6-astra {'R': 0.48845, 'n_suf': 2302, 'n_ctx': 6512, 'W': 0.39739, 'X': 0.19411, 'T': 0.37279, 'n_ctx_T': 474, 'jk_sd': 0.02782}
+05:42:49 h4 kimi-k3 {'R': 0.58846, 'n_suf': 1850, 'n_ctx': 5241, 'W': 0.33781, 'X': 0.19879, 'T': 0.36404, 'n_ctx_T': 414, 'jk_sd': 0.02395}
+05:42:53 h5 claude-fable-5 {'R': 0.6624, 'n_suf': 901, 'n_ctx': 2317, 'W': 0.58277, 'X': 0.38603, 'jk_sd': 0.0}
+05:42:56 h5 claude-opus-4-6 {'R': 0.70675, 'n_suf': 1060, 'n_ctx': 2653, 'W': 0.54967, 'X': 0.38848, 'jk_sd': 0.0}
+05:42:59 h5 claude-opus-4-8 {'R': 0.74626, 'n_suf': 764, 'n_ctx': 1874, 'W': 0.54633, 'X': 0.4077, 'jk_sd': 0.0}
+05:43:04 h5 claude-opus-5 {'R': 0.63628, 'n_suf': 621, 'n_ctx': 1611, 'W': 0.48671, 'X': 0.30968, 'jk_sd': 0.0}
+05:43:08 h5 claude-sonnet-5 {'R': 0.69283, 'n_suf': 695, 'n_ctx': 1785, 'W': 0.48608, 'X': 0.33677, 'jk_sd': 0.0}
+05:43:10 h5 gemini-3.1-pro-preview {'R': 0.73101, 'n_suf': 525, 'n_ctx': 1316, 'W': 0.43963, 'X': 0.32138, 'jk_sd': 0.0}
+05:43:15 h5 gemini-3.6-flash {'R': 0.72432, 'n_suf': 449, 'n_ctx': 1114, 'W': 0.45032, 'X': 0.32617, 'jk_sd': 0.0}
+05:43:19 h5 gemini-3.7-flash {'R': 0.58457, 'n_suf': 222, 'n_ctx': 587, 'W': 0.33465, 'X': 0.19563, 'jk_sd': 0.0}
+05:43:22 h5 gemini-3.8-flash {'R': 0.64601, 'n_suf': 313, 'n_ctx': 800, 'W': 0.38485, 'X': 0.24862, 'jk_sd': 0.0}
+05:43:27 h5 glm-5.3 {'R': 0.58656, 'n_suf': 526, 'n_ctx': 1473, 'W': 0.46241, 'X': 0.27123, 'jk_sd': 0.0}
+05:43:31 h5 glm-5.3-flash {'R': 0.64564, 'n_suf': 572, 'n_ctx': 1601, 'W': 0.44747, 'X': 0.2889, 'jk_sd': 0.0}
+05:43:33 h5 gpt-5.5 {'R': 0.56331, 'n_suf': 547, 'n_ctx': 1353, 'W': 0.515, 'X': 0.29011, 'jk_sd': 0.0}
+05:43:38 h5 gpt-5.6-luna {'R': 0.64169, 'n_suf': 490, 'n_ctx': 1264, 'W': 0.51606, 'X': 0.33115, 'jk_sd': 0.0}
+05:43:41 h5 gpt-5.6-sol {'R': 0.59215, 'n_suf': 535, 'n_ctx': 1363, 'W': 0.52502, 'X': 0.31089, 'jk_sd': 0.0}
+05:43:44 h5 gpt-5.6-terra {'R': 0.59872, 'n_suf': 506, 'n_ctx': 1327, 'W': 0.53736, 'X': 0.32173, 'jk_sd': 0.0}
+05:43:48 h5 gpt-6-astra {'R': 0.5872, 'n_suf': 540, 'n_ctx': 1392, 'W': 0.55865, 'X': 0.32804, 'jk_sd': 0.0}
+05:43:53 h5 kimi-k3 {'R': 0.6748, 'n_suf': 454, 'n_ctx': 1151, 'W': 0.47913, 'X': 0.32332, 'jk_sd': 0.0}
+05:43:53 h3 summary {'nongem_mean': 0.4597933710734933, 'nongem_sd': 0.028236404471300044, 'nongem_min': 0.4021700594848814, 'z': {'gemini-3.1-pro-preview': -2.077762661144289, 'gemini-3.6-flash': -3.9929220057655104, 'gemini-3.7-flash': -3.509229587692065, 'gemini-3.8-flash': -4.329950603802229}, 'below_min': {'gemini-3.1-pro-preview': False, 'gemini-3.6-flash': False, 'gemini-3.7-flash': False, 'gemini-3.8-flash': False}, 'excluded': ['qwen3.8-max']}
+05:43:53 h4 summary {'nongem_mean': 0.5579647226930993, 'nongem_sd': 0.0411515006012852, 'nongem_min': 0.4884470421667564, 'z': {'gemini-3.1-pro-preview': -1.1338466772260871, 'gemini-3.6-flash': -1.8185162280038054, 'gemini-3.7-flash': -0.7102395407229791, 'gemini-3.8-flash': -2.0528319349639217}, 'below_min': {'gemini-3.1-pro-preview': False, 'gemini-3.6-flash': False, 'gemini-3.7-flash': False, 'gemini-3.8-flash': False}, 'excluded': ['qwen3.8-max']}
+05:43:53 h5 summary {'nongem_mean': 0.6411217178980773, 'nongem_sd': 0.05462101780053607, 'nongem_min': 0.5633088612532148, 'z': {'gemini-3.1-pro-preview': -1.6457350350282451, 'gemini-3.6-flash': -1.5231235160547847, 'gemini-3.7-flash': 1.0353770355444047, 'gemini-3.8-flash': -0.08949530277357795}, 'below_min': {'gemini-3.1-pro-preview': False, 'gemini-3.6-flash': False, 'gemini-3.7-flash': False, 'gemini-3.8-flash': False}, 'excluded': ['qwen3.8-max']}
+05:43:54 Q {'gem_mean': 0.9812537165095513, 'ctrl_mean': 0.9336293959497866, 'ctrl_sd': 0.025869258100712864, 'z_gem_lower': -1.8409619778950048}
+05:44:56 route gemini-3.1-pro-preview blank {'rows': 6900, 'R': 0.6006345422806922, 'jk_sd': 0.032071790465829135, 'ref_mean': 0.5570023824258651, 'ref_sd': 0.04135574539483021, 'z': -0.8337173284222078}
+05:46:04 route gemini-3.6-flash blank {'rows': 6900, 'R': 0.6758875169352134, 'jk_sd': 0.032580962901738744, 'ref_mean': 0.5570023824258651, 'ref_sd': 0.04135574539483021, 'z': -2.25811102164468}
+05:46:17 route gemini-3.6-flash other {'rows': 1812, 'R': 0.6975481968273107, 'jk_sd': 0.10768199200000968, 'ref_mean': 0.5832924931332669, 'ref_sd': 0.06791941858572104, 'z': -0.8974433182399435}
+05:46:32 route gemini-3.7-flash blank {'rows': 2007, 'R': 0.6194647808981227, 'jk_sd': 0.11510451076585587, 'ref_mean': 0.5602671064316458, 'ref_sd': 0.06181002219189776, 'z': -0.453099830400715}
+05:47:08 route gemini-3.7-flash vertex {'rows': 4423, 'R': 0.6592419056437122, 'jk_sd': 0.09421618196407947, 'ref_mean': 0.5512821208383482, 'ref_sd': 0.05149604951929263, 'z': -1.0054836300637073}
+05:48:02 route gemini-3.8-flash blank {'rows': 6900, 'R': 0.6575174486366447, 'jk_sd': 0.028790984548213747, 'ref_mean': 0.5570023824258651, 'ref_sd': 0.04135574539483021, 'z': -1.994716265210255}
+05:48:15 route gemini-3.8-flash other {'rows': 1572, 'R': 0.7605075542451658, 'jk_sd': 0.20675157810970393, 'ref_mean': 0.5750945991774183, 'ref_sd': 0.060019953435402076, 'z': -0.8612350957542656}
+05:48:59 route gemini-3.8-flash vertex {'rows': 5140, 'R': 0.7021869273676403, 'jk_sd': 0.09186411060995184, 'ref_mean': 0.5582269829813904, 'ref_sd': 0.0456935657754467, 'z': -1.403107918373701}
+판정 입력: K5 FAIL(조건 1 거짓: 흔적 없음) — h4 비 Gemini R 0.5580 ± 0.0412 (min 0.4884); 3.1-pro-preview R 0.6137 z -1.13, 3.6-flash R 0.6408 z -1.82, 3.7-flash R 0.5929 z -0.71, 3.8-flash R 0.6728 z -2.05; 조건 1 False [], 2a False, 2b False; Q Gemini 0.9813 vs 형제 0.9336 ± 0.0259; selftest z(wm) 12.4
+== H32 K5 DONE
+	Command being timed: "bash -c set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1; nice -n 10 out/venv_torch/venv/bin/python -u analysis_v21/H32_synthid_icl/synthid_probe.py --n 6900 --jk 20 --out out/v21/H32/k5"
+	User time (seconds): 442.65
+	System time (seconds): 36.25
+	Percent of CPU this job got: 47%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:44.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1501648
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 105
+	Minor (reclaiming a frame) page faults: 12617360
+	Voluntary context switches: 4622
+	Involuntary context switches: 346411
+	Swaps: 0
+	File system inputs: 84072
+	File system outputs: 256
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
