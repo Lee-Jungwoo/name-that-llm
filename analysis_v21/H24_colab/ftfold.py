@@ -59,7 +59,7 @@ for k in [int(x) for x in a.folds.split(',')]:
     oof[te] = E.predict(model, [ids[i] for i in te], dev, a.tok_budget)
     post = E.within_ba(oof[te_off], y12[te_off]); curve.append(dict(fold=k, pre=ba_pre, post=post, n_train=len(trn), n_te=len(te)))
     log(f'fold {k}: n_train {len(trn)} steps {total} pre {ba_pre} post {post}')
-    (out / 'curve.json').write_text(json.dumps(curve, indent=1))
+    (out / 'curve_ft.json').write_text(json.dumps(curve, indent=1))  # measure_h22 미결 길은 a 꼴 curve.json만 읽음
     del model, opt; torch.cuda.empty_cache()
 done = ~np.isnan(oof).any(1); log('rows with OOF', int(done.sum()), '/', len(tr))
 np.savez_compressed(out / 'train_logits.npz', ids=tr.id.astype(str).values, logits=np.nan_to_num(oof), classes=np.array(E.CLASSES), done=done)
