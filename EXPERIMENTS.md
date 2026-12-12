@@ -7704,6 +7704,11 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - yuna5577 표(CC0) · B0 A 근사 OOF 0.6402 · H17 결정 틀. Gemma → Gemini −0.0004(9/10), Qwen3-8B → qwen 짝 −0.0030(0/8), Kimi-K3 → kimi 짝 −0.0007(0/2). head 단독 무리 안 BA가 세 회사 모두 Llama 대조 아래(0.377 < 0.427, 0.453 < 0.467, 0.381 < 0.529) → 같은 회사 효과 없음.
 - 사후 비 판: Kimi-K3 − Llama +0.0015(묶음, 바뀐 행 13, R43 시간으로 순손실). 남은 칸 G1 gpt-oss-20b GPT 무리 안(PC 3060 약 40분, E × p +0.00004).
 
+## 실험 21-H44. Av734p20에 붙었지만 안 쓰는 입력 · halley1812 LoRA 4종 · R1B-05 OOF를 B + q38r4 위에서 거르기 — 주 줄 11개 모두 FAIL (서버 CPU 약 2분, 받기 약 247MB, GPU 0, 제출 0)
+- design `19a62d7`(결과 전). 자세한 것: [result.md](analysis_v21/H44_mounted/result.md).
+- Bq = B 0.7109 + q38r4 → 0.7309. halley olmo13b_p4 · p5 · gemma9b · glm9b −0.0037 ~ −0.0007, WeMM-4B −0.0015(B 위만 +0.0085), document-modernbert e2 −0.0063, deberta e2 −0.0022, validation-cache diverse · finetuned(시나리오 1) −0.0011 · +0.0007 → PASS 0. q35-heads는 diverse 사본.
+- 참고 줄: 참 무리 6행 스택(diverse · finetuned s6)만 Bq 위 +0.0144 · +0.0133(A lora24 대역 위 +0.009) — 대리에 A의 무리 처리가 없어 부풀림(추정). specialists · ntl673-sibling · gemma/olmo2/qwen25/smollm3 readout은 OOF 없음 → 대리 없음, TabICL 라이선스 제외.
+
 ## 실험 21-H34. 공개 판독기 직교성(siddhantrajhans 정직 OOF · Ministral-3-8B 잠금 540) — R3-01 q38r 강한 PASS, R1-04 · R3-04 FAIL (서버 CPU 약 1분, 받기 약 4MB, GPU 0, 제출 0)
 - design `5f208c0`(결과 전). 자세한 것: [result.md](analysis_v21/H34_r3readers/result.md).
 - 기준 B = H5 M1b(w321 + nq8 + PB-115 mt_lr) 0.7109. q38r4 OOF(27B late) **+0.0200 [+0.0093, +0.0308]**(2 SD 0.0110), 다른 27B 대역을 먼저 넣어도 +0.0096 ~ +0.0111, 낮은 확신 25 % 행만 +0.0170.
