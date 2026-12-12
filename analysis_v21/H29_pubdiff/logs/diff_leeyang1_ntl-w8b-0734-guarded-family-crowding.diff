@@ -1,0 +1,1990 @@
+##### /kaggle/working/prefix_variant_stage.py
+--- V46
++++ leeyang1_ntl-w8b-0734-guarded-family-crowding
+@@ -93,4 +93,2 @@
+     y = tr['model'].map(l2i).to_numpy(dtype=np.int64)
+-    g53, gf = l2i['glm-5.3'], l2i['glm-5.3-flash']
+-    y3 = np.where(y == g53, 1, np.where(y == gf, 2, 0))
+ 
+@@ -121,3 +119,3 @@
+             objective='multiclass', num_class=len(labels), n_estimators=220, learning_rate=0.03,
+-            num_leaves=15, min_child_samples=25, subsample=0.8, colsample_bytree=0.7,
++            num_leaves=15, min_child_samples=25, colsample_bytree=0.7,
+             reg_alpha=1.0, reg_lambda=5.0, random_state=sd, verbose=-1, n_jobs=4,
+@@ -152,3 +150,2 @@
+         ap.add_argument(k, required=True)
+-    ap.add_argument('--deadline-mono', type=float, required=True, help='time.monotonic() by which all must be done')
+     ap.add_argument('--post-logits', default='', help='optional path to save post-GLM log-probabilities')
+@@ -171,12 +168,9 @@
+     ap.add_argument('--min-texts', type=int, default=50)
+-    ap.add_argument('--reserve-s', type=float, default=180.0)
+     ap.add_argument('--prefetch', action='store_true')
+     ap.add_argument('--priority-order', action='store_true')
+-    ap.add_argument('--shrink', action='store_true')
+     ap.add_argument('--max-changed', type=float, default=0.25)
+     a = ap.parse_args()
+-    assert a.priority_order or not a.shrink, '--shrink keeps a prefix of the input: it needs --priority-order'
+ 
+     t0 = time.monotonic()
+-    rep = {'status': 'started', 'deadline_left_s': a.deadline_mono - t0}
++    rep = {'status':'started'}
+     out_report = Path(a.report)
+@@ -187,5 +181,2 @@
+         print('V1', json.dumps({k: v for k, v in kw.items() if not isinstance(v, dict)}), flush=True)
+-
+-    def left():
+-        return a.deadline_mono - time.monotonic() - a.reserve_s
+ 
+@@ -217,4 +208,3 @@
+     est = lambda r: (a.fixed_s_flash + a.row_s_flash * r, a.fixed_s_glm53 + a.row_s_glm53 * r)
+-    fits = 1.1 * (a.fixed_s_flash + a.fixed_s_glm53 + (a.row_s_flash + a.row_s_glm53) * cum) <= left()
+-    n_sel = int(min(fits.sum(), int(a.max_cover * len(ids))))
++    n_sel = int(a.max_cover * len(ids))
+     rows = int(cum[n_sel - 1]) if n_sel else 0
+@@ -223,5 +213,5 @@
+          mass_threshold=float(mass[order[n_sel - 1]]) if n_sel else None, est_rows=rows,
+-         est_rows_all=int(cum[-1]), est_flash_s=est_f, est_glm53_s=est_g, left_s=left())
++         est_rows_all=int(cum[-1]), est_flash_s=est_f, est_glm53_s=est_g)
+     if n_sel < a.min_texts:
+-        save(status='fallback_s10', reason=f'only {n_sel} texts fit in the time left')
++        save(status='fallback_s10', reason='sample too small for PB115')
+         return
+@@ -234,19 +224,3 @@
+     times = {}
+-    reserve_flash = 1.05 * (a.fixed_s_glm53 + a.row_s_glm53 * cum[min(a.min_texts, n_sel) - 1])
+-    for tag, segs, reserve in (('flash', a.flash_segs, reserve_flash), ('glm53', a.glm53_segs, 0.0)):
+-        if tag == 'glm53':
+-            m = int(min(n_sel, (1.1 * (a.fixed_s_glm53 + a.row_s_glm53 * cum[:n_sel]) <= left()).sum()))
+-            if m < a.min_texts:
+-                save(status='fallback_s10', reason=f'after Flash only {m} texts fit for GLM-5.3', times=times)
+-                return
+-            if m < n_sel:
+-                save(status='glm53_shrunk', n_selected_flash=n_sel, n_selected=m, cover=m / len(ids),
+-                     mass_threshold=float(mass[order[m - 1]]), left_s=left())
+-                n_sel = m
+-                sel = pick(n_sel)
+-                sel_ids = [ids[i] for i in sel]
+-        budget = left() - reserve
+-        if budget <= 0:
+-            save(status='fallback_s10', reason=f'no time left for {tag}')
+-            return
++    for tag, segs in [('flash', a.flash_segs), ('glm53', a.glm53_segs)]:
+         query = Path(a.work) / f'v1_query_{tag}.csv'
+@@ -255,8 +229,5 @@
+                '--tag', tag, '--work', str(Path(a.work) / 'state'), '--seq-batch', str(a.seq_batch),
+-               '--state-dtype', 'auto', '--max-text-tokens', str(a.max_text_tokens), '--prefix', prefix,
+-               '--budget-s', f'{budget:.0f}']
++               '--state-dtype', 'auto', '--max-text-tokens', str(a.max_text_tokens), '--prefix', prefix]
+         if user_template:
+             cmd += ['--user-template', user_template]
+-        if a.shrink:
+-            cmd += ['--shrink-min', str(a.min_texts)]
+         if a.pack:
+@@ -273,19 +244,5 @@
+         times[tag] = time.monotonic() - t
+-        if code == 3:
+-            save(status='fallback_s10', reason=f'{tag} time budget exceeded', times=times)
+-            return
+         if code != 0:
+             raise RuntimeError(f'V1 {tag} pipeline failed with exit code {code}; see {tag}_pipeline.txt')
+-        if a.shrink:
+-            done = set(pd.read_csv(Path(a.outdir) / f'{tag}_features.csv', dtype={'id': str}).id)
+-            n_done = len(done)
+-            assert n_done >= a.min_texts and set(sel_ids[:n_done]) == done, f'{tag}: kept texts are not the top'
+-            if n_done < n_sel:
+-                shrinks = json.loads((Path(a.outdir) / f'{tag}_timing.json').read_text()).get('shrinks', [])
+-                save(**{f'{tag}_shrunk': {'from': n_sel, 'to': n_done, 'shrinks': shrinks}},
+-                     n_selected=n_done, cover=n_done / len(ids), mass_threshold=float(mass[order[n_done - 1]]))
+-                n_sel = n_done
+-                sel = pick(n_sel)
+-                sel_ids = [ids[i] for i in sel]
+-        save(status=f'{tag}_done', times=times, left_s=left())
++        save(status=f'{tag}_done', times=times)
+ 
+@@ -306,3 +263,3 @@
+             )
+-            member_mode = f'pb115_lr_lgb_direct3 ({time.monotonic() - t_pb:.1f}s)'
++            member_mode = f'pb115_lr_lgb_marginal3 ({time.monotonic() - t_pb:.1f}s)'
+         except Exception as _e_pb:
+##### clm_member.py
+--- V46
++++ leeyang1_ntl-w8b-0734-guarded-family-crowding
+@@ -7,3 +7,3 @@
+ Writes NPZ (no pickle): ids, ok, ntok, mean_lp (n, 4), feats (n, 54), p (n, 4) [+ off, lp with --save_lp] and <out>.json.
+-usage: python clm_member.py --base DIR --assets DIR --train_csv CSV (--texts CSV | --smoke) --out NPZ [--deadline UNIX]"""
++usage: python clm_member.py --base DIR --assets DIR --train_csv CSV (--texts CSV | --smoke) --out NPZ"""
+ import os
+@@ -93,3 +93,3 @@
+ 
+-def read(model, tok_ids, enc, pad, device, bs, deadline=None):
++def read(model, tok_ids, enc, pad, device, bs):
+     """tok_ids: list of text token-id lists. Returns lp list (4, T) or None per text (None = not finished or non-finite)."""
+@@ -99,4 +99,2 @@
+     for b in range(0, len(jobs), bs):
+-        if deadline and time.time() > deadline:
+-            log(f'deadline: stopped after {b} of {len(jobs)} sequences'); break
+         jb = jobs[b:b + bs]; vs = lp_split(model, [enc(tok_ids[i], c) for i, c in jb], pad, device)
+@@ -117,3 +115,3 @@
+     ap.add_argument('--texts', default=''); ap.add_argument('--smoke', action='store_true'); ap.add_argument('--out', required=True)
+-    ap.add_argument('--deadline', type=float, default=0.); ap.add_argument('--bs', type=int, default=8)
++    ap.add_argument('--bs', type=int, default=8)
+     ap.add_argument('--device', default='cuda:0'); ap.add_argument('--dtype', default='fp16', choices=['fp16', 'bf16', 'fp32'])
+@@ -166,3 +164,3 @@
+     if a.device.startswith('cuda'): torch.cuda.synchronize()
+-    t = time.time(); lps = read(model, T, enc, pad, a.device, a.bs, a.deadline or None)
++    t = time.time(); lps = read(model, T, enc, pad, a.device, a.bs)
+     if a.device.startswith('cuda'): torch.cuda.synchronize()
+##### gsq_stage.py
+--- V46
++++ leeyang1_ntl-w8b-0734-guarded-family-crowding
+@@ -43,3 +43,3 @@
+ 
+-def run(assets, ids, texts, groups, work, labels, log=print, timeout=None):
++def run(assets, ids, texts, groups, work, labels, log=print):
+     assets, work = Path(assets), Path(work)
+@@ -68,8 +68,3 @@
+         process = subprocess.Popen(command, env=env, start_new_session=True)
+-        try:
+-            code = process.wait(timeout=timeout)
+-        except subprocess.TimeoutExpired:
+-            os.killpg(process.pid, signal.SIGKILL)
+-            process.wait()
+-            raise TimeoutError(f'GSQ stage exceeded {timeout:.0f} s')
++        code = process.wait()
+         if code != 0:
+##### infer.py
+--- V46
++++ leeyang1_ntl-w8b-0734-guarded-family-crowding
+@@ -28,13 +28,2 @@
+ p.add_argument('--sinkhorn_target_mix', type=float, default=0.35)
+-p.add_argument('--atlas_dir', default='')
+-p.add_argument('--atlas_base', default='')
+-p.add_argument('--atlas_mode', default='off', choices=['off', 'head', 'lite', 'mix'])
+-p.add_argument('--atlas_member_w', type=float, default=0.0)
+-p.add_argument('--atlas_k', type=int, default=6)
+-p.add_argument('--atlas_w', type=float, default=0.0)
+-p.add_argument('--atlas_margin', type=float, default=0.0)
+-p.add_argument('--atlas_bs', type=int, default=4)
+-p.add_argument('--atlas_chunk', type=int, default=3)
+-p.add_argument('--atlas_workers', type=int, default=2)
+-p.add_argument('--atlas_deadline', type=float, default=0.0)
+ p.add_argument('--save_lp', default='')
+@@ -44,4 +33,2 @@
+ p.add_argument('--native_cent', type=int, default=1)
+-p.add_argument('--native_deadline', type=float, default=0.0)
+-p.add_argument('--optional_deadline', type=float, default=0.0)
+ p.add_argument('--native_work', default='/kaggle/temp/native')
+@@ -51,4 +38,2 @@
+ p.add_argument('--gsq_share', type=float, default=0.0)
+-p.add_argument('--gsq_deadline', type=float, default=0.0)
+-p.add_argument('--gsq_timeout', type=float, default=0.0)
+ p.add_argument('--gsq_work', default='/kaggle/temp/gsq')
+@@ -65,3 +50,3 @@
+ train = pd.read_csv(os.path.join(a.data, 'train.csv'))
+-test = pd.read_csv(os.path.join(a.data, 'test.csv'))
++test = pd.read_csv(os.path.join(a.data, 'test.csv'), dtype={'id': str})
+ train['text'] = train.text.fillna(''); test['text'] = test.text.fillna('')
+@@ -71,12 +56,45 @@
+ def capped_agglo(S, cap=18, thr=0.02):
+-    n = len(S); A = S.astype(np.float32).copy(); np.fill_diagonal(A, -np.inf)
+-    size = np.ones(n, np.int32); alive = np.ones(n, bool); lab = np.arange(n)
++    import numpy as np
++    A = np.array(S, dtype=np.float32, copy=True)
++    n = len(A)
++    if A.shape != (n, n) or not np.isfinite(A).all():
++        raise ValueError("Expected finite square prompt similarities")
++    labels = np.arange(n)
++    if n < 2 or cap < 2:
++        return labels
++    np.fill_diagonal(A, -np.inf)
++    size = np.ones(n, np.int32)
++    rows = np.arange(n)
++    best = A.argmax(axis=1)
++    peak = A[rows, best]
+     while True:
+-        ok = (size[:, None] + size[None, :] <= cap) & alive[:, None] & alive[None, :]
+-        M = np.where(ok, A, -np.inf); k = int(np.argmax(M)); i, j = divmod(k, n)
+-        if not np.isfinite(M[i, j]) or M[i, j] < thr: break
+-        new = (size[i] * A[i] + size[j] * A[j]) / (size[i] + size[j])
+-        A[i] = new; A[:, i] = new; A[i, i] = -np.inf; A[j] = -np.inf; A[:, j] = -np.inf
+-        size[i] += size[j]; alive[j] = False; lab[lab == j] = i
+-    return lab
++        i = int(peak.argmax())
++        j = int(best[i])
++        if not np.isfinite(peak[i]) or peak[i] < thr:
++            break
++        # Identical arithmetic and row-major tie order to the original full scan.
++        A[i] = (size[i] * A[i] + size[j] * A[j]) / (size[i] + size[j])
++        size[i] += size[j]
++        size[j] = cap
++        # Once the cap forbids a merge, larger descendants cannot make it valid.
++        A[i, size + size[i] > cap] = -np.inf
++        A[i, i] = -np.inf
++        A[:, i] = A[i]
++        A[j, :] = A[:, j] = -np.inf
++        labels[labels == j] = i
++        # Only rows using a replaced column require a new maximum. In the rest
++        # the only potential challenger is the merged cluster in column i.
++        stale = ((best == i) | (best == j)) & np.isfinite(peak)
++        stale[i] = True
++        stale[j] = False
++        peak[j] = -np.inf
++        r = rows[stale]
++        best[r] = A[r].argmax(axis=1)
++        peak[r] = A[r, best[r]]
++        value = A[:, i]
++        improved = (value > peak) | ((value == peak) & (best > i))
++        peak[improved] = value[improved]
++        best[improved] = i
++    return labels
++
+ 
+@@ -252,3 +270,3 @@
+     _tk = lambda tx: [x + ([_eos] if _eos is not None else []) for x in tok(list(tx), truncation=True, max_length=spec.get('max_len', 384) - (1 if _eos is not None else 0))['input_ids']]
+-    enc = _tk(texts)
++    enc = [row if len(row) else [tok.pad_token_id] for row in _tk(texts)]
+     order = np.argsort([len(x) for x in enc]); bs = spec.get('bs', 16)
+@@ -257,3 +275,3 @@
+     if train_texts is not None:
+-        enc_tr = _tk(train_texts)
++        enc_tr = [row if len(row) else [tok.pad_token_id] for row in _tk(train_texts)]
+     def featurize(enc_, norms, hid):
+@@ -276,3 +294,3 @@
+                 mask = att.unsqueeze(-1).float()
+-                mask[:, 0] = 0
++                mask[:, 0] = (att.sum(1) == 1).float().unsqueeze(1)
+                 mg = {d_: mask.to(d_) for d_ in {hs[l].device for l in L}}
+@@ -416,6 +434,2 @@
+ for spec in specs:
+-    if spec.get('optional') and a.optional_deadline and time.time() > a.optional_deadline:
+-        log('MEMBER SKIPPED (time):', spec['name'])
+-        failed.append(spec['name'])
+-        continue
+     try:
+@@ -500,89 +514,22 @@
+ P = blend(LP)
+-write(P, 'blend without ATLAS')
+-
+-
+-def atlas_lite(k):
+-    import atlas_infer
+-    scorer = atlas_infer.Scorer(a.atlas_base, a.atlas_dir, log=log)
++write(P, 'initial stack')
++
++
++if a.gsq_share > 0 and a.gsq_dir:
+     try:
+-        enc = scorer.encode(test.text.values)
+-        to_b = np.array([scorer.labels.index(l) for l in LABELS])
+-        cand = np.argsort(-P, 1)[:, :k]
+-        mean_lp, done = scorer.run_candidates(enc, to_b[cand], a.atlas_deadline or None, workers=a.atlas_workers)
+-        lp = scorer.candidate_logprobs(mean_lp[done], to_b[cand][done])
+-    finally:
+-        scorer.close()
+-    rows = np.repeat(lp.min(1, keepdims=True), 18, 1)
+-    np.put_along_axis(rows, cand[done], lp, 1)
+-    term = np.zeros((len(test), 18))
+-    term[done] = rows
+-    return term, done
+-
+-
+-def atlas_scores(rows, calibrate):
+-    import atlas_infer
+-    scorer = atlas_infer.Scorer(a.atlas_base, a.atlas_dir, log=log)
+-    try:
+-        enc = scorer.encode(test.text.values)
+-        out, done = scorer.run(enc, rows, deadline=a.atlas_deadline or None, batch=a.atlas_bs, chunk=a.atlas_chunk, workers=a.atlas_workers)
+-        order = [scorer.labels.index(l) for l in LABELS]
+-        if calibrate:
+-            res = np.zeros((len(test), 18))
+-            res[done] = scorer.calibrated(out[done])
+-        else:
+-            raw = out[..., 1:].mean(-1)
+-            res = np.divide(raw, raw.sum(1, keepdims=True), out=np.zeros_like(raw), where=raw.sum(1, keepdims=True) > 0)
+-    finally:
+-        scorer.close()
+-    return res[:, order], done
+-
+-
+-if a.atlas_mode != 'off' and a.atlas_dir:
+-    if a.atlas_deadline and time.time() > a.atlas_deadline - 600:
+-        log('ATLAS SKIPPED: not enough time left')
+-    else:
+-        try:
+-            if a.atlas_mode == 'lite':
+-                term, done = atlas_lite(a.atlas_k)
+-                P = blend({**LP, 'atlas': a.atlas_member_w * term})
+-                log(f'atlas lite top-{a.atlas_k} on {int(done.sum())}/{len(test)} rows at weight {a.atlas_member_w}', gpu_mem())
+-            elif a.atlas_mode == 'head':
+-                lp, done = atlas_scores(np.arange(len(test)), True)
+-                P = blend({**LP, 'atlas': a.atlas_member_w * lp})
+-                log(f'atlas head on {int(done.sum())}/{len(test)} rows at weight {a.atlas_member_w}', gpu_mem())
+-            else:
+-                top2 = np.sort(P, 1)
+-                margin = top2[:, -1] - top2[:, -2]
+-                rows = np.where(margin < a.atlas_margin)[0] if a.atlas_margin > 0 else np.arange(len(test))
+-                A_, done = atlas_scores(rows, False)
+-                use = rows[done[rows]]
+-                mixed = P.copy()
+-                mixed[use] += a.atlas_w * (A_[use] - P[use])
+-                P = mixed / mixed.sum(1, keepdims=True)
+-                log(f'atlas mixed on {len(use)}/{len(rows)} rows at weight {a.atlas_w}', gpu_mem())
+-        except Exception as _e:
+-            log('ATLAS SKIPPED:', repr(_e))
+-        write(P, 'final blend')
+-
+-
+-if a.gsq_share > 0 and a.gsq_dir:
+-    if a.gsq_deadline and time.time() > a.gsq_deadline:
+-        log('GSQ SKIPPED: not enough time left')
+-    else:
+-        try:
+-            import gsq_stage as _gs
+-            import shutil as _sh
+-            _sh.rmtree('/tmp/llama-3.1', ignore_errors=True)
+-            gc.collect()
+-            torch.cuda.empty_cache()
+-            Q27 = _gs.run(a.gsq_dir, test['id'].astype(str).tolist(), test.text.tolist(), Gte, a.gsq_work, LABELS, log, a.gsq_timeout or None)
+-            _agree = float((Q27.argmax(1) == P.argmax(1)).mean())
+-            log(f'GSQ 27B agreement with the blend {_agree:.3f}')
+-            if _agree < a.gsq_min_agree:
+-                raise RuntimeError(f'GSQ agreement {_agree:.3f} below {a.gsq_min_agree}: refusing to use it')
+-            P = (1 - a.gsq_share) * P + a.gsq_share * Q27
+-            P /= P.sum(1, keepdims=True)
+-            write(P, 'blend with GSQ 27B')
+-        except Exception as _e:
+-            log('GSQ SKIPPED:', repr(_e))
++        import gsq_stage as _gs
++        import shutil as _sh
++        _sh.rmtree('/tmp/llama-3.1', ignore_errors=True)
++        gc.collect()
++        torch.cuda.empty_cache()
++        Q27 = _gs.run(a.gsq_dir, test['id'].astype(str).tolist(), test.text.tolist(), Gte, a.gsq_work, LABELS, log)
++        _agree = float((Q27.argmax(1) == P.argmax(1)).mean())
++        log(f'GSQ 27B agreement with the blend {_agree:.3f}')
++        if _agree < a.gsq_min_agree:
++            raise RuntimeError(f'GSQ agreement {_agree:.3f} below {a.gsq_min_agree}: refusing to use it')
++        P = (1 - a.gsq_share) * P + a.gsq_share * Q27
++        P /= P.sum(1, keepdims=True)
++        write(P, 'blend with GSQ 27B')
++    except Exception as _e:
++        log('GSQ SKIPPED:', repr(_e))
+ 
+@@ -605,6 +552,6 @@
+     cmd = [sys.executable, '-u', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'native_q8.py'), '--base', a.native_base, '--assets', a.native_dir,
+-           '--query', os.path.join(a.data, 'test.csv'), '--out', out, '--work', a.native_work, '--deadline', str(a.native_deadline)]
++           '--query', os.path.join(a.data, 'test.csv'), '--out', out, '--work', a.native_work]
+     env = dict(os.environ, HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', TOKENIZERS_PARALLELISM='false')
+     code = subprocess.run(cmd, env=env).returncode
+-    if not os.path.exists(out):
++    if code != 0 or not os.path.exists(out):
+         raise RuntimeError(f'native worker produced nothing (exit code {code})')
+@@ -612,2 +559,3 @@
+     folds = z['folds'].tolist()
++    if folds != list(range(5)): raise ValueError(f'Incomplete embedding folds: {folds}')
+     assert z['ids'].astype(str).tolist() == test['id'].astype(str).tolist(), 'native row order differs'
+@@ -632,14 +580,11 @@
+ if a.native_share > 0 and a.native_dir and a.native_base:
+-    if a.native_deadline and time.time() > a.native_deadline - 1500:
+-        log('NATIVE SKIPPED: not enough time left')
+-    else:
+-        try:
+-            probs = native_stage(P)
+-            changed = int((probs.argmax(1) != decide(P)).sum())
+-            write_pred(probs.argmax(1), 'final blend with native q8')
+-            save_final_logits(np.log(np.maximum(probs, 1e-15)))
+-            log(f'native q8 at share {a.native_share}: {changed}/{len(test)} decisions differ from the blend-only decision', gpu_mem())
+-        except Exception as _e:
+-            log('NATIVE SKIPPED:', repr(_e))   # ours (council 7 reviewer): no silent blend-only fallback: remove the submission
+-            if os.path.exists(a.out): os.remove(a.out)   # so the notebook's submission check fails visibly
+-            raise
++    try:
++        probs = native_stage(P)
++        changed = int((probs.argmax(1) != decide(P)).sum())
++        write_pred(probs.argmax(1), 'final blend with native q8')
++        save_final_logits(np.log(np.maximum(probs, 1e-15)))
++        log(f'native q8 at share {a.native_share}: {changed}/{len(test)} decisions differ from the blend-only decision', gpu_mem())
++    except Exception as _e:
++        log('NATIVE SKIPPED:', repr(_e))   # ours (council 7 reviewer): no silent blend-only fallback: remove the submission
++        if os.path.exists(a.out): os.remove(a.out)   # so the notebook's submission check fails visibly
++        raise
+##### native_q8.py
+--- V46
++++ leeyang1_ntl-w8b-0734-guarded-family-crowding
+@@ -203,3 +203,3 @@
+ 
+-    def predict(self, texts, folds=range(5), batch_size=4, deadline=None, on_fold=None):
++    def predict(self, texts, folds=range(5), batch_size=4, on_fold=None):
+         torch = self.torch
+@@ -211,5 +211,2 @@
+         for fold in folds:
+-            if deadline is not None and time.time() > deadline:
+-                self.log(f'native: deadline reached before fold {fold}')
+-                break
+             self.load_fold(fold)
+@@ -261,3 +258,2 @@
+     p.add_argument('--batch', type=int, default=4)
+-    p.add_argument('--deadline', type=float, default=0.0)
+     p.add_argument('--limit', type=int, default=0)
+@@ -276,3 +272,3 @@
+     log('native: backbone and heads built')
+-    res, finite = model.predict(texts, batch_size=a.batch, deadline=a.deadline or None,
++    res, finite = model.predict(texts, batch_size=a.batch, 
+                                 on_fold=lambda r, f: save(a.out, frame.id.values, model.labels, r, f))
+##### pipe.py
+--- V46
++++ leeyang1_ntl-w8b-0734-guarded-family-crowding
+@@ -43,3 +43,3 @@
+ 
+-def pipelined(batches, work, store, fallback, workers=2, deadline=None, tag='pipe', log=print):
++def pipelined(batches, work, store, fallback, workers=2, tag='pipe', log=print):
+     batches = list(batches)
+@@ -56,4 +56,2 @@
+         while not stop.is_set():
+-            if deadline is not None and time.time() >= deadline:
+-                return
+             with lock:
+@@ -76,3 +74,3 @@
+     if workers == 1:
+-        while queue and not (deadline is not None and time.time() >= deadline):
++        while queue:
+             b = queue.popleft()
+@@ -96,4 +94,2 @@
+     for b in rest:
+-        if deadline is not None and time.time() >= deadline:
+-            break
+         fallback(b)
+##### NEW /kaggle/temp/v1/features.py
+"""Per-text likelihood features from the per-token scores of ntl-segrun.
+
+Per scored token: lp = log-prob of the true token, H = entropy of the next-token distribution,
+m2 = E_p[logp^2] (so Var_p[logp] = m2 - H^2), rank = how many tokens beat the true one (0 = top-1).
+"""
+import numpy as np
+import pandas as pd
+
+
+def one(s, n_chars):
+    lp, h, m2, rank = s[:, 0].astype(np.float64), s[:, 1].astype(np.float64), s[:, 2].astype(np.float64), s[:, 3]
+    n = len(lp)
+    var = np.maximum(m2 - h * h, 1e-9)
+    half = max(n // 2, 1)
+    q = np.quantile(lp, [0.05, 0.10, 0.25, 0.50, 0.75, 0.90]) if n else np.zeros(6)
+    return {
+        'n_tok': n,
+        'lp_mean': lp.mean(),
+        'lp_std': lp.std(),
+        'lp_q05': q[0], 'lp_q10': q[1], 'lp_q25': q[2], 'lp_q50': q[3], 'lp_q75': q[4], 'lp_q90': q[5],
+        'lp_min': lp.min(),
+        'ent_mean': h.mean(),
+        'ent_std': h.std(),
+        # Fast-DetectGPT analytic curvature: how far the text's log-likelihood sits above the model's own expectation
+        'fdg': (lp + h).sum() / np.sqrt(var.sum()),
+        'surprise_mean': (-lp - h).mean(),          # observed surprisal minus expected surprisal
+        'z_mean': ((lp + h) / np.sqrt(var)).mean(),
+        'logrank_mean': np.log1p(rank).mean(),
+        'top1': (rank == 0).mean(),
+        'top5': (rank < 5).mean(),
+        'top20': (rank < 20).mean(),
+        'rank_ge100': (rank >= 100).mean(),
+        'lp_mean_first': lp[:half].mean(),
+        'lp_mean_second': lp[half:].mean() if n > half else lp.mean(),
+        'bpc': -lp.sum() / max(n_chars, 1) / np.log(2),
+        'tok_per_char': n / max(n_chars, 1),
+    }
+
+
+def text_features(scores, texts):
+    return pd.DataFrame([one(s, len(t)) for s, t in zip(scores, texts)])
+
+##### NEW /kaggle/temp/v1/ll_model.json
+{"format": "ntl-v1-ll-model-1", "features": ["flash:n_tok", "flash:lp_mean", "flash:lp_std", "flash:lp_q05", "flash:lp_q10", "flash:lp_q25", "flash:lp_q50", "flash:lp_q75", "flash:lp_q90", "flash:lp_min", "flash:ent_mean", "flash:ent_std", "flash:fdg", "flash:surprise_mean", "flash:z_mean", "flash:logrank_mean", "flash:top1", "flash:top5", "flash:top20", "flash:rank_ge100", "flash:lp_mean_first", "flash:lp_mean_second", "flash:bpc", "flash:tok_per_char", "glm53:n_tok", "glm53:lp_mean", "glm53:lp_std", "glm53:lp_q05", "glm53:lp_q10", "glm53:lp_q25", "glm53:lp_q50", "glm53:lp_q75", "glm53:lp_q90", "glm53:lp_min", "glm53:ent_mean", "glm53:ent_std", "glm53:fdg", "glm53:surprise_mean", "glm53:z_mean", "glm53:logrank_mean", "glm53:top1", "glm53:top5", "glm53:top20", "glm53:rank_ge100", "glm53:lp_mean_first", "glm53:lp_mean_second", "glm53:bpc", "glm53:tok_per_char", "d:lp_mean", "d:lp_q50", "d:ent_mean", "d:top1", "d:logrank_mean", "d:fdg"], "diff_features": ["lp_mean", "lp_q50", "ent_mean", "top1", "logrank_mean", "fdg"], "mean": [121.38532789922193, -2.4260019501236796, 2.977902222946341, -8.391377165278668, -6.508596439686649, -3.626004445559451, -1.2642393094367061, -0.2138849301170523, -0.022619060259504085, -14.894307147135953, 1.5255739335159824, 1.1579562513662212, -5.638152610411089, 0.9004280166076971, -0.6082919878361244, 1.1036535455983696, 0.5002127088667474, 0.7553078489867455, 0.8790082703416411, 0.049843302664741476, -2.785688071305161, -2.069375010471187, 0.6219789663417534, 0.17556811209707204, 121.38532789922193, -2.5812442425346966, 3.2158897458871207, -9.066232017209328, -7.024507404195241, -3.854065645277699, -1.2853007953774105, -0.21743587987209614, -0.02422422299792892, -15.983028637298437, 1.41995134286995, 1.0999446624988136, -7.8392950573889415, 1.1612928996647467, -0.9224403182872035, 1.1451894410855874, 0.4923752879199216, 0.7471018048206269, 0.8714704465538589, 0.05376077384672739, -2.9355549012736515, -2.229978006170103, 0.6611323240273932, 0.17556811209707204, 0.15524229241101686, 0.02106148594070437, 0.10562259064603255, 0.007837420946825857, -0.041535895487217485, 2.2011424469778524], "scale": [38.592979005558206, 0.5393137892044101, 0.4004671083600173, 1.3604275989678145, 1.2496975058838489, 1.0145578148724628, 0.5807562839256815, 0.19003109256245265, 0.04366605490416353, 2.856073261174058, 0.38003040846010067, 0.1832553083175586, 1.6211732061520345, 0.31575523872262196, 0.31718755107040475, 0.31254367165309466, 0.07798596643535212, 0.07870559959041155, 0.057241111741293794, 0.03160431312388449, 0.6720116954953225, 0.5398873747255816, 0.203152673044373, 0.03392095256315838, 38.592979005558206, 0.5637662708338721, 0.46233328448677286, 1.5212671145338694, 1.3239677570473984, 1.0497230506203583, 0.6234540311275364, 0.19750661004161096, 0.04614845713113082, 3.2465782509115204, 0.3888506410580733, 0.1881766155893005, 2.3263538090801212, 0.3523878334710465, 0.7358605765826416, 0.32851707276490555, 0.08039721571282175, 0.0793708152300281, 0.05852354681249675, 0.03372514760296747, 0.6773229570182222, 0.6234700953075106, 0.21227468616264136, 0.03392095256315838, 0.24464169712519823, 0.2835598734855828, 0.16578395252326922, 0.042042815001667996, 0.12838625838174414, 2.16440010550044], "coef": [[-0.031476498133259714, 0.10028463146029108, 0.023551787684195916, -0.09040435008702723, -0.03908015848825789, 0.09026628237677363, 0.19966401542739987, 0.008231865358579765, 0.1490881600357796, -0.08336997005033941, -0.09777861119955773, -0.19392673789615608, 0.40216771886913605, -0.0536049349726127, -0.14594911765899907, -0.0026164762597721187, 0.07902879638636295, 0.019823967062145204, -0.15735114528507657, 0.1819920949595595, 0.07841152686258508, 0.1034102592236056, 0.04021483974681796, 0.1850309389465541, -0.031476498133259714, 0.07678634641704742, -0.007964892239584874, 0.031576684657081064, 0.07825440281464306, 0.09479658336848466, 0.17338086314815376, 0.14347009088819002, 0.026255386127865335, 0.05415312618220648, -0.12142705079108655, -0.1633176699959422, 0.1005029515142811, 0.01114520422774843, 0.02022806263551967, -0.024137822609494704, 0.07814724090911519, 0.18253226280632873, 0.07021581842441799, 0.1577777947338406, -0.004764497408323129, 0.14649109111321962, 0.06380261763957557, 0.1850309389465541, 0.04412711548430751, 0.027723011322363073, 0.06067017245028081, -0.0028467057287689277, 0.05539474254651778, 0.1932073950043523], [-0.23488641737371743, 0.03775135402638909, -0.12354617758854304, 0.03296810432397082, -0.044172398401426505, 0.07940378113372078, 0.027905857737650624, -0.06384567418475307, 0.02175859048330302, -0.1721024178155427, -0.09384433905734615, 0.002256613964251526, 0.010060795773377932, 0.0484675306670253, 0.20111310614053912, -0.06318357060705973, -0.017865478122284596, 0.02426223158972952, 0.034640308555689364, -0.08599547459226346, -0.166555888277028, 0.27884247791070577, -0.03994674160733936, 0.043128054411826794, -0.23488641737371743, 0.10813131017820159, 0.049104386635942174, -0.07219014285439408, 0.08175399802475032, 0.20843705674144378, 0.01277591865183336, 0.08678281061209833, 0.15282657142913514, 0.00997568835991234, -0.11301780137856762, -0.0891175831192379, -0.105255942240858, -0.048281295114331685, -0.06444048482607083, -0.09126623936615601, -0.03501511142483295, 0.10899907988167419, -0.006546296310138534, -0.044079659331990484, -0.021804643076097956, 0.21717865324964203, -0.10070507478156114, 0.043128054411826794, -0.1659609142230508, 0.029063718195842442, 0.049964679254681836, 0.033819355083106656, 0.07971953371142905, 0.12066754849853331], [-0.09027004305316196, 0.09532843588238626, -0.04545983666303509, 0.12235931379203885, 0.022174811346888534, 0.16121859447243891, 0.10317049931061426, -0.10756795563649417, 0.0076465932616408645, -0.08547148136791798, -0.08253760502743232, -0.04837289772473218, 0.024747353839867172, -0.0634831596266078, 0.04024074544560749, 0.00788531568936723, -0.08380082467801561, -0.08197855098494607, 0.04304606964517915, 0.037556462376617236, 0.002901527012454225, 0.19361518914818002, 0.029394393208411085, 0.04502929886135963, -0.09027004305316196, 0.1055825376563887, -0.03581989506776347, -0.08944109659670402, -0.10798442700949358, 0.25947832618684696, 0.08847933877061225, -0.10655112430016582, -0.07070519559832386, 0.09748341928437405, -0.08410297164554664, 0.03165716281684261, -0.09827972302055323, -0.07611040034009335, -0.008345881465937748, -0.007221702726160872, -0.09321236054387382, 0.1205057485389388, 0.248740058142094, 0.2594530046736544, -0.014189464254818544, 0.21214596027025945, 0.033349302724152534, 0.04502929886135963, -0.033158425731931604, 0.016765825516543043, 0.008062871387859835, 0.022803562442584708, 0.03767504574588553, 0.1241698123602793], [0.13778889280154608, 0.03699979530397428, 0.05094547812305795, 0.037674181003225574, 0.05079050812811399, 0.2965523121690108, 0.06543873844121238, -0.07479041817645242, -0.11827089550512167, 0.04505769057576572, -0.09568810837524754, -0.02080122496743072, 0.24055747629400476, 0.05197028930329554, 0.1708564084366948, 0.005393646935892943, 0.08320790810708799, 0.07521597163755717, -0.02754912882434592, 0.0693146547425146, -0.143107175721388, 0.24193667698299226, 0.08709220389334844, 0.103097856902268, 0.13778889280154608, 0.006903100381874301, 0.04888892841176577, -0.024158041769738077, -0.0345887722191143, 0.08869032548610407, 0.10200925098295069, -0.05073447318753438, -0.00422373932991831, 0.021054698159201534, -0.13395518979532417, 0.3621961940942221, 0.18469925405212442, 0.13677210643382348, -0.08750520242221525, -0.03740397309015754, 0.051993518416279125, 0.1830878828377808, 0.01913563898996661, 0.1279233326325505, -0.0356205853907969, 0.04517152435117619, 0.110289148869157, 0.103097856902268, 0.06565832740063249, -0.09026002114159981, 0.09484736173207697, 0.05491818311693594, 0.10884026174165091, -0.0183378655314965], [-0.09571772598695984, 0.029891526855180997, 0.08415037306101363, 0.06927900433694709, -0.0798579142558381, 0.0665432366790329, -0.060886116710503986, 0.19225290685186144, 0.006100748477771084, -0.22024783627478223, -0.05352701822126062, -0.062523860485515, 0.08433444022558667, 0.01336789217490057, 0.1417369746798173, 0.021661180242237916, -0.011801532662339569, 0.05621502059226296, 0.22242052442520965, 0.09701160088871831, -0.023880675274506453, 0.10182962592005051, 0.0841616312539866, -0.09768548466317492, -0.09571772598695984, 0.046937135184769135, -0.12603289161189077, -0.04745825954102325, 0.08986636546205184, 0.12018412065082483, 0.009897528765256078, -0.13529841908315596, -0.013393827130654016, 0.06413310736895739, -0.06609291181823342, -0.172487698211519, 0.007283814584954842, -0.002160410957804698, -0.14491506722731218, 0.03683315040364548, -0.0073166623932793325, 0.06748442399327977, 0.024902939872419042, 0.07831660601450138, -0.09698241289057268, 0.198258493143971, 0.07896506195256206, -0.09768548466317492, -0.04226859597069283, -0.14646165756759974, 0.03232144275777088, -0.007899438830330173, -0.04151732446487884, 0.055339123640226605], [-0.00864208500710048, 0.0026749487019297443, 0.08572769530137019, -0.08633121139610232, 0.04525934568784551, 0.11084938398112192, 0.07376953727238854, -0.13900548526957793, 0.09829411763906257, 0.14847008708439965, 0.11771142744957112, -0.3017084501061023, -0.06855764792625567, -0.14624162297750926, 0.09176781868242516, 0.16332196710474772, 0.02870217994710692, -0.20550311894630924, -0.04478452505145586, -0.08792650980852193, -0.03735573803524979, 0.05511096700759692, -0.04934895846527344, -0.10300941995924938, -0.00864208500710048, -0.022217385200165116, 0.18895474885736976, -0.028193832349130026, -0.23823045276632604, 0.010623077725745705, 0.03153115618551901, 0.012854697259336469, 0.16113367719437355, -0.0642244934564892, 0.15957857146582735, 0.07674572799471586, -0.09487388901108353, -0.14054633193149424, 0.09629791575474918, 0.07425028187283218, -0.03186898924492477, -0.13905204329068133, -0.1359590638256985, 0.10488013678022823, 0.09149795072658393, -0.13572282002438124, -0.11269029872044552, -0.10300941995924938, 0.0570959459752016, 0.08176014334564968, -0.10446311416725235, 0.11418229832279035, 0.20759824566615595, 0.05062206886327765], [-0.08259478470566303, -0.05139343421037613, 0.008781825167728135, -0.14029894030472362, -0.08377531068804708, 0.030319298961760152, 0.020247054479144024, 0.024396947747034485, 0.2638325433300283, 0.12373125200831364, 0.12425491814936841, -0.02957984293232846, -0.2721164249792365, -0.061767651527037185, -0.003624796271095008, 0.1133357989222381, 0.0014962428066886122, -0.1288545628746828, -0.03258757783024489, 0.00033155112919324055, -0.1889137945893927, 0.1216351250107066, -0.11095528287975148, -0.09992556507041984, -0.08259478470566303, -0.0496384631812202, -0.09306156023576856, 0.32079583511046156, 0.022246552935974915, -0.13718392863772358, 0.054807861076361666, 0.05526871764768316, -0.1244127340124587, -0.02048458197544872, 0.1503139363767561, 0.03213346993076278, -0.2799063947611695, -0.08645355017617565, -0.12513254414101152, 0.15991128282922587, -0.010120103788325343, -0.21096281969081762, -0.2590666806880791, -0.020893552033366996, 0.15004449150165342, -0.2563056136475348, -0.11278803219205868, -0.09992556507041984, 0.001092632762594095, -0.07903649247088036, -0.06773287191959726, 0.022127778755318555, -0.13327905983027105, 0.09703078925869539], [-0.029578747941580653, -0.0544138946541167, -0.09789900931902272, 0.05018338843941251, -0.05911696888154548, -0.16448578117413665, -0.08849847270879618, 0.14959836063736318, 0.2916392558093849, 0.0527756962942427, 0.0441986618663107, 0.23203478258831683, -0.25243868694709976, 0.039743847923490644, -0.03351371619154146, 0.06143569063875552, -0.006962671031488783, -0.17583990914391168, -0.23292746987127877, -0.044921531202419186, -0.12839194680636665, 0.04432278862424783, -0.10690255256388259, -0.22259502780821835, -0.029578747941580653, -0.04213096561373265, -0.1272003396831082, -0.11166852922477186, 0.02781261785247103, -0.17899696033144213, -0.0792326447705277, 0.0948667797509799, 0.29577494241602015, 0.08256859583238478, 0.05755091217537189, 0.13683934098531134, -0.25229275842927806, 0.0038971500925181054, 0.09113540157912117, 0.06983490857407364, -0.07862651475283629, -0.18540784498013432, -0.03421363565248193, 0.0814873464074042, -0.1495327197494241, 0.07861060168234994, -0.11464804247034592, -0.22259502780821835, -0.022866692008493915, -0.0070465977425358895, -0.03366956503008204, 0.1374399463437411, -0.029135699302465602, 0.08208989809643373], [-0.0766681792885646, -0.01933082324993079, -0.10801579354702974, -0.15760026609939223, 0.011443637969413768, -0.1604370969307811, -0.0009397739273462057, 0.13218086822339134, 0.23624829435543743, 0.16234528098713227, 0.05643156884206744, 0.27311469957526097, -0.3157595389009176, -0.03490150366567723, -0.07021057479198799, 0.06983814116648242, 0.11121791074065761, -0.28784717274940014, -0.3472330217560849, 0.09609698502473761, -0.07342771096529126, 0.052056380284254154, -0.12634563445200064, -0.1675982288923229, -0.0766681792885646, -0.03022252807649384, -0.013050317970446668, 0.06289769972122503, 0.031804521941528774, -0.13693717973568753, 0.021206018313207783, -0.12766994227341272, 0.276565534726454, -0.0404495724464645, 0.03718720145375202, 0.299656623809631, -0.25341125457600855, 0.007316299200838786, -0.04188896421229906, 0.09707887616490676, 0.09113395836912318, -0.2705427772213086, -0.3176302601317077, -0.14999022506426518, -0.040289805193929364, -0.00926694237676628, -0.11830823046887463, -0.1675982288923229, 0.02703162417202959, -0.04854973676664999, 0.0421358335733216, 0.032027345081716174, -0.07839311847126418, 0.03586367099886759], [-0.01921875397152377, -0.07618836144333954, -0.014197696319392546, -0.024612068182776396, -0.026057492708962106, -0.025459785144612817, 0.00041553275044079726, -0.05059668178984625, -0.12380130390799099, 0.025058244506741472, 0.013029811310957973, 0.13930554864505484, 0.013351884625357864, 0.11444848717258076, 0.1234365514166985, 0.07469607308111433, 0.08547292096782426, -0.09386986316418272, -0.14883989466836134, 0.06669604087352188, -0.017740697105663703, -0.12335573345836118, 0.14232975828157338, 0.1467235651461456, -0.01921875397152377, 0.21471716524762308, 0.10916412059881218, -0.02386290784150547, 0.19829600608971182, 0.2864380004873019, 0.05212740430033211, 0.23538060056090268, 0.16977187719289757, -0.13721243054075352, -0.18712687405857456, 0.022978104628002313, 0.13994248828042075, -0.13702485163344913, -0.11623265914042215, -0.08796975663783704, 0.2479807334541232, 0.219281388897484, 0.16544836149842945, 0.01120244830583191, 0.047182242986724646, 0.341944176097372, 0.007139099889485608, 0.1467235651461456, -0.6627640804665387, -0.11375980913922087, 0.46877956683185784, -0.31566088459776337, 0.4069388152585312, -0.14041305130447448], [-0.0886319496321701, 0.21649455726689829, 0.17135687568360725, 0.053995872058471665, 0.10015060215059016, 0.3493573445510839, 0.05971924640008341, -0.057999088292242776, -0.017033930605045617, 0.0149850882172794, -0.1108048563662637, 0.09069083089835908, 0.5502538376882649, -0.23641503304743058, -0.11864733480082304, -0.10076981257282043, 0.10755202730784712, 0.46539532529961214, 0.07171202887831495, 0.229377399280934, 0.1721798367544482, 0.21944550526034193, -0.048499670429344645, 0.09058505974283773, -0.0886319496321701, -0.05733537516569727, -0.048177784382374765, 0.15027319370845624, 0.1210154333629609, -0.1642102322389876, 0.029049614593322462, 0.13964231584435746, -0.10939129968682475, -0.001905668764622197, 0.09249229832896742, -0.08717726027434908, 0.2114308064497126, -0.010335030066884304, 0.04046139657641091, -0.08493919368090698, -0.06359124229827148, 0.03930979563538845, -0.17277912596489528, -0.019526594920029745, -0.08712680667478247, -0.010039275376475235, 0.12242312693425496, 0.09058505974283773, 0.6093901915235389, 0.058439962232839926, -0.4709436778051787, 0.32110379896419156, -0.02797022039199095, 0.18489830751918404], [0.21857971630010747, -0.05192666867542844, -0.05329000668909974, 0.09845675964444824, -0.002546632095764033, -0.1091794597936576, -0.030469604223146995, 0.006091499292801335, -0.10973863004614197, 0.10527505810278309, -0.0976941547627128, 0.13083056290852718, 0.05187561494177107, 0.20627216905801044, 0.07532126604831753, -0.07406245558919514, -0.06546369083646104, 0.02398332942132074, 0.16492903477805002, 0.11864620791512104, -0.006955976381876384, -0.09924743549526298, 0.13989752641801298, 0.07662782918159323, 0.21857971630010747, -0.02068162750313779, 0.009905009407532275, -6.320890151246878e-05, -0.18577193748879908, -0.06584131190360949, -0.09475355697634309, -0.18684048635790132, -0.10371228564904782, -0.06780070599907327, -0.037204937378429996, -0.17748041024365038, 0.12149311063329586, 0.07414208233296979, -0.045778465072074136, -0.023102108444943637, -0.013643346009574925, 0.15540306260964362, 0.13714549098157017, -0.047599985506579054, -0.03767310239017692, -0.0035292646319875693, 0.14057092250948866, 0.07662782918159323, -0.06681266776662018, 0.14592711031575697, -0.1366814184583375, -0.0953400043258527, -0.12118364501440523, -0.09172823601235104], [-0.05412095301337113, -0.00801538767940881, 0.038992791216164606, -0.045958296945352306, -0.023240520145722105, 0.0969513042720956, -0.15361855185681741, 0.003464995240811926, -0.057578667766080095, -0.09701920317105524, 0.09812711196473305, 0.08503626503132011, -0.06496345759034564, -0.10441149756696447, -0.21954120359120416, -0.07171114591676057, -0.2218927630257679, -0.046357069607666376, 0.0824310201608545, -0.3520093490642453, 0.0016574847747344514, -0.015375111459084026, -0.05011523255703437, -0.06094596862970035, -0.05412095301337113, -0.06779894417864009, -0.02244045508957585, 0.07940865947682894, -0.053087765703298345, -0.0057592300511876094, -0.15230778491544858, -0.044597240870333794, -0.1651322585219224, -0.05449201444000362, 0.05327755165006158, -0.22081515131574952, 0.019100918723348907, 0.0496775034498265, 0.29537060472221877, -0.03070864539799934, -0.16368718647119185, 0.04372026149165096, 0.11981959622878233, -0.02551928851974509, 0.16510388278573912, -0.29826076822439224, -0.055216548398257584, -0.06094596862970035, 0.13856979093548702, 0.020249561719191678, 0.09997515486615083, -0.09857873525503358, -0.09599586983758811, -0.06918892282110198], [0.1440527621421718, -0.022866813429953784, 0.0022722651003149177, 0.020481301428849533, 0.11677090709087394, -0.1704327643736901, -0.06026390584556655, 0.15771182304121478, -0.32093220679371937, 0.030770895387948485, -0.06588253068356219, -0.16799320879452648, -0.2716098469280805, 0.1183503811217073, -0.03949216790200735, 0.027304607853285857, -0.11003604512817, 0.023396228371319275, 0.03831293682870715, 0.17635906639047233, 0.12458442916355283, -0.19961298103228453, -0.0023084336301138334, -0.06309928124563853, 0.1440527621421718, -0.030725335231822963, -0.08708966812650032, -0.09271700573462592, -0.004442385093066497, 0.05563885992714399, -0.030386785366901644, 0.28918918607259286, -0.12545039864360694, 0.001770741837638881, -0.09716090359622703, 0.0673908418779554, 0.08005369896416827, 0.15637028886659163, -0.028096163354667296, 0.06917264016792142, -0.09023824775441985, -0.19715322528450407, 0.09356386289031939, -0.13653048900803644, -0.043429754362986586, -0.013186264044589849, 0.04703991047968784, -0.06309928124563853, 0.020395214407269987, -0.05661547942724896, 0.07686940991062723, -0.031547922082110776, -0.11052982656194939, -0.289484292802802], [0.07886453372796007, -0.05181357878525833, -0.13031413607730646, 0.0008823014854131659, -0.02960457144794509, -0.302553256301585, 0.0443823070530671, -0.1412982666074471, -0.028041077358504987, 0.062020294909866956, 0.06223724398320064, 0.050648886911797114, -0.16827563861690487, 0.013591958986696127, -0.08276329743530479, -0.04982576218633699, -0.07110084994761402, -0.027621058801797018, 0.2598475484803139, -0.2642277180653465, 0.0357643724426235, -0.14187920243236302, -0.027024889162447593, 0.007147440894443252, 0.07886453372796007, -0.06284434341729246, 0.128608319517315, -0.11871933953649347, 0.09215652379304305, -0.10316623219755508, -0.00631083033354616, -0.04770563718941234, -0.16905983910332462, 0.00851424125040175, 0.0846070584940341, -0.0979035581117109, 0.014912692721168732, 0.007179624145948707, -0.04350526400418464, -0.0529123083336203, -0.006890778999288711, -0.0461226177528738, -0.06630781717891232, -0.13413325611924704, 0.008170385958721642, -0.11911610595850453, 0.010781690381994169, 0.007147440894443252, 0.03059880516043166, 0.10477440253516504, -0.05578020996802052, -0.11870920279021405, 0.014097069368451396, -0.14206992288899548], [0.019549952111113135, -0.08305672675658778, -0.023472762485011078, 0.10407945728127505, -0.04952311684472796, -0.12590303133579944, 0.029334212429815563, 0.043205791411408304, -0.2785628065290129, -0.034878119474499036, 0.04608963057173482, -0.20555011509910137, -0.3013588725156022, 0.08639025912732934, 0.09540593135414346, -0.06344239510538853, -0.1153208850241918, -0.02298727792732419, 0.047873777131741777, -0.08996034943549189, 0.0019148659543887867, -0.17726909875296093, -0.07573364755573142, -0.009179330952579624, 0.019549952111113135, -0.04773879496993035, -0.049626523915009706, -0.06415819683418723, 0.0474150808701884, -0.025013980080524287, 0.011522782667722185, -0.09093334699751689, -0.03838046650650022, 0.06577169147953903, 0.05664492961811423, 0.0030137122687171, -0.08770276356232713, 0.01386854129289565, 0.04466801589882021, 0.03620291403526565, -0.06024102533692141, -0.3049285943781452, 0.02847368703946081, -0.12916734591178455, 0.07344785768202604, -0.17403311244815098, -0.13006831640092542, -0.009179330952579624, -0.07308695051506287, 0.03474434791327871, -0.027209847479710714, -0.0987136555878339, -0.2470809169841815, -0.13145779782367045], [0.18951789965510327, -0.05773321238537052, 0.1770178965202121, 0.09843080585435986, -0.13815121231084257, -0.05265878214825182, -0.18254840713488807, -0.1057566302568775, 0.03484333239454268, 0.09255519130076119, 0.08984977375405523, -0.004076806515548639, 0.0683102493496437, -0.009530574053112674, -0.15529736751921525, -0.034860772553121235, 0.3421718635630689, 0.22499796075359582, 0.07524263438115711, -0.02259158566308672, 0.11654475358900372, -0.2579023571295447, 0.08763851659827877, 0.1105514168007217, 0.18951789965510327, -0.06954724546690555, 0.08202004278143006, -0.012250619460070503, -0.0316436049634807, -0.2172103991671912, -0.17652689156212573, -0.19846208389152128, -0.04710575386229328, -0.0678981079518367, 0.08552525511288686, 0.06021680361714148, 0.1198686917016932, 0.016890029623661568, 0.1671385194026016, -0.04966829284164581, 0.3051990398217905, 0.09721424845172545, 0.06518095513777579, -0.00881304217358772, -0.05651942727107523, -0.060593357861855116, 0.10543699221663548, 0.1105514168007217, 0.032995494161476235, 0.014248375600351292, 0.005362979522249484, 0.051077703216772005, 0.04222701394592973, -0.07767244196266918], [0.023452381369071327, -0.042686348227278986, -0.04660156916922442, -0.14358535663303804, 0.22853648389535303, -0.170351581394525, -0.04682216889475121, 0.023725142409224215, -0.05549211727533449, -0.16995575122109796, 0.04582707580138453, 0.030614953998554156, 0.26942074279743317, 0.017753161901915223, -0.07083922604206459, -0.0844000308436669, -0.13460510937031206, 0.15756854947267754, -0.04918311997836911, -0.12574954575001546, 0.2523708066029715, -0.39756307561282056, 0.02645217390249046, 0.016116846333553817, 0.023452381369071327, -0.058176587060866584, -0.006181227888143645, 0.03992910797010359, -0.13487215790374615, -0.08996689622998834, -0.04726924353037813, -0.06866244448518614, -0.11136019104187203, 0.04904226582007521, 0.06291092578621793, -0.08452865075114228, 0.17243429797610804, 0.023653040553410755, -0.04945922070324702, -0.053954010918948324, -0.12000292195269077, 0.13663176745457012, 0.01987647054667818, -0.10478723095937893, 0.05248640702153449, -0.15974697531335055, 0.024626669835475436, 0.016116846333553817, 0.0399631846994207, 0.008033335558752935, -0.04250876745869843, -0.020203422129249866, -0.06740504712555734, 0.0164639169077116]], "intercept": [-0.32989212720707467, -0.25649779451473415, 0.15369153736774724, 0.2846527748963043, 0.27813545141736745, 0.3373712542384871, 0.20435007623350632, -0.20044885077259966, -0.4333162719598729, -1.3699772876715532, -1.070446354816162, 0.3985076254196239, 0.3378404489044811, 0.3205822273130323, 0.36404091970144153, 0.272664009981679, 0.35698845111934174, 0.35175391034899317], "classes": ["claude-fable-5", "claude-opus-4-6", "claude-opus-4-8", "claude-opus-5", "claude-sonnet-5", "gemini-3.1-pro-preview", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash", "glm-5.3", "glm-5.3-flash", "gpt-5.5", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astra", "kimi-k3", "qwen3.8-max"], "C": 0.05, "W": 1.5, "entropy_ref": 0.5692304418233374, "max_text_tokens": 160, "tok_per_char": 0.19383936500423704, "train_rows": 2699, "source": "experiments/bench/ll_prefixB/L160", "prefix": "[gMASK]<sop><|system|>Reasoning Effort: Low<|user|>{user}<|assistant|><think></think>", "user_template": "Write a single paragraph of about {n_words} words, with no title or headings.", "prefix_rows": 30, "train_changed_in_sample": 0.15561319007039645}
+
+##### NEW /kaggle/temp/v1/run_pipeline.py
+"""Score the same fixed list of texts under each segmented GLM."""
+import argparse
+import glob
+import json
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import threading
+import time
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import features  # noqa: E402
+import segio  # noqa: E402
+
+CHAT_PREFIX = '[gMASK]<sop><|user|><|assistant|><think></think>'
+
+
+def seg_index(path):
+    m = re.search(r'seg(\d+)-of-(\d+)', os.path.basename(path))
+    assert m, path
+    return int(m.group(1)), int(m.group(2))
+
+
+def gguf_kv_u32(path, key):
+    """Read one uint32 metadata value from a GGUF header without the gguf package."""
+    with open(path, 'rb') as f:
+        assert f.read(4) == b'GGUF'
+        _ver, _nt, nkv = struct.unpack('<IQQ', f.read(20))
+
+        def rstr():
+            (n,) = struct.unpack('<Q', f.read(8))
+            return f.read(n).decode('utf-8', 'replace')
+
+        sizes = {0: 1, 1: 1, 2: 2, 3: 2, 4: 4, 5: 4, 6: 4, 7: 1, 10: 8, 11: 8, 12: 8}
+
+        def skip(t):
+            if t == 8:
+                rstr()
+            elif t == 9:
+                it, n = struct.unpack('<IQ', f.read(12))
+                if it in sizes:
+                    f.seek(sizes[it] * n, 1)
+                else:
+                    for _ in range(n):
+                        skip(it)
+            else:
+                f.seek(sizes[t], 1)
+
+        for _ in range(nkv):
+            k = rstr()
+            (t,) = struct.unpack('<I', f.read(4))
+            if k == key:
+                assert t == 4, (key, t)
+                return struct.unpack('<I', f.read(4))[0]
+            skip(t)
+    return None
+
+
+class EarlyFailure(RuntimeError):
+    """ntl-segrun failed before writing any output (model load or context reservation, e.g. out of GPU memory)."""
+
+
+_PREFETCHED = {}
+
+
+def prefetch(path):
+    """Read a file once in a daemon thread (page cache warm-up for the next mmap); each file at most once."""
+    path = os.path.realpath(path)
+    if path in _PREFETCHED:
+        return
+    info = _PREFETCHED[path] = {'s': None}
+
+    def read():
+        t0 = time.time()
+        with open(path, 'rb', buffering=0) as f:
+            try:
+                os.posix_fadvise(f.fileno(), 0, 0, os.POSIX_FADV_SEQUENTIAL)
+            except (AttributeError, OSError):
+                pass
+            buf = bytearray(16 << 20)
+            while f.readinto(buf):
+                pass
+        info['s'] = time.time() - t0
+    threading.Thread(target=read, daemon=True).start()
+
+
+def run(cmd, log, on_ready=None):
+    """Run one ntl-segrun call; on_ready() is called when it prints "context ready" (the model is loaded)."""
+    t0 = time.time()
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
+    lines = []
+    for line in p.stdout:
+        lines.append(line)
+        if on_ready is not None and 'context ready' in line:
+            on_ready()
+            on_ready = None
+    p.wait()
+    out = ''.join(lines)
+    with open(log, 'a') as lf:
+        lf.write('$ ' + ' '.join(cmd) + '\n' + out)
+    dt = time.time() - t0
+    if p.returncode != 0:
+        print('\n'.join(out.splitlines()[-40:]), flush=True)
+        err = EarlyFailure if 'context ready' not in out else RuntimeError
+        raise err(f'failed ({p.returncode}): {" ".join(cmd)}')
+    return dt
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--bin', required=True)
+    ap.add_argument('--segs', required=True, help='glob of the segment files')
+    ap.add_argument('--csv', required=True)
+    ap.add_argument('--text-col', default='text')
+    ap.add_argument('--id-col', default='id')
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--tag', required=True)
+    ap.add_argument('--work', default='/tmp/ntl')
+    ap.add_argument('--prefix', default=CHAT_PREFIX)
+    ap.add_argument('--max-text-tokens', type=int, default=320)
+    ap.add_argument('--seq-batch', type=int, default=8)
+    ap.add_argument('--state-dtype', default='auto', help='auto | f32 | f16 | bf16')
+    ap.add_argument('--threads', type=int, default=min(4, os.cpu_count() or 4))
+    ap.add_argument('--limit', type=int, default=-1)
+    ap.add_argument('--disk-frac', type=float, default=0.8, help='share of the free work disk the state may use')
+    ap.add_argument('--pack', action='store_true', help='sort by length and pack padded decodes (ntl-segrun --pack)')
+    ap.add_argument('--ubatch-div', type=int, default=1, help='n_ubatch = n_batch / P (pipeline parallel on 2 GPUs)')
+    ap.add_argument('--prefetch', action='store_true', help='read the next segment while the current one computes')
+    ap.add_argument('--prefetch-after', default='', help='with --prefetch: file to read during the last segment')
+    ap.add_argument('--user-template', default='Write a single paragraph of about {n_words} words, with no title or headings.',
+                    help="with '{user}' in --prefix: the user turn of each text ({n_words} = its word count)")
+    a = ap.parse_args()
+    main_run(a)
+
+
+def user_prefix_tokens(a, segrun, tok_model, texts, tx, tk, log):
+    """A prefix with a user turn that depends on the text: --prefix holds '{user}', replaced for each text by
+    --user-template formatted with n_words (the text's word count), e.g. prvsiyan's GLM prefix
+    '[gMASK]<sop><|system|>Reasoning Effort: Low<|user|>{user}<|assistant|><think></think>'.
+    ntl-segrun tokenize takes one prefix for all texts, so the tokens are put together from two calls (exact: the
+    special tokens split the string before BPE, so each plain-text piece is tokenized on its own):
+      full = tokenize(texts, prefix with an empty user turn) = H + T + text   (H = up to '{user}', T = the rest)
+      user = tokenize(user turns, prefix H)                    = H + U_i
+    and each text gets H + U_i + T + text, with n_prefix = len(H + U_i + T). Checked on the first 3 texts
+    against a tokenization with their whole prefix; if that check fails (a tokenizer where the pieces are not
+    independent), the exact fallback tokenizes each group of texts that share the user turn with its whole prefix."""
+    users = [a.user_template.format(n_words=len(t.split())) for t in texts]
+    try:
+        return _user_prefix_pieces(a, segrun, tok_model, texts, users, tx, tk, log)
+    except AssertionError as e:
+        # exact fallback: one tokenize call per distinct user turn (texts with the same word count share it)
+        print(f'[{a.tag}] user-turn prefix: piecewise tokens rejected ({e}); tokenizing by groups', flush=True)
+    groups = {}
+    for i, u in enumerate(users):
+        groups.setdefault(u, []).append(i)
+    seqs = [None] * len(texts)
+    for j, (u, idx) in enumerate(groups.items()):
+        gx, gk = tk + f'.g{j}.bin', tk + f'.g{j}_tok.bin'
+        segio.write_texts(gx, [texts[i] for i in idx])
+        run([segrun, 'tokenize', '--model', tok_model, '--texts', gx, '--out', gk, '--prefix', a.prefix.replace('{user}', u),
+             '--max-text-tokens', str(a.max_text_tokens)], log)
+        for i, sq in zip(idx, segio.read_tokens(gk)):
+            seqs[i] = sq
+        os.remove(gx); os.remove(gk)
+    print(f'[{a.tag}] user-turn prefix: {len(groups)} groups, prefix {min(s[1] for s in seqs)}-{max(s[1] for s in seqs)} '
+          f'tokens; e.g. {users[0]!r}', flush=True)
+    return seqs
+
+
+def _user_prefix_pieces(a, segrun, tok_model, texts, users, tx, tk, log):
+    head = a.prefix.split('{user}')[0]
+    run([segrun, 'tokenize', '--model', tok_model, '--texts', tx, '--out', tk, '--prefix', a.prefix.replace('{user}', ''),
+         '--max-text-tokens', str(a.max_text_tokens)], log)
+    full = segio.read_tokens(tk)
+    ux, uk = tk + '.user_texts.bin', tk + '.user_tok.bin'
+    segio.write_texts(ux, users)
+    run([segrun, 'tokenize', '--model', tok_model, '--texts', ux, '--out', uk, '--prefix', head,
+         '--max-text-tokens', '100000'], log)
+    user = segio.read_tokens(uk)
+    n_h = user[0][1]
+    seqs = []
+    for (f_ids, f_pre), (u_ids, u_pre) in zip(full, user):
+        assert u_pre == n_h and f_pre >= n_h and list(f_ids[:n_h]) == list(u_ids[:n_h]), 'prefix head differs'
+        seqs.append((np.concatenate([u_ids, f_ids[n_h:]]).astype('<i4'), len(u_ids) + f_pre - n_h))
+    for i in range(min(3, len(texts))):
+        one_x, one_k = tk + f'.check{i}.bin', tk + f'.check{i}_tok.bin'
+        segio.write_texts(one_x, [texts[i]])
+        run([segrun, 'tokenize', '--model', tok_model, '--texts', one_x, '--out', one_k,
+             '--prefix', a.prefix.replace('{user}', users[i]), '--max-text-tokens', str(a.max_text_tokens)], log)
+        ids, pre = segio.read_tokens(one_k)[0]
+        assert pre == seqs[i][1] and list(ids) == list(seqs[i][0]), f'user-prefix tokens differ for text {i}'
+    print(f'[{a.tag}] user-turn prefix: head {n_h} tokens, prefix {min(s[1] for s in seqs)}-{max(s[1] for s in seqs)} '
+          f'tokens (pieces checked on {min(3, len(texts))} texts); e.g. {users[0]!r}', flush=True)
+    return seqs
+
+
+def main_run(a):
+
+    t_start = time.time()
+
+    os.makedirs(a.out, exist_ok=True)
+    os.makedirs(a.work, exist_ok=True)
+    log = os.path.join(a.out, f'{a.tag}_run.log')
+    segrun = os.path.join(a.bin, 'ntl-segrun')
+
+    segs = sorted(glob.glob(a.segs), key=lambda p: seg_index(p)[0])
+    assert segs, a.segs
+    n_seg = seg_index(segs[0])[1]
+    assert [seg_index(p)[0] for p in segs] == list(range(n_seg)), segs
+    ranges = [(gguf_kv_u32(p, 'ntl.layer_start'), gguf_kv_u32(p, 'ntl.layer_end')) for p in segs]
+    print(f'[{a.tag}] {n_seg} segments, layers {ranges}', flush=True)
+    for (s0, e0), (s1, _e1) in zip(ranges, ranges[1:]):
+        assert e0 == s1, ranges
+
+    df = pd.read_csv(a.csv)
+    if a.limit > 0:
+        df = df.iloc[:a.limit]
+    texts = df[a.text_col].astype(str).tolist()
+    tx = os.path.join(a.work, f'{a.tag}_texts.bin')
+    tk = os.path.join(a.work, f'{a.tag}_tok.bin')
+    segio.write_texts(tx, texts)
+    if '{user}' in a.prefix:
+        seqs = user_prefix_tokens(a, segrun, segs[0], texts, tx, tk, log)
+    else:
+        run([segrun, 'tokenize', '--model', segs[0], '--texts', tx, '--out', tk, '--prefix', a.prefix,
+             '--max-text-tokens', str(a.max_text_tokens)], log)
+        seqs = segio.read_tokens(tk)
+    n_rows = np.array([len(ids) for ids, _ in seqs])
+    # processing order: longest first when packing (similar lengths share a decode, little padding)
+    order = np.argsort(-n_rows, kind='stable') if a.pack else np.arange(len(seqs))
+    print(f'[{a.tag}] {len(seqs)} texts, {n_rows.sum()} rows, max {n_rows.max()}, prefix {seqs[0][1]}', flush=True)
+
+    # state width: glm5-next hc*n_embd, glm-dsa n_embd (read from the first segment's metadata)
+    n_embd = gguf_kv_u32(segs[0], 'glm5-next.embedding_length')
+    if n_embd is not None:
+        width = gguf_kv_u32(segs[0], 'glm5-next.hyper_connection.count') * n_embd
+    else:
+        width = gguf_kv_u32(segs[0], 'glm-dsa.embedding_length')
+    free = shutil.disk_usage(a.work).free
+    if a.state_dtype == 'auto':
+        # exact f32 if the whole state fits in one chunk, else bf16 (half the disk, no overflow risk)
+        a.state_dtype = 'f32' if n_rows.sum() * width * 4 <= free * a.disk_frac else 'bf16'
+        print(f'[{a.tag}] state dtype auto -> {a.state_dtype}', flush=True)
+    el = 2 if a.state_dtype in ('f16', 'bf16') else 4
+    max_rows = int(free * a.disk_frac / (width * el))
+    chunks, cur, cur_rows = [], [], 0
+    for i in order:
+        r = n_rows[i]
+        if cur and cur_rows + r > max_rows:
+            chunks.append(cur)
+            cur, cur_rows = [], 0
+        cur.append(i)
+        cur_rows += r
+    chunks.append(cur)
+    print(f'[{a.tag}] state width {width}, {el} B/value, {free/2**30:.1f} GiB free on {a.work} -> '
+          f'{len(chunks)} chunk(s)', flush=True)
+
+    multi_gpu = False
+    try:
+        out = subprocess.run(['nvidia-smi', '-L'], capture_output=True, text=True).stdout
+        multi_gpu = out.count('GPU ') > 1
+    except FileNotFoundError:
+        pass
+
+    timing = {'tag': a.tag, 'n_texts': len(seqs), 'n_rows': int(n_rows.sum()), 'chunks': [], 'segments': segs,
+              'ranges': ranges, 'seq_batch': a.seq_batch, 'state_dtype': a.state_dtype, 'prefix': a.prefix,
+              'pack': a.pack, 'ubatch_div': a.ubatch_div}
+    all_scores = [None] * len(seqs)
+    st = os.path.join(a.work, f'{a.tag}_state.bin')
+    done = 0
+    for ci, idx in enumerate(chunks):
+        ctk = os.path.join(a.work, f'{a.tag}_tok_c{ci}.bin')
+        segio.write_tokens(ctk, [seqs[i] for i in idx])
+        sc = os.path.join(a.work, f'{a.tag}_scores_c{ci}.bin')
+        seg_t = []
+        rows0 = int(n_rows[idx].sum())
+        for k, p in enumerate(segs):
+            while True:
+                cmd = [segrun, 'run', '--model', p, '--tokens', ctk, '--threads', str(a.threads),
+                       '--seq-batch', str(a.seq_batch), '--state-dtype', a.state_dtype]
+                if multi_gpu:
+                    cmd.append('--split-mid')
+                if a.pack:
+                    cmd.append('--pack')
+                if a.ubatch_div > 1:
+                    cmd += ['--ubatch-div', str(a.ubatch_div)]
+                if k > 0:
+                    cmd += ['--state-in', st]
+                cmd += ['--out', sc if k == n_seg - 1 else st]
+                nxt = (segs[k + 1] if k + 1 < n_seg else segs[0] if ci + 1 < len(chunks) else a.prefetch_after)
+                ready = (lambda f=nxt: prefetch(f)) if a.prefetch and nxt else None
+                try:
+                    dt = run(cmd, log, on_ready=ready)
+                    break
+                except EarlyFailure:
+                    # nothing written yet (the input state is intact): retry with half the texts per decode
+                    if a.seq_batch == 1:
+                        raise
+                    a.seq_batch //= 2
+                    timing['seq_batch_reduced_to'] = a.seq_batch
+                    print(f'[{a.tag}] segment {k+1} failed before writing: retrying with seq-batch {a.seq_batch}', flush=True)
+            seg_t.append(dt)
+            print(f'[{a.tag}] chunk {ci+1}/{len(chunks)} segment {k+1}/{n_seg} {os.path.basename(p)}: {dt:.0f} s '
+                  f'(total {time.time()-t_start:.0f} s)', flush=True)
+        for i, s in zip(idx, segio.read_scores(sc)):
+            all_scores[i] = s
+        done += len(idx)
+        timing['chunks'].append({'n_texts': len(idx), 'seg_seconds': seg_t})
+        for f in (ctk, sc, st):
+            if os.path.exists(f):
+                os.remove(f)
+
+    if any(v is None for v in all_scores): raise ValueError("Missing segment outputs")
+    ok = list(range(len(seqs)))
+    off = np.zeros(len(ok) + 1, dtype=np.int64)
+    off[1:] = np.cumsum([len(all_scores[i]) for i in ok])
+    np.savez_compressed(os.path.join(a.out, f'{a.tag}_scores.npz'),
+                        ids=df[a.id_col].astype(str).values[ok],
+                        scores=np.concatenate([all_scores[i] for i in ok]).astype(np.float32),
+                        offsets=off,
+                        n_prefix=np.array([seqs[i][1] for i in ok]),
+                        tokens=np.concatenate([seqs[i][0][seqs[i][1]:] for i in ok]).astype(np.int32))
+    feats = features.text_features([all_scores[i] for i in ok], [texts[i] for i in ok])
+    feats.insert(0, a.id_col, df[a.id_col].astype(str).values[ok])
+    feats.to_csv(os.path.join(a.out, f'{a.tag}_features.csv'), index=False)
+    timing['total_s'] = time.time() - t_start
+    if a.prefetch:
+        timing['prefetch_s'] = {os.path.basename(k): v['s'] for k, v in _PREFETCHED.items()}
+    timing['n_done'] = len(ok)
+    with open(os.path.join(a.out, f'{a.tag}_timing.json'), 'w') as f:
+        json.dump(timing, f, indent=1)
+    print(f'[{a.tag}] done: {len(ok)}/{len(seqs)} texts in {timing["total_s"]:.0f} s', flush=True)
+
+
+if __name__ == '__main__':
+    main()
+
+##### NEW /kaggle/temp/v1/segio.py
+"""Read and write the binary files of ntl-segrun (see the header of tools/ntl-segrun/ntl-segrun.cpp)."""
+import struct
+
+import numpy as np
+
+
+def write_texts(path, texts):
+    with open(path, 'wb') as f:
+        f.write(b'NTLT')
+        f.write(struct.pack('<I', len(texts)))
+        for t in texts:
+            b = t.encode('utf-8')
+            f.write(struct.pack('<I', len(b)))
+            f.write(b)
+
+
+def write_tokens(path, seqs):
+    """seqs: list of (ids, n_prefix)."""
+    with open(path, 'wb') as f:
+        f.write(b'NTLK')
+        f.write(struct.pack('<I', len(seqs)))
+        for ids, n_prefix in seqs:
+            ids = np.asarray(ids, dtype='<i4')
+            f.write(struct.pack('<II', len(ids), n_prefix))
+            f.write(ids.tobytes())
+
+
+def read_tokens(path):
+    out = []
+    with open(path, 'rb') as f:
+        assert f.read(4) == b'NTLK'
+        (n,) = struct.unpack('<I', f.read(4))
+        for _ in range(n):
+            nt, npre = struct.unpack('<II', f.read(8))
+            ids = np.frombuffer(f.read(4 * nt), dtype='<i4')
+            out.append((ids, npre))
+    return out
+
+
+def read_scores(path):
+    """List of float32 arrays [n_scored, 4]: logprob, entropy, E[logp^2], rank."""
+    out = []
+    with open(path, 'rb') as f:
+        assert f.read(4) == b'NTLP'
+        n, nf = struct.unpack('<II', f.read(8))
+        for _ in range(n):
+            (ns,) = struct.unpack('<I', f.read(4))
+            out.append(np.frombuffer(f.read(4 * ns * nf), dtype='<f4').reshape(ns, nf))
+    return out
+
+
+def read_state(path):
+    with open(path, 'rb') as f:
+        assert f.read(4) == b'NTLS'
+        dt, w, nt, nr = struct.unpack('<IIIQ', f.read(20))
+        dtype = {0: '<f4', 1: '<f2'}.get(dt)
+        if dtype is None:  # bf16
+            raw = np.frombuffer(f.read(2 * w * nr), dtype='<u2').astype('<u4') << 16
+            return raw.view('<f4').reshape(nr, w)
+        return np.frombuffer(f.read(np.dtype(dtype).itemsize * w * nr), dtype=dtype).reshape(nr, w).astype('f4')
+
+##### NEW /kaggle/temp/v1/v1_token_features.py
+"""Token-aligned differential and high-entropy likelihood features from paired GLM-5.3-Flash / GLM-5.3 scores."""
+import numpy as np
+import pandas as pd
+
+
+def _single_extra(s: np.ndarray, prefix: str) -> dict[str, float]:
+    lp = s[:, 0].astype(np.float64)
+    h = s[:, 1].astype(np.float64)
+    m2 = s[:, 2].astype(np.float64)
+    rk = s[:, 3].astype(np.float64)
+    n = len(lp)
+    if n == 0:
+        keys = (
+            'lp_head32', 'lp_tail32', 'fdg_head32', 'fdg_tail32',
+            'lp_hi_ent', 'z_hi_ent', 'top1_hi_ent', 'logrk_hi_ent',
+            'lp_lo_ent', 'z_lo_ent', 'z_q10', 'z_q50', 'z_q90',
+        )
+        return {f'{prefix}:{k}': 0.0 for k in keys}
+
+    var = np.maximum(m2 - h * h, 1e-9)
+    sd = np.sqrt(var)
+    z = (lp + h) / sd
+    k32 = min(32, n)
+    hi = h > 1.5
+    lo = ~hi
+    zq = np.quantile(z, [0.10, 0.50, 0.90])
+
+    def _m(arr, mask, fallback):
+        return float(arr[mask].mean()) if mask.any() else float(fallback)
+
+    return {
+        f'{prefix}:lp_head32': float(lp[:k32].mean()),
+        f'{prefix}:lp_tail32': float(lp[-k32:].mean()),
+        f'{prefix}:fdg_head32': float((lp[:k32] + h[:k32]).sum() / np.sqrt(var[:k32].sum())),
+        f'{prefix}:fdg_tail32': float((lp[-k32:] + h[-k32:]).sum() / np.sqrt(var[-k32:].sum())),
+        f'{prefix}:lp_hi_ent': _m(lp, hi, lp.mean()),
+        f'{prefix}:z_hi_ent': _m(z, hi, z.mean()),
+        f'{prefix}:top1_hi_ent': _m((rk == 0).astype(np.float64), hi, (rk == 0).mean()),
+        f'{prefix}:logrk_hi_ent': _m(np.log1p(rk), hi, np.log1p(rk).mean()),
+        f'{prefix}:lp_lo_ent': _m(lp, lo, lp.mean()),
+        f'{prefix}:z_lo_ent': _m(z, lo, z.mean()),
+        f'{prefix}:z_q10': float(zq[0]),
+        f'{prefix}:z_q50': float(zq[1]),
+        f'{prefix}:z_q90': float(zq[2]),
+    }
+
+
+def _paired_token_features(sf: np.ndarray, sg: np.ndarray) -> dict[str, float]:
+    n = min(len(sf), len(sg))
+    if n == 0:
+        keys = (
+            'dlp_mean', 'dlp_std', 'dlp_tstat', 'dlp_pos', 'dlp_big_pos', 'dlp_big_neg',
+            'dlp_q10', 'dlp_q25', 'dlp_q50', 'dlp_q75', 'dlp_q90',
+            'dlp_first', 'dlp_second', 'dlp_head32', 'dlp_tail32',
+            'excl_t1_f', 'excl_t1_g', 'both_t1', 'excl_t1_diff',
+            'excl_t5_f', 'excl_t5_g', 'excl_t5_diff',
+            'dlrk_mean', 'dlrk_std', 'dlrk_tstat',
+            'dz_mean', 'dz_std', 'dz_tstat', 'dz_pos',
+            'dent_mean', 'dent_std', 'dent_pos',
+            'dlp_hi_ent', 'dlp_hi_ent_pos', 'dz_hi_ent',
+        )
+        return {f'p:{k}': 0.0 for k in keys}
+
+    sf, sg = sf[:n], sg[:n]
+    lpf, hf, m2f, rkf = sf[:, 0].astype(np.float64), sf[:, 1].astype(np.float64), sf[:, 2].astype(np.float64), sf[:, 3].astype(np.float64)
+    lpg, hg, m2g, rkg = sg[:, 0].astype(np.float64), sg[:, 1].astype(np.float64), sg[:, 2].astype(np.float64), sg[:, 3].astype(np.float64)
+
+    zf = (lpf + hf) / np.sqrt(np.maximum(m2f - hf * hf, 1e-9))
+    zg = (lpg + hg) / np.sqrt(np.maximum(m2g - hg * hg, 1e-9))
+
+    dlp = lpf - lpg
+    dlrk = np.log1p(rkf) - np.log1p(rkg)
+    dz = zf - zg
+    dent = hf - hg
+
+    sqn = np.sqrt(float(n))
+    dq = np.quantile(dlp, [0.10, 0.25, 0.50, 0.75, 0.90])
+    half = max(n // 2, 1)
+    k32 = min(32, n)
+    hi = (0.5 * (hf + hg)) > 1.5
+
+    ex_t1_f = float(((rkf == 0) & (rkg > 0)).mean())
+    ex_t1_g = float(((rkg == 0) & (rkf > 0)).mean())
+    ex_t5_f = float(((rkf < 5) & (rkg >= 5)).mean())
+    ex_t5_g = float(((rkg < 5) & (rkf >= 5)).mean())
+
+    return {
+        'p:dlp_mean': float(dlp.mean()),
+        'p:dlp_std': float(dlp.std()),
+        'p:dlp_tstat': float(dlp.mean() * sqn / (dlp.std() + 1e-6)),
+        'p:dlp_pos': float((dlp > 0.0).mean()),
+        'p:dlp_big_pos': float((dlp > 1.0).mean()),
+        'p:dlp_big_neg': float((dlp < -1.0).mean()),
+        'p:dlp_q10': float(dq[0]),
+        'p:dlp_q25': float(dq[1]),
+        'p:dlp_q50': float(dq[2]),
+        'p:dlp_q75': float(dq[3]),
+        'p:dlp_q90': float(dq[4]),
+        'p:dlp_first': float(dlp[:half].mean()),
+        'p:dlp_second': float(dlp[half:].mean()) if n > half else float(dlp.mean()),
+        'p:dlp_head32': float(dlp[:k32].mean()),
+        'p:dlp_tail32': float(dlp[-k32:].mean()),
+        'p:excl_t1_f': ex_t1_f,
+        'p:excl_t1_g': ex_t1_g,
+        'p:both_t1': float(((rkf == 0) & (rkg == 0)).mean()),
+        'p:excl_t1_diff': ex_t1_f - ex_t1_g,
+        'p:excl_t5_f': ex_t5_f,
+        'p:excl_t5_g': ex_t5_g,
+        'p:excl_t5_diff': ex_t5_f - ex_t5_g,
+        'p:dlrk_mean': float(dlrk.mean()),
+        'p:dlrk_std': float(dlrk.std()),
+        'p:dlrk_tstat': float(dlrk.mean() * sqn / (dlrk.std() + 1e-6)),
+        'p:dz_mean': float(dz.mean()),
+        'p:dz_std': float(dz.std()),
+        'p:dz_tstat': float(dz.mean() * sqn / (dz.std() + 1e-6)),
+        'p:dz_pos': float((dz > 0.0).mean()),
+        'p:dent_mean': float(dent.mean()),
+        'p:dent_std': float(dent.std()),
+        'p:dent_pos': float((dent > 0.0).mean()),
+        'p:dlp_hi_ent': float(dlp[hi].mean()) if hi.any() else float(dlp.mean()),
+        'p:dlp_hi_ent_pos': float((dlp[hi] > 0.0).mean()) if hi.any() else float((dlp > 0.0).mean()),
+        'p:dz_hi_ent': float(dz[hi].mean()) if hi.any() else float(dz.mean()),
+    }
+
+
+def extract_paired_score_features(flash_npz_path, glm53_npz_path) -> pd.DataFrame:
+    """Build DataFrame indexed by string id containing extra single-model and token-aligned paired features."""
+    with np.load(flash_npz_path, allow_pickle=True) as fz, np.load(glm53_npz_path, allow_pickle=True) as gz:
+        f_ids = fz['ids'].astype(str).tolist()
+        g_ids = gz['ids'].astype(str).tolist()
+        f_off = fz['offsets']
+        g_off = gz['offsets']
+        f_sc = fz['scores']
+        g_sc = gz['scores']
+
+    g_pos = {tid: idx for idx, tid in enumerate(g_ids)}
+    common_ids = [tid for tid in f_ids if tid in g_pos]
+    f_pos = {tid: idx for idx, tid in enumerate(f_ids)}
+
+    rows = []
+    for tid in common_ids:
+        fi = f_pos[tid]
+        gi = g_pos[tid]
+        sf = f_sc[f_off[fi]:f_off[fi + 1]]
+        sg = g_sc[g_off[gi]:g_off[gi + 1]]
+        row = {'id': tid}
+        row.update(_single_extra(sf, 'flash'))
+        row.update(_single_extra(sg, 'glm53'))
+        row.update(_paired_token_features(sf, sg))
+        rows.append(row)
+
+    df = pd.DataFrame(rows).set_index('id')
+    assert np.isfinite(df.to_numpy(np.float64)).all(), 'Non-finite paired token features'
+    return df
+
+##### other code cells
+--- V46
++++ leeyang1_ntl-w8b-0734-guarded-family-crowding
+@@ -8,8 +8,2 @@
+ FAST_COMMIT = os.getenv('KAGGLE_IS_COMPETITION_RERUN') is None and len(pd.read_csv(V1_TEST_CSV)) < 50
+-if FAST_COMMIT:
+-    Path('/kaggle/temp/v1').mkdir(parents=True, exist_ok=True)
+-    ids = pd.read_csv(V1_TEST_CSV).id
+-    pd.DataFrame({'id': ids, 'model': 'gpt-5.5'}).to_parquet(OUT, index=False)
+-
+-
+ from pathlib import Path
+@@ -22,141 +16,118 @@
+ 
+-# ours: the saved version takes a short path that loads nothing, so check here that every input the scoring run needs is attached
+-if FAST_COMMIT:
+-    import glob
+-    _SLUGS = ["glm53-iq3xxs-segs-a-mirror2", "glm53-iq3xxs-segs-b-mirror2", "glm53-flash-iq3xxs-segs-mirror2", "nlm-l24-adapters", "ntl-olmo2-native24-final-inference-assets", "name-that-llm-open-pool", "ntl-extra-api-passages", "ntl-generations", "ntl-proxy-generations", "ntl-qwen3-8b-lora-claude-head", "nlm-matched-clean", "nlm-offline-wheels", "ntl-atlas-qwen3-8b-v1", "ntl-free-proxy-generations", "ntl-q14-lora", "ntl-q14-lora-v4", "ntl-prefixb-full-115", "ntl-spectral-style-heads-paired-4404", "ntl-svc-prefit-pool-v4n", "nlm-enc-v5", "ntl-two-stage-encoders", "ntl-two-stage-lora", "ntl-handwriting-blend", "nlm-l24-adapters-v5", "prvsiyans-extended-name-that-llm-dataset", "qwen35-9b-safetensors", "ultrabert-380m-ntl", "name-that-llm-glm4-9b-trunc25", "name-that-llm-extract-encoders2", "name-that-llm-electra-large-weights", "name-that-llm-desklib-weights", "name-that-llm-train-lora24-s7", "name-that-llm-train-tokattn", "name-that-llm-train-tokattn2", "ntl-train-lora-qwen25-instyle", "ntl-glm-likelihood-train"]
+-    _mounted = lambda s: bool(glob.glob(f'/kaggle/input/{s}') + glob.glob(f'/kaggle/input/*/{s}') + glob.glob(f'/kaggle/input/*/*/{s}'))
+-    _absent = [s for s in _SLUGS if not _mounted(s)]
+-    _models = [m for m in ["llama-3-1-8b-base/transformers/default/1", "qwen-3/transformers/8b-base/1", "qwen-3/transformers/14b-base/1", "qwen-3/transformers/8b/1", "qwen-3/transformers/4b-base/1", "qwen-3/transformers/14b/1", "qwen-3-embedding/transformers/8b/1", "qwen2.5/transformers/14b/1", "qwen2.5/transformers/7b/1"] if not glob.glob(f'/kaggle/input/models/*/{m}') and not glob.glob(f'/kaggle/input/{m}')]
+-    print('inputs checked:', len(_SLUGS), 'absent:', _absent, '| models missing:', _models, flush=True)
+-    assert not _absent and not _models, (_absent, _models)
+-
+-# Picture: what changes (drawn once, never needed by the pipeline)
+-import os
+-if os.getenv('KAGGLE_IS_COMPETITION_RERUN') is None:
+-    try:
+-        import matplotlib.pyplot as plt
+-        fig, ax = plt.subplots(figsize=(7, 3))
+-        b = ax.bar(['base: first 30 %', 'base: tail', 'this: first 30 %', 'this: tail'], [0.35, 0.45, 0.5, 0.6], color=['#9ca3af'] * 2 + ['#2563eb'])
+-        ax.bar_label(b, fmt='%.2f'); ax.set_ylim(0, 0.7); ax.set_title('share of the 3-way GLM log-odds by queue position')
+-        plt.tight_layout(); plt.show()
+-    except Exception as _e_pic:
+-        print('picture skipped:', repr(_e_pic))
+-
+-if not FAST_COMMIT:
+-    # Picture: where the new step sits (drawn once, never needed by the pipeline)
+-    import os
+-    if os.getenv('KAGGLE_IS_COMPETITION_RERUN') is None:
+-        try:
+-            import matplotlib.pyplot as plt
+-    
+-            fig, ax = plt.subplots(figsize=(10, 2.2)); ax.axis('off')
+-            steps = [('reader\nensemble', '#e5e7eb'), ('GLM likelihood\n40% of texts', '#bfdbfe'), ('sibling residual\n+ fable return', '#e5e7eb'),
+-                     ('sibling odds\n(added here)', '#a7f3d0'), ('typography\nrules', '#e5e7eb')]
+-            for i, (t, c) in enumerate(steps):
+-                ax.add_patch(plt.Rectangle((i * 2.1, 0), 1.75, 1, fc=c, ec='#374151')); ax.text(i * 2.1 + 0.875, 0.5, t, ha='center', va='center', fontsize=9)
+-                if i: ax.annotate('', xy=(i * 2.1, 0.5), xytext=(i * 2.1 - 0.35, 0.5), arrowprops=dict(arrowstyle='->'))
+-            ax.set_xlim(-0.1, 10.3); ax.set_ylim(-0.1, 1.1)
+-            plt.tight_layout(); plt.show()
+-        except Exception as _e_pic:
+-            print('picture skipped:', repr(_e_pic))
+-
+-if not FAST_COMMIT:
+-    # ours: every source in kernel-metadata.json must be mounted (either mount layout). The commit takes the
+-    # FAST_COMMIT path and loads no weights, so this and the author's asserts in the next cell are the only
+-    # commit-time checks of the scoring rerun's inputs. The optional counts are printed, not asserted.
+-    import fnmatch, glob, os
+-    _SLUGS = [
+-     "glm53-flash-iq3xxs-segs-mirror2",
+-     "glm53-iq3xxs-segs-a-mirror2",
+-     "glm53-iq3xxs-segs-b-mirror2",
+-     "name-that-llm-desklib-weights",
+-     "name-that-llm-electra-large-weights",
+-     "name-that-llm-extract-encoders2",
+-     "name-that-llm-glm4-9b-trunc25",
+-     "name-that-llm-open-pool",
+-     "name-that-llm-train-lora24-s7",
+-     "name-that-llm-train-tokattn",
+-     "name-that-llm-train-tokattn2",
+-     "nlm-enc-v5",
+-     "nlm-l24-adapters",
+-     "nlm-l24-adapters-v5",
+-     "nlm-matched-clean",
+-     "nlm-offline-wheels",
+-     "ntl-atlas-qwen3-8b-v1",
+-     "ntl-extra-api-passages",
+-     "ntl-free-proxy-generations",
+-     "ntl-generations",
+-     "ntl-glm-likelihood-train",
+-     "ntl-prefixb-full-115",
+-     "ntl-handwriting-blend",
+-     "ntl-olmo2-native24-final-inference-assets",
+-     "ntl-proxy-generations",
+-     "ntl-q14-lora",
+-     "ntl-q14-lora-v4",
+-     "ntl-qwen3-8b-lora-claude-head",
+-     "ntl-spectral-style-heads-paired-4404",
+-     "ntl-svc-prefit-pool-v4n",
+-     "ntl-train-lora-qwen25-instyle",
+-     "ntl-two-stage-encoders",
+-     "ntl-two-stage-lora",
+-     "prvsiyans-extended-name-that-llm-dataset",
+-     "qwen35-9b-safetensors",
+-     "ultrabert-380m-ntl"
+-    ]
+-    _MODELS = [
+-     "llama-3-1-8b-base/transformers/default/1",
+-     "qwen-3-embedding/transformers/8b/1",
+-     "qwen-3/transformers/14b-base/1",
+-     "qwen-3/transformers/14b/1",
+-     "qwen-3/transformers/4b-base/1",
+-     "qwen-3/transformers/8b-base/1",
+-     "qwen-3/transformers/8b/1",
+-     "qwen2.5/transformers/14b/1",
+-     "qwen2.5/transformers/7b/1"
+-    ]
+-    _OPTIONAL = [
+-     "**/bitsandbytes-*.whl",
+-     "**/ntl_extra_passages_claude.csv",
+-     "**/gen_passages.csv",
+-     "**/ntl_generations.csv",
+-     "**/ntl_proxy_generations.csv",
+-     "**/ntl_generated*.csv",
+-     "**/passages_clean.csv",
+-     "**/ntl_open_pool.parquet",
+-     "**/lora24/final/COMPLETE.json",
+-     "**/name-that-llm-train-lora24-s7/lora_out/job_final/COMPLETE.json",
+-     "**/ntl-qwen3-8b-lora-claude-head/**/final/COMPLETE.json",
+-     "**/ntl-train-lora-qwen25-instyle/lora_out/job_final/COMPLETE.json",
+-     "**/tokattn_final.pt",
+-     "**/tokattn_debl23_final.pt",
+-     "**/deberta-v3-large/config.json",
+-     "**/electra-large-discriminator/config.json",
+-     "**/desklib-detector/config.json",
+-     "**/ultrabert-380m-ntl/fold*/config.json"
+-    ]
+-    def _mounted(s):
+-        return bool(glob.glob(f'/kaggle/input/{s}') + glob.glob(f'/kaggle/input/*/{s}') + glob.glob(f'/kaggle/input/*/*/{s}'))
+-    _absent = [s for s in _SLUGS if not _mounted(s)]
+-    _missing = [s for s in _MODELS if not (os.path.isdir(f'/kaggle/input/{s}') or glob.glob(f'/kaggle/input/models/*/{s}'))]
+-    _files = [os.path.join(r, f) for r, _, fs in os.walk('/kaggle/input') for f in fs]
+-    _opt = {p: len(fnmatch.filter(_files, '/kaggle/input/' + p.replace('**/', '*'))) for p in _OPTIONAL}
+-    print('sources checked:', len(_SLUGS), 'absent:', _absent, 'models checked:', len(_MODELS), 'missing:', _missing,
+-          'files under /kaggle/input:', len(_files), flush=True)
+-    print('optional inputs:', _opt, flush=True)
+-    print('optional inputs with no hit:', [p for p, n in _opt.items() if not n], flush=True)
+-    assert not _absent and not _missing, (_absent, _missing)
+-if not FAST_COMMIT:
+-    # ours: every attached input must be mounted somewhere under /kaggle/input; fail the commit early if one is missing.
+-    import glob, os
+-    _SLUGS = ["glm53-flash-iq3xxs-segs-mirror2", "glm53-iq3xxs-segs-a-mirror2", "glm53-iq3xxs-segs-b-mirror2", "name-that-llm-desklib-weights", "name-that-llm-electra-large-weights", "name-that-llm-extract-encoders2", "name-that-llm-glm4-9b-trunc25", "name-that-llm-open-pool", "name-that-llm-train-lora24-s7", "name-that-llm-train-tokattn", "name-that-llm-train-tokattn2", "nlm-enc-v5", "nlm-l24-adapters", "nlm-l24-adapters-v5", "nlm-matched-clean", "nlm-offline-wheels", "ntl-atlas-qwen3-8b-v1", "ntl-extra-api-passages", "ntl-free-proxy-generations", "ntl-generations", "ntl-glm-likelihood-train", "ntl-prefixb-full-115", "ntl-handwriting-blend", "ntl-olmo2-native24-final-inference-assets", "ntl-proxy-generations", "ntl-q14-lora", "ntl-q14-lora-v4", "ntl-qwen3-8b-lora-claude-head", "ntl-spectral-style-heads-paired-4404", "ntl-svc-prefit-pool-v4n", "ntl-train-lora-qwen25-instyle", "ntl-two-stage-encoders", "ntl-two-stage-lora", "prvsiyans-extended-name-that-llm-dataset", "qwen35-9b-safetensors", "ultrabert-380m-ntl"]
+-    _MODELS = ["alexchilton/llama-3-1-8b-base/Transformers/default/1", "qwen-lm/qwen-3-embedding/Transformers/8b/1", "qwen-lm/qwen-3/Transformers/14b-base/1", "qwen-lm/qwen-3/Transformers/14b/1", "qwen-lm/qwen-3/Transformers/4b-base/1", "qwen-lm/qwen-3/Transformers/8b-base/1", "qwen-lm/qwen-3/Transformers/8b/1", "qwen-lm/qwen2.5/Transformers/14b/1", "qwen-lm/qwen2.5/Transformers/7b/1"]
+-    _found = {s: ([p for p in ['/kaggle/input/' + s] if os.path.isdir(p)] + glob.glob('/kaggle/input/datasets/*/' + s) + glob.glob('/kaggle/input/notebooks/*/' + s)) for s in _SLUGS}
+-    _miss = [s for s, v in _found.items() if not v]
+-    print('input roots checked:', len(_SLUGS), 'missing:', _miss)
+-    print('top-level:', sorted(s for s, v in _found.items() if '/kaggle/input/' + s in v))
+-    print('competition:', [p for p in ('/kaggle/input/competitions/name-that-llm', '/kaggle/input/name-that-llm') if os.path.isdir(p)])
+-    for _m in _MODELS:
+-        _o, _n, _f, _v = _m.split('/')[:4]
+-        print('model', _m, glob.glob('/kaggle/input/models/%s/%s/*/%s' % (_o, _n, _v)) or glob.glob('/kaggle/input/%s/*/%s' % (_n, _v)) or 'NOT FOUND')
+-    assert not _miss, _miss
++# Both Kaggle input layouts are supported. Match files, including on the visible run.
++import json
++from pathlib import Path
++
++INPUT_ROOT = Path('/kaggle/input')
++
++def mounted(kind, ref, files):
++    layouts = (INPUT_ROOT / kind / ref, INPUT_ROOT / ref.split('/', 1)[1])
++    for root in layouts:
++        if all((root / filename).is_file() for filename in files):
++            return root
++    raise FileNotFoundError(f'Missing {ref} at {layouts}, expected {files}')
++
++def model(ref):
++    folder = mounted('models', ref, ['config.json', 'tokenizer.json'])
++    index = folder / 'model.safetensors.index.json'
++    shards = set(json.loads(index.read_text())['weight_map'].values()) if index.is_file() else {'model.safetensors'}
++    if not shards or not all((folder / f).is_file() for f in shards):
++        raise FileNotFoundError(f'Incomplete model weights in {folder}')
++    return str(folder)
++
++def dataset(ref, files):
++    return mounted('datasets', ref, files)
++
++B8 = model('qwen-lm/qwen-3/transformers/8b-base/1')
++B14 = model('qwen-lm/qwen-3/transformers/14b-base/1')
++B25_14 = model('qwen-lm/qwen2.5/transformers/14b/1')
++BL = model('alexchilton/llama-3-1-8b-base/transformers/default/1')
++NATIVE_BASE = model('qwen-lm/qwen-3-embedding/transformers/8b/1')
++TAGGED_BASE = model('qwen-lm/qwen-3/transformers/4b-base/1')
++TAGGED_HEAD = str(dataset('sanpier/ntl-classlm-gpt4',
++                  ['ntl_classlm_head.json','ntl_classlm_reference.json','ntl_classlm_adapter.safetensors']))
++
++def adapter_dir(name):
++    files = [f'{name}/{file}' for file in ('heads.pt','adapter_config.json','adapter_model.safetensors')]
++    return str(dataset('dhruvtibarewal/nlm-l24-adapters-v5', files) / name)
++
++def meta_dir(name):
++    files = [f'{name}/{file}' for file in ('meta.json','heads.safetensors','adapter/adapter_config.json',
++                                         'adapter/adapter_model.safetensors')]
++    folder = dataset('nishantdahal/ntl-handwriting-blend', files) / name
++    return str(folder), json.loads((folder/'meta.json').read_text())['cfg']
++
++AQ8V5 = [adapter_dir(f'q8v5_f{k}') for k in range(5)] + [adapter_dir('q8v5')]
++AQ14V5 = [adapter_dir(f'q14v5_f{k}') for k in range(5)] + [adapter_dir('q14v5')]
++ALL8V5 = [adapter_dir(f'll8v5_f{k}') for k in range(5)] + [adapter_dir('ll8v5')]
++N14B, N14BC = meta_dir('lora_qwen3_14b')
++Q25_14, Q25_14C = meta_dir('lora_qwen25_14b')
++OQ4 = str(dataset('nuridudak/ntl-q14-lora-v4', ['heads.safetensors','adapter/adapter_config.json',
++                                                   'adapter/adapter_model.safetensors']))
++DEB = str(dataset('nishantdahal/ntl-handwriting-blend', ['deberta_v3_large/meta.json',
++    'deberta_v3_large/head.safetensors','deberta_v3_large/encoder/model.safetensors']) / 'deberta_v3_large')
++PB115_DIR = str(dataset('lumibee/ntl-prefixb-full-115',
++    ['spec.json','flash_features.csv','glm53_features.csv','paired_token_features.parquet']))
++BNB_WHEEL = 'bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl'
++BNB = str(dataset('dhruvtibarewal/nlm-offline-wheels', [BNB_WHEEL]) / BNB_WHEEL)
++
++LB_ROOT = str(STYLE_FILE.parents[1])
++NATIVE = str(Path(LB_ROOT) / 'ntl-native-q8-multidepth-fivefold-0679')
++_files = ['ntl666-cache-parts.json', 'gsq3-base/qwen38-27b-gsq3/config.json',
++          'gsq120k-trained/gsq120k-inference/gsq/final.safetensors']
++for _f in _files:
++    if not (Path(LB_ROOT) / _f).is_file():
++        raise FileNotFoundError(_f)
++for _f in ('manifest.json','base/model.safetensors.index.json',
++           *(f'fold{k}/trainables.safetensors' for k in range(5)),
++           *(f'calibration/fold{k}.json' for k in range(5))):
++    if not (Path(NATIVE) / _f).is_file():
++        raise FileNotFoundError(_f)
++
++GLM_FILES = {
++    "tbn12321/glm53-iq3xxs-segs-a-mirror2": {
++        "glm53_iq3xxs-seg00-of-19-L0-6.gguf": 12753355264,
++        "glm53_iq3xxs-seg01-of-19-L6-10.gguf": 15651714688,
++        "glm53_iq3xxs-seg02-of-19-L10-14.gguf": 14583346912,
++        "glm53_iq3xxs-seg03-of-19-L14-18.gguf": 14583346912,
++        "glm53_iq3xxs-seg04-of-19-L18-22.gguf": 14583346912,
++        "glm53_iq3xxs-seg05-of-19-L22-26.gguf": 14583346912,
++        "glm53_iq3xxs-seg06-of-19-L26-30.gguf": 14583346912,
++        "glm53_iq3xxs-seg07-of-19-L30-34.gguf": 14583346912,
++        "glm53_iq3xxs-seg08-of-19-L34-38.gguf": 14583346912,
++        "glm53_iq3xxs-seg09-of-19-L38-42.gguf": 14583346912
++    },
++    "tbn12321/glm53-iq3xxs-segs-b-mirror2": {
++        "glm53_iq3xxs-seg10-of-19-L42-46.gguf": 14583346912,
++        "glm53_iq3xxs-seg11-of-19-L46-50.gguf": 14583346912,
++        "glm53_iq3xxs-seg12-of-19-L50-54.gguf": 14583346912,
++        "glm53_iq3xxs-seg13-of-19-L54-58.gguf": 14583346912,
++        "glm53_iq3xxs-seg14-of-19-L58-62.gguf": 14583346912,
++        "glm53_iq3xxs-seg15-of-19-L62-66.gguf": 14583346912,
++        "glm53_iq3xxs-seg16-of-19-L66-70.gguf": 14583346912,
++        "glm53_iq3xxs-seg17-of-19-L70-74.gguf": 14583346912,
++        "glm53_iq3xxs-seg18-of-19-L74-78.gguf": 16345433920
++    },
++    "tbn12321/glm53-flash-iq3xxs-segs-mirror2": {
++        "flash_iq3xxs-seg00-of-06-L0-8.gguf": 14879704352,
++        "flash_iq3xxs-seg01-of-06-L8-16.gguf": 22864262976,
++        "flash_iq3xxs-seg02-of-06-L16-24.gguf": 21821175680,
++        "flash_iq3xxs-seg03-of-06-L24-32.gguf": 21821175680,
++        "flash_iq3xxs-seg04-of-06-L32-40.gguf": 21821175680,
++        "flash_iq3xxs-seg05-of-06-L40-45.gguf": 14407253632
++    }
++}
++GLM_PARTS = {'flash': {}, 'glm53': {}}
++for _ref, _manifest in GLM_FILES.items():
++    _root = dataset(_ref, _manifest)
++    for _name, _size in _manifest.items():
++        _path = _root / _name
++        if _path.stat().st_size != _size:
++            raise ValueError(f'GLM shard size mismatch for {_path}')
++        GLM_PARTS[_name.partition('_')[0]][_name] = _path
++RUNNERS = [INPUT_ROOT / suffix / 'ntl-bin/ntl-segrun' for name in ('ntl-glm-likelihood-train', 'ntl-glm-prefix-ab')
++           for suffix in ('notebooks/estopadilla/' + name, name)]
++if not any(p.is_file() and (p.parent/'lib/libcublasLt.so.13').is_file() for p in RUNNERS):
++    raise FileNotFoundError('GLM runner or libraries missing')
++print('Model inputs checked. GLM segment counts', {k: len(v) for k,v in GLM_PARTS.items()})
+ 
+@@ -176,78 +147,8 @@
+     NB_T0 = time.time()
+-    RUN_LIMIT_S = 7.0 * 3600  # V1 (GLM likelihood) owns the last ~1.8 h
+     FINAL_LOGITS = '/kaggle/temp/final-logits.npz'
+     
+-    wheels = glob.glob('/kaggle/input/**/bitsandbytes-*.whl', recursive=True)
+-    if wheels:
+-        subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-index', '--no-deps', '-q'] + wheels, capture_output=True, text=True)
+-    
+-    configs = sorted(glob.glob('/kaggle/input/**/config.json', recursive=True), key=lambda _p, _m={"glm53-iq3xxs-segs-a-mirror2": "/kaggle/input/datasets/tbn12321/glm53-iq3xxs-segs-a-mirror2", "glm53-iq3xxs-segs-b-mirror2": "/kaggle/input/datasets/tbn12321/glm53-iq3xxs-segs-b-mirror2", "glm53-flash-iq3xxs-segs-mirror2": "/kaggle/input/datasets/tbn12321/glm53-flash-iq3xxs-segs-mirror2", "ntl-olmo2-native24-final-inference-assets": "/kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets", "ntl-spectral-style-heads-paired-4404": "/kaggle/input/datasets/kirilltym/ntl-spectral-style-heads-paired-4404", "nlm-enc-v5": "/kaggle/input/datasets/dhruvtibarewal/nlm-enc-v5", "qwen35-9b-safetensors": "/kaggle/input/datasets/bbucxi/qwen35-9b-safetensors", "ntl-glm-likelihood-train": "/kaggle/input/notebooks/estopadilla/ntl-glm-likelihood-train"}: next((_m[_s] + _p[len(_s) + 14:] for _s in _m if _p.startswith("/kaggle/input/" + _s + "/")), _p))
+-    
+-    
+-    def model_dir(*parts):
+-        hits = [os.path.dirname(c) for c in configs if all(p in c.lower() for p in parts)]
+-        assert hits, parts
+-        return hits[0]
+-    
+-    
+-    def adapter_dir(name):
+-        hits = glob.glob(f'/kaggle/input/**/{name}/heads.pt', recursive=True)
+-        assert hits, name
+-        return os.path.dirname(hits[0])
+-    
+-    
+-    def meta_dir(name):
+-        hits = glob.glob(f'/kaggle/input/**/{name}/meta.json', recursive=True)
+-        assert hits, name
+-        return os.path.dirname(hits[0]), json.load(open(hits[0]))['cfg']
+-    
+-    
+-    def first(pattern):
+-        hits = glob.glob(pattern, recursive=True)
+-        assert hits, pattern
+-        return hits[0]
+-    
+-    
+-    DATA = next(p for p in ['/kaggle/input/competitions/name-that-llm', '/kaggle/input/name-that-llm'] if os.path.exists(p + '/train.csv'))
+-    FAST_COMMIT = os.getenv('KAGGLE_IS_COMPETITION_RERUN') is None and len(pd.read_csv(DATA + '/test.csv')) < 50   # ours: the scoring rerun never takes the fast path
+-    # ---- ours (S14): V1 rehearsal, commit only: N train texts as a fake test.csv (docs/12 §2.15) ----
+-    V1_REHEARSAL_N = 0
+-    V1_REHEARSAL = V1_REHEARSAL_N > 0 and os.getenv('KAGGLE_IS_COMPETITION_RERUN') is None
+-    if V1_REHEARSAL:
+-        _fake = '/kaggle/temp/ntl-rehearsal-data'
+-        os.makedirs(_fake, exist_ok=True)
+-        for _f in os.listdir(DATA):
+-            if _f != 'test.csv' and not os.path.exists(os.path.join(_fake, _f)):
+-                os.symlink(os.path.join(DATA, _f), os.path.join(_fake, _f))
+-        _tr = pd.read_csv(os.path.join(DATA, 'train.csv'), dtype={'id': str})
+-        _tr.sample(n=min(V1_REHEARSAL_N, len(_tr)), random_state=0)[['id', 'text']].to_csv(os.path.join(_fake, 'test.csv'), index=False)
+-        DATA = _fake
+-        os.environ['NTL_REHEARSAL_DATA'] = _fake
+-        FAST_COMMIT = False
+-        print('V1 REHEARSAL:', V1_REHEARSAL_N, 'train texts as the test, full pipeline', flush=True)
+-    print('FAST_COMMIT', FAST_COMMIT)
+-    
+-    open_pool = pd.read_parquet(first('/kaggle/input/**/ntl_open_pool.parquet'), columns=['text', 'model', 'flag_train_prompt_regen', 'match_weight'])
+-    open_pool = open_pool[~open_pool.flag_train_prompt_regen.astype(bool)]
+-    open_pool[['text', 'model']].to_parquet('/kaggle/working/open_pool.parquet')
+-    POOL = '/kaggle/working/open_pool.parquet'
+-    print('svc pool rows', len(open_pool))
+-    
+-    
+-    def draw(g, n):
+-        w = np.nan_to_num(g.match_weight.to_numpy(dtype=np.float64))
+-        return g.take(np.random.RandomState(0).choice(len(g), size=n, replace=False, p=w / w.sum()).astype(np.intp))
+-    
+-    
+-    matched_counts = pd.read_parquet(first('/kaggle/input/**/nlm_matched_clean.parquet'), columns=['model']).model.value_counts()
+-    extra = pd.concat([draw(g, min(len(g), int(matched_counts.get(m, 0)))) for m, g in open_pool.groupby('model')])
+-    EXTRA = '/kaggle/working/extra_matched.parquet'
+-    extra[['text', 'model']].to_parquet(EXTRA)
+-    print('external rows', len(extra), 'matched_clean rows', int(matched_counts.sum()))
+-    del open_pool, extra
+-    
+-    B8 = model_dir('/qwen-3/', '/8b-base/')
+-    B14 = model_dir('/qwen-3/', '/14b-base/')
+-    B25_14 = model_dir('/qwen2.5/', '/14b/')
+-    BL = model_dir('/llama-3-1-8b-base/')
++    result = subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-index', '--no-deps', '-q', BNB],
++                            capture_output=True, text=True)
++    if result.returncode:
++        print(result.stderr, flush=True)
+     SHARDS = {'model-00001-of-00004.safetensors': 4976698672, 'model-00002-of-00004.safetensors': 4999802720,
+@@ -259,16 +160,2 @@
+     
+-    AQ8V5 = [adapter_dir(f'q8v5_f{k}') for k in range(5)] + [adapter_dir('q8v5')]
+-    AQ14V5 = [adapter_dir(f'q14v5_f{k}') for k in range(5)] + [adapter_dir('q14v5')]
+-    ALL8V5 = [adapter_dir(f'll8v5_f{k}') for k in range(5)] + [adapter_dir('ll8v5')]
+-    N14B, N14BC = meta_dir('lora_qwen3_14b')
+-    Q25_14, Q25_14C = meta_dir('lora_qwen25_14b')
+-    OQ1 = os.path.dirname(first('/kaggle/input/**/ntl-q14-lora/heads.safetensors'))
+-    OQ4 = os.path.dirname(first('/kaggle/input/**/ntl-q14-lora-v4/heads.safetensors'))
+-    
+-    NATIVE = os.path.dirname(first('/kaggle/input/**/ntl-native-q8-multidepth-fivefold-0679/manifest.json'))
+-    NATIVE_BASE = model_dir('/qwen-3-embedding/', '/8b/')
+-    assert all(os.path.exists(f'{NATIVE}/fold{k}/trainables.safetensors') and os.path.exists(f'{NATIVE}/calibration/fold{k}.json') for k in range(5)), NATIVE
+-    assert os.path.exists(f'{NATIVE}/base/model.safetensors.index.json') and os.path.exists(f'{NATIVE_BASE}/model.safetensors.index.json'), (NATIVE, NATIVE_BASE)
+-    
+-    LB_ROOT = os.path.dirname(first('/kaggle/input/**/ntl666-cache-parts.json'))
+     GSQ_ASSETS = LB_ROOT
+@@ -308,96 +195,8 @@
+     
+-    DEB = os.path.dirname(first('/kaggle/input/**/deberta_v3_large/meta.json'))
+-    if not FAST_COMMIT:
+-        shutil.copytree(DEB, '/kaggle/working/deberta_v3_large', dirs_exist_ok=True)
+-        DEB = '/kaggle/working/deberta_v3_large'
+-    
+-    for name, value in dict(B8=B8, B14=B14, B25_14=B25_14, BL=BL, N14B=N14B, Q25_14=Q25_14, OQ1=OQ1, OQ4=OQ4, NATIVE=NATIVE, NATIVE_BASE=NATIVE_BASE, PREFIT=PREFIT, GSQ_ASSETS=GSQ_ASSETS, DEB=DEB).items():
++    shutil.copytree(DEB, '/kaggle/working/deberta_v3_large', dirs_exist_ok=True)
++    DEB = '/kaggle/working/deberta_v3_large'
++    for name, value in dict(B8=B8, B14=B14, B25_14=B25_14, BL=BL, N14B=N14B, Q25_14=Q25_14, OQ4=OQ4, NATIVE=NATIVE, NATIVE_BASE=NATIVE_BASE, PREFIT=PREFIT, GSQ_ASSETS=GSQ_ASSETS, DEB=DEB).items():
+         print(f'{name:10s} {value}')
+-    PB115_DIR = os.path.dirname(first('/kaggle/input/**/paired_token_features.parquet'))
+-    assert os.path.isfile(os.path.join(PB115_DIR, 'spec.json')), PB115_DIR
+     print('PB115_DIR  ', PB115_DIR)
+     print('setup', round(time.time() - NB_T0), 's')
+-
+-if not FAST_COMMIT:
+-    # Commit-only diagnostic audit and GroupKFold validation (skipped during 9h competition rerun)
+-    if FAST_COMMIT:
+-        try:
+-            import matplotlib.pyplot as plt
+-            from sklearn.model_selection import GroupKFold
+-            from sklearn.preprocessing import StandardScaler
+-            from sklearn.linear_model import LogisticRegression
+-            from sklearn.metrics import balanced_accuracy_score
+-    
+-            _tr = pd.read_csv(os.path.join(DATA, 'train.csv'), dtype={'id': str})
+-            _tx = _tr['text'].fillna('').astype(str)
+-            _has_spaced = _tx.str.contains(' — ', regex=False)
+-            _has_em = _tx.str.contains('—', regex=False)
+-            _has_curly = _tx.apply(lambda t: any(c in t for c in ('’', '‘', '“', '”')))
+-    
+-            _spaced_ok = {'claude-opus-4-6', 'claude-opus-5', 'glm-5.3', 'glm-5.3-flash'}
+-            _audit = {
+-                'Spaced em-dash total': int(_has_spaced.sum()),
+-                'Spaced em-dash violations': int((_has_spaced & ~_tr['model'].isin(_spaced_ok)).sum()),
+-                'Curly quotes total': int(_has_curly.sum()),
+-                'Curly quotes in Claude+GLM': int((_has_curly & (_tr['model'].str.startswith('claude-') | _tr['model'].str.startswith('glm-'))).sum()),
+-                'Em-dash total': int(_has_em.sum()),
+-                'Em-dash in Gemini': int((_has_em & _tr['model'].str.startswith('gemini-')).sum()),
+-                'Em-dash + Curly overlap': int((_has_em & _has_curly).sum()),
+-            }
+-            print('Train Typographic Invariant Audit (2,699 passages):', json.dumps(_audit, indent=2))
+-    
+-            _spec = json.loads((Path(PB115_DIR) / 'spec.json').read_text())
+-            _tr_ids = _tr['id'].tolist()
+-            _labels = sorted(_tr['model'].unique())
+-            _l2i = {l: i for i, l in enumerate(_labels)}
+-            _y = _tr['model'].map(_l2i).to_numpy(dtype=np.int64)
+-            _groups = _tr['prompt_id'].to_numpy()
+-            _f_df = pd.read_csv(os.path.join(PB115_DIR, 'flash_features.csv'), dtype={'id': str}).set_index('id').loc[_tr_ids]
+-            _g_df = pd.read_csv(os.path.join(PB115_DIR, 'glm53_features.csv'), dtype={'id': str}).set_index('id').loc[_tr_ids]
+-            _F = pd.concat([_f_df.add_prefix('flash:'), _g_df.add_prefix('glm53:')], axis=1).reindex(_tr_ids)
+-            for _c in _spec['diff_features']:
+-                _F[f'd:{_c}'] = _F[f'flash:{_c}'] - _F[f'glm53:{_c}']
+-            _X54 = _F[_spec['features_54']].to_numpy(np.float64)
+-            _X61 = pd.read_parquet(os.path.join(PB115_DIR, 'paired_token_features.parquet')).loc[_tr_ids][_spec['features_61']].to_numpy(np.float64)
+-            _X115 = np.hstack([_X54, _X61])
+-    
+-            _gkf = GroupKFold(n_splits=5)
+-            _oof54 = np.zeros((len(_y), 18))
+-            _oof115 = np.zeros((len(_y), 18))
+-            for _ti, _vi in _gkf.split(_X115, _y, _groups):
+-                _sc54 = StandardScaler().fit(_X54[_ti])
+-                _oof54[_vi] = LogisticRegression(C=0.05, max_iter=500).fit(_sc54.transform(_X54[_ti]), _y[_ti]).predict_proba(_sc54.transform(_X54[_vi]))
+-                _sc115 = StandardScaler().fit(_X115[_ti])
+-                _oof115[_vi] = LogisticRegression(C=0.025, max_iter=500).fit(_sc115.transform(_X115[_ti]), _y[_ti]).predict_proba(_sc115.transform(_X115[_vi]))
+-    
+-            _g53, _gf = _l2i['glm-5.3'], _l2i['glm-5.3-flash']
+-            _y_bin = np.isin(_y, [_g53, _gf])
+-            print(f'5-fold GroupKFold(prompt_id) LR54  BA18={balanced_accuracy_score(_y, _oof54.argmax(1)):.4f}, GLM_bin_BA={balanced_accuracy_score(_y_bin, (_oof54[:,_g53]+_oof54[:,_gf])>0.5):.4f}')
+-            print(f'5-fold GroupKFold(prompt_id) LR115 BA18={balanced_accuracy_score(_y, _oof115.argmax(1)):.4f}, GLM_bin_BA={balanced_accuracy_score(_y_bin, (_oof115[:,_g53]+_oof115[:,_gf])>0.5):.4f}')
+-    
+-            fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+-            _bars = ['Spaced\nem-dash', 'Curly\nquotes', 'Em-dash\n(total)', 'Em-dash +\nCurly overlap']
+-            _vals = [_audit['Spaced em-dash total'], _audit['Curly quotes total'], _audit['Em-dash total'], _audit['Em-dash + Curly overlap']]
+-            axes[0].bar(_bars, _vals, color=['#2563eb', '#059669', '#d97706', '#dc2626'])
+-            axes[0].set_title('Train Typographic Invariant Counts (N=2,699)')
+-            axes[0].set_ylabel('Passage Count')
+-            for _idx, _v in enumerate(_vals):
+-                axes[0].text(_idx, _v + 15, str(_v), ha='center', fontsize=9)
+-    
+-            _models = ['LR-54\n(Legacy)', 'LR-115\n(PB-115)']
+-            _ba18s = [balanced_accuracy_score(_y, _oof54.argmax(1)), balanced_accuracy_score(_y, _oof115.argmax(1))]
+-            _binbas = [balanced_accuracy_score(_y_bin, (_oof54[:, _g53] + _oof54[:, _gf]) > 0.5),
+-                       balanced_accuracy_score(_y_bin, (_oof115[:, _g53] + _oof115[:, _gf]) > 0.5)]
+-            _x = np.arange(len(_models))
+-            axes[1].bar(_x - 0.18, _ba18s, width=0.35, label='18-Class BA', color='#3b82f6')
+-            axes[1].bar(_x + 0.18, _binbas, width=0.35, label='GLM Binary BA', color='#10b981')
+-            axes[1].set_xticks(_x)
+-            axes[1].set_xticklabels(_models)
+-            axes[1].set_ylim(0, 0.9)
+-            axes[1].set_title('GroupKFold(prompt_id) Likelihood Separation')
+-            axes[1].legend()
+-            plt.tight_layout()
+-            plt.show()
+-        except Exception as _diag_e:
+-            print('Commit diagnostic skipped:', repr(_diag_e))
+ 
+@@ -412,4 +211,2 @@
+     
+-    COMP_SEC = 0.0
+-    print('comp stack disabled (COMP_SEC=0.0): +30m GPU headroom reserved for V1')
+ 
+@@ -436,12 +233,4 @@
+            '--comp_path', '/kaggle/working/comp_logit.npy', '--comp_w', '0.0', '--out', OUT, '--save_final_logits', FINAL_LOGITS]
+-    if FAST_COMMIT:
+-        ids = pd.read_csv(os.path.join(DATA, 'test.csv')).id
+-        pd.DataFrame({'id': ids, 'model': 'gpt-5.5'}).to_parquet(OUT, index=False)
+-        sys.path.insert(0, os.getcwd())
+-        from ntl660_readout import core_votes
+-        smoke = core_votes(PREFIT, pd.read_csv(os.path.join(DATA, 'test.csv')).text.fillna('').tolist())
+-        assert set(smoke) == {'svc4', 'tfidf', 'distort'} and all(len(v) == len(ids) and np.isfinite(v).all() for v in smoke.values())
+-        print('prefit core votes smoke ok', {k: v.shape for k, v in smoke.items()})
+-    else:
+-        print('infer exit code', run(cmd, env=dict(os.environ, NTL_PIPE_WORKERS='1')))
++    if run(cmd, env=dict(os.environ, NTL_PIPE_WORKERS='1')) != 0:
++        raise RuntimeError('Core reader stopped before the final embedding pass')
+ 
+@@ -453,5 +242,2 @@
+     print(submission.model.value_counts().to_string())
+-    for path in ['/kaggle/working/open_pool.parquet', '/kaggle/working/extra_matched.parquet']:
+-        if os.path.exists(path):
+-            os.remove(path)
+     shutil.rmtree('/kaggle/working/deberta_v3_large', ignore_errors=True)
+@@ -460,7 +246,5 @@
+ if not FAST_COMMIT:
+-    # ---- ours, V1: likelihood under GLM-5.3-Flash and GLM-5.3, after the 0.684 S10 (glm689's stage) ----
++    # PB115 and the GLM likelihood runner
+     from pathlib import Path
+     V1_ENABLED    = True
+-    V1_DEADLINE_H = 8.8    # all V1 work ends this many hours after the notebook started (the limit is 9 h)
+-    V1_ROBUST     = True   # ours (S14): --priority-order --shrink, a slow model keeps the top texts instead of losing V1
+     V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = False, 1, 8, False
+@@ -471,14 +255,10 @@
+ 
++Path('/kaggle/temp/v1').mkdir(parents=True, exist_ok=True)
++
+ if not FAST_COMMIT:
+-    # ---- ours, V1 setup and checks (docs/12_v1_verosimilitud_glm.md, fase 2) ----
+-    import base64, glob, hashlib, io, json, os, shutil, subprocess, sys, tarfile, time
+-    V1_PAYLOAD = "H4sIAAAAAAAC/+296XYjx5Uu6t98iuzy9QIgkaicB0rUOrYl2botS2pXeViLzYMDEkkSJghASKAmqvp17nvcJ7vft/eOHDCwymrb5651iG6riERmZMSOPU+x2sxHy+mynE3n5XD59hf/jI+PTxrH8i8+W/8mSZCG7ppeDwI/DH7h+b/4F3w21Xq8wut/8X/m59mzZy+uFqvSW5dv1pW3mU/KlTf2Lqc33u++/YN3v5iUM299O1571e10WXnjypuN35ark6q8uS/na+93v/vT19Wx93q6vvXm6xmvrzbz4dHRiyD2rhbLt15/sriqngeh9//+P+EwSAan3qqFdKMqiIa863q1eFfOj/Gy0nsRRN5y/Ha2GE8G3qfeyUl1u5rO707up/Oh9xe8arFZd64eTdfeZFFWXvlmfLWevfVec8r73sO7hkd8QXde4e68Qt7/qUxoiRUTQt6m4l+b1dxbrsrr6Rtvce1Vq6vnuuznqy45HfVPTuw+AVDvgc+/73nj+QTz18HK++VsvC6PvevN/Go9Xcwrwm1aTrxX5epyvJ7eDwDO9mq977w+wIsZc27T+RLQ+O2LP3vTCl8wseliNV2/9RYrbmaf91yNZzP8vRrP73DPegAo3pZzXdpq8bdS3su18MqqrNZHAs35Yu1dA7S8ermZ3JTrY7yhWpfjiSx8vVgup/Mb3TS+w7srS2DJYo4t4LXr6apae/eGXTKV2Xh1U8rFL86wkNe3i8peiTc5TBp7ge/9yrvHvdP5wLterGxm9+PpHG/0DP0qBcF6cYfVXE9nJWGwKl9j/WtckbHW8ob7YwF6g6JHK6yi2jNLgwL4wrrUMfsAwe1iZnfrXQC0wpej3o/fyg2gF5LS7XiOSfy4waLKyeDYqxZ88OiuXK7taUCyRlV5GWlQhgfqLjYY6Xb8qsR/JkPvm7WMr9vvjW8AAW98vRY6JeKsHDCG3veEuyx6MS+Prm43fADze12TzHJ8def1F3jR6vUUYMHKuItC2Jcl4FwCN765lp0vX5VENWzLMSaLO6/ADbyouRV0ZFwASFoas3B71eAV9sg7A2vBCJ94/eXtFETVD7wTD38OcGm1eF15z+UfH9DiDWcNdYN4QAr96na8Ko+EE9WoWQHlSrfJpQxw6pFpEEN45XU5vbldVxhU3n5NrADmKuI7FMJ4INajo69Abm9lf7ybhWzGarG5uXX3eXe26ubCpwHRjS8sJ7LL5fjq1l6qiEg6mV8J//BkO4ZHL5XCppPNeGZIdlmuX5eAdT2j2fRVqSg2NxTEnGcLLNebTKu74xaKk+Bn4yss4BvFW94AWpwTQIKTDTIDs0mjgoLHLVwec1HLGSA0na8XOlFQq6xGkaimlSPdZMFCsiUPn+VbYNfc2+J92MFLTO4333w3+vKbP3I/y5vK6/3u2+9/08O3q+qVt15hlCH/Ojkhen7/p5d273p8413PxtWtvICf85OT14vVnfd8fb98Diq+4BXjrS9e/lG+3o/fCJc+EX5QeVHoy/Wq/PEEjBSryfU7oXEyWb9dlt54s15ctN8ym94DEN/JjRMsm8s5qbwX+kKQj/yxkfFOJtNX3g9yQdljcyNmVvKNrb9PlGq/vrggOxdKrBardZurXL41Xna12ADD+rPFXJilcKiB0DKfk0fudbeW4wnQz5uUpE7sWlWWbUF8tVwOPjtq8RhuNgXGJd8/nbdEiPCzoddaC3B4DCa0mngKFUfbYNozZfin5BIgm+aNcvkIz9u6yBlm5fWabGPKi7iAzVZ2rBARRHNUVT/UkkaciPETLBWawn2Hgo9IwaS/6/HqM2967U1bTELYVy2flNkJy2iztP5vZMlfvbkqS0BTIU0S00FuwVCGR81OnipVtxZ9O3aMoMUv+s+uFnNhKKSft8/Ah8YC9xtwljkpUziEElebq3D0oz429/mkfPV8vpnNVIoQfsvxje2ibR4vYHFXsi/kCAKu+/FyWU4+8yableOGoKd1/ZqpTqo62sHPfjm8GbbkonvC9mPO9QgXgKQgM6vG2KzLtwDVsQr+cryaTcvVaRvjoNpAKt6UE/CMvyhcjdqfP4DY34/03uF8+Q4igmqRkMFscYN9v3yO96+gSz6/D59Th8GLrq+rklxsOiF71zGuyzFUM4wClnLEHdTLwCbu39+qBfRSKLxH0/sl6A7zulmOV1Xpvt/MFpfub97s/l5U7q9VfW91u1lPZ/W39Wpzta6/bS4x6auyqp+r3tZ/6p5jPvUF4PqR+zLf3INzApfmS3dpiYWMRT4vJ0dHGGm4HK9vh1DDytW67wMUdmUyXc2xFX33fXxZ8d/+aEQJMhoNBgM3pgOU5/0S6P3j+NT7KvbDerblzXSx9dPRb3//65ejH/741dff/BXSuXd+84dfv/j3i8+rxfKLz3+iIvsT/h1X1RTMdb7GFxLN3RefP9d/e0dHR5PymmOPpjAy3vQ5t8GpcN57jAhtogLiXN32Vz3c1P/PyaeDk8X1ifzRa1Z5Oa5KWaY8P5Dn8VrAgioeL8qlVSlKOjhk/35Iclv2g8HguHMhxOM6q5ubzfXo7tVoE4Uy7jH02Lc2OSDMH1WOA4vxeBR69+V6PBmvx96r8WxTKj8aiyXk3eJW0JBTuEgwHFy4Nuh0SPTjqKqkLcu5va+3uuwNuMnXp7UwsmVdD4kx/XjgnZ15lz2+plffMwL3PfZGc/C4+d0rwFFRcbiZ84393uff/Md/AHo2Ruhzye5ZrhwEvuoPmnfy058fD/aM1BonN8C7j0HbfoVioNKo39usr0/yHpdXipbSa72+mr4DBp55D/6pFxx7gfw3PPXCYy+S/8anXnzsJfLfVP6b6Z14IMc/gf6DR/L33VVVd9Nlf721LMiFNUGYdy/L/AUKnctQY+z+Yvd+ipT5XmA3MArCLSDZHETL0sXvDszPNQihvOvLHefT9QU0ZJjFwe5g5awqDwwBOT3ia1bkudiQ/bfJLhBUsAiPPjxyZ2LrC5nT0aFX3r3aeukdiXwXzv31XmT7pgFkvAVHwPCO+wIS3Z2j0YxsHBCmj5sg/XdhZxj7+GvP/YujHVjZYDbAdzS0jo6uIFsrr6tE9P8IFQ7M/avVarFqmMlLp9+oluX1G31rQMEtlteclsepaCuiiszKtdey46+pylCREH7iXv8V5O7br8fTGVj7gZe3NJZr3AhtxWwa6jrUE8bztx4YF9XBvqr61GqgGnqNKgMIvxrTsINZSFWBjA7Kwe9++BM4IyzgtwOblsiLr17+9vdffUk6f2/c1ukbbRHguOzYmTtXot+MvckYQ86dqtRvKzvj1f3JZlkrpaqYQO8ZfKYapYw0prICLYYj1tyXL8aMnEzB0DMRlTKhI0MyuQlzaK2iwTfdfr11fr3AYK3bzvnoBZfcq3qngiPGoITlErtaxLH2cSf3asj/tMhjn4w4BtpcX5fU6c78bYEho632UAUXuqimb0bX48krmP396yGBM1/0IRJ9+X/c8sP3L7756+jrX3/559GLr/7jT1999/KbX3+7xRiA20ugxq/X69X0crNW/Dr2vn/RRrT2ZwnM7FzE/LFe6ovj1Wr8th+k3uefe5BMnbte33LzlBRp5vTx2IdG50acA+IXXXh6JwCx3FTrXsOX8ld/TV/U+ox/Hxumnb1cbcrBkF7hdd/pB6CX/tU97oE+euwsmDPuK1XekWj38rWFzRu13rcMo8/q+/tC7ULQk1pxX2JjoeNv2Q3qOFNyrB0Ogxqb9yLQkky1VkSHPwgeyRqq9YSzb//4zQ9fyfVytWpff/HySyjpx2KbClxA8Nzm6qwlzxUtltMVlnHWAvFXr6C09wcN3t9NZ7M23ttDECrrFtIvh3qfrgzrWXVGfckr/dqG5L0Dkex6xTFQ7oVIMWXQTvzLcK1bWkTIn4bGbM48LnbrN4cRvEKfAFWXc5UP5EC8JM6YocK3GVpuHtIcm0/6/NIsFnNy6NCZOVl+r4MDPY7Nh7s00CDT3suYYr3+5fD1eOoW8DHAuBqDZbqdIGyh9veGf1tM57KKqh7JbeS0Gslenu7hYEI4vbHquLMtnjW7Hoqt3e/9X17P+xT/s/cAX+n/7/3nnJc5B/lyzm0vJ6du1y/wewOA1ZiOzS1ZfN1zGKJG7oN9PR361++96tR7eOY9a1763sb7iAV8/OR1yMn6EHuizBmqYBG3xL+deX7zHmENfY6mw2PAoTjtZDP6g/OT2D+9AD+/nm2qW2VjDa2tSEZtBYFv20YxYgKdjoCS0E5bh9gCLwYETE2H6D+05/1+cAiapjNN1sZW6cx36DImw3IW+fDXq5sNnQ4/8JtTGcfL4XgyGY3tt35PPIy9Y/G1EwNbi95zL/2P2zcfw2CbLc96NP1rx7/5Oyghq97B4a6qVx/9anFKXi1meADrHm9m67Merx0efTrZvn86OXw3duzj5zK++eh76XFtz8E5Xw/PRD2yrWdafoODD235bfE0XbNnU1q1bpzIaQh7d9b8u3ufzA8/1/iB26ukS7jnMINfvJ+8a5j9+C+UlZ+8S/xzGAIqq/Yv4h74HouudbXcjMTHCwYA6eFsnD3jied172gnwcGHGAQ4uV6Nr9yD11AaWo/6w9wtUAIrDvevVyUUa/rZJYzQhA4YgdpU5eFlN67yQ6+sX0ijxoVSKFTF7rBAg3Ln9a14MGGLVCV41OQRMqThhjeOJdIkg6/KEay6st5B+tjpWIe+e8PQovnQdxznLU1Nhx0cfmvj/t+7M4F793ykd4K3zUf613PvB5gxFifBJFbUAGcM8IQ0oapH3ursxA9BWDz26ngXt71tbuO19/pUGedUWB8n5VKJ6hHoillWm1+Od6r6LhbrZrUS7zEWe7W4h2H5GFPtuqLbRFm/UERy2xUvZh6IVGZywN19+I1NVH3vTvrHez0nOpUXQcxIAJ36assvXkEuAn8YBe9EliXU7QLHO/Fz3Q5+O6Z28SKIBh+csIRFD1J38ti0a4ofN0EXIssHg6vA2yZZQEwWnQyW8BittLMc2lsqcQBOAs/PlBRuVuPlrUztklrIw3wEZjSp3nvyj0szWWC+a3oJVuJvxePVsPfIip91ky+mc88JKk0f4HVPVBO8WVwHohX1m9efSeiFXzQyN3hmy6XSshyK0sJFV85waVvhVHNGNCHHzloSI7qroXLjy21t77p3/jAeMohx4f3mT1/+7quX3ld//e1XX3351ZfQscr3vf3aHoMEjG71I2fAcoUjXfJIhWx/fOwptztmyHEk1uVxHRt+g//dib3bmLS/9tq5LOMW2BRzSlo4lQuvc6TTGtCWP+H2gAqIGJATMZ4amF++lbdtYQ1vuh9L8F4xQPdF7WJRpDqbY36p5epVNX07nuNH5jLpRGT4rfAF4IU3/fTFH8txtZD0kq+u8UZM/9vFaxfd0Jk/GuMYyuAtOSKgnr7DHMd3ZSU80MDBVbdi8Zoh4lnc2oVo1wsgyC39fRLxfL0Q5s3IPFNHBHfljdWyvJqOZ+5xDeWr7BZuaML2N2LlW5YC4Dqda07TclpeSeKMm66kSBDhF68b1/H1BtM9q+/p28w7KDH3sGHrtw1m0LX7e1g/L5lHxXd5Xv/3TAZZkmM32PBSjHwN9jo8lkFaL6wHbd76+8E+mtdX/mk0VRKFvG/wS+LS9nNrXo6zGI1gCGgL/dZ9g6H329vy6q5JH1HWHukO6puYFIFrYzfnsTJKY6HTlUlgfYcEqoVwrjiw+GOxtfXDjCJh71WKyhYpYoA3m9tRCa4UhOdNghXiG5bYvhun0uVLzEtUARFDltM3thc0tCzTFW7Xmmzta+J94vkYD4WnOAodKoX2jTLPCD6zT/uDgWVwScSab7/YZZJmG47anEpX/Tinkgl1GVabyf5a4gHYBjFit5jsL7dAdioUWhOtaErM3IEuDCX1at2CkqJ/Ix4lCN6wIINsO66yy9G3cwlPdZslL8tIeVVazkMf3H7wmZubEPVb3dJqjxDQH9Tn7hxUU8CKG1DOIZlX2DIhqKrlrdGn6I8zEd3fHHvnFwPnu5rq4LC2BAPoM2JwSraa0BjU7/rbscdnp5M3g+4r7RWQ+/cQle13Y/9uGCJa34HcrnvDm4e/vR+qed++ROkllxthx2i1umBGMo0+xzqXP8+nF7p2zgKzuWh5iSCPzx1a9dyeM1QJe5QY1utgmxnxBDaHr23umzv5Upu946ERjMm3fsPjNoMtFWWv5csI2XiI67IYE9aDixZmtza0+pELe8cI3uTNsYGCerAT8jd3gy2vOXePYIG++eNRKz6wKu+hvQJ2wLLW1zvzJn8E8j4QEXSDB+8NmWpO/UDTtzoPdD8kt40zGbw/ecBa9/7i9VoTv9Ytqj5T0S5Arc79i39b7VOCXHQP45gC9I/gKwpIapzU+txGK49z21zHDH8+fq3b+LX+ePzq9doI9jORy6T8LiatDRM2mN2mJtSekwKYepta3fU2se4SqowlTOi/CbJNG2SbLZBxwz4EmF4gpQe9NihM/9gFxcZAMR/Rrudt2HQgcIc7NpGB/vVoStvlmug3IGfU7xv57giYgFdoDHYyQORORrT5RuozMhSNSndhBgml7zk/xbULyRWRi5vWRazTaeNiK08ZSazarPTHOlDRny+HV4v5Fbj2nJz7fONWwfEw3OkFJUNF+7Pf+3waA/tEFMh9dHzrJE84x0EjGqZNjgBZQnTckh9tXgXhMnpzLP+0xYLoSg/TbdHgLn+MeLCRawnxDxEKNmiNhDLvXX7/UXJCWNtUtuvnSwjZLEGbPRgss+ukNximGZ6ZkCBTrrFLdtVhlbvBl4BDT4SBoZZpLopcqvdR8cbm9D5alAh6wvq+fW/D/cPlCF1wolJfNVr9wy5CvldxMPi5Ysf8JSPaNSZvRmv9hw6VY016139GrA84VhOotrl/qLNe2zmx/4s3/a8mX7xf+7tE+6RXc7G5nJXiTrI0Uampqd03A409tss0LBWvSQnX+Yh9Ljm+97BOGLJnFt0V0Il+G9hFP7SqgdSP9Hdk+yun5c1n3n0JA5IutN30fEtGn9PIAAIyb+Vt45ZiLutYLZcmKq5lBOOhuqhG4i9rv018ZuRyfG3/fI057ZttPVVFZeyP49hbezm4GHSw4DAEyFk399Xmvl9v+6B5DR6RlGd5Znqt+c9feL6G5Pw6Z7HlVTrVIPt6JO70rWSAOv7OJOx2cLaVwcT30Oc3Hqojc1Tp21rfT7z+VtBS32YvgMp4PwYdAZHAnCQ2X74Bpxgt7loE0r2LcYa9t4GRtbJzJIxoY173jGtw5UPc13M2ifhbdh6CKAAXbTwyLv9QahHOJP2+nPQZ/RvyP3iCvwwk//NsNr6/nIy95Wk7a5Vcs5N1ygfIz/mvqQX4U9muPcSf+JjTEezJ861hBcOWyrhuqoua2VpGHYdlCmv9Irkuyka/k8CqKx5KnZ5uEmXz4Vsg7ntmojdvP8CrH2Qa72vqPNZywMp70NnsY4uiBJHLlSzv6VfBsTcqg1rz0QePbTnnwenFrgZU+iKWAneXYTUziZYTFW1X1StsH/5b5yWMhxr++KIdRpdnJtfD6WxxdX5qt5g/Qjgffz3HcilbrxazC6fjQOwOhuuF7Ig5ed/sIpzidIOmjWZsz9x9xDOmwwwOqM1ikzQGNwP5Lde20yxOO2qdKaqHfcCGo3s9wEe7OaEfoynVQ/69xs0/zk62pR82Z+bCuxkMWw41H+2c4l+UHVFXqUaNnDJhlP9LzzKk6IeRqhmWnbUqdTQ4whiiRHcq4NhsvLIIZGXOobGFHjHl6XotAZAJYxnGKqW40OZ1Q0bVP5mb0oBRJwzGjSHiewNFdQlpCtOWJ4RlcCWiAx0y4h/qO967fX/QlwwpnnBVXwgw1z9QzRq8bxQyUQXF/tmmfYOVBpBfTyfr21PvZnafnEio8Pbqk/moBIc95sWTSTX29Dvl37hV5dOpQulVdfa920B55qzD3xrMq983xG2lwHek29CrqceG2JsKJdP+iNFvwSJW4BfzuepXQ1HEeiLuZfg9NPTBsQmUQ/OWSP2Z1aEMGa0fbaoxNl35yWDIGxpOKJsw0pI3cFLNcdjjCY1CdUu7aLGrgl3X5YgSpz9WVGMmhNe/Hc+a0sNjhueoxEG/eu2tcKWhxq1peD28rqc70OAcIKaA+cSLvc/PdKGf4FlZI3Ma9N09ScN4xL2qU2+q/LyTL7yHzhT2CauS7o9wF2hYfb/HNx7bmwc6jVjVZvAhYyQyjd05Q7t0yypnRpBaaHnMGLn8xw1xfnEs//O7VrNymoYFS1IBH4El1k4pxEhittUjfop7v6jn2PUH6hyc1Y9HupmE+6bmH7V+3XIO21V775m3OnrkJYf2TAH1IP+A0zyUs/feb55LsQ2+EbjPw08+ifzTYXD93vvd9DeKJDThFPvfc6+7Zp+wOp0H2Jr80a8G+zjW/Wa2no5ulhss9+sx9ng3WKHZkK1MWRGHvfmr6WQ6PqnupyIIv6U76Wq8ZKnVSJPqLemsTqgdWLZoEytuvZwZfpoj1GNuPTDuCy9oBze+ns7K7xbrr1lMKPGNVvyYidEuh5ZCiMnoTP069QTWVABVncCVWgrIVW4dLnJr2nTJHxV++JFo0HM6YO9UleCtAHxPVTX86jQ8PPGjZsHINOpv/KUhNf2t+V57reSHvRoC7mAa0KnJQTyhaTcjJujwavOV5Gs2jfzivmigZDybWSXidoRD4KMK2frDKpxMv6XEiQ17ZpRzNYYSrdX8LQOVfR1o5mm5R42r5NaBti4QA43rc2y9GaiTu4vtPu/pdU2Gbzkjr6YSlulGZexVp20mAt5lGV0w/vj6vdYfZty+sctadsnb3clcnavbpvpEc78erqbvj+ukmAO5DVJCgMfvGnbzkTr16IovaG3KjnatquEV1dJzFyc5ED6qrj4CCQSRDr12tG52Rtg5zX+TH46t45VGfJ0na14sklu+mWNIASnaZ6eomu6RvnSXmKxYUmTtIxRJumElLGHZRQ8xiU/3lGdwZ3ZrMq7uqY41xgHN7o5dsFSLwGnyV2YGNImTqtvb98Hxodq1rcxPfapmKuo+7aZ4dvjKxb7qvJr/7q+Yw9qcFOPgDP2c3NeZuVtjKbF+zEDCvQ6M0bAusv+Do1HYnm9nJipImhEGe9d817WQDwyskBSve7W+OHrkTjXuQCGuUk89IifgY6Iy7Xt86vxTO3UQdvnzs0Nz3Jvv35MkMWs9sAe08zckP1W3GUMILnS2+Mv73Cask1WFXNjt1H5us2fzk7l0xJGQ1r56Qy3H6JtT6fpszvSouhTueuDsONc4Qlj+m/VWFcsHS73qEoP9NUsKzVbVkvx3sHeYLpvdKgFr1xLsn8UvXecEz/Uqectyx6bfhCp70rRoDeODDZhKrEmTKmqjQr0ykoYh5vLed6m67khfZObhkldBmL2/tsd4/hx2wN67ahHr7gUoJ5urks4FkbetYfYOsEfvNT79cPdp8H5/aaZBR+BJADVNTR5a73v/iNgUoeO4zmS9+6Moe06f3yuGBh8Q8LUgxzKed1XuzhKfOz/iw25d/+D9qfcwcZU5HTW+Uef768V6PNMyHtNKTkwnsQcHj0BC0MVpfruI8stu86K9jadU4rKCT/PWNeFOQhjaiKQVlJE6QZcqtOdt1eJ6TRdLHft4tbgaX25m49XbY43oVBbQYXskrElukiZOrlmPvN/NpscuIVflHiYkuqtjx3dkybslleJ26kZHBHP2lLMTTHTB4pEPhi3wi96nr//EC4ZBwsfa3PSETPZkX7F7V90VsNXeiNMmBavZOEj7163KBtGStA9NR/k5QKCLv43uR2PJhfjYGF6LWo47iYx7YaYAbl50fhJc7F213P/FTvRm6y6KzH3mwEcJy+te01zngX862mv6rlVY8YPNwX48IFldQw+yhtb6RIAPC7GmOMrAOIrsZBNPpOZ5r/upiXTTymt3jWsl8e7ftH2gvSdKXYiAvVd81Ft60/n1gRXIrZ93rLN/GVA/28vzHvlc9+p2bQ/tGZtTl+67A8vcsRYd+3/oCZmMnNv1VHUj6NT0y5rPgPl94v3H9/vjv2/OXo9LFSNcmiH1DS3E2sfOiSVe/8hLg7/7DTIQw6tbI43uB+8HHymZX/z+j9989+/GNPbKMMt8IzDE7/Rw7+D+2DZChK0UofciieZTMyXoQWfc+QGv+Gwf5gx6j8HokDRsUkYY0MJ/z0/vL/be8XOtZZeueChbUS3lfnW1na3Y+GMsZ7GJ45H7f3pW4+GOA8R8VS2M7jq8DHnJxl2RmQZ61++7E78W36+ss7qi8bPbV8YpMRLLrvr7OhU0OZXXLmROt8X5tAOcxuhuVi58q2rbRbo5i+trjQ+9K1eLSsTo4m6gVCoG7hl+Azqn8cDdz+CqPmMJCBLs6gB50PI339kW4v5q/Kp8N2IBF26rwN4ej8433bx6j5DtdFKdSbB1OtkNtYq7tzrHJA4PoK85205V62JNZz3uFXhEZEAUPjI/azJ2hn8P3+RqBs6aCGIrfarz8sODKDHtLKRJs2qNeXp4SdKeyiXblWOJZtdN0SRO6r49BqS92dM1Msi4rfZjbveOvY/YyvYQ64XE7B9HpHZLt57075qUb87ELT84apO72AOjvc0/1CxoYmF16eAOz6iteB1n1zi5g5H6SnuMmK/s1VaLGJfb/r4zu/mI/EoGNTrdai/wOBRaHewIhN7rnV5h0txusrlf9vVePK3Amq/PgkPRFs7JpBdmZAZbOxzMtT3YGp4ZhJ9dmMTZjp0cAbijEcE0GkmMcTSSHKWRxRm12v/oF0+f/x99VAj/kxq/f1T/dz/KgrTb/93P4ih+6v/+L+r/rn23XL9T7fU9nY9Xb7UDBg3oVkmj9JflPdbpkOb1YjGrnjf3PN9qPzts9dy0Tpn7+l1qWmM70UnbXmmq0+n+tomvd9smun4sl73vXn77smX4uB+s6Vur5Vs7Bb2j+zUla12N7pJSZljO210Ou0r14y+73Hal1ZMedOGgSrYuVjhznRnMb6eSIMg96EuiktNFBof7TH4IYP/+0QDTzKItJb89C5c1taUuT1y6VaXqkjyjCqvWEXwMHN0ktP1rve79z+ImaBvSorZf58+2s8Fajeg0tG9xuZ/fpVMgefSBjpoHmhx+oHuj9Pq0zP7tAb853KOzhjsNeG0i13cvp1eOVaQHd4GpCK4wRPeYtSudfGdmMbQgayZdt8Xft4atpnp7ggCVdz7X2yfHXnxx6pr+HnvW9ffY++qc1/5neCH5n3c1dv/jNuuHZrPmWN313wHcD2xXf179vR0uW9A+vF8V/3Pd2rRrbBp+r27HNAa4R9eP7xDDL+0N+m8B8EUDwAnLqY8VT1d7AfnNdk/a5lHNDGNPWFmR9IXFX2Hv/fCmXHfCFtA3LTer0qw9uhKZm9XtTTt+fQjvQ+aaEYyrFhg3Ya9V17QBUNmfcHtQhSjGHr6alq/729BfAQKD7Uz7vXPARXlzX/47UPOB1cc7U7Mbuu+oZ8r3/wzdurav/okq4If0vyj0t87/8YMoetL//kX63w/ubJvZ9K6cTW8Xi0nTILzOwm16slt+VEctHB4d/UD/qHBx9WaAj7OlGxj3Cbm5i8OweZDecOyxE4Tx+HZ3eXsPq+6lySiDOUf3IRvYjZZOEkARXXh/Hq/sCi1r3HLi/f5/hgOVErhyu3itbaSs6OuytDidzELqiqR35mJ5Egw6veE/2Ihd+ChG6IvCc3U7rkvpZ8tjD9zzPqynUZ2fHnv+xbbvKY1ZzcHfgkd+Cx/5LVLJNze3wmypPOfV2DLH78dvpveb+75AhqmnmFdQnhR6m4TYz5gX2p97z5+z5ba5Cn7Ux3/cjOdr2AB9LuncH/oJljEM2DB2GMrfifydyd+FryGWeZ2Gro7JtCOEHmquSH/sgkl788Yv1pstR4w40kdrscdB99dqPdEf8cf2bz/6CX77UfOn+T3w5Xvgvof6e+i+J/p75L5n+nvsvhf6e3KxNcOpm+C0Oz8gs5v+7e7s+atO/3Z79r/0vsYmn3xZrsur9e9+eAl7bDx7u55eMZn2ldDiqWAzA8utpjekrhbZVszTHl8uXqmJpglX0saFTToxtHQkaWZ0PWFCKLbX+9S7tYic91z8vT+u1n3gkcv9bJ6pNqvlalqVbqH9Ezx+wsdtwe3I9uKSzaJ5KIY+NZ55gNmmsum0f2je8K4e2s2sO6fBYA9mLG5IbO5J3I0rgRQX3e25HRQf8AVKoGeev/+epL7ncy/Zf0vot+4J940j87opA7+584szD18HexGc10ZS8yA4dn5KMr04fKsGL/Re3nrq7lVa/ELJXEhyH0ldLq/w7AkJynZf+IFyNDIEhT2g2Q+7S78bSckD7iPAdx/Um13T7673WWVI17Y3BrGcDL8cr8dfr+hvPTcOKwa61ajxsboGszPOxZN38e/9vApoB9yU//v0vyj1s2hb//Pjp/Mf/1X6358DT1Cg7n+7ubyfVhVbV80X6/Jysbirz0ocAV9eUaqzom263kxGN7P7IbMMr8dgMOEw4qFgf9ywiZlEzF9ABIPbz6vy/nImx4LxpCSXELj1Ojohp5KvAOlXa47jS75qyhad8sMJfsBdDC7iZcHQ+4E9RPHAFfOnuBDO1gugzoTD5NJOSdRypjVD7p2jDetpev3/SoeZx6PzvPgYeGhMxc4N5KFGbxmPPpJG8qUn5/AZyO5ZpCXNtNflbMY0FlZvJcNI9Wf7ciInmg29F9bsjXNpqu0pGJq6dkzoSHNabP2mIfMoQ2kExxMfCBLmQM8gSk/sih5dpc3kllRQ7Xg30cxPqb2KQjzeOp3rSIPtks/kjkzQskuBaq29c859ObfN+/77r0+9IPF+1fwoRxtOoX18CmUxgm4Y8hRH+RJAR2QaEL+ExUBa5X1zDUPjteS8jdmT8d460lV6aJee1dU3cLQRBYCWwxTlSDF8w3Ah4OoOURQgNf25tg+ma3V6ZatA5slrb33ra9i0T9UUQenUVvf41Dg8p6+ndLAbX32Q2MDNuukJNn6rR5a2epZaSzdrAducQ/l4C9Uj7YpSd1H1+m6ntULyd9/+QVDODbDdCvVrYh9H0BMe9eua1C21q7YL2ODp/RiamYjvekyz+VzDCMEtS6wbSwNQaygHc2Gm5YJ9fJ2VY8Ujt7GDdvtTYAof3CyPHc7ylWAT+LKpujs5PIqG3reNpqsUJ75CNme7AhRvmJlA7IBuKXX9pCWezQql4Q6M67leH81m2r9FUEHaIJq1x257ipgv6+MW/u8X338nzY+vxquVrr3pJanMypnKr9mszzbH+lT2e3Vtc6/TLg8a04sg6kk6S+dsWekud+xtHU1bc0Z7r7Uyps9R2rLaa7R0a/BZ+/ipezsP7kUQ2ut0CI4YRFbf644ibZ3sGV2CoIJ45/TeY8FjPWH2RIuUXU9ar3+5oAfx+pqQtx5yXGj4nM1H6iPgjCMbu1iwE6TtfU0Te46xvZ3e3JL7kBXc87ib1pmIHXqSFo+d43L7Zx0cPBV65vt0j1cUVxV4n6MBbNF8XhLidp7tAZQ/fCztXjTnG/tbZwzHwELQo6OztdSN4/WdNqqVESvE37S6pZvcLbpDLPUhktyFyXQyPIqH3m94x6mTKVuitfLeqewppdvvxLZi2ylzSZuFORCtQ1XB2JhtDAKdu8aXsj5iODOYeMTASx5XA1PR8nHr9OZGFpt0dSeymvvIZOINDYp3zCj+C6yLl1JMTV/PSIlf3ArWPqmqFwj0nkzlhZ+1sqR1SGnLPF3zrNeaZfsKrtfuOGSFKA++XC5nPIRZIqN2PMu1tF+17poKTx79we8LPVFDxRVmJcHO8dvqCHz86hY0Camr1RBiisnJmpebm3ona1VLkkm1JSzuWIkrjCraLSl9sySNjl2FwJbuJBWC1REwWOQlockjGsc0l65mm0np5NKcdHWzgZyT/tW1PG9BQGm18v4rymoB39mf/n8FAX85qvUCvCfyf1WrYQN3FKcbqjkc2TQLZQdeP0x+Neg2KV9LbqzINsdepSmuqEOzt0ebOb0eNnFbugAXcBWgsFdw93jalqXDA2bxAjmD9iW+tNVK72s7jLaBLds7/7gpKchsY/Ufycfx/vM/a6O4PvGWPLIW7zvH4ooa6I7DDXgYLvsIRO5KyCt29pYTVbtvkib9f9G5TqYr73uv1YP/fjFfeF/uO/pW2kR0jq8NT73vvn9p9f94y+9++BNDzaWnSvRF+7XnJ9p3/KTSRXi/JkwWr+vvv/GaO2RR3m/rO/T7lxf/vSM4Hz9ck2dpisrNCNZseunZDz/wXMiP9e3KANXVdPl26Dor221AkZEVaxwdHToM83A36T+M3/w9Z2UaF+6/6zpINHf9hO5gaDT4FWzxnTrvAudSappEMZutxZP774491itdtw6k66myIrUrLc7fWmwf9+A95Y8b6TKtI0DxtZsnpaTvl6Zvg1PXEdrZAu9jI66gPInofI7qU4Nsde3XvKOLekrnEWvd9S1sP3bgVg7OWz/XW0+3zqj5M9MOpS6+37MhdEQ9r05qkHtNi6JWDJfOuVb/9ulE/eHigJwtZJKdMOShCeLJzmK2jj3isXG45ejwsYsCOndLZ/+3p1PvuMjGEeVk39oUSrqlnpRbb7pcO/UeekK3UEdrn5u1NYna195r3qWq1IDGyRdMafCCfNCoEseqTZ33zBDtXdiB0g4VLmcLnlx95p3Ly8/XF3JUgOqj/evew/r9aa/VKbpvc6snZNWrX2vTJ02U7euoUCPeTKuzgOFR7ajF1TZV71JWotNjY8LaEdm7aOD99fl1b3L6cPVe0jT5Td5vV07kikxEr8hzf5U7beRm0AsmtwqbaQdt2r2/mKxbUZ9bl/2/DoZjHnnG7guL+Yle3ReN0xD7O5aR9v/KzppNEo1NQdzfFwNz2m79KDqe/Po/9vx6tSiv8eOQLdF3f53O1+WKhZ+9i044p4PxeiLozznaSZJpddMb2axV423h3Gs1j+o5aax/az/QXiN47ela1ur3RtLulEq0KtSbo496TsD22k3Jtg65uPvY85Q6Anrr8I6951JJJjNvXkOSXPUHpD9RKMWXcr+B1nVZSh7vzzkh52cfb/MPP4npY06AevQoFt8OELjarNseORopoiTWFrkqVtt9wz7Tg0/FVtBDnQW2Ij696SPHx3TUoQPHseSZP/TbO1o7WU6lJFJP5OGpjo8d/tNSsw4e++IHcfDIizSujoE+vB7luPvfEwQxXvWBiT42AF2A0WNI1HZotk+MMUfqcceh+tjJL73Gv2rGC3iMqSt18zZneqj5uOVwLaFIuJk8ir5i9hxccFQjgPOuSrkuW0PJIRFt/yptGJnsIy90zoy9lJLULzP3qjvxYW5vnUIZFWOY7vnDGykn/R4+0SvIW3gt/ljnEFET0pm2koS5+m8fNNWyo9q+VDkS+KR7JPDiuvbEPHrAVduNdeDtHzr+qSqdu12BvOg6o/Y4suZ63s/l29pJ9cHTnn7m3Doz6XqydLb7zq7qbwG68aMNPkAAas4fJIHw8UOpOk6JPX6IIPhV7YhonDxV13/R/wuE02eSJSHeBupDj9Zh9qrFfVm7Dszd0pdmz7Xnoe1sGJyK76Vzipf6G2SIWlIcOBfKtD/WIClSjIwDray9k0JbW9eoU1X3bez8tgYB6aBxSu8K0anaccr2jraOBm4pEaa/LfWA6jVWydLHnlRJyf716o5OdY1uq8uTOBd4aOl7l4M7MrfImdjZ/fFQv7d6D7N8sP/JJ3evO/2Hl8PNcsIk1LtWsmQzXqvpab+ub6r6+LFV2rR9wErvzwFW0Lr94e7Ue9Wp1rp77Yq0XOX8tOJ+8rzb/iugLFBr8H6wpzXcI22U9wBoW3c78QgZ4akja86m2siZzlc0gL6BUH4ZWM9SQmDQwSBncsipOz3pFSxtjl8FJ7OZ6rEngeL9TpdU6VCyfW2xcmNu/dK76GLuzmBnBx9kbbgTak5XpYKm5HTr/Hdd8+aaBudOX1+OwT9dMuwDz0M9ZWrx+0Hz2Lmeqkr7Tb5LzSOPOp/Nx/1ek9fLqsSjJile751Ouu199USopWwLZiB2yEjtkGONlYJNXt3NSitHPJApDdtpImXIe9oIE3iSTt/ruCA5K9c/3+VfChCNtGsHwviynMkCznv6d++RdsXOduTNak3tyyzstLbW9tg6tEzWrmxb+hqFeTeUzGTe129qM+gkEA9ty+J9ZxavEsG7meaJbhmSWnA+G13NKuupQ7VwZC91564c97qcFcOKtW+wqa1/G0n6Z8tfVpNYWVWEuNJmTKo810eH6ke4GuyMwYMv1Nt2sFMvx93u0+v64XYU82aDmTcFIc9e2n0jLTEO3GXh/KSXY6EhqpFdo+mYHVa0DKY5Gu6XdeeM+UYsIqnXWp5YtoFFyeu0gqVmFTAxwo4NqDMEXHQ8YEj/HoNONZFwvWQrPHVTM0O/mxkmqaJR4ipQ7XC11t11gLR9RnAnVtq9vxtGlVNv2vvfb7fCNmhIjcJiMet3nm2dhjLWGFrrlRKV1MP3lNykU//UsmqBxMyqbbEYUNuQKD9oHD90yxI2bHTDxNndZtXYrx1AaAgX+B9Zi9jNfadgX+dxLjhnnhht6mN9xVannvAqWHGjaqRO+U8pd8Ct3PdPvBWn425Sv3xzk37HTcZYp1JGHgwDNuvZN/b2QP3u67ZGJlywGOnoprK07po/s7YxTKvlazUl8ViuKfg0GeWTuvRrYA1ktEExQ0wibstTiZZ/qINMq2MvZnSuU6hbxehXbV/kAD26PpZ/2E+V7YDk4AflVNRwVJk669VJFD0mhwuRnbWr1ZSVlZMz+fNYQ2b6xXve1LU1aiv5yYgNESueo6m6dZ8XFRNaU9+Z+3fSfYqT5mTPJODfDOyus9/KmQMEWxHpI7KDo+qsvXRuol26OfZUQ7S+cq2W2nw/++dgL0dbBZQdULmz90YVTFF6wRg0ObvuSaqJdFiZtdrY7HCl3naVjTIayOVWs735qTLp89P5Rd1mr6N/C6Rat9O7TkbePFbLI6omGF7OY5g1Uko1iXMejtRum4CfLpTxm16nzbnv7ybTFSxX5vVU5vHbcxCGPaMeyI9+isBpHf73S8seUENCgtcC3NcMDLvEA7UinP1uHM7rT6WrlLXKcsZtYz9q8pwM76wKVW+V8s+E9XXZxiFuQ7y7l94HNcYYpQyUJGs/sXQv1lM37HXiOG7CBXiZom37Hp0Sz5/oOdfUeGi4LPfRpdVtgYsXiV5t4ZCjbtO2Nk8hREyW9DvJcAp59eYMTM46kFPWthKmjg8J2O2mWoSS8Y3+Dld+DLyn8tRFi/MO9rb1q3tf7aHdv4uGW+ihKNe0RiItczMNGD3tUFmdyX/3tc+saXtrlrKmD8zPtvl2tRFXSsN/FSkcF27x5XvHk+/38+POvnyAN98bX97LK7udZJS93O+uZi/b2brjURZUF66rs8chAKZm9NFGfLtpt+XqR+16u/OqzOKB3Ua2Coq3NvTHDQ+YOuswSUD+uvcqGMlvIxlEusA0hbdqtvEgF67xnJYWNUK1AS9cgxl5fk/nmHavYjkwu4RePdZTs4bOAdaKLbnThE5cOEn5Br5rrIrNduVdg1aUyjHvHdxhnGvMJtfajL0OOHGULShoc/SeNTR+rOPxnpd0GyDruQ9/18Fy3SNa9rdfFyAJ0oiz+Lr3oN+kU0yvczhBR8/eOoqg1cV468z4zlMX3T7l+1oetvsW1/7LZomOrw22htrt1/xon+YP9mf+GX2ZD3Qo2jMX5zXfYd5Obllo/7FWzW6QE2HVnNnuiViNkBzwlKpmqutDvsVuMXlXiRGqFmJusqLWbySIa12NZoubrXUzT69z3MKVmPksO9DjE86kxzH+Llers9Z9L15++f2fXnZ6w5XVOV5+sWfqdNl1jtGQ15550c/ggbLAdg65tE2m3/8xSbfFFN0c/m2HD2t+yx9h3WAQzXC57v05UE7buPwtS1C2oklSf+B/338mOV57NmLwYer6ZTeywPToW0BFc/IfyxHvt93YlGOntLSbM9LrdO/O6+zwhApWctspeBCvOj3D9jkMh9NJF/DansuqaPln92eXs6F3fXHWVo3EecCpmQSmlsXb9AjWiRhfNrFTBVATkqTr2SDV2yZie9lhBUc7dnZ9x4dh0ukg1vEqq/fBNQCVA7/3a1OffPLgRjNVSvKHtB2oqVDaC1TnzuaKNuqpm+779weUqI5NrE87o1jg0NLCPsIYlkdU6zqsZult/0Rdq80pHOQkVaPDAnbUwk73vgc2if8Q0n8MygNF7azB3u55BY/kXDUHyLMjnWfu+voI9x1/d4sUxNDg92v1pQ6UEkAHdWhNMmwtk56ROCWOlopnmWJ0Ww9N0ePQCmRpz3w44c1NQ5y62y7rPe5d9ftemL2+Xkpt/E7+5KxOdGvlFLqsqNdeHQ35S+8C27Neau6btnI/897NhpbY7vIfxEY6c3UXV0wjbP0imi1dGe9m+uen0hZkNhtsjeOSqV374769EsJDjySoM0NbdxsldJ7Q17jH5Fv32fHNqhT/gj02ay1JXK3NMN0HKc9sll+YO9S+H/ANlZRsI40M86AQvfnM/j1ur0JZR+sCa4LrXTtbL4+tbuHs9RYHMvzRJYx0cRTnZ/rn4OhDQrcbp35wSxoGv3q/L17dl1PI2osf+r96D0lIaVDnrrvDHzeXGgprSqKNqjVspAlrp+2EPYvWnMv2XbzveMelbdfmUs9xxt9iQWl4BpcZAZtWo818CjOmvqguakZI3dAWu7H50cyyBHnXuHLH1HKnSxsj69w+GEpacSUTU+QUt23t0l6yRaW8GazWzqUauK65c1cJ/glAoDPn6aaqSY20d766xoyTdRDMajzEJyDbCBzS1mbKOeoWVIIQdT72bPAIdu2g6VHrrLXH8PUDiNgeR5Ylv+n5YEpyA3dYwOhVYD8o6W/JG2vkebZPAfafGnn+H/XpVJj8b6n/T4Mk3Kn/j6P0qf7/X/F5eKYpJM9OvWc7+SPPjr1nTlXDDefPNCFe+vbIb/LVGpF0LsAU73z/0U+63wO/+z3c+j3Z+j3b+r3o/g7jpvnuuvB0r3SmdD25ab50Oto0l99tL6vVYqa5yk4ynW9J51vYmmfTCGYHeNrwZfeyNndprl8ur9rDN4F2XtXihHp39Gtrd+oLBor6u+1O8113p/kebv2ebP2ebf1edH+33dHv7d1prnSmZLujX3Z2Ry+/217W1u7oVbc79bek8y1szbO7Ox3gNbvTvdzsjl633XHDd3dn0t6KSQuMkw5IJvWcJztrmghkLvhXu4hFSLM1eDN0e2A37A4a25DyHSMFYTCM8iQKs7wowjAoomPvJBzGYer7QZH4QRilWZGyuUaRZYUf4lPEacTM85N8GBVBlGVBmuD5NM1xLR0mfp4UaRwVKS7FBa5Fw5TjxXGcJEkRJ3w2GIZpHEZF5Bdg/xkEAy76wzCI8jzG1SDIfIgKuYi3pkHhp36YYEoxxucA8TDHo34WxFkQ4QcWnA2TMEkyjBolQVLkYXwsBw9lRZKGSRClKZYY4uFkmEY5RFEK4RMEfl5oSzM/DnM/SFM/S4tMJ5T6eVgERZ7lURqEsQ7oR2kSJVhNgauEDnuj+Rg683MsOouzWDulJZhfHudFjmuJ9E3LAUQMmfkAYYp3SygyLvI4ivwQ8MpirCeVTcjyJM1zLDDyk0DgEw79tIiyhDIzC4I849Mpdg27l3JTsiSSN+MPPBsEoV9kfhb6nPb+nU5yriqMQzyJpeDNETYhyfMCM87zDEPgLScF3pyGUegHGK2IQm51ho2JEz+LAcMiCQUlomGexH6apDFQAlAsdKvxXt/HLgBZ4oD5MbLVWRwlgEfOIdMgtr2OQ/5/WBRZEeYFdytIhgC0H+ZplIUEVcZdwEsL7Cm2DK9JeMUviiKOMU/AM8duyxzzqAiBNcAKrCkO5EZAM+TghQA8zeTNAEoc+1GQh5xQpDcCWfEU5pwnmKrANi5CbAFuAloUYSC7jx0P/CD34zz0geuF7jR2EkifAgvyRFHMBwSAXZgL3hoCUWUPigh0ERcgtgyIxSniokAgp8aUYbsj2ek0CCJsQuzz0Sg8sNO4mCSEYRESuQPQobw7DDBYDOKMfcwryrS9HygDZAWVLfWjUHEUW5VHWYwh4zQPkzxRAGGbgfV5kcQAEDaPZIh5glSBP0CeDAgbspveM6k9I3uJ8mEC8BPnsUQCR2gFkwffwOb6BK3QQAziSwFEEBQ4TybEjD/jMAORFWmWYyt4DXuLN2E/8zwiZcm+47eEd2BecUrcxDtAOFgad5/w0V6GmEYU+LwCxA1TXSzYDyie8AdFRmQjIZCYfarAHrBMvIr3RdiLiMwHgILYSBV8OWEWYdbcB8I5ID1i/qGouqByeUkEHoQ9iTDBkPSa6sUMJJwkAbcDBG13hgkZIngqWWOqWwfWS6YKroodEBbGizlYZALc58wD27ok46Zz3kDxKCsEH7BqgBIwBzsHe40FF4GA2LoU2wm6DK3DYwTKybD3GZaVK26HbOcTphkWD6SJdDyA1QfNJyl+w0aAa+zfaVAs6BFsMeLadafBRyJwkDgGV8xCBRoXhUVjI3FjWgibBapj47ME0AG653INrDILwQ9BZSDRXMkiBJRJuaCfJEqVAogjoBf2FsN/FeDAMOBInICjgpDAhYXZgUAzYLlfBNywWPc6z/E4WRXQKIp0q/MAawGcc4gnX3AfGIINyf3Ch9iwbYlkm7FesoRYcSzDVIFiWQrAYFTdfTDFgCSbQUgSZjLD3I+wQGBLEOagMb2YYSN9iiu8N8xVZIAqQ4iglOwbUEpsW7BvlB9+WFAK6TYDGcEBwUVySm8HsczHBkI8Af10m4MwBC/M0yDlHKP0wEbjThA7FgEJiZdByAp4QGkUh1kUk1MqDQaEbMSnwbTSQt8NkqaYDSAwIWmzQrcGy8W+h3wFUDemMAjxPBgyiC1JqDyQsbBslXzl/ESQOibswOlBhJiNbjxBBAUliAkE8BNlfZhcAHpJc4qqgjvAEQrSXYTRQUlh5rSNSLYzAXcBWmTGuAtKZ+wJ8BkATRUlRIDg1pj8uFBxTOkOIUIFAYyzyBQDAuwxEAi8LUoyUaj4JmAJZBd2IiGg48BmlYGTgvVQvuFmnRXkdUEipKQPwJ1yZZqQP9C/oHRAEUtNsELIgNqLiKQCQafMG5RVxEBx4iDEpG8sHasClLOUAATemUrhU9ODgIOSlEZpWCh2yV4X1NVCjCakwoEhWRMSLvAZelNifJGyEfwLwAZaGBrnZFNhKvuc6AoC6kHU68KQ8zcyxbJiIA7RMcgMQfAEGGIEaQyB6kC1FwUwC8AvIpKSdcShLRUjQWDgRQX3NnOcEWQJtMDEQWJ+aiNg54F7QFOMEimBYDUYIeGe4XHjzOD0oP+c+AaUjjK9GCt5YcdzyhzFezB+agLcEWJHZPyaQhW8j8SJt+cKU6wfTBPwJAanie4rpFNEFlSQ5cdKTQFxBxsUgOwxW+UNQaD7A4KGlI6VZYfQonMqJySFwnQeaFsUxBBK3CuqK7Z8wBVqRiFMMSh0A0KKiZSDgHeZIADdgFKCnBoAtkrvBNLig+EAm9g3XPe5U0BJSFAwdggnhRR2L+BboNhgVgopoB3xMkuxU5CP2f79J6JAyEFoJFwkOZkuNKOE4IBAKVzWiaaQ2FReobBiBXng0J+KGIUmeUOBR3VTIAeJOOCvYBuZYioULgxWkBeRx/PgLGqxYHg5MQ2iMaNGq1gFsQWjBBiEtQCKtqtk2BgPugtkvME6AqvO6QMDXmYik050ZVgFhB50GygqvhMEEHPYnICM3s+Mt4FYyWrw/pRy0fRovDhOIASwNxn5vKmAeDn1BWAxwKkvw5sCIgIGTsjKjAvheRglBTVnzNoUQ+gJkIHgAgAOaVnxDeoQtXtMAQs3xdQnjfDNYPIgcBUSRM1I1FAwqSII3VShR4H+MIgPKjY2HJBMYkwKQgtLMREOvRYKK4URuBtEi8IQaITlQPJA1ytEBRD2SuUI+0juQn5gVJRSQQFvzzAvFWhZTgTOSG1EhszJAeAaAEhVEBqr8Sagbg6qBSuDLBf96hAWgHQD6lxcCVaeFGbrcbNhJUYk4iCzuWIPCu41MQO7rFub06CDYMGqoc4oXEOfBpAvW0uFTO8EHUBRptgBKCObK/QrSGKCG6w4NzUGfBoIBVYJ6QjGrUgIyymjsYk5YVci4+zQkTB1nxwCr0ttt3JKEbBByCdIQ0Ntn4Y3mRKt89xwmC8nbwI/hAKam3QCF4iJHJiGT8XQ0C2gfCWYRbw5/g5TNwnEwADXKKwjuQow2ngEQmGkDGSBqEoJb9q5sSMk8v2kwAwK4r2zMmmskbVDVyroHlAVKBOki6hSQU0xyev7woqJignEcvwIHkDjKTAg5itKqhEorCtgBURBInzSyAPKA9CrCEWJy2t9C7eBQ9OiAOWYQIQagYdBXIREYY3ZQ1IWWR9MA2x5YAyJmkpGHgUKg+prZEMVP6e5DREO+Ws8GWqzuDCAjAS1smRMPRH7DAIcirASfigGHzACk81z52UAYgW0JykswOcCk+gUu0WhdG6vCmiNAc7QI8HxQShmZwIEeJkoIUDXOHGEC+U5pgkPksRG29VQrGcw8Izc0nFKmKow5cH0IW8wHeMS2C6q5hFdL2BwjtHgbhAiAJA69gkeDRQBJGLafGoa0QDGIgPlJrVimNMGzGEwkCgS81iBSGGnY8fArMEvjNGSvUPkYIshQArjnhFtdZo/tCMwamo8FYSfYM+gyYP9hmaqRqCDADAFGPJahYASGNPy93NxW5kBSw0gBDmk9IOljqD2oAFVaYUi9iHPHZ+DAIeNDdmRQeTGmSNz2uYknZTmaei2EcukbkJ9IVLLGJoXaIObmFORMowDS4UogClE356sSp4H84WdhmlB+0+ctMtIYUEh/jTip6IsEA7KYUG8pRVu06K6CHIAYEE4aW3egqNBNQGXAcY5PRosXqzFkALdbWIGEsZ6IDOwBtHChHvgVSCOQNCRWpPTGYn4tA2AobASQicbw0D0VWB9FuWh0SO9TDB/QAkArlpKUDOhoWFcKsMOWHSGAYkicCxjR0FMNxOFKrdbLotFRq095UbKY8YhIvpHQ9r5SWiUeAAHIspJDJqB+YkLQGVFKoYoNiIVNSQyswW6Qw7TGMYr98HRPSxSukswCjbUOBqNoATvFBdhorIdmwqbMBe4AO6iH+EqgAmGUdCviv1yz1OHpTuQ1m6sQhjQwxJF3gNnsyKp3wTYgAfTRZGY0k7FmOw1oMobqdYJ1k8PC2CWgp7sRantEBVF+j4MBYCZPkfN6KY0+4B8HOsDEgIVaVY5uMI+oBJE673ef8pK+qqyhJLZyRTxAog5TsGi0hqIi1lDeBaxqMA6f7AM6B7YRgq1xFy2oGdyQfqjiljnTy0JDDMlqWF7batyaqIFzRU8Y0o3+Cs0cRIGuUwWOP0es4NoBduHTZIUpl8XNI8T0XADpxZBoPl4DGsMauwlFwKygJDoMja6znz87RPJwU1jM7qhmlNJYIAgVXV578bj1fTA4WlYmgCSqfG53hmLeZo1pkkCIR3QFw/GW2tl4pYmXRZULIzXcFwSDx36vnk2Q5+uPrIB8jZTE4A6EeRVRM9bFDuMoK0UiU8V+g9EhPOXYuZAacANi3BaEXTBhJyZ+BuaJIvEqRdgj6kDqZ8rIC+kePfp3DKxT5FGdRuqB/hG5PhMTo9mKL7vkFRtSwXzAIEAtj79h7HDHWADBge/g2QxcZFD+wW8w5xgN2AHVPBof4ijO9VJ4Rlxv6V0XDqmSgqnDRFRrUpNT4XgwlRiGvfgmaobBMTaIBZ/g9llu1tP9z/0w5CsL6UuVQuklEES8DpomebGAqJjM1JxmHKjzSbGJnAbAiJ+YSgGgSJWIRZOZ50xTqi1VNkg5EB3Sa0DkQIyME1MNBHXoUhPzJ3+B24fNV7FHUwHkIadQsUxNWuxoFUF1ghOBa5nK6ATNqNyl4ifSu8kiwlJJsRAuzElRmL2WUDPTqECDZIsTKgL5ng9NCPTvOmjpJVOkxmLNHuCuMCQU0i1M3Syi85f9eNBW/adQp7Sv5aDu3Nh5kbEzKlmk2cyIKX4gNXQ6Q4Q0kur20ebJaWnBYsLzFYG98Psc0FHqIHOW8ZLIAPR00EDhidAHQAQ6EMOEarwDxnCAUJTajC2k5hAp7/Zp1ckUyITMge3geaBhcV0uZow4SILeqVCOjjMsifOg78B5wlT58OD4Z6IPybiwmoOvQcByEcZK6RJTIeZ6SQhIx9ADa65qPkM7cacAUcqHFFocOV7I7E0fA5jgp/UCHU8oXKYmzgFskmUKKXzVJRNYR4JA1gw9aiHJs4PSJ4CdsBIH8b21UFM/3NEphxBC000ViQIB64G1gcCwTbEtQkPVYOMuvbXUHchlmIVMUM2tRsspCIQEEI0gUy5BjqCNrAPYZhRhjo5nVOFAEuFEEoapQi6hBprFPQONimxmCFduWyeFFC/aK2MzGDVsYtccASQCWZHa832jPMHIHOKWydGCgagYgqsSEKy8nRBR0cgbunQfxQPYjIlbCJwDzRtxia9TilVRpgkYEXOE4hdDqjb0n3l5/ViwT0hJ8Bgo0gDUxYKI8+iJ5x8N3ZuIzo1ACvyQqiHjh3RtIF2kGA0RiRMFsJshMUAeRowcBI7WZYwJEDdCCLUd9ZtTt9fSGUnFXQ0Fg38hDxMMQWow4GxaIKLhg/07MAkPn1DjL7SyU3nkyEj2QC4RpjSd1Po+ykuRRDjVxCgcQnqfhT9YCyF0TPuEXsUMye1mTOHMMJdDFHLTA1pwZqgbEH20AmaOpd0Sp0xxOIh/grTL2DwMdoHU4JBaSUFej4pYBlRAUPMzBqi155OR0ZaUttx6voMBVGdhmQKazcAQRSSlcQaqFOxW9C5VkBiJhYRF7EbMYmAii/QNzM2BzHo0xSColWkNXoB/DnNemZARKbNUyRCsNF9j/cXtY6xgwSa2oAlRHi9GESBrTfPxXGFrRLubNMN6RughQRaZSgoNd8TGAFxAVYlmLNT8rF5UELJA8HIMnMgRnQ203SlqChM/QrodMJbiEyibJptL/Iig1IjAHHOG0bJBeniXJEL0hyshB4lWhWZGQ7U24nJsjs1wInujMP7RFOJtQoeUM+KxEYBQYS6AHD/gpZzRkAUxpCosRIMOXmbcCmNAgBbwG85M7rxauymEzwSkRtEkWPAjJdCKwLvKHJzKAHQlP1giGFo8Sw6cajigYtSmSnqxzPeAuCDJwShc5SFVH8kkYE5LuEhNJD4rE/vfULh4Bg9DRGfTjJCtUiNIzN1IKK2BKbMWJ/SXEzpTzOZCopeDImSoJYklfCkWU50BYM5QhGJmIlR86JczfWYLkS6fUyzALigDsdQTcEqAmcSkhBJhIzT1vIyFk2KDteYTgznFqTPmz4fwLIxFLE3NEuLVJZo7lpRbug7ozJF/4uJCjA3TA0EDiU/1r2h/5yKPVRWOuvN0owoo0gykCMu4EtuIXojQM0wn5EMcBMCFyIopAPMKIaRLmAyNxgLcKhNxsP0CybnQEFxngGskIEfSGefzn8VS8CniCND6QmdKuhTBQ2ZQpQS7EFoeBCS4zIXgfGs0OEsxBolDfNa4tiCjL5Y7HSQFAw30HbUIUAydMjFjD0XofLkkNkKAINPM9C0IfKohB5ecLYMrM5JVtohUMqZaBAUzge6HxNiRv2IeXS8+7XDwxe3LNCQYtYC2PT557QPGFg3VyVVPxriVNxJt7YAAhQzZwYPcCYxWohh1tFkg7BJqVIYp4XIzmib41WRKZ80oJgeE4uXzHmuQjp06b0Ck4jzzNgRcI5Wszgp1OoBtLFhNMfo8A1NGSNzAicADFLJg3CSFjooZAiNHjzvdEQQCEOCAfNVDI9pxgSM00NihmE9KdwQMmMHakFE/0xk2U7kaJhqWgi9m7QiLwK2CNVkzqiBlKAPOKSvh+G+1NbFDDpqacwNid0A2DmsElRAezZ3/Agv56ILmnXpQSwQpKXkBYugsg3zNXGmDlU+clOfIxn7llwC7E3BIHoWuh1n8CFjJktEueJ2PJLAlCRuZYFfmwDMiMM8qJdHhWNKJNOcbhmx+dPEcSUAXCN+cRC4kCWT3Qr67gKanKYLJGIJ5lRPYm6WPV9wY+mxDpJaf2VWQc50IZqSgK/bdzrSwdDEpZKqvAkYv2ZGEpApIkmoowmER0jmEiMz9YDxl5Qyi7l0mYtO0lwIaDIE6pRgBl1Ei47pS0Fq+mhIMxvbpLZmYU4iusYiOlEp7xk1cT69hNQE9RdrEu+N8C7Y6anINWxD4lR9TohKE6PTzEkxW4HyjKFdAAvwMWKAnGT+R8GUP+yFs4KAAxKgpjuG8SXH0vAos8PwxjR1iVQxpRI4XxiL8eo8vtimRDJImE9RmH0rqZwhfRVhkDsv7AE0gFSKaEUCzZmU5UgS0pZpE2QSLm4aYD3gT6THmHkRhqF0KoKamZ6WBS6sQzQCgMhyY77BIT5zVSCaMtlT56SADU2OyliReRvBu0VZgTVF75AKcuaaJWSKIXfOSXwGBwKGXskFC3MDUacAvTHMEJhrCXjATaDLtiBoLD4ACshI/cA5ekLND4StY4CZya00DDLzW+REFqB3TLvRxRYZ8WFeECQD0zlMpuDpjMlg1H1iF06hCgBUB5uARRmYTSCpdRJkZbKngVrSxsALDAxmmoGbp0w5JNK6oBjtLSgFoQj2xCnqB1AAMgI8j7IdgtzJD4bg6JrPqAAyiuX4lDBI8rSIkRnLfoyyWGK3EQMHQa0J0BtGCUABlVpEJSevxf/5zFgGdjmGlJErB8xApVPWmenQj5ndE8YiSFzoM5dNwGZkjEzUWTF0dtFYp8Q2nTJgxBa8hHoOZuk0PebmZTR/yRvdfMnhsF6K+0jcDSr1qfX6NI7ogwnU+08lLKbZBqHBJauWJGlxUEZI0SRM89bEEtYCitFg18czqplMogWCMByqhhxV74LBDF9sMoce9EX6ZJtUCh3RiK+UhMtMaXNIExeBOKTIOA/N/UmbVMLsTBLOXNI37VdG6YhKVKN0AtQuI0lZSH3HZxldpd5ODTJyz9OlG9J7Bh4RMpBsLNlPJJOEERAwlNh5e6hmQ8Gk/uinLm4rKnRINzSz5VyoaA8SRFRxCFcmHkVOl2KONgOfhWT8ps4RysAkM7yYXJf4lhvC0DPNTcZvwGidMS7OKQwQ0Z5PnCcuJDlRzYW2VfPUULKAmN8TUSvSSAODehDBgBp9NcY5fTHOxU+RugASs05Dul4YvlA6CGnU06VDQjDPHHWXgNmogsp5nRoMucVwAJVv7JuLJAd04UOnDpi37BKmMsZRMwZ3cSlLa77FDCysNwijwKliPjNPxK0PEksNA6EX0mkcMKLszLqYwX9CM2VijDMBmasFKk4kTa7JAKFuA1qTrL00DZ16lAsZ+4xlQ+RFB1BAJAdji/TyhxROhQs5w9IAeyV+cDqW1hgwIRUKMn0VJsJDZmrHjFRRYte5HuT9Ab2QAVMtzVRKmGtH+Q8Jiqk4TgQdTmIVlAFYR1ZHMXNWJDBFB9BswojEtzQSMCQOZcHwiEe05RjhdV7HkCmpkO+MeqVh4Bxp3HF69DF2ygCbherp8iLDTzSlInM5BInPxOSc4hRmg4vzEpMChvd8KtkGIrpfwAno55Uyh9Dc0rQnJS+Ixpr6oKnBwxKIqY3TToidBxs7Lq8BnHOz/DBRppOQgTBd1/JJwfwZa4Z8dna+T/WGyTzYDslJMX8bJsJcRSbLuHQFanZ4DIDk/oSZE3k5/WrMyibsLfRKcZUyMTxjarbzGwYZWVxBzRfqX+aUDnA0+pYYxIrob1Ytk8pXxqxZJlNGdpF5BwnFNnY5qSXQNjLQsiDvZA0Ow4yRy6ssOHW65aH81p4SSf4oJBOTYM2cixULYNCiYFGJMgQAl9kOPgW/HzglN2BQh8F74nhg7V5xHx4Hk2aExxJ/C2pfdB6RAybOI0M+yIwEIBBDGaaHkApyybOnq8oZFUBB2pUhkx+iwCEFVQ2GuZhFnNW2JTAc+Joy5lGYIhdQ/oFBQMulE9jpEdTtmeqELckjS3ekeS9p3mCbgflWaTrlDISyDsb8/AzXC82JQ8G4aSCqMa77TIkqLKCZ0UuDm0DJYZyqks5cBqb1UcJGhvss7imE5KFjuqzevVvPLHpGhwES6MVma4JoyLSw19QxfE3eBVfLmNFEvZh2TuzEecqwFGkbPECrP4ihEY0jJuRGgcNykDpLjpjwDxUhrz1HpIeC/gHmROjuk7Wz+AJsNiceaSQ7UBlGKvEzCw8wkS2h4GEeQWA2Q+BTm0iZRApMNX8Y8xuYdEiXNoSM4R5ToAhLX3I1nIGXURrkYoBTfjgyyWgYRD6ThQBAY2HcuIQ3U9OodVOCNGdaElNjTd+nzUIZwTSIQjcFOnzIfCIobczhNzMGgobaED1hxOtavqTMfY0lWyhyedLMdmJ+BJNNQ9+lCLIshELCFxUo1A0ErMBqE0pl5oAo8wpYixWKHUfdW+NsTFYBYKnmucovKlgAPF0ice6QmcD0qd0RC51ZlTMHDUSAUeJaPZBkUoI7lmCyS33a3nuFPrgZMBCUQfexMxkhC6CqxHRLM/MhMe9FKFkoEhxIQ/PZBUwOoJeDHKhw5nkoIY6QkWtTGsCzYpaI0UNNB5PF0qlwSIoLNN/MJTJQbw4IOgkhZM6ACApy4pwZZ8wdsJ2GKq/uVNYYuRBZLrHDVPLMYtt/xq0j5sgwhzlwYiKgOU7bgx6/OqU3pj8Mk2PII6hD1WrP0DkpCJa7lDSwKCnWYvzPQkNSFkkaJnPNLSuOWCsBf0ljT5wjkWGwlLn9dEqzaK9eQ0jzPJUAclz7pnwaFMwAozVoTmXSDnPQgQb0oaYH8IDFkFgC8woSYftGmRoTCulgJSoqaOjJYB1TRqUsU85EmQH1k+5gOhOcUGO00GdKCQvqfEvylKpJSeou8LcfazoR0w0zSXKh4ypzy8JNIZVuIn2YO09JQte/bA1ZrEX5CsmKJgyFPJyeSGUJuE0NhKnEznfB7ENyTOxaUptAvqgRjI2r1WRxfIkYFKFkvLi8soC8Pk8l30uUM8vCC6WCLaD1G7nsAmpuNFPooAysgIaVZYyw06THVXMoUAWgGIoZgTPHEmyNTFKfoAIxdGA5QUxUS5kawAI1Z63FzBJnEjT9eK7ukkHtSPgeg6OGyUxBB8UxUZkGiMlB4FpBNxb31lITheel9AgHzJ7y49oDlQB8qeT7pLW1VNCxCJqNibthYWvViDkVLj+wi75Uj7ECl1k4kZUa7UcC0XBTQpbJqxa2w6s4x0I0DthLiZQoM4GSdiwIj7HT8sR3fvaEOkvEyBv1VkejQHGWjNEnyrxHF8uiEkPOR0eD415MgQS4U0YHgAd1KAhbGtKKBCPLXNojA06S8s505sjxT6b2g1Ww1AecuTBtnfoks6EYJqG7IzcGytA4VHduUmLuLurWISUPSwuKzBktDDbE9P5yIwPn0gUS03jP6VoW34SzZ+kPiVMWidFGMCbOMjvWkIi7xHFhsC1WTzJRiiUWLn2Cy2JebEpIOAuFhhjfSDaS1WFURlpBwYw6FMRtdTsxLijJZswMzHNXCrmDEZoVQRcfE1jxs+/06qRgeYjU+CRp4bRQ3suyCFprTjxA3lKziBmWSVzJFOuhmPjgM0pVF6ODJzBImLI2HgpK7NQjKo++xu2ZqB25qC9zZoD8rN3ILVIUsQRb/Ha0jVO/TsfGHnLPGIEIo9ogk0iQWOy0j50rPS1ERaMbtDBWijdpaJeV43RvmwORVTas0KbhU9SGW0YTSkCGSdae/0LyEejLYLawC8bmUmgTFKLY2AxYkUPHoi/eCee3YgQTmjS235d4Zh3MDBhQTWgsxUayEMMCNBGBfuzyjKjpsIKpYKKqb8YDFs76HDoEEgLTIJZK3QitOiaxm7bAZEem/zFlNzGBGNHdU6gnPbQsIwm5a+5VLPqm44WBaDUyB1+yzpypy9APE+foyHSkQpaQUNsIWcnn/Jj7sYFeZEmspvHqO84vhedU0Jjnk+RNrU9OwZ4xaFjUMg2SnUmSTDbLIyftuZkFy0MTlvClvtNuE8kByBk1YtDDOUso0ogNVJOjVu0C/YSJpEKETjImjACQAEgeRvKUrFkm+cPS0Sd3OWsgSfwfyS12pTkQ3/Qf5vTlxXnh0uOlsJdh3iK3OuyQ+SkAJqxx7nWd7skcV4bk6HkvXA4mJBVzyFJ2QSgClwdPzhlSMEqGoPoBwFAYrIJ6AkYfRq6hBNMf6Naj+9oVPmD9LHgImcxQFydRLyN20Z6LWmABkCAx6Q4IuWfxIVwgw2F2JHggXcRMWalj4AVNEwbTgOgq7pgWnbCejZH8pjaGZhy9C0xtidwuFqxuopciYkFZTX4Fg8XMUWDpf5FbGrYwsIyFmyxyyVu+9pwtFAoC30UEGVSja43F8oCly+SiYh9JiRITyqyaiKkBUBX5P8zQYRLbC9BcZdSscNZCymI46ifA9DRNElcqSJcD+BhlmQVmI2kxQQc1XaKFWWXEZFIImCmzRutyIta0sMwsZxZr4IyIrJAyCapvoSurBAtLqQAyEwwszzIqcmrwkiyV+VldAsy4F3M6Q3o8LRc+k6KOjE008rorQkA4pUyXrX1ldM0T4ZhsGBShK87OWfUYkZrxIutIkFH/h/SKCkmmcJn0NGkkzshgvisApjEIbGYmfB47Zc6nx4d5qlLyyLJzZ1dQy2KKCp3gllW5FwuYqs5yVDpjw7CuHcjFLShiNfF9Fx6iQGW9ssQkklp+x0z8gzygzQ0B4KooGfJLKOoYaizc6yLWpSUM3PhBaiEIqKL8f3EXFGEdZgT3lvzZmDHYwkWsgQcsCoioUeZ5XTXNzaUsAegz87VD2SAHD8QjYoGznFn1qRoh2AxVydmogMY1CIJyx7EJusPpV6J1kFlyK0mMPnbWURQEZZ3eHNHQot0dFIadAR11kcQL4sRlppMRsLKaiY7iqXV6CbCYLJJNAOpwL3NymN5AExniIK8zRgMG9ejfT+h4NR90xqJFJskVkhN4GBV8mlsJ8x2Z4KS168LXyHgYgGV9SV44lYuhaZ8jp60yebmRXJ+sxvleAlo3wtSZDu8WRwEmUU2GY/xQmRKDA+TsTEukA7I25phqlLEMhf0AXOIVmRFr3DOmalvYm7nErPWlQz5gEZATqLTPmJHGlSQmZqk50KtCSnFCNhYvBXVwDGodfwJ2zshpTwLL4iyoUSHmKlnVz349Fm8NycgL0X4lEGlXw4gVcfQr+K6knAGLXBLnGeQJAifJgIGCDbTd4txlaic0zSTbuKhL+Nk2KKWnmF1AuMcuYYciCETNHNHUkRn1XrocJLvFlW/5QvzsneJLqCpw9VusESZPldQZ3bFUyscDCcNbGwv2LiBTZ153GtbpYAHTKGmXSL11/SY6ZZlVjbuhnETO30mXohSXUdd26cD78CClJc+ctID++di1iUiZ9FUw+9blFtGDXDAKwoyVKHaenYAxbGg3kRTBOTsskDZGzBhKEmffsQDZlwRfKdB22jhTAKRwkyklteahOS0FPT/OEcXoGEtUmYwFtpC5HHypZ2ZVoB81vR3IohIGIBivdH5JOl80Kw1StHYNM+sslsYNlBiOH4gfj8VELDBx6gjDnnQW0JXmMrn8VNLZWS1Lt6HTEBjVCaUMnVX8zsRNJfbM+tcicLWV0AyksUJKq6FuDsBgFnh4It5ceutsF5hLAtwqhECMywQclLU57AfB+rBHsCCSWAVbXbG41torcBeYIgiDiEpdrX0xVdOnj4+VB3UBF61FqYcPg9iMFPwhud/MCWSSo6t2gnbBmiY6+JkdbxyJBgktJXbQYe22c6bRCQM+yXywPMvqYArThRh6p2Fg9aRSf1TQUqPJVFfYUB9mPUvOWlnX/4O+PEmRlFzCInZlKkzrDyR8EFCGmnLLFICC8XR2UDBIUFeVjgwsLAlc3DpiTjo2hEAuCt9VrjPAw2wxbHIU5026tJg1wt0Ds2lotbDKijX+UNssVYJKSkhTDShq3mYooQA0q4WZi+RK7Flny0IAqJD0X7o0X0pCP5fYfVA0OijTZiGeOWocODnGJkQZ1aeMTq66JJXpOvRTSKanIVPAgqSUhRosac1dcjk9uGTLQHP6lp3viz5r+j4Zhatlt/j5YNeyokCIzkyXvcgQs31XRl84s0Dqq0y1wh4XkqmTOdud8QEm/TFkkWeWBsImb2A+VLGCvK5IZyVEwZABC2dCJwlgwtHdQTudZpEz0lm6KgmN9L7nbt9ZoMz4EEtR3LaxoA6EB4pjwp3pRRDztOuY58YUfmPOUnJA5kAHuPNas0sCtVSyzcwSgwNmq9HCZXgvqdO/mMjIxgwQyn5ong5KSMbgInqp61RbogCJGvIqDIw3AqcxXMJ0c1atuBx/lofRUGVttel6TI9NGVenLM2tsZ7W9eXMT6UV6KIuLKFjZ6iY/Vl8V+1Cjz0T8GLJqnoEDTS7xGe2IjhTIiWy1nKCFRvMeGFHvVpLoDMmZ40CI7+Z8ydICo60nWBjKBOwTK1klJb1QHmdJ0snDx6mgwkMNzHzLafAI/ozJFZ7CqXhhtS10nS2pNSMPjhWyHAPbBfYM494xeYSSeG0a3ZAlLJYuv9C1+SN+0RTGUTFfDMXpGVxZcxwJZUYE0bM+ZHUYaa9Zc7MYTOWiN1MWM1uiTBMl6Qnn10AKU1cMVXMDKeMPKR2r5F/MnCRBBL+t/CfJPmF0tQorT0v4l9hqhtz6FhNY04PUDyzM2jit4opY1oX7GsWyaK125oaQkRvWpCa2sf0LioidO8WSR668tqYqUO0FJNaljKHjcokgcBYr9nETG2XVnm+H2UuUZdiKWJjryKJTUkRnzgFG4M/uRraVKAlbYG+4TCw5jd795+929jRJqYpVXcQo0pKt2DOgJXjQ5J/RI081W4WtQ4vppW47NyuhtIPhnZESueEKzBLmZbNoE3IEKazSZmLwUQghoQCF5JikiUwgyZOaL0i1dtN6xVsiF5VAwATQ0PJeM9z16eQ4eCUNhC2JraQGP04tEIYfExdhxlyPga90lC7hljuAWvYE9biMnUordlzyigxSwiZMS6bL7W0tC8ZMq0zlEPpNsLy1zCxmGgqBaMJE2/Zj851HGGTSeb90CjIXG044/ZiPpEB1FidUkpKzor4ZwPXjiGORA0J2A7GrXR3/+nsozBi/aMkeTjdhuWGTI/zWQlgtV60blk6kzAVv3CpM+wymNFrKMUcvq2W9cYZ5U4szfuckMyYthAH0icDgtaUI8knjNiVoyAjqOO97OhFhYJrzos6IyxlwUdKBhdq9bNWmTPTgPRCP4DlX7A9KIyjiM6dJKrzc7kobBUn54iYBRREjpzBF8fdQu16x35VjGS6VA+21GRiLMOdURw7x5A0VcOzTMjPXF9AFi5htxi5y53uypIHOrokihFbfUPIbDKWIWU0wyKXWSClL+xRK7HRJi2SNQ+URWzt5YzTXF2pWuifOuMfhJkwdM2EM2ueKFELppoxpS+r2wzEUqEesDsoc+icSBSfK/3uvhTcq2EXMt7OklG2zDBHOJ3wDKwyuSt0LdeYM0hELqRi08xr1oCxowftoiRqvFt70SDJpbccXbh0ouR1BFAKSdgLAJtf5yAyUEpeIL1NkxoIufQ+LFj5ntYpO6xeZ4ZayDyZuq8P1btQLGHqC3WdIbu/MrKrNdYuKZzRGvpFJPPRlLBCikPZqlJ6J5jlXkh/UGZMB5lTGlk5mDNyxlZGoYVmaeDTNVNAoPl5HS8VJw4rQWPJ7XBbJj2ofNJfnDkTmVkeMesvaGHmkSsmY1oqaFni+lqOrEErpkOyTw2DbM63znQGpk6mUjLpQi0ZNU36h9kt0BS+kKl02q6tIQZG95kOJRaIbwKEVi0RM2dGMxnUI7jAwH+kjQ7i0Hf9D2lIR6LtSB2QYxMJ5R2rqqnyOA8bHVHMz6KJ3xR1pxTqlCOhKOqubwleT37i02mcXrAh5HS+LldX5ZIt7c/FdcyaLKkNoJPQjIGQgVd2pGMSfBSb75VeQEZ6mKVAOaqOSCnlzGIxlTRJh6KU3Z61Vj6zjq7S6Yu6YyS5hxqEl2aSZND4N42ciQXVmGaP1KMXtkTqSIxWMziB7dI+ydINUnrRZZJsKRd9SSmmeGC0UHuMFtJrkWnNFH6FTYiRZzoQqesGVqKVsOknTB22Gom0VQXuAs6R9GI2H9Qlsvc0o+XsqaXjsT6SYhCshj4YbYyaSEcydm3M2eEpk6acesqSNCbH35tJeXLNkzVPpP26XVksN9VJfJLuXsq3L7UfqxbzebnWSzclTyo+iYbByXK14GmGr6bl684v6Yk0y+9cy/Zcy1vXZvc8k7b1Z+u3JV49TJo/05PZZj5uf68Ws/ZXYOOq/j09GVdr/Xo3vZ+e3MlbfnxdzjmD+/EbacX+WwDOl0Pjn/0FfwbDRHu5u9Om5GdsBoMksRT9R9yMZ1tHd/LR1JfW761W9KfaS4oJx7QJmQlNVvUM05rO5Sxw3BKK1/BZtdiAlHg2RPkGA0zvefD088tyfnX7fDYb6Vl+v3n+LV7Ddeh33n5+84dfv/j3i8+rxfKLz3+q3lbr8v6nL/4oxyPyvK+vrq8Xq/Wp9+3i9ec/8XDPn7544D/vP/8JmDOt1uP5+qcvPl/fTud3X3z+XP/lKzoHgfJNf1lN16U39niM2Kz0luPV+GY1Xt7y6KXx5WKz5iHirxerSfXek3/snGU5pXaNJxYr77YcT/B4NWwW4QAR+TVo3GE9+LMaYwKlgjJhERJ7etIihTR7/3SozNPn6fP0efo8fZ4+T5+nz9Pn6fP0efo8fZ4+T5+nz9Pn6fP0efo8fZ4+T5+nz9Pn6fP0efo8fZ4+T5+nz9Pn6fP0efo8fZ4+T59/6uf/A+g3xKsAQAEA"
+-    _raw = base64.b64decode(V1_PAYLOAD)
+-    assert hashlib.sha256(_raw).hexdigest() == "8e955eb2ef8056a6994ea6ed9ae184f33646f8f50dee037117122c62f0d52b27"
++    # Binary dependencies and fixed GLM segments
++    import glob, hashlib, json, os, shutil, subprocess, sys, time
+     V1_DIR = Path('/kaggle/temp/v1'); V1_DIR.mkdir(parents=True, exist_ok=True)
+-    tarfile.open(fileobj=io.BytesIO(_raw), mode='r:gz').extractall(V1_DIR)
+     _stage_path=V1_DIR/'v1_stage.py'
+-    assert hashlib.sha256(_stage_path.read_bytes()).hexdigest()=='d88b0834a751770a2c250151b683701309cc66316a1b8af396e5c33e8eed5fff'
+     _stage_path.write_bytes(Path('/kaggle/working/prefix_variant_stage.py').read_bytes())
+-    (V1_DIR / 'v1_token_features.py').write_bytes(base64.b64decode('IiIiVG9rZW4tYWxpZ25lZCBkaWZmZXJlbnRpYWwgYW5kIGhpZ2gtZW50cm9weSBsaWtlbGlob29kIGZlYXR1cmVzIGZyb20gcGFpcmVkIEdMTS01LjMtRmxhc2ggLyBHTE0tNS4zIHNjb3Jlcy4iIiIKaW1wb3J0IG51bXB5IGFzIG5wCmltcG9ydCBwYW5kYXMgYXMgcGQKCgpkZWYgX3NpbmdsZV9leHRyYShzOiBucC5uZGFycmF5LCBwcmVmaXg6IHN0cikgLT4gZGljdFtzdHIsIGZsb2F0XToKICAgIGxwID0gc1s6LCAwXS5hc3R5cGUobnAuZmxvYXQ2NCkKICAgIGggPSBzWzosIDFdLmFzdHlwZShucC5mbG9hdDY0KQogICAgbTIgPSBzWzosIDJdLmFzdHlwZShucC5mbG9hdDY0KQogICAgcmsgPSBzWzosIDNdLmFzdHlwZShucC5mbG9hdDY0KQogICAgbiA9IGxlbihscCkKICAgIGlmIG4gPT0gMDoKICAgICAgICBrZXlzID0gKAogICAgICAgICAgICAnbHBfaGVhZDMyJywgJ2xwX3RhaWwzMicsICdmZGdfaGVhZDMyJywgJ2ZkZ190YWlsMzInLAogICAgICAgICAgICAnbHBfaGlfZW50JywgJ3pfaGlfZW50JywgJ3RvcDFfaGlfZW50JywgJ2xvZ3JrX2hpX2VudCcsCiAgICAgICAgICAgICdscF9sb19lbnQnLCAnel9sb19lbnQnLCAnel9xMTAnLCAnel9xNTAnLCAnel9xOTAnLAogICAgICAgICkKICAgICAgICByZXR1cm4ge2Yne3ByZWZpeH06e2t9JzogMC4wIGZvciBrIGluIGtleXN9CgogICAgdmFyID0gbnAubWF4aW11bShtMiAtIGggKiBoLCAxZS05KQogICAgc2QgPSBucC5zcXJ0KHZhcikKICAgIHogPSAobHAgKyBoKSAvIHNkCiAgICBrMzIgPSBtaW4oMzIsIG4pCiAgICBoaSA9IGggPiAxLjUKICAgIGxvID0gfmhpCiAgICB6cSA9IG5wLnF1YW50aWxlKHosIFswLjEwLCAwLjUwLCAwLjkwXSkKCiAgICBkZWYgX20oYXJyLCBtYXNrLCBmYWxsYmFjayk6CiAgICAgICAgcmV0dXJuIGZsb2F0KGFyclttYXNrXS5tZWFuKCkpIGlmIG1hc2suYW55KCkgZWxzZSBmbG9hdChmYWxsYmFjaykKCiAgICByZXR1cm4gewogICAgICAgIGYne3ByZWZpeH06bHBfaGVhZDMyJzogZmxvYXQobHBbOmszMl0ubWVhbigpKSwKICAgICAgICBmJ3twcmVmaXh9OmxwX3RhaWwzMic6IGZsb2F0KGxwWy1rMzI6XS5tZWFuKCkpLAogICAgICAgIGYne3ByZWZpeH06ZmRnX2hlYWQzMic6IGZsb2F0KChscFs6azMyXSArIGhbOmszMl0pLnN1bSgpIC8gbnAuc3FydCh2YXJbOmszMl0uc3VtKCkpKSwKICAgICAgICBmJ3twcmVmaXh9OmZkZ190YWlsMzInOiBmbG9hdCgobHBbLWszMjpdICsgaFstazMyOl0pLnN1bSgpIC8gbnAuc3FydCh2YXJbLWszMjpdLnN1bSgpKSksCiAgICAgICAgZid7cHJlZml4fTpscF9oaV9lbnQnOiBfbShscCwgaGksIGxwLm1lYW4oKSksCiAgICAgICAgZid7cHJlZml4fTp6X2hpX2VudCc6IF9tKHosIGhpLCB6Lm1lYW4oKSksCiAgICAgICAgZid7cHJlZml4fTp0b3AxX2hpX2VudCc6IF9tKChyayA9PSAwKS5hc3R5cGUobnAuZmxvYXQ2NCksIGhpLCAocmsgPT0gMCkubWVhbigpKSwKICAgICAgICBmJ3twcmVmaXh9OmxvZ3JrX2hpX2VudCc6IF9tKG5wLmxvZzFwKHJrKSwgaGksIG5wLmxvZzFwKHJrKS5tZWFuKCkpLAogICAgICAgIGYne3ByZWZpeH06bHBfbG9fZW50JzogX20obHAsIGxvLCBscC5tZWFuKCkpLAogICAgICAgIGYne3ByZWZpeH06el9sb19lbnQnOiBfbSh6LCBsbywgei5tZWFuKCkpLAogICAgICAgIGYne3ByZWZpeH06el9xMTAnOiBmbG9hdCh6cVswXSksCiAgICAgICAgZid7cHJlZml4fTp6X3E1MCc6IGZsb2F0KHpxWzFdKSwKICAgICAgICBmJ3twcmVmaXh9OnpfcTkwJzogZmxvYXQoenFbMl0pLAogICAgfQoKCmRlZiBfcGFpcmVkX3Rva2VuX2ZlYXR1cmVzKHNmOiBucC5uZGFycmF5LCBzZzogbnAubmRhcnJheSkgLT4gZGljdFtzdHIsIGZsb2F0XToKICAgIG4gPSBtaW4obGVuKHNmKSwgbGVuKHNnKSkKICAgIGlmIG4gPT0gMDoKICAgICAgICBrZXlzID0gKAogICAgICAgICAgICAnZGxwX21lYW4nLCAnZGxwX3N0ZCcsICdkbHBfdHN0YXQnLCAnZGxwX3BvcycsICdkbHBfYmlnX3BvcycsICdkbHBfYmlnX25lZycsCiAgICAgICAgICAgICdkbHBfcTEwJywgJ2RscF9xMjUnLCAnZGxwX3E1MCcsICdkbHBfcTc1JywgJ2RscF9xOTAnLAogICAgICAgICAgICAnZGxwX2ZpcnN0JywgJ2RscF9zZWNvbmQnLCAnZGxwX2hlYWQzMicsICdkbHBfdGFpbDMyJywKICAgICAgICAgICAgJ2V4Y2xfdDFfZicsICdleGNsX3QxX2cnLCAnYm90aF90MScsICdleGNsX3QxX2RpZmYnLAogICAgICAgICAgICAnZXhjbF90NV9mJywgJ2V4Y2xfdDVfZycsICdleGNsX3Q1X2RpZmYnLAogICAgICAgICAgICAnZGxya19tZWFuJywgJ2Rscmtfc3RkJywgJ2RscmtfdHN0YXQnLAogICAgICAgICAgICAnZHpfbWVhbicsICdkel9zdGQnLCAnZHpfdHN0YXQnLCAnZHpfcG9zJywKICAgICAgICAgICAgJ2RlbnRfbWVhbicsICdkZW50X3N0ZCcsICdkZW50X3BvcycsCiAgICAgICAgICAgICdkbHBfaGlfZW50JywgJ2RscF9oaV9lbnRfcG9zJywgJ2R6X2hpX2VudCcsCiAgICAgICAgKQogICAgICAgIHJldHVybiB7ZidwOntrfSc6IDAuMCBmb3IgayBpbiBrZXlzfQoKICAgIHNmLCBzZyA9IHNmWzpuXSwgc2dbOm5dCiAgICBscGYsIGhmLCBtMmYsIHJrZiA9IHNmWzosIDBdLmFzdHlwZShucC5mbG9hdDY0KSwgc2ZbOiwgMV0uYXN0eXBlKG5wLmZsb2F0NjQpLCBzZls6LCAyXS5hc3R5cGUobnAuZmxvYXQ2NCksIHNmWzosIDNdLmFzdHlwZShucC5mbG9hdDY0KQogICAgbHBnLCBoZywgbTJnLCBya2cgPSBzZ1s6LCAwXS5hc3R5cGUobnAuZmxvYXQ2NCksIHNnWzosIDFdLmFzdHlwZShucC5mbG9hdDY0KSwgc2dbOiwgMl0uYXN0eXBlKG5wLmZsb2F0NjQpLCBzZ1s6LCAzXS5hc3R5cGUobnAuZmxvYXQ2NCkKCiAgICB6ZiA9IChscGYgKyBoZikgLyBucC5zcXJ0KG5wLm1heGltdW0obTJmIC0gaGYgKiBoZiwgMWUtOSkpCiAgICB6ZyA9IChscGcgKyBoZykgLyBucC5zcXJ0KG5wLm1heGltdW0obTJnIC0gaGcgKiBoZywgMWUtOSkpCgogICAgZGxwID0gbHBmIC0gbHBnCiAgICBkbHJrID0gbnAubG9nMXAocmtmKSAtIG5wLmxvZzFwKHJrZykKICAgIGR6ID0gemYgLSB6ZwogICAgZGVudCA9IGhmIC0gaGcKCiAgICBzcW4gPSBucC5zcXJ0KGZsb2F0KG4pKQogICAgZHEgPSBucC5xdWFudGlsZShkbHAsIFswLjEwLCAwLjI1LCAwLjUwLCAwLjc1LCAwLjkwXSkKICAgIGhhbGYgPSBtYXgobiAvLyAyLCAxKQogICAgazMyID0gbWluKDMyLCBuKQogICAgaGkgPSAoMC41ICogKGhmICsgaGcpKSA+IDEuNQoKICAgIGV4X3QxX2YgPSBmbG9hdCgoKHJrZiA9PSAwKSAmIChya2cgPiAwKSkubWVhbigpKQogICAgZXhfdDFfZyA9IGZsb2F0KCgocmtnID09IDApICYgKHJrZiA+IDApKS5tZWFuKCkpCiAgICBleF90NV9mID0gZmxvYXQoKChya2YgPCA1KSAmIChya2cgPj0gNSkpLm1lYW4oKSkKICAgIGV4X3Q1X2cgPSBmbG9hdCgoKHJrZyA8IDUpICYgKHJrZiA+PSA1KSkubWVhbigpKQoKICAgIHJldHVybiB7CiAgICAgICAgJ3A6ZGxwX21lYW4nOiBmbG9hdChkbHAubWVhbigpKSwKICAgICAgICAncDpkbHBfc3RkJzogZmxvYXQoZGxwLnN0ZCgpKSwKICAgICAgICAncDpkbHBfdHN0YXQnOiBmbG9hdChkbHAubWVhbigpICogc3FuIC8gKGRscC5zdGQoKSArIDFlLTYpKSwKICAgICAgICAncDpkbHBfcG9zJzogZmxvYXQoKGRscCA+IDAuMCkubWVhbigpKSwKICAgICAgICAncDpkbHBfYmlnX3Bvcyc6IGZsb2F0KChkbHAgPiAxLjApLm1lYW4oKSksCiAgICAgICAgJ3A6ZGxwX2JpZ19uZWcnOiBmbG9hdCgoZGxwIDwgLTEuMCkubWVhbigpKSwKICAgICAgICAncDpkbHBfcTEwJzogZmxvYXQoZHFbMF0pLAogICAgICAgICdwOmRscF9xMjUnOiBmbG9hdChkcVsxXSksCiAgICAgICAgJ3A6ZGxwX3E1MCc6IGZsb2F0KGRxWzJdKSwKICAgICAgICAncDpkbHBfcTc1JzogZmxvYXQoZHFbM10pLAogICAgICAgICdwOmRscF9xOTAnOiBmbG9hdChkcVs0XSksCiAgICAgICAgJ3A6ZGxwX2ZpcnN0JzogZmxvYXQoZGxwWzpoYWxmXS5tZWFuKCkpLAogICAgICAgICdwOmRscF9zZWNvbmQnOiBmbG9hdChkbHBbaGFsZjpdLm1lYW4oKSkgaWYgbiA+IGhhbGYgZWxzZSBmbG9hdChkbHAubWVhbigpKSwKICAgICAgICAncDpkbHBfaGVhZDMyJzogZmxvYXQoZGxwWzprMzJdLm1lYW4oKSksCiAgICAgICAgJ3A6ZGxwX3RhaWwzMic6IGZsb2F0KGRscFstazMyOl0ubWVhbigpKSwKICAgICAgICAncDpleGNsX3QxX2YnOiBleF90MV9mLAogICAgICAgICdwOmV4Y2xfdDFfZyc6IGV4X3QxX2csCiAgICAgICAgJ3A6Ym90aF90MSc6IGZsb2F0KCgocmtmID09IDApICYgKHJrZyA9PSAwKSkubWVhbigpKSwKICAgICAgICAncDpleGNsX3QxX2RpZmYnOiBleF90MV9mIC0gZXhfdDFfZywKICAgICAgICAncDpleGNsX3Q1X2YnOiBleF90NV9mLAogICAgICAgICdwOmV4Y2xfdDVfZyc6IGV4X3Q1X2csCiAgICAgICAgJ3A6ZXhjbF90NV9kaWZmJzogZXhfdDVfZiAtIGV4X3Q1X2csCiAgICAgICAgJ3A6ZGxya19tZWFuJzogZmxvYXQoZGxyay5tZWFuKCkpLAogICAgICAgICdwOmRscmtfc3RkJzogZmxvYXQoZGxyay5zdGQoKSksCiAgICAgICAgJ3A6ZGxya190c3RhdCc6IGZsb2F0KGRscmsubWVhbigpICogc3FuIC8gKGRscmsuc3RkKCkgKyAxZS02KSksCiAgICAgICAgJ3A6ZHpfbWVhbic6IGZsb2F0KGR6Lm1lYW4oKSksCiAgICAgICAgJ3A6ZHpfc3RkJzogZmxvYXQoZHouc3RkKCkpLAogICAgICAgICdwOmR6X3RzdGF0JzogZmxvYXQoZHoubWVhbigpICogc3FuIC8gKGR6LnN0ZCgpICsgMWUtNikpLAogICAgICAgICdwOmR6X3Bvcyc6IGZsb2F0KChkeiA+IDAuMCkubWVhbigpKSwKICAgICAgICAncDpkZW50X21lYW4nOiBmbG9hdChkZW50Lm1lYW4oKSksCiAgICAgICAgJ3A6ZGVudF9zdGQnOiBmbG9hdChkZW50LnN0ZCgpKSwKICAgICAgICAncDpkZW50X3Bvcyc6IGZsb2F0KChkZW50ID4gMC4wKS5tZWFuKCkpLAogICAgICAgICdwOmRscF9oaV9lbnQnOiBmbG9hdChkbHBbaGldLm1lYW4oKSkgaWYgaGkuYW55KCkgZWxzZSBmbG9hdChkbHAubWVhbigpKSwKICAgICAgICAncDpkbHBfaGlfZW50X3Bvcyc6IGZsb2F0KChkbHBbaGldID4gMC4wKS5tZWFuKCkpIGlmIGhpLmFueSgpIGVsc2UgZmxvYXQoKGRscCA+IDAuMCkubWVhbigpKSwKICAgICAgICAncDpkel9oaV9lbnQnOiBmbG9hdChkeltoaV0ubWVhbigpKSBpZiBoaS5hbnkoKSBlbHNlIGZsb2F0KGR6Lm1lYW4oKSksCiAgICB9CgoKZGVmIGV4dHJhY3RfcGFpcmVkX3Njb3JlX2ZlYXR1cmVzKGZsYXNoX25wel9wYXRoLCBnbG01M19ucHpfcGF0aCkgLT4gcGQuRGF0YUZyYW1lOgogICAgIiIiQnVpbGQgRGF0YUZyYW1lIGluZGV4ZWQgYnkgc3RyaW5nIGlkIGNvbnRhaW5pbmcgZXh0cmEgc2luZ2xlLW1vZGVsIGFuZCB0b2tlbi1hbGlnbmVkIHBhaXJlZCBmZWF0dXJlcy4iIiIKICAgIHdpdGggbnAubG9hZChmbGFzaF9ucHpfcGF0aCwgYWxsb3dfcGlja2xlPVRydWUpIGFzIGZ6LCBucC5sb2FkKGdsbTUzX25wel9wYXRoLCBhbGxvd19waWNrbGU9VHJ1ZSkgYXMgZ3o6CiAgICAgICAgZl9pZHMgPSBmelsnaWRzJ10uYXN0eXBlKHN0cikudG9saXN0KCkKICAgICAgICBnX2lkcyA9IGd6WydpZHMnXS5hc3R5cGUoc3RyKS50b2xpc3QoKQogICAgICAgIGZfb2ZmID0gZnpbJ29mZnNldHMnXQogICAgICAgIGdfb2ZmID0gZ3pbJ29mZnNldHMnXQogICAgICAgIGZfc2MgPSBmelsnc2NvcmVzJ10KICAgICAgICBnX3NjID0gZ3pbJ3Njb3JlcyddCgogICAgZ19wb3MgPSB7dGlkOiBpZHggZm9yIGlkeCwgdGlkIGluIGVudW1lcmF0ZShnX2lkcyl9CiAgICBjb21tb25faWRzID0gW3RpZCBmb3IgdGlkIGluIGZfaWRzIGlmIHRpZCBpbiBnX3Bvc10KICAgIGZfcG9zID0ge3RpZDogaWR4IGZvciBpZHgsIHRpZCBpbiBlbnVtZXJhdGUoZl9pZHMpfQoKICAgIHJvd3MgPSBbXQogICAgZm9yIHRpZCBpbiBjb21tb25faWRzOgogICAgICAgIGZpID0gZl9wb3NbdGlkXQogICAgICAgIGdpID0gZ19wb3NbdGlkXQogICAgICAgIHNmID0gZl9zY1tmX29mZltmaV06Zl9vZmZbZmkgKyAxXV0KICAgICAgICBzZyA9IGdfc2NbZ19vZmZbZ2ldOmdfb2ZmW2dpICsgMV1dCiAgICAgICAgcm93ID0geydpZCc6IHRpZH0KICAgICAgICByb3cudXBkYXRlKF9zaW5nbGVfZXh0cmEoc2YsICdmbGFzaCcpKQogICAgICAgIHJvdy51cGRhdGUoX3NpbmdsZV9leHRyYShzZywgJ2dsbTUzJykpCiAgICAgICAgcm93LnVwZGF0ZShfcGFpcmVkX3Rva2VuX2ZlYXR1cmVzKHNmLCBzZykpCiAgICAgICAgcm93cy5hcHBlbmQocm93KQoKICAgIGRmID0gcGQuRGF0YUZyYW1lKHJvd3MpLnNldF9pbmRleCgnaWQnKQogICAgYXNzZXJ0IG5wLmlzZmluaXRlKGRmLnRvX251bXB5KG5wLmZsb2F0NjQpKS5hbGwoKSwgJ05vbi1maW5pdGUgcGFpcmVkIHRva2VuIGZlYXR1cmVzJwogICAgcmV0dXJuIGRmCg=='))
+     V1_OUT = Path('/kaggle/working/v1'); V1_OUT.mkdir(parents=True, exist_ok=True)
+@@ -493,3 +273,3 @@
+     # plus its CUDA 13 runtime (ntl-bin/lib): this image (S10's, pinned) only has the CUDA 12.8 toolkit
+-    _cands = sorted(glob.glob('/kaggle/input/**/ntl-bin/ntl-segrun', recursive=True), key=lambda _p, _m={"glm53-iq3xxs-segs-a-mirror2": "/kaggle/input/datasets/tbn12321/glm53-iq3xxs-segs-a-mirror2", "glm53-iq3xxs-segs-b-mirror2": "/kaggle/input/datasets/tbn12321/glm53-iq3xxs-segs-b-mirror2", "glm53-flash-iq3xxs-segs-mirror2": "/kaggle/input/datasets/tbn12321/glm53-flash-iq3xxs-segs-mirror2", "ntl-olmo2-native24-final-inference-assets": "/kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets", "ntl-spectral-style-heads-paired-4404": "/kaggle/input/datasets/kirilltym/ntl-spectral-style-heads-paired-4404", "nlm-enc-v5": "/kaggle/input/datasets/dhruvtibarewal/nlm-enc-v5", "qwen35-9b-safetensors": "/kaggle/input/datasets/bbucxi/qwen35-9b-safetensors", "ntl-glm-likelihood-train": "/kaggle/input/notebooks/estopadilla/ntl-glm-likelihood-train"}: next((_m[_s] + _p[len(_s) + 14:] for _s in _m if _p.startswith("/kaggle/input/" + _s + "/")), _p))
++    _cands = [p for p in RUNNERS if p.is_file()]
+     _ok = [p for p in _cands if _sha(p) == "a9e071e1529b46f2c79b11a1c0466a83e897bfd01bd0d3fc28f3a859626f25b0" and Path(p).with_name('lib').joinpath('libcublasLt.so.13').exists()]
+@@ -503,14 +283,22 @@
+     # segments of the two models (public layer-segment GGUFs), one folder of links per model
+-    def _segs(pattern, n, name):
+-        seen = {}
+-        for p in sorted(glob.glob('/kaggle/input/**/' + pattern, recursive=True), key=lambda _p, _m={"glm53-iq3xxs-segs-a-mirror2": "/kaggle/input/datasets/tbn12321/glm53-iq3xxs-segs-a-mirror2", "glm53-iq3xxs-segs-b-mirror2": "/kaggle/input/datasets/tbn12321/glm53-iq3xxs-segs-b-mirror2", "glm53-flash-iq3xxs-segs-mirror2": "/kaggle/input/datasets/tbn12321/glm53-flash-iq3xxs-segs-mirror2", "ntl-olmo2-native24-final-inference-assets": "/kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets", "ntl-spectral-style-heads-paired-4404": "/kaggle/input/datasets/kirilltym/ntl-spectral-style-heads-paired-4404", "nlm-enc-v5": "/kaggle/input/datasets/dhruvtibarewal/nlm-enc-v5", "qwen35-9b-safetensors": "/kaggle/input/datasets/bbucxi/qwen35-9b-safetensors", "ntl-glm-likelihood-train": "/kaggle/input/notebooks/estopadilla/ntl-glm-likelihood-train"}: next((_m[_s] + _p[len(_s) + 14:] for _s in _m if _p.startswith("/kaggle/input/" + _s + "/")), _p)):
+-            seen.setdefault(os.path.basename(p), p)
+-        assert len(seen) == n, f'V1: {len(seen)} {name} segments, expected {n}'
+-        d = Path(f'/kaggle/temp/v1-segs-{name}'); d.mkdir(exist_ok=True)
+-        for b, p in seen.items():
+-            if not (d / b).exists(): (d / b).symlink_to(p)
+-        return d
+-    V1_FLASH = _segs('flash_iq3xxs-seg*-of-06-*.gguf', 6, 'flash')
+-    V1_GLM53 = _segs('glm53_iq3xxs-seg*-of-19-*.gguf', 19, 'glm53')
+-    
++    def _segs(name, expected):
++        segments = GLM_PARTS[name]
++        if len(segments) != expected:
++            raise ValueError(f'Incomplete {name} segmentation')
++        folder = Path(f'/kaggle/temp/v1-segs-{name}')
++        folder.mkdir(exist_ok=True)
++        for filename, src in segments.items():
++            dest = folder / filename
++            if dest.is_symlink() and dest.resolve() != src.resolve():
++                dest.unlink()
++            if not dest.exists():
++                dest.symlink_to(src)
++            if dest.resolve() != src.resolve():
++                raise RuntimeError(f'Unexpected file at {dest}')
++        if {p.name for p in folder.glob('*.gguf')} != set(segments):
++            raise RuntimeError(f'Unexpected segments in {folder}')
++        return folder
++    V1_FLASH = _segs('flash', 6)
++    V1_GLM53 = _segs('glm53', 19)
++
+     # checks before S10 runs, so a broken V1 fails in minutes: tokenize always (loads the CUDA libraries),
+@@ -530,9 +318,9 @@
+         print('V1 checks OK: binary sha256 + CUDA libraries, 6 + 19 segments,', 'tokenizer' if V1_RERUN else 'GPU smoke test', flush=True)
++
+ if not FAST_COMMIT:
+-    # ---- ours, V1 stage: likelihood of the test, blended into the S10 log-probs ----
++    # Apply the likelihood correction to the ranked queue
+     if V1_ENABLED and not FAST_COMMIT:
+         _s10_s = time.time() - NB_T0
+-        _deadline = time.monotonic() + (NB_T0 + V1_DEADLINE_H * 3600 - time.time())
+         _cmd = [sys.executable, str(V1_DIR / 'v1_stage.py'), '--test-csv', V1_TEST_CSV,
+-                '--final-logits', FINAL_LOGITS, '--post-logits', '/kaggle/temp/prefix-votes.npz', '--pb115-dir', PB115_DIR, '--train-csv', os.path.join(DATA, 'train.csv'), '--hybrid-alpha', '0.50', '--max-cover', '0.40',   # ours (this notebook): alpha 0.50 (was 0.35); the ramp adds 0.10 at the tail
++                '--final-logits', FINAL_LOGITS, '--post-logits', '/kaggle/temp/prefix-votes.npz', '--pb115-dir', PB115_DIR, '--train-csv', os.path.join(DATA, 'train.csv'), '--hybrid-alpha', '0.50', '--max-cover', '0.40',   # alpha 0.50 (was 0.35); the ramp adds 0.10 at the tail
+                  '--out', OUT,
+@@ -541,5 +329,5 @@
+                 '--model', str(V1_DIR / 'll_model.json'), '--work', '/kaggle/temp/v1-work', '--outdir', str(V1_OUT),
+-                '--deadline-mono', repr(_deadline), '--seq-batch', str(V1_SEQ_BATCH), '--ubatch-div', str(V1_UBATCH_DIV)]
++                '--seq-batch', str(V1_SEQ_BATCH), '--ubatch-div', str(V1_UBATCH_DIV)]
+         _cmd += ['--pack'] if V1_PACK else []
+-        _cmd += ['--priority-order', '--shrink'] if V1_ROBUST else []
++        _cmd.append('--priority-order')
+         _cmd += ['--prefetch'] if V1_PREFETCH else []
+@@ -547,7 +335,3 @@
+             _cmd += ['--' + _k.replace('_', '-'), repr(_v)]
+-        if V1_REHEARSAL:
+-            shutil.copy(OUT, V1_OUT / 'stack_submission.parquet'); shutil.copy(FINAL_LOGITS, V1_OUT / 'final-logits.npz')
+         _code = subprocess.call(_cmd, env=V1_ENV)
+-        if V1_REHEARSAL:
+-            shutil.copy(OUT, V1_OUT / 'v1_submission.parquet')
+         _rep = json.loads((V1_OUT / 'report.json').read_text()) if (V1_OUT / 'report.json').exists() else {}
+@@ -560,20 +344,2 @@
+         assert _final.id.tolist() == pd.read_csv(V1_TEST_CSV, dtype={'id': str}).id.tolist()
+-    if V1_ENABLED and FAST_COMMIT:
+-        sys.path.insert(0, str(V1_DIR))
+-        import v1_stage as _v1s
+-        _mdl = json.loads((V1_DIR / 'll_model.json').read_text())
+-        _rng = np.random.default_rng(7)
+-        _pb_tmp = Path('/kaggle/temp/v1-pb115-smoke'); _pb_tmp.mkdir(parents=True, exist_ok=True)
+-        _pf = pd.read_csv(os.path.join(PB115_DIR, 'flash_features.csv'), dtype={'id': str}).head(5)
+-        _pg = pd.read_csv(os.path.join(PB115_DIR, 'glm53_features.csv'), dtype={'id': str}).head(5)
+-        _sids = _pf['id'].tolist()
+-        _sc = np.column_stack([-np.abs(_rng.normal(size=100)), np.abs(_rng.normal(size=100)) + 1.0, np.abs(_rng.normal(size=100)) + 5.0, _rng.integers(0, 20, size=100).astype(np.float32)]).astype(np.float32)
+-        _off = np.array([0, 20, 40, 60, 80, 100], dtype=np.int64)
+-        np.savez(_pb_tmp / 'flash_scores.npz', ids=np.asarray(_sids, dtype='U'), offsets=_off, scores=_sc)
+-        np.savez(_pb_tmp / 'glm53_scores.npz', ids=np.asarray(_sids, dtype='U'), offsets=_off, scores=_sc * 0.95)
+-        _ll_pb, _m3_pb = _v1s.fit_and_predict_pb115(PB115_DIR, os.path.join(DATA, 'train.csv'), {'flash': _pf.set_index('id'), 'glm53': _pg.set_index('id')}, _sids, _pb_tmp / 'flash_scores.npz', _pb_tmp / 'glm53_scores.npz', _mdl['classes'])
+-        _z0 = _v1s.log_softmax(_rng.normal(size=(16, 18)), 1)
+-        _d0, _ci = _v1s.compute_hybrid_delta(_z0, _ll_pb, _mdl['classes'], _mdl['W'], _mdl['entropy_ref'], hybrid_alpha=0.35, ll_m3_override=_m3_pb)
+-        assert _d0.shape == (5, 18) and np.isfinite(_d0).all()
+-        print('PB115 0.719-base end-to-end smoke ok', _ll_pb.shape, _ci, flush=True)
+     display(pd.read_parquet(OUT).head())
+@@ -581,8 +347,5 @@
+ if not FAST_COMMIT:
+-    # ============================================================
+-    # 🏆 13. APEX GRANDMASTER V2: SIBLING RESIDUAL & TYPOGRAPHIC INVARIANTS
+-    # ============================================================
+     if not FAST_COMMIT and os.path.exists(OUT):
+         try:
+-            print('Starting Apex Grandmaster V2 Post-Processing Stage...', flush=True)
++            print('Resolving author families and typography', flush=True)
+             from pngy_residual import Residual
+@@ -591,13 +354,11 @@
+             labels = sorted(train_df.model.unique())
+-    
+-            if os.path.exists(FINAL_LOGITS):
+-                z_raw = np.load(FINAL_LOGITS)
+-                key = 'logits' if 'logits' in z_raw else 'logp' if 'logp' in z_raw else list(z_raw.keys())[0]
+-                base_lp = np.asarray(z_raw[key], dtype=np.float64)
+-                if 'labels' in z_raw:
+-                    z_labels = list(z_raw['labels'])
+-                    base_lp = base_lp[:, [z_labels.index(l) for l in labels]]
+-            else:
+-                base_lp = np.log(1.0 / 18.0 * np.ones((len(query_df), 18)))
+-    
++            with np.load(FINAL_LOGITS, allow_pickle=False) as z_raw:
++                if not query_df.id.is_unique or z_raw['ids'].astype(str).tolist() != query_df.id.tolist():
++                    raise ValueError('Core predictions and test rows are not aligned')
++                names = z_raw['labels'].astype(str).tolist()
++                if len(names) != len(labels) or set(names) != set(labels):
++                    raise ValueError('Unexpected class set from the core ensemble')
++                base_lp = z_raw['logits'][:, [names.index(c) for c in labels]].astype(np.float64)
++            if base_lp.shape != (len(query_df),len(labels)) or not np.isfinite(base_lp).all():
++                raise ValueError('Invalid core scores')
+             # Fit and predict mass-preserving sibling residual
+@@ -606,9 +367,8 @@
+             refined_preds = np.asarray(labels)[refined_lp.argmax(1)]
+-    
++            # Carry the scores behind the actual decision into the four-way reader.
++            _handoff_lp = refined_lp.copy()
+             current_sub = pd.read_parquet(OUT)
+             current_preds = current_sub.model.values.copy()
+-    
+-            # Update non-GLM predictions:
+-            # GLM-5.3 and GLM-5.3-Flash were scored by V1 Causal LM Perplexity (Top accuracy on GLM).
+-            # For non-GLM predictions, apply refined_preds (sibling disambiguation for Claude, GPT, Gemini)
++            if current_sub.id.astype(str).tolist() != query_df.id.tolist():
++                raise ValueError('Submission and test row order differ')
+             _v1_glm_mask = np.isin(current_preds, ['glm-5.3', 'glm-5.3-flash'])
+@@ -624,3 +384,2 @@
+                 _protect = fable_return(base_lp,_post,labels)
+-                # ours (this notebook): ranjeet258's sibling odds on this 40 % coverage; any problem keeps the answers as they were
+                 _before_sib = refined_preds.copy()
+@@ -639,2 +398,3 @@
+                     refined_preds[keep] = np.asarray(labels)[other[keep]]
++                    _handoff_lp[keep] = adjusted[keep]
+                     print('sibling odds: answers changed', int((refined_preds != _before_sib).sum()), flush=True)
+@@ -642,5 +402,8 @@
+                     refined_preds = _before_sib
++                    _handoff_lp = refined_lp.copy()
+                     print('sibling odds left out:', repr(_e_sib), flush=True)
+             _v1_glm_mask |= _protect
+-            print("Additional protected decisions",int(_protect.sum()))
++            _protected_scores = _post if _report.get('status') == 'applied' else base_lp
++            _handoff_lp[_v1_glm_mask] = _protected_scores[_v1_glm_mask]
++            print("Additional protected decisions", int(_protect.sum()))
+             _sibling_updated = 0
+@@ -705,3 +468,7 @@
+                         _typo_fixed += 1
+-    
++            _changed_by_type = np.asarray(labels)[_handoff_lp.argmax(1)] != current_preds
++            _handoff_lp[_changed_by_type] = np.log(np.maximum(P_final[_changed_by_type], 1e-100))
++            if not np.array_equal(np.asarray(labels)[_handoff_lp.argmax(1)], current_preds):
++                raise ValueError('Inconsistent final scores after the typography check')
++            _gpt_prior = (query_df.id.to_numpy(str), list(labels), _handoff_lp)
+             current_sub['model'] = current_preds
+@@ -709,3 +476,3 @@
+             current_sub.to_parquet(OUT, index=False)
+-            print(f'V2 Post-Processing Complete: corrected {_typo_fixed} invariant violations', flush=True)
++            print('Typography decisions', _typo_fixed, flush=True)
+             print(current_sub.model.value_counts().to_string(), flush=True)
+@@ -714,2 +481,28 @@
+     
++
++def correct_crowding(scores, full, tagged, names):
++    """Shift the odds only within GPT-5.6, once, and only for a clear aggregate imbalance."""
++    import numpy as np
++    from scipy.special import softmax
++    active = np.flatnonzero(np.asarray(tagged) != names[0])
++    if not len(active):
++        return tagged.copy(), {'mass': [], 'switches': 0}
++    out = tagged.copy()
++    # The official training set contains 150 of each. Equal representation
++    # among the routed responses is an assumption, so soften the correction.
++    p = softmax(scores[active,1:],axis=1)
++    target = len(active) / 3.
++    expected = p.sum(axis=0)
++    # A two-standard-deviation dead band, using the equal-prior multinomial scale.
++    band = 2*np.sqrt(2*len(active)/9.)
++    residual = np.sign(expected-target)*np.maximum(0.,np.abs(expected-target)-band)
++    shift = -np.log1p(residual/target)
++    # One odds update, without imposing final counts. Both readings must agree.
++    x = (scores[active,1:] + shift).argmax(axis=1)
++    y = (full[active,1:] + shift).argmax(axis=1)
++    agree = (x==y) & (full[active].argmax(axis=1)!=0)
++    out[active[agree]] = np.asarray(names)[1:][x[agree]]
++    return out, {'mass':expected.tolist(), 'odds':np.exp(shift).tolist(),
++                 'switches':int(np.sum(out!=tagged))}
++
+ 
+@@ -719,6 +512,6 @@
+ import numpy as np, pandas as pd
+-CLM_ENABLED, CLM_W, CLM_MAX_CHANGED, CLM_BS = True, 0.5, 0.25, 8
++CLM_ENABLED, CLM_W, STYLE_SCALE = True, 0.50, 0.50
++CLM_MAX_CHANGED, CLM_BS = 0.25, 8
+ CLM_GPT4 = ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra']
+-CLM_ARM, CLM_HEAD_SHA256 = 'realc', '42f0b98462fa97cecfa60871f572b7b47362fa500e5b4a9d96de46565e4ff3f4'          # the head this notebook was built for (filled in by the builder)
+-CLM_INPUT, CLM_DIR, CLM_POST = '/kaggle/input', Path('/kaggle/working/clm'), '/kaggle/temp/prefix-votes.npz'
++CLM_DIR = Path('/kaggle/working/clm')
+ CLM_SCRIPT, CLM_EXTRA_ARGS = os.path.abspath('clm_member.py'), []
+@@ -727,7 +520,3 @@
+ def _clm_find():
+-    assets = (Path('/kaggle/input/ntl-classlm-gpt4'), Path('/kaggle/input/datasets/sanpier/ntl-classlm-gpt4'))
+-    models = (Path('/kaggle/input/models/qwen-lm/qwen-3/transformers/4b-base/1'), Path('/kaggle/input/qwen-3/transformers/4b-base/1'))
+-    ad = next(p for p in assets if all((p / f).is_file() for f in ('ntl_classlm_head.json','ntl_classlm_reference.json','ntl_classlm_adapter.safetensors')))
+-    md = next(p for p in models if all((p / f).is_file() for f in ('config.json','tokenizer.json','model.safetensors.index.json')))
+-    return str(ad), str(md)
++    return TAGGED_HEAD, TAGGED_BASE
+ 
+@@ -811,3 +600,3 @@
+             combined[rr, rows] = -1
+-            neighbours = np.argsort(-combined, axis=1, kind="stable")[:, :k]
++            neighbours = np.argsort(-combined, axis=1, kind="stable")[:, :k].copy()
+             rr = rr[:, None]
+@@ -900,4 +689,6 @@
+ 
+-def _clm_member(out, test_csv, v1_out, final_logits, nb_t0, d, max_changed=CLM_MAX_CHANGED):
+-    # the member on one submission file (scoring run: OUT; commit: a rehearsal copy); never raises, returns its report
++def _clm_member(out, test_csv, prior, d, max_changed=CLM_MAX_CHANGED):
++    # A disabled reader must leave every earlier decision intact and skip all GPU work.
++    if CLM_W == 0:
++        return {'status': 'disabled', 'changed': 0}
+     _clm_t0, _clm_rep, _procs, _tmp = time.time(), {'status': 'started'}, [], d / 'sub.tmp.parquet'
+@@ -910,5 +701,15 @@
+         assert _sub.columns.tolist() == ['id', 'model'] and _sub.id.astype(str).tolist() == _q.id.tolist(), 'submission order differs from test.csv'
++        _ids_prior, _lab, _logits = prior
++        _src = 'after sibling odds and typography'
++        if not _q.id.is_unique or not np.array_equal(_ids_prior, _q.id.to_numpy(str)):
++            raise ValueError('Prior IDs do not match test order')
++        if set(_lab) != _labels or len(_lab) != len(_labels) or _logits.shape != (len(_q), len(_lab)):
++            raise ValueError('Prior class labels or dimensions do not match')
++        if not np.isfinite(_logits).all() or not np.array_equal(np.asarray(_lab)[_logits.argmax(1)], _sub.model.to_numpy()):
++            raise ValueError('Prior disagrees with the incoming predictions')
++        _L = _logits[:, [_lab.index(c) for c in CLM_GPT4]].astype(np.float64)
+         _route = np.flatnonzero(_sub.model.isin(CLM_GPT4).to_numpy())
+         _clm_rep['routed'] = int(len(_route))
+-        assert len(_route), 'no row answered with a GPT class'
++        if not len(_route):
++            return {'status':'no GPT decisions', 'changed':0}
+         _ca, _cb = _clm_find()
+@@ -916,3 +717,3 @@
+         _cb = _clm_stage(_cb)
+-        _ng = _clm_gpus()
++        _ng = min(len(_route), _clm_gpus())
+         _ord = _route[np.argsort(-_q.text.str.len().to_numpy()[_route], kind='stable')]
+@@ -930,3 +731,5 @@
+         _clm_rep['exit_codes'] = [_p.returncode for _p, _ in _procs]
+-        _ids, _pp, _full_rows, _speed = [], [], [], []
++        if any(_clm_rep['exit_codes']):
++            raise RuntimeError('Incomplete GPT reader workers')
++        _ids, _pp, _full_rows, _speed, _seen = [], [], [], [], []
+         for _k in range(_ng):
+@@ -935,2 +738,5 @@
+                     _ok = _z['ok'].astype(bool)
++                    _seen.extend(_z['ids'].astype(str).tolist())
++                    if not np.array_equal(_ok, _z['ntok'] >= 16):
++                        raise ValueError('GPT rows missing despite sufficient tokens')
+                     _ids += _z['ids'].astype(str)[_ok].tolist(); _pp.append(_z['p'][_ok])
+@@ -942,12 +748,11 @@
+         _clm_rep['readers'] = _speed
+-        assert _ids, 'no class-LM reading came back'
++        if len(_seen) != len(_route) or set(_seen) != set(_q.id.iloc[_route]):
++            raise ValueError('Incomplete or duplicate GPT rows')
++        _clm_rep['short'] = len(_seen) - len(_ids)
++        if not _ids:
++            return dict(_clm_rep, status='short passages only', changed=0)
+         _pp = np.concatenate(_pp).astype(np.float64)
+         assert np.isfinite(_pp).all() and np.allclose(_pp.sum(1), 1)
+-        # the post-GLM-stage log-probs if the stage was applied (as the Sibling Odds cell reads them), else the stack's final logits
+-        _v1 = json.loads((Path(v1_out) / 'report.json').read_text()) if v1_out is not None and (Path(v1_out) / 'report.json').is_file() else {}
+-        _src = CLM_POST if _v1.get('status') == 'applied' else final_logits
+-        with np.load(_src, allow_pickle=False) as _z:
+-            assert _z['ids'].astype(str).tolist() == _q.id.tolist(), 'logits order differs from test.csv'
+-            _lab = _z['labels'].astype(str).tolist()
+-            _L = _z['logits'][:, [_lab.index(c) for c in CLM_GPT4]].astype(np.float64)
++        if not np.isfinite(CLM_W) or CLM_W < 0:
++            raise ValueError('Invalid GPT reader weight')
+         _full_pp = np.concatenate(_full_rows, axis=0)
+@@ -958,3 +763,7 @@
+         assert np.isfinite(_L[_ix]).all(), 'non-finite stack log-probs on the routed rows'
+-        _new = np.asarray(CLM_GPT4)[(_L[_ix] + CLM_W * np.log(_pp + 1e-9)).argmax(1)]
++        if (_pp < 0).any() or (_full_pp < 0).any() or not np.allclose(_full_pp.sum(1), 1):
++            raise ValueError('Invalid GPT probability vectors')
++        _score4 = _L[_ix] + CLM_W * np.log(_pp + 1e-9)
++        _full_score4 = _L[_ix] + CLM_W * np.log(_full_pp + 1e-9)
++        _new = np.asarray(CLM_GPT4)[_score4.argmax(1)]
+         _old = _sub.model.to_numpy()[_ix]
+@@ -965,5 +774,3 @@
+         from gpt_writing_style import style_decisions, combine
+-        _score4 = _L[_ix] + CLM_W * np.log(_pp + 1e-9)
+-        _full_score4 = _L[_ix] + CLM_W * np.log(_full_pp + 1e-9)
+-        _styled = style_decisions(_q.text.to_numpy()[_ix], _full_score4, _new, CLM_GPT4, CLM_W, STYLE_FILE)
++        _styled = style_decisions(_q.text.to_numpy()[_ix], _full_score4, _new, CLM_GPT4, STYLE_SCALE, STYLE_FILE)
+ 
+@@ -971,2 +778,6 @@
+         _enhanced = combine(_new, _styled, _paired)
++        _crowd, _crowd_info = correct_crowding(_score4, _full_score4, _new, CLM_GPT4)
++        _clm_rep['crowding'] = _crowd_info
++        _same = (_enhanced == _new)
++        _enhanced[_same] = _crowd[_same]
+         _clm_rep['same_prompt'] = _pair_info
+@@ -1015,9 +826,81 @@
+ if CLM_ENABLED and not FAST_COMMIT and os.path.exists(OUT):
+-    try:
+-        _clm_args = (OUT, V1_TEST_CSV, V1_OUT, FINAL_LOGITS, NB_T0)
+-    except Exception as _e_args:
+-        _clm_args = None
+-        print('class-LM member: skipped', repr(_e_args), flush=True)
+-    if _clm_args is not None:
+-        _clm_rep = _clm_member(*_clm_args, CLM_DIR)
++    _clm_rep = _clm_member(OUT, V1_TEST_CSV, _gpt_prior, CLM_DIR)
++    if _clm_rep.get('status') == 'skipped':
++        print('Keeping the full incoming submission because GPT evidence was incomplete.', flush=True)
++
++
++# ==== ours (2026-12-12): guarded family crowding audit + correction ====
++# The dead-band odds shift follows the GPT-5.6 crowding correction written by
++# lightningv08 in this notebook; we apply the same idea to the Gemini Flash trio
++# and the Claude family, with a stricter 4-sigma band, a margin gate and a cap.
++# If anything about the incoming artifacts is inconsistent the module is skipped.
++FAMILIES = {
++    'gemini_flash': ['gemini-3.6-flash', 'gemini-3.7-flash', 'gemini-3.8-flash'],
++    'claude': ['claude-fable-5', 'claude-opus-4-6', 'claude-opus-4-8', 'claude-opus-5', 'claude-sonnet-5'],
++}
++FC_BAND_SIGMA, FC_MARGIN_MAX, FC_MAX_SHARE = 4.0, 0.60, 0.04
++
++
++def _family_crowding(labels, logits, lab_names, fam,
++                     band=FC_BAND_SIGMA, margin_max=FC_MARGIN_MAX, max_share=FC_MAX_SHARE):
++    """Shift the odds inside one family once, only for an extreme aggregate imbalance."""
++    from scipy.special import softmax
++    idx = [lab_names.index(c) for c in fam]
++    sel = np.flatnonzero(np.isin(labels, fam))
++    n, k = len(sel), len(fam)
++    info = {'n': int(n), 'expected': None, 'switch': 0, 'status': 'no change'}
++    if n < 3 * k:
++        info['status'] = 'too few rows'
++        return labels, info
++    L = np.asarray(logits)[sel][:, idx].astype(np.float64)
++    P = softmax(L, axis=1)
++    target = n / float(k)
++    sd = float(np.sqrt(n * (1.0 / k) * (1.0 - 1.0 / k)))
++    expected = P.sum(0)
++    resid = np.sign(expected - target) * np.maximum(0.0, np.abs(expected - target) - band * sd)
++    shift = -np.log1p(resid / target)
++    new_local = (L + shift).argmax(1)
++    old_local = np.array([fam.index(x) for x in labels[sel]])
++    top2 = np.partition(L, -2, axis=1)[:, -2]
++    margin = L.max(1) - top2
++    allow = (new_local != old_local) & (margin < margin_max)
++    info.update(expected=[round(float(v), 2) for v in expected],
++                odds=[round(float(v), 4) for v in np.exp(shift)],
++                uncertain=int(np.sum(margin < margin_max)),
++                wants=int(np.sum(new_local != old_local)))
++    if int(allow.sum()) > max_share * n:
++        info['status'] = 'cap exceeded'
++        return labels, info
++    out = labels.copy()
++    out[sel[allow]] = np.asarray(fam)[new_local[allow]]
++    info['switch'] = int(allow.sum())
++    info['status'] = 'applied' if int(allow.sum()) else 'no change'
++    return out, info
++
++
++try:
++    if os.path.exists(OUT):
++        _ids_p, _labs_p, _logits_p = _gpt_prior
++        _labs_p = list(_labs_p)
++        _sub_fc = pd.read_parquet(OUT)
++        _q_fc = pd.read_csv(V1_TEST_CSV, dtype={'id': str})
++        assert _sub_fc.columns.tolist() == ['id', 'model']
++        assert _sub_fc.id.astype(str).tolist() == _q_fc.id.tolist() == [str(v) for v in _ids_p]
++        assert _sub_fc.model.isin(_labs_p).all()
++        _labs_out = _sub_fc.model.to_numpy().copy()
++        _fc_rep = {}
++        for _fam_name, _fam in FAMILIES.items():
++            _labs_out, _fc_rep[_fam_name] = _family_crowding(_labs_out, _logits_p, _labs_p, _fam)
++        _fc_changed = int(np.sum(_labs_out != _sub_fc.model.to_numpy()))
++        if _fc_changed:
++            _fc_out = _sub_fc.copy()
++            _fc_out['model'] = _labs_out
++            _fc_tmp = str(OUT) + '.fc.tmp'
++            _fc_out.to_parquet(_fc_tmp, index=False)
++            _fc_chk = pd.read_parquet(_fc_tmp)
++            assert _fc_chk.equals(_fc_out) and len(_fc_chk) == len(_q_fc)
++            os.replace(_fc_tmp, OUT)
++        print('ours family crowding:', json.dumps({'changed': _fc_changed, 'report': _fc_rep}, default=str), flush=True)
++except Exception as _e_fc:
++    print('ours family crowding skipped:', repr(_e_fc), flush=True)
+ 
+@@ -1043,2 +926,2 @@
+ assert frame.model.isin(pd.read_csv(Path(DATA)/'train.csv').model.unique()).all()
+-Path('/kaggle/working/variant-proof.json').write_text(json.dumps(dict(variant='calibration',visible_preview=bool(FAST_COMMIT),rows=len(frame),sha256=hashlib.sha256(artifact.read_bytes()).hexdigest())))
++Path('/kaggle/working/variant-proof.json').write_text(json.dumps(dict(variant='crowding',visible_preview=bool(FAST_COMMIT),rows=len(frame),sha256=hashlib.sha256(artifact.read_bytes()).hexdigest())))

@@ -1,0 +1,351 @@
+##### clm_member.py
+--- V46
++++ sanpier_0-734-glm-ramp-class-tagged-gpt-sibling-lm
+@@ -3,3 +3,3 @@
+ features and a multinomial logistic head gives p(gpt-5.5, gpt-5.6-luna, gpt-5.6-sol, gpt-5.6-terra).
+-The full answer is read with the four trained tags. The original 288-token head and a full-passage head share these token likelihoods. The released LoRA is merged
++Same tokenisation, prefix and 288-token cap as C17_2 score.py; the LoRA (our own safetensors file, sha256 checked) is merged
+ into the fp16 base weights. Before the real rows it reads the reference rows (official train texts) and stops with exit code
+@@ -128,3 +128,3 @@
+     assert H['format'] == 'ntl-classlm-head-1' and H['classes'] == G and H['prefix'] == 'Model: {c}\n' and H['max_text_tokens'] == MAXT
+-    ad = os.path.join(a.assets, 'ntl_classlm_adapter.safetensors')
++    ad = os.path.join(a.assets, 'ntl_classlm_adapter.safetensors'); assert sha256(ad) == H['adapter_sha256'], 'adapter sha256 differs'
+     tok = AutoTokenizer.from_pretrained(a.base, local_files_only=True); pad = tok.pad_token_id or 0
+@@ -133,6 +133,6 @@
+     enc = lambda ids, c: (head[G[c]] + ids, len(head[G[c]]))
+-    text_ids = lambda texts: [tok(str(t), add_special_tokens=False).input_ids for t in texts]
++    text_ids = lambda texts: [tok(str(t), add_special_tokens=False).input_ids[:MAXT] for t in texts]
+     R = json.load(open(os.path.join(a.assets, 'ntl_classlm_reference.json')))
+     tr = pd.read_csv(a.train_csv, dtype={'id': str}).set_index('id')
+-    ref_ids = [ids[:MAXT] for ids in text_ids(tr.loc[R['ids'], 'text'].tolist())]
++    ref_ids = text_ids(tr.loc[R['ids'], 'text'].tolist())
+     if ref_ids != R['tok_ids']:
+@@ -172,9 +172,3 @@
+         X[ok] = np.array([feats(v) for v in lps if v is not None]); M[ok] = np.array([v.mean(1) for v in lps if v is not None]); P[ok] = head_proba(X[ok], H)
+-    # Reuse the token likelihoods from the full causal-model pass.
+-    P_prefix = P.copy()
+-    long_rows = np.flatnonzero(ok & (nt > MAXT))
+-    if len(long_rows):
+-        X_prefix = np.array([feats(lps[i][:, :MAXT]) for i in long_rows])
+-        P_prefix[long_rows] = head_proba(X_prefix, H)
+-    arr = dict(ids=d.id.to_numpy().astype('U'), ok=ok, ntok=nt, mean_lp=M, feats=X, p=P_prefix, p_full=P)
++    arr = dict(ids=d.id.to_numpy().astype('U'), ok=ok, ntok=nt, mean_lp=M, feats=X, p=P)
+     if a.save_lp:
+##### other code cells
+--- V46
++++ sanpier_0-734-glm-ramp-class-tagged-gpt-sibling-lm
+@@ -12,11 +12,2 @@
+     pd.DataFrame({'id': ids, 'model': 'gpt-5.5'}).to_parquet(OUT, index=False)
+-
+-
+-from pathlib import Path
+-_style_relative = Path("gpt56-writing-style/style-language-model.npz")
+-_hub_roots = (Path("/kaggle/input/ntl-olmo2-native24-final-inference-assets"),
+-              Path("/kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets"))
+-STYLE_FILE = next((p / _style_relative for p in _hub_roots if (p / _style_relative).is_file()), None)
+-if STYLE_FILE is None or STYLE_FILE.stat().st_size != 4088221:
+-    raise FileNotFoundError(f"Missing GPT style weights at {_style_relative} in {list(_hub_roots)}")
+ 
+@@ -432,5 +423,5 @@
+            '--native_dir', NATIVE, '--native_base', NATIVE_BASE, '--native_share', '0.40', '--native_cent', '1',
+-           
++           '--native_deadline', str(NB_T0 + RUN_LIMIT_S),
+            '--group_embed_base', NATIVE_BASE, '--group_embed_assets', NATIVE, '--group_sim', '0.70',
+-           '--gsq_dir', GSQ_ASSETS, '--gsq_share', '0.0325',
++           '--gsq_dir', GSQ_ASSETS, '--gsq_share', '0.0325', '--gsq_deadline', str(NB_T0 + RUN_LIMIT_S - 9000), '--gsq_timeout', '5400',
+            '--comp_path', '/kaggle/working/comp_logit.npy', '--comp_w', '0.0', '--out', OUT, '--save_final_logits', FINAL_LOGITS]
+@@ -536,3 +527,3 @@
+         _cmd = [sys.executable, str(V1_DIR / 'v1_stage.py'), '--test-csv', V1_TEST_CSV,
+-                '--final-logits', FINAL_LOGITS, '--post-logits', '/kaggle/temp/prefix-votes.npz', '--pb115-dir', PB115_DIR, '--train-csv', os.path.join(DATA, 'train.csv'), '--hybrid-alpha', '0.50', '--max-cover', '0.40',   # ours (this notebook): alpha 0.50 (was 0.35); the ramp adds 0.10 at the tail
++                '--final-logits', FINAL_LOGITS, '--post-logits', '/kaggle/temp/prefix-votes.npz', '--pb115-dir', PB115_DIR, '--train-csv', os.path.join(DATA, 'train.csv'), '--hybrid-alpha', '0.55', '--max-cover', '0.40',   # ours (C17_15): alpha 0.55 (was 0.50, before 0.35); the ramp adds 0.10 at the tail
+                  '--out', OUT,
+@@ -715,3 +706,10 @@
+ 
+-# Read each eligible answer under four author tags, then combine the resulting evidence.
++# ---- ours (C17_7): class-tagged LM member for the four GPT classes (C17_2: Qwen3-4B-Base + LoRA, read under 4 tags) ----
++# Rows the pipeline now answers with gpt-5.5 / gpt-5.6-luna / gpt-5.6-sol / gpt-5.6-terra are re-picked inside those four:
++#     answer = argmax over the four of ( post-GLM-stage log-prob + 0.5 x log p_head )      (C17_2 head_b.py, mark 3, w 0.5)
++# p_head = a 54-feature logistic head over the LM's per-token log-probs under "Model: <class>\n". The family never changes.
++# Fail-safe: under 20 min left before the 9 h limit, any error, a drifting reference reading or more than 25 % changed answers
++# leave the submission file untouched (the new one is written aside, checked, then swapped in with one rename).
++# The commit (short path) runs a GPU smoke test on 8 official texts (reference check, the card's reading speed), then rehearses
++# the scoring path end to end on 24 official train rows (both cards, warm read, text and output files, logits npz, parquet swap).
+ import glob, hashlib, json, os, subprocess, sys, time
+@@ -719,3 +717,4 @@
+ import numpy as np, pandas as pd
+-CLM_ENABLED, CLM_W, CLM_MAX_CHANGED, CLM_BS = True, 0.5, 0.25, 8
++CLM_ENABLED, CLM_W, CLM_MIN_LEFT_S, CLM_MAX_CHANGED, CLM_COMMIT_SMOKE, CLM_BS = True, 0.6, 20 * 60, 0.25, True, 8   # ours (C17_15): w 0.6 (was 0.5)
++CLM_COMMIT_REHEARSAL = True
+ CLM_GPT4 = ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra']
+@@ -727,7 +726,8 @@
+ def _clm_find():
+-    assets = (Path('/kaggle/input/ntl-classlm-gpt4'), Path('/kaggle/input/datasets/sanpier/ntl-classlm-gpt4'))
+-    models = (Path('/kaggle/input/models/qwen-lm/qwen-3/transformers/4b-base/1'), Path('/kaggle/input/qwen-3/transformers/4b-base/1'))
+-    ad = next(p for p in assets if all((p / f).is_file() for f in ('ntl_classlm_head.json','ntl_classlm_reference.json','ntl_classlm_adapter.safetensors')))
+-    md = next(p for p in models if all((p / f).is_file() for f in ('config.json','tokenizer.json','model.safetensors.index.json')))
+-    return str(ad), str(md)
++    heads = sorted(glob.glob(CLM_INPUT + '/**/ntl_classlm_head.json', recursive=True))
++    cfgs = sorted(c for c in glob.glob(CLM_INPUT + '/**/config.json', recursive=True) if '/qwen-3/' in c.lower() and '/4b-base/' in c.lower())
++    assert heads and cfgs, ('class-LM assets or the Qwen3-4B-Base model not attached', heads, cfgs)
++    raw = open(heads[0], 'rb').read()
++    assert hashlib.sha256(raw).hexdigest() == CLM_HEAD_SHA256 and json.loads(raw)['arm'] == CLM_ARM, 'class-LM head is not the pinned one'
++    return os.path.dirname(heads[0]), os.path.dirname(cfgs[0])
+ 
+@@ -744,3 +744,3 @@
+     try:
+-        out = subprocess.run(['nvidia-smi', '-L'], capture_output=True, text=True).stdout
++        out = subprocess.run(['nvidia-smi', '-L'], capture_output=True, text=True, timeout=60).stdout
+         return max(1, min(2, sum(l.startswith('GPU ') for l in out.splitlines())))
+@@ -750,151 +750,22 @@
+ 
+-def _clm_stage(model_root):
+-    import shutil
+-    src_dir = Path(model_root)
+-    dst_dir = Path('/kaggle/temp/gpt-author-qwen3-4b-base')
+-    dst_dir.mkdir(parents=True, exist_ok=True)
+-    with (src_dir / 'model.safetensors.index.json').open() as stream:
+-        shards = set(json.load(stream)['weight_map'].values())
+-    required = {'config.json', 'tokenizer.json', 'tokenizer_config.json', 'model.safetensors.index.json'} | shards
+-    metadata = {p.name for p in src_dir.iterdir() if p.is_file() and p.suffix in ('.json', '.txt', '.model', '.jinja')}
+-    for name in sorted(required | metadata):
+-        origin, target = src_dir / name, dst_dir / name
+-        if not origin.is_file():
+-            raise FileNotFoundError(origin)
+-        if not target.is_file() or target.stat().st_size != origin.stat().st_size:
+-            tmp = target.with_name(name + '.copying')
+-            shutil.copyfile(origin, tmp)
+-            if tmp.stat().st_size != origin.stat().st_size:
+-                raise OSError(f'Incomplete model transfer for {name}')
+-            tmp.replace(target)
+-    return str(dst_dir)
+-
+-
+-PROMPT_LINK_MODEL = {'mean': [0.15987884156840135, 0.3940108126270631, 0.07202505917641112, 0.03714789830805074, 0.7336736586177948, 0.25272361739003685, 0.42679268337206794, 0.42606133386481715, 0.15987884156840135], 'scale': [0.0826754089944254, 0.11501801589930356, 0.06446848211651793, 0.04367601625429069, 0.14307327222925387, 0.22514512950621948, 0.3164218358200859, 0.20268576952055675, 0.0826754089944254], 'beta': [0.05163607777965868, -0.33248278607892157, -0.32934395187412224, 0.130633857175492, 0.6896128140503718, -0.18302844662713602, -0.23495630307620513, 0.10630645905734509, 0.05163607777966524], 'intercept': 1.529451308175021}
+-
+-
+-def same_prompt_decisions(frame, indices, scores, reader, classes, previous, tagged, cap):
+-    """Keep the original reader decision if corroboration is absent or exceeds its change cap."""
+-    from scipy.special import expit, softmax
+-
+-    def retrieve_luna_links(texts, ids, eligible):
+-        """Keep global TF-IDF and ranks; evaluate reciprocal links only between eligible rows."""
+-        from scipy.sparse import csr_matrix
+-        from sklearn.feature_extraction.text import TfidfVectorizer
+-
+-        order = np.argsort(np.asarray(ids), kind="stable")
+-        docs = np.asarray(texts)[order]
+-        queries = np.flatnonzero(np.isin(order, eligible))
+-        empty = (np.empty((0, 2), dtype=int), np.empty((0, 9)))
+-        if len(queries) < 2 or len(docs) < 3 or not any(str(s).strip() for s in docs):
+-            return empty
+-        def vectorize(**options):
+-            try:
+-                return TfidfVectorizer(sublinear_tf=True, dtype=np.float32, **options).fit_transform(docs)
+-            except ValueError as exc:
+-                if not any(reason in str(exc) for reason in ("empty vocabulary", "After pruning", "max_df corresponds")):
+-                    raise
+-                return csr_matrix((len(docs), 1), dtype=np.float32)
+-
+-        words = vectorize(ngram_range=(1, 2), stop_words="english", max_df=.70, strip_accents="unicode")
+-        chars = vectorize(analyzer="char_wb", ngram_range=(4, 5), min_df=2, max_features=160000)
+-        bigrams = vectorize(ngram_range=(2, 2), stop_words="english", max_df=.4, strip_accents="unicode")
+-        k = min(10, len(docs) - 1)
+-        ranks, scores = {}, {}
+-        for lo in range(0, len(queries), 96):
+-            rows = queries[lo:lo + 96]
+-            word = (words[rows] @ words.T).toarray()
+-            char = (chars[rows] @ chars.T).toarray()
+-            bigram = (bigrams[rows] @ bigrams.T).toarray()
+-            combined = .55 * word + .30 * char + .15 * bigram
+-            rr = np.arange(len(rows))
+-            combined[rr, rows] = -1
+-            neighbours = np.argsort(-combined, axis=1, kind="stable")[:, :k]
+-            rr = rr[:, None]
+-            values = np.stack([word[rr, neighbours], char[rr, neighbours], bigram[rr, neighbours], combined[rr, neighbours]], axis=2)
+-            ranks.update(zip(rows, neighbours))
+-            scores.update(zip(rows, values))
+-        inverse = {i: {j: r for r, j in enumerate(row)} for i, row in ranks.items()}
+-        pairs, features = [], []
+-        for i, neighbours in ranks.items():
+-            for r, j in enumerate(neighbours):
+-                if j <= i or j not in inverse or i not in inverse[j]:
+-                    continue
+-                reverse_rank = inverse[j][i]
+-                word, char, bigram, combined = scores[i][r]
+-                if combined < .06 or word < .015:
+-                    continue
+-                overlap = len(set(neighbours[:5]).intersection(ranks[j][:5]))
+-                floor = max(scores[i][-1, 3], scores[j][-1, 3])
+-                strongest = max(scores[i][0, 3], scores[j][0, 3])
+-                pairs.append((order[i], order[j]))
+-                features.append([word, char, bigram, combined - floor, combined / (strongest + 1e-8),
+-                                 1 / (1 + max(r, reverse_rank)), 1 / (1 + min(r, reverse_rank)), overlap / 5, min(word, char)])
+-        return np.asarray(pairs, dtype=int).reshape(-1, 2), np.asarray(features, dtype=float).reshape(-1, 9)
+-
+-    def link_probabilities(features,cal):
+-        normalized=(features-np.asarray(cal["mean"]))/np.asarray(cal["scale"])
+-        return expit(normalized@np.asarray(cal["beta"])+cal["intercept"])
+-
+-    def resolve_duplicates(scores, reader, ids, edges, confidence):
+-        """Return local class indices. No labels or prompt IDs enter this function."""
+-        scores, reader, ids = np.asarray(scores), np.asarray(reader), np.asarray(ids)
+-        order = np.argsort(-scores, axis=1, kind="stable")
+-        winner, second = order[:, 0], order[:, 1]
+-        original = winner.copy()
+-        tagged = reader.argmax(1)
+-        probs = softmax(scores, axis=1)
+-        candidates = []
+-        for (i, j), q in zip(edges, confidence):
+-            if q < .9 or original[i] != 1 or original[j] != 1:
+-                continue
+-            if tagged[i] == 1:
+-                anchor, switch = i, j
+-            elif tagged[j] == 1:
+-                anchor, switch = j, i
+-            else:
+-                continue
+-            alt = second[switch]
+-            if alt not in (2, 3) or tagged[switch] != alt:
+-                continue
+-            # Marginalize the anchor label under a soft one-author-per-prompt assumption.
+-            bonus = np.log1p(-q * probs[anchor, alt]) - np.log1p(-q * probs[anchor, 1])
+-            if scores[switch, alt] - scores[switch, 1] + bonus > 0:
+-                candidates.append((-q, str(ids[switch]), str(ids[anchor]), switch, anchor, alt))
+-        used = set()
+-        chosen = []
+-        for _, _, _, switch, anchor, alt in sorted(candidates):
+-            if anchor in used or switch in used:
+-                continue
+-            used.update((anchor, switch))
+-            winner[switch] = alt
+-            chosen.append((switch, anchor))
+-        return winner, chosen
+-
+-    scores = np.asarray(scores)
+-    if list(classes) != ["gpt-5.5", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra"]:
+-        raise ValueError("Unexpected GPT class order")
+-    if not np.array_equal(np.asarray(classes)[scores.argmax(1)], tagged):
+-        raise ValueError("Expected the original tagged decisions")
+-    luna = tagged == classes[1]
+-    supporter = reader.argmax(1)
+-    if not np.any(luna & (supporter == 1)) or not np.any(luna & np.isin(supporter, [2, 3])):
+-        return tagged, {"status": "no opposing evidence", "switched": 0}
+-    # All texts define the TF-IDF vocabulary and nearest-neighbour ranks.
+-    # Only two rows already classified as Luna can form an eligible pair.
+-    edges, features = retrieve_luna_links(frame.text, frame.id, indices[luna])
+-    if not len(edges):
+-        return tagged, {"status": "no eligible pair", "switched": 0}
+-    inverse = np.full(len(frame), -1, dtype=int)
+-    inverse[indices] = np.arange(len(indices))
+-    local_edges = inverse[edges]
+-    if not (local_edges >= 0).all():
+-        raise ValueError("Retrieved a pair outside the tagged rows")
+-    confidence = link_probabilities(features, PROMPT_LINK_MODEL)
+-    winners, pairs = resolve_duplicates(scores, reader, np.asarray(frame.id)[indices], local_edges, confidence)
+-    labels = np.asarray(classes)[winners]
+-    if int(np.sum(labels != previous)) > cap * len(indices):
+-        return tagged, {"status": "kept tagged change cap", "switched": 0}
+-    return labels, {"status": "applied", "switched": len(pairs)}
+-
++def _clm_warm(base, stop_at):
++    # one sequential read of the base weights, so the two readers load them from the page cache; stops at stop_at (slow mount)
++    t, n = time.time(), 0
++    for f in sorted(glob.glob(os.path.join(base, '*.safetensors'))):
++        with open(f, 'rb') as fh:
++            while time.time() < stop_at:
++                b = fh.read(64 << 20)
++                if not b:
++                    break
++                n += len(b)
++    return n, time.time() - t
++
++
++if CLM_ENABLED and FAST_COMMIT and CLM_COMMIT_SMOKE:
++    CLM_DIR.mkdir(parents=True, exist_ok=True)
++    _ca, _cb = _clm_find()
++    _r = subprocess.run(_clm_cmd(_ca, _cb, '--smoke', '--out', str(CLM_DIR / 'smoke.npz')), env=_clm_env(0), capture_output=True, text=True, timeout=1800)
++    (CLM_DIR / 'smoke.log').write_text(_r.stdout + _r.stderr)
++    print('\n'.join(l for l in _r.stdout.splitlines() if l.startswith('[clm')), flush=True)
++    assert _r.returncode == 0, 'class-LM smoke test failed, see /kaggle/working/clm/smoke.log'
+ 
+@@ -905,2 +776,7 @@
+         d.mkdir(parents=True, exist_ok=True)
++        _hard_end = nb_t0 + 9 * 3600 - 300
++        _clm_rep['left_s_at_start'] = _hard_end - time.time()
++        if _clm_rep['left_s_at_start'] < CLM_MIN_LEFT_S:
++            raise TimeoutError(f"only {_clm_rep['left_s_at_start'] / 60:.0f} min left before the 9 h limit (needs {CLM_MIN_LEFT_S / 60:.0f})")
++        _deadline = _hard_end - 600
+         _sub = pd.read_parquet(out)
+@@ -915,4 +791,8 @@
+         _clm_rep['assets'], _clm_rep['base'] = _ca, _cb
+-        _cb = _clm_stage(_cb)
++        _clm_rep['warm_bytes'], _clm_rep['warm_s'] = _clm_warm(_cb, _deadline - 180)
+         _ng = _clm_gpus()
++        # after the warm read: load ~3 min + ~0.6 s per text per card (T4 estimate x1.3) must end before the readers' deadline
++        _clm_rep['est_s'] = 180 + 0.6 * len(_route) / _ng
++        if time.time() + _clm_rep['est_s'] > _deadline:
++            raise TimeoutError(f"the member would end {time.time() + _clm_rep['est_s'] - _deadline:.0f} s past its deadline")
+         _ord = _route[np.argsort(-_q.text.str.len().to_numpy()[_route], kind='stable')]
+@@ -924,9 +804,12 @@
+             _lg = open(d / f'log_{_k}.txt', 'w')
+-            _procs.append((subprocess.Popen(_clm_cmd(_ca, _cb, '--texts', str(_csv), '--out', str(d / f'out_{_k}.npz')),
++            _procs.append((subprocess.Popen(_clm_cmd(_ca, _cb, '--texts', str(_csv), '--out', str(d / f'out_{_k}.npz'), '--deadline', repr(_deadline)),
+                                             stdout=_lg, stderr=subprocess.STDOUT, env=_clm_env(_k)), _lg))
+         for _p, _lg in _procs:
+-            _p.wait()
++            try:
++                _p.wait(timeout=max(1., _deadline + 120 - time.time()))
++            except subprocess.TimeoutExpired:
++                _p.kill(); _p.wait()
+             _lg.close()
+         _clm_rep['exit_codes'] = [_p.returncode for _p, _ in _procs]
+-        _ids, _pp, _full_rows, _speed = [], [], [], []
++        _ids, _pp, _speed = [], [], []
+         for _k in range(_ng):
+@@ -936,3 +819,2 @@
+                     _ids += _z['ids'].astype(str)[_ok].tolist(); _pp.append(_z['p'][_ok])
+-                    _full_rows.append(_z['p_full'][_ok])
+             try:
+@@ -952,4 +834,2 @@
+             _L = _z['logits'][:, [_lab.index(c) for c in CLM_GPT4]].astype(np.float64)
+-        _full_pp = np.concatenate(_full_rows, axis=0)
+-        assert _full_pp.shape == _pp.shape and np.isfinite(_full_pp).all()
+         _row = {s: i for i, s in enumerate(_q.id)}
+@@ -964,17 +844,2 @@
+         assert _clm_rep['changed_share'] <= max_changed, f"class-LM member changes {_clm_rep['changed_share']:.1%} of the rows it read"
+-        from gpt_writing_style import style_decisions, combine
+-        _score4 = _L[_ix] + CLM_W * np.log(_pp + 1e-9)
+-        _full_score4 = _L[_ix] + CLM_W * np.log(_full_pp + 1e-9)
+-        _styled = style_decisions(_q.text.to_numpy()[_ix], _full_score4, _new, CLM_GPT4, CLM_W, STYLE_FILE)
+-
+-        _paired, _pair_info = same_prompt_decisions(_q, _ix, _score4, _pp, CLM_GPT4, _old, _new, 1.0)
+-        _enhanced = combine(_new, _styled, _paired)
+-        _clm_rep['same_prompt'] = _pair_info
+-
+-        _clm_rep['style_switches'] = int(np.sum(_styled != _new))
+-        if np.sum(_enhanced != _old) <= max_changed * len(_ix):
+-            _new = _enhanced
+-        _clm_rep['changed'] = int(np.sum(_new != _old))
+-        _clm_rep['changed_share'] = float((_new != _old).mean())
+-        _clm_rep['after'] = {k: int(v) for k, v in pd.Series(_new).value_counts().items()}
+         _m = _sub.model.to_numpy().copy(); _m[_ix] = _new
+@@ -1014,2 +879,19 @@
+ 
++if CLM_ENABLED and FAST_COMMIT and CLM_COMMIT_REHEARSAL:
++    # the scoring path end to end on 16 official GPT rows + 8 others, fake all-zero stack logits (the head alone decides), no
++    # changed-share cap, a 25-minute budget; it must end 'applied' with every GPT row read on every card, else the commit fails
++    _rd = CLM_DIR / 'reh'
++    _rd.mkdir(parents=True, exist_ok=True)
++    _tr = pd.read_csv(os.path.join(DATA, 'train.csv'), dtype={'id': str})
++    _tr['text'] = _tr.text.fillna('').astype(str)
++    _rq = pd.concat([_tr[_tr.model.isin(CLM_GPT4)].sample(16, random_state=0), _tr[~_tr.model.isin(CLM_GPT4)].sample(8, random_state=0)])
++    _rq = _rq.sample(frac=1.0, random_state=1).reset_index(drop=True)
++    _rq[['id', 'text']].to_csv(_rd / 'test.csv', index=False)
++    _rq[['id', 'model']].to_parquet(_rd / 'submission.parquet', index=False)
++    _rl = sorted(_tr.model.unique())
++    np.savez(_rd / 'logits.npz', ids=_rq.id.to_numpy().astype('U'), labels=np.array(_rl), logits=np.zeros((len(_rq), len(_rl))))
++    _rr = _clm_member(_rd / 'submission.parquet', _rd / 'test.csv', None, str(_rd / 'logits.npz'), time.time() - 9 * 3600 + 300 + 25 * 60, _rd, max_changed=1.0)
++    assert _rr['status'] == 'applied' and _rr['read'] == 16 and len(_rr['readers']) == _clm_gpus(), ('class-LM rehearsal of the scoring path failed', _rr)
++    print('[clm rehearsal] applied: read', _rr['read'], 'changed', _rr['changed'], 'readers', json.dumps(_rr['readers'], default=str), flush=True)
++
+ if CLM_ENABLED and not FAST_COMMIT and os.path.exists(OUT):
