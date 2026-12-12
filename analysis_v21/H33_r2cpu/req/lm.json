@@ -1,0 +1,18 @@
+{
+  "requester_name": "T1 v21-H33",
+  "requester_dispatch": "ctx_7a0064df907a",
+  "kind": "cpu",
+  "title": "v21-H33 R2-02 탈어휘 MKN 4-gram 문체 LM(adisak + 판 22 정리판, 16클래스 × 12,000글) → L1 H17 꼴 단독 · L2 H19 합친(R74) 대리, 2스레드 nice 10, 약 15분 / T1 v21-H33 (ctx_7a0064df907a)",
+  "job_id": "v21_h33_lm2",
+  "cmd": "set -e; OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 10 .venv/bin/python -I analysis_v21/H33_r2cpu/measure_h33lm.py",
+  "log": "analysis_v21/H33_r2cpu/logs/lm2.log",
+  "est_mem_gb": 4,
+  "est_cores": 2,
+  "outputs": [
+    "out/v21/H33/h33lm.json",
+    "out/v21/H33/lm_mkn4.npz"
+  ],
+  "done_marker": "== H33 LM DONE",
+  "fail_marker": "== H33 LM FAIL",
+  "timeout_h": 0.75
+}
