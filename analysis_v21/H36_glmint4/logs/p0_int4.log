@@ -1,0 +1,48 @@
+===== expq q20261213-053739-c445 시작 2026-12-13 05:37:53 =====
+shapes ok (2699, 115) 11s
+ledger {'c_int4': 0.3272, 'rows_train': 883, 'texts_test_est': 1326, 'tokens_test_est': 183796, 't_int4_s': 1450.0, 't_fit_s': 145.0, 't_flash512_s': 4035, 't_total_s': 5630, 't_total_h': 1.564, 'window_A_h': 2.1, 'saved_h': 0.536, 's_per_text_int4': 1.094, 'cover_A_model': 0.2545}
+===== expq q20261213-060358-55e3 시작 2026-12-13 06:04:11 =====
+shapes ok (2699, 115) 6s
+ledger {'c_int4': 0.3272, 'rows_train': 883, 'texts_test_est': 1326, 'tokens_test_est': 183796, 't_int4_s': 1450.0, 't_fit_s': 145.0, 't_flash512_s': 4035, 't_total_s': 5630, 't_total_h': 1.564, 'window_A_h': 2.1, 'saved_h': 0.536, 's_per_text_int4': 1.094, 'cover_A_model': 0.2545}
+fold 0 done 232s
+fold 1 done 431s
+fold 2 done 652s
+fold 3 done 835s
+fold 4 done 1008s
+head iq3_A {'loss3': 0.2099, 'glm_bin_ba': 0.9567, 'glm_family_auc': 0.90422, 'sibling_auc': 0.99098, 'head_ba18': 0.233}
+head iq3_full {'loss3': 0.19461, 'glm_bin_ba': 0.9567, 'glm_family_auc': 0.9148, 'sibling_auc': 0.99156, 'head_ba18': 0.2434}
+head int4 {'loss3': 0.18051, 'glm_bin_ba': 0.9367, 'glm_family_auc': 0.93892, 'sibling_auc': 0.99311, 'head_ba18': 0.2556}
+head shuf {'loss3': 0.43367, 'glm_bin_ba': 0.5333, 'glm_family_auc': 0.49645, 'sibling_auc': 0.55644, 'head_ba18': 0.066}
+arm iq3_A@0.243 {'cover': 0.243, 'ba': 0.6861, 'changed_vs_base': 287, 'glm_recall': [0.76, 0.7933], 'tp18': 1.2618, 'w18': 1.1888}
+arm int4@c {'cover': 0.3272, 'ba': 0.6931, 'changed_vs_base': 306, 'glm_recall': [0.7867, 0.8267], 'tp18': 1.2618, 'w18': 1.1888}
+arm iq3_full@0.243 {'cover': 0.243, 'ba': 0.6865, 'changed_vs_base': 287, 'glm_recall': [0.7667, 0.8], 'tp18': 1.2618, 'w18': 1.1888}
+arm iq3_A@0.40 {'cover': 0.4, 'ba': 0.6876, 'changed_vs_base': 319, 'glm_recall': [0.7733, 0.8], 'tp18': 1.2618, 'w18': 1.1888}
+arm int4@0.40 {'cover': 0.4, 'ba': 0.6935, 'changed_vs_base': 318, 'glm_recall': [0.7867, 0.8267], 'tp18': 1.2618, 'w18': 1.1888}
+arm int4@0.243 {'cover': 0.243, 'ba': 0.6928, 'changed_vs_base': 291, 'glm_recall': [0.78, 0.82], 'tp18': 1.2618, 'w18': 1.1888}
+arm shuf@c {'cover': 0.3272, 'ba': 0.6409, 'changed_vs_base': 149, 'glm_recall': [0.3067, 0.4133], 'tp18': 1.2618, 'w18': 1.1888}
+판정 입력: v21-H36 P0 대리 무효(미결) | INT4@0.3272 − IQ3-A@0.243 18-way Δ +0.0071 (2SD 0.007, 95% [0.0007, 0.0127], 고침 54 망침 35, f 0.033) | GLM 이진 BA Δ -0.0200 | loss3 IQ3-full 0.19461 INT4 0.18051 | 섞음 Δ +0.0007 | V1 1.564h (A 2.10h) | design 71d9db5
+H36 P0 끝 1012s
+H36 P0 RUN 끝
+	Command being timed: "bash -c bash analysis_v21/H36_glmint4/run_p0.sh"
+	User time (seconds): 843.89
+	System time (seconds): 8.00
+	Percent of CPU this job got: 83%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:55.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 308024
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 531706
+	Voluntary context switches: 192
+	Involuntary context switches: 269221
+	Swaps: 0
+	File system inputs: 33008
+	File system outputs: 8288
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

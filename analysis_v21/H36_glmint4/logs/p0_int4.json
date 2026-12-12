@@ -1,0 +1,249 @@
+{
+ "design": "71d9db5",
+ "ledger": {
+  "c_int4": 0.3272,
+  "rows_train": 883,
+  "texts_test_est": 1326,
+  "tokens_test_est": 183796,
+  "t_int4_s": 1450.0,
+  "t_fit_s": 145.0,
+  "t_flash512_s": 4035,
+  "t_total_s": 5630,
+  "t_total_h": 1.564,
+  "window_A_h": 2.1,
+  "saved_h": 0.536,
+  "s_per_text_int4": 1.094,
+  "cover_A_model": 0.2545
+ },
+ "base_ba": 0.6402,
+ "head_iq3_A": {
+  "loss3": 0.2099,
+  "glm_bin_ba": 0.9567,
+  "glm_family_auc": 0.90422,
+  "sibling_auc": 0.99098,
+  "head_ba18": 0.233
+ },
+ "head_iq3_full": {
+  "loss3": 0.19461,
+  "glm_bin_ba": 0.9567,
+  "glm_family_auc": 0.9148,
+  "sibling_auc": 0.99156,
+  "head_ba18": 0.2434
+ },
+ "head_int4": {
+  "loss3": 0.18051,
+  "glm_bin_ba": 0.9367,
+  "glm_family_auc": 0.93892,
+  "sibling_auc": 0.99311,
+  "head_ba18": 0.2556
+ },
+ "head_shuf": {
+  "loss3": 0.43367,
+  "glm_bin_ba": 0.5333,
+  "glm_family_auc": 0.49645,
+  "sibling_auc": 0.55644,
+  "head_ba18": 0.066
+ },
+ "arm_iq3_A@0.243": {
+  "cover": 0.243,
+  "ba": 0.6861,
+  "changed_vs_base": 287,
+  "glm_recall": [
+   0.76,
+   0.7933
+  ],
+  "tp18": 1.2618,
+  "w18": 1.1888
+ },
+ "arm_int4@c": {
+  "cover": 0.3272,
+  "ba": 0.6931,
+  "changed_vs_base": 306,
+  "glm_recall": [
+   0.7867,
+   0.8267
+  ],
+  "tp18": 1.2618,
+  "w18": 1.1888
+ },
+ "arm_iq3_full@0.243": {
+  "cover": 0.243,
+  "ba": 0.6865,
+  "changed_vs_base": 287,
+  "glm_recall": [
+   0.7667,
+   0.8
+  ],
+  "tp18": 1.2618,
+  "w18": 1.1888
+ },
+ "arm_iq3_A@0.40": {
+  "cover": 0.4,
+  "ba": 0.6876,
+  "changed_vs_base": 319,
+  "glm_recall": [
+   0.7733,
+   0.8
+  ],
+  "tp18": 1.2618,
+  "w18": 1.1888
+ },
+ "arm_int4@0.40": {
+  "cover": 0.4,
+  "ba": 0.6935,
+  "changed_vs_base": 318,
+  "glm_recall": [
+   0.7867,
+   0.8267
+  ],
+  "tp18": 1.2618,
+  "w18": 1.1888
+ },
+ "arm_int4@0.243": {
+  "cover": 0.243,
+  "ba": 0.6928,
+  "changed_vs_base": 291,
+  "glm_recall": [
+   0.78,
+   0.82
+  ],
+  "tp18": 1.2618,
+  "w18": 1.1888
+ },
+ "arm_shuf@c": {
+  "cover": 0.3272,
+  "ba": 0.6409,
+  "changed_vs_base": 149,
+  "glm_recall": [
+   0.3067,
+   0.4133
+  ],
+  "tp18": 1.2618,
+  "w18": 1.1888
+ },
+ "MAIN_int4c_vs_iq3A": {
+  "n": 2699,
+  "ba_old": 0.6861,
+  "ba_new": 0.6931,
+  "delta": 0.0071,
+  "ci95": [
+   0.0007,
+   0.0127
+  ],
+  "fix": 54,
+  "brk": 35,
+  "f": 0.033,
+  "sd": 0.0035,
+  "two_sd": 0.007
+ },
+ "int4@0.243_vs_iq3_A@0.243": {
+  "n": 2699,
+  "ba_old": 0.6861,
+  "ba_new": 0.6928,
+  "delta": 0.0067,
+  "ci95": [
+   0.0008,
+   0.0126
+  ],
+  "fix": 48,
+  "brk": 30,
+  "f": 0.0289,
+  "sd": 0.0033,
+  "two_sd": 0.0065
+ },
+ "int4@0.40_vs_iq3_A@0.40": {
+  "n": 2699,
+  "ba_old": 0.6876,
+  "ba_new": 0.6935,
+  "delta": 0.0059,
+  "ci95": [
+   -0.0011,
+   0.013
+  ],
+  "fix": 57,
+  "brk": 41,
+  "f": 0.0363,
+  "sd": 0.0037,
+  "two_sd": 0.0073
+ },
+ "int4@c_vs_iq3_full@0.243": {
+  "n": 2699,
+  "ba_old": 0.6865,
+  "ba_new": 0.6931,
+  "delta": 0.0067,
+  "ci95": [
+   0.0004,
+   0.0127
+  ],
+  "fix": 53,
+  "brk": 35,
+  "f": 0.0326,
+  "sd": 0.0035,
+  "two_sd": 0.007
+ },
+ "iq3_A@0.243_vs_base": {
+  "n": 2699,
+  "ba_old": 0.6402,
+  "ba_new": 0.6861,
+  "delta": 0.0459,
+  "ci95": [
+   0.0381,
+   0.0537
+  ],
+  "fix": 160,
+  "brk": 36,
+  "f": 0.0726,
+  "sd": 0.0052,
+  "two_sd": 0.0104
+ },
+ "int4@c_vs_base": {
+  "n": 2699,
+  "ba_old": 0.6402,
+  "ba_new": 0.6931,
+  "delta": 0.053,
+  "ci95": [
+   0.0449,
+   0.0611
+  ],
+  "fix": 177,
+  "brk": 34,
+  "f": 0.0782,
+  "sd": 0.0054,
+  "two_sd": 0.0108
+ },
+ "shuf@c_vs_base": {
+  "n": 2699,
+  "ba_old": 0.6402,
+  "ba_new": 0.6409,
+  "delta": 0.0007,
+  "ci95": [
+   -0.0056,
+   0.007
+  ],
+  "fix": 42,
+  "brk": 40,
+  "f": 0.0304,
+  "sd": 0.0034,
+  "two_sd": 0.0067
+ },
+ "verdict_input": {
+  "calib": {
+   "iq3_full_loss3": 0.19461,
+   "int4_loss3": 0.18051,
+   "iq3_ok": false,
+   "int4_ok": true,
+   "shuf_ok": false
+  },
+  "glm_bin_ba_delta": -0.02,
+  "c_int4": 0.3272,
+  "delta": 0.0071,
+  "two_sd": 0.007,
+  "ci95": [
+   0.0007,
+   0.0127
+  ],
+  "fix": 54,
+  "brk": 35,
+  "verdict": "대리 무효(미결)"
+ }
+}
