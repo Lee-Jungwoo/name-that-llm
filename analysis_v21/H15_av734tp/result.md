@@ -21,6 +21,6 @@
 - 제출 요청서: **`analysis_v21/H15_av734tp/req/submit_av734tp.json`**(expq.validate 0, s1_decision true, 커널 v1). `.venv/bin/python tools/exp_queue/expq.py submit --file analysis_v21/H15_av734tp/req/submit_av734tp.json`
 - LB 판정(design 2장, 결과 전 고정): **≥ 0.735 → 기준 교체(v22) · 0.733 ~ 0.734 → 묶음(같은 꼴, 런 시간만 아낌) · ≤ 0.732 → 닫음.**
 
-삭제함: 없음(`out/v21/H15/kernel_out_Av734tp` 약 3 MB는 남김).
+삭제함: 없음(`out/v21/H15/kernel_out_Av734tp` 268 KB는 남김).
 
 판정 입력: Av734tp FAST_COMMIT COMPLETE(pool 245,586 assert · 입력 37 모두 · TRPRE env match q14v5 · q8v5 True). LB는 제출 뒤 위 문턱으로 판정합니다.
