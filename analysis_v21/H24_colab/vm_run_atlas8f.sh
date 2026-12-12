@@ -10,7 +10,7 @@ md5sum atl8_stage1.safetensors train.csv atlas_member2_q.py rows_*.npy >> $L
 JOBS="--job rows_gpt_$SFX.npy:11,12,13,14,15:out/atl/gpt_$SFX.npy --job rows_claude_$SFX.npy:0,1,2,3,4:out/atl/claude_$SFX.npy"
 [ "$SFX" = a ] && JOBS="--job rows_ref.npy:11,12,13,14,15:out/atl/ref_gpt.npy --job rows_ref.npy:0,1,2,3,4:out/atl/ref_claude.npy $JOBS"
 BUD=$((T0 + 47 * 60 - $(date +%s)))
-python -u atlas_member2_q.py train.csv $M atl8_stage1.safetensors $JOBS --budget $BUD --bs 8 --lchunk 16 --chunk 64 --dtype fp16 --head_stream --vchunk 8192 >> out/atl_main_f.log 2>&1 &
+python -u atlas_member2_q.py train.csv $M atl8_stage1.safetensors $JOBS --budget $BUD --bs 8 --lchunk 16 --chunk 64 --dtype fp16 --emb_cpu --head_stream --vchunk 8192 >> out/atl_main_f.log 2>&1 &
 PID=$!
 if [ "$SFX" = a ]; then
   while kill -0 $PID 2>/dev/null; do
