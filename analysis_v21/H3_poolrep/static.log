@@ -1,0 +1,23 @@
+{"notebook": "analysis_v20/H19_av734/kernel_Av734p20/ntl-v20-h19-av734p20.ipynb", "n_cells": 41, "pool_def_cell": 9, "infer_call_cell": 27, "infer_args": {"--tfidf_w": "0", "--distort_w": "0", "--svc_w": "0", "--comp_w": "0.0", "--prefit_core": "PREFIT", "--pool_passed": false, "--extra_passed": false}, "COMP_SEC": [0.0], "comp_stack_executed": false, "prefit_core_pool": {"pool_rows": 190588, "dataset_version": 13}, "blend_reaching_pool_outputs": []}
+  ref 6 62  | "**/ntl_open_pool.parquet",
+  ref 8 1  | import glob as _h3_glob, pyarrow.parquet as _h3_pq; _h3_pool = sorted(_h3_glob.glob('/kaggle/input/**/ntl_open
+  ref 25 0 %%writefile comp_stack.py | %%writefile comp_stack.py
+  ref 25 81 %%writefile comp_stack.py | test = pd.read_parquet(os.environ['NTL_POOL']).sample(int(os.environ['NTL_FAKE_TEST']), random_state=0)[['text
+  ref 25 247 %%writefile comp_stack.py | for f in sorted(glob.glob('/kaggle/input/**/ntl_open_pool.parquet', recursive=True), key=lambda _p, _m={"glm53
+  ref 25 262 %%writefile comp_stack.py | EXTRA = load_extra_passages()
+  ref 25 263 %%writefile comp_stack.py | EX_T, EX_Y, EX_G = EXTRA['text'].tolist(), EXTRA['model'].map(LAB2I).to_numpy(dtype=int), EXTRA['prompt_id'].t
+  ref 25 264 %%writefile comp_stack.py | print(f'extra passages: {len(EXTRA)} rows, {EXTRA["prompt_id"].nunique()} prompts', flush=True)
+  ref 28 6  | for path in ['/kaggle/working/open_pool.parquet', '/kaggle/working/extra_matched.parquet']:
+  ref 28 6  | for path in ['/kaggle/working/open_pool.parquet', '/kaggle/working/extra_matched.parquet']:
+{"notebook": "analysis_v19/H9_av22/kernel_Av22c/ntl-v19-h9-av22c.ipynb", "n_cells": 38, "pool_def_cell": 8, "infer_call_cell": 26, "infer_args": {"--tfidf_w": "0", "--distort_w": "0", "--svc_w": "0", "--comp_w": "0.0", "--prefit_core": "PREFIT", "--pool_passed": false, "--extra_passed": false}, "COMP_SEC": [0.0], "comp_stack_executed": false, "prefit_core_pool": {"pool_rows": 190588, "dataset_version": 13}, "blend_reaching_pool_outputs": []}
+  ref 5 62  | "**/ntl_open_pool.parquet",
+  ref 7 1  | import glob as _h3_glob, pyarrow.parquet as _h3_pq; _h3_pool = sorted(_h3_glob.glob('/kaggle/input/**/ntl_open
+  ref 24 0 %%writefile comp_stack.py | %%writefile comp_stack.py
+  ref 24 81 %%writefile comp_stack.py | test = pd.read_parquet(os.environ['NTL_POOL']).sample(int(os.environ['NTL_FAKE_TEST']), random_state=0)[['text
+  ref 24 247 %%writefile comp_stack.py | for f in sorted(glob.glob('/kaggle/input/**/ntl_open_pool.parquet', recursive=True), key=lambda _p, _m={"glm53
+  ref 24 262 %%writefile comp_stack.py | EXTRA = load_extra_passages()
+  ref 24 263 %%writefile comp_stack.py | EX_T, EX_Y, EX_G = EXTRA['text'].tolist(), EXTRA['model'].map(LAB2I).to_numpy(dtype=int), EXTRA['prompt_id'].t
+  ref 24 264 %%writefile comp_stack.py | print(f'extra passages: {len(EXTRA)} rows, {EXTRA["prompt_id"].nunique()} prompts', flush=True)
+  ref 27 6  | for path in ['/kaggle/working/open_pool.parquet', '/kaggle/working/extra_matched.parquet']:
+  ref 27 6  | for path in ['/kaggle/working/open_pool.parquet', '/kaggle/working/extra_matched.parquet']:
+STATIC DONE

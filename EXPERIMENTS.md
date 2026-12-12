@@ -7554,3 +7554,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - shookiyama 10개: w-g8(801 GB, GLM-5.3 Q8_0 추정) · w-f8(341 GB, GLM-5.3-Flash Q8_0, 머리로 확인, unsloth) · t4f(가장자리 층만). w-g8 · w-f8는 gguf-split을 4 GiB 원시 조각으로 나눈 꼴이라, 매 런마다 이어 붙이고 다시 잘라야 해서 막힙니다. 공개 노트북은 0개입니다.
 - A 장부(V1 창 2.10h, 덮개 24.6 %) 위의 바이트 비례 모델: GLM Q8 덮개 10.9 ~ 12.1 %, Flash Q8 18.5 % → R43 막힘. GLM IQ4_XS(tbn12321, A와 같은 조각 이름 꼴) 22.1 %(나쁜 쪽 18.6 %).
 - 공개 정밀도-BA 숫자는 없습니다. 공개 OOF 분석(ghazarosbarseghyan91 0730)에 따르면 GLM-5.3 대 Flash 쌍은 iq3로 이미 0.996입니다. 제안: Q8은 닫고, IQ4_XS는 낮은 순위 카드로 둡니다(P0 GPU 2.4h, 기대 LB +0.001, P(≥ +0.002) ≈ 0.15).
+
+## 실험 21-H3. Pool 단계 재현기 — 관문 FAIL(퇴화): 실행 중 Open Pool은 v21 예측에 닿지 않음, 닫음 제안 (CPU 약 10초, GPU 0, 제출 0)
+
+- design `09ba4dd`(결과 전). 자세한 것: [result.md](analysis_v21/H3_poolrep/result.md).
+- 정적 읽기(`pool_rep.py static`): Av734p20 · Av22c 모두 셀 27(26) `infer.py`에 `--pool` · `--extra`가 없고 `--tfidf_w 0 --distort_w 0 --svc_w 0`, `COMP_SEC = 0.0`(comp_stack 실행 안 함), `--comp_w 0.0`입니다. 블렌드에 닿는 pool 출력 집합은 `[]`입니다. 공개 원본 V46도 같습니다. pool에 기대는 칸은 pool v13(190,588행)으로 미리 맞춘 고정 prefit core(svc4 ×12)뿐입니다.
+- 셀 9 글자 그대로 재현: 판 20 1.20 s · RSS 0.850 GB, 판 22 1.59 s · RSS 0.951 GB. 만든 파일은 아무 칸도 읽지 않고 셀 28이 지웁니다.
+- 관문: Δ ≡ 0, f = 0 → 미리 적은 규칙대로 FAIL입니다. 후보 셋은 재지 않았습니다. v19-H9 −0.100은 pool 내용 때문이 아니라 채점 런 한 번의 사건(칸 실패 · 마감 등)으로 봅니다(추정). R71 레버 목록에서 Open Pool을 뺄 것을 제안합니다.
