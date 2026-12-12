@@ -1,11 +1,11 @@
 """v21-H37 build (design b9721e0 5장): kernel_Av734q38 = H15 Av734tp + q38r late reader on the 25 % least-confident rows of the
-S10 log-probs (new cell between cells 28 and 29, i.e. before V1), inputs trpre-ds -> ntl-v21-h37-q38r-ds (same TRPRE files) +
-ntl-27b-run6a-bundle (50 inputs). P0 numbers (eos, s/row, load s) come from out/v21/H37/kernel_out_p0/p0.json.
+S10 log-probs (new cell between cells 28 and 29, i.e. before V1), inputs trpre-ds -> ntl-v21-h37-q38r-ds (same TRPRE files + bundle_config.json); the 27B base is A's attached lightningv08
+qwen38-27b-nf4 (덧붙임 4, 49 inputs). eos from the PC gate run (out/v21/H37/pc/p0_pc.json); s/row from t41 (one T4) or K2 0.86; load 600 s.
 Checks (all PASS before push): base sha, changed cells = 3 · 6 · 7 + one inserted, scoring path of other cells untouched,
 new cell compiles and runs on a fake FINAL_LOGITS with a fake reader (25 % rows only, guard path, R54 path, failure = A unchanged),
 metadata 50 inputs, expq.validate.
 
-    .venv/bin/python -I analysis_v21/H37_q38r/make_h37.py [--p0 out/v21/H37/kernel_out_p0/p0.json] | tee analysis_v21/H37_q38r/logs/make_h37.log
+    .venv/bin/python -I analysis_v21/H37_q38r/make_h37.py --s-row <t41 s1 or 0.86> --s-row-src <t41|K2> | tee analysis_v21/H37_q38r/logs/make_h37.log
 """
 import argparse, hashlib, json, math, os, subprocess, sys, tempfile, textwrap
 from pathlib import Path
@@ -15,7 +15,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]; HERE = ROOT / 'analysis_v21/H37_q38r'
 BASE_DIR = ROOT / 'analysis_v21/H15_av734tp/kernel_Av734tp'; BASE_NB = BASE_DIR / 'ntl-v21-h11-av734tp.ipynb'
 SHA_BASE = '1a7a4139b77e1410403968881096fcc057431ac95196bfa086b3c2f514a4a9c3'
-SLUG = 'ntl-v21-h37-av734q38'; DS, BUNDLE = 'ntl-v21-h37-q38r-ds', 'ntl-27b-run6a-bundle'
+SLUG = 'ntl-v21-h37-av734q38'; DS = 'ntl-v21-h37-q38r-ds'
 W = json.loads((HERE / 'weight_h37.json').read_text())
 ok = True
 
@@ -95,30 +95,28 @@ COMMIT_CHECK = '''    # ours v21-H37: the q38r inputs the scoring rerun needs (n
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--p0', default=str(ROOT / 'out/v21/H37/kernel_out_p0/p0.json'))
-    ap.add_argument('--fake-p0', action='store_true', help='test build with placeholder P0 numbers (never pushed)')
+    ap = argparse.ArgumentParser(); ap.add_argument('--pc', default=str(ROOT / 'out/v21/H37/pc/p0_pc.json'))
+    ap.add_argument('--s-row', type=float, required=True); ap.add_argument('--s-row-src', required=True, choices=['t41', 'K2'])
+    ap.add_argument('--load-s', type=float, default=600.0)
     a = ap.parse_args()
     sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
     check('Av734tp (H15) sha', sha(BASE_NB) == SHA_BASE, sha(BASE_NB)[:12])
-    if a.fake_p0:
-        eos, s_row, load_s = 248046, 0.75, 400.0
-    else:
-        p0 = json.loads(Path(a.p0).read_text())
-        check('P0 PASS', p0.get('P0_PASS') is True)
-        eos, s_row, load_s = int(p0['R']['eos_id']), float(p0['T']['s_per_row']), float(p0['T']['load_s'])
-    print('P0 numbers', dict(eos=eos, s_row=s_row, load_s=load_s), 'w_A', W['w_A'], 'c_proxy', W['c_proxy'])
+    pc = json.loads(Path(a.pc).read_text())
+    check('PC gates R · C · P PASS (덧붙임 4 input)', pc.get('RCP_PASS') is True and pc['R']['eos_id'] == 248046, dict(R=pc['R']['chosen'], P=pc['P']['acc'], C=pc['C']['verdict']))
+    eos, s_row, load_s = int(pc['R']['eos_id']), a.s_row, a.load_s
+    print('numbers', dict(eos=eos, s_row=s_row, s_row_src=a.s_row_src, load_s=load_s), 'w_A', W['w_A'], 'c_proxy', W['c_proxy'])
     cell = (CELL.replace('__SHARE__', '0.25').replace('__W__', repr(W['w_A'])).replace('__CPROXY__', repr(W['c_proxy']))
             .replace('__EOS__', str(eos)).replace('__S_ROW__', repr(round(s_row, 4))).replace('__LOAD_S__', repr(round(load_s, 1))))
     nb = json.loads(BASE_NB.read_text(encoding='utf-8')); out = json.loads(json.dumps(nb)); src = lambda c: ''.join(c['source'])
     c3 = src(nb['cells'][3]); assert c3.count('"ntl-v21-h11-trpre-ds", ') == 1
-    n3 = c3.replace('"ntl-v21-h11-trpre-ds", ', f'"{DS}", "{BUNDLE}", ')
+    n3 = c3.replace('"ntl-v21-h11-trpre-ds", ', f'"{DS}", ')
     marker = "    # ours v21-H15: print-only."
     assert n3.count(marker) == 1; n3 = n3.replace(marker, COMMIT_CHECK + marker)
     out['cells'][3]['source'] = n3.splitlines(keepends=True)
     c6 = src(nb['cells'][6]); assert c6.count('     "glm53-flash-iq3xxs-segs-mirror2",\n') == 1
-    out['cells'][6]['source'] = c6.replace('     "glm53-flash-iq3xxs-segs-mirror2",\n', f'     "glm53-flash-iq3xxs-segs-mirror2",\n     "{DS}",\n     "{BUNDLE}",\n').splitlines(keepends=True)
+    out['cells'][6]['source'] = c6.replace('     "glm53-flash-iq3xxs-segs-mirror2",\n', f'     "glm53-flash-iq3xxs-segs-mirror2",\n     "{DS}",\n').splitlines(keepends=True)
     c7 = src(nb['cells'][7]); assert c7.count('_SLUGS = ["glm53-flash-iq3xxs-segs-mirror2", ') == 1
-    out['cells'][7]['source'] = c7.replace('_SLUGS = ["glm53-flash-iq3xxs-segs-mirror2", ', f'_SLUGS = ["glm53-flash-iq3xxs-segs-mirror2", "{DS}", "{BUNDLE}", ').splitlines(keepends=True)
+    out['cells'][7]['source'] = c7.replace('_SLUGS = ["glm53-flash-iq3xxs-segs-mirror2", ', f'_SLUGS = ["glm53-flash-iq3xxs-segs-mirror2", "{DS}", ').splitlines(keepends=True)
     newcell = {'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': cell.splitlines(keepends=True)}
     out['cells'].insert(29, newcell)
     # checks
@@ -136,16 +134,32 @@ def main():
     dst = HERE / 'kernel_Av734q38'; dst.mkdir(exist_ok=True)
     meta = json.loads((BASE_DIR / 'kernel-metadata.json').read_text())
     ds = meta['dataset_sources']; assert 'blkbeansoymilk/ntl-v21-h11-trpre-ds' in ds
-    meta['dataset_sources'] = [s for s in ds if s != 'blkbeansoymilk/ntl-v21-h11-trpre-ds'] + [f'blkbeansoymilk/{DS}', f'blkbeansoymilk/{BUNDLE}']
+    meta['dataset_sources'] = [s for s in ds if s != 'blkbeansoymilk/ntl-v21-h11-trpre-ds'] + [f'blkbeansoymilk/{DS}']
+    check('lightningv08 base pack attached (qwen38-27b-nf4)', 'lightningv08/ntl-olmo2-native24-final-inference-assets' in meta['dataset_sources'])
     meta.update(id=f'blkbeansoymilk/{SLUG}', title=SLUG, code_file=f'{SLUG}.ipynb')
     n_in = len(meta['dataset_sources']) + len(meta['kernel_sources']) + len(meta['model_sources']) + len(meta['competition_sources'])
-    check('inputs = 50 (Kaggle limit 50, v19-H2)', n_in == 50, n_in)
+    check('inputs = 49 (Av734tp 49 - trpre-ds + q38r-ds)', n_in == 49, n_in)
     for f in dst.glob('*.ipynb'):
         f.unlink()
-    if not a.fake_p0:
-        (dst / f'{SLUG}.ipynb').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-        (dst / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
-        print('wrote', dst, 'sha', sha(dst / f'{SLUG}.ipynb')[:12])
+    (dst / f'{SLUG}.ipynb').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    (dst / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
+    print('wrote', dst, 'sha', sha(dst / f'{SLUG}.ipynb')[:12])
+    req = dict(requester_name='T1 v21-H37', requester_dispatch='ctx_30e41815baee', kind='kaggle_kernel', job_id='v21_h37_av734q38',
+               title=f'v21-H37 Av734q38 FAST_COMMIT (T4x2, S1이 자리 날 때 넣음): Av734tp + q38r 늦은 칸(낮은 확신 25 %, w {W["w_A"]}, R54 · 시간 가드, V1 전; 베이스 lightningv08 qwen38-27b-nf4, s/행 {s_row} ({a.s_row_src}), 올리기 {load_s:.0f} s). 입력 49',
+               kernel_dir='analysis_v21/H37_q38r/kernel_Av734q38', download_dir='out/v21/H37/kernel_out_Av734q38',
+               outputs=['out/v21/H37/kernel_out_Av734q38/submission.parquet', 'out/v21/H37/kernel_out_Av734q38/variant-proof.json'],
+               done_marker='rows: [245586] (v20 = 245,586)', fail_marker='Q38R commit check FAIL', timeout_h=1.0)
+    sub = dict(title='v21-H37 Av734q38 제출 (S1 결정 때만): Av734tp + q38r 늦은 칸(낮은 확신 25 %). LB 문턱(결과 전): ≥0.736 채택 · >0.734 v22 · 0.733~0.734 묶음 · ≤0.732 닫음',
+               requester_name='S1', requester_dispatch='ctx_e33261833b1a', kind='kaggle_submit', job_id='v21_h37_av734q38_submit', s1_decision=True,
+               competition='name-that-llm', kernel=f'blkbeansoymilk/{SLUG}', kernel_version=1, file='submission.parquet',
+               message='v21-H37 Av734q38: Av734p20 (public 0.734 copy) + precomputed gauss train pass + siddhantrajhans q38r 27B late reader on the 25% least-confident rows')
+    (HERE / 'req/av734q38.json').write_text(json.dumps(req, ensure_ascii=False, indent=2) + '\n'); (HERE / 'req/submit_av734q38.json').write_text(json.dumps(sub, ensure_ascii=False, indent=2) + '\n')
+    sys.path.insert(0, str(ROOT / 'tools/exp_queue')); import expq
+    cfg = expq.Config(repo_root=str(ROOT))
+    errs = [e for f in ('av734q38.json', 'submit_av734q38.json') for e in expq.validate(json.loads((HERE / 'req' / f).read_text()), cfg)[0]]
+    check('expq.validate 0 errors (both)', not errs, errs)
+    json.dump(dict(base=str(BASE_NB.relative_to(ROOT)), base_sha=SHA_BASE, ipynb_sha256=sha(dst / f'{SLUG}.ipynb'), eos=eos, s_row=s_row, s_row_src=a.s_row_src,
+                   load_s=load_s, w_A=W['w_A'], c_proxy=W['c_proxy'], inputs=n_in), open(HERE / 'build_h37.json', 'w'), indent=1)
     print('== MAKE H37', 'PASS' if ok else 'FAIL', '==')
 
 

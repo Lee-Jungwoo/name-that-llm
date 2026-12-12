@@ -7812,3 +7812,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 다섯 라벨 모두 API에 같은 id(근사 라벨 없음). kaanef README 꼴(system 없음, 한 문단 N 40–250단어, 파일럿 설정), Open Pool v13 공개 프롬프트 2,020개 × 5. 10,105 요청 모두 성공, 크레딧 · 한도 오류 0.
 - Claude head 단독 무리 안 BA 0.6273 → 0.6380이지만 K1 셀 R74 **Δ −0.0011 [−0.0033, +0.0011]**(4 / 7). kaanef 더함도 −0.0022, kaanef 위 H46 −0.0004. Claude n-gram head 자료 늘리기는 K1 셀 안에서 닫습니다(H39 C2와 같은 결론). 생성 글은 out/v21/H46/gen_main*.parquet에 남깁니다.
 
+
+## 실험 21-H37. q38r 27B 늦은 칸(낮은 확신 25 % 행) — 관문 R · C · P PASS(PC), Av734q38 빌드 PASS(입력 49), 제출 커밋 대기 (PC 3060 약 2분 + 서버 CPU, Kaggle GPU 0h, 제출 0)
+- design `b9721e0`(결과 전) + 덧붙임 1 ~ 4(`782a401` · `86a0a0e` · `03bdaf5` · `a9a72b5`). 자세한 것: [result.md](analysis_v21/H37_q38r/result.md).
+- PC(greghavens rev 26157380 = A에 붙은 lightningv08 qwen38-27b-nf4, 두 토막): R stage1 32행 일치 1.000(eos 248046), C LoRA 끔 층 63 cos ≥ 0.9997(저자 check = 이 베이스), P 0.969. 그래서 빌드 베이스를 번들 대신 이 사본으로(입력 49).
+- T(T4×2 시간)는 미측정(t41 QUEUED). K2 0.86 s/행 · 올리기 600 s로 빌드했는데 이 값이면 가드가 0.004h 차로 건너뛸 수 있음(추정) → t41 s₁이 나오면 다시 빌드 권함.
+- R3b-01 q27b_p2x FAIL(B + q38r4 위 −0.0004). LB 문턱: ≥ 0.736 채택 · > 0.734 v22 · ≤ 0.732 닫음.

@@ -1,0 +1,18 @@
+PASS Av734tp (H15) sha  [1a7a4139b77e]
+PASS PC gates R · C · P PASS (덧붙임 4 input)  [{'R': 'im_end_248046', 'P': 0.9688, 'C': 'PASS'}]
+numbers {'eos': 248046, 's_row': 0.86, 's_row_src': 'K2', 'load_s': 600.0} w_A 1.2 c_proxy 0.4119
+PASS changed cells vs Av734tp = 3 · 6 · 7 (+ inserted 29)  [[3, 6, 7]]
+PASS cell 28 (OUT check) right before, V1 setup right after
+PASS cell 27 scoring path untouched (TRPRE + gsq)
+PASS metadata of the base notebook kept
+PASS cells 3 · 29 compile
+PASS ok path: only the 25 % least-confident rows change (scored ones), OUT = argmax  [Q38R used: rows 995/1000 scored, weight 0.6, changed 521 (share of scored 0.524), q38r agrees with S10 on 0.068, 0.0 min]
+PASS R54 path: weight halved once when changed share > cap  [['Q38R R54 guard: changed share 0.928 > 0.618, weight 1.2 -> 0.6']]
+PASS time guard: skipped, FINAL_LOGITS unchanged
+PASS reader crash: skipped, FINAL_LOGITS and OUT unchanged
+PASS lightningv08 base pack attached (qwen38-27b-nf4)
+PASS inputs = 49 (Av734tp 49 - trpre-ds + q38r-ds)  [49]
+[expq] 남의 출처 42개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq3xxs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq3xxs-segs-b-mirror2, dataset_sources tbn12321/glm53-flash-iq3xxs-segs-mirror2, dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations …
+wrote /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H37_q38r/kernel_Av734q38 sha ceb96ea80f8d
+PASS expq.validate 0 errors (both)
+== MAKE H37 PASS ==

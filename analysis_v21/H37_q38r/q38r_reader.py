@@ -24,7 +24,10 @@ LABELS = ['claude-fable-5', 'claude-opus-4-6', 'claude-opus-4-8', 'claude-opus-5
 KEEP, MAX_LEN, SCALE = 64, 384, 2.0
 POOL_LAYERS = sorted(set([max(1, round(KEEP * f)) for f in (0.25, 0.4, 0.55, 0.7, 0.85)] + [KEEP - 1]))   # [16, 26, 35, 45, 54, 63]
 FULL_SHA = 'ec82e95e88ae8eabc6739ae4c744e10f1d5e49065bb82a9f8b337b563220a0f5'
-SHARD_BYTES = {1: 3967729345, 2: 3973498935, 3: 3992447327, 4: 3177373561}
+SHARD_BYTES = {1: 3967729345, 2: 3973498935, 3: 3992447327, 4: 3177373561}   # nischaydnk bundle (P0 path only)
+# v21-H37 덧붙임 4: build base = lightningv08 name-that-llm-artifacts/qwen38-27b-nf4 = greghavens/Qwen3.8-27B-bnb-4bit rev 26157380225e
+GREG_BYTES = {1: 2542796928, 2: 3967729339, 3: 3973498949, 4: 3992447326, 5: 4000148996, 6: 98537568, 7: 849400424}
+EXTRA_OK = ('lm_head.', 'model.visual.', 'mtp.')     # in the greghavens shards, not in the text-only seq-cls model
 REC = dict(script='q38r_reader', pool_layers=POOL_LAYERS)
 
 
@@ -40,22 +43,21 @@ def find1(root, name):
 
 def locate(input_root='/kaggle/input'):
     full = find1(input_root, 'q38r__full.pt')
-    # other attached models also have model-00001-of-00004.safetensors (e.g. Qwen2.5-7B): take the one next to base/config.json
-    # with the NF4 shard size
-    cands = [Path(p).parent for p in sorted(glob.glob(f'{input_root}/**/model-00001-of-00004.safetensors', recursive=True))
-             if (Path(p).parent / 'base' / 'config.json').is_file() and Path(p).stat().st_size == SHARD_BYTES[1]]
-    assert cands, 'the NF4 bundle (ntl-27b-run6a-bundle) is not attached'
-    bundle = cands[0]
+    idx = sorted(glob.glob(f'{input_root}/**/qwen38-27b-nf4/model.safetensors.index.json', recursive=True))
+    assert idx, 'lightningv08 qwen38-27b-nf4 (greghavens NF4) is not attached'
+    lv = Path(idx[0]).parent
     loc = dict(full=full, stage1=full.parent / 'q38r__stage1.pt', args=full.parent / 'q38r__args.json',
                l63=full.parent / 'check_l63_mean.npy', oof_s1=full.parent / 'oof__q38r4__stage1_on_train.npz',
-               shards=[bundle / f'model-{i:05d}-of-00004.safetensors' for i in range(1, 5)], reference=bundle / 'base',
+               shards=[lv / f'model-{i:05d}-of-00007.safetensors' for i in range(1, 8)], config=full.parent / 'bundle_config.json', tokdir=lv,
                wheels=sorted(glob.glob(f'{input_root}/**/qwen38-offline-linux/*.whl', recursive=True)))
     a = json.loads(loc['args'].read_text())
     assert a == {'keep': 64, 'r': 16, 'max_len': 384, 'quant': 'nf4', 'stage': 1}, a
-    for i, p in enumerate(loc['shards'], 1):
-        assert p.stat().st_size == SHARD_BYTES[i], (p, p.stat().st_size)
-    for f in ('config.json', 'tokenizer.json', 'tokenizer_config.json'):
-        assert (loc['reference'] / f).is_file(), f
+    if GREG_BYTES:
+        for i, p in enumerate(loc['shards'], 1):
+            assert p.stat().st_size == GREG_BYTES[i], (p, p.stat().st_size)
+    assert loc['config'].is_file()
+    for f in ('tokenizer.json', 'tokenizer_config.json'):
+        assert (lv / f).is_file(), f
     return loc
 
 
@@ -100,19 +102,41 @@ def stage_shards(shards, local_dir, reserve_gb=3.0, threads=4):
     return list(shards), rec
 
 
-def build_base(folder, shards, reference):
-    folder.mkdir(parents=True, exist_ok=True); weight_map = {}
-    for path in shards:
-        keys = set(shard_header(path)) - {'__metadata__'}
-        assert not keys & weight_map.keys(); weight_map.update(dict.fromkeys(keys, path.name))
-        link = folder / path.name
-        if link.is_symlink() or link.exists():
-            link.unlink()
-        link.symlink_to(path)
-    assert 'model.language_model.embed_tokens.weight' in weight_map and not any('visual.' in k for k in weight_map)
-    (folder / 'model.safetensors.index.json').write_text(json.dumps({'metadata': {}, 'weight_map': weight_map}))
-    (folder / 'config.json').write_bytes((reference / 'config.json').read_bytes())
-    return folder
+def stage_base(loc, temp, local, reserve_gb=3.0):
+    """덧붙임 4: language_model tensors only. Byte copy to local disk (q38r_split.write_half, the PC-tested path) when there is room,
+    else symlink the attached shards (the extra visual · mtp · lm_head tensors load as unexpected keys and are dropped)."""
+    import q38r_split as S
+    t = time.time(); folder = Path(temp) / 'q38r_base'
+    if folder.exists():
+        shutil.rmtree(folder)
+    folder.mkdir(parents=True); ld = Path(local); ld.mkdir(parents=True, exist_ok=True)
+    lm = {}
+    for path in loc['shards']:
+        h, _ = S.header(path)
+        lm.update({k: (path, v['data_offsets'][1] - v['data_offsets'][0]) for k, v in h.items() if k.startswith('model.language_model.')})
+    need = sum(n for _, n in lm.values()); free = shutil.disk_usage(ld).free
+    rec = dict(lm_gb=round(need / 1e9, 3), free_gb=round(free / 1e9, 3), n_lm=len(lm)); staged = []
+    if free >= need + reserve_gb * 1e9:
+        try:
+            wm = S.write_half(loc['shards'], ld, 0, KEEP, embed=True); staged = sorted(ld.glob('half-*.safetensors'))
+            assert set(wm) == set(lm), 'copied keys differ'
+            rec['path'] = 'copy'
+        except Exception as e:
+            rec['copy_error'] = repr(e)[:200]
+            for f in ld.glob('half-*.safetensors'):
+                f.unlink()
+            staged = []
+    if not staged:
+        wm = {k: p.name for k, (p, _) in lm.items()}; staged = []; rec['path'] = 'symlink'
+        for path in loc['shards']:
+            (folder / path.name).symlink_to(path)
+    else:
+        for f in staged:
+            (folder / f.name).symlink_to(f)
+    (folder / 'model.safetensors.index.json').write_text(json.dumps({'metadata': {}, 'weight_map': wm}))
+    (folder / 'config.json').write_bytes(loc['config'].read_bytes())
+    rec['s'] = round(time.time() - t, 1); log('staged base', rec)
+    return folder, staged, rec
 
 
 def setup_transformers(loc, temp):
@@ -199,7 +223,9 @@ def load_backbone(folder, n_layers=64, split=30, quantized=True, device_map=True
                                            output_loading_info=True, **kw)
     if quantized:
         assert model.is_loaded_in_4bit, 'the base did not load in 4 bits'
-    assert not any(info.get(k) for k in ('missing_keys', 'unexpected_keys', 'mismatched_keys', 'error_msgs')), str(info)[:1000]
+    miss = set(info.get('missing_keys') or []) - {'score.weight'}
+    unexp = [k for k in (info.get('unexpected_keys') or []) if not k.startswith(EXTRA_OK)]
+    assert not miss and not unexp and not any(info.get(k) for k in ('mismatched_keys', 'error_msgs')), str(info)[:1000]
     model.eval().requires_grad_(False)
     for layer in model.model.language_model.layers:
         if hasattr(layer, 'linear_attn'):
@@ -315,10 +341,10 @@ def load_all(loc, temp, local):
     """setup + stage + base + tokenizer; returns (model, tok, staged, t_load)."""
     t = time.time()
     setup_transformers(loc, temp)
-    staged, REC['stage'] = stage_shards(loc['shards'], Path(local))
+    folder, staged, REC['stage'] = stage_base(loc, temp, local)
     from transformers import AutoTokenizer
-    model = load_backbone(build_base(Path(temp) / 'q38r_base', staged, loc['reference']))
-    tok = AutoTokenizer.from_pretrained(loc['reference'], local_files_only=True)
+    model = load_backbone(folder)
+    tok = AutoTokenizer.from_pretrained(loc['tokdir'], local_files_only=True)
     import torch
     REC['gpu_alloc_after_load_gib'] = [round(torch.cuda.memory_allocated(d) / 2 ** 30, 2) for d in range(torch.cuda.device_count())]
     return model, tok, staged, time.time() - t
