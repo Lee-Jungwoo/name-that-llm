@@ -16,9 +16,10 @@ U=$(df --output=pcent /home/linux | tail -1 | tr -dc 0-9); echo "df ${U}%" >> $L
 [ -f $M/config.json ] && [ "$(ls $M/*.safetensors 2>/dev/null | wc -l)" -ge 5 ] || fail "Qwen3-8B-Base 없음 ($M)"
 [ -f $OUT/icl_plan.json ] || fail "icl_plan.json 없음 (서버에서 wsl_sync push)"
 [ -f data/name-that-llm/train.csv ] || fail "train.csv 없음"
+SMI=/usr/lib/wsl/lib/nvidia-smi; [ -x $SMI ] || SMI=nvidia-smi   # nohup 셸 PATH에 nvidia-smi 없음(05:39 첫 띄움이 여기서 멈춤)
 W0=$(date +%s)
 while :; do
-  G=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1 | tr -dc 0-9)
+  G=$($SMI --query-gpu=memory.used --format=csv,noheader,nounits | head -1 | tr -dc 0-9)
   [ "${G:-99999}" -lt 1500 ] && break
   [ $(( $(date +%s) - W0 )) -gt 10800 ] && fail "GPU 3h 동안 안 비었음 (${G} MiB)"
   sleep 60
