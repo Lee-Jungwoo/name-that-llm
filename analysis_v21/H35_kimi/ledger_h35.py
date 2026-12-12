@@ -64,6 +64,28 @@ def main():
             c = c_for(k_s + g_s)
             print(f'| {name} (후보 {nk}) | {k_s:.0f} s | {g_s:.0f} s | {k_s + g_s:.0f} s | {c:.3f} | {"OK" if c >= 0.20 else "**안 됨**"} |')
     print('B안 입력 수: H36 판 53(죽은 입력 ≥ 3 빼기 전) + Kimi 8 instance = 61 → 죽은 입력 ≥ 11개를 빼야 50.')
+    # 덧붙임 2(결과 전, S1 06:5x, R1 2차 0650 카드 ③ · ④):
+    # ③ Flash도 INT4 스트림(rameshln/ntl-glm53-flash-int4-store 172GB, MIT): Flash 4,035 s → 600 ~ 800 s(카드 추정, 우리 실측 아님).
+    #    V1 = 5,630 − 4,035 + T_flash(덮개 0.3272 그대로). ④ Moonlight-16B-A3B(MIT) NF4 한 장 기준 LM: 올리기 약 200 s(추정) + 행당 0.2 s(카드 추정),
+    #    후보 행만(M) 또는 4,000행 전부(M-all, 후보 고르기에도 씀) — GLM 기준 대신.
+    print('\nB안+③(Flash INT4) · ④(Moonlight 기준): 덮개는 0.3272에서 Flash 글당 몫으로 깎음')
+    print('| 판 | Kimi 몫 | 기준 몫 | 합 | 남는 시간(H36 / H36+③ 600 · 800 s) | INT4 V1 덮개(H36 / +③ 600 / +③ 800) | R43 |')
+    print('|---|---|---|---|---|---|---|')
+    for nk in (440, 811):
+        for name, k_s, g_s in (('B1 Kimi + GLM 기준(GLM 패스에 더함)', SETUP + P + nk, 1.09 * nk),
+                               ('B1′ Kimi + GLM 둘째 패스', SETUP + P + nk, 1450.0),
+                               ('M Kimi + Moonlight 기준(후보 행만)', SETUP + P + nk, 200 + 0.2 * nk),
+                               ('M-all Kimi + Moonlight 4,000행', SETUP + P + nk, 200 + 0.2 * N_TEST)):
+            tot = k_s + g_s; cs = []; lefts = []
+            for tf in (None, 600.0, 800.0):
+                v1 = T36 if tf is None else T36 - 4035 + tf
+                per = PER if tf is None else tf / (C36 * N_TEST)
+                left = WIN - v1; lefts.append(left)
+                cs.append(C36 - max(0.0, tot - left) / (per * N_TEST))
+            ok = ['OK' if c >= 0.20 else '안 됨' for c in cs]
+            print(f'| {name} (후보 {nk}) | {k_s:.0f} s | {g_s:.0f} s | {tot:.0f} s | {lefts[0]:.0f} / {lefts[1]:.0f} / {lefts[2]:.0f} s | '
+                  f'{max(cs[0], 0):.3f} / {max(cs[1], 0):.3f} / {max(cs[2], 0):.3f} | {" / ".join(ok)} |')
+    print('③ 입력: + Flash INT4 3 − Flash IQ3 조각 1 = +2 → 63; ④ +1. Moonlight 신호는 H35 P0에 없음(train Moonlight 특징 따로 필요).')
     print('LEDGER_DONE')
 
 

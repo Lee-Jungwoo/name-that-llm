@@ -117,3 +117,22 @@ P0 커널은 아직 대기(expq queued)입니다. 아래 문턱은 어떤 결과
 - **PASS_B = 합친 Δ ≥ max(H36 단독 Δ, H35 단독 Δ) + 2 SD(합친 paired) ∧ 95 % 아래 > 0.** 이 하나만 B안 판정에 씁니다(R74).
 - 참고(판정 밖): B1 = `int4_at_0.243` + F1, B3 = `int4_at_c` + Kimi 2열만, B2 = `int4_at_c` + 정직 probe 한 열. A_w 위 참고 팔에 PO(정직 probe 한 열만)도 더함.
 - selftest(다시 돌림, `logs/selftest.log`): 무작위 합친 Δ +0.0085 < 문턱 0.0145 → FAIL, 누설 합친 Δ +0.0260 ≥ 문턱 0.0260 → PASS. 주 판정(F1 · 문턱 0.90 / +0.005)은 바꾸지 않았습니다.
+
+## 10. 덧붙임 2 (결과 전, 12-13 07:0x; S1 06:5x "R1 2차 ③ Flash INT4 · ④ Moonlight를 장부 · B안에")
+
+P0 커널은 아직 대기(expq queued; 앞의 H30 · H31 커널이 Kaggle 쪽 QUEUED)입니다. 근거: `out/orchestration/research/R1_kaggle_public_20261213-0650.md` 카드 ③ · ④. 숫자는 카드 추정이며 우리 실측이 아닙니다.
+
+- ③ Flash도 INT4 스트림(`rameshln/ntl-glm53-flash-int4-store`, 3조각 172GB, MIT): H36 V1 5,630 s 중 Flash IQ3 4,035 s → 600 ~ 800 s. 남는 시간 1,930 s → **5,165 ~ 5,365 s**(덮개 0.3272 그대로).
+- ④ Moonlight-16B-A3B(`naotaka1128/ntl-moonlight-16b-a3b`, `moonshotai/Moonlight-16B-A3B-Instruct@4e735b07` 사본, MIT): NF4 한 장, 올리기 약 200 s + 행당 0.2 s. GLM 기준 대신 Kimi 기준(M: 후보 행만, M-all: 4,000행 전부, 후보 고르기에도).
+
+| 판 (패스 1,800 s) | 후보 440 · 덮개(H36 / +③) | 후보 811 · 덮개(H36 / +③) |
+|---|---|---|
+| B1 Kimi + GLM 기준(GLM 패스에 더함) | 0.235 / 0.327 | 0.156 안 됨 / 0.327 |
+| B1′ Kimi + GLM 둘째 패스 | 0.136 안 됨 / 0.327 | 0.099 안 됨 / 0.327 |
+| M Kimi + Moonlight(후보만) | 0.254 / 0.327 | 0.209 / 0.327 |
+| M-all Kimi + Moonlight 4,000행 | 0.182 안 됨 / 0.327 | 0.144 안 됨 / 0.327 |
+
+- 패스 2,400 s면 H36만으로는 모두 안 됨(0.038 ~ 0.193), **+③이면 모두 0.327**(`logs/ledger.log`).
+- 읽기: **③이 있으면 Kimi 단계는 느린 노드에서도 V1 덮개를 깎지 않습니다.** ③이 없으면 B1은 후보 ≤ 440글 · 빠른 패스일 때만, M(Moonlight 후보만)은 패스 1,800 s일 때만 들어갑니다.
+- 입력 수: H36 53 + Kimi 8 + ③ 2(+3 − 1) + ④ 1 = 64 → 죽은 입력 ≥ 14개 빼야 50.
+- ④의 신호는 이 P0에 없습니다(train Moonlight 특징이 따로 필요, 카드 ④ P0). 이 P0의 `out.tsv`는 그 카드에서 AUC(Kimi − Moonlight) 대 AUC(Kimi − GLM) 비교 재료로 남깁니다. 판정 문턱은 바꾸지 않았습니다.
