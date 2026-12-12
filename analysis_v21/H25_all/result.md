@@ -32,3 +32,15 @@
 
 ## 삭제함
 - scratchpad smoke(가짜 특징 5 × 2,699 × 300 fp16 약 8 MB · 점수 npz). 남김: `out/v21/H25/proxy/proxy_all.json`.
+
+## 3. Av734all 미리 빌드 (S1 04:3x 요청, push 안 함; `make_h25.py`, `logs/make_h25.json`) — MAKE PASS
+- 노트북 `kernel_Av734all/ntl-v21-h25-av734all.ipynb`(sha256 `3b60ff46…`, 44셀)는 Av734oof(H18, `59c85251…`)에 세 가지를 더한 것입니다. 모두 출처 바이트 그대로입니다.
+  - H19 c(`88671a39…`)의 셀 A를 pool assert 셀 바로 뒤에 넣었습니다.
+  - 후처리 셀(Av734p20 셀 34) 바로 뒤에 H19 셀 B → H14 E2 셀(e2b `015591fb…`) 순서로 넣었습니다.
+  - infer.py: H18 판(TRPRE)에 H14 e2_assign + write_pred(S)를 넣었습니다. 그 안에서 H19 Gte 저장 블록이 E2 블록보다 앞에 옵니다(호출 두 곳은 H14와 같음).
+- 점검:
+  - N: Av734oof 대비 다른 셀은 infer.py뿐입니다. `l24_predict` 원문이 같으므로 TRPRE 키의 l24 sha도 그대로입니다. compile도 됩니다.
+  - M: 메타 차이는 id · title · code_file · dataset_sources(+ resid-ds)입니다. ipynb `metadata.kaggle`은 trimmed 다섯 키이고 docker는 없습니다.
+  - F(가짜 test 600행, 셀 B → E2 셀 exec): rcc 38행 → E2 18행이 바뀌었고 = 직접 계산(decide → e2_assign)과 같습니다. npz · gte가 없으면 둘 다 건너뛰어 바이트가 그대로입니다. E2 FAST selftest가 돌고, write_pred가 Gte 두 파일을 저장하고 E2를 적용합니다(S 없으면 그대로).
+  - R: `req/av734all.json`(FAST_COMMIT, timeout 1.0) · `req/submit_av734all.json`(s1_decision) expq validate 오류 0.
+- 새 슬러그 `blkbeansoymilk/ntl-v21-h25-av734all`은 S1 승인 뒤 push합니다(대리 PASS일 때만).
