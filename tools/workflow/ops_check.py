@@ -558,6 +558,7 @@ PUB_TITLE_RE = re.compile(r"(?<![\d.])0(?:\.(7\d\d)\d*|[-_]?(7\d\d)(?!\d))")
 PUB_WATCH = ("lightningv08", "sanpier", "romanrozen", "areebbb", "alexchilton", "potterhan")
 PUB_PULL_MAX = 8  # 한 점검에 받을 커널 수 (요청 수 제한; 나머지는 다음 점검)
 PUB_PULL_TRIES = 2  # 받기 실패를 다시 해 볼 횟수 (같은 실행에 대해)
+PUB_MIN_GAP_S = 3600  # 실제 점검(now 없음)은 한 시간에 한 번만 (12-12 18:5x Kaggle 429, 오케스트레이터 지시)
 PUB_PULL_KEEP_D = 14  # pulled 기록을 남기는 날 수 (지금 목록에 있으면 계속 남김)
 PUB_CLAIM_RE = re.compile(r"(?<![\d.])0\.(7\d\d)")  # 첫 markdown 셀의 점수 주장
 
@@ -697,7 +698,16 @@ def check_pub(a, fetch_lb=None, fetch_kernels=None, now=None, fetch_pull=None):
     """공개 감시(R64): 우리 LB + 0.002 이상 팀 수와 6h 증가, 처음 본 고득점 공개 커널 (읽기만)."""
     import csv
     import io
+    real = now is None
     now = time.time() if now is None else now
+    if real:
+        try:
+            last = json.load(open(os.path.join(ORCH, PUB_SEEN), encoding="utf-8")).get("checked_ts", 0)
+        except (OSError, ValueError):
+            last = 0
+        if now - last < PUB_MIN_GAP_S:
+            say("OK", "pub", f"건너뜀: 마지막 점검 {int((now - last) // 60)}분 전 (간격 {PUB_MIN_GAP_S // 60}분, 429 줄이기)")
+            return
     base, why, _ = lb_base()
     if why:
         say("WARN", "pub", f"기준 LB를 못 읽어 {base} 씀: {why}")
@@ -766,7 +776,7 @@ def check_pub(a, fetch_lb=None, fetch_kernels=None, now=None, fetch_pull=None):
     pulled = {r: v for r, v in pulled.items() if r in listed or now - v.get("t", 0) <= PUB_PULL_KEEP_D * 86400}
     st = {"counts": hist, "kernels_seen": sorted(seen), "jump_warned": warned, "base": base, "thr": thr,
           "watch_runs": runs, "pulled": pulled,
-          "checked": dt.datetime.fromtimestamp(now).strftime("%Y-%m-%d %H:%M:%S")}
+          "checked": dt.datetime.fromtimestamp(now).strftime("%Y-%m-%d %H:%M:%S"), "checked_ts": now}
     if migrate and ktext is None:  # 목록을 못 읽었으면 옛 꼴 옮기기를 다음 점검으로 미룸
         del st["watch_runs"], st["pulled"]
     with open(sp, "w", encoding="utf-8") as f:
