@@ -1,0 +1,20 @@
+[PASS] 1 payload sha = A pin: 8e955eb2ef80
+[PASS] 1 ntl-segrun pin = A: a9e071e1529b
+[PASS] 1 run_pipeline: --prefetch, --prefetch-after, 'scores are unchanged'
+[PASS] 1 v1_stage: --prefetch + Flash --prefetch-after first GLM-5.3 segment
+[PASS] 2 A's V1 config: no pack, ubatch-div 1, seq-batch 8, prefetch off
+[PASS] 5 guard <= 1.75 h: 1.75
+[PASS] 2 N texts in 40 .. 200: 80
+[PASS] 4 cells setup, probe_run, runs, summary; no placeholder
+[PASS] 4 cell setup compiles
+[PASS] 4 cell probe_run compiles
+[PASS] 4 cell runs compiles
+[PASS] 4 cell summary compiles
+[PASS] 4 arms differ only in --prefetch lines; 'none' arm has no --pack/--ubatch-div/--shrink-min
+[PASS] 3 private, GPU, no internet, no docker_image, T4 as A
+[PASS] 3 inputs are A's own (GLM segments, ntl-bin kernel)
+ntl-v21-h8-p0: notebook sha256 738c056e82a7 bytes 55781
+[PASS] 5 expq timeout <= 2.0 h
+[expq] 남의 출처 4개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq3xxs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq3xxs-segs-b-mirror2, dataset_sources tbn12321/glm53-flash-iq3xxs-segs-mirror2, kernel_sources estopadilla/ntl-glm-prefix-ab
+[PASS] 5 expq.validate: []
+== MAKE H8 PASS (17/17) ==
