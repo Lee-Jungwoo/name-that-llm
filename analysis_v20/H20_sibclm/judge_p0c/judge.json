@@ -1,0 +1,90 @@
+{
+ "classes": [
+  "gemini-3.1-pro-preview",
+  "gemini-3.6-flash",
+  "gemini-3.7-flash",
+  "gemini-3.8-flash"
+ ],
+ "W": 0.5,
+ "MAXCH": 0.25,
+ "ba_A": 0.6402,
+ "ba_A_fold0": 0.6426,
+ "ok_rows": 2699,
+ "p0_fold0": {
+  "n": 540,
+  "ba_old": 0.6426,
+  "ba_new": 0.6389,
+  "delta": -0.0037,
+  "ci95": [
+   -0.0111,
+   0.0037
+  ],
+  "fix": 2,
+  "brk": 4,
+  "f": 0.0111,
+  "sd": 0.0045,
+  "two_sd": 0.0091,
+  "read": 120,
+  "changed": 7,
+  "share": 0.0583,
+  "applied": true,
+  "C": 0.01,
+  "routed_not_ok": 0,
+  "pass": false,
+  "verdict": "FAIL"
+ },
+ "ref_5fold": {
+  "n": 2699,
+  "ba_old": 0.6402,
+  "ba_new": 0.6413,
+  "delta": 0.0011,
+  "ci95": [
+   -0.003,
+   0.0056
+  ],
+  "fix": 18,
+  "brk": 15,
+  "f": 0.0122,
+  "sd": 0.0021,
+  "two_sd": 0.0043,
+  "per_fold": [
+   {
+    "read": 120,
+    "changed": 7,
+    "share": 0.0583,
+    "applied": true,
+    "C": 0.01
+   },
+   {
+    "read": 120,
+    "changed": 6,
+    "share": 0.05,
+    "applied": true,
+    "C": 0.03
+   },
+   {
+    "read": 120,
+    "changed": 8,
+    "share": 0.0667,
+    "applied": true,
+    "C": 0.03
+   },
+   {
+    "read": 119,
+    "changed": 5,
+    "share": 0.042,
+    "applied": true,
+    "C": 0.01
+   },
+   {
+    "read": 121,
+    "changed": 11,
+    "share": 0.0909,
+    "applied": true,
+    "C": 0.03
+   }
+  ]
+ },
+ "head_alone_ba_k": 0.555,
+ "A_within_ba_k": 0.69
+}

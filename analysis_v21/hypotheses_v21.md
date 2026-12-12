@@ -9,7 +9,7 @@
 
 | 줄 | 진행 | 대기 |
 |---|---|---|
-| Kaggle T4×2 (동시 GPU 2, expq 칸 2, docker_image 고정 금지, 주 30h 토 09:00 갱신, 남은 약 22h 추정) | 칸1 = **v20-H20 P0** `ntl-v20-h20-gemp0c` **RUNNING(18:54~)**(gemp0 → gemp0b 누적 2.4h QUEUED → S7 33회 5분 GPU probe 바로 RUNNING → gemp0b 지우고 같은 바이트 gemp0c; stop 6h, 추정 2.0 ~ 3.2h → 판정 21 ~ 22시). 판정 `analysis_v20/H20_sibclm/judge_h20.py`(B0 fold 0 Δ ≥ 2√(f/540) 그리고 고침 > 망침 × 1.5, 결과 전 고정). 칸2 = **빔(R8)**: 넣을 카드 없음(R67 다음 묶음 후보 없음, v20-H22 닫음). 다음 = v21-H2 IQ4_XS P0 커널 둘(빌드 중, 들어오면 칸2) · H20 P0 판정(21 ~ 22시, PASS면 fold 1 ~ 4) | H20 PASS → 5 fold + Av734 위 단계 판(LB 탐침). IceFire 사본은 0.736 확인 때만 |
+| Kaggle T4×2 (동시 GPU 2, expq 칸 2, docker_image 고정 금지, 주 30h 토 09:00 갱신, 남은 약 19h 추정) | 칸1 = **빔(R8)**: v20-H20 P0 gemp0c 끝(21:27, 2h36m) → **FAIL**. 칸2 = v21-H2 qprobe1(20:23 QUEUED, 워커가 60분 넘으면 지우고 gemp0c 뒤 다시). 다음 = v21-H2 IQ4_XS P0 커널 둘(probe 돌면 expq, 합 ≤ 2.6h) | H20 닫음 → fold 1 ~ 4 없음. IceFire 사본은 0.736 확인 때만 |
 | Kaggle TPU v5e-8 (20h/주, R49 48시간 안 지움) | `ntl-v20-h16-tpuws` v1 QUEUED(12-12 04:22 push). R65: 판정만, H18은 ll8v5 · q14v5 Δ > 0일 때만 | 없음 |
 | WSL 3060 (PC) | **12-12 19:20 돌아옴**(끊김 = 12-11 19:33:29 학습 시작 그 초에 종료 절차 없이 VM 멈춤, 부하 또는 Windows 쪽 추정). H14 닫음. **빔(R8)**: H15는 R65로 H16 q14v5 Δ > 0 뒤. 다음 PC 학습 전 같은 배치 5분 GPU smoke 먼저 | H20 P0 PASS면 fold 1 ~ 4 후보 |
 | 서버 CPU | 다음: v21-H1 공개 프런티어 T1(IceFire v4 검증 · zangty OOF 멤버 커널 · 0.74 위 조사, R66) | — |
@@ -18,7 +18,7 @@
 
 | 카드 | 상태 |
 |---|---|
-| v20-H20 Gemini 형제 class LM P0 | QUEUED(gemp0b). P0 문턱은 OOF라 그대로 |
+| v20-H20 Gemini 형제 class LM P0 | **FAIL, 닫음**(21:27): fold 0 Δ −0.0037, 고침 2 / 망침 4; head 4-way BA 0.555 < A 0.69 |
 | v20-H21 Av734b | **LB 0.732 FAIL**(59731403, Av734p20 0.734 − 0.002). V51 판이 V46보다 낮음, 기준 그대로 |
 | v20-H16 TPU warm-start 묶음 | QUEUED, R65 판정만 |
 | v20-T K2 | 묶음(Δ +0.0072), K2-fin 안 함, 어댑터 바꾸기 길 없음(v20-H22) → 끝 |

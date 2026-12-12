@@ -25,3 +25,13 @@
 
 ## 삭제함
 - smoke 산출물 `out/v20/H20/smoke/`(75 MB: 작은 모델 어댑터 2개 · 가짜 kroot · 점수) 지움. 남김: `out/v20/H20/ds/`(7.9 MB, 데이터셋 원본), `out/v20/H20/selftest/`(40 KB).
+
+## P0 결과 (12-12 21:2x, `ntl-v20-h20-gemp0c`, 2h36m)
+
+- 커널: gemp0 → gemp0b 누적 2.4h QUEUED → S7 33회 GPU probe 바로 RUNNING → 같은 바이트 새 슬러그 gemp0c, 18:54 ~ 21:27 KST. 학습 996 step 다 함(15,950글 × 1 epoch, 2.37h), stop 없음.
+- 판정(`judge_h20.py`, 결과 전 고정, 출력 `judge_p0c/`): **P0 FAIL — fold 0 Δ −0.0037 [−0.0111, +0.0037](2 SD 0.0091), 고침 2 / 망침 4, 읽은 행 120 중 바뀜 7(5.8 %); 참고 5 fold Δ +0.0011 [−0.0030, +0.0056] 고침 18 / 망침 15; head 단독 4-way BA 0.555 < A 무리 안 0.69; dev BA4 곡선 0.235 → 0.36 → 0.48 → 0.49 → 0.4975(포화)**.
+- **판정: FAIL.** Δ가 문턱(2 SD)에 못 미치고 음수이며, 고침 > 망침 × 1.5도 거짓입니다. 4B 판별 LM이 Gemini 넷 안에서 A(무리 안 BA 0.69)보다 약해(0.555), 섞어도 행을 거의 못 고칩니다.
+- 다음: fold 1 ~ 4 · 다른 무리(Claude · GLM) 판은 띄우지 않습니다. 같은 꼴(우리 학습 4B class LM)은 닫습니다(추정 원인: 공식 글 없이 pool 글만으로 학습, dev BA4 0.50에서 포화).
+
+## 삭제함 (P0 뒤)
+- `out/v20/H20/gemp0c_out/sib/adapter.safetensors`(132 MB, 판정 뒤). 남김: `train_feats.npz`(1.5 MB) · meta · curve · score 로그.

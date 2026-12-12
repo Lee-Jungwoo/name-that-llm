@@ -7534,6 +7534,13 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 판정(결과 전): Av734b LB ≥ Av734 LB + 0.001이면 Av734b 기준, 아니면 Av734 유지. 자세한 것은 `analysis_v20/H21_av734b/result.md`.
 - LB: 제출 59731403(12-12 12:53 KST) = **0.732**. Av734p20 0.734보다 0.002 낮아 FAIL입니다. V51(GPT reader 결정 점수 · Luna 빈도 교정)이 V46보다 LB에서 낮았습니다. 기준은 Av734p20(0.734) 그대로입니다.
 
+## 실험 20-H20. Gemini 형제 class-tagged LM(우리 학습 Qwen3-4B-Base LoRA) — P0 FAIL, 닫음 (Kaggle T4×2 2h36m, 제출 0)
+
+- design `2bc2b97` · `8bab31e`(결과 전). 자세한 것: [result.md](analysis_v20/H20_sibclm/result.md).
+- 학습: pool 판 20 + adisak 15,950글(공식 글 없음), 판별 CE, 996 step. dev 4-way BA 0.235 → 0.4975(후반 포화).
+- 판정: P0 FAIL — fold 0 Δ −0.0037 [−0.0111, +0.0037](2 SD 0.0091), 고침 2 / 망침 4, 읽은 행 120 중 바뀜 7(5.8 %); 참고 5 fold Δ +0.0011 [−0.0030, +0.0056] 고침 18 / 망침 15; head 단독 4-way BA 0.555 < A 무리 안 0.69; dev BA4 곡선 0.235 → 0.36 → 0.48 → 0.49 → 0.4975(포화). 문턱(2 SD · 고침 > 망침 × 1.5) 둘 다 못 넘어 **FAIL**입니다. fold 1 ~ 4는 하지 않습니다.
+- 삭제: 어댑터 132 MB.
+
 ## 실험 21-H1. 공개 프런티어 검증 · zangty OOF 멤버 · 0.74 위 조사 — IceFire 사본 없음(0.736 미확인), zangty = B0 정직 OOF(새 재료 아님), 0.74 위 공개 길 없음 닫음 (CPU만, GPU 0, 제출 0)
 
 - design `ccb08ca`(결과 전). 자세한 것: [result.md](analysis_v21/H1_frontier/result.md).
