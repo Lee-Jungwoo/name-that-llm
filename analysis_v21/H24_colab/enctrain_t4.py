@@ -148,7 +148,7 @@ def main():
     fam_t = torch.as_tensor(FAM_OF[ytr], device=dev)
     # ---- 모델 ----
     from transformers import AutoModelForSequenceClassification
-    model = AutoModelForSequenceClassification.from_pretrained(a.base, num_labels=len(CLASSES)).to(dev)
+    model = AutoModelForSequenceClassification.from_pretrained(a.base, num_labels=len(CLASSES), dtype=torch.float32).to(dev)  # H24: fp32 마스터(5.x dtype auto면 fp16으로 올라와 GradScaler 실패)
     if a.grad_ckpt: model.gradient_checkpointing_enable()
     final = out / 'final_bf16.safetensors'
     if a.score_only:
