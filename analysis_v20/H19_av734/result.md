@@ -28,3 +28,7 @@
 ## 삭제함
 
 - 없음. 받은 소스(`src/`, `src_sanpier/`, `src_out/`)는 노트북 · 메타 · 작은 파일(< 60KB)뿐이라 남김. 커널 출력 `out/v20/H19/kernel_out_Av734p20/`(약 250KB) 남김.
+
+## LB (12-12 18:4x KST, S1)
+- 59727891 Av734p20 **Public LB 0.734**(v20 기준 0.729 대비 +0.005). 카드 판정 문턱 ≥ 0.731 → **PASS**.
+- S7 32회 문턱(> 0.729)으로 **v21 기준이 됨**: `out/orchestration/spec_v21.md`, `analysis_v21/hypotheses_v21.md`.

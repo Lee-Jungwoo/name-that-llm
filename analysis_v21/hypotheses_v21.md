@@ -1,0 +1,30 @@
+# v21 가설 목록
+
+기준: **v21 = Av734p20** — 공개 0.734 노트북(lightningv08 CLI V46) 비공개 사본, Open Pool 판 20(245,586행) 우리 사본 고정. 커널 `blkbeansoymilk/ntl-v20-h19-av734p20` v1, ref 59727891, **Public LB 0.734**(12-12 18:44 KST 확인, v20 0.729 대비 +0.005).
+- 판정: paired SD = √(f/1600)(`tools/workflow/mde.py`), 닫기 Δ ≤ −2 SD, 채택 후보 Δ ≥ +2 SD 또는 R47 정직 OOF 이득. 규칙: `out/orchestration/spec_v21.md`(= spec_v20 이어받음).
+- Av734b(V51 사본, 59731403) 채점 중: LB ≥ 0.735면 Av734b가 기준(H21 판정).
+- 공개 사본 카드(R64) 문턱: 0.736(우리 + 0.002).
+
+## GPU 줄
+
+| 줄 | 진행 | 대기 |
+|---|---|---|
+| Kaggle T4×2 (동시 GPU 2, expq 칸 2, docker_image 고정 금지, 주 30h 토 09:00 갱신, 남은 약 22h 추정) | 칸1 = **v20-H20 P0** `ntl-v20-h20-gemp0b`(R45 새 슬러그, 17:24 push, QUEUED; 메타 · 입력 원인 아님, Kaggle 쪽 대기 추정). 판정 `analysis_v20/H20_sibclm/judge_h20.py`(B0 fold 0 Δ ≥ 2√(f/540) 그리고 고침 > 망침 × 1.5, 결과 전 고정). 칸2 = 빔(R67 다음 묶음 후보 없음; v20-H22 닫음) | H20 PASS → 5 fold + Av734 위 단계 판(LB 탐침). IceFire 사본은 0.736 확인 때만 |
+| Kaggle TPU v5e-8 (20h/주, R49 48시간 안 지움) | `ntl-v20-h16-tpuws` v1 QUEUED(12-12 04:22 push). R65: 판정만, H18은 ll8v5 · q14v5 Δ > 0일 때만 | 없음 |
+| WSL 3060 (PC) | 12-11 19:35부터 끊김. 돌아오면 원인 한 줄 → H14 닫음, H15는 H16 q14v5 결과 뒤 | 없음 |
+| 서버 CPU | 다음: v21-H1 공개 프런티어 T1(IceFire v4 검증 · zangty OOF 멤버 커널 · 0.74 위 조사, R66) | — |
+
+## 진행 중 (앞 번호로 끝냄, v21 0.734 위에서 판정)
+
+| 카드 | 상태 |
+|---|---|
+| v20-H20 Gemini 형제 class LM P0 | QUEUED(gemp0b). P0 문턱은 OOF라 그대로 |
+| v20-H21 Av734b | LB 채점 중(59731403). ≥ 0.735면 기준 교체 |
+| v20-H16 TPU warm-start 묶음 | QUEUED, R65 판정만 |
+| v20-T K2 | 묶음(Δ +0.0072), K2-fin 안 함, 어댑터 바꾸기 길 없음(v20-H22) → 끝 |
+
+## v21 가설
+
+| 번호 | 가설 | 기대 LB(추정) | 상태 |
+|---|---|---|---|
+| v21-H1 | 공개 프런티어 검증 + 위쪽 조사(R64 · R66, CPU): romanrozen IceFire v4 두 판 best LB 확인(0.736 이상이면 pool 고정 사본 카드), zangty `ntl-oof-members-q8v5` · `q14v5` 출력이 A 멤버 정직 OOF인지(맞으면 A 스택 근사 OOF 재구성 카드 설계), 0.74 위 95팀 쪽 글 · 노트북 · 데이터셋 | (a) +0.000 ~ +0.002, (b) 판정 품질, (c) 정보 | 띄울 차례 |
