@@ -1,4 +1,9 @@
-# v21-H25 result(중간): 합친 대리 1단계(gauss 없이) = NEED_GAUSS → 세 단계 직접 재기에 PC GPU 17분 필요, S1 결정 대기
+# v21-H25 result: Av734all 합친 대리 **FAIL** → 내지 않음 (세 단계 Δ +0.0120 < T 0.0184)
+
+판정 제안: **FAIL(design c5a59eb 4장)**. Av734all은 push · 제출하지 않습니다. 미리 지은 빌드(6bc77dc)는 남깁니다. 단독 LB 넷(H14 · H15 · H18 · H19)이 다 나온 뒤 함께 닫을지는 S1이 정합니다.
+- 커밋: design `c5a59eb` → 1단계 `dd6faf5` → 빌드 `6bc77dc` → 이 결과.
+
+판정 입력: 세 단계 합친 Δ +0.0120 [+0.0051, +0.0187](고침 304 / 망침 197, 2 SD 0.0069) < T = max 단독 0.0115 + 0.0069 = 0.0184 → FAIL. 이 틀의 단독 값은 gauss −0.0003 [−0.0021, +0.0015](19 / 22), rcc +0.0089 [+0.0022, +0.0160], E2 +0.0081 [+0.0042, +0.0120]입니다. 참고로 rcc → E2(gauss 없음)는 +0.0152 [+0.0081, +0.0225]입니다(T 0.0187 아래).
 
 - 2026-12-13 04:4x KST. T1 v21-H25(task_6cd2a3af57ed, dispatch ctx_a1a047d5028d). design `c5a59eb`(결과 전: 문턱 · 경계 규칙).
 - 비교 기준: v21 = Av734p20(LB 0.734). 대리 기준은 B0 A 근사 OOF(wBA 0.6402)입니다.
@@ -24,14 +29,32 @@
   - Δ2 + gauss 상한 0.0060 = **0.0212 ≥ T** → **NEED_GAUSS**(경계 FAIL 아님).
   - Δ2(0.0152) 하나로는 T에 못 닿습니다. 세 단계를 직접 재야 PASS/FAIL이 정해집니다.
 
-## 2. 다음 (S1 결정)
+## 2. (지난) S1 결정 요청 — S1 04:3x 승인, PC 05:11 DONE(17분, 특징 지움)
 - `run_pc25.sh`: PC GPU 약 17분(q8v5_f0..f4 전체 행 특징, H18S와 같은 feats_q8 호출) + CPU 약 5분(`gauss_frame.py`, 같은 표본의 gauss 기준 · 후보 점수)입니다. 상한 1h, 특징은 끝나면 지웁니다.
 - 산출 `out/v21/H25/gauss_scores.npz`(약 3 MB)를 서버 같은 경로로 가져오면 `proxy_all.py out/v21/H25/proxy3 --gauss out/v21/H25/gauss_scores.npz`로 판정합니다(1분 안).
 - smoke(서버, 가짜 특징 D 300): gauss_frame 6 s → proxy --gauss 끝까지 돎, ix 일치 assert 통과.
 - 답이 없을 때 기본값(design 3장): GPU 안 씀 → 미결, 내지 않음.
 
+## 4. 세 단계 대리 (`logs/proxy3.log`, `logs/proxy3_all.json`; gauss_scores.npz sha256 `9e504f5f…`, PC run_pc25.sh)
+- 서버 CPU 3분(`nice -n 10`, 2스레드).
+- 같은 표본 9,000행입니다. 기준은 A 근사 L + 0.073 · gauss(in-sample fit)이고, 후보는 OOF fit gauss → rcc → E2입니다.
+
+| 비교 | BA 전 → 후 | Δ | 95 % 구간 | 고침 / 망침 | 2 SD |
+|---|---|---|---|---|---|
+| gauss 단독(OOF − in-sample fit, 쌓기) | 0.6420 → 0.6416 | −0.0003 | [−0.0021, +0.0015] | 19 / 22 | 0.0018 |
+| **세 단계 합침** | 0.6420 → 0.6539 | **+0.0120** | **[+0.0051, +0.0187]** | 304 / 197 | 0.0069 |
+
+- **판정(design 4장)**:
+  - T = max(0.0115, rcc 0.0089, E2 0.0081, gauss 0.0032 · −0.0003) + 2 SD 0.0069 = **0.0184**입니다.
+  - Δ 0.0120 < T → **FAIL**. 구간 아래 끝은 > 0입니다.
+- 읽기(추정):
+  - 이 틀에서 gauss OOF 맞춤은 효과가 없습니다(−0.0003). H16 · H18S의 +0.0032는 기준이 표본 반복 200 · 300번대(fold 안 표본)였고, 이 틀의 프롬프트 150개 전체 표본에서는 재현되지 않았습니다.
+  - 합친 판이 rcc → E2(gauss 없음) +0.0152보다 낮습니다. 기준에 in-sample gauss가 들어가면 rcc · E2가 고칠 행이 조금 줄어드는 것으로 봅니다(겹침).
+  - rcc · E2 두 단계만 합친 것도 문턱(0.0187)에는 못 닿습니다. R74 기준으로는 합친 판 하나도 통과하지 못했습니다.
+
 ## 삭제함
-- scratchpad smoke(가짜 특징 5 × 2,699 × 300 fp16 약 8 MB · 점수 npz). 남김: `out/v21/H25/proxy/proxy_all.json`.
+- scratchpad smoke(가짜 특징 5 × 2,699 × 300 fp16 약 8 MB · 점수 npz) · make_h25 가짜 실행 폴더(수 MB). PC 특징 약 0.9 GB(run_pc25.sh가 지움).
+- 남김: `out/v21/H25/gauss_scores.npz`(2.5 MB, 대리 점수), `out/v21/H25/proxy/` · `proxy3/` json, `kernel_Av734all/`(push 안 함, 단독 LB 뒤 다시 쓸 수 있음).
 
 ## 3. Av734all 미리 빌드 (S1 04:3x 요청, push 안 함; `make_h25.py`, `logs/make_h25.json`) — MAKE PASS
 - 노트북 `kernel_Av734all/ntl-v21-h25-av734all.ipynb`(sha256 `3b60ff46…`, 44셀)는 Av734oof(H18, `59c85251…`)에 세 가지를 더한 것입니다. 모두 출처 바이트 그대로입니다.

@@ -7678,3 +7678,11 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 ## 실험 21-H24 Colab 무료 T4 1h 줄 (12-13 04:14 ~)
 - 카드 a(deberta-v3-base adisak 무리 안 head, H22 짝판) 묶음 Δ +0.0041 · 카드 b(train fold 이어 학습) 묶음 Δ +0.0015 · large+base 평균 +0.0045 — 모두 K1 n-gram 대리 +0.0119 아래. 인코더 head 길 접음. `analysis_v21/H24_colab/result.md`.
+
+## 실험 21-H25. Av734all 합친 대리(H18 gauss OOF prm + H19 무리 안 head + H14 E2) — FAIL, 내지 않음 (서버 CPU 약 6분, PC GPU 17분, 제출 0)
+- design `c5a59eb`(결과 전: 합친 Δ ≥ max(단독, 다시 잰 값) + 2 SD ∧ 아래 > 0). 자세한 것: [result.md](analysis_v21/H25_all/result.md).
+- 틀: 반복 20 × 프롬프트 150 × 3행, capped_agglo 묶음, 배포 decide · e2_assign, 프롬프트 군집 bootstrap.
+- 세 단계 합침 **+0.0120 [+0.0051, +0.0187]** < T 0.0184 → FAIL.
+  - 이 틀의 단독 값: gauss −0.0003, rcc +0.0089, E2 +0.0081.
+  - rcc → E2(gauss 없음)는 +0.0152입니다(T 0.0187 아래).
+- Av734all 빌드(6bc77dc, MAKE PASS)는 push하지 않고 남깁니다.
