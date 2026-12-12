@@ -1,9 +1,7 @@
-# v21-H13 result (빌드 단계; PC 실행 전)
+# v21-H13 결과: gpt-5.5 ↔ kimi-k3 짝 태그 LM P0(PC 3060) — **FAIL, 닫음**
 
-- design · run_pc.sh · judge `3a8968a`(결과 전). T1 task_9207ca0a2702, dispatch ctx_d3d368f83ed6.
-- 행: `out/v21/H13/ds/rows_pair.parquet`(10,300행 = train 10,000 + dev 300, sha256 `c9b3a176…`, 로그 `logs/rows_h13.json`).
-- PC 입력: 23:3x `wsl_sync.sh push` 두 파일(rows_pair.parquet, sanpier 어댑터) → PC sha256 두 개 일치 확인, PC df 56 %, `data/name-that-llm/train.csv` 있음. S1에 status 보냄(msg_f266735d120d).
-- 판정 자기 대조(`judge_h13.py --selftest`): w 0 → Δ 0 · 고침 0 · 망침 0, 무작위 특징 → Δ 0(FAIL), 누설 특징 → Δ +0.0019(고침 5 / 망침 0, PASS).
-- 띄우기(S1): `ssh linux@6p-wsl 'cd /home/linux/jw/name-that-llm && git pull -q --ff-only --rebase=false && nohup bash analysis_v21/H13_kimipair/run_pc.sh > /dev/null 2>&1 &'`. 끝 표시 `out/v21/H13/run.log` '== H13 DONE' / '== H13 FAIL'. PC에서 run_pc.sh는 아직 돌려 보지 않았습니다(5분 smoke는 스크립트 안에 들어 있음).
-- 판정: `wsl_sync.sh pull out/v21/H13/sib/` → `.venv/bin/python analysis_v21/H13_kimipair/judge_h13.py out/v21/H13/sib/train_feats.npz out/v21/H13/judge`.
-- 삭제함: 없음(selftest 40 KB만).
+- 빌드 3a8968a(design 문턱 결과 전). PC 23:31 시작 → Qwen3-4B-Base 받기 → smoke PASS → sanpier 어댑터에서 이어 학습 1,250 step → train 2,699행 읽기(373 s), 01:34:53 끝(123분).
+- dev 2-way BA 곡선: 0.613 → 0.893 → 0.913 → 0.917 → 0.920.
+- 판정(`judge_h13.py`, 출력 `judge/`): `18-way Δ +0.0000 [+0.0000, +0.0000] (2 SD 0.0000, f 0.0000), 고침 0 / 망침 0 | head 2-way 0.8000 vs A_w 짝 안 0.8467 | FAIL`.
+- 읽기: dev(adisak 글)에서는 0.92까지 오르지만, train 행에서 짝 head는 A의 짝 안 판단(0.847)보다 약해 결정 규칙이 한 행도 바꾸지 않습니다. 공식 글과 공개 생성 글 사이 어긋남(H20과 같은 꼴)으로 봅니다(추정).
+- 삭제: PC `out/v21/H13/sib/adapter.safetensors` · `ckpt.pt`(판정 뒤). 남김: 특징 npz · 곡선 · 로그. PC 베이스(Qwen3-4B-Base · Qwen3-8B-Base)는 다음 PC 카드가 정해질 때까지 남김(디스크 59 %).
