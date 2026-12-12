@@ -9,7 +9,7 @@
 
 | 줄 | 진행 | 대기 |
 |---|---|---|
-| Kaggle T4×2 (동시 GPU 세션 2, 주 30h 토 09:00 갱신, 남은 약 16h 추정) | 칸1 = v21-H12 **`ntl-v21-h12-gptp0e` RUNNING(01:5x~, stop 3.9h)** — gptp0 ~ d는 QUEUED, e에서 ipynb `metadata.kaggle.accelerator = nvidiaTeslaT4` 블록을 더하자 바로 돎 → **손으로 만든 노트북 QUEUED 원인 = 그 블록 없음(확인)**. 칸2 = v21-H2 iq4(워커가 블록 더해 새 슬러그로 넣는 중) | H14 59761747 · H15 59764307 채점 중 |
+| Kaggle T4×2 (동시 GPU 세션 2 — QUEUED도 셈, 주 30h 토 09:00 갱신, 남은 약 15h 추정) | 칸1 = v21-H12 `gptp0e` RUNNING(01:5x~, stop 3.9h → 약 05:4x). 칸2 = v21-H19 `av734rcb` **QUEUED(03:04~)**(av734rc 02:54 ~ 03:04 QUEUED → 지움). 02:48 H18 커밋은 5분에 돎, 그 뒤 H2 iq46 · H19 rc · rcb 모두 QUEUED → Kaggle 쪽 대기 추정. 03:45에도 QUEUED면 (c) 메타 정리 판. 대기: H2 iq48 | H14 · H15 · H18 채점 중, H19 제출은 09:00 뒤 |
 | Kaggle TPU v5e-8 (20h/주) | **이번 주 빔(Kaggle 쪽)**: 22:53 H16 지움(QUEUED 18.5h) → TPU probe tprobe1도 30분 QUEUED → 23:25 지움. 새 TPU 카드 안 지음(S8 28회 3.3). 다음 주(12-19 09:00 갱신)에 probe 먼저 | 없음 |
 | WSL 3060 (PC) | H16 카드 3 P0 02:11 ~ 02:32 경계 PASS → v21-H18 q8v5 OOF prm PC 02:38 ~ 02:4x(PASS) → **v21-H18 안정성 P0 02:56 시작**(반복 20 · 군집 bootstrap · m · W · cfg 변형, 상한 1.5h, 문턱 9b18998; STABLE면 A안 q14v5 Kaggle 0.6h) ← H16 카드 3(q8v5 f0..f4 + full 6벌 train 특징 → CPU gauss_oof, 상한 2h, 문턱 cead8ff 결과 전, smoke 고침 ea7a41b, GPU 95 % · 10.7GB; E×p 약 +0.0004) | PASS면 q14v5 OOF 특징 Kaggle 0.6h → prm만 바꾼 사본 |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
