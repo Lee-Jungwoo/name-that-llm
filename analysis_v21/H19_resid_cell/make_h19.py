@@ -154,6 +154,10 @@ def build():
     pool = [i for i, c in enumerate(cells) if c["cell_type"] == "code" and POOL_MARK in src_of(c)]; assert len(pool) == 1
     cells.insert(pool[0] + 1, code_cell(cell_a))
 
+    if SUF == "c":   # S1 03:1x: same cells, ipynb kaggle block as iq45 (T4 only; no docker pin, no A dataSources)
+        nb["metadata"] = dict({k: v for k, v in nb["metadata"].items() if k != "kaggle"},
+                              kaggle={"accelerator": "nvidiaTeslaT4", "isInternetEnabled": False, "language": "python",
+                                      "sourceType": "notebook", "isGpuEnabled": True})
     meta = dict(meta_b); meta.update(id=f"{OWNER}/{SLUG}", title=SLUG, code_file=f"{SLUG}.ipynb")
     assert DSSLUG not in meta["dataset_sources"]; meta["dataset_sources"] = list(meta["dataset_sources"]) + [DSSLUG]
     d = HERE / ("kernel_Av734rc" + SUF); d.mkdir(exist_ok=True)
