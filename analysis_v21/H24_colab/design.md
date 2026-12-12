@@ -68,3 +68,10 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
 - 기대(추정, 결과 전): Colab 곡선이 588 → 785 step에서 0.4154 → 0.4155로 평평해서 PASS 확률은 낮음(≈ 0.1). 그래도 2 epoch 전부가 조사 카드가 적은 예산.
 - 실행: `run_pc_r203.sh`(H22 run_pc.sh 꼴: GPU 빌 때까지 `/usr/lib/wsl/lib/nvidia-smi` + 다른 venv-ntl python 검사, df < 75 %, 입력 sha256, ModernBERT-base 받기 0.6GB sha256 `340ac08b…23a9`, smoke 3 step). 판정은 서버 `knn_head.py` → `measure_h24.py … r203pc`.
 - 삭제: 끝나면 PC 임베딩(< 20MB)은 남김, ModernBERT-base(0.6GB)는 판정 뒤 지움 요청.
+
+## 카드 H40bi — H40 R2B-05 BiScope 특징 Colab T4판 (S1 06:5x "Colab 대기 카드 늘 하나" (a); 결과 전 커밋)
+- 일: H40(ctx_63026b4449bf)의 PC 스크립트 `analysis_v21/H40_tokentrace/pc/lik_bi.py`(06:51 판, sha256 앞 `514760ff4e733e69`, H40 미커밋 — 내 사본을 커밋)를 **`--dtype fp16` 스위치 하나만 더한 사본 `lik_bi_t4.py`**로 Colab T4에서 돌려 train 2,699행 22열(fwd 12 + BiScope 역방향 10)을 냄. T4(sm75)에 bf16이 없고, 배포(Kaggle T4)도 fp16이라 오히려 같은 꼴.
+- 외부 가중치: `Qwen/Qwen3-8B-Base`(Qwen, Apache 2.0, HF main 12-13; safetensors sha256 VM 로그), NF4(bitsandbytes 0.51.0, VM에 설치).
+- 판정은 **H40 쪽**(`judge_bi.py`, H40 design의 결과 전 문턱 — 06:51 판 머리말 그대로: PASS = Δ(B − ctrl) ≥ max(0.004, 2 SD) ∧ 구간 아래 > 0 ∧ Δ(B − F) > 0 ∧ Δ(Bsh − F) ≤ 0). 나는 특징 npz를 `out/v21/H24/h40bi/`에 두고 H40 · S1에 알림(H40 파일 안 건드림). 참고로 같은 판정 코드를 읽기 전용으로 돌려 숫자를 함께 적음.
+- 점검: smoke 16행 유한값 확인, 본판 200행마다 진행 로그. fp16 넘침(NaN) 행은 그대로 남아 판정 코드가 처리(H40 규칙).
+- 시간: 하드 50분(받기 16GB ≈ 3 ~ 5분 · smoke · 본판). 못 끝나면 `.part.npz`를 받아 다음 세션에서 이어 함(같은 카드 둘째 세션).
