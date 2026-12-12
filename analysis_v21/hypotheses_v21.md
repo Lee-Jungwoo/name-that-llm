@@ -11,7 +11,7 @@
 |---|---|---|
 | Kaggle T4×2 (동시 GPU 세션 2, 주 30h 토 09:00 갱신, 남은 약 16h 추정) | 칸1 = v21-H12 **`ntl-v21-h12-gptp0e` RUNNING(01:5x~, stop 3.9h)** — gptp0 ~ d는 QUEUED, e에서 ipynb `metadata.kaggle.accelerator = nvidiaTeslaT4` 블록을 더하자 바로 돎 → **손으로 만든 노트북 QUEUED 원인 = 그 블록 없음(확인)**. 칸2 = v21-H2 iq4(워커가 블록 더해 새 슬러그로 넣는 중) | H14 59761747 · H15 59764307 채점 중 |
 | Kaggle TPU v5e-8 (20h/주) | **이번 주 빔(Kaggle 쪽)**: 22:53 H16 지움(QUEUED 18.5h) → TPU probe tprobe1도 30분 QUEUED → 23:25 지움. 새 TPU 카드 안 지음(S8 28회 3.3). 다음 주(12-19 09:00 갱신)에 probe 먼저 | 없음 |
-| WSL 3060 (PC) | H10(닫음) → H13 23:31 ~ 01:34(FAIL) → **v21-H16 카드 1 keep 층 사본 P0 02:01 시작**(Qwen3-8B keep 24 사본 10.5GB 임시, 읽기 바이트 · 시간 대조, 상한 1h, 문턱 bea4767 결과 전; E×p 약 +0.0001). 디스크 63 % | 다음 PC 카드는 H16 · H17 result에서 |
+| WSL 3060 (PC) | H13 01:34 끝(FAIL) → H16 카드 1 keep 층 사본 02:01 ~ 02:02 **FAIL, 닫음**(transformers 5.24가 이미 keep 층만 읽음: 읽기 비 0.981, 올리기 4.1 → 3.8 s; 사본 지움, df 59 %) → **빔(02:02~)**, 다음 카드 03:0x까지(H16 · H17) | H16 카드 2(묶음 되찾기 개선) CPU 대리 gap +0.0011 → 닫음 |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
 
 ## 진행 중 (앞 번호로 끝냄, v21 0.734 위에서 판정)
