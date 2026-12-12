@@ -1,0 +1,87 @@
+{
+ "prog": {
+  "stage_i": 2,
+  "done_stages": [
+   "pool",
+   "off14"
+  ],
+  "curve": [
+   {
+    "stage": "pool",
+    "update": 62,
+    "of": 250,
+    "ba180": 0.6389
+   },
+   {
+    "stage": "pool",
+    "update": 125,
+    "of": 250,
+    "ba180": 0.6611
+   },
+   {
+    "stage": "pool",
+    "update": 188,
+    "of": 250,
+    "ba180": 0.6778
+   },
+   {
+    "stage": "pool",
+    "update": 250,
+    "of": 250,
+    "ba180": 0.6778
+   }
+  ],
+  "sessions": [
+   {
+    "start": "2026-12-09 19:41:18",
+    "slug": "ntl-v20-t-s1"
+   },
+   {
+    "start": "2026-12-12 01:15:07",
+    "slug": "ntl-v20-t-s2"
+   }
+  ]
+ },
+ "finished": true,
+ "total_h": 4.714,
+ "rec": {
+  "script": "t27b",
+  "check": {
+   "adapter_cfg": {
+    "r": 16,
+    "lora_alpha": 32.0,
+    "task_type": "SEQ_CLS",
+    "base_model_name_or_path": "Qwen/Qwen3.8-27B",
+    "target_modules": null
+   },
+   "adapter_bytes": 467431840,
+   "adapter_sha256": "6a1c5d675bebf6fd49b36bf548a6cde27cd190f1f42de3ac294948d8824ae229",
+   "adapter_sha_ok": true,
+   "shard_bytes": [
+    3967729345,
+    3973498935,
+    3992447327,
+    3177373561
+   ],
+   "shard_keys": 3331,
+   "wheels": [
+    "accelerate-1.15.0-py3-none-any.whl",
+    "bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl",
+    "huggingface_hub-1.32.0-py3-none-any.whl",
+    "safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "transformers-5.14.1-py3-none-any.whl"
+   ]
+  },
+  "stage": {
+   "total_gb": 15.111,
+   "free_gb": 2698.396,
+   "path": "copy",
+   "s": 76.8
+  },
+  "install_s": 12.4,
+  "load_s": 38.2,
+  "train_kernel_layers": 48
+ },
+ "fold0_ba": 0.6691
+}

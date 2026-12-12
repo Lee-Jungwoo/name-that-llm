@@ -1,0 +1,141 @@
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Writing d27b.py
+Writing t27b.py
+nvidia-smi: name, memory.used [MiB], memory.total [MiB]
+Tesla T4, 0 MiB, 15360 MiB
+Tesla T4, 0 MiB, 15360 MiB
+
+[d27b 01:13:28 |   1.6 min] copied 15.1 GB of NF4 shards to /kaggle/tmp/d27b_nf4 in 76.8 s (free was 2698.396 GB)
+[d27b 01:14:09 |   2.3 min] versions {'torch': '2.11.0+cu130', 'transformers': '5.14.1', 'bitsandbytes': '0.50.2', 'gpus': ['Tesla T4', 'Tesla T4']}
+[transformers] Missing validation function in 'RotaryEmbeddingConfigMixin' for 'rope_type'='axial'
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/851 [00:11<2:46:52, 11.78s/it]
+Loading weights:   1%|          | 6/851 [00:11<20:37,  1.46s/it]
+Loading weights:   1%|▏         | 11/851 [00:11<09:15,  1.51it/s]
+Loading weights:   2%|▏         | 20/851 [00:12<03:53,  3.56it/s]
+Loading weights:   3%|▎         | 26/851 [00:12<02:55,  4.70it/s]
+Loading weights:   4%|▍         | 35/851 [00:12<01:43,  7.88it/s]
+Loading weights:   5%|▍         | 40/851 [00:13<01:38,  8.20it/s]
+Loading weights:   5%|▌         | 44/851 [00:13<01:24,  9.55it/s]
+Loading weights:   6%|▌         | 48/851 [00:13<01:09, 11.62it/s]
+Loading weights:   8%|▊         | 64/851 [00:13<00:31, 25.17it/s]
+Loading weights:  10%|▉         | 82/851 [00:13<00:17, 43.08it/s]
+Loading weights:  13%|█▎        | 114/851 [00:13<00:08, 82.33it/s]
+Loading weights:  15%|█▌        | 131/851 [00:14<00:07, 94.04it/s]
+Loading weights:  19%|█▉        | 160/851 [00:14<00:05, 128.51it/s]
+Loading weights:  22%|██▏       | 184/851 [00:14<00:04, 148.67it/s]
+Loading weights:  24%|██▍       | 204/851 [00:14<00:06, 102.85it/s]
+Loading weights:  26%|██▌       | 220/851 [00:15<00:11, 53.41it/s]
+Loading weights:  27%|██▋       | 232/851 [00:15<00:11, 54.09it/s]
+Loading weights:  28%|██▊       | 242/851 [00:16<00:15, 38.81it/s]
+Loading weights:  48%|████▊     | 405/851 [00:16<00:02, 195.52it/s]
+Loading weights:  54%|█████▍    | 458/851 [00:19<00:07, 51.27it/s]
+Loading weights:  58%|█████▊    | 496/851 [00:21<00:10, 35.47it/s]
+Loading weights:  61%|██████▏   | 523/851 [00:22<00:09, 36.30it/s]
+Loading weights:  64%|██████▍   | 543/851 [00:22<00:07, 41.07it/s]
+Loading weights:  66%|██████▌   | 561/851 [00:22<00:06, 47.04it/s]
+Loading weights:  68%|██████▊   | 579/851 [00:22<00:05, 53.22it/s]
+Loading weights:  71%|███████   | 603/851 [00:22<00:03, 67.55it/s]
+Loading weights:  73%|███████▎  | 622/851 [00:22<00:02, 78.52it/s]
+Loading weights:  75%|███████▌  | 640/851 [00:22<00:02, 84.80it/s]
+Loading weights:  77%|███████▋  | 656/851 [00:23<00:03, 49.14it/s]
+Loading weights:  78%|███████▊  | 668/851 [00:24<00:05, 34.75it/s]
+Loading weights:  80%|███████▉  | 677/851 [00:25<00:06, 25.63it/s]
+Loading weights:  80%|████████  | 684/851 [00:25<00:07, 21.87it/s]
+Loading weights:  81%|████████  | 689/851 [00:26<00:07, 22.21it/s]
+Loading weights:  82%|████████▏ | 696/851 [00:26<00:05, 25.99it/s]
+Loading weights:  82%|████████▏ | 701/851 [00:26<00:07, 20.17it/s]
+Loading weights:  83%|████████▎ | 705/851 [00:26<00:07, 20.41it/s]
+Loading weights:  83%|████████▎ | 709/851 [00:26<00:06, 22.47it/s]
+Loading weights:  84%|████████▍ | 713/851 [00:27<00:05, 23.80it/s]
+Loading weights:  84%|████████▍ | 717/851 [00:27<00:08, 15.33it/s]
+Loading weights:  85%|████████▌ | 724/851 [00:27<00:05, 21.60it/s]
+Loading weights:  86%|████████▌ | 728/851 [00:28<00:06, 18.56it/s]
+Loading weights:  86%|████████▌ | 732/851 [00:28<00:08, 13.37it/s]
+Loading weights:  86%|████████▋ | 735/851 [00:28<00:09, 11.79it/s]
+Loading weights:  87%|████████▋ | 740/851 [00:29<00:07, 14.32it/s]
+Loading weights:  88%|████████▊ | 749/851 [00:29<00:04, 22.94it/s]
+Loading weights:  88%|████████▊ | 753/851 [00:29<00:04, 19.70it/s]
+Loading weights:  89%|████████▉ | 757/851 [00:29<00:05, 16.44it/s]
+Loading weights:  90%|████████▉ | 763/851 [00:30<00:04, 20.08it/s]
+Loading weights:  90%|█████████ | 767/851 [00:30<00:04, 18.89it/s]
+Loading weights:  90%|█████████ | 770/851 [00:30<00:05, 14.94it/s]
+Loading weights:  91%|█████████▏| 777/851 [00:30<00:03, 21.63it/s]
+Loading weights:  92%|█████████▏| 781/851 [00:31<00:03, 20.47it/s]
+Loading weights:  93%|█████████▎| 788/851 [00:31<00:02, 27.79it/s]
+Loading weights:  95%|█████████▍| 806/851 [00:31<00:00, 53.17it/s]
+Loading weights:  96%|█████████▋| 821/851 [00:31<00:00, 70.89it/s]
+Loading weights:  98%|█████████▊| 835/851 [00:31<00:00, 85.88it/s]
+Loading weights: 100%|██████████| 851/851 [00:31<00:00, 26.94it/s]
+[transformers] Missing validation function in 'RotaryEmbeddingConfigMixin' for 'rope_type'='axial'
+[t27b 01:14:50 |    3.0 min] 27B NF4 loaded in 38.2 s, GPU [7.86, 6.22] GiB
+[t27b 01:15:07 |    3.3 min] resumed from /kaggle/input/notebooks/blkbeansoymilk/ntl-v20-t-s1/ckpt/state.pt: stage 0 update 146
+[t27b 01:15:09 |    3.3 min] stage pool: 8000 rows, 250 updates (from 146), mb 4
+[t27b 01:22:35 |   10.8 min] pool update 151/250 loss 0.6926 rows 32 95.8 s (2.99 s/row) scale 64 skipped 3
+[t27b 01:38:04 |   26.2 min] pool update 161/250 loss 0.6055 rows 32 93.9 s (2.93 s/row) scale 64 skipped 3
+[t27b 01:53:31 |   41.7 min] pool update 171/250 loss 0.5871 rows 32 86.5 s (2.70 s/row) scale 64 skipped 3
+[t27b 02:08:41 |   56.9 min] pool update 181/250 loss 0.7882 rows 32 84.4 s (2.64 s/row) scale 64 skipped 3
+[t27b 02:22:15 |   70.4 min] curve pool 188: 180/180 rows in 135 s (0.751 s/row)
+[t27b 02:22:15 |   70.4 min] CURVE pool 188/250 fold0-180 BA 0.6778
+[t27b 02:26:53 |   75.1 min] pool update 191/250 loss 0.6779 rows 32 87.9 s (2.75 s/row) scale 64 skipped 3
+[t27b 02:42:35 |   90.8 min] pool update 201/250 loss 0.7835 rows 32 90.1 s (2.82 s/row) scale 64 skipped 3
+[t27b 02:57:29 |  105.7 min] pool update 211/250 loss 0.6835 rows 32 89.8 s (2.81 s/row) scale 64 skipped 3
+[t27b 03:12:52 |  121.0 min] pool update 221/250 loss 0.7398 rows 32 92.0 s (2.87 s/row) scale 64 skipped 3
+[t27b 03:28:19 |  136.5 min] pool update 231/250 loss 0.7825 rows 32 98.0 s (3.06 s/row) scale 64 skipped 3
+[t27b 03:43:48 |  152.0 min] pool update 241/250 loss 0.6851 rows 32 100.4 s (3.14 s/row) scale 64 skipped 3
+[t27b 03:57:31 |  165.7 min] pool update 250/250 loss 1.2734 rows 32 94.4 s (2.95 s/row) scale 64 skipped 3
+[t27b 03:59:53 |  168.0 min] curve pool 250: 180/180 rows in 135 s (0.749 s/row)
+[t27b 03:59:53 |  168.0 min] CURVE pool 250/250 fold0-180 BA 0.6778
+== T STAGE DONE pool ==
+[t27b 03:59:55 |  168.1 min] exported ckpt_pool sha256 a2e705fa6d2e76bd1deee6d736383185a0770cc1e80b2b11a9eeab14c8992737
+[t27b 03:59:56 |  168.1 min] checkpoint after pool saved in 1 s (0.44 GiB)
+[t27b 03:59:56 |  168.1 min] stage off14: 2285 rows, 143 updates (from 0), mb 4
+[t27b 04:00:50 |  169.0 min] off14 update 1/143 loss 0.2451 rows 16 54.1 s (3.38 s/row) scale 512 skipped 0
+[t27b 04:09:26 |  177.6 min] off14 update 11/143 loss 0.1189 rows 16 49.0 s (3.07 s/row) scale 256 skipped 1
+[t27b 04:17:34 |  185.7 min] off14 update 21/143 loss 0.2004 rows 16 54.6 s (3.41 s/row) scale 256 skipped 1
+[t27b 04:25:39 |  193.8 min] off14 update 31/143 loss 0.3334 rows 16 53.2 s (3.32 s/row) scale 256 skipped 1
+[t27b 04:33:39 |  201.8 min] off14 update 41/143 loss 0.8671 rows 16 52.0 s (3.25 s/row) scale 128 skipped 2
+[t27b 04:41:30 |  209.7 min] off14 update 51/143 loss 0.3984 rows 16 43.6 s (2.73 s/row) scale 128 skipped 2
+[t27b 04:49:20 |  217.5 min] off14 update 61/143 loss 0.0283 rows 16 45.9 s (2.87 s/row) scale 128 skipped 2
+[t27b 04:57:09 |  225.3 min] off14 update 71/143 loss 0.1702 rows 16 50.8 s (3.17 s/row) scale 128 skipped 2
+[t27b 05:04:59 |  233.2 min] off14 update 81/143 loss 0.2657 rows 16 51.8 s (3.24 s/row) scale 128 skipped 2
+[t27b 05:13:07 |  241.3 min] off14 update 91/143 loss 0.0808 rows 16 45.2 s (2.82 s/row) scale 128 skipped 2
+[t27b 05:21:05 |  249.2 min] off14 update 101/143 loss 0.1072 rows 16 46.5 s (2.91 s/row) scale 128 skipped 2
+[t27b 05:29:20 |  257.5 min] off14 update 111/143 loss 0.1579 rows 16 45.6 s (2.85 s/row) scale 128 skipped 2
+[t27b 05:37:15 |  265.4 min] off14 update 121/143 loss 0.0528 rows 16 52.1 s (3.25 s/row) scale 128 skipped 2
+[t27b 05:45:08 |  273.3 min] off14 update 131/143 loss 0.2023 rows 16 45.2 s (2.83 s/row) scale 128 skipped 2
+[t27b 05:53:09 |  281.3 min] off14 update 141/143 loss 0.0316 rows 16 48.5 s (3.03 s/row) scale 128 skipped 2
+[t27b 05:54:37 |  282.8 min] off14 update 143/143 loss 0.2685 rows 13 40.7 s (3.13 s/row) scale 128 skipped 2
+== T STAGE DONE off14 ==
+[t27b 05:54:39 |  282.8 min] checkpoint after off14 saved in 1 s (0.44 GiB)
+[t27b 06:00:00 |  288.2 min] fold0 eval: 414/414 rows in 321 s (0.775 s/row)
+== T EVAL fold0 BA=0.6691 ==
+== T SESSION END ==
+child exit 0, killed by hard limit: False, notebook 4.806 h
+  out __notebook__.ipynb 0.1 MB
+  out __pycache__/d27b.cpython-313.pyc 0.0 MB
+  out ckpt_pool/adapter_config.json 0.0 MB
+  out ckpt_pool/adapter_model.safetensors 445.8 MB
+  out d27b.py 0.0 MB
+  out k2_fold0_v20t.npz 0.1 MB
+  out t27b.py 0.0 MB
+  out t_config.json 0.0 MB
+  out train.json 0.0 MB
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 102666 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 730995 bytes to __results__.html
