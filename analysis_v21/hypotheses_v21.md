@@ -75,6 +75,7 @@
 | v21-H43 | **무리 밖 혼동 짝 n-gram head**(R2b-02: fable-5 ↔ GLM · gpt-5.5 ↔ kimi · kimi ↔ glm-flash · gpt-5.5 ↔ qwen)를 H19 셀에 | +0.004 × 0.22 | T1 ctx_a75dbc1306d6 06:5x |
 | v21-H44 | **Av734p20에 붙었지만 안 쓰는 입력**(WeMM-4B 5-fold · document-modernbert-07nov · ntl-specialists · ntl673-sibling · TabICL) + halley1812 LoRA 4종 OOF를 H34 틀(B + q38r4 위)로 거르기(R3 agy 2회차) | +0.0027 · +0.0022 · +0.0032 | T1 ctx_64e5a809795b 06:5x |
 | v21-H45 | **Av734p20 버그 의심 둘**(R1 agy 2회차 경보: infer.py 단독 행 m = 1 온도 30 % 무너짐 · pngy_residual "" 마커) 재현 · 고친 판 대리 + **GSQ가 버리는 centered_logits 회수**(R1B-03) + olegzholobov 코퍼스 오염(Kimi 98.7 %) 사용 여부 grep | 버그면 큼 | **닫음(07:0x)**: (i) 단독 행 온도 재현(무게 비 0.8365, 16 %), 고친 판 대리 Δ +0.0000(test에서 결정 바뀌는 행 약 2 ~ 4, 추정) (ii) pngy "" 마커 재현, 효과 없음(위생) — R74로 둘 다 안 냄. R1B-03 GSQ 특징은 대리 없음. olegzholobov 오염 사용 0 |
+| v21-H46 | **Anthropic 크레딧으로 Claude 5종 예시 글**(사용자 12-13 07:2x 허락; 공개 프롬프트만, 키는 런타임 읽기만): H19 Claude head 다시 맞춤 대리(R74) | ? | T1 ctx_98437579cf4f 07:1x |
 | (R2B-01) | 9h GPU 예산 라우팅(OmniRouter + conformal cascade): H35 · H36 · H37 · CLM을 함께 실을 때의 시간 배분 — 단계 카드가 둘 이상 PASS한 뒤 | +0.0032 | 보류(조건부) |
 | (R2B-04) | test label shift 추정(MLLS) + BA 최적 디코딩 — H7 K4 EM prior(−0.0089) · K1 Sinkhorn 닫힘과 같은 갈래. R77 최종 2판 보호용으로만 | +0.0019 | 보류(H7 닫힘) |
 | (R2 K1) | Gemini 버전 표시 글을 무료 등급 생성으로 — **외부 서비스 생성이라 사용자 결정 필요**, 기본값 안 함 | +0.003 × 0.30 | 보류 |
