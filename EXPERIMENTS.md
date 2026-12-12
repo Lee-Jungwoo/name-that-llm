@@ -7651,3 +7651,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - M6 adisak head(Gemini 끔) + 문체 · 상대 · 토크나이저 head: **+0.0119 [+0.0037, +0.0204]**(2 SD 0.0094, 고침 97 / 망침 65, 뒤섞음 −0.0115, SGD 시드 1 +0.0126). test 꼴 작은 묶음(m 2 · 3 · 6)에서는 W 0.5 +0.006 ~ +0.007(묶음), **W 0.25 +0.0115**(아래 끝 ≥ +0.004).
 - 추천: K1 = Av734p20 셀 34 뒤 CPU 셀(W 0.25) → P0 코드 일치 · 확신도 가드 → R67 탐침 1회. E × p 약 +0.0010. Gemini 3.7/3.8은 adisak 3.8 130행이라 닫음.
 - 삭제함: 받은 토크나이저 94 MB(안 씀), scratch venv.
+
+## 실험 21-H19. Av734rcc = Av734p20 + 무리 안 head 한 단계(v21-H17 K1, W 0.25) — 커밋 COMPLETE, R67 LB 탐침 제출 대기 (서버 CPU 약 25분, T4 5분, 제출 0)
+
+- design `1eabc0a`(LB ≥ 0.736 채택 · > 0.734 v22 · 0.733 ~ 0.735 묶음 · ≤ 0.732 닫음) → 덧붙임 `88cc1fe`. 자세한 것: [result.md](analysis_v21/H19_resid_cell/result.md).
+- check PASS: 셀 코드 대리 Δ +0.0115 [+0.0048, +0.0185], 무리별 바뀜 2.3 ~ 13.7 %, bg 4,000행 94 s(1스레드), 가짜 실행 · 시간 가드 · npz 없음 모두 기대대로.
+- 데이터셋 `ntl-v21-h19-resid-ds`(비공개, CC BY 4.0, 102 MB). rc · rcb는 A 메타(docker 핀 · dataSources) + 새 입력으로 QUEUED → c(iq45 꼴 메타) COMPLETE 5분 19초, `H19 selftest ok`, Kaggle 특징 = 서버 참조.
+- 제출 요청서 `analysis_v21/H19_resid_cell/req/submit_av734rcc.json`(S1).
