@@ -9,7 +9,7 @@
 
 | 줄 | 진행 | 대기 |
 |---|---|---|
-| Kaggle T4×2 (동시 GPU 세션 2 — QUEUED도 셈, 주 30h 토 09:00 갱신, 남은 약 15h 추정) | 칸1 = v21-H12 `gptp0e` RUNNING(01:5x~, stop 3.9h → 약 05:4x). 칸2 = v21-H19 `av734rcb` **QUEUED(03:04~)**(av734rc 02:54 ~ 03:04 QUEUED → 지움). 02:48 H18 커밋은 5분에 돎, 그 뒤 H2 iq46 · H19 rc · rcb 모두 QUEUED → Kaggle 쪽 대기 추정. 03:45에도 QUEUED면 (c) 메타 정리 판. 대기: H2 iq48 | H14 · H15 · H18 채점 중, H19 제출은 09:00 뒤 |
+| Kaggle T4×2 (동시 GPU 세션 2 — QUEUED도 셈, 주 30h 토 09:00 갱신, 남은 약 14h 추정) | 칸1 = v21-H12 `gptp0e` RUNNING(01:5x~, 약 05:4x 끝). 칸2 = **빔(Kaggle 쪽, 확인)**: H20 q14oof(04:00) · q14oofb(04:38) QUEUED → 04:55 지우고 5분 probe qprobe6 → 05:04에도 QUEUED. probe가 돌면 바로 q14oofc(같은 바이트, 준비됨) 자동 push, 다음 확인 5분마다(06:0x까지) | H19 09:02 자동 제출, H25 PASS면 둘째 칸 |
 | Kaggle TPU v5e-8 (20h/주) | **이번 주 빔(Kaggle 쪽)**: 22:53 H16 지움(QUEUED 18.5h) → TPU probe tprobe1도 30분 QUEUED → 23:25 지움. 새 TPU 카드 안 지음(S8 28회 3.3). 다음 주(12-19 09:00 갱신)에 probe 먼저 | 없음 |
 | WSL 3060 (PC) | H22 03:55 ~ 04:45(묶음 → 닫음) → **v21-H25 gauss 몫 PC 04:53 시작**(약 17분, 상한 1h; 디스크 70 % 문턱 때문에 쓰지 않는 Qwen3-4B-Base 7.6GB 지움 → 69 %). PC에 남은 베이스: Qwen3-8B(H25) · Qwen3-14B(H21 B안) · deberta-v3-large | 다음 PC 카드: H25 결과 · H12 결과(05:4x) 뒤 |
 | Colab 무료 T4 (사용자 12-13 04:0x 다시: 1h 단위, 무료만, ntl- 세션만) | **v21-H24 Colab 줄 T1 ctx_c5e13e0d45ac 04:1x**: 첫 세션 05:00 전(H22 짝 판 또는 H17 GPU 판), 끝나면 바로 다음 1h 카드 | — |
