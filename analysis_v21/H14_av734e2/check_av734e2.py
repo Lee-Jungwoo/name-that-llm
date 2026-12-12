@@ -155,8 +155,8 @@ with tempfile.TemporaryDirectory() as td:
 
 # ---- R ----
 rd = json.loads((HERE / "req/av734e2.json").read_text(encoding="utf-8"))
-check("R1 요청자 = T1 v21-H14 ctx_2e6c8cd95fa5, kaggle_kernel, timeout 0.3h", rd["requester_dispatch"] == "ctx_2e6c8cd95fa5"
-      and rd["kind"] == "kaggle_kernel" and rd["timeout_h"] == 0.3 and rd["kernel_dir"] == "analysis_v21/H14_av734e2/kernel_Av734e2")
+check("R1 요청자 = T1 v21-H14 ctx_2e6c8cd95fa5, kaggle_kernel, timeout 1.0h", rd["requester_dispatch"] == "ctx_2e6c8cd95fa5"
+      and rd["kind"] == "kaggle_kernel" and rd["timeout_h"] == 1.0 and rd["kernel_dir"] == "analysis_v21/H14_av734e2/kernel_Av734e2")
 errs, _ = mb.expq.validate(rd, mb.expq.Config(repo_root=str(ROOT)))
 check("R2 expq.validate 오류 0", errs == [], errs)
 check("R3 download_dir 비었거나 없음", not (ROOT / rd["download_dir"]).exists() or not any((ROOT / rd["download_dir"]).iterdir()))

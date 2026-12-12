@@ -1,0 +1,32 @@
+PASS N1 셀 수 = 기준 + 1 41 -> 42
+PASS N2 새 셀 = NEW_CELL, 후처리 셀 바로 뒤 자리 35
+PASS N3 바뀐 기존 셀 = infer.py 셀 하나 [24]
+PASS N4 infer.py에서 없어진 줄 = 지정 세 줄뿐 ['def write_pred(pred, tag):', '    write_pred(decide(P), tag)', "            write_pred(probs.argmax(1), 'final blend with native q8')"]
+PASS N5 save_final_logits 줄 그대로(FINAL_LOGITS 안 바뀜) 
+PASS N6 마크다운 · 노트북 metadata 같음 
+PASS N7 pool 판 20 assert 셀 그대로 
+PASS N8 기준 노트북 sha = 제출한 Av734p20(ce234b4f…) ce234b4f0c5d
+PASS M1 메타 차이 = id · title · code_file ['code_file', 'id', 'title']
+PASS M2 비공개 · 인터넷 끔 · GPU T4 · docker_image 없음 
+PASS M3 폴더 노트북 하나 
+PASS F1 겹침 없는 묶음 → 그대로 {'groups': 0, 'rows': 0, 'changed': 0}
+PASS F2 겹치는 묶음 → 묶음 안 라벨 모두 다름, 겹침 없던 묶음은 그대로, 최대 합 {'groups': 2, 'rows': 8, 'changed': 4}
+PASS F3 묶음 없음(모두 1행) → 그대로 {'groups': 0, 'rows': 0, 'changed': 0}
+PASS F4 크기 19 묶음 → 건너뜀 {'groups': 0, 'rows': 0, 'changed': 0}
+E2 final labels: {'groups': 0, 'rows': 0, 'changed': 0}
+PASS F5a 새 셀: 겹침 없음 → OUT 바이트 그대로 
+E2 final labels: {'groups': 2, 'rows': 8, 'changed': 4}
+PASS F5b 새 셀: 겹침 → e2_assign과 같은 라벨로 OUT 고침 
+E2 SKIPPED, labels unchanged: FileNotFoundError(2, 'No such file or directory')
+PASS F5c 새 셀: Gte 파일 없음 → OUT 바이트 그대로(SKIPPED) 
+E2 final labels: {'groups': 0, 'rows': 0, 'changed': 0}
+PASS F5d 새 셀: 묶음 없음 → OUT 바이트 그대로 
+E2 selftest ok {'groups': 1, 'rows': 2, 'changed': 1}
+PASS F5e FAST_COMMIT 경로: selftest만, OUT 그대로 
+PASS F6a infer.py compile, e2_assign · write_pred(S=None) 정의, 부르는 두 곳이 점수를 넘김 ['write_pred(decide(P), tag, decide_scores(P))', "write_pred(probs.argmax(1), 'final blend with native q8', np.log(np.maximum(probs, 1e-15)))"]
+PASS F6b write_pred(S) → e2_assign 라벨을 씀, Gte 저장 부름 [('save', '/kaggle/temp/e2_gte.npy', 40), ('E2 groups (infer.py)', {'groups': 2, 'rows': 8, 'changed': 4})]
+PASS F6c write_pred(S 없음) → 그대로 
+PASS R1 요청자 = T1 v21-H14 ctx_2e6c8cd95fa5, kaggle_kernel, timeout 1.0h 
+PASS R2 expq.validate 오류 0 []
+PASS R3 download_dir 비었거나 없음 
+== CHECK AV734E2 PASS ==

@@ -21,8 +21,8 @@ import expq  # noqa: E402
 
 BASE = ROOT / "analysis_v20/H19_av734/kernel_Av734p20"
 OWNER = "blkbeansoymilk"
-SLUG = "ntl-v21-h14-av734e2"
-JOB = "v21_h14_av734e2"
+SLUG = "ntl-v21-h14-av734e2b"   # R70 새 슬러그(00:40 S1), 노트북 바이트 그대로
+JOB = "v21_h14_av734e2b"
 REQUESTER = dict(requester_name="T1 v21-H14", requester_dispatch="ctx_2e6c8cd95fa5")
 DONE = "rows: [245586] (v20 = 245,586)"
 POST_MARK = "Starting Apex Grandmaster V2 Post-Processing Stage"
@@ -137,10 +137,10 @@ def build():
 
     r = dict(REQUESTER, kind="kaggle_kernel",
              title="v21-H14 Av734e2: Av734p20(LB 0.734) + E2 묶음 안 라벨 중복 없음 한 단계(infer.py write_pred + 후처리 셀 뒤 새 셀). "
-                   "FAST_COMMIT 짧은 경로(입력 점검 + pool 판 20 assert + E2 selftest + CPU 미리보기), hard 0.3h, T4×2. 제출은 S1",
-             job_id=JOB, kernel_dir="analysis_v21/H14_av734e2/kernel_Av734e2", download_dir="out/v21/H14/kernel_out_Av734e2",
-             outputs=["out/v21/H14/kernel_out_Av734e2/submission.parquet", "out/v21/H14/kernel_out_Av734e2/variant-proof.json"],
-             done_marker=DONE, fail_marker="H3 FAIL", timeout_h=0.3)
+                   "FAST_COMMIT 짧은 경로(입력 점검 + pool 판 20 assert + E2 selftest + CPU 미리보기), hard 1.0h(R70 새 슬러그 b), T4×2. 제출은 S1",
+             job_id=JOB, kernel_dir="analysis_v21/H14_av734e2/kernel_Av734e2", download_dir="out/v21/H14/kernel_out_Av734e2b",
+             outputs=["out/v21/H14/kernel_out_Av734e2b/submission.parquet", "out/v21/H14/kernel_out_Av734e2b/variant-proof.json"],
+             done_marker=DONE, fail_marker="H3 FAIL", timeout_h=1.0)
     (HERE / "req").mkdir(exist_ok=True)
     (HERE / "req/av734e2.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     errs, _ = expq.validate(r, expq.Config(repo_root=str(ROOT)))
