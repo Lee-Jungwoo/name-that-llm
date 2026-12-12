@@ -1,0 +1,32 @@
+[PASS] 1 payload sha = A pin: 8e955eb2ef80
+[PASS] 1 payload run_pipeline has --shrink-min, --user-template; ll_model 160 tokens
+[PASS] 1 ntl-segrun pin = A: a9e071e1529b
+[PASS] 1 A's V1 config: no pack, ubatch-div 1, seq-batch 8, no prefetch
+[PASS] 5 guard 1.2 <= 1.6 h
+[PASS] 5 guard 1.4 <= 1.6 h
+[PASS] 5 guard sum <= 2.6 h: 2.60
+[PASS] 1 rows_900: 900 unique ids
+[PASS] 4 iq3: cells setup, keys, run, check; no placeholder
+[PASS] 4 iq3 cell setup compiles
+[PASS] 4 iq3 cell keys compiles
+[PASS] 4 iq3 cell run compiles
+[PASS] 4 iq3 cell check compiles
+[PASS] 2 iq3: run call args
+[PASS] 3 iq3: private, GPU, no internet, no docker_image, T4 as A
+[PASS] 3 iq3: ntl-glm-prefix-ab attached by A, segments = A's GLM-5.3 inputs
+iq3: ntl-v21-h2-p0-iq32 notebook sha256 98d8f90c76cc bytes 64425
+[expq] 남의 출처 3개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq3xxs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq3xxs-segs-b-mirror2, kernel_sources estopadilla/ntl-glm-prefix-ab
+[PASS] 5 iq3: expq.validate: []
+[PASS] 4 iq4: cells setup, keys, run, check; no placeholder
+[PASS] 4 iq4 cell setup compiles
+[PASS] 4 iq4 cell keys compiles
+[PASS] 4 iq4 cell run compiles
+[PASS] 4 iq4 cell check compiles
+[PASS] 2 iq4: run call args
+[PASS] 3 iq4: private, GPU, no internet, no docker_image, T4 as A
+[PASS] 3 iq4: ntl-glm-prefix-ab attached by A
+iq4: ntl-v21-h2-p0-iq42 notebook sha256 988046411a1a bytes 64402
+[expq] 남의 출처 3개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq4xs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq4xs-segs-b-mirror2, kernel_sources estopadilla/ntl-glm-prefix-ab
+[PASS] 5 iq4: expq.validate: []
+[PASS] 4 the two notebooks differ only in ARM / SEG_PATTERN / GUARD_H: ["ARM = 'iq3'                 # 'iq3' (A's segments, control) or 'iq4' (IQ4_XS segments)", "SEG_PATTERN, SEG_N = 'glm53_iq3xxs-seg*-of-19-*.gguf', 19", 'GUARD_H = 1.2           # quota cap: run_pipeline --budget-s ends here (shrinks to the top texts, never below SHRINK_MIN)']
+== MAKE P0 PASS (27/27) ==
