@@ -9,6 +9,7 @@ from transformers import AutoConfig, AutoModel, AutoTokenizer
 ap = argparse.ArgumentParser(); ap.add_argument('--base', required=True); ap.add_argument('--adapters', required=True)
 ap.add_argument('--train', required=True); ap.add_argument('--out', required=True); ap.add_argument('--bs', type=int, default=4)
 ap.add_argument('--names', default='q8v5_f0,q8v5_f1,q8v5_f2,q8v5_f3,q8v5_f4,q8v5'); ap.add_argument('--limit', type=int, default=0); ap.add_argument('--device', default='cuda:0')
+ap.add_argument('--fold_npz', default='')   # v21-H18: q8v5_f<k>는 B0 fold k 행만 셈(정직 OOF 행), full은 모든 행
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = False
 torch.set_grad_enabled(False)   # 병합(W +=)이 leaf requires_grad 오류를 내지 않게(02:10 smoke FAIL 고침)
@@ -56,8 +57,12 @@ for name in a.names.split(','):
     H = torch.load(os.path.join(ad, 'heads.pt'), map_location='cpu') if os.path.exists(os.path.join(ad, 'heads.pt')) else dict(load_file(os.path.join(ad, 'heads.safetensors')))
     hid = H['norms.0.weight'].shape[0]; norms = [torch.nn.LayerNorm(hid) for _ in L]
     for i, nm in enumerate(norms): nm.load_state_dict({'weight': H[f'norms.{i}.weight'], 'bias': H[f'norms.{i}.bias']})
-    Z = np.zeros((len(texts), hid * len(L)), np.float32); redo = 0; t = time.time()
-    for b in batches:
+    Z = np.zeros((len(texts), hid * len(L)), np.float32); redo = 0; t = time.time(); bl = batches
+    if a.fold_npz and name.rsplit('_', 1)[-1].startswith('f'):
+        _fz = np.load(a.fold_npz, allow_pickle=True); _k = list(_fz['pair_fold_to_adapter'].astype(int)).index(int(name.rsplit('_f', 1)[1]))
+        _rows = np.flatnonzero(_fz['fold'].astype(int)[:len(texts)] == _k); _o = _rows[np.argsort([len(enc[j]) for j in _rows])]
+        bl = [_o[i:i + a.bs] for i in range(0, len(_o), a.bs)]
+    for b in bl:
         r = feats(b, norms)
         if r is None:
             m.to(torch.bfloat16); r = feats(b, norms, check=False); m.to(torch.float16); redo += 1
@@ -66,7 +71,7 @@ for name in a.names.split(','):
         W -= ((B.to(W.device, torch.float32) @ A_.to(W.device, torch.float32)) * scale).to(W.dtype)
     np.save(os.path.join(a.out, f'Z_{name}.npy'), Z.astype(np.float16))
     np.savez(os.path.join(a.out, f'heads_{name}.npz'), **{k: v.float().numpy() for k, v in H.items() if k.startswith(('plain', 'centered'))})
-    info[name] = dict(lora_modules=len(deltas), lora_keys=sum('.lora_A.' in k for k in sd), redo=redo, seconds=round(time.time() - t, 1), finite=bool(np.isfinite(Z).all()))
+    info[name] = dict(rows=int(sum(len(b) for b in bl)), lora_modules=len(deltas), lora_keys=sum('.lora_A.' in k for k in sd), redo=redo, seconds=round(time.time() - t, 1), finite=bool(np.isfinite(Z).all()))
     log(name, json.dumps(info[name])); del sd, deltas; gc.collect()
     if torch.cuda.is_available(): torch.cuda.empty_cache()
 json.dump(dict(info=info, n=len(texts), bs=a.bs, torch=torch.__version__, gpu=torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'cpu'), open(os.path.join(a.out, 'feats_info.json'), 'w'), indent=1)
