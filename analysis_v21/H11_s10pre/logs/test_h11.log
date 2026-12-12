@@ -1,0 +1,22 @@
+[PASS] 1 원판에서 사라진 줄 = 1.1에 적은 7줄: 7줄
+[PASS] 1 고친 infer.py 컴파일
+    줄 수 645 → 750 (+105)
+[PASS] 추출: 함수 8개 + 상수 2개: 10
+[PASS] 2 prm 저장 → 읽기 왕복: scores 바이트 같음
+[PASS] 3 같은 입력 → 같은 키
+[PASS] 3 bs 바뀜 → 다른 키
+[PASS] 3 어댑터 순서 바뀜 → 다른 키
+[PASS] 3 마운트 앞부분만 다름 → 같은 키
+[PASS] 3 torch 판 바뀜 → 다른 키
+[PASS] 3 train.csv 바뀜 → 다른 키
+[PASS] 4(i) 플래그 없음 → live 길(train 패스 1번): [('train', 'q14v5')]
+[PASS] 4(iv) dump: ztr · prm · manifest 꼴: ['prm_q14v5.npz', 'trpre_manifest.json', 'ztr_q14v5.npy']
+[PASS] 4(iv) dump 런 출력 = live 출력(바이트)
+[PASS] 4(ii) pre 맞음 → train 패스 없음(want_zte 길): [('zte', 'q14v5')]
+[PASS] 4(ii) pre 출력 = live 출력(바이트)
+[PASS] 4(iii) 키 다름 → MISMATCH 줄 + live 길: [('train', 'q14v5')]
+[PASS] 4(iii) prm 파일 바뀜(sha) → MISMATCH + live
+[PASS] 4(iii) 폴더 없음 → MISSING + live(예외 없음)
+[PASS] 4(iv) check: live 길 + check json(같은 Z → 차 0, pass_a · pass_b): {"ztr_max_abs_diff": 0.0, "argmax_agree_preZ_prePrm": 1.0, "test_gauss_argmax_equal": true, "error": null}
+[PASS] 4(iv) 음성 대조: 다른 Ztr → pass_a False: 6.361, argmax 0.8821785846609855
+== TEST H11 PASS ==

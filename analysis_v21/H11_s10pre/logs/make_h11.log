@@ -1,0 +1,27 @@
+[PASS] 셀 27에서 q14v5 · q8v5 dict를 찾음(gauss 0.70 · 0.44)
+[PASS] 기준 Av734p20 노트북 sha = 제출한 판(ce234b4f…)
+[PASS] model_sources 문자열이 A와 같음: qwen-lm/qwen-3/Transformers/8b-base/1
+[PASS] model_sources 문자열이 A와 같음: qwen-lm/qwen-3/Transformers/14b-base/1
+[PASS] dataset_sources가 A에 있음: dhruvtibarewal/nlm-l24-adapters
+[PASS] dataset_sources가 A에 있음: dhruvtibarewal/nlm-l24-adapters-v5
+[PASS] kernel_trpre: 코드 셀 컴파일 · writefile 셀 3개(pipe · gauss · 고친 infer)
+[PASS] kernel_trchk: 코드 셀 컴파일 · writefile 셀 3개(pipe · gauss · 고친 infer)
+[PASS] K1 · K2 메타: 비공개, docker_image 없음, T4
+[PASS] tp: 셀 27 고칠 곳 각 1번 · 셀 24 = 원판 infer.py
+[PASS] tp: 셀 3 입력 목록 고칠 곳 1번
+[PASS] tp: 바뀐 셀 = [3, 24, 27], 셀 27은 더한 줄 3개뿐: [3, 24, 27], 3
+[PASS] tp: 메타 차이 = id · title · code_file · dataset_sources(+1), docker_image 없음, 비공개: ['code_file', 'dataset_sources', 'id', 'title']
+[PASS] pftp: 셀 27 고칠 곳 각 1번 · 셀 24 = 원판 infer.py
+[PASS] pftp: 셀 3 입력 목록 고칠 곳 1번
+[PASS] pftp: prefetch 줄이 셀 29에 한 번: [29]
+[PASS] pftp: 바뀐 셀 = [3, 24, 27, 29], 셀 27은 더한 줄 3개뿐: [3, 24, 27, 29], 3
+[PASS] pftp: 메타 차이 = id · title · code_file · dataset_sources(+1), docker_image 없음, 비공개: ['code_file', 'dataset_sources', 'id', 'title']
+[expq] 남의 출처 2개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources dhruvtibarewal/nlm-l24-adapters-v5
+[PASS] 요청서 k1: expq.validate 오류 0: []
+[expq] 남의 출처 2개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources dhruvtibarewal/nlm-l24-adapters-v5
+[PASS] 요청서 k2: expq.validate 오류 0: []
+{
+ "k1_ipynb": "36874c7a646ad1bf2ce60ecd689dceaa1ceb7c85b4ec4af1f79a737992ffb582",
+ "k2_ipynb": "452f7da9f88e75a77d8068497757cbec44b6043964ee1a358edf962fc853fe4d"
+}
+== MAKE H11 PASS ==
