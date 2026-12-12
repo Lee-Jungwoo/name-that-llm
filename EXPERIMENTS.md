@@ -7697,3 +7697,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `4f952a3` → 덧붙임 `adc191a`(비 판 R1 ~ R4). 자세한 것: [result.md](analysis_v21/H28_famlik/result.md).
 - yuna5577 표(CC0) · B0 A 근사 OOF 0.6402 · H17 결정 틀. Gemma → Gemini −0.0004(9/10), Qwen3-8B → qwen 짝 −0.0030(0/8), Kimi-K3 → kimi 짝 −0.0007(0/2). head 단독 무리 안 BA가 세 회사 모두 Llama 대조 아래(0.377 < 0.427, 0.453 < 0.467, 0.381 < 0.529) → 같은 회사 효과 없음.
 - 사후 비 판: Kimi-K3 − Llama +0.0015(묶음, 바뀐 행 13, R43 시간으로 순손실). 남은 칸 G1 gpt-oss-20b GPT 무리 안(PC 3060 약 40분, E × p +0.00004).
+
+## 실험 21-H34. 공개 판독기 직교성(siddhantrajhans 정직 OOF · Ministral-3-8B 잠금 540) — R3-01 q38r 강한 PASS, R1-04 · R3-04 FAIL (서버 CPU 약 1분, 받기 약 4MB, GPU 0, 제출 0)
+- design `5f208c0`(결과 전). 자세한 것: [result.md](analysis_v21/H34_r3readers/result.md).
+- 기준 B = H5 M1b(w321 + nq8 + PB-115 mt_lr) 0.7109. q38r4 OOF(27B late) **+0.0200 [+0.0093, +0.0308]**(2 SD 0.0110), 다른 27B 대역을 먼저 넣어도 +0.0096 ~ +0.0111, 낮은 확신 25 % 행만 +0.0170.
+- q14_seth +0.0167 [+0.0059, +0.0270]이나 Gemini 3.7+3.8 재현율 −0.0133 → R1-04 FAIL. Ministral 540행 +0.0019 [−0.0093, +0.0130] → FAIL.
+- 다음: q38r 카드는 베이스(bf16/NF4 Qwen3.8-27B, 그쪽 사본 미공개) · R43 여유 0.275h가 관문 → 25 % 행 판 + H11 TRPRE로 Kaggle P0(약 0.5h GPU, S1 승인). R1-01 ATLAS는 GPU P0 설계만.
