@@ -58,3 +58,11 @@
 - 채점 런 시간: prm 파일만 바뀌므로 Av734oof와 같습니다(train 패스 없음 0.167h 아낌 그대로). V1 덮개 변화 0 → 20 % 문턱과 무관합니다.
 - 예산: Kaggle GPU ≤ 0.8h(특징 ≤ 0.6h + FAST_COMMIT 0.1h), 서버 CPU ≤ 1h(`nice -n 10`, 2스레드), 제출 0, 받기 ≤ 2 GB(df 먼저, 특징은 쓰고 바로 지움).
 - 커널 코드 점검: 서버에 torch가 없어 scratchpad CPU venv(torch 2.15 cpu, transformers 5.27)에서 작은 무작위 Qwen3 설정 + 가짜 LoRA로 smoke합니다(행 고르기 · 병합 되돌림 · 저장 꼴 · 시간 가드).
+
+## 6. PC 길 덧붙임 (05:2x, 결과 전; S1 05:15 "PC 결과가 먼저면 그것으로")
+- Kaggle 칸 2가 Kaggle 쪽 대기라(q14oof 04:00 ~ 04:37 · q14oofb 04:38 ~ 04:56 QUEUED, probe6도 QUEUED) S1이 v21-H21 PC 판(run_pc21.sh)을 05:15에 띄웠습니다. **PC 끝 표시(`== H21 DONE PASS`)와 Kaggle q14oofc 가운데 먼저 나온 쪽을 씁니다.**
+- PC 산출을 H20 꼴로 줄이기: `from_pc.py`(numpy만, PC venv에서 돎) — Zown_q14v5 = fold k 행 ← q14v5_f{k}, 대리 fold = 전체 행을 센 f0 · f1, Zown_q8v5 ← H21 시간 가드 q8 특징, anchor = full 행 0 · 1. 줄인 것(약 1.2 GB)만 서버로 옮깁니다.
+- **관문 바꿈(PC 길만)**: anchor ≤ 1e-3(T4 대 T4 코드 일치 문턱)은 PC가 다른 GPU라 참고로만 적고, 대신 **H21 S1(PC full 특징 in-sample prm 대 H11 T4 prm, train argmax 일치 ≥ 0.995, `oof_prm14.json` pc_t4_check = PASS)** 을 관문으로 씁니다(H21 design 2장과 같음). K0(≥ 0.97)는 그대로 다시 잽니다.
+- **q8 항이 없을 때**(H21 시간 가드로 q8 특징을 못 셈): 기준 · 후보 = L_A + W14·S14(in-sample / OOF)로 재고, 판정은 (i) · (ii) · (iii) 셋으로 합니다((iv)는 해당 없음). 판정 문턱 값은 3.2장 그대로입니다.
+- 배포 prm은 `make_oof2.py --pc`가 PC Zoof14로 맞춥니다(H21 `oof_prm14.py`와 같은 gauss.fit · cfg · y 순서; 두 prm sha가 같은지 result에 적음). manifest fit_env = PC RTX 3060 fp16.
+- 대리 fold는 PC 길에서 f0 · f1 둘입니다(f2는 자기 행만).

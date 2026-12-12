@@ -17,7 +17,7 @@ SRC = ROOT / "analysis_v21/H18_q8oof/kernel_Av734oof"; SRC_NB = SRC / "ntl-v21-h
 OLD, NEW = "ntl-v21-h18-oofprm-ds", "ntl-v21-h20-oofprm2-ds"; SLUG = "blkbeansoymilk/ntl-v21-h20-oofprm2-av734"; DSLUG = "blkbeansoymilk/" + NEW
 DISPATCH = "ctx_ba8df7aac4b3"
 KAGGLE_META = {"accelerator": "nvidiaTeslaT4", "isInternetEnabled": False, "language": "python", "sourceType": "notebook", "isGpuEnabled": True}
-fd, pj = Path(sys.argv[1]), Path(sys.argv[2]); TEST = "--test" in sys.argv
+fd, pj = Path(sys.argv[1]), Path(sys.argv[2]); TEST = "--test" in sys.argv; PC = "--pc" in sys.argv   # design 6장: 특징이 H21 PC(RTX 3060 fp16)에서 옴
 OR = Path(sys.argv[sys.argv.index("--test") + 1]) if TEST else ROOT
 DS = OR / "out/v21/H20/ds"; KDIR = (OR / "kernel_Av734oof2") if TEST else HERE / "kernel_Av734oof2"; REQ = (OR / "req") if TEST else HERE / "req"
 ok = True
@@ -59,8 +59,8 @@ check("prm은 H11 in-sample과 다름", info["changed_W"] > 0)
 # ---- (2) 데이터셋 ----
 shutil.copy2(H18DS / "prm_q8v5_oof.npz", DS / "prm_q8v5_oof.npz")
 check("prm_q8v5_oof = H18 바이트", sha(DS / "prm_q8v5_oof.npz") == man["readers"]["q8v5"]["prm_sha256"])
-m2 = json.loads(json.dumps(man)); m2["v21_h20"] = "q14v5 prm fit on honest OOF train features (fold adapters q14v5_f0..f4 on their own B0 fold rows, Kaggle T4 fp16, kernel ntl-v21-h20-q14oof); q8v5 = H18 OOF prm unchanged; keys unchanged (H11 T4 env)"
-e = m2["readers"]["q14v5"]; e.update(prm="prm_q14v5_oof.npz", prm_sha256=sha(pth), info=p["info"], fit_src="oof", fit_env="Kaggle T4 fp16 (feats, ntl-v21-h20-q14oof) + server CPU gauss.fit")
+m2 = json.loads(json.dumps(man)); m2["v21_h20"] = "q14v5 prm fit on honest OOF train features (fold adapters q14v5_f0..f4 on their own B0 fold rows, " + ("PC RTX 3060 fp16, v21-H21" if PC else "Kaggle T4 fp16, kernel ntl-v21-h20-q14oof") + "); q8v5 = H18 OOF prm unchanged; keys unchanged (H11 T4 env)"
+e = m2["readers"]["q14v5"]; e.update(prm="prm_q14v5_oof.npz", prm_sha256=sha(pth), info=p["info"], fit_src="oof", fit_env=("PC RTX 3060 fp16 12+12 split (feats, v21-H21 run_pc21.sh) + server CPU gauss.fit" if PC else "Kaggle T4 fp16 (feats, ntl-v21-h20-q14oof) + server CPU gauss.fit"))
 (DS / "trpre_manifest.json").write_text(json.dumps(m2, indent=1, default=str))
 (DS / "dataset-metadata.json").write_text(json.dumps({"title": NEW, "id": DSLUG, "licenses": [{"name": "CC0-1.0"}], "isPrivate": True}, indent=1) + "\n")
 m3 = json.loads((DS / "trpre_manifest.json").read_text())
