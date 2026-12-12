@@ -9,7 +9,7 @@
 
 | 줄 | 진행 | 대기 |
 |---|---|---|
-| Kaggle GPU (할당량 13h34m 남음, 사용자 07:3x) | **T4만 자리 없음 · P100은 돎**(p100probe1 07:28 push → 07:3x COMPLETE). T4 커널(H35 · H37)은 지움. 이제 GPU P0는 machine_shape NvidiaTeslaP100(16GB 1장)으로: H37 관문 P0(P100판, 시간은 T4 환산 정보용). 채점 런 · FAST_COMMIT은 T4×2 판 그대로(제출 커밋은 T4 자리 날 때) | H19 09:02 자동 제출(이미 COMPLETE) |
+| Kaggle GPU (할당량 13h34m 남음, 사용자 07:3x) | **T4×2 칸만 막힘 · 1 GPU 세션은 돎**(p100probe1 07:28 push → 07:3x COMPLETE, 로그상 실제 GPU = Tesla T4 1장). T4 커널(H35 · H37)은 지움. 이제 GPU P0는 machine_shape NvidiaTeslaP100 요청(= 지금은 T4 1장)으로: H37 관문 P0(P100판, 시간은 T4 환산 정보용). 채점 런 · FAST_COMMIT은 T4×2 판 그대로(제출 커밋은 T4 자리 날 때) | H19 09:02 자동 제출(이미 COMPLETE) |
 | Kaggle TPU v5e-8 (20h/주, 이번 주 안 씀 — 사용자 화면 20h/20h) | 07:28 TPU probe tprobe2 push(다시 시도). 돌면 작은 TPU 판 카드 | — |
 | WSL 3060 (PC) | H22 03:55 ~ 04:45(묶음 → 닫음) → v21-H25 gauss 몫 PC 04:53 ~ 05:11 끝( 디스크 70 % 문턱 때문에 쓰지 않는 Qwen3-4B-Base 7.6GB 지움 → 69 %). PC에 남은 베이스: Qwen3-8B(H25) · Qwen3-14B(H21 B안) · deberta-v3-large → 빔 05:11 ~ 05:15 → v21-H21 05:15 ~ 05:40(PASS, 특징 3.4G 지움) → H32 K4 ICL 05:5x ~ 06:1x(FAIL) → R2-03 PC판 06:15 ~ 07:24(H24 판정 중) → 빔(07:24~); Qwen3-14B-Base 28G 지움(H21 끝, df 57 %) → H37 q38r PC판(27B NF4 층 나눔, 32행 probe 관문) 30분 안 | 다음 PC 카드: H26 ~ H29 · 웹 조사 카드 |
 | Colab 무료 T4 (사용자 12-13 04:0x 다시: 1h 단위, 무료만, ntl- 세션만; 동시 둘째 T4는 05:31 'Allocation refused') | **진행: `ntl-v21h24f` 07:20:52 ~ (하드 08:07) R2-03 seed 2**. 끝난 세션 5개 1.8h: a 묶음 +0.0041 · b 묶음 +0.0015 · R2-03 묶음 +0.0030 · R2-04 묶음 fold0 +0.0037 · e H40bi BiScope 특징(06:52 ~ 07:11, 참고 판정 기각 −0.0133) | 대기: H44 GPU 점수 후보 → 없으면 H12 GPT class LM adisak 패널 넓힌 1h 판. 다음 세션: f 끝나고 30분 안 |
