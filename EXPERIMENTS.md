@@ -7766,6 +7766,12 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - FAIL 칸: GLM 이진 BA Δ −0.0200(형제 칸은 포화), 교정 IQ3-full loss3 0.1946(문턱 0.2096 ± 0.01; 공개 0.2096은 IQ3-A 0.2099와 맞음 → design 팔 짝짓기 잘못, R55로 명시), 섞음 대조 +0.0007(> 0, 잡음 안).
 - 장부(추정): V1 1.56h(A 창 2.10h), 덮개 0.243 → 0.327, 남는 약 0.54h(H35 자리). R76: 78층 + top, int4 g64 열쇠가 glm_reader와 맞음, 토크나이저 · 특징표 sha 일치. 본판 입력 53 > 50이라 죽은 입력 ≥ 3개를 빼야 합니다.
 
+## 실험 21-H35. Kimi-K3 INT3 층 스트림 우도 단계 — R76 PASS · R43 장부 끝, Kaggle P0 미실행(미결: 주간 GPU 할당량, 커널 v1 QUEUED) (서버 CPU 약 3분, GPU 0, 받기 73MB, 제출 0)
+- design `ec0220b`(결과 전) + 덧붙임 `d6ef211` · `cc7dad2` · `98b50f2` · `8044f5d`. 자세한 것: [result.md](analysis_v21/H35_kimi/result.md).
+- R76: andy2709/kimi-k3-int3-t4 94조각 머리를 받아 siddhant `kimi_reader.py`와 대조 → PASS(I32 368개 포함 모든 형이 로더 DT 안, 이름 34 · INT3 꼴 92층 · 특수 토큰 일치, 1.189 TB).
+- R43: A 혼자 위 모든 판이 V1 덮개 < 20 %(V1이 낼 수 있는 985 s < Kimi 한 패스 1,800 s). H36 INT4 V1 위 B1은 후보 ≤ 440글일 때만, Flash도 INT4면(또는 V1 0.60h) Kimi + q38r까지 덮개 0.267 ~ 0.327.
+- P0(train 584행, 판정 문턱 AUC ≥ 0.90 ∧ nested Δ ≥ +0.005, B안 합친 대리 R74)는 커널 `ntl-v21-h35-p0` v1이 07:08부터 QUEUED라 결과 없음. selftest 누설 상한 Δ +0.0089.
+
 ## 실험 21-H45. Av734p20 버그 의심 둘(단독 행 온도 · pngy "" 마커) — 둘 다 코드상 재현, 대리 효과 0 · R1B-03 대리 없음 · olegzholobov 겹침 0 (서버 CPU 약 2분, GPU 0, 제출 0)
 - design `5797755`(결과 전). 자세한 것: [result.md](analysis_v21/H45_bugs/result.md).
 - (i) infer.py `blend` 전역 active 16: 단독 행은 묶음 행보다 무게 합 비 0.8365배(16 %, agy의 30 %는 svc4 12 빠뜨림)로 평탄. 행별 무게 고침 F1은 Sinkhorn 길 대리(H25 표본 9,000행, 단독 몫 0.4) **Δ +0.0000 [−0.0004, +0.0003]**(1 / 1, 바뀐 결정 4) → 형식상 고침 카드, agy 강한 기준 FAIL. NLL 최적 상대 배율 1.107(F1은 1.195). native 길은 대리 없음. test 영향 약 2 ~ 4행(추정).
