@@ -7519,3 +7519,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - `judge_nq8_p0.py`(결과 전 f2fb4a1): 단독 BA 0.5833 vs 공개 OOF 0.6259, Δ −0.0426 [−0.0766, −0.0089], P(Δ>0) 0.007, 고침 29 / 망침 52, f 0.207 → **FAIL**. v20-H4 dist_guard FAIL(plain 과신 Δm +0.059, 온도 0.82 뒤에도 클래스 차 0.028 > 0.025).
 - 파일: [result.md](analysis_v20/H2_cellretrain/result.md) "P0 결과", `logs/nq8f0_judge.log`.
 - 삭제함: fold 0 가중치 171 MB. 남김: `out/v20/H2/nq8f0_out/`(268 KB).
+
+## 실험 20-H19. Av734p20 — 공개 0.734(lightningv08 CLI 판 46) 사본 + Open Pool 판 20 — 커밋 PASS, 제출 대기(S1) (Kaggle T4×2 커밋 5분, 제출 0)
+
+- design `1a21a92` · 빌드 `1e891e5`. 바뀐 것: pool 칸 한 개 + 장착 점검 셀 3 · 6 · 7의 슬러그 한 단어 + assert 셀(셀 8 앞). 나머지 바이트는 공개 판 그대로(GLM tbn12321 mirror2, `sanpier/ntl-classlm-gpt4` Apache 2.0, CLM_W 0.5).
+- (a) 0.734의 pool 판은 판 20(추정, Av22c 0.629 근거). raw 판은 짓지 않음. B안 S734p20(sanpier 판 2 사본) 빌드만.
+- 커널 `blkbeansoymilk/ntl-v20-h19-av734p20` v1 COMPLETE. 로그 `rows: [245586] (v20 = 245,586)`, `inputs checked: 36 absent: []`. 미리보기 sha256이 공개 커밋과 같음.
+- 판정(결과 전): LB ≥ 0.731 PASS(v21 기준 교체 제안). 기준 Av20c 0.729. 자세한 것은 `analysis_v20/H19_av734/result.md`.
