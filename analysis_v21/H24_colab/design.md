@@ -101,3 +101,7 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
 - 같은 atl8_stage1, source 5 ~ 8(원작자 `atl_fusion_avg14g_s1set4_t4.json`의 gemini sources; 원작자는 14B 특징만 씀 — 8B Gemini는 아직 아무도 안 잼). 러너 `vm_run_atlas8gem.sh`(fp16 · `--emb_cpu --head_stream`, 관문 = GPT · Claude 16행 재현으로 적재 확인 — Gemini 8B 참조값은 공개 안 됨).
 - 바탕 = B + q38r4 + ATLAS(GPT · Claude, judge_atlas.py PASS 판 그대로 다시 셈) BA 0.7398. 행 = 바탕 top-2에 Gemini 라벨 **609행**(낮은 확신 먼저), 609 × 4 ≈ 2.4k 통과(≈ 8분).
 - 판정(`atlas_gem.py judge`): 같은 fuse. **PASS** = Δ ≥ max(+0.006, 2 SD) ∧ 95 % 아래 > 0 ∧ Gemini 고침 > 1.5 × 망침; 묶음 0 < Δ; FAIL Δ ≤ 0. selftest(`logs/selftest_atlas_gem.log`): 무작위 Δ +0.0000 · 누설 +0.0570 PASS.
+
+### ATLAS 8B 넓힌 판 PC (S1 08:5x (a); 측정, 판정 아님 — 결과 전 커밋)
+- `run_pc_atlas8w.sh`: GPT source로 top-2 밖 1,737행, Claude source로 top-3 밖 1,578행(바탕 B + q38r4의 낮은 확신 먼저) → `pcw/{gpt_rest,claude_rest}.npy`.
+- 몫 곡선(H49 시간 가드 근거): 행을 가족별 **낮은 확신 순**으로 q % 까지 넣었을 때(q = 10, 20, …, 100 % of 2,699, 원래 top-k 고르기 무시) judge_atlas.py와 같은 fuse로 Δ · CI. 따로 원래 top-k 안에서 낮은 확신 q % 까지만(시간 가드가 top-k 행 일부만 셀 때)의 Δ도 같이. 문턱 없음(측정), 기본 판정은 PASS 판 그대로.
