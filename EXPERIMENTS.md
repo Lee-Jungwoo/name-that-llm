@@ -7576,5 +7576,5 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
   - ④ CLM 9h 가드 ≈ 0(보호)
   - 합 약 +0.003이고, 셋 다 "노드가 느린가"에 묶여 있습니다.
 - 안 함: V1_COST 다시 맞춤(모의상 이득 없음), max-cover 올리기(곡선 평평), GSQ 몫 0(R69), Fable · Kimi · Gemini 형제(닫힘).
-- 추천 첫 카드: v21-H5 V1 prefetch P0(H7 꼴, Flash · GLM-5.3 × {없음, prefetch} 400글, 점수 바이트 같음 ∧ 시간 −15 % ∧ RAM < 27 GB → Av734p20 + 한 줄 커밋 · R69 1회 제출; GPU ≤ 1.6h).
+- 추천 첫 카드: V1 prefetch P0(번호는 S1)(H7 꼴, Flash · GLM-5.3 × {없음, prefetch} 400글, 점수 바이트 같음 ∧ 시간 −15 % ∧ RAM < 27 GB → Av734p20 + 한 줄 커밋 · R69 1회 제출; GPU ≤ 1.6h).
 - 삭제함: 없음.

@@ -136,7 +136,7 @@
 
 ## 3. 추천 첫 카드 · 한 줄 설계안
 
-**v21-H5 "V1 prefetch P0"**:
+**"V1 prefetch P0"(번호는 S1이 정함; v21-H5 ~ H7은 a9a2d1d에서 이미 씀)**:
 - 탐침: v19-H7 탐침 커널(`analysis_v19/H7_v1probe/kernel_v1probe2`) 꼴로 같은 노드에서 Flash · GLM-5.3 × {없음, `--prefetch`(+ `--prefetch-after`)}를 돌립니다. 각 400글이고, A V1 호출 그대로입니다(no pack, seq-batch 8, `--split-mid`, `--shrink-min` 없음).
 - 잴 것: 조각별 올리기 · 멈춤 · 계산 시간, 데이터셋별 차가운 읽기 MB/s, RAM 최대, 두 판 `*_scores.npz` 바이트 같음.
 - 문턱(결과 전): 점수 바이트 같음 ∧ Flash + GLM-5.3 전체 시간 −15 % 이상 ∧ RAM 최대 < 27 GB → **PASS**.
