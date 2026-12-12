@@ -11,7 +11,7 @@
 |---|---|---|
 | Kaggle T4×2 (동시 GPU 2, expq 칸 2, docker_image 고정 금지, 주 30h 토 09:00 갱신, 남은 약 19h 추정) | 칸1 · 칸2 = **빔(Kaggle 쪽 대기)**: v20-H20 gemp0c 끝(21:27, FAIL). v21-H2 qprobe1(20:23) · qprobe2(21:2x)는 우리 GPU 커널 없이도 QUEUED 30분 → 지움. R70: 워커 ctx_a30f2fc30d87이 22:30 qprobe3 → 10분 안 RUNNING이면 P0 iq33 · iq43(같은 바이트 새 슬러그, 합 ≤ 2.6h), 아니면 빔 · 다음 probe 23:3x | v21-H2 P0 판정 뒤 GPU 카드 없음(R72: 새 카드는 CPU T1에서) |
 | Kaggle TPU v5e-8 (20h/주, R49 48시간 안 지움) | `ntl-v20-h16-tpuws` v1 QUEUED(12-12 04:22 push, 약 18h). **22:5x R62 상한(18.5h) → 지우고 TPU probe 한 번**, probe도 QUEUED면 이번 주 TPU 빔(새 TPU 카드 안 지음). R65: 판정만 | 없음 |
-| WSL 3060 (PC) | **12-12 23:0x 다시 켬**(사용자). 12-11 19:35 끊김 원인 = **디스크 초과**(WSL 가상 디스크가 Windows 실제 공간보다 커져 오류로 WSL 꺼짐, 사용자 23:1x 확인; 앞의 '부하 · Windows 쪽 추정'은 틀림). 사용자가 WSL 용량을 줄임 → **PC 쓰기 전 df, 80 % 넘지 않게, 큰 파일은 필요한 것만, 판정 끝난 출력 · 캐시 바로 지움**. 22:39 df 114G / 246G(49 %). `/home/linux/jw/models`(Qwen3-8B-Base 등) 없어짐. 22:41 5분 GPU 부하 smoke(9.5 GiB GPU + RAM 6 GiB, 디스크 쓰기 없음, `out/v21/pcsmoke/`) | 카드는 v21-H4 ~ H7 아이디어 T1에서 E × p 순 |
+| WSL 3060 (PC) | **12-12 23:0x 다시 켬**(사용자). 12-11 19:35 끊김 원인 = **디스크 초과**(WSL 가상 디스크가 Windows 실제 공간보다 커져 오류로 WSL 꺼짐, 사용자 23:1x 확인; 앞의 '부하 · Windows 쪽 추정'은 틀림). 사용자가 WSL 용량을 줄임 → **PC 쓰기 전 df, 80 % 넘지 않게, 큰 파일은 필요한 것만, 판정 끝난 출력 · 캐시 바로 지움**. 22:39 df 114G / 246G(49 %). `/home/linux/jw/models`(Qwen3-8B-Base 등) 없어짐. 22:41 5분 GPU 부하 smoke(9.5 GiB GPU + RAM 6 GiB, 디스크 쓰기 없음, `out/v21/pcsmoke/`) **PASS**(300 s, GPU 100 % · 144 W · 77 °C · 10.2 GiB, RAM 여유 15.5 GB, 디스크 49 %, VM 그대로). **빔(R8)**: PC 카드는 H5 · H6 결과에서 | 카드는 v21-H4 ~ H7 아이디어 T1에서 E × p 순 |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
 
 ## 진행 중 (앞 번호로 끝냄, v21 0.734 위에서 판정)
