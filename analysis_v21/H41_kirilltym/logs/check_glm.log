@@ -1,0 +1,20 @@
+2699 passages   150 distinct prompts   18 labels
+INT4 + Flash   fold 1/5   540 held-out passages
+INT4 + Flash   fold 2/5   539 held-out passages
+INT4 + Flash   fold 3/5   540 held-out passages
+INT4 + Flash   fold 4/5   540 held-out passages
+INT4 + Flash   fold 5/5   540 held-out passages
+INT4 + Flash   3-way log loss 0.18079   GLM family AUC 0.93861   sibling AUC 0.99284
+Loss by prompt fold [0.18761 0.17461 0.18777 0.17545 0.1785 ]
+IQ3 + Flash   fold 1/5   540 held-out passages
+IQ3 + Flash   fold 2/5   539 held-out passages
+IQ3 + Flash   fold 3/5   540 held-out passages
+IQ3 + Flash   fold 4/5   540 held-out passages
+IQ3 + Flash   fold 5/5   540 held-out passages
+IQ3 + Flash   3-way log loss 0.20955   GLM family AUC 0.90437   sibling AUC 0.99093
+Loss by prompt fold [0.21982 0.20649 0.22707 0.20084 0.19355]
+Change in 3-way loss (INT4 minus IQ3) -0.02876   95% prompt bootstrap [-0.04234, -0.01531]
+
+real	20m52.256s
+user	9m21.808s
+sys	0m7.207s

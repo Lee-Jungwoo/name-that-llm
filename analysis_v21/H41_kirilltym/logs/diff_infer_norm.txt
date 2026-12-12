@@ -1,0 +1,310 @@
+--- A/infer.py
++++ K/infer.py
+@@ -1,4 +1,4 @@
+-import os, sys, time, gc, argparse, json, re
++import os, sys, time, gc, argparse, json
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+-import numpy as np, pandas as pd, scipy.sparse as sp, torch
++import numpy as np, pandas as pd, torch
+ from pipe import pipelined, spans_devices
+@@ -11,12 +11,4 @@
+ p.add_argument('--save_final_logits', default='')
+-p.add_argument('--comp_path', default='')
+-p.add_argument('--comp_w', type=float, default=0.0)
+-p.add_argument('--tfidf_w', type=float, default=1.0)
+-p.add_argument('--distort_w', type=float, default=0.0)
+ p.add_argument('--adapt_thr', type=float, default=0.15)
+ p.add_argument('--adapt_w', type=float, default=0.0)
+-p.add_argument('--extra', default='')
+-p.add_argument('--extra_w', type=float, default=0.5)
+-p.add_argument('--svc_w', type=float, default=0.0)
+-p.add_argument('--pool', default='')
+ p.add_argument('--sk_div', type=int, default=1)
+@@ -24,13 +16,2 @@
+ p.add_argument('--sinkhorn_target_mix', type=float, default=0.35)
+-p.add_argument('--atlas_dir', default='')
+-p.add_argument('--atlas_base', default='')
+-p.add_argument('--atlas_mode', default='off', choices=['off', 'head', 'lite', 'mix'])
+-p.add_argument('--atlas_member_w', type=float, default=0.0)
+-p.add_argument('--atlas_k', type=int, default=6)
+-p.add_argument('--atlas_w', type=float, default=0.0)
+-p.add_argument('--atlas_margin', type=float, default=0.0)
+-p.add_argument('--atlas_bs', type=int, default=4)
+-p.add_argument('--atlas_chunk', type=int, default=3)
+-p.add_argument('--atlas_workers', type=int, default=2)
+-p.add_argument('--atlas_deadline', type=float, default=0.0)
+ p.add_argument('--save_lp', default='')
+@@ -55,2 +36,3 @@
+ p.add_argument('--group_sim', type=float, default=0.7)
++p.add_argument('--mix_from', type=int, default=10)
+ a = p.parse_args()
+@@ -62,3 +44,3 @@
+ train = pd.read_csv(os.path.join(a.data, 'train.csv'))
+-test = pd.read_csv(os.path.join(a.data, 'test.csv'))
++test = pd.read_csv(os.path.join(a.data, 'test.csv'), dtype={'id': str})
+ train['text'] = train.text.fillna('')
+@@ -68,27 +50,3 @@
+ log('train', len(train), 'test', len(test))
+-
+-def capped_agglo(S, cap=18, thr=0.02):
+-    n = len(S)
+-    A = S.astype(np.float32).copy()
+-    np.fill_diagonal(A, -np.inf)
+-    size = np.ones(n, np.int32)
+-    alive = np.ones(n, bool)
+-    lab = np.arange(n)
+-    while True:
+-        ok = (size[:, None] + size[None, :] <= cap) & alive[:, None] & alive[None, :]
+-        M = np.where(ok, A, -np.inf)
+-        k = int(np.argmax(M))
+-        i, j = divmod(k, n)
+-        if not np.isfinite(M[i, j]) or M[i, j] < thr:
+-            break
+-        new = (size[i] * A[i] + size[j] * A[j]) / (size[i] + size[j])
+-        A[i] = new
+-        A[:, i] = new
+-        A[i, i] = -np.inf
+-        A[j] = -np.inf
+-        A[:, j] = -np.inf
+-        size[i] += size[j]
+-        alive[j] = False
+-        lab[lab == j] = i
+-    return lab
++from prompt_groups import capped_agglo
+ from sklearn.feature_extraction.text import TfidfVectorizer
+@@ -122,118 +80,2 @@
+ LP = {}
+-EXT_T, EXT_Y = (np.array([], dtype=object), np.array([], dtype=int))
+-EXTRA_DF = pd.DataFrame(columns=['text', 'model'])
+-
+-def _norm_text_key(value):
+-    import unicodedata
+-    return re.sub('\\s+', ' ', unicodedata.normalize('NFKC', str(value or ''))).strip()
+-if a.extra:
+-    _E = pd.read_parquet(a.extra) if a.extra.endswith('.parquet') else pd.read_csv(a.extra)
+-    if not {'text', 'model'}.issubset(_E.columns):
+-        raise ValueError(f'External file must contain text/model columns: {a.extra}')
+-    _E = _E[_E.model.isin(LABELS)].copy()
+-    _E['text'] = _E.text.fillna('').astype(str)
+-    _official_keys = {_norm_text_key(t) for t in train.text.values}
+-    _seen = set(_official_keys)
+-    _keep = []
+-    for _t in _E.text.values:
+-        _k = _norm_text_key(_t)
+-        _ok = bool(_k) and _k not in _seen
+-        _keep.append(_ok)
+-        if _ok:
+-            _seen.add(_k)
+-    EXTRA_DF = _E.loc[_keep, ['text', 'model']].reset_index(drop=True)
+-    EXT_T = EXTRA_DF.text.astype(str).values
+-    EXT_Y = EXTRA_DF.model.map(L2I).values.astype(int)
+-    log('matched-clean extra rows after exact de-dup', len(EXT_T))
+-FIT_T = np.concatenate([train.text.values, EXT_T])
+-FIT_Y = np.concatenate([y, EXT_Y])
+-FIT_W = np.concatenate([np.ones(len(train), dtype=np.float32), np.full(len(EXT_T), a.extra_w, dtype=np.float32)])
+-if a.tfidf_w > 0:
+-    from sklearn.linear_model import LogisticRegression
+-    mats_tr, mats_te = ([], [])
+-    for kw in [dict(analyzer='char_wb', ngram_range=(2, 5), min_df=3, max_features=60000), dict(token_pattern='\\w+|[^\\w\\s]', ngram_range=(1, 2), min_df=3, max_features=30000)]:
+-        vec = TfidfVectorizer(sublinear_tf=True, lowercase=False, **kw).fit(FIT_T)
+-        mats_tr.append(vec.transform(FIT_T))
+-        mats_te.append(vec.transform(test.text.values))
+-    LP['tfidf'] = LogisticRegression(C=20, max_iter=3000).fit(sp.hstack(mats_tr).tocsr(), FIT_Y, sample_weight=FIT_W).predict_log_proba(sp.hstack(mats_te).tocsr()) * a.tfidf_w
+-    gc.collect()
+-    log('tfidf done')
+-else:
+-    LP['tfidf'] = np.zeros((len(test), 18), dtype=np.float32)
+-    log('tfidf skipped (zero ensemble weight)')
+-if a.svc_w > 0:
+-    import re as _re
+-    from scipy.sparse import hstack as _hs
+-    from sklearn.svm import LinearSVC
+-    _FW = set('a an the and or but if while although because as so than that which who whom whose this these those it its they them their theirs he him his she her hers we us our ours you your yours i me my mine in on a
+-    _shape = lambda t: _re.sub('[^\\W\\d_]+', lambda m_: 'X' if m_[0].isupper() else 'x', t)
+-    _func = lambda t: ' '.join((w.lower() if w.lower() in _FW or not w.isalnum() else 'CONTENT' for w in _re.findall('\\w+|[^\\w\\s]', t)))
+-    _parts = []
+-    _official = train[['text', 'model']].copy()
+-    _official['text'] = _official.text.fillna('').astype(str)
+-    _official['_srcw'] = 1.0
+-    _parts.append(_official)
+-    _seen = {_norm_text_key(t) for t in _official.text.values}
+-    if len(EXTRA_DF):
+-        _e = EXTRA_DF[['text', 'model']].copy()
+-        _e['_srcw'] = float(a.extra_w)
+-        _keep = []
+-        for _t in _e.text.values:
+-            _k = _norm_text_key(_t)
+-            _ok = bool(_k) and _k not in _seen
+-            _keep.append(_ok)
+-            if _ok:
+-                _seen.add(_k)
+-        _e = _e.loc[_keep].copy()
+-        _parts.append(_e)
+-    if a.pool and os.path.exists(a.pool):
+-        _P = pd.read_parquet(a.pool)
+-        if not {'text', 'model'}.issubset(_P.columns):
+-            raise ValueError(f'Pool must contain text/model columns: {a.pool}')
+-        _P = _P[_P.model.isin(LABELS)][['text', 'model']].copy()
+-        _P['text'] = _P.text.fillna('').astype(str)
+-        _P['_srcw'] = 0.35
+-        _keep = []
+-        for _t in _P.text.values:
+-            _k = _norm_text_key(_t)
+-            _ok = bool(_k) and _k not in _seen
+-            _keep.append(_ok)
+-            if _ok:
+-                _seen.add(_k)
+-        _P = _P.loc[_keep].copy()
+-        _parts.append(_P)
+-    _fitdf = pd.concat(_parts, ignore_index=True)
+-    _fit = _fitdf.text.astype(str).tolist()
+-    _fy = _fitdf.model.map(L2I).to_numpy(dtype=int)
+-    _sw = _fitdf['_srcw'].to_numpy(dtype=np.float32)
+-    log(f'svc4 fit rows={len(_fit)} source_weighted; external clean={len(EXTRA_DF)}')
+-    _A, _B = ([], [])
+-    for view, lo, hi, mf, wv in [('char', 3, 5, 250000, 1.0), ('word', 1, 3, 180000, 0.7), ('shape', 2, 6, 60000, 0.5), ('function', 1, 3, 50000, 0.5)]:
+-        prep = _shape if view == 'shape' else _func if view == 'function' else lambda s_: s_
+-        an = 'char' if view == 'shape' else 'word' if view == 'function' else view
+-        o = dict(analyzer=an, ngram_range=(lo, hi), lowercase=False, sublinear_tf=True, min_df=2, max_features=mf, dtype=np.float32)
+-        if an == 'word':
+-            o['token_pattern'] = '(?u)\\b\\w+\\b|[^\\w\\s]'
+-        _v = TfidfVectorizer(**o)
+-        _A.append(_v.fit_transform([prep(t) for t in _fit]) * wv)
+-        _B.append(_v.transform([prep(t) for t in test.text.values]) * wv)
+-    _svc = LinearSVC(C=0.5, random_state=42, max_iter=5000, class_weight='balanced')
+-    _svc.fit(_hs(_A, format='csr'), _fy, sample_weight=_sw)
+-    _d = _svc.decision_function(_hs(_B, format='csr'))
+-    LP['svc4'] = (_d - _d.max(1, keepdims=True) - np.log(np.exp(_d - _d.max(1, keepdims=True)).sum(1, keepdims=True))) * a.svc_w
+-    del _A, _B, _parts, _fitdf, _svc
+-    gc.collect()
+-    log('svc4 done')
+-if a.distort_w > 0:
+-    import re, collections
+-    wre = re.compile("[A-Za-z’']+")
+-    cnt = collections.Counter((w.lower() for t in FIT_T for w in wre.findall(t)))
+-    keep = {w for w, _ in cnt.most_common(100)}
+-    dist = lambda arr: [wre.sub(lambda m_: m_.group(0) if m_.group(0).lower() in keep else '*', t) for t in arr]
+-    Dtr, Dte = (dist(FIT_T), dist(test.text.values))
+-    vs = [TfidfVectorizer(sublinear_tf=True, lowercase=False, analyzer='char', ngram_range=(2, 6), min_df=2), TfidfVectorizer(sublinear_tf=True, lowercase=True, token_pattern='[^\\s]+', ngram_range=(1, 3), min_df=2)]
+-    Xa = sp.hstack([v_.fit_transform(Dtr) for v_ in vs]).tocsr()
+-    Xb = sp.hstack([v_.transform(Dte) for v_ in vs]).tocsr()
+-    LP['distort'] = LogisticRegression(C=10, max_iter=3000).fit(Xa, FIT_Y, sample_weight=FIT_W).predict_log_proba(Xb) * a.distort_w
+-    log('distort done')
+ if a.prefit_core:
+@@ -289,3 +131,2 @@
+     mods = dict(m.named_modules())
+-    first = next(m.parameters()).device
+     L = spec['layers']
+@@ -295,3 +136,2 @@
+     enc = _tk(texts)
+-    order = np.argsort([len(x) for x in enc])
+     bs = spec.get('bs', 16)
+@@ -381,3 +221,3 @@
+         if os.path.exists(os.path.join(ad, 'heads.pt')):
+-            H = torch.load(os.path.join(ad, 'heads.pt'), map_location='cpu')
++            H = torch.load(os.path.join(ad, 'heads.pt'), map_location='cpu', weights_only=True)
+         else:
+@@ -411,3 +251,5 @@
+         log(f'  l24 {spec['name']}: adapter {os.path.basename(ad)} done (bf16 redo batches {sum(OVF)})')
+-    del m, mods, _ms, _mods
++    del m, mods
++    _ms.clear()
++    _mods.clear()
+     gc.collect()
+@@ -429,5 +271,6 @@
+         import gauss as _ga
+-        prm = _ga.fit(Ztr_g, y, Gtr, dict(red='wpca', d=128, se_shrink='lw', sp_shrink='lw', lam_floor=0.0001, n_exact=5, inj=True, iters=5, repel=True, sp_scale=1.0))
++        prm = _ga.fit(Ztr_g, y, Gtr, dict(red='wpca', d=128, se_shrink='lw', sp_shrink='lw', lam_floor=0.0001, n_exact=5, mix_from=a.mix_from, iters=5, repel=True, sp_scale=1.0))
+         prm['T1'] = prm['Tg'] = 3.0
+         _sz = np.bincount(Gte)[Gte]
++        log('Rows with mixed prompt posteriors', int(((_sz >= a.mix_from) & (_sz <= 18)).sum()))
+         _rows = (_sz >= 2) & (_sz <= 18)
+@@ -489,17 +332,2 @@
+     np.save(a.save_lp, tot)
+-COMP_P = None
+-if a.comp_w > 0 and a.comp_path and os.path.exists(a.comp_path):
+-    try:
+-        _cm = json.load(open(a.comp_path.replace('comp_logit.npy', 'comp_meta.json')))
+-        assert _cm['ids'] == test['id'].astype(str).tolist(), 'comp stack row order differs'
+-        _cl = np.load(a.comp_path)[:, [_cm['labels'].index(l) for l in LABELS]]
+-        COMP_P = np.exp(_cl - _cl.max(1, keepdims=True))
+-        COMP_P /= COMP_P.sum(1, keepdims=True)
+-        assert np.isfinite(COMP_P).all()
+-        log(f'comp stack loaded ({_cm['seconds']:.0f}s)')
+-    except Exception as _e:
+-        log('COMP SKIPPED:', repr(_e))
+-        COMP_P = None
+-elif a.comp_w > 0:
+-    log('COMP SKIPPED: no stack output')
+ 
+@@ -511,5 +339,2 @@
+     P /= P.sum(1, keepdims=True)
+-    if COMP_P is not None:
+-        P = (1 - a.comp_w) * P + a.comp_w * COMP_P
+-        P /= P.sum(1, keepdims=True)
+     return P
+@@ -547,63 +372,3 @@
+ P = blend(LP)
+-write(P, 'blend without ATLAS')
+-
+-def atlas_lite(k):
+-    import atlas_infer
+-    scorer = atlas_infer.Scorer(a.atlas_base, a.atlas_dir, log=log)
+-    try:
+-        enc = scorer.encode(test.text.values)
+-        to_b = np.array([scorer.labels.index(l) for l in LABELS])
+-        cand = np.argsort(-P, 1)[:, :k]
+-        mean_lp, done = scorer.run_candidates(enc, to_b[cand], a.atlas_deadline or None, workers=a.atlas_workers)
+-        lp = scorer.candidate_logprobs(mean_lp[done], to_b[cand][done])
+-    finally:
+-        scorer.close()
+-    rows = np.repeat(lp.min(1, keepdims=True), 18, 1)
+-    np.put_along_axis(rows, cand[done], lp, 1)
+-    term = np.zeros((len(test), 18))
+-    term[done] = rows
+-    return (term, done)
+-
+-def atlas_scores(rows, calibrate):
+-    import atlas_infer
+-    scorer = atlas_infer.Scorer(a.atlas_base, a.atlas_dir, log=log)
+-    try:
+-        enc = scorer.encode(test.text.values)
+-        out, done = scorer.run(enc, rows, deadline=a.atlas_deadline or None, batch=a.atlas_bs, chunk=a.atlas_chunk, workers=a.atlas_workers)
+-        order = [scorer.labels.index(l) for l in LABELS]
+-        if calibrate:
+-            res = np.zeros((len(test), 18))
+-            res[done] = scorer.calibrated(out[done])
+-        else:
+-            raw = out[..., 1:].mean(-1)
+-            res = np.divide(raw, raw.sum(1, keepdims=True), out=np.zeros_like(raw), where=raw.sum(1, keepdims=True) > 0)
+-    finally:
+-        scorer.close()
+-    return (res[:, order], done)
+-if a.atlas_mode != 'off' and a.atlas_dir:
+-    if a.atlas_deadline and time.time() > a.atlas_deadline - 600:
+-        log('ATLAS SKIPPED: not enough time left')
+-    else:
+-        try:
+-            if a.atlas_mode == 'lite':
+-                term, done = atlas_lite(a.atlas_k)
+-                P = blend({**LP, 'atlas': a.atlas_member_w * term})
+-                log(f'atlas lite top-{a.atlas_k} on {int(done.sum())}/{len(test)} rows at weight {a.atlas_member_w}', gpu_mem())
+-            elif a.atlas_mode == 'head':
+-                lp, done = atlas_scores(np.arange(len(test)), True)
+-                P = blend({**LP, 'atlas': a.atlas_member_w * lp})
+-                log(f'atlas head on {int(done.sum())}/{len(test)} rows at weight {a.atlas_member_w}', gpu_mem())
+-            else:
+-                top2 = np.sort(P, 1)
+-                margin = top2[:, -1] - top2[:, -2]
+-                rows = np.where(margin < a.atlas_margin)[0] if a.atlas_margin > 0 else np.arange(len(test))
+-                A_, done = atlas_scores(rows, False)
+-                use = rows[done[rows]]
+-                mixed = P.copy()
+-                mixed[use] += a.atlas_w * (A_[use] - P[use])
+-                P = mixed / mixed.sum(1, keepdims=True)
+-                log(f'atlas mixed on {len(use)}/{len(rows)} rows at weight {a.atlas_w}', gpu_mem())
+-        except Exception as _e:
+-            log('ATLAS SKIPPED:', repr(_e))
+-        write(P, 'final blend')
++write(P, 'base blend')
+ if a.gsq_share > 0 and a.gsq_dir:

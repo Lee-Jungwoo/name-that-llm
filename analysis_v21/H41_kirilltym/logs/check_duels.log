@@ -1,0 +1,27 @@
+Original winner correct 232
+Runner-up correct 146
+Neither label correct 93
+Changed but neither correct 12
+Net from switching the smallest gaps -1
+Margin     read  changed  gained  lost
+0.00-0.25    88       23      13     4
+0.25-0.50    78       13       5     5
+0.50-1.00   136        8       6     1
+1.00-1.75   169        3       1     0
+Correction 4780a1d555b3 claude-fable-5 to claude-opus-5 gap 0.1562 weighted vote 0.4257
+Mistake ad6b55a045d0 claude-opus-4-8 to claude-opus-4-6 gap 0.2969 weighted vote 0.3392
+Read 471 pairs, with the true label present in 378
+Conditional log loss 0.66074 to 0.64088
+Changed 47 corrected 25 lost 10
+Correct choices gained per fold [5, 0, 2, 4, 4]
+Saved 101 settings with fixed training predictions to /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H41_kirilltym/logs/curve.csv
+Balanced accuracy
+ATLAS alone                  0.42709
+Qwen alone                   0.66906
+Qwen with a second opinion   0.67461
+Prompt bootstrap 95% interval for change [0.0011  0.01001]
+The inference ensemble and its test-set score are separate from this check.
+
+real	0m2.751s
+user	0m2.661s
+sys	0m0.196s

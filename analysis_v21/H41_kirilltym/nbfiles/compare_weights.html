@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>When should the runner-up win? | Name That LLM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#152d41;background:#edf2f3;font:16px/1.48 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:28px 20px 24px}
+h1,h2,p,dl,dd{margin:0}
+header{color:#f9faf7;background:#102b41;padding:28px 32px;border-radius:17px 17px 0 0}
+small{font:650 12px/1.4 system-ui,sans-serif;letter-spacing:1.6px;color:#8fe6cf}
+h1{font:500 clamp(31px,5vw,48px)/1.11 Georgia,serif;letter-spacing:-.025em;margin:11px 0}
+header p{max-width:680px;font-size:16px;color:#d9e8ee}
+form{background:white;padding:22px 32px;border-radius:0 0 17px 17px}
+fieldset{margin:0;padding:0;min-width:0;border:0}
+legend{font-size:15px;font-weight:650;margin-bottom:12px;padding:0}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label{display:inline-block;width:calc((100% - 30px)/6);margin-right:6px;text-align:center;
+  cursor:pointer;border:1px solid #b9cbd4;border-radius:7px;font-size:16px;
+  padding:10px 0;color:#344e62;font-variant-numeric:tabular-nums}
+label:last-of-type{margin:0}
+label:hover{background:#e0eeef}
+input:focus-visible+label{outline:3px solid #cd7828;outline-offset:2px}
+input:checked+label{background:#0b6759;color:white;border-color:#0b6759;font-weight:bold}
+section{display:none}
+section h2{font-size:16px;font-weight:550;margin:20px 0 12px}
+b{font-weight:730}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+dl>div{background:#f0f5f5;border-radius:8px;padding:13px 16px}
+dt{font-size:14px;color:#334c5d}
+dd{font-size:clamp(20px,4vw,32px);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+dd strong{color:#056956;font-weight:650}
+.row{display:grid;grid-template-columns:117px 1fr 30px;align-items:center;
+  gap:10px;margin:11px 0;font-size:15px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.track{background:#eff3f5;border-radius:4px;overflow:hidden}
+i{display:block;width:var(--part);background:#148473;height:16px}
+.lost i{background:#d37640}
+.other i{background:#8097a8}
+p.note{font-size:14px;line-height:1.5;color:#476071}
+.insight{padding:14px 16px;margin:17px 0 8px;border-left:4px solid #15947c;background:#eff8f5;font-size:15px}
+footer{padding:19px 6px;color:#415869;font-size:13px}
+footer p+p{margin-top:8px}
+a{color:#095d68;text-underline-offset:3px}
+@media(max-width:550px){
+  main{padding:10px}
+  form,header{padding:20px 15px}
+  label{padding:11px 0;font-size:13px;width:calc((100% - 20px)/6);margin-right:4px}
+  dl{gap:4px}
+  dl>div{padding:8px 6px}
+  dt{font-size:12px;line-height:1.15;min-height:2.4em}
+  dd{font-size:clamp(15px,4.6vw,22px)}
+  .row{grid-template-columns:90px 1fr 24px;gap:6px;font-size:14px}
+  p.insight{font-size:14px}
+}
+#w0:checked~.at0,#w20:checked~.at20,#w40:checked~.at40,#w60:checked~.at60,#w80:checked~.at80,#w100:checked~.at100{display:block}
+</style>
+<main>
+<header>
+<small>NAME THAT LLM &nbsp; / &nbsp; TRAINING REPLAY</small>
+<h1>When should the runner-up win?</h1>
+<p>Qwen picks two authors. ATLAS compares them. Choose how much evidence ATLAS must supply to overturn Qwen’s first choice.</p>
+</header>
+<form>
+<fieldset>
+<legend>Weight on the ATLAS vote</legend>
+<input type="radio" id="w0" name="weight"><label for="w0">0.00</label><input type="radio" id="w20" name="weight"><label for="w20">0.20</label><input type="radio" id="w40" name="weight" checked><label for="w40">0.40</label><input type="radio" id="w60" name="weight"><label for="w60">0.60</label><input type="radio" id="w80" name="weight"><label for="w80">0.80</label><input type="radio" id="w100" name="weight"><label for="w100">1.00</label>
+<section class="at0">
+<h2>Weight 0.00 changes <b>0 of 471</b> close calls</h2>
+<dl>
+<div><dt>Net correct</dt><dd><strong>+0</strong></dd></div>
+<div><dt>Balanced accuracy</dt><dd>0.66906</dd></div>
+<div><dt>Pair log loss</dt><dd>0.66074</dd></div>
+</dl>
+<div class="row wins"><span>Corrected</span><div class="track" aria-hidden="true"><i style="--part:0.000%"></i></div><b>0</b></div>
+<div class="row lost"><span>Lost</span><div class="track" aria-hidden="true"><i style="--part:0.000%"></i></div><b>0</b></div>
+<div class="row other"><span>Still wrong</span><div class="track" aria-hidden="true"><i style="--part:0.000%"></i></div><b>0</b></div>
+<p class="insight">Qwen decides alone. Of 471 close calls, the winner is right on 232 and the runner-up on 146. The right model is absent from the top two on the other 93.</p>
+</section>
+<section class="at20">
+<h2>Weight 0.20 changes <b>28 of 471</b> close calls</h2>
+<dl>
+<div><dt>Net correct</dt><dd><strong>+15</strong></dd></div>
+<div><dt>Balanced accuracy</dt><dd>0.67461</dd></div>
+<div><dt>Pair log loss</dt><dd>0.64561</dd></div>
+</dl>
+<div class="row wins"><span>Corrected</span><div class="track" aria-hidden="true"><i style="--part:56.250%"></i></div><b>18</b></div>
+<div class="row lost"><span>Lost</span><div class="track" aria-hidden="true"><i style="--part:9.375%"></i></div><b>3</b></div>
+<div class="row other"><span>Still wrong</span><div class="track" aria-hidden="true"><i style="--part:21.875%"></i></div><b>7</b></div>
+<p class="insight">A small vote fixes 18 mistakes at a cost of 3 correct answers. Try 0.40. The same net gain hides seven more wins and seven more losses.</p>
+</section>
+<section class="at40">
+<h2>Weight 0.40 changes <b>47 of 471</b> close calls</h2>
+<dl>
+<div><dt>Net correct</dt><dd><strong>+15</strong></dd></div>
+<div><dt>Balanced accuracy</dt><dd>0.67461</dd></div>
+<div><dt>Pair log loss</dt><dd>0.64088</dd></div>
+</dl>
+<div class="row wins"><span>Corrected</span><div class="track" aria-hidden="true"><i style="--part:78.125%"></i></div><b>25</b></div>
+<div class="row lost"><span>Lost</span><div class="track" aria-hidden="true"><i style="--part:31.250%"></i></div><b>10</b></div>
+<div class="row other"><span>Still wrong</span><div class="track" aria-hidden="true"><i style="--part:37.500%"></i></div><b>12</b></div>
+<p class="insight">Twice the weight of 0.20 changes 19 more answers. Seven help, seven hurt and five stay wrong. The net gain is identical, but the probabilities improve.</p>
+</section>
+<section class="at60">
+<h2>Weight 0.60 changes <b>61 of 471</b> close calls</h2>
+<dl>
+<div><dt>Net correct</dt><dd><strong>+10</strong></dd></div>
+<div><dt>Balanced accuracy</dt><dd>0.67276</dd></div>
+<div><dt>Pair log loss</dt><dd>0.64506</dd></div>
+</dl>
+<div class="row wins"><span>Corrected</span><div class="track" aria-hidden="true"><i style="--part:81.250%"></i></div><b>26</b></div>
+<div class="row lost"><span>Lost</span><div class="track" aria-hidden="true"><i style="--part:50.000%"></i></div><b>16</b></div>
+<div class="row other"><span>Still wrong</span><div class="track" aria-hidden="true"><i style="--part:59.375%"></i></div><b>19</b></div>
+<p class="insight">Compared with 0.40, another 14 answers change. Only one more mistake is fixed and six correct answers are lost.</p>
+</section>
+<section class="at80">
+<h2>Weight 0.80 changes <b>79 of 471</b> close calls</h2>
+<dl>
+<div><dt>Net correct</dt><dd><strong>+9</strong></dd></div>
+<div><dt>Balanced accuracy</dt><dd>0.67239</dd></div>
+<div><dt>Pair log loss</dt><dd>0.65631</dd></div>
+</dl>
+<div class="row wins"><span>Corrected</span><div class="track" aria-hidden="true"><i style="--part:96.875%"></i></div><b>31</b></div>
+<div class="row lost"><span>Lost</span><div class="track" aria-hidden="true"><i style="--part:68.750%"></i></div><b>22</b></div>
+<div class="row other"><span>Still wrong</span><div class="track" aria-hidden="true"><i style="--part:81.250%"></i></div><b>26</b></div>
+<p class="insight">This recovers six more correct answers than 0.40. It also loses twelve more. The extra influence cuts the net gain from fifteen to nine.</p>
+</section>
+<section class="at100">
+<h2>Weight 1.00 changes <b>88 of 471</b> close calls</h2>
+<dl>
+<div><dt>Net correct</dt><dd><strong>+4</strong></dd></div>
+<div><dt>Balanced accuracy</dt><dd>0.67054</dd></div>
+<div><dt>Pair log loss</dt><dd>0.67304</dd></div>
+</dl>
+<div class="row wins"><span>Corrected</span><div class="track" aria-hidden="true"><i style="--part:96.875%"></i></div><b>31</b></div>
+<div class="row lost"><span>Lost</span><div class="track" aria-hidden="true"><i style="--part:84.375%"></i></div><b>27</b></div>
+<div class="row other"><span>Still wrong</span><div class="track" aria-hidden="true"><i style="--part:93.750%"></i></div><b>30</b></div>
+<p class="insight">Giving ATLAS its full vote fixes 31 mistakes but loses 27 correct choices. Pair log loss rises above the Qwen baseline. Both models use some of the same evidence.</p>
+</section>
+<p class="note">Balanced accuracy covers 2,699 training passages. Pair log loss uses the 378 close calls where one of the two candidates is right. Lower loss is better.</p>
+</fieldset>
+</form>
+<footer>
+<p><b>How it works.</b> The second author wins when the weight times the calibrated ATLAS log odds exceeds Qwen’s lead. The two readers are fixed. Calibration uses five folds grouped by prompt. Several settings were explored on these data.</p>
+<p>Training data only. To reproduce all 101 weights, run <code>python check_duels.py --keep-kimi --curve curve.csv</code> with the public inputs listed in the notebook.</p>
+<p>Kirill Tymchishin · <a href="https://www.kaggle.com/competitions/name-that-llm">Name That LLM</a> · <a href="https://www.kaggle.com/datasets/siddhantrajhans/name-that-llm-pipeline-code/versions/1">Qwen predictions, Siddhant Rajhans et al.</a> · <a href="https://www.kaggle.com/datasets/harshitakumari256/ntl-atlas-bundle/versions/1">ATLAS, Harshita Kumari</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+</footer>
+</main>
+</html>

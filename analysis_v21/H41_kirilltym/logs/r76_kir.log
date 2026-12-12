@@ -1,0 +1,39 @@
+fetched 0 bytes (headers / small files only)
+PASS K1 Kimi p0 manifest sha256 = kirilltym PART_HASHES[0] 6ce61fcdf88187fb
+PASS K2 Kimi p0 shard sizes = manifest bytes, no duplicate 14 shards, bad []
+PASS K3 Kimi config.json · tiktoken.model sha256 = manifest 
+PASS K1 Kimi p1 manifest sha256 = kirilltym PART_HASHES[1] c440cb60f82fd86e
+PASS K2 Kimi p1 shard sizes = manifest bytes, no duplicate 13 shards, bad []
+PASS K1 Kimi p2 manifest sha256 = kirilltym PART_HASHES[2] d4eb9e3b3cd996fb
+PASS K2 Kimi p2 shard sizes = manifest bytes, no duplicate 13 shards, bad []
+PASS K1 Kimi p3 manifest sha256 = kirilltym PART_HASHES[3] ee950e2ac0d1317d
+PASS K2 Kimi p3 shard sizes = manifest bytes, no duplicate 13 shards, bad []
+PASS K1 Kimi p4 manifest sha256 = kirilltym PART_HASHES[4] e4b38e489f0f6a1e
+PASS K2 Kimi p4 shard sizes = manifest bytes, no duplicate 13 shards, bad []
+PASS K1 Kimi p5 manifest sha256 = kirilltym PART_HASHES[5] 56a2830fb6ad97ea
+PASS K2 Kimi p5 shard sizes = manifest bytes, no duplicate 13 shards, bad []
+PASS K1 Kimi p6 manifest sha256 = kirilltym PART_HASHES[6] deb07444588388c8
+PASS K2 Kimi p6 shard sizes = manifest bytes, no duplicate 13 shards, bad []
+PASS K1 Kimi p7 manifest sha256 = kirilltym PART_HASHES[7] 903694bcfee29a8f
+PASS K2 Kimi p7 shard sizes = manifest bytes, no duplicate 2 shards, bad []
+PASS K4 Kimi 94 unique shards model-00001..00094 94
+PASS K5 Kimi tensor dtypes in store ⊆ kimi_reader DT (v21-H2 key-type lesson) ['BF16', 'F16', 'F32', 'I32']
+PASS K6 artifact kimi_prefix.txt sha256 = kirilltym 5f7d2da75aa73642
+PASS K6 artifact kint3_fusion_d9i_top3_kp69.json sha256 = kirilltym d5d149fe04aac933
+PASS K6 artifact kprobe_d9_69_c01.npz sha256 = kirilltym f132c238e109e4d7
+PASS K7 kimi_reader DT same as siddhant v1 (H35 R76 PASS base) 
+   Kimi budget: KIMI_POSITIONS 104000, GLM_POSITIONS_FOR_KIMI 20000, probe layer 69 weight 0.1
+PASS G1 INT4 78 decoder layers + one top.safetensors across p1..p6 78 layers
+PASS G2 pb_train_int4_d9.parquet sha256 = kirilltym DIGESTS 472a3a7bcadb09ba
+PASS G2 glm_prefix_ids.txt sha256 = kirilltym DIGESTS 540e09876fc51cbb
+PASS G3 GLM tokenizer sha256 = kirilltym TOKENIZER_SHA256 (sidd glm53__tokenizer.json, H36: same as store) 19e773648cb4e65d
+PASS G4 INT4 header dtypes ⊆ glm_reader GDT ['BF16', 'F16', 'F32', 'U8']
+   INT4 plan: TOKEN_LIMIT 184000, MAX_TEXT_TOKENS 512, STREAM_PLAN 1450 s, FIT_RESERVE 145 s, GPT_RESERVE 960 s
+PASS A1 atlas_config.json sha256 = kirilltym 
+PASS A2 oof_all.parquet sha256 = kirilltym 
+PASS A3 config n_prefix 8, r 16, max_len 384, append_eos, 18 labels 
+PASS A4 adapter keys = lm.<Linear path>.lora_{A,B} for 36 layers × 5 targets + prefix (atlas_duel.attach) 361 keys, missing [], extra []
+PASS A5 prefix shape (18, 8, 2560) [18, 8, 2560]
+PASS A6 adapter file size 518,202,304 = 8 + header + tensor end (duel_apply) 518202304
+   ATLAS adapter dtypes ['F32']; sha256 of the adapter body not checked (not downloaded): kirilltym expects a5af76fc6bc5f465… (atlas_duel FILE_HASHES)
+== R76 KIR PASS ==
