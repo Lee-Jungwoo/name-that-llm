@@ -71,6 +71,8 @@
 | v21-H41 | **kirilltym 06:18 새 공개 판 통째 사본 준비**(R1 2차 ①: IceFire Ember + GLM INT4 + Kimi INT3 + ATLAS 4B 결투, 입력 35): diff · R76 · 9h 장부 · Avkir 빌드까지, push · 제출은 그 판 공개 LB가 보이면(R64) | +0.003 ~ +0.010 × 0.30 | T1 ctx_0271051d399b 06:5x |
 | (R3b-01 → H37 워커) | 둘째 27B 판독기 q27b_p2x(halley1812, 라이선스 표기 없음) 정직 OOF를 B + q38r4 위 nested CPU 20분 | +0.0035 × 0.22 | ctx_596fa294ed09에 덧붙임 |
 | (R3b-02 · 03 · 04) | 바깥 판정 패널(rushkiller r22) · PB-115 학습 행 늘리기(CPU 곡선 관문) · gauss 잡음 공분산 — gauss는 H18 LB 뒤, 나머지는 칸 날 때 | +0.0006 · +0.0003 · ? | 보류 |
+| v21-H42 | **V1 GLM 순위 통계 되살리기**(R2b-01: 공개 INT4 표의 top5 · top20 · rank 열이 상수 → H36 GLM 이진 −0.020의 원인 후보, 고치면 H36이 PASS로?) + **V1 읽을 행을 3-way 엔트로피 순으로**(R2b-03) | +0.003 × 0.30 · +0.003 × 0.25 | T1 ctx_fcb2279dd7bd 06:5x |
+| v21-H43 | **무리 밖 혼동 짝 n-gram head**(R2b-02: fable-5 ↔ GLM · gpt-5.5 ↔ kimi · kimi ↔ glm-flash · gpt-5.5 ↔ qwen)를 H19 셀에 | +0.004 × 0.22 | T1 ctx_a75dbc1306d6 06:5x |
 | (R2B-01) | 9h GPU 예산 라우팅(OmniRouter + conformal cascade): H35 · H36 · H37 · CLM을 함께 실을 때의 시간 배분 — 단계 카드가 둘 이상 PASS한 뒤 | +0.0032 | 보류(조건부) |
 | (R2B-04) | test label shift 추정(MLLS) + BA 최적 디코딩 — H7 K4 EM prior(−0.0089) · K1 Sinkhorn 닫힘과 같은 갈래. R77 최종 2판 보호용으로만 | +0.0019 | 보류(H7 닫힘) |
 | (R2 K1) | Gemini 버전 표시 글을 무료 등급 생성으로 — **외부 서비스 생성이라 사용자 결정 필요**, 기본값 안 함 | +0.003 × 0.30 | 보류 |
