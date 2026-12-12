@@ -1,0 +1,16 @@
+PASS 셀 1 · 3 · 4 · feats_k.py compile
+PASS 셀 2 = feats_k.py 바이트
+PASS 찾기 문자열 H11 K1과 같음: model_dir('/qwen-3/', '/8b-base/')
+PASS 찾기 문자열 H11 K1과 같음: model_dir('/qwen-3/', '/14b-base/')
+PASS 찾기 문자열 H11 K1과 같음: adapter_dir(f'q14v5_f{k}')
+PASS 찾기 문자열 H11 K1과 같음: adapter_dir('q14v5')
+PASS 찾기 문자열 H11 K1과 같음: adapter_dir(f'q8v5_f{k}')
+PASS A MODELS 값(q14v5 keep 27 · bs 8, q8v5 keep 24 · bs 16)과 같음
+PASS LAYERS · max_len = A
+PASS metadata vs H11 K1 = id · title · code_file만(입력 같음)  [['code_file', 'id', 'title']]
+PASS 비공개 · T4 · GPU · 인터넷 끔 · docker 고정 없음
+PASS ipynb metadata.kaggle = T4 깨끗한 블록
+[expq] 남의 출처 2개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources dhruvtibarewal/nlm-l24-adapters-v5
+PASS expq.validate 0 errors
+ipynb sha d916b0cfebae70d433d9cd3c0f283921098214afa2ffd22b454e52d52a11c4eb
+== MAKE H20 PASS ==

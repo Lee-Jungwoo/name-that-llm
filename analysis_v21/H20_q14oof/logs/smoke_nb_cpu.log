@@ -1,0 +1,96 @@
+B8 /tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/qwen-3/transformers/8b-base/1 | B14 /tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/qwen-3/transformers/14b-base/1 | AQ14V5 ['/tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/nlm-l24-adapters-v5/q14v5_f0', '/tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/nlm-l24-adapters-v5/q14v5_f1', '/tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/nlm-l24-adapters-v5/q14v5_f2', '/tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/nlm-l24-adapters-v5/q14v5_f3', '/tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/nlm-l24-adapters-v5/q14v5_f4', '/tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/nlm-l24-adapters-v5/q14v5'] | AQ8V5 ['/tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/nlm-l24-adapters-v5/q8v5_f0', '/tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/nlm-l24-adapters-v5/q8v5_f1', '/tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/nlm-l24-adapters-v5/q8v5_f2', '/tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/nlm-l24-adapters-v5/q8v5_f3', '/tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/nlm-l24-adapters-v5/q8v5_f4']
+torch 2.15.0+cpu transformers 5.27.1 []
+
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 266/266 [00:00<00:00, 3650.16it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/qwen-3/transformers/8b-base/1
+Key                                                                   | Status     |  | 
+----------------------------------------------------------------------+------------+--+-
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+lm_head.weight                                                        | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{24, 25, 26, 27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[     3s | nb      9s] q8v5 loaded 60 texts, devices ['cpu']
+[    12s | nb     18s] q8v5_f0 {"lora_modules": 48, "meta_perm": false, "mode": "own", "rows_own": 12, "redo": 0, "s_per_row": 0.7398, "finite_own": true, "seconds": 8.9}
+[    19s | nb     25s] q8v5_f1 {"lora_modules": 48, "meta_perm": false, "mode": "own", "rows_own": 11, "redo": 0, "s_per_row": 0.6164, "finite_own": true, "seconds": 6.8}
+[    24s | nb     30s] q8v5_f2 {"lora_modules": 48, "meta_perm": false, "mode": "own", "rows_own": 10, "redo": 0, "s_per_row": 0.505, "finite_own": true, "seconds": 5.1}
+[    30s | nb     36s] q8v5_f3 {"lora_modules": 48, "meta_perm": false, "mode": "own", "rows_own": 13, "redo": 0, "s_per_row": 0.4512, "finite_own": true, "seconds": 5.9}
+[    38s | nb     44s] q8v5_f4 {"lora_modules": 48, "meta_perm": false, "mode": "own", "rows_own": 14, "redo": 0, "s_per_row": 0.5686, "finite_own": true, "seconds": 8.0}
+[    38s | nb     44s] == q8v5 FEATS OK
+q8v5 exit 0 43.1 s
+
+Loading weights:   0%|          | 0/299 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 299/299 [00:00<00:00, 3686.92it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/s/967227416659/scratchpad/smoke/kin/qwen-3/transformers/14b-base/1
+Key                                                       | Status     |  | 
+----------------------------------------------------------+------------+--+-
+model.layers.{27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+lm_head.weight                                            | UNEXPECTED |  | 
+model.layers.{27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[     3s | nb     52s] q14v5 loaded 60 texts, devices ['cpu']
+[    27s | nb     76s] q14v5_f0 {"lora_modules": 54, "meta_perm": false, "mode": "own+rest", "rows_own": 12, "redo": 0, "s_per_row": 0.5546, "rows_rest": 48, "redo_rest": 0, "finite_rest": true, "finite_own": true, "seconds": 24.5}
+[    52s | nb    101s] q14v5_f1 {"lora_modules": 54, "meta_perm": false, "mode": "own+rest", "rows_own": 11, "redo": 0, "s_per_row": 0.5635, "rows_rest": 49, "redo_rest": 0, "finite_rest": true, "finite_own": true, "seconds": 24.8}
+[    57s | nb    106s] q14v5_f2 guard {"est_end_s": 260, "budget_s": 2100, "pass_": true}
+[    76s | nb    125s] q14v5_f2 {"lora_modules": 54, "meta_perm": false, "mode": "own+rest_guard", "rows_own": 10, "redo": 0, "s_per_row": 0.4387, "guard": {"est_end_s": 260, "budget_s": 2100, "pass_": true}, "rows_rest": 50, "redo_rest": 0, "finite_rest": true, "finite_own": true, "seconds": 23.0}
+[    81s | nb    130s] q14v5_f3 {"lora_modules": 54, "meta_perm": false, "mode": "own", "rows_own": 13, "redo": 0, "s_per_row": 0.4399, "finite_own": true, "seconds": 5.7}
+[    88s | nb    137s] q14v5_f4 {"lora_modules": 54, "meta_perm": false, "mode": "own", "rows_own": 14, "redo": 0, "s_per_row": 0.4325, "finite_own": true, "seconds": 6.1}
+[    94s | nb    143s] q14v5 {"lora_modules": 54, "meta_perm": false, "mode": "anchor", "rows": 16, "redo": 0, "seconds": 6.3}
+[    95s | nb    144s] == q14v5 FEATS OK
+q14v5 exit 0 99.2 s
+{
+ "nb_s": 144.7,
+ "proxy_folds": [
+  0,
+  1,
+  2
+ ],
+ "files": {
+  "Z_q14v5_f0_rest.npy": 24704,
+  "Z_q14v5_f1_rest.npy": 25216,
+  "Z_q14v5_f2_rest.npy": 25728,
+  "Zown_q14v5.npy": 61568,
+  "Zown_q8v5.npy": 61568,
+  "anchor_q14v5.npz": 17006,
+  "feats_info_q14v5.json": 1472,
+  "feats_info_q8v5.json": 1037,
+  "fold_b0.npy": 608,
+  "heads_q14v5.npz": 38058,
+  "heads_q14v5_f0.npz": 38058,
+  "heads_q14v5_f1.npz": 38058,
+  "heads_q14v5_f2.npz": 38058,
+  "heads_q14v5_f3.npz": 38058,
+  "heads_q14v5_f4.npz": 38058,
+  "heads_q8v5_f0.npz": 38058,
+  "heads_q8v5_f1.npz": 38058,
+  "heads_q8v5_f2.npz": 38058,
+  "heads_q8v5_f3.npz": 38058,
+  "heads_q8v5_f4.npz": 38058,
+  "idx_q14v5_f0_rest.npy": 512,
+  "idx_q14v5_f1_rest.npy": 520,
+  "idx_q14v5_f2_rest.npy": 528
+ }
+}
+== H20 FEATS DONE == 144.7 s, proxy folds [0, 1, 2]
