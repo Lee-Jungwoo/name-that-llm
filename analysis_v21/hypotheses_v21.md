@@ -9,7 +9,7 @@
 
 | 줄 | 진행 | 대기 |
 |---|---|---|
-| Kaggle T4×2 (주 30h 토 09:00 갱신) | 칸1 = v21-H30 `ntl-v21-h30-p0` QUEUED(05:28~), 칸2 = v21-H31 `ntl-v21-h31-atlasp0` QUEUED(05:30~) — 우리 RUNNING 0, 메타 trimmed; probe6도 04:55 ~ 05:30 QUEUED → Kaggle 쪽 대기(추정 아님: probe 근거). 06:10에도 둘 다 QUEUED(40분), 우리 RUNNING 0 → Kaggle 쪽 대기 계속, 07:30 다시 봄. 대기: H35 Kimi P0 · H37 q38r P0 | H19 09:02 자동 제출 |
+| Kaggle T4×2 (주 30h 토 09:00 갱신) | 07:0x: H30 p0(05:28~) · H31 atlasp0(05:30~)가 90분 넘게 QUEUED로 두 칸을 쥐어 H35 · H37 push가 'session count of 2'로 거절됨(expq가 rc 0이라 running으로 잘못 표시) → **S1이 H30 · H31 커널 지우고 E×p 순으로 v21_h35_p0-2(Kimi) · v21_h37_p0b-2(q38r) expq에 넣음**. H30은 그 뒤 새 슬러그로, H31 8B는 닫음(4B 결투 묶음) | H19 09:02 자동 제출 |
 | Kaggle TPU v5e-8 (20h/주) | **이번 주 빔(Kaggle 쪽)**: 22:53 H16 지움(QUEUED 18.5h) → TPU probe tprobe1도 30분 QUEUED → 23:25 지움. 새 TPU 카드 안 지음(S8 28회 3.3). 다음 주(12-19 09:00 갱신)에 probe 먼저 | 없음 |
 | WSL 3060 (PC) | H22 03:55 ~ 04:45(묶음 → 닫음) → v21-H25 gauss 몫 PC 04:53 ~ 05:11 끝( 디스크 70 % 문턱 때문에 쓰지 않는 Qwen3-4B-Base 7.6GB 지움 → 69 %). PC에 남은 베이스: Qwen3-8B(H25) · Qwen3-14B(H21 B안) · deberta-v3-large → 빔 05:11 ~ 05:15 → v21-H21 05:15 ~ 05:40(PASS, 특징 3.4G 지움) → H32 K4 ICL 05:5x ~ 06:1x(FAIL) → **R2-03 ModernBERT SupCon PC판 06:15 시작**(H24 워커, 2 epoch, 상한 2.5h, 8e39faa) | 다음 PC 카드: H26 ~ H29 · 웹 조사 카드 |
 | Colab 무료 T4 (사용자 12-13 04:0x 다시: 1h 단위, 무료만, ntl- 세션만; 동시 둘째 T4는 05:31 'Allocation refused') | **진행: `ntl-v21h24e` 06:52:56 ~ (하드 07:44) H40bi = H40 R2B-05 BiScope 특징 T4판(Qwen3-8B NF4 fp16, train 2,699행)**. 끝난 세션 4개 1.5h: a H22 짝 base 묶음 +0.0041 · b fold 이어 학습 묶음 +0.0015 · R2-03 ModernBERT SupCon 묶음 +0.0030 · R2-04 SPO 묶음 fold0 +0.0037(5 fold −0.0019). 오늘 합 ≈ 1.5h + e / 8h | 대기: R2-03 seed 2(PC판 07:2x 결과 보고) · H36 INT4 GLM 특징 일부 재현 · (H40bi 못 끝나면 이어 하기). 다음 세션: e 끝나고 30분 안 |
