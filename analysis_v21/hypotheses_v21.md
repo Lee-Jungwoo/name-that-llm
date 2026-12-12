@@ -49,4 +49,4 @@
 | v21-H20 | **A안: q14v5 gauss prm도 정직 OOF**(H18 안정성 STABLE 뒤): Kaggle T4로 q14v5_f0..f4 OOF 특징(≤ 0.6h) → OOF prm → 대리(q8v5 + q14v5 OOF 쌓기) → Av734oof2 커밋 → 제출. LB 문턱 ≥ 0.736 채택 · > 0.734 v22 · ≤ 0.732 닫음 | +0.002 × 0.3(추정) | T1 ctx_ba8df7aac4b3 03:2x |
 | v21-H21 | PC 카드: q14v5 OOF 특징을 PC에서(Qwen3-14B-Base fp16 층 나눠 올리기, 받기 약 28GB 승인), PC 대 T4 argmax ≥ 0.995 | — | T1 ctx_1513fa13e3f5 03:2x, 04:25까지 PC |
 | v21-H22 | PC 카드: H17 K1 adisak 신호 GPU판(작은 인코더를 adisak 무리 안 분류로 학습해 n-gram head 대신) | — | T1 ctx_60f094988888 03:2x |
-| v21-H23 | PC 카드: A의 다른 in-sample 머리 · 단계를 정직 OOF로 다시 맞추기(H16 카드 3 일반화) | — | 전수 표: A의 in-sample 맞춤은 L24 머리뿐(gauss q8v5 = H18, q14v5 = H20/H21) → 카드 = q8v5 **plain 머리**(A 무게 2.0) OOF 다시 맞춤. PC 03:32 시작, PASS면 q14v5 plain도(H20/H21 fold 특징 재사용) |
+| v21-H23 | PC 카드: A의 다른 in-sample 머리 · 단계를 정직 OOF로 다시 맞추기(H16 카드 3 일반화) | — | **FAIL, 닫음(03:5x)**: q8v5 plain 머리 OOF LR 다시 맞춤 스택 Δ −0.0011 [−0.0096, +0.0074](2SD 0.0092, 고침 75 / 망침 78), 머리 단독 −0.0393, OOF 효과 +0.0015(잡음). PC 20분. L24 plain · twin 머리 다시 맞춤 계열 닫음. design a001c8e · result 52dfd9b |
