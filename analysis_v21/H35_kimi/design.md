@@ -84,6 +84,8 @@
 | `andy2709/kimi-k3-int3-t4`(Models, PyTorch, int3-t4-p0 ~ p7) | NguyenThanhNhan(LB 2위 0.838) | Kimi K3 License(Moonshot AI, 설명 · 각 instance LICENSE; 내부 사용 조건 없음) | p0–p6 판 1, p7 판 2, 11-25; 원 모델 moonshotai/Kimi-K3 1f5d44f794 | 커널 입력 8 |
 | `siddhantrajhans/name-that-llm-pipeline-code` | siddhantrajhans | Apache-2.0 | 12-12 07:38(데이터셋 id 14301848), 파일 sha256 위 | `kimi_reader.py` · `kimi_stage.py` · `kimi_prefix.txt`(커널), `pb_train_int4_d9.parquet` · `kint3_fusion_d9i_top3_kp69.json`(서버 판정) |
 | `siddhantrajhans/name-that-llm-pipeline-weights` 중 `kprobe_d9_69_c01.npz`만 | siddhantrajhans | Apache-2.0 | 12-12 07:40, 1.2MB | 참고 팔 PP(서버) |
+| (B안 ③ 장부만, 이 P0에는 안 씀) `rameshln/ntl-glm53-flash-int4-store`(Models, PyTorch, int4-g64-p1 ~ p3; R3 agy 0651 R3b-01 · R1 2차 ③) | Ramesh Arvind(rameshln) | MIT | p1–p3 판 1, 합 184.4 GB(55.8 + 64.3 + 64.3, kaggle models get 12-13 07:1x) | 장부 10장 |
+| (B안 ④ 장부만) `naotaka1128/ntl-moonlight-16b-a3b` | naotaka1128(ML_Bear) | MIT | 12-10, `moonshotai/Moonlight-16B-A3B-Instruct@4e735b07` 사본 32GB(R1 2차 카드 값) | 장부 10장 |
 
 - 남의 가중치(Kimi INT3)는 사용자 12-09 14:2x 해제 범위입니다. train 글 외부 전송 없음(커널은 Kaggle 안에서 대회 train.csv를 읽음). 키 출력 · 커밋 없음.
 
