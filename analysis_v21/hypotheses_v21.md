@@ -9,7 +9,7 @@
 
 | 줄 | 진행 | 대기 |
 |---|---|---|
-| Kaggle T4×2 (동시 GPU 세션 2 — QUEUED도 셈, 주 30h 토 09:00 갱신, 남은 약 16h 추정) | H11 K1 trpre3 · K2 trchk 끝(PASS, 01:3x). 칸1 = v21-H12 **`ntl-v21-h12-gptp0d`(01:37 push)**: gptp0 · b · c가 모두 QUEUED(c는 28분, 그사이 K2는 돎) → 돌았던 H20과 메타 차이는 공개 `sanpier/ntl-classlm-gpt4` 출처 하나뿐 → 같은 파일을 우리 비공개 거울 `blkbeansoymilk/ntl-v21h12-san`(sha 5920b178…)으로 옮긴 판, 노트북 바이트 같음(글롭으로 찾음). 칸2 = v21-H15 Av734tp 커밋(워커가 넣음) | H14 LB 59761747 채점 중, H15 → 제출 |
+| Kaggle T4×2 (동시 GPU 세션 2 — QUEUED도 셈, 주 30h 토 09:00 갱신, 남은 약 16h 추정) | 칸1 = v21-H12 **`ntl-v21-h12-gptp0e`(01:48 push)**: gptp0 ~ d 넷 다 QUEUED(d는 sanpier 출처 없앤 판, 그사이 H15 커밋은 돎). 원인 후보: 바로 돈 노트북(H11 trpre3 · H14 av734e2b)은 ipynb `metadata.kaggle.accelerator = nvidiaTeslaT4`가 있고, 오래 QUEUED였던 우리 손 노트북(H12 · H20)은 없음 → e는 그 블록만 더함(셀 같음, docker 핀 없음). 칸2 = 빔(R8) → H2 iq4 다시 넣을 차례 | H14 59761747 · H15 59764307 채점 중 |
 | Kaggle TPU v5e-8 (20h/주) | **이번 주 빔(Kaggle 쪽)**: 22:53 H16 지움(QUEUED 18.5h) → TPU probe tprobe1도 30분 QUEUED → 23:25 지움. 새 TPU 카드 안 지음(S8 28회 3.3). 다음 주(12-19 09:00 갱신)에 probe 먼저 | 없음 |
 | WSL 3060 (PC) | **12-12 22:39 다시 켬**(사용자). 12-11 19:35 끊김 원인 = **디스크 초과**(WSL 가상 디스크가 Windows 실제 공간보다 커져 오류로 WSL 꺼짐, 사용자 22:41 확인; 앞의 '부하 · Windows 쪽 추정'은 틀림). 사용자가 WSL 용량을 줄임 → **PC 쓰기 전 df, 80 % 넘지 않게, 큰 파일은 필요한 것만, 판정 끝난 출력 · 캐시 바로 지움**. 22:39 df 114G / 246G(49 %). `/home/linux/jw/models`(Qwen3-8B-Base 등) 없어짐. 22:41 5분 GPU 부하 smoke(9.5 GiB GPU + RAM 6 GiB, 디스크 쓰기 없음, `out/v21/pcsmoke/`) **PASS**(300 s, GPU 100 % · 144 W · 77 °C · 10.2 GiB, RAM 여유 15.5 GB, 디스크 49 %, VM 그대로). H10 22:49 ~ 23:20(닫음) → **v21-H13 23:31 ~ (상한 3h)**. 디스크 56 %(+ 4B 약 8GB) | 카드는 v21-H4 ~ H7 아이디어 T1에서 E × p 순 |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
