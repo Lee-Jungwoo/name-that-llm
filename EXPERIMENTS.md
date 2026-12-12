@@ -7636,3 +7636,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `9943d20`(결과 전): LB ≥ 0.735 기준 교체(v22) · 0.733 ~ 0.734 묶음 · ≤ 0.732 닫음. 자세한 것: [result.md](analysis_v21/H15_av734tp/result.md).
 - 커널 `ntl-v21-h11-av734tp` v1: pool 245,586 assert, 입력 37 모두, TRPRE env(torch 2.11.0+cu130 · transformers 5.20.2 · T4) match q14v5 · q8v5 True. 제출 요청서 `analysis_v21/H15_av734tp/req/submit_av734tp.json`, 제출은 S1.
 - 삭제함: 없음.
+
+## 실험 21-H16. PC 3060 카드 찾기 — 카드 1 keep 층 사본 FAIL · 카드 2 묶음 상한 CLOSE · 카드 3 gauss 정직 OOF 맞춤 P0 PASS(경계) (PC GPU 약 0.4h, 서버 CPU 약 1분, 제출 0)
+- design `bea4767` · `f5ffe46` · `cead8ff`(모두 결과 전), 고침 `ea7a41b`. 자세한 것: [result.md](analysis_v21/H16_pcprep/result.md).
+- (ii) 갈래: H11 뒤 채점 런의 test 무관 계산은 초 단위(Residual.fit 1.05 s, staging symlink). 카드 1(keep 층 사본): transformers 5.24가 이미 keep 층만 읽음(read 비 0.981) → 닫음.
+- 카드 2(묶음 되찾기 개선) 대리: 참 묶음 − capped_agglo 중심화 gap m3 +0.0011 [−0.0029, +0.0054] → 닫음.
+- **카드 3(gauss 머리를 in-sample 대신 정직 OOF 특징으로 맞춤, q8v5)**: K0 plain argmax 일치 ≥ 0.998. 쌓기 Δ **+0.0032 [+0.0009, +0.0060]**(고침 8 / 망침 1, 2 SD 0.0027) PASS. gauss 단독 +0.0111. 반복 표본 겹침으로 SD 과소 가능(고친 2 SD ≈ 0.0032) → 경계. 다음 단계: q14v5 OOF 특징 Kaggle 0.6h → prm 데이터셋 → Av734tp TRPRE 바꾼 판 → R67 LB 탐침(S1).
+- 삭제함: PC 사본 10.5 GB · 특징 1.1 GB · 작은 시험 폴더.

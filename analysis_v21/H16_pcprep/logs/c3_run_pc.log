@@ -1,0 +1,20 @@
+== H16C3 START 일 12월 13 02:09:27 KST 2026 pid 5968 git cead8ff
+df 59%
+gpu used 132 MiB
+== H16C3 FAIL: smoke (c3smoke.log) (일 12월 13 02:09:36 KST 2026)
+== H16C3 START 일 12월 13 02:11:43 KST 2026 pid 6501 git ea7a41b
+df 59%
+gpu used 132 MiB
+[     3s] loaded 32 texts 9.785553932189941 GiB
+[     7s] q8v5_f0 {"lora_modules": 168, "lora_keys": 168, "redo": 0, "seconds": 3.2, "finite": true}
+feats start 일 12월 13 02:11:52 KST 2026
+[   206s] q8v5_f0 {"lora_modules": 168, "lora_keys": 168, "redo": 0, "seconds": 202.1, "finite": true}
+[   410s] q8v5_f1 {"lora_modules": 168, "lora_keys": 168, "redo": 0, "seconds": 204.0, "finite": true}
+[   615s] q8v5_f2 {"lora_modules": 168, "lora_keys": 168, "redo": 0, "seconds": 204.4, "finite": true}
+[   820s] q8v5_f3 {"lora_modules": 168, "lora_keys": 168, "redo": 0, "seconds": 204.5, "finite": true}
+[  1025s] q8v5_f4 {"lora_modules": 168, "lora_keys": 168, "redo": 0, "seconds": 204.5, "finite": true}
+[  1231s] q8v5 {"lora_modules": 168, "lora_keys": 168, "redo": 0, "seconds": 204.8, "finite": true}
+[  1231s] == FEATS DONE
+K0 gate {"argmax_agree": [1.0, 1.0, 1.0, 0.9981, 1.0], "min": 0.9981, "pass_": true}
+== H16 card3 PASS {"stack_cand_vs_base": {"ba_old": 0.6483, "ba_new": 0.6515, "delta": 0.0032, "ci95": [0.0009, 0.006], "fix": 8, "brk": 1, "f": 0.004, "sd": 0.0013, "two_sd": 0.0027, "p0": "PASS"}, "gauss_only_cand_vs_base": {"ba_old": 0.5944, "ba_new": 0.6055, "delta": 0.0111, "ci95": [0.0004, 0.0229], "fix": 91, "brk": 66, "f": 0.0698, "sd": 0.0056, "two_sd": 0.0111, "p0": "FAIL"}, "stack_base_vs_LA": {"ba_old": 0.6502, "ba_new": 0.6483, "delta": -0.0019, "ci95": [-0.0064, 0.0025], "fix": 11, "brk": 16, "f": 0.012, "sd": 0.0023, "two_sd": 0.0046, "p0": "FAIL"}}
+== H16C3 DONE PASS 일 12월 13 02:32:53 KST 2026 21 min, df 59%, 지움 out/v21/H16/c3feat (1.1G)
