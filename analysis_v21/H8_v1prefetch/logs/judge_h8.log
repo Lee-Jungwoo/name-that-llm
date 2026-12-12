@@ -1,0 +1,22 @@
+== node {"cpus": 4, "temp_free_gib": 2513.0, "ram_gib": 31.3, "seg_gib": {"flash": 109.5, "glm53": 259.0}}
+== run flash_prefetch: code 0 texts 80/80 rows 11826 total 1223 s tokenize 198 load(ready) 622 seg 1020 busy 142 RAM max 3.9 GiB cached max 29.5 GiB drop_caches rc 2 seq_batch_reduced None
+   prefetch MB/s {'flash_iq3xxs-seg01-of-06-L8-16.gguf': 208.2, 'flash_iq3xxs-seg02-of-06-L16-24.gguf': 236.1, 'flash_iq3xxs-seg03-of-06-L24-32.gguf': 233.7, 'flash_iq3xxs-seg04-of-06-L32-40.gguf': 253.1, 'flash_iq3xxs-seg05-of-06-L40-45.gguf': 258.6}
+   seg dt [78, 454, 117, 138, 107, 126] | load [56, 372, 55, 52, 51, 36] | busy [23, 24, 24, 28, 26, 17]
+== run glm53_prefetch: code 0 texts 80/80 rows 11826 total 1628 s tokenize 10 load(ready) 803 seg 1606 busy 327 RAM max 3.1 GiB cached max 29.3 GiB drop_caches rc 2 seq_batch_reduced None
+   prefetch MB/s {'glm53_iq3xxs-seg01-of-19-L6-10.gguf': 227.1, 'glm53_iq3xxs-seg02-of-19-L10-14.gguf': 244.6, 'glm53_iq3xxs-seg03-of-19-L14-18.gguf': 240.1, 'glm53_iq3xxs-seg04-of-19-L18-22.gguf': 201.5, 'glm53_iq3xxs-seg05-of-19-L22-26.gguf': 205.6, 'glm53_iq3xxs-seg06-of-19-L26-30.gguf': 260.6, 'glm53_iq3xxs-seg07-of-19-L30-34.gguf': 240.5, 'glm53_iq3xxs-seg08-of-19-L34-38.gguf': 170.3, 'glm53_iq3xxs-seg09-of-19-L38-42.gguf': 217.2, 'glm53_iq3xxs-seg10-of-19-L42-46.gguf': 342.5, 'glm53_iq3xxs-seg11-of-19-L46-50.gguf': 254.5, 'glm53_iq3xxs-seg12-of-19-L50-54.gguf': 204.1, 'glm53_iq3xxs-seg13-of-19-L54-58.gguf': 225.3, 'glm53_iq3xxs-seg14-of-19-L58-62.gguf': 245.9, 'glm53_iq3xxs-seg15-of-19-L62-66.gguf': 220.7, 'glm53_iq3xxs-seg16-of-19-L66-70.gguf': 223.8, 'glm53_iq3xxs-seg17-of-19-L70-74.gguf': 206.8, 'glm53_iq3xxs-seg18-of-19-L74-78.gguf': 253.7}
+   seg dt [52, 120, 50, 113, 52, 131, 50, 108, 52, 125, 56, 106, 55, 111, 54, 120, 60, 121, 68] | load [31, 52, 32, 46, 33, 65, 31, 45, 33, 60, 36, 42, 35, 49, 33, 49, 38, 53, 39] | busy [18, 19, 17, 18, 17, 18, 18, 17, 15, 17, 17, 17, 17, 17, 17, 17, 17, 17, 19]
+== run flash_none: code 0 texts 80/80 rows 11826 total 520 s tokenize 8 load(ready) 273 seg 508 busy 155 RAM max 4.3 GiB cached max 29.4 GiB drop_caches rc 2 seq_batch_reduced None
+   seg dt [62, 117, 78, 123, 74, 55] | load [39, 52, 50, 50, 50, 32] | busy [27, 28, 25, 26, 27, 21]
+== run glm53_none: code 0 texts 80/80 rows 11826 total 1181 s tokenize 6 load(ready) 614 seg 1162 busy 330 RAM max 3.0 GiB cached max 29.5 GiB drop_caches rc 2 seq_batch_reduced None
+   seg dt [42, 105, 102, 46, 47, 47, 101, 46, 44, 45, 47, 45, 45, 42, 99, 48, 45, 49, 116] | load [25, 35, 36, 33, 32, 33, 33, 33, 29, 32, 32, 31, 31, 29, 31, 35, 32, 35, 37] | busy [20, 18, 18, 16, 18, 18, 19, 15, 16, 17, 17, 17, 18, 17, 17, 16, 19, 17, 19]
+== bytes equal {"flash": {"ids": true, "offsets": true, "tokens": true, "scores": true, "n_prefix": true, "scores_max_abs": 0.0, "features_bytes_equal": true, "equal": true}, "glm53": {"ids": true, "offsets": true, "tokens": true, "scores": true, "n_prefix": true, "scores_max_abs": 0.0, "features_bytes_equal": true, "equal": true}}
+== gate: (a) bytes equal True | (b) T none 1701 s, prefetch 2851 s, gain -0.676 (>= 0.15: False) | (c) RAM max 3.92 GiB (< 27: True) -> FAIL  [kernel gate: FAIL]
+== node model none: Flash fixed 365 s row 0.01310 | GLM-5.3 fixed 851 s row 0.02788
+   V1 window 1.80 h: plan 782 (0.196) -> effective 782 (0.196)
+   V1 window 2.10 h: plan 987 (0.247) -> effective 971 (0.243)
+   V1 window 2.40 h: plan 1191 (0.298) -> effective 1127 (0.282)
+== node model prefetch: Flash fixed 1081 s row 0.01198 | GLM-5.3 fixed 1301 s row 0.02761
+   V1 window 1.80 h: plan 782 (0.196) -> effective 581 (0.145)
+   V1 window 2.10 h: plan 987 (0.247) -> effective 746 (0.186)
+   V1 window 2.40 h: plan 1191 (0.298) -> effective 912 (0.228)
+판정 입력: v21-H8 P0 FAIL — (a) True (b) gain -0.676 (c) RAM 3.92 GiB

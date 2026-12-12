@@ -7613,3 +7613,20 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - E2 묶음 안 Hungarian: 참 묶음 상한 m 3 +0.0107. A의 capped_agglo로 되찾으면 m 3에서 450행 +0.0050 [−0.0008, +0.0109], 4,000행(Open Pool 방해 글) +0.0059 [−0.0034, +0.0152]입니다. 8번 모두 ≥ 0이지만 2 SD 아래라 묶음 후보로 둡니다. m 6에서는 +0.030(PASS)입니다.
 - F2 gpt-oss-20b는 잰 적 없음(안 띄움 권함). F3 Qwen3.8-2.4T(626GB)는 R43 · v19-H4 꼴로 닫음.
 - 추천: E2만 E × p 약 +0.0004. R47 예외(정직 OOF 이득)에 들지 않아 S1 결정 없이는 탐침하지 않습니다. 삭제함: 없음.
+
+## 실험 21-H8. V1 `--prefetch` P0 — FAIL: 점수 바이트는 같지만 V1이 +67.6 % 느려짐(page cache 다툼), 카드 닫음 제안 (Kaggle T4×2 1.267h, 제출 0)
+
+- design `eba1c9d`(결과 전), 빌드 `872e7cb`, judge `eb03174`. 자세한 것: [result.md](analysis_v21/H8_v1prefetch/result.md).
+- R70 probe `ntl-v21-h8-qprobe1`: 22:45 push → 22:46 COMPLETE. P0 `ntl-v21-h8-p0`: 22:48 RUNNING → done 1h21m.
+- 같은 노드 train 80글, A V1 호출 그대로(prefetch 판 먼저).
+  - Flash: 1,223 s(prefetch) vs 520 s(없음).
+  - GLM-5.3: 1,628 s vs 1,181 s.
+  - prefetch 판은 조각 시간이 50 ↔ 106 ~ 131 s로 번갈아 나왔고, Cached는 29.5 GiB로 꽉 찼습니다.
+- 게이트:
+  - (a) 바이트 같음 True(max |Δ| 0)
+  - (b) gain **−0.676**(문턱 ≥ +0.15) → False
+  - (c) RAM 3.92 GiB → True
+  - → **FAIL**
+- 이 노드는 빨랐습니다(Flash 조각 약 370 MB/s, 고정 365 s < 상수 638 s). 그래서 A의 실효 V1 덮개는 계획과 거의 같았습니다(2.10h 창 0.243 vs 0.247).
+- v21-H4 카드 p 고침: ② `--gsq_deadline` 0.2 → 0.1(E × p +0.0005), ③ train 패스 0.3 → 0.15(+0.0003). V1 시간 묶음은 띄우지 않음 제안입니다.
+- 삭제함: 없음(출력 10 MB는 판정 근거로 남김).
