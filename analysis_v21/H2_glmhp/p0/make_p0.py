@@ -86,7 +86,10 @@ def main():
               f"First checks the ntl layer keys of every segment. Quota cap {guard} h.\n")
         nb = {"cells": [{"cell_type": "markdown", "metadata": {}, "source": md}]
               + [{"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": b} for _, b in cells],
-              "metadata": nb_s.get("metadata", {}), "nbformat": 4, "nbformat_minor": 4}
+              "metadata": dict({k: v for k, v in nb_s.get("metadata", {}).items() if k != "kaggle"},
+                               kaggle={"accelerator": "nvidiaTeslaT4", "isInternetEnabled": False, "language": "python",
+                                       "sourceType": "notebook", "isGpuEnabled": True}),   # S1 01:4x: T4 block, no dockerImageVersionId / A's dataSources
+              "nbformat": 4, "nbformat_minor": 4}
         meta = {"id": f"{OWNER}/{slug}", "title": slug, "code_file": f"{slug}.ipynb", "language": "python", "kernel_type": "notebook",
                 "is_private": True, "enable_gpu": True, "enable_tpu": False, "enable_internet": False, "keywords": [],
                 "dataset_sources": A["segs"], "kernel_sources": KERNELS, "competition_sources": ["name-that-llm"], "model_sources": [],
