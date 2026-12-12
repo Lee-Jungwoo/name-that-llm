@@ -9,7 +9,7 @@
 
 | 줄 | 진행 | 대기 |
 |---|---|---|
-| Kaggle T4×2 (동시 GPU 세션 2 — QUEUED도 셈, 주 30h 토 09:00 갱신, 남은 약 17h 추정) | 00:53 R45: H11 trpre2 지움 → qprobe5 00:53 push · 00:55 COMPLETE(세션 돎) → H12 gptp0(00:47 QUEUED) 지우고 **같은 바이트 새 슬러그 `ntl-v21-h12-gptp0b`(00:5x push)**, H11 K1 **`ntl-v21-h11-trpre3`**(워커가 00:5x expq). 둘 다 10분 안 RUNNING 아니면 S1이 다시 봄. 대기: H2 iq4, H11 K2 | H14 LB 59761747 채점 중 |
+| Kaggle T4×2 (동시 GPU 세션 2 — QUEUED도 셈, 주 30h 토 09:00 갱신, 남은 약 17h 추정) | 칸1 = v21-H11 K1 `ntl-v21-h11-trpre3` **RUNNING(01:06 확인)**. 칸2 = v21-H12 `ntl-v21-h12-gptp0c`(01:07 push; gptp0 00:47 · gptp0b 00:56 둘 다 QUEUED → R45로 지움, 같은 바이트). 01:17에 RUNNING 아니면 S1이 다시 봄. 대기: H11 K2(K1 뒤), H2 iq4 | H14 LB 59761747 채점 중 |
 | Kaggle TPU v5e-8 (20h/주) | **이번 주 빔(Kaggle 쪽)**: 22:53 H16 지움(QUEUED 18.5h) → TPU probe tprobe1도 30분 QUEUED → 23:25 지움. 새 TPU 카드 안 지음(S8 28회 3.3). 다음 주(12-19 09:00 갱신)에 probe 먼저 | 없음 |
 | WSL 3060 (PC) | **12-12 22:39 다시 켬**(사용자). 12-11 19:35 끊김 원인 = **디스크 초과**(WSL 가상 디스크가 Windows 실제 공간보다 커져 오류로 WSL 꺼짐, 사용자 22:41 확인; 앞의 '부하 · Windows 쪽 추정'은 틀림). 사용자가 WSL 용량을 줄임 → **PC 쓰기 전 df, 80 % 넘지 않게, 큰 파일은 필요한 것만, 판정 끝난 출력 · 캐시 바로 지움**. 22:39 df 114G / 246G(49 %). `/home/linux/jw/models`(Qwen3-8B-Base 등) 없어짐. 22:41 5분 GPU 부하 smoke(9.5 GiB GPU + RAM 6 GiB, 디스크 쓰기 없음, `out/v21/pcsmoke/`) **PASS**(300 s, GPU 100 % · 144 W · 77 °C · 10.2 GiB, RAM 여유 15.5 GB, 디스크 49 %, VM 그대로). H10 22:49 ~ 23:20(닫음) → **v21-H13 23:31 ~ (상한 3h)**. 디스크 56 %(+ 4B 약 8GB) | 카드는 v21-H4 ~ H7 아이디어 T1에서 E × p 순 |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
