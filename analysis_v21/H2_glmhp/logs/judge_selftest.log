@@ -1,0 +1,13 @@
+  warnings.warn("y_pred contains classes not in y_true")
+  warnings.warn("y_pred contains classes not in y_true")
+[selftest 같은 특징] 행 900 (GLM 참 299, 프롬프트 150)
+  iq3: GLM 이진 BA 0.7150 | 3-way BA 0.6296 | GLM 쌍 정답률 0.9298 | 18클래스 BA 0.1478
+  iq4: GLM 이진 BA 0.7150 | 3-way BA 0.6296 | GLM 쌍 정답률 0.9298 | 18클래스 BA 0.1478
+판정 입력: GLM 이진 BA Δ(iq4 − iq3) +0.0000 [95% +0.0000, +0.0000], 고침 0 · 망침 0, 행 900 → 기각 (문턱 Δ ≥ +0.010 · 아래 끝 > 0, design 1d98fd7)
+  warnings.warn("y_pred contains classes not in y_true")
+  warnings.warn("y_pred contains classes not in y_true")
+[selftest 잡음 특징(나빠져야 함)] 행 900 (GLM 참 299, 프롬프트 150)
+  iq3: GLM 이진 BA 0.7150 | 3-way BA 0.6296 | GLM 쌍 정답률 0.9298 | 18클래스 BA 0.1478
+  iq4: GLM 이진 BA 0.6382 | 3-way BA 0.5359 | GLM 쌍 정답률 0.8896 | 18클래스 BA 0.1311
+판정 입력: GLM 이진 BA Δ(iq4 − iq3) -0.0769 [95% -0.1067, -0.0476], 고침 31 · 망침 85, 행 900 → 기각 (문턱 Δ ≥ +0.010 · 아래 끝 > 0, design 1d98fd7)
+== JUDGE SELFTEST PASS ==

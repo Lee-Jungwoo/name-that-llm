@@ -1,0 +1,22 @@
+--- iq3 keys=1
+GPU 0 fake; GPU 1 fake
+ cpus 4 | /tmp/claude-1001/s/141808657271/scratchpad/dry/iq31/temp free GiB 30.6
+H2 keys OK: layers 0..78 in 19 segments, file_type [18]
+== H2 P0 iq3 DONE (700 texts) ==
+DRYRUN OK iq3 keys True
+--- iq3 keys=0
+H2 inputs OK: iq3, payload sha, binary sha + lib, 19 segments; 0 s
+H2 P0 NOKEYS: 19/19 segments without ntl.layer_start/end, e.g. [('glm53_iq3xxs-seg00-of-19-L0-4.gguf', None, None), ('glm53_iq3xxs-seg01-of-19-L4-8.gguf', None, None), ('glm53_iq3xxs-seg02-of-19-L8-12.gguf', None, None)]
+H2 P0 FAIL (keys): RuntimeError('segments without ntl layer keys')
+DRYRUN setup/keys raised RuntimeError('segments without ntl layer keys')
+--- iq4 keys=1
+GPU 0 fake; GPU 1 fake
+ cpus 4 | /tmp/claude-1001/s/141808657271/scratchpad/dry/iq41/temp free GiB 30.6
+H2 keys OK: layers 0..78 in 39 segments, file_type [23]
+== H2 P0 iq4 DONE (700 texts) ==
+DRYRUN OK iq4 keys True
+--- iq4 keys=0
+H2 inputs OK: iq4, payload sha, binary sha + lib, 39 segments; 0 s
+H2 P0 NOKEYS: 39/39 segments without ntl.layer_start/end, e.g. [('glm53_iq4xs2-seg00-of-39-L0-2.gguf', None, None), ('glm53_iq4xs2-seg01-of-39-L2-4.gguf', None, None), ('glm53_iq4xs2-seg02-of-39-L4-6.gguf', None, None)]
+H2 P0 FAIL (keys): RuntimeError('segments without ntl layer keys')
+DRYRUN setup/keys raised RuntimeError('segments without ntl layer keys')
