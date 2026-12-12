@@ -137,6 +137,39 @@ def public_probe(A, Pz, cand, w=0.1):
     return L.argmax(1)
 
 
+H36_LOGITS = ROOT / 'out/v21/H36/p0_logits.npz'
+
+
+def combined(y, fold, pid, read, F1, Kon, Pf, hp):
+    """덧붙임(결과 전, S1 06:2x 'INT4 V1 + Kimi 합친 판을 B안으로', R74). 바탕은 v21-H36 p0_logits.npz(같은 B0 fold, 같은 LABELS):
+    base0 = iq3_A_at_0.243(A 꼴 V1), H36 단독 = int4_at_c(덮개 0.3272). 후보 = 그 바탕의 top-3에 kimi ∧ 우리가 읽은 행(못 읽은 행은 그대로).
+    H35 단독 = base0 + Kimi F1, 합친 = int4_at_c + Kimi F1. PASS_B = 합친 Δ(vs base0) ≥ max(H36 단독 Δ, H35 단독 Δ) + 2SD ∧ 구간 아래 > 0.
+    참고: B1 = int4_at_0.243 + F1(덮개를 줄여 시간을 냄), B3 = int4_at_c + Kimi 2열만(GLM 기준 없음), B2 = int4_at_c + probe 한 열."""
+    d = np.load(H36_LOGITS, allow_pickle=True)
+    assert [str(x) for x in d['labels']] == LABELS and (d['y'] == y).all() and (d['fold'] == fold).all()
+    rs = np.random.RandomState(0)
+    B0, B1c, B1t = (lsm_(d[k].astype(np.float64)) for k in ('iq3_A_at_0.243', 'int4_at_c', 'int4_at_0.243'))
+    p0 = B0.argmax(1)
+    cd = lambda B: (np.argsort(-B, 1)[:, :3] == KIM).any(1)
+    out = dict(ba_base0=round(wba(y, p0), 4), ba_h36=round(wba(y, B1c.argmax(1)), 4))
+    h36 = J.paired(y, p0, B1c.argmax(1), pid, rs)
+    s35, _, _ = nested(B0, F1, y, fold, cd(B0) & read); h35 = J.paired(y, p0, s35, pid, rs)
+    sc, _, w = nested(B1c, F1, y, fold, cd(B1c) & read); comb = J.paired(y, p0, sc, pid, rs)
+    thr = max(h36['delta'], h35['delta']) + comb['two_sd']
+    out.update(h36_single=h36, h35_single_on_base0=h35, combined=comb, threshold=round(thr, 4), w=w,
+               cand_read=dict(base0=[int((cd(B0) & read).sum()), int(cd(B0).sum())], int4c=[int((cd(B1c) & read).sum()), int(cd(B1c).sum())]),
+               pass_B=bool(comb['delta'] >= thr and comb['ci95'][0] > 0))
+    sb1, _, _ = nested(B1t, F1, y, fold, cd(B1t) & read); out['B1_int4_0.243_F1'] = J.paired(y, p0, sb1, pid, rs)
+    sb3, _, _ = nested(B1c, Kon, y, fold, cd(B1c) & read); out['B3_int4c_kimi_only'] = J.paired(y, p0, sb3, pid, rs)
+    if hp is not None:
+        sb2, _, _ = nested(B1c, np.zeros((len(y), 0)), y, fold, cd(B1c) & read, extra=hp); out['B2_int4c_probe_only'] = J.paired(y, p0, sb2, pid, rs)
+    return out
+
+
+def lsm_(x):
+    x = x - x.max(1, keepdims=True); return x - np.log(np.exp(x).sum(1, keepdims=True))
+
+
 def run(kd, out, K=None, Pz=None, summ=None):
     tr, _, y, fold = J.load_base(); A = H.a_w(tr); pid = tr.prompt_id.values; rs = np.random.RandomState(0)
     ids = json.load(open(Path(__file__).resolve().parent / 'ids.json'))['ids']
@@ -166,6 +199,7 @@ def run(kd, out, K=None, Pz=None, summ=None):
         st.update(auc_cand=round(auc, 4), auc_offset=round(float(roc_auc_score((y[cand] == KIM).astype(int), s[cand])), 4),
                   kimi_recall=round(float(((pred == KIM) & (y == KIM)).sum() / (y == KIM).sum()), 4), changed=int((pred != pA).sum()), w=ws)
         arms[name] = st
+    hp = None
     try:
         hp = honest_probe(Pf, y, fold, cand)
         pred, s, ws = nested(A, F1, y, fold, cand, extra=hp)
@@ -174,9 +208,15 @@ def run(kd, out, K=None, Pz=None, summ=None):
         for j in range(5): hp_auc[cand & (fold == j)] = hp[j][cand & (fold == j)]
         arms['PH']['auc_probe_only'] = round(float(roc_auc_score((y[cand] == KIM).astype(int), hp_auc[cand])), 4)
         pred = public_probe(A, Pf, cand); st = J.paired(y, pA, pred, pid, rs); st.update(changed=int((pred != pA).sum()), note='in-sample 낙관'); arms['PP'] = st
+        # 덧붙임(결과 전, H36 결과 뒤 S1 06:2x): PO = 정직 L69 probe 점수 한 열만 offset(B2 장부 판: probe만, GLM 기준 없음)
+        pred, s, ws = nested(A, np.zeros((n, 0)), y, fold, cand, extra=hp); st = J.paired(y, pA, pred, pid, rs); st.update(changed=int((pred != pA).sum()), w=ws); arms['PO'] = st
     except Exception as e:
         arms['probe_error'] = repr(e)[:300]
     res['arms'] = arms
+    try:
+        res['combined_B'] = combined(y, fold, pid, read, F1, Kon, Pf, hp)
+    except Exception as e:
+        res['combined_B'] = {'error': repr(e)[:300]}
     m = arms['F1']
     sig = 'PASS' if (m['auc_cand'] >= AUC_PASS and m['delta'] >= D_PASS) else ('FAIL' if (m['delta'] <= 0 or m['auc_cand'] < AUC_FAIL) else '묶음')
     t_s = None
@@ -188,7 +228,8 @@ def run(kd, out, K=None, Pz=None, summ=None):
     out.mkdir(parents=True, exist_ok=True); (out / 'judge.json').write_text(json.dumps(res, indent=1, default=str, ensure_ascii=False))
     line = (f"== 판정 입력 (v21-H35 P0 Kimi INT3 + GLM int4 기준 offset 융합, A_w 위): F1 kimi AUC {m['auc_cand']:.4f} (문턱 0.90), "
             f"nested 18-way Δ {m['delta']:+.4f} [{m['ci95'][0]:+.4f}, {m['ci95'][1]:+.4f}] (2 SD {m['two_sd']:.4f}, f {m['f']:.4f}), 고침 {m['fix']} / 망침 {m['brk']}, "
-            f"kimi 재현율 {res['kimi_recall_Aw']:.3f} → {m['kimi_recall']:.3f} | 신호 {sig} | 장부 관문 {led} (kimi_stage {t_s} s, 읽은 행 {res['n_read']}/{len(ids)}) ==")
+            f"kimi 재현율 {res['kimi_recall_Aw']:.3f} → {m['kimi_recall']:.3f} | 신호 {sig} | 장부 관문 {led} (kimi_stage {t_s} s, 읽은 행 {res['n_read']}/{len(ids)})"
+            + (f" | B안 INT4+Kimi 합친 Δ {res['combined_B']['combined']['delta']:+.4f} [{res['combined_B']['combined']['ci95'][0]:+.4f}, {res['combined_B']['combined']['ci95'][1]:+.4f}] 문턱 {res['combined_B']['threshold']:.4f} (H36 단독 {res['combined_B']['h36_single']['delta']:+.4f}, H35 단독 {res['combined_B']['h35_single_on_base0']['delta']:+.4f}) → {'PASS' if res['combined_B']['pass_B'] else 'FAIL'}" if 'combined' in res.get('combined_B', {}) else '') + ' ==')
     print(json.dumps(res, indent=1, default=str, ensure_ascii=False)); print(line); (out / 'verdict_line.txt').write_text(line + '\n')
     return res
 

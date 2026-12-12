@@ -47,6 +47,23 @@ def main():
     print(f'덮개 20 %를 지키며 V1에서 뺄 수 있는 시간: {free_h:.3f}h = {free_h * 3600:.0f} s (창 {W0 - free_h:.2f}h까지) — Kimi 한 패스 {P:.0f} s보다 짧음: {free_h * 3600 < P}')
     print('L4 v21-H36(GLM int4 V1) 위: H36이 V1을 덮개 ≥ 0.247로 지키며 X h를 비우면, Kimi(L1에서 GLM 따로 몫 빼고 후보 행을 H36 GLM 패스에 더함, 행당 1 s) '
           f'= {(SETUP + P + 811) / 3600:.2f}h + GLM 행 {811 / 3600:.2f}h ≤ X 일 때만 덮개 손실 0. X는 H36 결과로 정함.')
+    # 덧붙임(결과 전, S1 06:2x): B안 = v21-H36 INT4 V1 + Kimi. H36 장부(result.md 3장): V1 1.564h = 5,630 s, 덮개 0.3272(1,326글),
+    # GLM INT4 한 패스 1,450 s(184k 토큰) + Flash IQ3 512토큰 1.25 × (638.4 + 0.01172 × Σ토큰), 남는 시간 약 0.54h.
+    # Flash 글당 = 1.25 × 0.01172 × (139 + 29 prefix) ≈ 2.46 s → V1(c) = 5,630 − 2.46 × 4,000 × (0.3272 − c). 창 7,560 s(2.10h).
+    WIN, T36, C36, PER = 7560.0, 5630.0, 0.3272, 1.25 * 0.01172 * (139 + 29)
+    def c_for(k_s):
+        return C36 - max(0.0, k_s - (WIN - T36)) / (PER * N_TEST)
+    print(f'\nB안 (H36 INT4 V1 위, 남는 {WIN - T36:.0f} s, Flash 글당 {PER:.2f} s): 덮개는 H36 곡선(0.243 +0.0067 · 0.3272 +0.0071 vs IQ3-A@0.243)로, 0.243 아래는 H4 곡선 모양으로 셈')
+    print('| B판 | Kimi 몫 | GLM 기준 몫 | 합 | INT4 V1 덮개 | R43 |')
+    print('|---|---|---|---|---|---|')
+    for nk in (440, 811):
+        for name, k_s, g_s in (('B1 Kimi 전체 + GLM 기준(H36 GLM 패스에 후보 행 더함, 1.09 s/행)', SETUP + P + nk, 1.09 * nk),
+                               ('B1′ 같음, GLM 둘째 패스 1,450 s', SETUP + P + nk, 1450.0),
+                               ('B2 L69 probe만', SETUP + P * 70 / 93, 0.0),
+                               ('B3 Kimi 전체, GLM 기준 없음', SETUP + P + nk, 0.0)):
+            c = c_for(k_s + g_s)
+            print(f'| {name} (후보 {nk}) | {k_s:.0f} s | {g_s:.0f} s | {k_s + g_s:.0f} s | {c:.3f} | {"OK" if c >= 0.20 else "**안 됨**"} |')
+    print('B안 입력 수: H36 판 53(죽은 입력 ≥ 3 빼기 전) + Kimi 8 instance = 61 → 죽은 입력 ≥ 11개를 빼야 50.')
     print('LEDGER_DONE')
 
 

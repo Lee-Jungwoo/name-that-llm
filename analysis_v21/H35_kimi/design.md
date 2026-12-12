@@ -92,3 +92,28 @@
 - 코드: `r76_fetch_headers.py`, `r76_check.py`, `ledger_h35.py`, `nb_h35.py`, `make_h35.py`, `judge_h35.py`, `kernel_p0/`, `ids.json`(584 id 순서), `req/p0.json`. 로그: `logs/`.
 - 받은 것: `out/v21/H35/ext/`(73MB, 코드 · 머리 · probe). 커널 출력: `out/v21/H35/kernel_out_p0/`.
 - 삭제(판정 입력 뒤): `out/v21/H35/selftest/`(smoke). `out/v21/H35/ext/kimi_meta/*/headers/`는 R76 근거라 남김. 커널 출력(out.tsv · pooled.npz)은 남김(빌드 때 W 맞춤 재료). 체크포인트 · 캐시는 만들지 않음.
+
+## 9. 덧붙임 1 (결과 전, 12-13 06:3x; S1 06:2x "H36 결과 — INT4 V1이 약 0.54h 남김, R43 장부에 'INT4 V1 + Kimi' 합친 판을 B안으로", R74)
+
+P0 커널은 아직 대기(expq queued)입니다. 아래 문턱은 어떤 결과도 보기 전에 정했습니다.
+
+### 9.1 B안 장부 (`ledger_h35.py` 덧붙인 절, `logs/ledger.log`)
+근거: v21-H36 result 3장 — INT4 V1 1.564h(5,630 s) · 덮개 0.3272(1,326글) · 남는 약 0.54h(1,930 s), GLM INT4 한 패스 1,450 s, Flash IQ3 512토큰 글당 약 2.46 s. Kimi 몫이 남는 시간을 넘으면 Flash 덮개를 줄여 냅니다.
+
+| B판 (패스 1,800 s) | 후보 440글 | 후보 811글 |
+|---|---|---|
+| B1 Kimi 전체 + GLM 기준(H36 GLM 패스에 후보 행 더함) | 2,840 s → 덮개 0.235 OK | 3,615 s → 0.156 **안 됨** |
+| B1′ 같음, GLM 둘째 패스 | 3,810 s → 0.136 안 됨 | 4,181 s → 0.099 안 됨 |
+| B2 L69 probe만 | 1,475 s → 0.327 OK(덮개 손실 0) | 같음 |
+| B3 Kimi 전체, GLM 기준 없음 | 2,360 s → 0.284 OK | 2,731 s → 0.246 OK |
+
+- 패스가 2,400 s면 B1은 둘 다 안 됨(0.174 · 0.095), B3는 440글만 OK(0.223), B2는 OK(0.327).
+- 그래서 B안의 실제 후보는 **B1(후보를 top-3 대신 더 좁게, 약 440글 이하로) · B2 · B3**이고, 어느 것을 짓느냐는 P0 팔 F1 · PO · K의 크기로 고릅니다.
+- 입력: H36 판 53 + Kimi 8 = 61 → 죽은 입력 ≥ 11개 빼야 함.
+
+### 9.2 합친 대리 (R74, `judge_h35.py`에 `combined()` 더함)
+- 바탕: v21-H36 `out/v21/H36/p0_logits.npz`(같은 B0 fold · LABELS 확인). base0 = `iq3_A_at_0.243`(BA 0.6861, A 꼴 V1), H36 단독 = `int4_at_c`(0.6931).
+- H35 단독 = base0 + Kimi F1 offset(nested), **합친 = int4_at_c + Kimi F1 offset(nested)**, 모두 base0 대비 Δ. 후보 = 그 바탕의 top-3에 kimi ∧ 우리가 읽은 행(읽은 행은 A_w 기준으로 골라 base0 후보 632행 중 506행만 덮음 → 합친 대리는 조금 보수적).
+- **PASS_B = 합친 Δ ≥ max(H36 단독 Δ, H35 단독 Δ) + 2 SD(합친 paired) ∧ 95 % 아래 > 0.** 이 하나만 B안 판정에 씁니다(R74).
+- 참고(판정 밖): B1 = `int4_at_0.243` + F1, B3 = `int4_at_c` + Kimi 2열만, B2 = `int4_at_c` + 정직 probe 한 열. A_w 위 참고 팔에 PO(정직 probe 한 열만)도 더함.
+- selftest(다시 돌림, `logs/selftest.log`): 무작위 합친 Δ +0.0085 < 문턱 0.0145 → FAIL, 누설 합친 Δ +0.0260 ≥ 문턱 0.0260 → PASS. 주 판정(F1 · 문턱 0.90 / +0.005)은 바꾸지 않았습니다.
