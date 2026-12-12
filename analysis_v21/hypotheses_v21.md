@@ -69,6 +69,8 @@
 | v21-H39 | **H19 셀 head 자료 adisak → D2**(H26 C1, + C2 Claude 공식 API kaanef CC0): CPU P0 30분 지금 → PASS면 Av734rcd 빌드만, 제출은 H19 LB 뒤(R48) | +0.002 × 0.30 = +0.0006 | **닫음(06:1x)**: K1 꼴에서 D2 head가 adisak head보다 Δ −0.0030 [−0.0081, +0.0019](고침 18 / 망침 26), Claude 공식 API(C2) −0.0007 → Av734rcd 안 지음, H19 rcc 그대로 |
 | v21-H40 | **토큰 흔적 재활용**(R2 agy 2회차): R2B-02 AdaDetectGPT 단조 witness · R2B-03 고엔트로피 20 % 토큰 게이팅(CPU), R2B-05 BiScope 역방향 CE(PC 스크립트만) | +0.0023 · +0.0020 · +0.0018 | T1 ctx_63026b4449bf 06:5x |
 | v21-H41 | **kirilltym 06:18 새 공개 판 통째 사본 준비**(R1 2차 ①: IceFire Ember + GLM INT4 + Kimi INT3 + ATLAS 4B 결투, 입력 35): diff · R76 · 9h 장부 · Avkir 빌드까지, push · 제출은 그 판 공개 LB가 보이면(R64) | +0.003 ~ +0.010 × 0.30 | T1 ctx_0271051d399b 06:5x |
+| (R3b-01 → H37 워커) | 둘째 27B 판독기 q27b_p2x(halley1812, 라이선스 표기 없음) 정직 OOF를 B + q38r4 위 nested CPU 20분 | +0.0035 × 0.22 | ctx_596fa294ed09에 덧붙임 |
+| (R3b-02 · 03 · 04) | 바깥 판정 패널(rushkiller r22) · PB-115 학습 행 늘리기(CPU 곡선 관문) · gauss 잡음 공분산 — gauss는 H18 LB 뒤, 나머지는 칸 날 때 | +0.0006 · +0.0003 · ? | 보류 |
 | (R2B-01) | 9h GPU 예산 라우팅(OmniRouter + conformal cascade): H35 · H36 · H37 · CLM을 함께 실을 때의 시간 배분 — 단계 카드가 둘 이상 PASS한 뒤 | +0.0032 | 보류(조건부) |
 | (R2B-04) | test label shift 추정(MLLS) + BA 최적 디코딩 — H7 K4 EM prior(−0.0089) · K1 Sinkhorn 닫힘과 같은 갈래. R77 최종 2판 보호용으로만 | +0.0019 | 보류(H7 닫힘) |
 | (R2 K1) | Gemini 버전 표시 글을 무료 등급 생성으로 — **외부 서비스 생성이라 사용자 결정 필요**, 기본값 안 함 | +0.003 × 0.30 | 보류 |
