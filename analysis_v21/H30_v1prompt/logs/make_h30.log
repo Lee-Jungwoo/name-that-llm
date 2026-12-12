@@ -1,0 +1,21 @@
+[PASS] 1 payload sha = A pin: 8e955eb2ef80
+[PASS] 1 payload run_pipeline: users line once, --user-template, --shrink-min, json imported; ll_model {user} prefix, 160: Write a single paragraph of about {n_words} words, with no title or headings.
+[PASS] 1 ntl-segrun pin = A: a9e071e1529b
+[PASS] 1 A's V1 config: no pack, ubatch-div 1, seq-batch 8, no prefetch
+[PASS] 5 guard <= 1.2 h: 1.05
+[PASS] 4 prompts: 150 train prompt_ids covered, no braces / newline / special token
+[PASS] 4 items: 300 = rows_900[:300], p3 != p2 everywhere
+items: GLM true 192 (flash 105), prompts 134, e.g. p2 'In a short piece of evocative prose, describe what it would mean for a civilization to bui' | p3 "Write a short reflective passage inspired by Carl Sagan's 'Pale Blue Dot,' describing Eart"
+[PASS] 4 cells setup, run, check; no placeholder
+[PASS] 4 cell setup compiles
+[PASS] 4 cell run compiles
+[PASS] 4 cell check compiles
+[PASS] 2 run call args = A's V1 call
+[PASS] 3 ipynb metadata.kaggle trimmed (5 keys, no dockerImageVersionId / dataSources)
+[PASS] 3 private, GPU, no internet, no docker_image, T4 as A
+[PASS] 3 Flash segments + ntl-glm-prefix-ab are A's inputs
+ntl-v21-h30-p0 notebook sha256 656187f32b0f bytes 244832
+[PASS] 5 expq timeout >= 1.5 h (Kaggle wait included): 1.6
+[expq] 남의 출처 2개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-flash-iq3xxs-segs-mirror2, kernel_sources estopadilla/ntl-glm-prefix-ab
+[PASS] 5 expq.validate: []
+== MAKE H30 PASS (17/17) ==

@@ -1,0 +1,18 @@
+[selftest 같은 특징] 글 300 (GLM 참 192, flash 105, prompt 134)
+  a1: GLM 이진 BA 0.5819 | 3-way BA 0.4759 | GLM 쌍 정답률 0.7188 | 18-way LR BA 0.1304 | lp_mean AUC GLM 0.5319 · flash 0.3570
+  a2: GLM 이진 BA 0.5819 | 3-way BA 0.4759 | GLM 쌍 정답률 0.7188 | 18-way LR BA 0.1304 | lp_mean AUC GLM 0.5319 · flash 0.3570
+  a3: GLM 이진 BA 0.5819 | 3-way BA 0.4759 | GLM 쌍 정답률 0.7188 | 18-way LR BA 0.1304 | lp_mean AUC GLM 0.5319 · flash 0.3570
+판정 입력: GLM 이진 BA Δ21(되찾은 − A) +0.0000 [95% +0.0000, +0.0000], Δ23(되찾은 − 섞은) +0.0000 [95% +0.0000, +0.0000], 고침 0 · 망침 0, 글 300 → 기각 (문턱 Δ21 ≥ +0.010 ∧ 아래 끝 > 0 ∧ Δ23 > 0, design 179ddba)
+[selftest ②에만 GLM 신호(올라야 함)] 글 300 (GLM 참 192, flash 105, prompt 134)
+  a1: GLM 이진 BA 0.5819 | 3-way BA 0.4759 | GLM 쌍 정답률 0.7188 | 18-way LR BA 0.1304 | lp_mean AUC GLM 0.5319 · flash 0.3570
+  a2: GLM 이진 BA 0.8938 | 3-way BA 0.7416 | GLM 쌍 정답률 0.7135 | 18-way LR BA 0.1598 | lp_mean AUC GLM 0.7573 · flash 0.5028
+  a3: GLM 이진 BA 0.5819 | 3-way BA 0.4759 | GLM 쌍 정답률 0.7188 | 18-way LR BA 0.1304 | lp_mean AUC GLM 0.5319 · flash 0.3570
+  R43: n_prefix {"a1": 30, "a2": 75, "a3": 75}, Δp 45.0행 → 덮개(두 모델) 0.190 · (Flash만) 0.220 (A 0.243)
+판정 입력: GLM 이진 BA Δ21(되찾은 − A) +0.3119 [95% +0.2667, +0.3683], Δ23(되찾은 − 섞은) +0.3119 [95% +0.2667, +0.3683], 고침 91 · 망침 0, 글 300 → PASS(짧은 prompt 필요: R43 덮개 < 0.20) (문턱 Δ21 ≥ +0.010 ∧ 아래 끝 > 0 ∧ Δ23 > 0, design 179ddba)
+[selftest ② 잡음(내려가야 함)] 글 300 (GLM 참 192, flash 105, prompt 134)
+  a1: GLM 이진 BA 0.5819 | 3-way BA 0.4759 | GLM 쌍 정답률 0.7188 | 18-way LR BA 0.1304 | lp_mean AUC GLM 0.5319 · flash 0.3570
+  a2: GLM 이진 BA 0.5761 | 3-way BA 0.4665 | GLM 쌍 정답률 0.6302 | 18-way LR BA 0.1202 | lp_mean AUC GLM 0.5238 · flash 0.4008
+  a3: GLM 이진 BA 0.5819 | 3-way BA 0.4759 | GLM 쌍 정답률 0.7188 | 18-way LR BA 0.1304 | lp_mean AUC GLM 0.5319 · flash 0.3570
+판정 입력: GLM 이진 BA Δ21(되찾은 − A) -0.0058 [95% -0.0467, +0.0472], Δ23(되찾은 − 섞은) -0.0058 [95% -0.0467, +0.0472], 고침 34 · 망침 37, 글 300 → 기각 (문턱 Δ21 ≥ +0.010 ∧ 아래 끝 > 0 ∧ Δ23 > 0, design 179ddba)
+[selftest 120글] 판정 입력: 미결(완전한 세 팔 120 < 150글)
+== JUDGE H30 SELFTEST PASS ==
