@@ -81,3 +81,11 @@
   - 쓰임: 이번 빌드는 입력 50이 이미 맞아 **번들을 그대로 씀**(P0가 잰 길). `B76 = byte-equal`이면 다음 판(v22)에서 번들 입력을 빼고 이 판으로 바꿀 수 있음(입력 −1), `different`면 이 판은 q38r 베이스로 쓰지 않음(어댑터가 nischaydnk 양자화 위에서 재현됐는지만 R로 봄).
   - `qwen38-nf4-119899-final`(무절단 64층) · `qwen38-27b-lora-tail8`은 다른 저자 판독기 — 이번 H37 범위 밖(새 멤버 = 별도 가설).
 - **R3b-05 `rusalmighty/qwen-3-8-27b-salsa-calibration-adapter-for-ntl-v0`** (Kaggle Models, v3, 2026-10-27, Apache-2.0(카드 값), 파일 3개: DATA_SOURCES.md 3,077 B · adapter_config.json 1,224 B · adapter_model.safetensors 1,740,746,608 B). CLI가 낱 파일 받기를 못 해(전체 1.74 GB 묶음만) 서버 디스크 88 %에서 받지 않음 → **이번 빌드에 넣지 않음**. 정직 OOF가 없어 판정 길(외부 패널 또는 holdout)이 따로 필요하고, 어댑터 크기(1.74 GB ≫ q38r 0.44 GB)로 보아 대상 모듈 · 머리가 다를 수 있음(추정). 별도 가설로 S1에게 넘김.
+
+## 덧붙임 3 (07:5x, S1 07:4x 지시 · 고침, 결과 전): P0 관문을 Kaggle T4 1장(16GB)으로
+- 까닭: T4×2(NvidiaTeslaT4) 칸이 04:55부터 안 남. machine_shape NvidiaTeslaP100을 넣으면 지금은 **T4 1장 16GB** 세션이 나옴(S1 p100probe1 로그 'GPU 0: Tesla T4'). T4×2 판 P0 커널은 S1이 지움. PC판 요청은 이것으로 바뀜(`run_pc37.sh`는 남겨 둠, 안 띄움). 커널 첫머리에 `nvidia-smi -L` · torch · bnb 판과 실제 GPU를 기록.
+- 몸: 27B NF4 통째(14.1 GiB) + LoRA fp32 0.6 GB + 활성값은 16GB 1장에 빠듯 → **두 토막**(층 0~31 + embed, 층 32~63; `q38r_split.py`, 토막 사이 출력을 inputs_embeds로 넘김). CPU 시험 `logs/test_split.log`: 작은 무작위 Qwen3.5 64층에서 토막 판 = 통째 판(|Δlp| 0, 층 63 풀링 1e-6, 배치 1 = 4). 베이스는 지금과 같은 번들(nischaydnk NF4) — Kaggle 빌드와 같은 바이트.
+- 커널 첫머리 환경 점검: fp16 matmul · bnb NF4 Linear4bit · qwen3_5 import. 못 하면 "환경 FAIL"로 끝내고 status(관문 판정 아님).
+- 관문(앞 4장 그대로): R 일치 ≥ 0.90 ∧ P ≥ 0.5 ∧ C(≥ 0.99 PASS, 모두 < 0.9 입력 불명, 0.9~0.99 FAIL).
+- **T(결과 전 고정 환산)**: T4 1장에서 train 200행(32행 밖, random_state=2)을 full LoRA로 잰 GPU 시간(토막 둘의 forward 합, 올리기 뺌)/행 = s₁. 채점의 T4×2는 층을 두 장에 나눈 차례 실행(병렬 아님)이라 **T4×2 s/행 = s₁**(장 사이 옮김은 작음, 추정). 올리기는 600 s로 가정(추정, 보수; 통째 2장 올리기는 이 커널에서 못 잼). T 통과 = 600 + 1,000 × s₁ ≤ 1,584 s(⇔ s₁ ≤ 0.984). LoRA 끔 시간 · 비율 · 토막 올리기 시간은 기록만. T만 FAIL이면 앞 4장대로 S1 결정 요청.
+- 빌드의 est_h는 s₁과 600 s를 씀(셀의 시간 가드 · 하위 프로세스 timeout · 실패 시 A 그대로는 그대로).
