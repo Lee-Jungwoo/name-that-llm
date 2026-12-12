@@ -60,4 +60,5 @@
 | v21-H30 | **V1 GLM 우도를 되찾은 prompt로 조건화**(R2 K2, arXiv 2403.20127): Kaggle T4 1h Flash 300행 세 팔 P0 | +0.005 × 0.18 | T1 ctx_d55beb514819 05:2x |
 | v21-H31 | **꺼진 ATLAS 단계 켜기**(R2 K3, `ntl-atlas-qwen3-8b-v1` 붙어 있으나 off): R75 · R76 먼저, Kaggle ≤ 1h 대리 P0 | +0.004 × 0.20 | T1 ctx_903c597092bc 05:2x |
 | v21-H32 | **Gemini SynthID 흔적 CPU 검사**(R2 K5, 복권) + **조건부 우도 ICL P0 설계**(R2 K4, PC · Colab) | +0.020 × 0.03 · +0.006 × 0.12 | T1 ctx_c660a3a0f9c6 05:2x |
+| v21-H33 | **R2 agy CPU 둘**: R2-01 gauss v2(다중 백본 · heavy-tailed, 두 틀 모두 2SD) · R2-02 전 무리 탈어휘 문체 LM(KN/PPMd, H19 셀과 합친 대리 R74). R2-03 · R2-04 → Colab(H24), R2-05 → H31 | +0.0025 · +0.0022 | T1 ctx_7a0064df907a 05:2x |
 | (R2 K1) | Gemini 버전 표시 글을 무료 등급 생성으로 — **외부 서비스 생성이라 사용자 결정 필요**, 기본값 안 함 | +0.003 × 0.30 | 보류 |
