@@ -38,3 +38,8 @@ adisak(109k)만으로 맞춘 무리 안 n-gram head(M3 Δ +0.0052 묶음, Gemini
 
 ## 5. 자원
 CPU만, 서버 `nice -n 10`, OMP/MKL 1 ~ 2, 합 ≤ 1.5h(추정 판마다 10 ~ 15분). GPU 0, 제출 0, 받기 0(자료는 서버에 있음, df 84 %). 산출 `out/v21/H26/`, 로그 `analysis_v21/H26_adkdata/logs/`. 판 22 원문 행은 out에 다시 쓰지 않음(키 · 행 번호만).
+
+## 6. 덧붙임(05:2x, 코드 쓰며, 결과 전)
+- D4: 400행 아래 출처는 AUC를 재지 않고 **뺌**(잴 수 없음). 클래스 상한은 거른 뒤 적용.
+- D1 ~ D4의 adisak 행 = `rows_h18_adisak.parquet`(109,060, M3와 같은 행)이고 strict 판에서는 adisak 출처를 뺀 나머지만 더함(adisak 클래스 최대 9,217 < 상한이라 adisak은 다 남음).
+- 실행: `measure_h26.py`(design 274166c 뒤), 두 프로세스(D0 · D1 · D2 / D3 · D4), 각 스레드 1, nice 10.
