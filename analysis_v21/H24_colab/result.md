@@ -27,3 +27,13 @@
 
 ## 삭제함
 - 서버 `out/v21/H24/a/enc/final_bf16.safetensors`(352MB, PASS 아님 → design대로 지움). VM 쪽은 세션 종료로 지움. 남김: train_logits · dev_logits · curve · meta · 로그(`out/v21/H24/{a,b,ens}`).
+
+## 카드 R2-03 — ModernBERT-base 2단 SupCon + 공식 train k-NN (design 1e0cb04, 고침 0899bde)
+- 세션 `ntl-v21h24c` 05:22:07 ~ 05:57:03(35분). 첫 띄움 smoke OOM(8묶음 ≈ 96글 × 320, 14.3GB) → grad ckpt · 6묶음으로 다시(05:25:41). 05:31 둘째 T4(`ntl-v21h24d`) 동시 요청 거절 원문: `[colab] Allocation refused (precondition failed). This can mean too many active sessions, or a temporary usage or capacity limit for the requested runtime. Run `colab stop` to free up a session, wait and retry, or try a different accelerator.`
+- base sha256 `340ac08b…23a9`. T4 1.9 s/step(grad ckpt, FA 없음) → 시간 맞춤 2,877 → **785 step(0.27 of 2 epoch)**.
+- 점검(공식 무리 안 k-NN BA 평균 / dev): 학습 전 0.3581 / 0.2899 → 196 0.3936 / 0.3254 → 392 0.3826 / 0.3475 → 588 0.4154 / 0.3569 → 785 **0.4155** / 0.3693. 마지막 1/4 오름 +0.0001(< 0.02 → 미결 아님).
+- head 단독(공식 행, B0 교차 k-NN): GPT 0.2973 · Claude 0.3791 · GLM 0.5733 → 평균 0.4166 < 문턱 0.58.
+- 판정 입력(`logs/measure_r203.log` 원문): `판정 입력 H22 g6(rt + GPU head, W 0.5): 묶음 — Δ +0.0030 [-0.0048, +0.0107] (2 SD 0.0079, f 0.0422), 고침 61 / 망침 53; 뒤섞음 Δ -0.0078; K1 대리 +0.0119 대비 -0.0089`
+- 대조(학습 전 ModernBERT 임베딩 k-NN, 참고): g6 Δ +0.0015 [−0.0048, +0.0085], head 0.3581 — 학습으로 head +0.058 올랐지만 Δ는 잡음 안.
+- 조사 카드 문턱(g3 Δ ≥ max(+0.005, 2 SD) ∧ 아래 끝 > 0): g3 W0.5 +0.0007 [−0.0048, +0.0063] → 못 미침.
+- **판정 제안: 묶음**(Δ > 0이지만 PASS 셋 모두 못 미침). k-NN head가 n-gram(0.577)보다 훨씬 약함 — T4 1h(0.27 epoch)로는 SupCon 임베딩이 문체 무리 안 구분을 못 배움. 더 긴 학습(PC · 여러 시간)은 이 줄 밖.

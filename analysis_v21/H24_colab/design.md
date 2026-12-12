@@ -61,3 +61,10 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
   - **MAXCH 0.25 → 0.40**(결과 전): 2-way에서 A 무리 안 BA 0.633이라 BA 0.78 head도 바뀐 비율 > 25 %로 건너뛰어 판정이 막힘(selftest 누설 특징: 0.25면 Δ 0 · 바뀜 37.9 %에서 건너뜀). selftest(`logs/selftest_r204.log`): 무작위 특징 Δ 0(FAIL) · 정답 누설 특징 Δ +0.0370 [+0.0241, +0.0500] 고침 20 / 망침 0, BA 1.0(PASS).
 - R73: v20-H20(Gemini 4-tag class LM SFT, head 4-way 0.555 FAIL) · v21-H13(gpt-5.5 ↔ kimi SFT, 18-way Δ 0) · K5(Gemini n-gram 닫음, adisak 3.8 130행) — 여기는 손실이 쌍 선호(내용 소거)이고 자료가 3.7 ↔ 3.8 matched pairs 4,088쌍(판 22)이라 다름.
 - 시간: 다음 세션 `ntl-v21h24d`, 하드 50분(받기 8GB ≈ 3분 · smoke · 학습 ≤ 38분 · 읽기 335행). 서버 CPU 판정 1분.
+
+## 카드 R2-03 PC판 (S1 06:1x "PC 빔 — 카드 하나 PC로"; Colab R2-03 판정 뒤 · PC 결과 전 커밋)
+- 왜 이것: R2-04는 Colab에서 도는 중이고 PC에 Qwen3-4B-Base(지움) · peft가 없음. R2-03은 Colab T4에서 시간 맞춤으로 계획 2 epoch의 0.27(785 / 2,877 step)만 돌아 예산이 묶였던 카드 → PC 3060에서 **같은 코드(`supcon.py`) · 같은 인자로 계획한 2 epoch 전부**(deadline 학습 시작 + 2h, 하드 2.5h).
+- 바꾸는 요소: 예산만(785 → 최대 2,877 step). 문턱은 Colab 판과 같음: **PASS** = H17 3장 ∧ Δ ≥ +0.0149 ∧ head 단독 무리 안 BA 평균 > 0.58; 묶음 0 < Δ; FAIL Δ ≤ 0; 미결 = 잘렸고 마지막 1/4 오름 > 0.02. 비교: Colab 판 Δ +0.0030 · head 0.4166.
+- 기대(추정, 결과 전): Colab 곡선이 588 → 785 step에서 0.4154 → 0.4155로 평평해서 PASS 확률은 낮음(≈ 0.1). 그래도 2 epoch 전부가 조사 카드가 적은 예산.
+- 실행: `run_pc_r203.sh`(H22 run_pc.sh 꼴: GPU 빌 때까지 `/usr/lib/wsl/lib/nvidia-smi` + 다른 venv-ntl python 검사, df < 75 %, 입력 sha256, ModernBERT-base 받기 0.6GB sha256 `340ac08b…23a9`, smoke 3 step). 판정은 서버 `knn_head.py` → `measure_h24.py … r203pc`.
+- 삭제: 끝나면 PC 임베딩(< 20MB)은 남김, ModernBERT-base(0.6GB)는 판정 뒤 지움 요청.
