@@ -11,7 +11,7 @@
 |---|---|---|
 | Kaggle T4×2 (동시 GPU 세션 2 — QUEUED도 셈, 주 30h 토 09:00 갱신, 남은 약 15h 추정) | 칸1 = v21-H12 `gptp0e` RUNNING(01:5x~, stop 3.9h → 약 05:4x). 칸2 = v21-H19 `av734rcb` **QUEUED(03:04~)**(av734rc 02:54 ~ 03:04 QUEUED → 지움). 02:48 H18 커밋은 5분에 돎, 그 뒤 H2 iq46 · H19 rc · rcb 모두 QUEUED → Kaggle 쪽 대기 추정. 03:45에도 QUEUED면 (c) 메타 정리 판. 대기: H2 iq48 | H14 · H15 · H18 채점 중, H19 제출은 09:00 뒤 |
 | Kaggle TPU v5e-8 (20h/주) | **이번 주 빔(Kaggle 쪽)**: 22:53 H16 지움(QUEUED 18.5h) → TPU probe tprobe1도 30분 QUEUED → 23:25 지움. 새 TPU 카드 안 지음(S8 28회 3.3). 다음 주(12-19 09:00 갱신)에 probe 먼저 | 없음 |
-| WSL 3060 (PC) | H18 안정성 P0 02:56 ~ 03:16 **STABLE**(m3 W0.073 Δ +0.0032 [+0.0007, +0.0059], 반복 20 중 85 % ≥ 0, 네 조건 참; 특징 866MB 지움) → **빔(R8, 03:16~)**: PC에 맞는 남은 카드 없음(q14v5는 14B fp16 24층 17GB > 12GB, 우도 · 짝 LM · keep 사본 닫힘). 다음 PC 후보는 H12 결과 뒤(PASS면 class LM 넓히기) | — |
+| WSL 3060 (PC) | H18 안정성 P0 02:56 ~ 03:16 **STABLE**(m3 W0.073 Δ +0.0032 [+0.0007, +0.0059], 반복 20 중 85 % ≥ 0, 네 조건 참; 특징 866MB 지움) → **빔(03:16~) → 04:25까지 시작**: PC 카드 T1 셋(H21 q14v5 층 나눠 올리기 · H22 adisak 신호 GPU판 · H23 다른 in-sample 머리 OOF) | — |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
 
 ## 진행 중 (앞 번호로 끝냄, v21 0.734 위에서 판정)
@@ -47,3 +47,6 @@
 | v21-H18 | **Av734oof = Av734tp + q8v5 gauss prm을 정직 OOF 특징에 맞춤**(H16 카드 3 B안): 배포는 prm 파일만 바뀜(채점 GPU 0). 문턱(결과 전): ≥ 0.736 채택 · > 0.734면 v22 · 0.733 ~ 0.734 묶음 · ≤ 0.732 닫음. A안(q14v5도 OOF, Kaggle 0.6h)은 그 뒤 | +0.002 × 0.3 = +0.0006 | PC prm 02:38 ~ 02:4x(PC 대 T4 argmax 0.9996 PASS), 데이터셋 `ntl-v21-h18-oofprm-ds`, 커밋 `ntl-v21-h18-oofprm-av734` v1 COMPLETE(5m19s, env match True; 4d42f2a · 91a43f8) → **제출 59766705(02:54, 12-12 UTC 5회째, 몫 0)** 채점 중 |
 | v21-H19 | **Av734rc = Av734p20 + 셀 34 뒤 CPU 셀(adisak n-gram head GPT/Claude/GLM + 문체 · 토크나이저 · 상대 head, W 0.25)**(H17 K1): R67 탐침(사후 조합이라 R47 예외 아님). 문턱(결과 전): ≥ 0.736 채택 · > 0.734면 v22 · 0.733 ~ 0.735 묶음 · ≤ 0.732 닫음 | +0.003 × 0.30 = +0.0010 | T1 ctx_96c8541e2557 빌드 → 커밋 → S1 제출 |
 | v21-H20 | **A안: q14v5 gauss prm도 정직 OOF**(H18 안정성 STABLE 뒤): Kaggle T4로 q14v5_f0..f4 OOF 특징(≤ 0.6h) → OOF prm → 대리(q8v5 + q14v5 OOF 쌓기) → Av734oof2 커밋 → 제출. LB 문턱 ≥ 0.736 채택 · > 0.734 v22 · ≤ 0.732 닫음 | +0.002 × 0.3(추정) | T1 ctx_ba8df7aac4b3 03:2x |
+| v21-H21 | PC 카드: q14v5 OOF 특징을 PC에서(Qwen3-14B-Base fp16 층 나눠 올리기, 받기 약 28GB 승인), PC 대 T4 argmax ≥ 0.995 | — | T1 ctx_1513fa13e3f5 03:2x, 04:25까지 PC |
+| v21-H22 | PC 카드: H17 K1 adisak 신호 GPU판(작은 인코더를 adisak 무리 안 분류로 학습해 n-gram head 대신) | — | T1 ctx_60f094988888 03:2x |
+| v21-H23 | PC 카드: A의 다른 in-sample 머리 · 단계를 정직 OOF로 다시 맞추기(H16 카드 3 일반화) | — | T1 ctx_27d5c6dee829 03:2x |
