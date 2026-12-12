@@ -72,3 +72,15 @@
 ## 6. 삭제
 
 - 판정 뒤: 서버 scratch에 받은 묶음 사본(`adapters.safetensors` 463MB 등)은 R76 대조 뒤 바로 지움. 커널 출력(`out/v21/H31/kernel_out_atlasp0/`, npz 수 MB)과 로그는 남깁니다. 체크포인트 · 캐시는 만들지 않습니다.
+
+## 7. 덧붙임 B (S1 06:5x, 결과 전): ATLAS 4B 쌍 결투 CPU P0 (R1 2차 카드 2)
+
+- 근거: `out/orchestration/research/R1_kaggle_public_20261213-0650.md` 카드 2. Kaggle atlasp0가 QUEUED인 동안 CPU로 잽니다.
+- 재료(외부 가중치 칸): `harshitakumari256/ntl-atlas-bundle` v1(Harshita Kumari, CC BY-SA 4.0, 10-24). `oof_all.parquet` sha256 `59088858…236798`: 4B ATLAS(Qwen3-4B-Base 고정, 풀 34.9k 1 epoch → 공식 3 epoch)의 **5 fold 프롬프트 묶음 OOF** LL 18열(저자 OOF BA 0.427). 가중치 파일(518MB)은 받지 않습니다. 규칙 코드: kirilltym 노트북 `atlas_rules.py` · `check_duels.py` · `kimi_plan.py` 바이트 그대로(`ext_kt/`, modified Apache 2.0). 27B OOF `out/v21/H29/ext/sidd/oof__q38r4__oof.npz`(siddhantrajhans, Apache 2.0)는 재현에만 씁니다. 토크나이저는 서버의 Qwen3-8B-Base(rev 49e3418f, 4B와 같은 Qwen3 어휘, 추정 → 재현 관문이 확인).
+- 바꾸는 요소 하나: A 근사 결정 뒤 결투 단계 하나. **규칙 상수는 고정**(무게 0.40, gap < 1.75, ±8 자름, GLM · GPT · Kimi 둘 중 하나라도 있으면 뺌, 도전자 `can_write`). 쌍 보정(평균 · 분산)은 **B0 fold ≠ j 행으로 맞춰 fold j에 적용**(nested). ATLAS OOF 자체의 fold는 저자 분할이지만, 행마다 OOF라 정직합니다.
+- 비교 기준: A_w(`judge_h20.load_base`, L24 세 칸 B0 OOF 평균, BA 0.6402). 짝 차이는 `judge_h20.paired`(프롬프트 묶음 bootstrap 2,000, RandomState(0)), SD = √(f/2,699).
+- **재현 관문(코드 일치 탐침, 먼저)**: `duel_h31.py --repro` = kirilltym `check_duels.py --keep-kimi`를 공개 입력으로 돌려 "Read 471 pairs" · "Changed 47 corrected 25 lost 10" · BA 0.66906 → 0.67461이 나와야 함. 어기면 판정하지 않고 차이를 적습니다.
+- **PASS(결과 전 고정)** = 넷 다: ① Δ(결투 − A_w) ≥ 2 SD ② 95 % 구간 아래 > 0 ③ 고침 ≥ 망침 × 1.5 ④ A_w가 틀린 결투 행 중 2위가 정답인 비율 ≥ 0.30(공개 146 / 471 기준 0.31). **묶음** = 0 < Δ이나 PASS 아님. **FAIL** = Δ ≤ 0. 무게 곡선(0 · 0.2 · 0.6 · 1.0)은 참고만, 무게를 고르지 않습니다.
+- 위험(추정): A_w gap 눈금이 27B(공개 재현 바탕)와 달라 1.75 · 0.40이 맞지 않을 수 있음. 실제 A는 A_w보다 세서 이득이 더 줄어듦.
+- GPU P0와의 관계(결과 전): PASS면 H31 GPU 쪽은 "4B 결투 단계를 Av734p20 사본에 붙이는 판"의 **시간 확인만**(kirilltym 표기 T4 13 ~ 30분, Qwen3-4B-Base는 A에 이미 붙음)으로 줄이는 안을 S1에 올리고, 8B atlasp0는 R75 · 시간 기록으로만 둡니다. FAIL · 묶음이면 8B atlasp0를 그대로 기다립니다.
+- CPU: 서버 1코어 수 분(nice -n 10). 삭제: `out/v21/H31/atlas4b/`(600KB)는 남깁니다(OOF 표).
