@@ -7555,6 +7555,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - A 장부(V1 창 2.10h, 덮개 24.6 %) 위의 바이트 비례 모델: GLM Q8 덮개 10.9 ~ 12.1 %, Flash Q8 18.5 % → R43 막힘. GLM IQ4_XS(tbn12321, A와 같은 조각 이름 꼴) 22.1 %(나쁜 쪽 18.6 %).
 - 공개 정밀도-BA 숫자는 없습니다. 공개 OOF 분석(ghazarosbarseghyan91 0730)에 따르면 GLM-5.3 대 Flash 쌍은 iq3로 이미 0.996입니다. 제안: Q8은 닫고, IQ4_XS는 낮은 순위 카드로 둡니다(P0 GPU 2.4h, 기대 LB +0.001, P(≥ +0.002) ≈ 0.15).
 
+**P0 (12-12 22:54 ~ 12-13 03:58, GPU 약 1.15h, 제출 0) — 닫음(막힘).** iq3 대조(A 조각)는 0.97h에 689/900행을 셈(GLM 이진 BA 0.7621). IQ4_XS 팔은 tbn12321 iq4xs2 조각의 `ntl.layer_start/end`가 **int32**(A 조각은 u32)라서 실패. 먼저 A의 run_pipeline 머리 읽기에서 막혔고(iq45), 그 한 줄을 고치자 **ntl-segrun 바이너리의 llama 로더**에서 다시 막힘(iq48, `key ntl.layer_start has wrong type i32 but expected type u32`). 조각 361 GB를 복사하며 형 바이트를 고치는 길은 V1 창 시간을 먹어 R43 덮개 20 % 아래로 떨어져 안 감. 배운 점: 공개 GGUF 조각을 V1에 꽂기 전에 `ntl.*` 열쇠의 **형**(u32)까지 CPU에서 봐야 함(머리 몇 KB만 받으면 확인 가능). 자세히: `analysis_v21/H2_glmhp/result.md` "P0 닫음".
+
 ## 실험 21-H3. Pool 단계 재현기 — 관문 FAIL(퇴화): 실행 중 Open Pool은 v21 예측에 닿지 않음, 닫음(S1 판정 22:3x) (CPU 약 10초, GPU 0, 제출 0)
 
 - design `09ba4dd`(결과 전). 자세한 것: [result.md](analysis_v21/H3_poolrep/result.md).

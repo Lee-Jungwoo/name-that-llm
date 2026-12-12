@@ -130,3 +130,13 @@
   - 대조 팔만 본 값(`logs/judge_iq3_self.log`, 689행, GLM 참 291): GLM 이진 BA **0.7621**, 3-way 0.6997, GLM 쌍 0.9416.
   - 보고만: 우리 iq3 특징 대 공개 PB-115 glm53 특징(같은 id) 상관은 lp_mean 0.851 · fdg 0.778 · ent_mean 0.985, n_tok는 1.000 같음. 공개 train 특징은 A V1과 다른 호출로 만든 것입니다(v20-H5도 같은 낌새). **그래서 P0는 같은 코드로 센 자기 대조 팔이 꼭 필요합니다**(공개 특징과 견주면 정밀도 효과와 호출 차이가 섞임).
 - iq4 팔: 판정은 두 팔 공통 행(우선순위 앞쪽)이라 iq4가 689행 이상 남아야 합니다. 그래서 가드를 1.4 → 1.6h로 올렸습니다(합 0.97 + 1.6 = 2.57h ≤ 2.6h). 같은 바이트(가드 줄만 다름) 슬러그 `iq44`를 냈습니다. 그러나 00:22 push 뒤 Kaggle QUEUED였고, S1이 H14(09:00 마감)를 먼저 살리려고 00:37에 지웠습니다. 다음은 `iq45`(같은 바이트, `make_p0_s5.log` PASS)를 S1 신호 뒤에 냅니다.
+
+### P0 닫음 (12-13 03:58) — 막힘(i): iq4xs2 조각의 `ntl.*` 열쇠가 int32라 A의 ntl-segrun이 못 읽음
+
+- **iq45**(01:49, 10초): keys 셀에서 `AssertionError(('ntl.layer_start', 5))`. A의 `run_pipeline.gguf_kv_u32`는 GGUF 형 4(u32)만 받는데, tbn12321 iq4xs2 조각은 `ntl.layer_start/end/segment_index/segment_count`를 **형 5(i32)**로 적었습니다. A가 쓰는 iq3xxs mirror2 조각은 u32라 문제가 없었습니다.
+- S1 판단(02:2x)으로 **iq46/47/48**: 우리 커널 안의 run_pipeline 머리 읽기 한 줄만 i32를 받게 고침(`make_p0.py --patch-i32`, dry run PASS `logs/dryrun_p0_s6.log`). iq46 · iq47은 Kaggle QUEUED라 각각 R45 · S1이 지웠고, **iq48**(03:53 push)이 돌았습니다.
+- **iq48 결과(4분)**: keys 셀 통과(39조각, `(0,2)…(76,78)`), 그러나 run_pipeline이 부른 **ntl-segrun(llama 로더)**이 첫 조각에서 `error loading model hyperparameters: key ntl.layer_start has wrong type i32 but expected type u32` → seq-batch 8 → 4 → 2 → 1로 다시 해도 같음 → `exit 3`(`logs/iq48_pipeline.txt`, `logs/iq48_run_errors.txt`). 바이너리(sha `a9e071e1529b`)가 열쇠를 u32로 읽도록 박혀 있습니다. 02:2x 결정 요청에 적은 위험 그대로이며, 그때 적은 대로 닫습니다.
+- **남은 길과 왜 안 가는지**: (a) 조각 39개(361 GB)를 /kaggle/temp에 복사하면서 머리의 형 바이트 4개(5 → 4)를 고치는 길(값 길이가 같아 머리 크기는 그대로)은 가능합니다. 하지만 복사가 V1 창마다 15 ~ 30분(추정)을 더 먹어, 덮개가 이미 22.1 %(나쁜 경우 18.6 %)로 R43 20 % 가장자리인 이 카드는 본판에서 덮개 20 % 아래로 떨어집니다. (b) ntl-segrun을 다시 빌드하는 길은 A 바이너리를 바꾸는 것이라 R51 밖입니다. (c) i32를 u32로 바꾼 조각을 새 데이터셋으로 올리는 길은 361 GB 올리기이고, 기대 LB +0.001 · P(≥ +0.002) ≈ 0.15(조사 결과)에 비해 너무 큽니다.
+- **판정 입력: 닫음(막힘, Δ 없음)** — iq4 팔이 A V1 바이너리로 한 행도 못 셈. 대조 iq3 팔(689행 GLM 이진 BA 0.7621)은 남김(`out/v21/H2/p0/kernel_out_iq33/`). 문턱(design 1d98fd7)은 바꾸지 않았고 쓰지도 못했습니다.
+- **GPU**: iq33 0.97h + iq45 약 0.09h + iq48 약 0.09h = **약 1.15h**(승인 2.6h 안). 지운 Kaggle 커널: iq3 · iq32 · qprobe1/2/3 · iq44(S1) · iq46 · iq47(S1). Kaggle에 남은 것: iq33 · iq45 · iq48(끝난 것).
+- **새 입력 기록**: `tbn12321/glm53-iq4xs-segs-a-mirror2` · `-b-mirror2`(올린 이 tbn12321, 라이선스 Other, 판 v1 12-05, 361 GB, 원본 `GLM-5.3-UD-IQ4_XS-0000k-of-00009.gguf` · unsloth imatrix, file_type 30). **뒤 카드를 위한 메모: 이 조각들은 ntl 열쇠가 i32라 A의 ntl-segrun으로는 못 읽습니다.**

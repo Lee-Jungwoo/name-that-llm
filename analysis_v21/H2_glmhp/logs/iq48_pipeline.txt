@@ -1,0 +1,180 @@
+[glm53] 39 segments, layers [(0, 2), (2, 4), (4, 6), (6, 8), (8, 10), (10, 12), (12, 14), (14, 16), (16, 18), (18, 20), (20, 22), (22, 24), (24, 26), (26, 28), (28, 30), (30, 32), (32, 34), (34, 36), (36, 38), (38, 40), (40, 42), (42, 44), (44, 46), (46, 48), (48, 50), (50, 52), (52, 54), (54, 56), (56, 58), (58, 60), (60, 62), (62, 64), (64, 66), (66, 68), (68, 70), (70, 72), (72, 74), (74, 76), (76, 78)]
+[glm53] user-turn prefix: head 10 tokens, prefix 29-30 tokens (pieces checked on 3 texts); e.g. 'Write a single paragraph of about 233 words, with no title or headings.'
+[glm53] 900 texts, 131033 rows, max 190, prefix 30
+[glm53] state dtype auto -> f32
+[glm53] state width 6144, 4 B/value, 2513.0 GiB free on /kaggle/temp/h2/state -> 1 chunk(s)
+llama_model_loader: - kv  39:               glm-dsa.nextn_predict_layers u32              = 1
+llama_model_loader: - kv  40:       glm-dsa.attention.indexer.head_count u32              = 32
+llama_model_loader: - kv  41:       glm-dsa.attention.indexer.key_length u32              = 128
+llama_model_loader: - kv  42:            glm-dsa.attention.indexer.top_k u32              = 2048
+llama_model_loader: - kv  43:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  44:                         tokenizer.ggml.pre str              = glm4
+llama_model_loader: - kv  45:                      tokenizer.ggml.tokens arr[str,154880]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  46:                  tokenizer.ggml.token_type arr[i32,154880]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  47:                      tokenizer.ggml.merges arr[str,321649]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  48:                tokenizer.ggml.eos_token_id u32              = 154820
+llama_model_loader: - kv  49:            tokenizer.ggml.padding_token_id u32              = 154821
+llama_model_loader: - kv  50:                tokenizer.ggml.bos_token_id u32              = 154822
+llama_model_loader: - kv  51:                tokenizer.ggml.eot_token_id u32              = 154827
+llama_model_loader: - kv  52:            tokenizer.ggml.unknown_token_id u32              = 154820
+llama_model_loader: - kv  53:                tokenizer.ggml.eom_token_id u32              = 154829
+llama_model_loader: - kv  54:               general.quantization_version u32              = 2
+llama_model_loader: - kv  55:                          general.file_type u32              = 30
+llama_model_loader: - kv  56:                      quantize.imatrix.file str              = GLM-5.3-GGUF/imatrix_unsloth.gguf
+llama_model_loader: - kv  57:                   quantize.imatrix.dataset str              = unsloth_calibration_GLM-5.3.txt
+llama_model_loader: - kv  58:             quantize.imatrix.entries_count u32              = 1065
+llama_model_loader: - kv  59:              quantize.imatrix.chunks_count u32              = 209
+llama_model_loader: - kv  60:                                   split.no u16              = 0
+llama_model_loader: - kv  61:                        split.tensors.count i32              = 1809
+llama_model_loader: - kv  62:                                split.count u16              = 0
+llama_model_loader: - kv  63:                    tokenizer.chat_template str              = [gMASK]<sop>\n{%- set effective_reason...
+llama_model_loader: - kv  64:                            ntl.layer_start i32              = 0
+llama_model_loader: - kv  65:                              ntl.layer_end i32              = 2
+llama_model_loader: - kv  66:                          ntl.segment_index i32              = 0
+llama_model_loader: - kv  67:                          ntl.segment_count i32              = 39
+llama_model_loader: - kv  68:                            ntl.source_file str              = GLM-5.3-UD-IQ4_XS-00001-of-00009.gguf
+llama_model_loader: - type  f32:   14 tensors
+llama_model_loader: - type q8_0:   23 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = IQ4_XS - 4.25 bpw
+print_info: file size   = 1.74 GiB (8.51 BPW) 
+llama_prepare_model_devices: using device CUDA0 (Tesla T4) (0000:00:04.0) - 14806 MiB free
+llama_prepare_model_devices: using device CUDA1 (Tesla T4) (0000:00:05.0) - 14806 MiB free
+llama_model_load: error loading model: error loading model hyperparameters: key ntl.layer_start has wrong type i32 but expected type u32
+llama_model_load_from_file_impl: failed to load model
+ntl-segrun: error: cannot load model
+[glm53] segment 1 failed before writing: retrying with seq-batch 4
+llama_model_loader: - kv  39:               glm-dsa.nextn_predict_layers u32              = 1
+llama_model_loader: - kv  40:       glm-dsa.attention.indexer.head_count u32              = 32
+llama_model_loader: - kv  41:       glm-dsa.attention.indexer.key_length u32              = 128
+llama_model_loader: - kv  42:            glm-dsa.attention.indexer.top_k u32              = 2048
+llama_model_loader: - kv  43:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  44:                         tokenizer.ggml.pre str              = glm4
+llama_model_loader: - kv  45:                      tokenizer.ggml.tokens arr[str,154880]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  46:                  tokenizer.ggml.token_type arr[i32,154880]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  47:                      tokenizer.ggml.merges arr[str,321649]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  48:                tokenizer.ggml.eos_token_id u32              = 154820
+llama_model_loader: - kv  49:            tokenizer.ggml.padding_token_id u32              = 154821
+llama_model_loader: - kv  50:                tokenizer.ggml.bos_token_id u32              = 154822
+llama_model_loader: - kv  51:                tokenizer.ggml.eot_token_id u32              = 154827
+llama_model_loader: - kv  52:            tokenizer.ggml.unknown_token_id u32              = 154820
+llama_model_loader: - kv  53:                tokenizer.ggml.eom_token_id u32              = 154829
+llama_model_loader: - kv  54:               general.quantization_version u32              = 2
+llama_model_loader: - kv  55:                          general.file_type u32              = 30
+llama_model_loader: - kv  56:                      quantize.imatrix.file str              = GLM-5.3-GGUF/imatrix_unsloth.gguf
+llama_model_loader: - kv  57:                   quantize.imatrix.dataset str              = unsloth_calibration_GLM-5.3.txt
+llama_model_loader: - kv  58:             quantize.imatrix.entries_count u32              = 1065
+llama_model_loader: - kv  59:              quantize.imatrix.chunks_count u32              = 209
+llama_model_loader: - kv  60:                                   split.no u16              = 0
+llama_model_loader: - kv  61:                        split.tensors.count i32              = 1809
+llama_model_loader: - kv  62:                                split.count u16              = 0
+llama_model_loader: - kv  63:                    tokenizer.chat_template str              = [gMASK]<sop>\n{%- set effective_reason...
+llama_model_loader: - kv  64:                            ntl.layer_start i32              = 0
+llama_model_loader: - kv  65:                              ntl.layer_end i32              = 2
+llama_model_loader: - kv  66:                          ntl.segment_index i32              = 0
+llama_model_loader: - kv  67:                          ntl.segment_count i32              = 39
+llama_model_loader: - kv  68:                            ntl.source_file str              = GLM-5.3-UD-IQ4_XS-00001-of-00009.gguf
+llama_model_loader: - type  f32:   14 tensors
+llama_model_loader: - type q8_0:   23 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = IQ4_XS - 4.25 bpw
+print_info: file size   = 1.74 GiB (8.51 BPW) 
+llama_prepare_model_devices: using device CUDA0 (Tesla T4) (0000:00:04.0) - 14806 MiB free
+llama_prepare_model_devices: using device CUDA1 (Tesla T4) (0000:00:05.0) - 14806 MiB free
+llama_model_load: error loading model: error loading model hyperparameters: key ntl.layer_start has wrong type i32 but expected type u32
+llama_model_load_from_file_impl: failed to load model
+ntl-segrun: error: cannot load model
+[glm53] segment 1 failed before writing: retrying with seq-batch 2
+llama_model_loader: - kv  39:               glm-dsa.nextn_predict_layers u32              = 1
+llama_model_loader: - kv  40:       glm-dsa.attention.indexer.head_count u32              = 32
+llama_model_loader: - kv  41:       glm-dsa.attention.indexer.key_length u32              = 128
+llama_model_loader: - kv  42:            glm-dsa.attention.indexer.top_k u32              = 2048
+llama_model_loader: - kv  43:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  44:                         tokenizer.ggml.pre str              = glm4
+llama_model_loader: - kv  45:                      tokenizer.ggml.tokens arr[str,154880]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  46:                  tokenizer.ggml.token_type arr[i32,154880]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  47:                      tokenizer.ggml.merges arr[str,321649]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  48:                tokenizer.ggml.eos_token_id u32              = 154820
+llama_model_loader: - kv  49:            tokenizer.ggml.padding_token_id u32              = 154821
+llama_model_loader: - kv  50:                tokenizer.ggml.bos_token_id u32              = 154822
+llama_model_loader: - kv  51:                tokenizer.ggml.eot_token_id u32              = 154827
+llama_model_loader: - kv  52:            tokenizer.ggml.unknown_token_id u32              = 154820
+llama_model_loader: - kv  53:                tokenizer.ggml.eom_token_id u32              = 154829
+llama_model_loader: - kv  54:               general.quantization_version u32              = 2
+llama_model_loader: - kv  55:                          general.file_type u32              = 30
+llama_model_loader: - kv  56:                      quantize.imatrix.file str              = GLM-5.3-GGUF/imatrix_unsloth.gguf
+llama_model_loader: - kv  57:                   quantize.imatrix.dataset str              = unsloth_calibration_GLM-5.3.txt
+llama_model_loader: - kv  58:             quantize.imatrix.entries_count u32              = 1065
+llama_model_loader: - kv  59:              quantize.imatrix.chunks_count u32              = 209
+llama_model_loader: - kv  60:                                   split.no u16              = 0
+llama_model_loader: - kv  61:                        split.tensors.count i32              = 1809
+llama_model_loader: - kv  62:                                split.count u16              = 0
+llama_model_loader: - kv  63:                    tokenizer.chat_template str              = [gMASK]<sop>\n{%- set effective_reason...
+llama_model_loader: - kv  64:                            ntl.layer_start i32              = 0
+llama_model_loader: - kv  65:                              ntl.layer_end i32              = 2
+llama_model_loader: - kv  66:                          ntl.segment_index i32              = 0
+llama_model_loader: - kv  67:                          ntl.segment_count i32              = 39
+llama_model_loader: - kv  68:                            ntl.source_file str              = GLM-5.3-UD-IQ4_XS-00001-of-00009.gguf
+llama_model_loader: - type  f32:   14 tensors
+llama_model_loader: - type q8_0:   23 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = IQ4_XS - 4.25 bpw
+print_info: file size   = 1.74 GiB (8.51 BPW) 
+llama_prepare_model_devices: using device CUDA0 (Tesla T4) (0000:00:04.0) - 14806 MiB free
+llama_prepare_model_devices: using device CUDA1 (Tesla T4) (0000:00:05.0) - 14806 MiB free
+llama_model_load: error loading model: error loading model hyperparameters: key ntl.layer_start has wrong type i32 but expected type u32
+llama_model_load_from_file_impl: failed to load model
+ntl-segrun: error: cannot load model
+[glm53] segment 1 failed before writing: retrying with seq-batch 1
+llama_model_loader: - kv  39:               glm-dsa.nextn_predict_layers u32              = 1
+llama_model_loader: - kv  40:       glm-dsa.attention.indexer.head_count u32              = 32
+llama_model_loader: - kv  41:       glm-dsa.attention.indexer.key_length u32              = 128
+llama_model_loader: - kv  42:            glm-dsa.attention.indexer.top_k u32              = 2048
+llama_model_loader: - kv  43:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  44:                         tokenizer.ggml.pre str              = glm4
+llama_model_loader: - kv  45:                      tokenizer.ggml.tokens arr[str,154880]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  46:                  tokenizer.ggml.token_type arr[i32,154880]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  47:                      tokenizer.ggml.merges arr[str,321649]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  48:                tokenizer.ggml.eos_token_id u32              = 154820
+llama_model_loader: - kv  49:            tokenizer.ggml.padding_token_id u32              = 154821
+llama_model_loader: - kv  50:                tokenizer.ggml.bos_token_id u32              = 154822
+llama_model_loader: - kv  51:                tokenizer.ggml.eot_token_id u32              = 154827
+llama_model_loader: - kv  52:            tokenizer.ggml.unknown_token_id u32              = 154820
+llama_model_loader: - kv  53:                tokenizer.ggml.eom_token_id u32              = 154829
+llama_model_loader: - kv  54:               general.quantization_version u32              = 2
+llama_model_loader: - kv  55:                          general.file_type u32              = 30
+llama_model_loader: - kv  56:                      quantize.imatrix.file str              = GLM-5.3-GGUF/imatrix_unsloth.gguf
+llama_model_loader: - kv  57:                   quantize.imatrix.dataset str              = unsloth_calibration_GLM-5.3.txt
+llama_model_loader: - kv  58:             quantize.imatrix.entries_count u32              = 1065
+llama_model_loader: - kv  59:              quantize.imatrix.chunks_count u32              = 209
+llama_model_loader: - kv  60:                                   split.no u16              = 0
+llama_model_loader: - kv  61:                        split.tensors.count i32              = 1809
+llama_model_loader: - kv  62:                                split.count u16              = 0
+llama_model_loader: - kv  63:                    tokenizer.chat_template str              = [gMASK]<sop>\n{%- set effective_reason...
+llama_model_loader: - kv  64:                            ntl.layer_start i32              = 0
+llama_model_loader: - kv  65:                              ntl.layer_end i32              = 2
+llama_model_loader: - kv  66:                          ntl.segment_index i32              = 0
+llama_model_loader: - kv  67:                          ntl.segment_count i32              = 39
+llama_model_loader: - kv  68:                            ntl.source_file str              = GLM-5.3-UD-IQ4_XS-00001-of-00009.gguf
+llama_model_loader: - type  f32:   14 tensors
+llama_model_loader: - type q8_0:   23 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = IQ4_XS - 4.25 bpw
+print_info: file size   = 1.74 GiB (8.51 BPW) 
+llama_prepare_model_devices: using device CUDA0 (Tesla T4) (0000:00:04.0) - 14806 MiB free
+llama_prepare_model_devices: using device CUDA1 (Tesla T4) (0000:00:05.0) - 14806 MiB free
+llama_model_load: error loading model: error loading model hyperparameters: key ntl.layer_start has wrong type i32 but expected type u32
+llama_model_load_from_file_impl: failed to load model
+ntl-segrun: error: cannot load model
+Traceback (most recent call last):
+  File "/kaggle/temp/v1/run_pipeline.py", line 452, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/temp/v1/run_pipeline.py", line 200, in main
+    main_run(a)
+    ~~~~~~~~^^^
+  File "/kaggle/temp/v1/run_pipeline.py", line 384, in main_run
+    dt = run(cmd, log, timeout=left(), on_ready=ready)
+  File "/kaggle/temp/v1/run_pipeline.py", line 165, in run
+    raise err(f'failed ({p.returncode}): {" ".join(cmd)}')
+EarlyFailure: failed (1): /kaggle/temp/v1-bin/ntl-segrun run --model /kaggle/temp/v1-segs-glm53/glm53_iq4xs2-seg00-of-39-L0-2.gguf --tokens /kaggle/temp/h2/state/glm53_tok_c0.bin --threads 4 --seq-batch 1 --state-dtype f32 --split-mid --out /kaggle/temp/h2/state/glm53_state.bin
