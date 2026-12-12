@@ -23,10 +23,12 @@ SMI=/usr/lib/wsl/lib/nvidia-smi; [ -x $SMI ] || SMI=nvidia-smi
 W0=$(date +%s); FREE=0
 while :; do
   USED=$($SMI --query-gpu=memory.used --format=csv,noheader,nounits | head -1 | tr -dc 0-9)
-  if [ "${USED:-99999}" -lt 1500 ]; then FREE=$((FREE + 1)); else FREE=0; fi
+  # 다른 venv-ntl python(받기 hf 빼고)이 돌면 양보 — 14B 같은 큰 모델은 GPU 잡기 전 적재가 길어 메모리만으로는 경합을 못 봄
+  OTHER=$(pgrep -u "$(id -u)" -af "venv-ntl/bin/python" | grep -v -e "bin/hf" -e "pgrep" | wc -l)
+  if [ "${USED:-99999}" -lt 1500 ] && [ "$OTHER" -eq 0 ]; then FREE=$((FREE + 1)); else FREE=0; fi
   [ $FREE -ge 2 ] && break                                   # 2분 잇달아 비어야(다른 카드의 다음 단계와 겹치지 않게)
   [ $(( $(date +%s) - W0 )) -gt $((6 * 3600)) ] && fail "GPU 6h 동안 안 빔 (${USED} MiB)"
-  [ $(( ($(date +%s) - W0) % 300 )) -lt 60 ] && echo "wait GPU ${USED} MiB $(date +%H:%M)" >> $L
+  [ $(( ($(date +%s) - W0) % 300 )) -lt 60 ] && echo "wait GPU ${USED} MiB, other py ${OTHER} $(date +%H:%M)" >> $L
   sleep 60
 done
 echo "gpu free ${USED} MiB $(date) (기다림 $(( ($(date +%s) - W0) / 60 )) 분)" >> $L
