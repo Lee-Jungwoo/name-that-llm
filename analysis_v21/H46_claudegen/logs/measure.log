@@ -1,0 +1,45 @@
+===== expq v21_h46_measure 시작 2026-12-13 07:35:15 =====
+[    6.2s] H46 생성 10000 → keep · 키 뺀 뒤 9985 {'claude-opus-4-6': 1999, 'claude-opus-5': 1999, 'claude-sonnet-5': 1996, 'claude-fable-5': 1996, 'claude-opus-4-8': 1995}; kaanef new_prompt 20296
+[   97.5s]   claude head rows 26021 counts [5377, 4742, 5244, 5352, 5306]
+[   97.7s] 자기 대조: adisak Claude head 다시 맞춤 vs head_D0 max|Δ| 0.00e+00
+[  210.5s]   claude head rows 36006 counts [7373, 6741, 7239, 7351, 7302]
+[  380.4s]   claude head rows 56302 counts [12062, 11427, 11925, 8899, 11989]
+[  380.6s] Claude head 단독 무리 안 BA(정답 Claude 행) {'a': 0.6273, 'b': 0.638, 'c': 0.6674, 'd': 0.6608}
+[  396.8s] [full] K1_a vs A: Δ +0.0133 [0.0059, 0.0208] 2SD 0.0078 고침 74 / 망침 38 무리 {'gpt': {'fix': 26, 'brk': 12}, 'claude': {'fix': 18, 'brk': 6}, 'gemini': {'fix': 10, 'brk': 9}, 'glm': {'fix': 20, 'brk': 11}}
+[  413.6s] [full] K1_b vs A: Δ +0.0122 [0.0052, 0.0196] 2SD 0.0077 고침 71 / 망침 38 무리 {'gpt': {'fix': 26, 'brk': 12}, 'claude': {'fix': 15, 'brk': 6}, 'gemini': {'fix': 10, 'brk': 9}, 'glm': {'fix': 20, 'brk': 11}}
+[  431.0s] [full] K1_c vs A: Δ +0.0111 [0.0041, 0.0185] 2SD 0.0076 고침 68 / 망침 38 무리 {'gpt': {'fix': 26, 'brk': 12}, 'claude': {'fix': 12, 'brk': 6}, 'gemini': {'fix': 10, 'brk': 9}, 'glm': {'fix': 20, 'brk': 11}}
+[  449.7s] [full] K1_d vs A: Δ +0.0107 [0.0037, 0.0181] 2SD 0.0076 고침 67 / 망침 38 무리 {'gpt': {'fix': 26, 'brk': 12}, 'claude': {'fix': 11, 'brk': 6}, 'gemini': {'fix': 10, 'brk': 9}, 'glm': {'fix': 20, 'brk': 11}}
+[  450.1s] 판정 입력 [full] R74 K1_b vs K1_a: 이득 없음 — Δ -0.0011 [-0.0033, +0.0011] (2 SD 0.0025), 고침 4 / 망침 7; Claude {'fix': 4, 'brk': 7}
+[  450.5s] 참고(판정 아님) [full] ref_kaanef K1_c vs K1_a: 이득 없음 — Δ -0.0022 [-0.0048, +0.0000] (2 SD 0.0026), 고침 3 / 망침 9; Claude {'fix': 3, 'brk': 9}
+[  451.0s] 참고(판정 아님) [full] ref_H46_over_kaanef K1_d vs K1_c: 이득 없음 — Δ -0.0004 [-0.0019, +0.0007] (2 SD 0.0013), 고침 1 / 망침 2; Claude {'fix': 1, 'brk': 2}
+[  469.8s] [m3] K1_a vs A: Δ +0.0115 [0.0048, 0.0185] 2SD 0.0074 고침 66 / 망침 35 무리 {'gpt': {'fix': 28, 'brk': 13}, 'claude': {'fix': 13, 'brk': 7}, 'gemini': {'fix': 6, 'brk': 5}, 'glm': {'fix': 19, 'brk': 10}}
+[  487.6s] [m3] K1_b vs A: Δ +0.0119 [0.0052, 0.0189] 2SD 0.0073 고침 65 / 망침 33 무리 {'gpt': {'fix': 28, 'brk': 13}, 'claude': {'fix': 12, 'brk': 5}, 'gemini': {'fix': 6, 'brk': 5}, 'glm': {'fix': 19, 'brk': 10}}
+[  507.3s] [m3] K1_c vs A: Δ +0.0122 [0.0052, 0.0196] 2SD 0.0074 고침 67 / 망침 34 무리 {'gpt': {'fix': 28, 'brk': 13}, 'claude': {'fix': 14, 'brk': 6}, 'gemini': {'fix': 6, 'brk': 5}, 'glm': {'fix': 19, 'brk': 10}}
+[  524.3s] [m3] K1_d vs A: Δ +0.0119 [0.0052, 0.0193] 2SD 0.0074 고침 66 / 망침 34 무리 {'gpt': {'fix': 28, 'brk': 13}, 'claude': {'fix': 13, 'brk': 6}, 'gemini': {'fix': 6, 'brk': 5}, 'glm': {'fix': 19, 'brk': 10}}
+[  524.7s] 참고(판정 아님) [m3] R74 K1_b vs K1_a: 묶음 — Δ +0.0004 [-0.0019, +0.0026] (2 SD 0.0022), 고침 5 / 망침 4; Claude {'fix': 5, 'brk': 4}
+[  525.1s] 참고(판정 아님) [m3] ref_kaanef K1_c vs K1_a: 묶음 — Δ +0.0007 [-0.0015, +0.0030] (2 SD 0.0023), 고침 6 / 망침 4; Claude {'fix': 6, 'brk': 4}
+[  525.6s] 참고(판정 아님) [m3] ref_H46_over_kaanef K1_d vs K1_c: 이득 없음 — Δ -0.0004 [-0.0015, +0.0007] (2 SD 0.0013), 고침 1 / 망침 2; Claude {'fix': 1, 'brk': 2}
+[  525.6s] == H46 MEASURE DONE
+	Command being timed: "bash -c set -e; OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 10 .venv/bin/python -I analysis_v21/H46_claudegen/measure_h46.py main1 main2"
+	User time (seconds): 558.75
+	System time (seconds): 23.67
+	Percent of CPU this job got: 110%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:47.81
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2772076
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3576730
+	Voluntary context switches: 330
+	Involuntary context switches: 207698
+	Swaps: 0
+	File system inputs: 896
+	File system outputs: 856
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

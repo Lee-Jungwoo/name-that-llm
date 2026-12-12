@@ -1,0 +1,14 @@
+{
+  "requester_name": "T1 v21-H46",
+  "requester_dispatch": "ctx_98437579cf4f",
+  "kind": "cpu",
+  "title": "v21-H46 Claude head(adisak + Anthropic Batches 생성 10k) → H19 합친(R74) 대리, 2스레드 nice 10, 약 20분 / T1 v21-H46 (ctx_98437579cf4f)",
+  "job_id": "v21_h46_measure",
+  "cmd": "set -e; OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 10 .venv/bin/python -I analysis_v21/H46_claudegen/measure_h46.py main1 main2",
+  "log": "analysis_v21/H46_claudegen/logs/measure.log",
+  "est_mem_gb": 5,
+  "est_cores": 2,
+  "outputs": ["out/v21/H46/measure/res_h46.json"],
+  "done_marker": "== H46 MEASURE DONE",
+  "timeout_h": 1.0
+}
