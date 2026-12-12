@@ -1,0 +1,54 @@
+"""v21-H35 R43 시간 장부: Av734p20 9h 안에 Kimi INT3 단계를 넣으면 V1 덮개가 얼마나 깎이나 (CPU 셈, 결과 전).
+
+    .venv/bin/python analysis_v21/H35_kimi/ledger_h35.py [--pass_s 1800] > analysis_v21/H35_kimi/logs/ledger.log
+
+근거 숫자(모두 커밋된 기록):
+- V1 창 2.10h에 계획 987글(0.247), 1.80h에 782글(0.196) — v21-H4 result 1.6(실효 = 계획, 상수 그대로 노드). 두 점 직선으로 창 → 글 수.
+- 덮개 → BA Δ 곡선: v21-H4 result 1.5 (나) A 근사 + SK 열(0 −0.0474, 0.05 −0.0352, 0.10 −0.0192, 0.15 −0.0092, 0.20 −0.0026, 0.246 0).
+- Kimi 단계: kimi_stage 한 패스(가중치 1.19 TB 한 번 훑기, 토큰 ≤ 140k) = pass_s(공개 설정 1,800 s; 글 2,400 s), + 준비 120 s(추정),
+  probe만(층 0 ~ 69) = pass_s × 70/93. 후보 = A top-3에 kimi: A_w 20.3 %(547/2,699) · 공개 카드 11 % → 시험 4,000글 440 ~ 811글
+  (A_w 후보 평균 115단어 → 약 150토큰, 811글 ≈ 122k 토큰 → 한 패스). 행당 1 s는 공개 sec_per_row(패스 안 계산 몫, 추정).
+- GLM 기준: GLM-5.3 int4 user-prefix 우도가 같은 행에 필요. A의 V1은 IQ3 · 160토큰 · 빈 user 턴 · GLM 질량 위 행만이라 못 씀
+  → 별도 glm_stage 한 번(405 GB, 660 MB/s면 약 615 s + 행당 1 s, 추정) 또는 v21-H36(GLM int4로 V1 바꾸기)이 같은 패스에서 냄.
+"""
+import argparse
+import numpy as np
+
+CURVE = [(0.0, -0.0474), (0.05, -0.0352), (0.10, -0.0192), (0.15, -0.0092), (0.20, -0.0026), (0.246, 0.0), (0.30, 0.0004), (0.40, 0.0015)]
+N_TEST, W0, R0, W1, R1 = 4000, 2.10, 987, 1.80, 782
+SLOPE = (R0 - R1) / (W0 - W1)
+
+
+def rows(win):
+    return max(0.0, R0 + (win - W0) * SLOPE)
+
+
+def dba(cover):
+    x, yv = zip(*CURVE)
+    return float(np.interp(cover, x, yv))
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--pass_s', type=float, default=1800.0); a = ap.parse_args()
+    P = a.pass_s; SETUP = 120.0
+    print(f'V1 창 → 글: {SLOPE:.0f} 글/h, 2.10h {rows(2.10):.0f}글 (0.247), 0으로 가는 창 {W0 - R0 / SLOPE:.2f}h; Kimi 패스 {P:.0f} s')
+    print('| 판 | Kimi 단계 | GLM 기준 | 들어가는 시간 | V1 창 | V1 글 | 덮개 | 덮개 Δ(곡선) | R43(≥ 20 %) |')
+    print('|---|---|---|---|---|---|---|---|---|')
+    out = []
+    for nk, frac in ((440, '11 %'), (811, 'A_w 20.3 %')):
+        for name, kimi_s, glm_s, note in (
+                ('L1 전체 우도 + GLM 따로', SETUP + P + nk * 1.0, 615 + nk * 1.0, 'glm_stage 따로'),
+                ('L2 전체 우도, GLM 기준 없음', SETUP + P + nk * 1.0, 0.0, '없음(공개 AUC 0.56)'),
+                ('L3 L69 probe만', SETUP + P * 70 / 93, 0.0, '필요 없음')):
+            h = (kimi_s + glm_s) / 3600; win = W0 - h; r = rows(win); cov = r / N_TEST; d = dba(cov)
+            out.append((name, nk, h, cov, d))
+            print(f'| {name} (후보 {nk}글, {frac}) | {kimi_s:.0f} s | {note} {glm_s:.0f} s | {h:.2f}h | {win:.2f}h | {r:.0f} | {cov:.3f} | {d:+.4f} | {"OK" if cov >= 0.20 else "**안 됨**"} |')
+    free_h = (R0 - 0.20 * N_TEST) / SLOPE
+    print(f'덮개 20 %를 지키며 V1에서 뺄 수 있는 시간: {free_h:.3f}h = {free_h * 3600:.0f} s (창 {W0 - free_h:.2f}h까지) — Kimi 한 패스 {P:.0f} s보다 짧음: {free_h * 3600 < P}')
+    print('L4 v21-H36(GLM int4 V1) 위: H36이 V1을 덮개 ≥ 0.247로 지키며 X h를 비우면, Kimi(L1에서 GLM 따로 몫 빼고 후보 행을 H36 GLM 패스에 더함, 행당 1 s) '
+          f'= {(SETUP + P + 811) / 3600:.2f}h + GLM 행 {811 / 3600:.2f}h ≤ X 일 때만 덮개 손실 0. X는 H36 결과로 정함.')
+    print('LEDGER_DONE')
+
+
+if __name__ == '__main__':
+    main()
