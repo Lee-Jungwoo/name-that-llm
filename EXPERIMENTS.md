@@ -7658,3 +7658,11 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - check PASS: 셀 코드 대리 Δ +0.0115 [+0.0048, +0.0185], 무리별 바뀜 2.3 ~ 13.7 %, bg 4,000행 94 s(1스레드), 가짜 실행 · 시간 가드 · npz 없음 모두 기대대로.
 - 데이터셋 `ntl-v21-h19-resid-ds`(비공개, CC BY 4.0, 102 MB). rc · rcb는 A 메타(docker 핀 · dataSources) + 새 입력으로 QUEUED → c(iq45 꼴 메타) COMPLETE 5분 19초, `H19 selftest ok`, Kaggle 특징 = 서버 참조.
 - 제출 요청서 `analysis_v21/H19_resid_cell/req/submit_av734rcc.json`(S1).
+
+## 실험 21-H23. A의 다른 in-sample 머리 전수 + q8v5 plain 머리 정직 OOF 다시 맞춤 — P0 FAIL (PC GPU 20분, 받기 0, 제출 0)
+
+- design `a001c8e`(결과 전). 자세한 것: [result.md](analysis_v21/H23_insample/result.md).
+- 전수: A에서 in-sample 맞춤은 L24 판독기 머리(gauss · plain · centered)뿐입니다. V1 · APEX · CLM · native · GSQ는 정직 특징이거나 다시 맞춤이 없습니다. gauss는 H18 · H20 · H21이 맡습니다.
+- P0(q8v5 f0..f4 특징, B0 대리 L_A 0.6402): K0 ≥ 0.998. 스택 Δ **−0.0011 [−0.0096, +0.0074]**(고침 75 / 망침 78) → **FAIL**. 머리 단독은 −0.0393이고, OOF 효과(후보 − in-sample LR 대조)는 +0.0015(잡음 안)입니다. 어댑터와 함께 학습한 머리는 LR로 다시 맞추면 나빠집니다 → L24 plain · twin 머리 다시 맞춤 계열을 닫습니다.
+- 삭제함: PC 특징 866 MB.
+
