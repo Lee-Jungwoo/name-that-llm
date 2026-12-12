@@ -1,0 +1,25 @@
+== H22 START 일 12월 13 03:36:33 KST 2026 pid 13411 git d66f0c5
+wait GPU 10704 MiB, other py 2 03:36
+wait GPU 10701 MiB, other py 2 03:41
+wait GPU 10697 MiB, other py 2 03:46
+wait GPU 4047 MiB, other py 2 03:51
+gpu free 132 MiB 일 12월 13 03:54:33 KST 2026 (기다림 18 분)
+df 72%
+df after dl 72%
+gpu used 132 MiB
+[enc     1.5s] tok len p50 128 p99 309 max 512 (cut 512)
+[enc    10.3s] step 3/3 loss 1.6044 lr 0.00e+00 2.074s/step mem 8.78GB
+train start 일 12월 13 03:55:12 KST 2026 deadline 일 12월 13 05:55:12 KST 2026
+train/score exit 0 일 12월 13 04:45:45 KST 2026
+[enc    39.5s] time-fit: 0.884s/step, planned 2935 fits (est 43 min)
+[enc   692.7s] eval {"step": 733, "total": 2935, "dev": {"gpt": 0.4212, "claude": 0.48, "glm": 0.5119, "mean": 0.471}, "official": {"gpt": 0.3653, "claude": 0.3947, "glm": 0.52, "mean": 0.4267}, "sec": 33.0}
+[enc  1396.6s] eval {"step": 1467, "total": 2935, "dev": {"gpt": 0.5063, "claude": 0.5937, "glm": 0.4921, "mean": 0.5307}, "official": {"gpt": 0.4987, "claude": 0.4968, "glm": 0.5133, "mean": 0.5029}, "sec": 35.9}
+[enc  2155.1s] eval {"step": 2201, "total": 2935, "dev": {"gpt": 0.5265, "claude": 0.6131, "glm": 0.5238, "mean": 0.5545}, "official": {"gpt": 0.4907, "claude": 0.5182, "glm": 0.55, "mean": 0.5196}, "sec": 88.3}
+[enc  2917.6s] eval {"step": 2935, "total": 2935, "dev": {"gpt": 0.5357, "claude": 0.618, "glm": 0.5079, "mean": 0.5539}, "official": {"gpt": 0.4933, "claude": 0.5222, "glm": 0.5467, "mean": 0.5207}, "sec": 88.3}
+[enc  3031.2s] official within BA {'gpt': 0.4947, 'claude': 0.5222, 'glm': 0.5467, 'mean': 0.5212} dev {'gpt': 0.5357, 'claude': 0.618, 'glm': 0.5079, 'mean': 0.5539}
+df end 72%
+0bd41a02230ea8cf9dcea8513969ef43  train_logits.npz
+a4ddcb4f0089699375cb2c62798b7bca  dev_logits.npz
+1805307f48ba8b5a21c718b275f46c94  curve.json
+5d8a6866998bbc6c04afb6ce526cd5a1  meta.json
+== H22 DONE 일 12월 13 04:45:45 KST 2026 51 min

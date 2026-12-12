@@ -1,0 +1,20 @@
+[    0.4s] selfcheck W=0 Δ 0 OK
+[    0.4s] head alone within BA (official rows) {'gpt': 0.4947, 'claude': 0.5222, 'glm': 0.5467}
+[   29.8s] 판정 입력 H22 g6(rt + GPU head, W 0.5): 묶음 — Δ +0.0033 [-0.0041, +0.0111] (2 SD 0.0082, f 0.0448), 고침 65 / 망침 56; 뒤섞음 Δ -0.0037; K1 대리 +0.0119 대비 -0.0086; 무리별 {'gpt': {'fix': 24, 'brk': 25}, 'claude': {'fix': 18, 'brk': 15}, 'gemini': {'fix': 14, 'brk': 12}, 'glm': {'fix': 9, 'brk': 4}}
+[   44.4s] ref g6_W0.25 {'delta': 0.0041, 'ci95': [-0.0011, 0.0096], 'two_sd': 0.0062, 'fix': 40, 'brk': 29}
+[   59.5s] ref g6_W1.0 {'delta': 0.0015, 'ci95': [-0.0085, 0.0115], 'two_sd': 0.0107, 'fix': 106, 'brk': 102}
+[   59.8s] ref g3_W0.5 {'delta': 0.0034, 'ci95': [-0.0022, 0.0093], 'two_sd': 0.0066, 'fix': 44, 'brk': 35}
+[   60.2s] ref g3_W0.25 {'delta': 0.0037, 'ci95': [-0.0007, 0.0081], 'two_sd': 0.0047, 'fix': 25, 'brk': 15}
+[   75.2s] ref small_m2_W0.5 {'delta': 0.0008, 'ci95': [-0.0071, 0.0082], 'two_sd': 0.0078, 'fix': 57, 'brk': 55}
+[   89.7s] ref small_m2_W0.25 {'delta': 0.0026, 'ci95': [-0.0022, 0.0078], 'two_sd': 0.0055, 'fix': 31, 'brk': 24}
+[  102.9s] ref small_m3_W0.5 {'delta': 0.0019, 'ci95': [-0.0059, 0.0104], 'two_sd': 0.0083, 'fix': 65, 'brk': 60}
+[  116.1s] ref small_m3_W0.25 {'delta': 0.0037, 'ci95': [-0.0008, 0.0089], 'two_sd': 0.0055, 'fix': 33, 'brk': 23}
+[  129.6s] ref small_m6_W0.5 {'delta': 0.0011, 'ci95': [-0.0063, 0.0089], 'two_sd': 0.0082, 'fix': 63, 'brk': 60}
+[  142.9s] ref small_m6_W0.25 {'delta': 0.003, 'ci95': [-0.0026, 0.0085], 'two_sd': 0.0061, 'fix': 38, 'brk': 30}
+[  248.1s] adk gpt fit rows 41957 counts [7883, 8966, 8112, 8874, 8122] shuffle=None
+[  319.8s] adk claude fit rows 26021 counts [5377, 4742, 5244, 5352, 5306] shuffle=None
+[  357.3s] adk gemini fit rows 14842 counts [5935, 6133, 2644, 130] shuffle=None
+[  386.5s] adk glm fit rows 13153 counts [3952, 9201] shuffle=None
+[  419.6s] K1 재현(같은 코드에 n-gram head, 기대 Δ +0.0119) {'delta': 0.0119, 'ci95': [0.0037, 0.0204], 'two_sd': 0.0094, 'fix': 97, 'brk': 65} OK
+[  436.4s] ref g6_plus_adk_W0.5 {'delta': 0.0111, 'ci95': [0.0022, 0.0207], 'two_sd': 0.0099, 'fix': 104, 'brk': 74}
+[  436.4s] done

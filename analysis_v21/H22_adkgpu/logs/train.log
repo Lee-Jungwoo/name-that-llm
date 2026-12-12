@@ -1,0 +1,193 @@
+[enc     0.4s] rows train 78813 dev 1200 official(무리 셋) 1799 classes ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra', 'claude-fable-5', 'claude-opus-4-6', 'claude-opus-4-8', 'claude-opus-5', 'claude-sonnet-5', 'glm-5.3', 'glm-5.3-flash']
+[enc     0.4s] train counts [7655, 8705, 7876, 8616, 7889, 5226, 4609, 5097, 5201, 5159, 3837, 8943]
+[enc     1.4s] tok len p50 128 p99 309 max 512 (cut 512)
+Loading weights:   0%|          | 0/390 [00:00<?, ?it/s]Loading weights: 100%|██████████| 390/390 [00:00<00:00, 13039.08it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /home/linux/jw/models/deberta-v3-large
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/home/linux/jw/name-that-llm/analysis_v21/H22_adkgpu/enctrain.py:189: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  loss.backward(); run_loss.append(float(loss) * a.accum)
+[enc     5.5s] step 1/2935 loss 1.6216 lr 1.03e-07 1.410s/step mem 7.92GB
+[enc     6.4s] step 2/2935 loss 1.5633 lr 2.05e-07 1.128s/step mem 8.25GB
+[enc     7.3s] step 3/2935 loss 1.5571 lr 3.08e-07 1.064s/step mem 8.25GB
+[enc    22.3s] step 20/2935 loss 1.4592 lr 2.05e-06 0.908s/step mem 8.91GB
+[enc    39.5s] step 40/2935 loss 1.4680 lr 4.11e-06 0.884s/step mem 8.91GB
+[enc    39.5s] time-fit: 0.884s/step, planned 2935 fits (est 43 min)
+[enc    57.2s] step 60/2935 loss 1.4914 lr 6.16e-06 0.884s/step mem 8.91GB
+[enc    74.8s] step 80/2935 loss 1.4740 lr 8.22e-06 0.884s/step mem 8.91GB
+[enc    92.6s] step 100/2935 loss 1.4878 lr 1.03e-05 0.884s/step mem 8.91GB
+[enc   110.4s] step 120/2935 loss 1.4682 lr 1.23e-05 0.886s/step mem 8.91GB
+[enc   128.2s] step 140/2935 loss 1.4447 lr 1.44e-05 0.886s/step mem 8.95GB
+[enc   146.0s] step 160/2935 loss 1.4730 lr 1.49e-05 0.886s/step mem 8.95GB
+[enc   163.9s] step 180/2935 loss 1.4661 lr 1.48e-05 0.888s/step mem 8.95GB
+[enc   181.4s] step 200/2935 loss 1.4865 lr 1.47e-05 0.886s/step mem 8.95GB
+[enc   199.0s] step 220/2935 loss 1.4715 lr 1.46e-05 0.886s/step mem 8.95GB
+[enc   216.8s] step 240/2935 loss 1.4225 lr 1.45e-05 0.886s/step mem 8.95GB
+[enc   234.9s] step 260/2935 loss 1.4189 lr 1.44e-05 0.887s/step mem 8.96GB
+[enc   252.7s] step 280/2935 loss 1.4106 lr 1.43e-05 0.888s/step mem 8.96GB
+[enc   270.6s] step 300/2935 loss 1.4223 lr 1.42e-05 0.888s/step mem 8.96GB
+[enc   288.5s] step 320/2935 loss 1.4093 lr 1.41e-05 0.889s/step mem 9.04GB
+[enc   306.5s] step 340/2935 loss 1.3783 lr 1.40e-05 0.889s/step mem 9.04GB
+[enc   323.8s] step 360/2935 loss 1.3556 lr 1.38e-05 0.888s/step mem 9.04GB
+[enc   341.8s] step 380/2935 loss 1.3282 lr 1.37e-05 0.889s/step mem 9.04GB
+[enc   359.8s] step 400/2935 loss 1.3617 lr 1.36e-05 0.889s/step mem 9.04GB
+[enc   361.0s] ckpt 400
+[enc   379.5s] step 420/2935 loss 1.3527 lr 1.35e-05 0.894s/step mem 9.04GB
+[enc   397.5s] step 440/2935 loss 1.3169 lr 1.34e-05 0.894s/step mem 9.04GB
+[enc   415.3s] step 460/2935 loss 1.2975 lr 1.33e-05 0.894s/step mem 9.04GB
+[enc   433.1s] step 480/2935 loss 1.2877 lr 1.32e-05 0.894s/step mem 9.04GB
+[enc   451.2s] step 500/2935 loss 1.2805 lr 1.31e-05 0.894s/step mem 9.04GB
+[enc   469.4s] step 520/2935 loss 1.2769 lr 1.30e-05 0.895s/step mem 9.04GB
+[enc   487.2s] step 540/2935 loss 1.2583 lr 1.29e-05 0.894s/step mem 9.04GB
+[enc   504.9s] step 560/2935 loss 1.3173 lr 1.28e-05 0.894s/step mem 9.04GB
+[enc   522.6s] step 580/2935 loss 1.2403 lr 1.27e-05 0.894s/step mem 9.04GB
+[enc   540.2s] step 600/2935 loss 1.3000 lr 1.26e-05 0.893s/step mem 9.04GB
+[enc   557.9s] step 620/2935 loss 1.2420 lr 1.25e-05 0.893s/step mem 9.04GB
+[enc   575.8s] step 640/2935 loss 1.2674 lr 1.23e-05 0.893s/step mem 9.04GB
+[enc   593.7s] step 660/2935 loss 1.2168 lr 1.22e-05 0.893s/step mem 9.04GB
+[enc   611.8s] step 680/2935 loss 1.2847 lr 1.21e-05 0.894s/step mem 9.04GB
+[enc   630.2s] step 700/2935 loss 1.2107 lr 1.20e-05 0.894s/step mem 9.04GB
+[enc   648.1s] step 720/2935 loss 1.1899 lr 1.19e-05 0.894s/step mem 9.04GB
+[enc   692.7s] eval {"step": 733, "total": 2935, "dev": {"gpt": 0.4212, "claude": 0.48, "glm": 0.5119, "mean": 0.471}, "official": {"gpt": 0.3653, "claude": 0.3947, "glm": 0.52, "mean": 0.4267}, "sec": 33.0}
+[enc   699.6s] step 740/2935 loss 1.2074 lr 1.18e-05 0.940s/step mem 9.04GB
+[enc   717.8s] step 760/2935 loss 1.2236 lr 1.17e-05 0.939s/step mem 9.04GB
+[enc   735.3s] step 780/2935 loss 1.1666 lr 1.16e-05 0.937s/step mem 9.04GB
+[enc   753.5s] step 800/2935 loss 1.1242 lr 1.15e-05 0.937s/step mem 9.04GB
+[enc   754.8s] ckpt 800
+[enc   772.5s] step 820/2935 loss 1.1783 lr 1.14e-05 0.937s/step mem 9.04GB
+[enc   790.4s] step 840/2935 loss 1.1474 lr 1.13e-05 0.936s/step mem 9.04GB
+[enc   808.4s] step 860/2935 loss 1.1427 lr 1.12e-05 0.935s/step mem 9.04GB
+[enc   827.1s] step 880/2935 loss 1.1940 lr 1.11e-05 0.935s/step mem 9.04GB
+[enc   845.0s] step 900/2935 loss 1.1305 lr 1.09e-05 0.934s/step mem 9.04GB
+[enc   863.8s] step 920/2935 loss 1.1719 lr 1.08e-05 0.934s/step mem 9.04GB
+[enc   881.6s] step 940/2935 loss 1.0673 lr 1.07e-05 0.933s/step mem 9.04GB
+[enc   899.6s] step 960/2935 loss 1.0765 lr 1.06e-05 0.933s/step mem 9.04GB
+[enc   917.4s] step 980/2935 loss 1.0976 lr 1.05e-05 0.932s/step mem 9.04GB
+[enc   935.4s] step 1000/2935 loss 1.0735 lr 1.04e-05 0.931s/step mem 9.04GB
+[enc   953.3s] step 1020/2935 loss 1.1303 lr 1.03e-05 0.931s/step mem 9.04GB
+[enc   972.5s] step 1040/2935 loss 0.9996 lr 1.02e-05 0.931s/step mem 9.04GB
+[enc   991.1s] step 1060/2935 loss 1.0485 lr 1.01e-05 0.931s/step mem 9.04GB
+[enc  1009.1s] step 1080/2935 loss 1.0514 lr 9.98e-06 0.930s/step mem 9.04GB
+[enc  1027.7s] step 1100/2935 loss 1.0498 lr 9.87e-06 0.931s/step mem 9.04GB
+[enc  1046.3s] step 1120/2935 loss 1.0648 lr 9.76e-06 0.931s/step mem 9.04GB
+[enc  1064.6s] step 1140/2935 loss 1.0758 lr 9.65e-06 0.930s/step mem 9.04GB
+[enc  1082.8s] step 1160/2935 loss 1.0321 lr 9.55e-06 0.930s/step mem 9.04GB
+[enc  1100.8s] step 1180/2935 loss 1.0146 lr 9.44e-06 0.929s/step mem 9.04GB
+[enc  1118.4s] step 1200/2935 loss 1.0726 lr 9.33e-06 0.929s/step mem 9.04GB
+[enc  1119.8s] ckpt 1200
+[enc  1137.7s] step 1220/2935 loss 1.0455 lr 9.22e-06 0.929s/step mem 9.04GB
+[enc  1155.6s] step 1240/2935 loss 1.0960 lr 9.12e-06 0.929s/step mem 9.04GB
+[enc  1173.8s] step 1260/2935 loss 0.9956 lr 9.01e-06 0.928s/step mem 9.04GB
+[enc  1192.5s] step 1280/2935 loss 1.0512 lr 8.90e-06 0.928s/step mem 9.04GB
+[enc  1210.8s] step 1300/2935 loss 1.1002 lr 8.79e-06 0.928s/step mem 9.04GB
+[enc  1228.5s] step 1320/2935 loss 0.9844 lr 8.69e-06 0.928s/step mem 9.04GB
+[enc  1247.2s] step 1340/2935 loss 0.9814 lr 8.58e-06 0.928s/step mem 9.04GB
+[enc  1265.5s] step 1360/2935 loss 1.0152 lr 8.47e-06 0.927s/step mem 9.39GB
+[enc  1283.6s] step 1380/2935 loss 0.9648 lr 8.36e-06 0.927s/step mem 9.39GB
+[enc  1301.5s] step 1400/2935 loss 0.9957 lr 8.26e-06 0.927s/step mem 9.39GB
+[enc  1319.4s] step 1420/2935 loss 1.0109 lr 8.15e-06 0.926s/step mem 9.39GB
+[enc  1337.0s] step 1440/2935 loss 0.9649 lr 8.04e-06 0.926s/step mem 9.39GB
+[enc  1354.5s] step 1460/2935 loss 0.9577 lr 7.93e-06 0.925s/step mem 9.39GB
+[enc  1396.6s] eval {"step": 1467, "total": 2935, "dev": {"gpt": 0.5063, "claude": 0.5937, "glm": 0.4921, "mean": 0.5307}, "official": {"gpt": 0.4987, "claude": 0.4968, "glm": 0.5133, "mean": 0.5029}, "sec": 35.9}
+[enc  1408.4s] step 1480/2935 loss 0.9724 lr 7.83e-06 0.949s/step mem 9.39GB
+[enc  1426.2s] step 1500/2935 loss 0.9977 lr 7.72e-06 0.948s/step mem 9.39GB
+[enc  1444.6s] step 1520/2935 loss 0.9393 lr 7.61e-06 0.948s/step mem 9.39GB
+[enc  1463.4s] step 1540/2935 loss 0.9277 lr 7.50e-06 0.948s/step mem 9.96GB
+[enc  1481.1s] step 1560/2935 loss 1.0052 lr 7.40e-06 0.947s/step mem 9.96GB
+[enc  1498.8s] step 1580/2935 loss 0.9287 lr 7.29e-06 0.946s/step mem 9.96GB
+[enc  1516.9s] step 1600/2935 loss 0.9933 lr 7.18e-06 0.945s/step mem 9.96GB
+[enc  1521.2s] ckpt 1600
+[enc  1539.7s] step 1620/2935 loss 1.0264 lr 7.07e-06 0.948s/step mem 9.96GB
+[enc  1558.2s] step 1640/2935 loss 1.0211 lr 6.96e-06 0.948s/step mem 9.96GB
+[enc  1575.9s] step 1660/2935 loss 0.9406 lr 6.86e-06 0.947s/step mem 9.96GB
+[enc  1593.7s] step 1680/2935 loss 0.8975 lr 6.75e-06 0.946s/step mem 9.96GB
+[enc  1611.7s] step 1700/2935 loss 0.9666 lr 6.64e-06 0.946s/step mem 9.96GB
+[enc  1629.6s] step 1720/2935 loss 1.0249 lr 6.53e-06 0.945s/step mem 9.96GB
+[enc  1647.1s] step 1740/2935 loss 1.0093 lr 6.43e-06 0.944s/step mem 9.96GB
+[enc  1665.2s] step 1760/2935 loss 0.9735 lr 6.32e-06 0.944s/step mem 9.96GB
+[enc  1683.3s] step 1780/2935 loss 0.9424 lr 6.21e-06 0.943s/step mem 9.96GB
+[enc  1700.4s] step 1800/2935 loss 1.0641 lr 6.10e-06 0.942s/step mem 9.96GB
+[enc  1718.3s] step 1820/2935 loss 0.9541 lr 6.00e-06 0.942s/step mem 9.96GB
+[enc  1736.8s] step 1840/2935 loss 0.8933 lr 5.89e-06 0.942s/step mem 9.96GB
+[enc  1754.8s] step 1860/2935 loss 0.9982 lr 5.78e-06 0.941s/step mem 9.96GB
+[enc  1772.6s] step 1880/2935 loss 0.9070 lr 5.67e-06 0.941s/step mem 9.96GB
+[enc  1792.8s] step 1900/2935 loss 0.8923 lr 5.57e-06 0.941s/step mem 9.96GB
+[enc  1811.0s] step 1920/2935 loss 0.9408 lr 5.46e-06 0.941s/step mem 9.96GB
+[enc  1828.8s] step 1940/2935 loss 0.9389 lr 5.35e-06 0.941s/step mem 9.96GB
+[enc  1846.9s] step 1960/2935 loss 0.9691 lr 5.24e-06 0.940s/step mem 9.96GB
+[enc  1864.4s] step 1980/2935 loss 0.9545 lr 5.14e-06 0.940s/step mem 9.96GB
+[enc  1882.5s] step 2000/2935 loss 0.9261 lr 5.03e-06 0.939s/step mem 9.96GB
+[enc  1884.0s] ckpt 2000
+[enc  1904.5s] step 2020/2935 loss 1.0042 lr 4.92e-06 0.941s/step mem 9.96GB
+[enc  1922.4s] step 2040/2935 loss 0.9552 lr 4.81e-06 0.940s/step mem 9.96GB
+[enc  1940.6s] step 2060/2935 loss 0.9474 lr 4.71e-06 0.940s/step mem 9.96GB
+[enc  1959.3s] step 2080/2935 loss 0.9323 lr 4.60e-06 0.940s/step mem 9.96GB
+[enc  1976.7s] step 2100/2935 loss 0.9708 lr 4.49e-06 0.939s/step mem 9.96GB
+[enc  1994.4s] step 2120/2935 loss 0.9253 lr 4.38e-06 0.939s/step mem 9.96GB
+[enc  2011.8s] step 2140/2935 loss 0.9758 lr 4.28e-06 0.938s/step mem 9.96GB
+[enc  2029.8s] step 2160/2935 loss 0.9370 lr 4.17e-06 0.938s/step mem 9.96GB
+[enc  2047.8s] step 2180/2935 loss 0.9412 lr 4.06e-06 0.937s/step mem 9.96GB
+[enc  2065.9s] step 2200/2935 loss 0.9100 lr 3.95e-06 0.937s/step mem 9.96GB
+[enc  2155.1s] eval {"step": 2201, "total": 2935, "dev": {"gpt": 0.5265, "claude": 0.6131, "glm": 0.5238, "mean": 0.5545}, "official": {"gpt": 0.4907, "claude": 0.5182, "glm": 0.55, "mean": 0.5196}, "sec": 88.3}
+[enc  2173.1s] step 2220/2935 loss 0.9451 lr 3.85e-06 0.977s/step mem 9.96GB
+[enc  2191.0s] step 2240/2935 loss 0.9334 lr 3.74e-06 0.976s/step mem 9.96GB
+[enc  2210.8s] step 2260/2935 loss 0.9322 lr 3.63e-06 0.976s/step mem 9.96GB
+[enc  2229.1s] step 2280/2935 loss 0.9583 lr 3.52e-06 0.976s/step mem 9.96GB
+[enc  2247.3s] step 2300/2935 loss 0.9135 lr 3.42e-06 0.975s/step mem 9.96GB
+[enc  2266.3s] step 2320/2935 loss 0.9623 lr 3.31e-06 0.975s/step mem 9.96GB
+[enc  2284.4s] step 2340/2935 loss 0.9247 lr 3.20e-06 0.974s/step mem 9.96GB
+[enc  2302.9s] step 2360/2935 loss 0.9132 lr 3.09e-06 0.974s/step mem 9.96GB
+[enc  2320.4s] step 2380/2935 loss 0.9496 lr 2.98e-06 0.973s/step mem 9.96GB
+[enc  2338.9s] step 2400/2935 loss 0.9147 lr 2.88e-06 0.973s/step mem 9.96GB
+[enc  2342.2s] ckpt 2400
+[enc  2362.5s] step 2420/2935 loss 0.9717 lr 2.77e-06 0.975s/step mem 9.96GB
+[enc  2380.6s] step 2440/2935 loss 0.9182 lr 2.66e-06 0.974s/step mem 9.96GB
+[enc  2399.4s] step 2460/2935 loss 0.9491 lr 2.55e-06 0.974s/step mem 9.96GB
+[enc  2418.2s] step 2480/2935 loss 0.8937 lr 2.45e-06 0.973s/step mem 9.96GB
+[enc  2436.0s] step 2500/2935 loss 0.9541 lr 2.34e-06 0.973s/step mem 9.96GB
+[enc  2454.5s] step 2520/2935 loss 0.9113 lr 2.23e-06 0.972s/step mem 9.96GB
+[enc  2472.4s] step 2540/2935 loss 0.9047 lr 2.12e-06 0.972s/step mem 9.96GB
+[enc  2491.1s] step 2560/2935 loss 0.9494 lr 2.02e-06 0.971s/step mem 9.96GB
+[enc  2509.2s] step 2580/2935 loss 0.9022 lr 1.91e-06 0.971s/step mem 9.96GB
+[enc  2527.0s] step 2600/2935 loss 0.9415 lr 1.80e-06 0.970s/step mem 9.96GB
+[enc  2544.6s] step 2620/2935 loss 0.9367 lr 1.69e-06 0.970s/step mem 9.96GB
+[enc  2563.0s] step 2640/2935 loss 0.9959 lr 1.59e-06 0.969s/step mem 9.96GB
+[enc  2581.0s] step 2660/2935 loss 1.0075 lr 1.48e-06 0.969s/step mem 9.96GB
+[enc  2598.6s] step 2680/2935 loss 0.9042 lr 1.37e-06 0.968s/step mem 9.96GB
+[enc  2616.4s] step 2700/2935 loss 0.8540 lr 1.26e-06 0.968s/step mem 9.96GB
+[enc  2634.6s] step 2720/2935 loss 0.9180 lr 1.16e-06 0.967s/step mem 9.96GB
+[enc  2652.5s] step 2740/2935 loss 0.9826 lr 1.05e-06 0.967s/step mem 9.96GB
+[enc  2670.1s] step 2760/2935 loss 0.9009 lr 9.41e-07 0.966s/step mem 9.96GB
+[enc  2687.7s] step 2780/2935 loss 0.9601 lr 8.34e-07 0.965s/step mem 9.96GB
+[enc  2706.5s] step 2800/2935 loss 0.9476 lr 7.26e-07 0.965s/step mem 9.96GB
+[enc  2707.8s] ckpt 2800
+[enc  2726.0s] step 2820/2935 loss 0.9054 lr 6.19e-07 0.965s/step mem 9.96GB
+[enc  2744.2s] step 2840/2935 loss 0.9398 lr 5.11e-07 0.965s/step mem 9.96GB
+[enc  2762.7s] step 2860/2935 loss 0.9476 lr 4.03e-07 0.965s/step mem 9.96GB
+[enc  2780.6s] step 2880/2935 loss 0.9438 lr 2.96e-07 0.964s/step mem 9.96GB
+[enc  2798.4s] step 2900/2935 loss 0.8521 lr 1.88e-07 0.964s/step mem 9.96GB
+[enc  2816.2s] step 2920/2935 loss 0.8841 lr 8.07e-08 0.963s/step mem 9.96GB
+[enc  2917.6s] eval {"step": 2935, "total": 2935, "dev": {"gpt": 0.5357, "claude": 0.618, "glm": 0.5079, "mean": 0.5539}, "official": {"gpt": 0.4933, "claude": 0.5222, "glm": 0.5467, "mean": 0.5207}, "sec": 88.3}
+[enc  2918.6s] saved out/v21/H22/enc/final_bf16.safetensors
+[enc  3031.2s] official within BA {'gpt': 0.4947, 'claude': 0.5222, 'glm': 0.5467, 'mean': 0.5212} dev {'gpt': 0.5357, 'claude': 0.618, 'glm': 0.5079, 'mean': 0.5539}
+[enc  3031.2s] scored out/v21/H22/enc/train_logits.npz
