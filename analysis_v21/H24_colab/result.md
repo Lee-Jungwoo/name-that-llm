@@ -83,3 +83,12 @@
 - 진단(결과 뒤, 판정 안 바꿈): source 순서는 맞음(Claude 항등 순열이 최소, GPT 순열 바꿔도 0.113). 차이는 int8 잡음 — source별 차 표준편차 0.015 ~ 0.045, 중심화 상관 GPT 0.869 · Claude 0.946, 행 argmax 일치 0.875 · 0.75. source 사이 차가 0.1 안팎이라 int8 잡음이 신호와 같은 급.
 - T4 1장 fp16은 못 올림: Qwen3-8B 16.4GB(임베딩 CPU여도 15.2GB) + source LoRA b(fp32, 약 0.7GB) > T4 14.7GiB. → **Colab 무료 T4 1장으로는 이 카드를 할 수 없음**. H34 설계대로 Kaggle 2×T4 fp16(split) 몫.
 - 판정 제안: **관문 FAIL(미결 — 장비 부족)**, ATLAS 자체의 기각 아님.
+
+## 카드 ATLAS 8B P0 fp16 판 — **PASS** (design 7824c6a · fa 러너 고침 · PC d3de147)
+- Colab `ntl-v21h24h` 07:52:28 ~ 08:42:18(≈ 50분). 첫 두 시도는 내 실수: (1) `/content/up` 없어 가중치 업로드가 조용히 빠짐 → `FileNotFoundError: atl8_stage1.safetensors`, (2) 러너에 `--emb_cpu` 빠짐 → `torch.OutOfMemoryError … 14.56 GiB`. 고쳐 08:05:27 다시 띄움.
+- 관문(로그 원문): Colab `GATE PASS gpt raw 0.0042 centered 0.0035 claude raw 0.0023 centered 0.0026`, PC(3060, 층 두 묶음 번갈아) `GATE PASS gpt raw 0.0034 centered 0.0027 claude raw 0.0022 centered 0.0022`.
+- 본판: Colab `claude_a.npy: 1121/1121 rows | 10575 passes, 0.196 s a pass | 36.0 min`(GPT 962 · Claude 1,121 다). PC(08:15 ~, S1 띄움) Claude 1,121 · GPT 256행, 0.19 ~ 0.21 s/통과, peak 8.27GiB. 합침(`logs/merge_atlas.log`): 겹친 행 중심화 max|colab − pc| GPT 0.0028 · Claude 0.0034 → 평균.
+- 판정(`logs/judge_atlas.log` 원문): `판정 입력 ATLAS 8B P0: PASS — Δ +0.0089 [+0.0023, +0.0152] (2 SD 0.0065), 고침 50 / 망침 26; Claude 고침 17 / 망침 3; GPT만 Δ +0.0063; w GPT [0.9, 1.2, 1.4, 1.0, 1.0] · Claude [0.4, 0.3, 0.3, 0.7, 0.3]; 바탕 B+q38r4 0.7309 → 0.7398`. Colab 값만으로도 같은 줄(`logs/judge_atlas_colabonly.log`).
+- 문턱 대조: Δ +0.0089 ≥ max(+0.006, 2 SD 0.0065) ✓, 95 % 아래 +0.0023 > 0 ✓, Claude 고침 17 > 1.5 × 3 ✓ → **PASS**(proxy, B0 nested). H34 추정(+0.004 ~ +0.006)보다 큼.
+- 14B 시간 보고: T4 1장은 fp16 ≈ 28GB라 불가(int8은 8B에서 관문 FAIL). PC는 RAM 23GB < 14B fp16 29.5GB라 두 묶음 번갈아도 RAM에 못 둠(묶음을 디스크에서 다시 읽는 판이면 가능, 교체마다 ≈ 15GB 읽기). Kaggle 2×T4 fp16 split(원본 그대로)이 맞는 자리 — 내 승인 밖.
+- 다음 갈래(S1 결정): 시험 행 점수(test 같은 방식, 8B Colab 1 ~ 2 세션 또는 PC) → 제출 후보 B + q38r4 + ATLAS. 산출 out/v21/H24/atlas/merged/{gpt,claude}.npy(train 행 고른 것만, rows_*.npy 순서).
