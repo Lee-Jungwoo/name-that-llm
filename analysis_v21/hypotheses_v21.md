@@ -69,7 +69,7 @@
 | v21-H39 | **H19 셀 head 자료 adisak → D2**(H26 C1, + C2 Claude 공식 API kaanef CC0): CPU P0 30분 지금 → PASS면 Av734rcd 빌드만, 제출은 H19 LB 뒤(R48) | +0.002 × 0.30 = +0.0006 | **닫음(06:1x)**: K1 꼴에서 D2 head가 adisak head보다 Δ −0.0030 [−0.0081, +0.0019](고침 18 / 망침 26), Claude 공식 API(C2) −0.0007 → Av734rcd 안 지음, H19 rcc 그대로 |
 | v21-H40 | **토큰 흔적 재활용**(R2 agy 2회차): R2B-02 AdaDetectGPT 단조 witness · R2B-03 고엔트로피 20 % 토큰 게이팅(CPU), R2B-05 BiScope 역방향 CE(PC 스크립트만) | +0.0023 · +0.0020 · +0.0018 | T1 ctx_63026b4449bf 06:5x |
 | v21-H41 | **kirilltym 06:18 새 공개 판 통째 사본 준비**(R1 2차 ①: IceFire Ember + GLM INT4 + Kimi INT3 + ATLAS 4B 결투, 입력 35): diff · R76 · 9h 장부 · Avkir 빌드까지, push · 제출은 그 판 공개 LB가 보이면(R64) | +0.003 ~ +0.010 × 0.30 | T1 ctx_0271051d399b 06:5x |
-| (R3b-01 → H37 워커) | 둘째 27B 판독기 q27b_p2x(halley1812, 라이선스 표기 없음) 정직 OOF를 B + q38r4 위 nested CPU 20분 | +0.0035 × 0.22 | ctx_596fa294ed09에 덧붙임 |
+| (R3b-01 → H37 워커) | 둘째 27B 판독기 q27b_p2x(halley1812, 라이선스 표기 없음) 정직 OOF | — | **FAIL(06:5x)**: B 위 +0.0022(2SD 0.0073), B + q38r4 위 −0.0004, 낮은 확신 25 % −0.0011 — 짝도 대체도 아님. 782a401 |
 | (R3b-02 · 03 · 04) | 바깥 판정 패널(rushkiller r22) · PB-115 학습 행 늘리기(CPU 곡선 관문) · gauss 잡음 공분산 — gauss는 H18 LB 뒤, 나머지는 칸 날 때 | +0.0006 · +0.0003 · ? | 보류 |
 | v21-H42 | **V1 GLM 순위 통계 되살리기**(R2b-01: 공개 INT4 표의 top5 · top20 · rank 열이 상수 → H36 GLM 이진 −0.020의 원인 후보, 고치면 H36이 PASS로?) + **V1 읽을 행을 3-way 엔트로피 순으로**(R2b-03) | +0.003 × 0.30 · +0.003 × 0.25 | T1 ctx_fcb2279dd7bd 06:5x |
 | v21-H43 | **무리 밖 혼동 짝 n-gram head**(R2b-02: fable-5 ↔ GLM · gpt-5.5 ↔ kimi · kimi ↔ glm-flash · gpt-5.5 ↔ qwen)를 H19 셀에 | +0.004 × 0.22 | T1 ctx_a75dbc1306d6 06:5x |
