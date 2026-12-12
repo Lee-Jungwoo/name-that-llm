@@ -1,0 +1,15 @@
+[   34.4s] sty (2699, 48)
+[   48.3s] tok (2699, 42)
+[   48.3s] match H17 sty max|d| 0, v12 tok max|d| 0
+[  158.2s] adk gpt rows 41957 counts [7883, 8966, 8112, 8874, 8122] d 396250
+[  168.1s] gpt manual vs sklearn adk 8.152006567563319e-07
+[  240.0s] adk claude rows 26021 counts [5377, 4742, 5244, 5352, 5306] d 377054
+[  249.8s] claude manual vs sklearn adk 1.4695095645889111e-06
+[  277.8s] adk glm rows 13153 counts [3952, 9201] d 318022
+[  287.2s] glm manual vs sklearn adk 9.59460770971754e-07
+[  288.3s] gpt rt C 0.01 manual vs sklearn 0.0
+[  289.3s] claude rt C 0.01 manual vs sklearn 0.0
+[  290.2s] gemini rt C 0.01 manual vs sklearn 0.0
+[  290.5s] glm rt C 0.01 manual vs sklearn 0.0
+[  296.0s] ds ready ['__pycache__', 'dataset-metadata.json', 'h10tok.py', 'h19_heads.json', 'h19_heads.npz', 'h19_iof.py', 'h19_ref.npz', 'h19core.py', 'tokenizers', 'wheels'] 106.3 MB
+{"ref_match": {"sty_vs_h17": 0.0, "tok_vs_v12": 0.0}, "C": {"gpt": 0.01, "claude": 0.01, "gemini": 0.01, "glm": 0.01}, "adk_rows": {"gpt": 41957, "claude": 26021, "glm": 13153}, "manual_vs_sklearn_adk": {"gpt": 8.152006567563319e-07, "claude": 1.4695095645889111e-06, "glm": 9.59460770971754e-07}, "manual_vs_sklearn_rt": {"gpt": 0.0, "claude": 0.0, "gemini": 0.0, "glm": 0.0}}
