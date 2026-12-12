@@ -7631,3 +7631,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 이 노드는 빨랐습니다(Flash 조각 약 370 MB/s, 고정 365 s < 상수 638 s). 그래서 A의 실효 V1 덮개는 계획과 거의 같았습니다(2.10h 창 0.243 vs 0.247).
 - v21-H4 카드 p 고침: ② `--gsq_deadline` 0.2 → 0.1(E × p +0.0005), ③ train 패스 0.3 → 0.15(+0.0003). V1 시간 묶음은 띄우지 않음 제안입니다.
 - 삭제함: 없음(출력 10 MB는 판정 근거로 남김).
+
+## 실험 21-H15. Av734tp = Av734p20 + 카드 3(gauss train 패스 미리 계산) FAST_COMMIT — COMPLETE, 제출 대기 (T4 5분, 제출 0)
+- design `9943d20`(결과 전): LB ≥ 0.735 기준 교체(v22) · 0.733 ~ 0.734 묶음 · ≤ 0.732 닫음. 자세한 것: [result.md](analysis_v21/H15_av734tp/result.md).
+- 커널 `ntl-v21-h11-av734tp` v1: pool 245,586 assert, 입력 37 모두, TRPRE env(torch 2.11.0+cu130 · transformers 5.20.2 · T4) match q14v5 · q8v5 True. 제출 요청서 `analysis_v21/H15_av734tp/req/submit_av734tp.json`, 제출은 S1.
+- 삭제함: 없음.
