@@ -40,3 +40,9 @@ diff 결과(`logs/diff_pub.log`): areebbb 0.735 · 0.734, IceFire, sanpier v5, d
 - 특징: teddybrown414 `glm53-user-prefix-likelihood-ntl-train` v1 `features_{160,256,384}.csv`(IQ3, 48열 = flash · glm53 각 24) + spec diff 열. 머리 = kirilltym `predict_pb115`(LR + LGBM), 맞춤 = 읽기 같은 캡, B0 5 fold.
 - 갱신은 K1과 같음(α 0.55, ramp). 덮개: 160 팔 = GLM 질량 순 0.40. 256 · 384 팔 = 같은 순서로 (min(길이, 캡) + 30 prefix 토큰) 누적이 160 팔 예산에 닿을 때까지(같은 토큰 예산). 참고 팔: 384 덮개 0.40(예산 무시, 위 한계).
 - 주 비교: 예산 맞춘 384 − 160(그리고 256 − 160). PASS = 공통 문턱. 섞은 대조: 384 특징 행 섞음 → Δ(vs base) ≤ 0.
+
+### K2 대리(kirilltym 2^18 집합 정확 DP 주변확률 vs E2 Hungarian) — `proxy_k2_dp.py` (05:4x, 결과 전)
+- 틀: v21-H9 `e2_real.py` 그대로(프롬프트마다 m개 뽑은 가짜 test, TF-IDF capped_agglo(18, 0.15)로 묶음 되찾기, 5 rep, A 근사 OOF log p). m ∈ {3, 6, 18}.
+- 팔: (a) argmax, (b) E2 묶음 안 Hungarian(H14 = LB 탐침 중), (c) DP: `prompt_dp.distinct_marginals(log p[rows])` argmax(묶음 크기 2 ~ 18 모두 정확), (d) MIX: 크기 ≥ 10에서 0.5 · DP 주변 + 0.5 · 독립 softmax(kirilltym MIX_FROM 10 꼴, 크기 < 10은 DP).
+- 주 비교: m 3과 m 6 모은 (c) − (b)와 (d) − (b). PASS = 공통 문턱(Δ ≥ 2SD ∧ 아래 > 0 ∧ 고침 > 망침 × 1.3). 묶음 = 0 < Δ < 2SD. m 18은 참고(test 묶음이 18까지 차는 경우).
+- LB 길: H14(E2) LB가 > 0.734일 때만 E2를 DP로 바꾼 판(R48). H14가 ≤ 0.732면 닫음.
