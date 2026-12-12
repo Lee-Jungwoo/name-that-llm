@@ -7527,11 +7527,12 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 커널 `blkbeansoymilk/ntl-v20-h19-av734p20` v1 COMPLETE. 로그 `rows: [245586] (v20 = 245,586)`, `inputs checked: 36 absent: []`. 미리보기 sha256이 공개 커밋과 같음.
 - 판정(결과 전): LB ≥ 0.731 PASS(v21 기준 교체 제안). 기준 Av20c 0.729. 자세한 것은 `analysis_v20/H19_av734/result.md`.
 
-## 실험 20-H21. Av734b — 공개 0.734 최신 판(lightningv08 CLI 판 51) 사본 + Open Pool 칸 판 20 — 커밋 PASS, 제출 대기(S1, Av734 LB 뒤) (Kaggle T4×2 커밋 15분, 제출 0)
+## 실험 20-H21. Av734b — 공개 0.734 최신 판(lightningv08 CLI 판 51) 사본 + Open Pool 칸 판 20 — **LB 0.732 FAIL**(Av734p20 0.734 아래, 기준 그대로) (Kaggle T4×2 커밋 15분, 제출 1)
 
 - design `439d43a` · 빌드 `d6ca308`. V46 → V51: 입력 같음, GPT 4-tag reader에 결정 점수 넘기기 + Luna · Sol · Terra 빈도 교정, comp_stack · atlas 빠짐, V1 단계 새로. V51은 Open Pool을 읽지 않음(pool 칸 바꿈은 표시용).
 - 커널 `blkbeansoymilk/ntl-v20-h21-av734b` v1 COMPLETE, `rows: [245586]`, Traceback 0, variant `crowding`.
 - 판정(결과 전): Av734b LB ≥ Av734 LB + 0.001이면 Av734b 기준, 아니면 Av734 유지. 자세한 것은 `analysis_v20/H21_av734b/result.md`.
+- LB: 제출 59731403(12-12 12:53 KST) = **0.732**. Av734p20 0.734보다 0.002 낮아 FAIL입니다. V51(GPT reader 결정 점수 · Luna 빈도 교정)이 V46보다 LB에서 낮았습니다. 기준은 Av734p20(0.734) 그대로입니다.
 
 ## 실험 21-H1. 공개 프런티어 검증 · zangty OOF 멤버 · 0.74 위 조사 — IceFire 사본 없음(0.736 미확인), zangty = B0 정직 OOF(새 재료 아님), 0.74 위 공개 길 없음 닫음 (CPU만, GPU 0, 제출 0)
 

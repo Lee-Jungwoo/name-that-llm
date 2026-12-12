@@ -26,6 +26,11 @@
 
 - `req/submit_av734b.json` → `.venv/bin/python tools/exp_queue/expq.py submit --file analysis_v20/H21_av734b/req/submit_av734b.json`
 
+## LB
+
+- 제출 59731403(12-12 12:53 KST) = **0.732**(12-12 20:2x 확인). Av734p20 0.734 − 0.002라 **FAIL**입니다. 기준은 Av734p20 그대로입니다.
+- 읽기: V51의 GPT reader 결정 점수 넘기기 · Luna/Sol/Terra 빈도 교정이 공개 LB 기준으로는 이득이 아니었습니다(차 0.002는 잡음 폭 안일 수 있음, 추정).
+
 ## 삭제함
 
 - 없음. 받은 소스 `src/`(노트북 · 메타), 커널 출력 `out/v20/H21/kernel_out_Av734b/`(약 180KB) 남김. 체크포인트 · 캐시 없음.
