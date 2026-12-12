@@ -19,8 +19,9 @@ import expq  # noqa: E402
 
 BASE = ROOT / "analysis_v20/H19_av734/kernel_Av734p20"
 DS = ROOT / "out/v21/H19/ds"
-OWNER, SLUG, DSSLUG = "blkbeansoymilk", "ntl-v21-h19-av734rc", "blkbeansoymilk/ntl-v21-h19-resid-ds"
-JOB = "v21_h19_av734rc"
+SUF = sys.argv[1] if len(sys.argv) > 1 else ""   # R45 new slug, same notebook bytes
+OWNER, SLUG, DSSLUG = "blkbeansoymilk", "ntl-v21-h19-av734rc" + SUF, "blkbeansoymilk/ntl-v21-h19-resid-ds"
+JOB = "v21_h19_av734rc" + SUF
 REQUESTER = dict(requester_name="T1 v21-H19", requester_dispatch="ctx_8afeb2580d79")
 DONE = "H19 selftest ok"
 POOL_MARK = "the Open Pool must be our private copy of Kaggle version 20"
@@ -155,7 +156,7 @@ def build():
 
     meta = dict(meta_b); meta.update(id=f"{OWNER}/{SLUG}", title=SLUG, code_file=f"{SLUG}.ipynb")
     assert DSSLUG not in meta["dataset_sources"]; meta["dataset_sources"] = list(meta["dataset_sources"]) + [DSSLUG]
-    d = HERE / "kernel_Av734rc"; d.mkdir(exist_ok=True)
+    d = HERE / ("kernel_Av734rc" + SUF); d.mkdir(exist_ok=True)
     for old in d.glob("*.ipynb"): old.unlink()
     text = json.dumps(nb, ensure_ascii=False, indent=1) + "\n"
     (d / meta["code_file"]).write_text(text, encoding="utf-8")
@@ -167,11 +168,11 @@ def build():
     r = dict(REQUESTER, kind="kaggle_kernel",
              title="v21-H19 Av734rc: Av734p20(LB 0.734) + 무리 안 head 한 단계(v21-H17 K1, W 0.25; infer.py Gte 저장 + pool 셀 뒤 bg 시작 셀 + 후처리 셀 뒤 결정 셀). "
                    "FAST_COMMIT 짧은 경로(입력 점검 + pool 판 20 assert + H19 가짜 test 특징 · selftest), hard 1.0h, T4×2. 제출은 S1",
-             job_id=JOB, kernel_dir="analysis_v21/H19_resid_cell/kernel_Av734rc", download_dir="out/v21/H19/kernel_out_Av734rc",
-             outputs=["out/v21/H19/kernel_out_Av734rc/submission.parquet"],
+             job_id=JOB, kernel_dir="analysis_v21/H19_resid_cell/kernel_Av734rc" + SUF, download_dir="out/v21/H19/kernel_out_Av734rc" + SUF,
+             outputs=["out/v21/H19/kernel_out_Av734rc" + SUF + "/submission.parquet"],
              done_marker=DONE, fail_marker="H19 FAIL", timeout_h=1.0)
     (HERE / "req").mkdir(exist_ok=True)
-    (HERE / "req/av734rc.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (HERE / f"req/av734rc{SUF}.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     errs, _ = expq.validate(r, expq.Config(repo_root=str(ROOT)))
     print(json.dumps(rec, ensure_ascii=False)); print(f"expq.validate errors: {errs}")
     ok = not errs
