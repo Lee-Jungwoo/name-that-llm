@@ -43,3 +43,13 @@ CPU만, 서버 `nice -n 10`, OMP/MKL 1 ~ 2, 합 ≤ 1.5h(추정 판마다 10 ~ 1
 - D4: 400행 아래 출처는 AUC를 재지 않고 **뺌**(잴 수 없음). 클래스 상한은 거른 뒤 적용.
 - D1 ~ D4의 adisak 행 = `rows_h18_adisak.parquet`(109,060, M3와 같은 행)이고 strict 판에서는 adisak 출처를 뺀 나머지만 더함(adisak 클래스 최대 9,217 < 상한이라 adisak은 다 남음).
 - 실행: `measure_h26.py`(design 274166c 뒤), 두 프로세스(D0 · D1 · D2 / D3 · D4), 각 스레드 1, nice 10.
+
+## 7. 덧붙임(05:3x, S1 R3 메시지 두 통 뒤, D5 ~ D7 결과 전 — D0 ~ D4 결과도 아직 안 봄)
+| 판 | 학습 행 | 바꾸는 무리 |
+|---|---|---|
+| D5 `kaanef` | D0 + `kaanefekeles/ntl-claude-api-generations`(Kaggle, 2026-12-06 판, CC0-1.0(R3 보고), parquet sha256 2bb0da40…2429) **new_prompt 행만**(train_prompt_replay 3,857행 뺌), train · test · adisak 키 겹침 뺌 | Claude만(나머지 무리 = D0 head 그대로) |
+| D6 `ocorp` | D0 + `olegzholobov/name-that-llm-response-corpus`(로컬 `data/response-corpus`, 10-15 판, 라이선스 other · 출처별 혼합) `external_short_wide` 40–250단어 후보 24,025칸, 키 겹침 뺌 | 넷 다 |
+| D7 `roww` (R3-1) | D3 행 그대로, SGD sample_weight = 행 단위 train 닮음 odds p/(1−p)(TF-IDF word 1–2 + LR, train 2,699 vs D3 무작위 20,000), [0.2, 5]로 자르고 평균 1 | 넷 다 |
+- 판정: D5 · D6 · D7 각각 3장 "자료 이득 틀"(vs D0 짝), D7은 덧붙여 vs D3 짝. 문턱 그대로.
+- 순서(2코어 안): 프로세스 하나가 끝나면 D5 → D6 → D7. 06:15까지 못 잰 판은 카드에 "P0 안 잼"으로 적음.
+- 카드만(이번에 안 잼): R3-05 speechmap 문단 분할(GitHub, 받기 필요), R3-3 HF `hgaddipati/slop-index`(CC BY 4.0, Gemini 넷 각 1,120), R3-2 `kirderf` KB proxy 12,236행(CC0, 주최 판정 flag_kb_proxy_after_ruling 위험 → 먼저 확인).
