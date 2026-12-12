@@ -11,7 +11,7 @@
 |---|---|---|
 | Kaggle T4×2 (동시 GPU 세션 2 — QUEUED도 셈, 주 30h 토 09:00 갱신, 남은 약 15h 추정) | 칸1 = v21-H12 `gptp0e` RUNNING(01:5x~, stop 3.9h → 약 05:4x). 칸2 = v21-H19 `av734rcb` **QUEUED(03:04~)**(av734rc 02:54 ~ 03:04 QUEUED → 지움). 02:48 H18 커밋은 5분에 돎, 그 뒤 H2 iq46 · H19 rc · rcb 모두 QUEUED → Kaggle 쪽 대기 추정. 03:45에도 QUEUED면 (c) 메타 정리 판. 대기: H2 iq48 | H14 · H15 · H18 채점 중, H19 제출은 09:00 뒤 |
 | Kaggle TPU v5e-8 (20h/주) | **이번 주 빔(Kaggle 쪽)**: 22:53 H16 지움(QUEUED 18.5h) → TPU probe tprobe1도 30분 QUEUED → 23:25 지움. 새 TPU 카드 안 지음(S8 28회 3.3). 다음 주(12-19 09:00 갱신)에 probe 먼저 | 없음 |
-| WSL 3060 (PC) | H18 안정성 P0 02:56 ~ 03:16 **STABLE**(m3 W0.073 Δ +0.0032 [+0.0007, +0.0059], 반복 20 중 85 % ≥ 0, 네 조건 참; 특징 866MB 지움) → **빔(03:16~) → 04:25까지 시작**: PC 카드 T1 셋(H21 q14v5 층 나눠 올리기 · H22 adisak 신호 GPU판 · H23 다른 in-sample 머리 OOF) | — |
+| WSL 3060 (PC) | H18 안정성 P0 02:56 ~ 03:16 **STABLE**(m3 W0.073 Δ +0.0032 [+0.0007, +0.0059], 반복 20 중 85 % ≥ 0, 네 조건 참; 특징 866MB 지움) → 빔 03:16 ~ 03:32 → **v21-H23 q8v5 plain 머리 OOF P0 03:32 시작**(GPU 98 %, 상한 2.5h, 문턱 a001c8e). 동시에 H21이 Qwen3-14B-Base 받는 중(df 68 %). 다음: H21 · H22 | — |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
 
 ## 진행 중 (앞 번호로 끝냄, v21 0.734 위에서 판정)
@@ -49,4 +49,4 @@
 | v21-H20 | **A안: q14v5 gauss prm도 정직 OOF**(H18 안정성 STABLE 뒤): Kaggle T4로 q14v5_f0..f4 OOF 특징(≤ 0.6h) → OOF prm → 대리(q8v5 + q14v5 OOF 쌓기) → Av734oof2 커밋 → 제출. LB 문턱 ≥ 0.736 채택 · > 0.734 v22 · ≤ 0.732 닫음 | +0.002 × 0.3(추정) | T1 ctx_ba8df7aac4b3 03:2x |
 | v21-H21 | PC 카드: q14v5 OOF 특징을 PC에서(Qwen3-14B-Base fp16 층 나눠 올리기, 받기 약 28GB 승인), PC 대 T4 argmax ≥ 0.995 | — | T1 ctx_1513fa13e3f5 03:2x, 04:25까지 PC |
 | v21-H22 | PC 카드: H17 K1 adisak 신호 GPU판(작은 인코더를 adisak 무리 안 분류로 학습해 n-gram head 대신) | — | T1 ctx_60f094988888 03:2x |
-| v21-H23 | PC 카드: A의 다른 in-sample 머리 · 단계를 정직 OOF로 다시 맞추기(H16 카드 3 일반화) | — | T1 ctx_27d5c6dee829 03:2x |
+| v21-H23 | PC 카드: A의 다른 in-sample 머리 · 단계를 정직 OOF로 다시 맞추기(H16 카드 3 일반화) | — | 전수 표: A의 in-sample 맞춤은 L24 머리뿐(gauss q8v5 = H18, q14v5 = H20/H21) → 카드 = q8v5 **plain 머리**(A 무게 2.0) OOF 다시 맞춤. PC 03:32 시작, PASS면 q14v5 plain도(H20/H21 fold 특징 재사용) |
