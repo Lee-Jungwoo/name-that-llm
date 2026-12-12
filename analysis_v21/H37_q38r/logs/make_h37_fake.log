@@ -1,0 +1,13 @@
+PASS Av734tp (H15) sha  [1a7a4139b77e]
+P0 numbers {'eos': 248046, 's_row': 0.75, 'load_s': 400.0} w_A 1.2 c_proxy 0.4119
+PASS changed cells vs Av734tp = 3 · 6 · 7 (+ inserted 29)  [[3, 6, 7]]
+PASS cell 28 (OUT check) right before, V1 setup right after
+PASS cell 27 scoring path untouched (TRPRE + gsq)
+PASS metadata of the base notebook kept
+PASS cells 3 · 29 compile
+PASS ok path: only the 25 % least-confident rows change (scored ones), OUT = argmax  [Q38R used: rows 995/1000 scored, weight 0.6, changed 521 (share of scored 0.524), q38r agrees with S10 on 0.068, 0.0 min]
+PASS R54 path: weight halved once when changed share > cap  [['Q38R R54 guard: changed share 0.928 > 0.618, weight 1.2 -> 0.6']]
+PASS time guard: skipped, FINAL_LOGITS unchanged
+PASS reader crash: skipped, FINAL_LOGITS and OUT unchanged
+PASS inputs = 50 (Kaggle limit 50, v19-H2)  [50]
+== MAKE H37 PASS ==

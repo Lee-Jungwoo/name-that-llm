@@ -40,7 +40,12 @@ def find1(root, name):
 
 def locate(input_root='/kaggle/input'):
     full = find1(input_root, 'q38r__full.pt')
-    bundle = find1(input_root, 'model-00001-of-00004.safetensors').parent
+    # other attached models also have model-00001-of-00004.safetensors (e.g. Qwen2.5-7B): take the one next to base/config.json
+    # with the NF4 shard size
+    cands = [Path(p).parent for p in sorted(glob.glob(f'{input_root}/**/model-00001-of-00004.safetensors', recursive=True))
+             if (Path(p).parent / 'base' / 'config.json').is_file() and Path(p).stat().st_size == SHARD_BYTES[1]]
+    assert cands, 'the NF4 bundle (ntl-27b-run6a-bundle) is not attached'
+    bundle = cands[0]
     loc = dict(full=full, stage1=full.parent / 'q38r__stage1.pt', args=full.parent / 'q38r__args.json',
                l63=full.parent / 'check_l63_mean.npy', oof_s1=full.parent / 'oof__q38r4__stage1_on_train.npz',
                shards=[bundle / f'model-{i:05d}-of-00004.safetensors' for i in range(1, 5)], reference=bundle / 'base',
