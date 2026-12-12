@@ -1,0 +1,27 @@
+sanpier adapter /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H12/smoke/sim/input/ntl-classlm-gpt4/ntl_classlm_adapter.safetensors a8aaf8364778d9d0718ef01d22d847e37a1b0324210f8c0f241a7ba50994183e
+DATA /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H12/smoke/sim/input/competitions/name-that-llm | BASE /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H12/smoke/sim/input/qwen-3/4b-base | ROWS /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H12/smoke/sim/input/ntl-v21h12-data/rows_gpt4.parquet | GPUs 1
+nvidia-smi: FileNotFoundError(2, 'No such file or directory')
+sanpier [sibscore      4s] model fp16 on cpu + 168 LoRA projections merged in 3s
+sanpier [sibscore    232s] 56/216 sequences
+sanpier [sibscore    389s] 112/216 sequences
+sanpier [sibscore    545s] 168/216 sequences
+sanpier [sibscore    598s] 216/216 sequences
+sanpier [sibscore    598s] {"status": "done", "texts": 54, "ok": 54, "seconds": 593.7527406215668, "s_per_text": 10.995421122621607, "device": "cpu", "gpu": "cpu"}
+
+train_feats_sanpier: rows 54, ok 54, family rows 12, LM argmax acc on family rows 0.2500 (head 없이, 참고)
+sanpier read done 0.167 h
+[sib       0s] train 16 texts (seq 64), dev 8, world 1, device cpu, torch 2.15.0+cpu, tf 5.24.1
+[sib       0s] train per class [4, 4, 4, 4] | cands {'gpt-5.5|gpt-5.6-luna|gpt-5.6-sol|gpt-5.6-terra': 16}
+
+[sib       3s] init adapter /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H12/smoke/sim/input/ntl-classlm-gpt4/ntl_classlm_adapter.safetensors: 168 projections loaded, |B| mean 1.200e-03
+[sib       3s] model torch.float32 + LoRA r16 scale 2.0 on 168 projections, 8.8M trainable, load 3s
+[sib       3s] steps 2 (texts/step 8), warmup 1, lr 5e-05, evals at [0, 1, 2]
+[sib      33s] dev {"step": 0, "frac": 0.0, "dev_ba4": 0.375, "dev_ce": 2.7221, "s": 29.2, "t": 33}
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  scaler.scale(loss).backward(); run_loss.append(float(loss) * a.accum)
+[sib     155s] dev {"step": 1, "frac": 0.5, "dev_ba4": 0.375, "dev_ce": 2.4324, "s": 30.3, "t": 155}
+[sib     248s] step 2/2 loss 3.6194 gnorm 43.558 lr 0.00e+00 scale 1 0.07h
+[sib     276s] dev {"step": 2, "frac": 1.0, "dev_ba4": 0.5, "dev_ce": 2.171, "s": 28.5, "t": 276}
+[sib     276s] saved adapter (168 modules), steps 2/2, 0.077h
+train exit 0, killed False, 0.246 h
+--- (흉내는 15분 상한에 '우리 읽기' 도중 멈춤; 같은 score() 길을 sibscore 직접 6글로 확인: 24/24 sequences, ok 6)
