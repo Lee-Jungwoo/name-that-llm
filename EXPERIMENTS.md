@@ -7532,3 +7532,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `439d43a` · 빌드 `d6ca308`. V46 → V51: 입력 같음, GPT 4-tag reader에 결정 점수 넘기기 + Luna · Sol · Terra 빈도 교정, comp_stack · atlas 빠짐, V1 단계 새로. V51은 Open Pool을 읽지 않음(pool 칸 바꿈은 표시용).
 - 커널 `blkbeansoymilk/ntl-v20-h21-av734b` v1 COMPLETE, `rows: [245586]`, Traceback 0, variant `crowding`.
 - 판정(결과 전): Av734b LB ≥ Av734 LB + 0.001이면 Av734b 기준, 아니면 Av734 유지. 자세한 것은 `analysis_v20/H21_av734b/result.md`.
+
+## 실험 21-H1. 공개 프런티어 검증 · zangty OOF 멤버 · 0.74 위 조사 — IceFire 사본 없음(0.736 미확인), zangty = B0 정직 OOF(새 재료 아님), 0.74 위 공개 길 없음 닫음 (CPU만, GPU 0, 제출 0)
+
+- design `ccb08ca`(결과 전). 자세한 것: [result.md](analysis_v21/H1_frontier/result.md).
+- (a) romanrozen IceFire v4 ember: 공개 Code 점수순 1위(≥ 0.734), 정확한 값은 API · 웹으로 못 봄, 인용은 0.735. 문턱 0.736이 확인되지 않아 사본을 만들지 않습니다. areebbb 0.734 계열(V46과 모듈 대부분 같음, GPT 문체 LM 없음)에 GLM 몫 0.55 → 0.65, CLM_W 0.6을 더한 판입니다. sibling-reader 판은 403/404입니다.
+- (b) zangty q8v5 · q14v5: A L24 v5 어댑터의 B0 분할 정직 OOF입니다(2,699행, fold = B0 1.000, A 라벨 순서). 판독은 A와 다릅니다(q8v5 keep 25, 첫 토큰 포함; argmax 일치 0.874 · 0.968). v20-H7에 A 코드 일치 OOF가 이미 있으므로 새 재료가 아닙니다. 근사 OOF v2 카드 초안의 w321 BA 0.6428은 mean3 0.6402와 잡음 안에서 같습니다.
+- (c) ≥ 0.740은 96팀, ≥ 0.760은 53팀입니다(12-12 09:48 UTC CSV). 우리 팀은 279위 0.734입니다. 0.740 이상 팀원 158명이 12-10 뒤 올린 NTL 공개물은 0건이므로 닫습니다. 단서 하나: shookiyama(0.801)가 12-05 · 12-07에 GLM-5.3 · Flash 고정밀 GGUF(약 1.1 TB)를 공개했습니다.

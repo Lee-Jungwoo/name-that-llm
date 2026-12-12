@@ -1,0 +1,71 @@
+[{"stream_name":"stderr","time":7.680182177,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.680223334,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.687568834,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.687599969,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.687617959,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.687622463,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.294735135,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.29476235,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.294766812,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.29477035,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":36.192416553,"data":"[   17.7s] DATA /kaggle/input/competitions/name-that-llm\n"}
+,{"stream_name":"stdout","time":36.193274441,"data":"[   17.7s] AD /kaggle/input/datasets/dhruvtibarewal/nlm-l24-adapters-v5\n"}
+,{"stream_name":"stdout","time":36.194043747,"data":"[   17.7s] BASES {'q14v5': '/kaggle/input/models/qwen-lm/qwen-3/transformers/14b-base/1', 'q8v5': '/kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1', 'll8v5': '/kaggle/input/models/alexchilton/llama-3-1-8b-base/transformers/default/1'}\n"}
+,{"stream_name":"stdout","time":36.285453105,"data":"[   17.8s] rows 2699 folds {0: 540, 1: 539, 2: 540, 3: 540, 4: 540}\n"}
+,{"stream_name":"stderr","time":93.735446157,"data":"[transformers] \u001b[1mQwen3Model LOAD REPORT\u001b[0m from: /kaggle/input/models/qwen-lm/qwen-3/transformers/14b-base/1\n"}
+,{"stream_name":"stderr","time":93.735483908,"data":"Key                                                    | Status     |  | \n"}
+,{"stream_name":"stderr","time":93.735490041,"data":"-------------------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":93.735495451,"data":"model.layers.{27...39}.self_attn.k_norm.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735500444,"data":"model.layers.{27...39}.self_attn.v_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735505381,"data":"model.layers.{27...39}.self_attn.q_norm.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735510127,"data":"model.layers.{27...39}.input_layernorm.weight          | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735514991,"data":"model.layers.{27...39}.mlp.up_proj.weight              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.73552018,"data":"model.layers.{27...39}.self_attn.k_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735524953,"data":"model.layers.{27...39}.self_attn.q_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735529716,"data":"model.layers.{27...39}.self_attn.o_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.73554684,"data":"model.layers.{27...39}.post_attention_layernorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735551383,"data":"model.layers.{27...39}.mlp.gate_proj.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735555248,"data":"model.layers.{27...39}.mlp.down_proj.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735559085,"data":"lm_head.weight                                         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735562958,"data":"\n"}
+,{"stream_name":"stderr","time":93.73556657,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":93.735571048,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":93.735575458,"data":"\n"}
+,{"stream_name":"stderr","time":93.73557909,"data":"[transformers] \u001b[1mQwen3Model LOAD REPORT\u001b[0m from: /kaggle/input/models/qwen-lm/qwen-3/transformers/14b-base/1\n"}
+,{"stream_name":"stderr","time":93.735583334,"data":"Key                                                    | Status     |  | \n"}
+,{"stream_name":"stderr","time":93.735587272,"data":"-------------------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":93.735591225,"data":"model.layers.{27...39}.self_attn.k_norm.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.73559514,"data":"model.layers.{27...39}.self_attn.v_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735599086,"data":"model.layers.{27...39}.self_attn.q_norm.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735603009,"data":"model.layers.{27...39}.input_layernorm.weight          | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735606982,"data":"model.layers.{27...39}.mlp.up_proj.weight              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735610929,"data":"model.layers.{27...39}.self_attn.k_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735614922,"data":"model.layers.{27...39}.self_attn.q_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735619752,"data":"model.layers.{27...39}.self_attn.o_proj.weight         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735623589,"data":"model.layers.{27...39}.post_attention_layernorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735627464,"data":"model.layers.{27...39}.mlp.gate_proj.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735631374,"data":"model.layers.{27...39}.mlp.down_proj.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735635325,"data":"lm_head.weight                                         | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":93.735639405,"data":"\n"}
+,{"stream_name":"stderr","time":93.735643064,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":93.735667569,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stdout","time":93.819036999,"data":"[   75.3s] base loaded for q14v5 /kaggle/input/models/qwen-lm/qwen-3/transformers/14b-base/1\n"}
+,{"stream_name":"stdout","time":179.762107207,"data":"[  161.2s] fold 0 / q14v5: 540 rows done\n"}
+,{"stream_name":"stdout","time":272.534592349,"data":"[  254.0s] fold 1 / q14v5: 539 rows done\n"}
+,{"stream_name":"stdout","time":366.447118929,"data":"[  347.9s] fold 2 / q14v5: 540 rows done\n"}
+,{"stream_name":"stdout","time":462.361457351,"data":"[  443.8s] fold 3 / q14v5: 540 rows done\n"}
+,{"stream_name":"stdout","time":554.53549114,"data":"[  536.0s] fold 4 / q14v5: 540 rows done\n"}
+,{"stream_name":"stdout","time":554.546790632,"data":"=== OOF MACRO-RECALL ===\n"}
+,{"stream_name":"stdout","time":554.546814575,"data":"  q14v5    OOF macro-recall = 0.6313   acc=0.6313\n"}
+,{"stream_name":"stdout","time":554.546820621,"data":"  avg(geo) OOF macro-recall = 0.6313\n"}
+,{"stream_name":"stdout","time":554.54682611,"data":"  avg(lin) OOF macro-recall = 0.6313   acc=0.6313\n"}
+,{"stream_name":"stdout","time":554.546830939,"data":"wrote /kaggle/working/oof_members.npz\n"}
+,{"stream_name":"stderr","time":560.321577858,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":560.32161239,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":560.48525,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":560.485276842,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":561.383406797,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":561.455230363,"data":"[NbConvertApp] Writing 25840 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":563.976562772,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":564.507607809,"data":"[NbConvertApp] Writing 348109 bytes to __results__.html\n"}
+]

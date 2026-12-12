@@ -1,0 +1,62 @@
+icefire: cells 59, writefile 18, other code 17
+V46: cells 40, writefile 19, other code 18
+V51: cells 38, writefile 22, other code 13
+
+== modules: icefire vs V46 (changed lines; 0 = byte same) ==
+  /kaggle/working/prefix_variant_stage.py: 3 lines
+  adapter.py: same
+  atlas_infer.py: same
+  clm_member.py: 11 lines
+  comp_stack.py: 4 lines
+  delta_turing.py: same
+  gauss.py: same
+  gpt_writing_style.py: only V46
+  gsq_infer.py: same
+  gsq_infer_layers.py: same
+  gsq_infer_model.py: same
+  gsq_stage.py: same
+  infer.py: same
+  native_q8.py: same
+  ntl660_readout.py: same
+  pipe.py: same
+  pngy_residual.py: same
+  prefix_decisions.py: same
+  qwen_groups.py: same
+  [other code cells joined] 451 changed lines (icefire 916 / V46 1044)
+
+== modules: icefire vs V51 (changed lines; 0 = byte same) ==
+  /kaggle/temp/v1/features.py: only V51
+  /kaggle/temp/v1/ll_model.json: only V51
+  /kaggle/temp/v1/run_pipeline.py: only V51
+  /kaggle/temp/v1/segio.py: only V51
+  /kaggle/temp/v1/v1_token_features.py: only V51
+  /kaggle/working/prefix_variant_stage.py: 54 lines
+  adapter.py: same
+  atlas_infer.py: only icefire (294 lines)
+  clm_member.py: 17 lines
+  comp_stack.py: only icefire (934 lines)
+  delta_turing.py: same
+  gauss.py: same
+  gpt_writing_style.py: only V51
+  gsq_infer.py: same
+  gsq_infer_layers.py: same
+  gsq_infer_model.py: same
+  gsq_stage.py: 7 lines
+  infer.py: 165 lines
+  native_q8.py: 6 lines
+  ntl660_readout.py: same
+  pipe.py: 6 lines
+  pngy_residual.py: same
+  prefix_decisions.py: same
+  qwen_groups.py: same
+  [other code cells joined] 722 changed lines (icefire 916 / V51 851)
+
+== inputs ==
+  dataset_sources icefire vs V46: +['jinghengwu/ntl-flash-iq3xxs-segs', 'jinghengwu/ntl-glm53-iq3xxs-segs-a', 'jinghengwu/ntl-glm53-iq3xxs-segs-b']  -['tbn12321/glm53-flash-iq3xxs-segs-mirror2', 'tbn12321/glm53-iq3xxs-segs-a-mirror2', 'tbn12321/glm53-iq3xxs-segs-b-mirror2']  (n icefire 28, V46 28)
+  dataset_sources icefire vs V51: +['jinghengwu/ntl-flash-iq3xxs-segs', 'jinghengwu/ntl-glm53-iq3xxs-segs-a', 'jinghengwu/ntl-glm53-iq3xxs-segs-b']  -['tbn12321/glm53-flash-iq3xxs-segs-mirror2', 'tbn12321/glm53-iq3xxs-segs-a-mirror2', 'tbn12321/glm53-iq3xxs-segs-b-mirror2']  (n icefire 28, V51 28)
+  kernel_sources icefire vs V46: +[]  -[]  (n icefire 10, V46 10)
+  kernel_sources icefire vs V51: +[]  -[]  (n icefire 10, V51 10)
+  model_sources icefire vs V46: +[]  -[]  (n icefire 9, V46 9)
+  model_sources icefire vs V51: +[]  -[]  (n icefire 9, V51 9)
+  docker_image icefire gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01 | machine NvidiaTeslaT4
+== DIFF ICEFIRE DONE ==
