@@ -36,3 +36,14 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
 - 띄우는 조건: 카드 a Δ > 0. a FAIL이면 b 안 띄우고 카드 c로.
 - 시간(추정): fold마다 ≈ 1,700행 × 2 epoch ≈ 125 step × 0.37 s ≈ 1분 + 읽기 → 5 fold ≈ 10분. 업로드: a 가중치 0.37GB(40MB × 10조각).
 - 덧붙임(04:4x, a 판정 · b 결과 보기 전): a 판정(서버 CPU 약 25분) 기다리는 동안 GPU를 놀리지 않게 b를 바로 띄움. a가 FAIL이어도 b 판정 틀(위 숫자)은 그대로 씀. a 세션 `ntl-v21h24a` 04:14:19 ~ 04:41:46(27분), b 세션 `ntl-v21h24b`.
+
+## 카드 R2-03 (S1 05:2x, 웹 조사 `out/orchestration/research/R2_papers_agy_20261213-0516.md`; 결과 전 커밋)
+- 가설 한 줄: CE 선형 head(a · b · H22 FAIL 쪽) 대신 **ModernBERT-base를 같은 prompt 형제 하드 네거티브 2단 SupCon**으로 학습하고 head를 버린 뒤 **공식 train k-NN(B0 fold 교차)**으로 무리 안 점수를 내면 adisak ↔ train 차이를 넘어 K1 대리 위로 오른다.
+- 바꾸는 요소: head 꼴(CE 선형 → 대조 임베딩 + 공식 train k-NN). 같은 것: adisak 무리 셋 12클래스 · dev 분할(md5 < 0.03) · 대리 틀(H22 `measure_h22` g6, Gemini는 rt만).
+- 외부 가중치: `answerdotai/ModernBERT-base`(Answer.AI, Apache 2.0, HF main 12-13; `model.safetensors` sha256은 VM run 로그). 손실은 DeTeCtive(NeurIPS 2024, 저장소 라이선스 미명시 → 논문 수식 직접 구현).
+- 학습(`supcon.py`): 배치 = prompt 묶음 8개의 무리 셋 형제 전부(≈ 64글), 손실 SupCon(모델) + 0.5 · SupCon(무리), τ 0.07, 평균 풀링 + L2, 증강 p 0.5 무작위 연속 구간(≥ 64 토큰), 최대 320 토큰(임베딩은 640), lr 3e-5 · warmup 5 % · 선형 감소, fp16 + GradScaler, AdamW, **2 epoch**(시간 맞춤: deadline 시작 + 42분, 평가 몫 7분), 시드 0. 하드 50분.
+- k-NN(`knn_head.py`, 서버 CPU): 행 i · 무리 F마다 fold ≠ fold(i) ∧ 정답 ∈ F인 train 행의 코사인 top-15, 무게 exp(cos/0.1), 표 + 0.5 평활 → 12열 log 확률. selftest: 무작위 임베딩 → 무리 안 BA 0.3145(우연 수준), 정답 누설 임베딩 → 0.9609.
+- 점검 5번(학습 전 · 25 · 50 · 75 · 100 %): 공식 무리 안 k-NN BA + dev k-NN BA(`curve.json`). **대조**: 학습 전 ModernBERT 임베딩 k-NN(`emb_train_pre.npy`)도 같은 틀로 잼(참고).
+- 판정(`measure_h24.py <r203> r203`, H22 틀): **PASS** = H17 3장 ∧ Δ ≥ +0.0149(K1 + 0.003) ∧ head 단독 무리 안 BA 평균 > 0.58(조사 카드 문턱). **묶음** 0 < Δ, PASS 아님. **FAIL** Δ ≤ 0. **미결**: 시간 맞춤으로 잘렸고 마지막 1/4 공식 BA 오름 > 0.02.
+- 조사 카드 문턱(참고 줄로 함께 적음): g3(GPU head만) Δ ≥ max(+0.005, 2 SD) ∧ 95 % 아래 끝 > 0.
+- 시간: 세션 `ntl-v21h24c`, ≤ 50분. 서버 CPU ≈ 10분.
