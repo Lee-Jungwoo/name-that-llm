@@ -60,7 +60,7 @@ def main():
     import torch, torch.nn.functional as Fn
     ap = argparse.ArgumentParser()
     ap.add_argument('--base', required=True); ap.add_argument('--rows', required=True); ap.add_argument('--train_csv', required=True); ap.add_argument('--out', required=True)
-    ap.add_argument('--maxlen', type=int, default=320); ap.add_argument('--emb_maxlen', type=int, default=640); ap.add_argument('--groups', type=int, default=8)
+    ap.add_argument('--maxlen', type=int, default=320); ap.add_argument('--emb_maxlen', type=int, default=640); ap.add_argument('--groups', type=int, default=6)
     ap.add_argument('--lr', type=float, default=3e-5); ap.add_argument('--epochs', type=float, default=1.0); ap.add_argument('--tau', type=float, default=0.07)
     ap.add_argument('--lam', type=float, default=0.5); ap.add_argument('--crop_p', type=float, default=0.5); ap.add_argument('--deadline', type=float, default=0)
     ap.add_argument('--max_steps', type=int, default=0); ap.add_argument('--dev_frac', type=float, default=0.03); ap.add_argument('--dev_n', type=int, default=1200)
@@ -80,6 +80,7 @@ def main():
     pad = tok.pad_token_id; cls_id, sep_id = ids_tr[0][0], ids_tr[0][-1]
     log(f'adisak train {len(d_tr)} dev {len(d_dev)} groups {d_tr.prompt_group.nunique()} official {len(tr)} pad {pad} cls {cls_id} sep {sep_id}')
     model = AutoModel.from_pretrained(a.base, dtype=torch.float32).to(dev)
+    model.gradient_checkpointing_enable()  # 첫 smoke OOM(8묶음 ≈ 96글 × 320, 14.3GB)
 
     def batch_tensor(seqs):
         L = max(len(s) for s in seqs); x = torch.full((len(seqs), L), pad, dtype=torch.long); m = torch.zeros((len(seqs), L), dtype=torch.long)
