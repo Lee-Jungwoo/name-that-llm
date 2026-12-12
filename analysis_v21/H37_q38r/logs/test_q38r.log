@@ -1,0 +1,11 @@
+PASS their text model = our seq-cls language model weights
+PASS their saved state: 815 keys like q38r__full.pt  [815]
+PASS same key names as q38r__full.pt
+PASS eos = <|im_end|>  [248046]
+PASS 400 LoRA modules mapped
+PASS stage A: ours == theirs (max |dlp| < 2e-3)  [8.58306884765625e-06]
+PASS swap to state B: ours == theirs
+PASS eos 248044 variant matches theirs and differs from im_end
+PASS LoRA off runs, raw mean recorded
+PASS deadline: nothing scored, flagged
+== TEST Q38R PASS ==
