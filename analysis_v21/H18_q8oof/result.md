@@ -1,4 +1,4 @@
-# v21-H18 result: Av734oof (Av734tp + q8v5 gauss prm 정직 OOF 맞춤) — PC prm PASS · 데이터셋 ready · 커널 빌드 PASS · FAST_COMMIT 대기
+# v21-H18 result: Av734oof (Av734tp + q8v5 gauss prm 정직 OOF 맞춤) — PC prm PASS · 데이터셋 ready · FAST_COMMIT COMPLETE · 제출 대기(S1)
 
 - 2026-12-13 02:3x ~ KST. T1 v21-H18 (task task_bfbec6cf843e, dispatch ctx_66459cc38db2). design `4d42f2a`(결과 전: PC 대 T4 문턱 · LB 문턱), build `514391f`.
 - 비교 기준: v21 = Av734p20(LB 0.734). 바로 아래 판은 Av734tp(H15, 59764307 채점 중).
@@ -33,8 +33,11 @@
   - kernel-metadata: id · title · code_file · dataset_sources 한 항목(trpre-ds → oofprm-ds).
   - 셀 24(infer.py) · 27(채점 cmd)은 바이트 같습니다. 셀 27 TRPRE glob이 새 manifest를 찾습니다.
   - docker 고정 없음, 비공개, T4. expq.validate 오류 0.
-- expq `v21_h18_av734oof` queued(02:47, timeout 1.0h). 끝 표시는 H15와 같습니다(`rows: [245586]`).
-- 제출 요청서(S1 결정): `analysis_v21/H18_q8oof/req/submit_av734oof.json`(kernel ntl-v21-h18-oofprm-av734 v1).
+- expq `v21_h18_av734oof` **done**(02:47 queued → 02:53, 5분 19초, `logs/av734oof_kernel.log`):
+  - `inputs checked: 37 absent: [] | models missing: []`.
+  - **`TRPRE env check: torch 2.11.0+cu130 · transformers 5.20.2 · Tesla T4 | match: q14v5 True, q8v5 True | manifest: …/ntl-v21-h18-oofprm-ds/trpre_manifest.json`**. 커밋 노드 키가 맞으므로, 채점 노드가 같은 이미지면 OOF prm을 씁니다.
+  - pool 판 20 rows [245586]. variant-proof sha `8ec476c3…`(visible 3행).
+- **제출 요청서(S1 결정): `analysis_v21/H18_q8oof/req/submit_av734oof.json`**(kernel blkbeansoymilk/ntl-v21-h18-oofprm-av734 v1, submission.parquet).
 
 ## 3. LB 문턱 (design 4장, 결과 전)
 - LB ≥ 0.736 채택 · 0.735 → v22 기준 교체 · 오케스트레이터에 알림 · 0.733 ~ 0.734 묶음 · ≤ 0.732 닫음(A안 q14v5도 닫음).
