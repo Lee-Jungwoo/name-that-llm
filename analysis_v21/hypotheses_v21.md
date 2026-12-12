@@ -9,8 +9,8 @@
 
 | 줄 | 진행 | 대기 |
 |---|---|---|
-| Kaggle T4×2 (주 30h 토 09:00 갱신) | **GPU만 멈춤(07:2x 확인)**: 04:55부터 우리 GPU RUNNING 0(probe6 · H30 · H31 · H35 · H37 모두 QUEUED), **CPU probe cprobe1은 1분 안 COMPLETE** → 주간 GPU 할당량 소진(또는 GPU만 막힘)으로 봄. 다음 갱신 **12-19(토) 09:00 KST**(추정, 정확한 남은 시간은 웹 UI만 — 사용자). 지금 칸: H35 Kimi p0 · H37 q38r p0 QUEUED(07:08~) 그대로 둠(갱신 때 바로 돎). Kaggle GPU 카드는 PC · Colab으로 옮김; 제출(커밋 FAST_COMMIT 5분 GPU)도 GPU가 필요하면 막힘 — H19 rcc는 이미 COMPLETE라 09:02 제출은 됨 | — |
-| Kaggle TPU v5e-8 (20h/주) | **이번 주 빔(Kaggle 쪽)**: 22:53 H16 지움(QUEUED 18.5h) → TPU probe tprobe1도 30분 QUEUED → 23:25 지움. 새 TPU 카드 안 지음(S8 28회 3.3). 다음 주(12-19 09:00 갱신)에 probe 먼저 | 없음 |
+| Kaggle T4×2 (주 30h 토 09:00 갱신) | **할당량 소진 아님(사용자 07:3x: GPU 13h34m / 30h 남음)** → 04:55부터 GPU RUNNING 0은 Kaggle 쪽 T4 자리 부족 추정. 07:28 H35 커널 지우고(Kimi는 INT4 V1 뒤에만 들어감) **P100 probe p100probe1** push, H37 q38r p0 QUEUED(07:08~) 그대로. P100이 돌면 맞는 카드를 P100으로 | H19 09:02 자동 제출 |
+| Kaggle TPU v5e-8 (20h/주, 이번 주 안 씀 — 사용자 화면 20h/20h) | 07:28 TPU probe tprobe2 push(다시 시도). 돌면 작은 TPU 판 카드 | — |
 | WSL 3060 (PC) | H22 03:55 ~ 04:45(묶음 → 닫음) → v21-H25 gauss 몫 PC 04:53 ~ 05:11 끝( 디스크 70 % 문턱 때문에 쓰지 않는 Qwen3-4B-Base 7.6GB 지움 → 69 %). PC에 남은 베이스: Qwen3-8B(H25) · Qwen3-14B(H21 B안) · deberta-v3-large → 빔 05:11 ~ 05:15 → v21-H21 05:15 ~ 05:40(PASS, 특징 3.4G 지움) → H32 K4 ICL 05:5x ~ 06:1x(FAIL) → **R2-03 ModernBERT SupCon PC판 06:15 시작**(H24 워커, 2 epoch, 상한 2.5h, 8e39faa) | 다음 PC 카드: H26 ~ H29 · 웹 조사 카드 |
 | Colab 무료 T4 (사용자 12-13 04:0x 다시: 1h 단위, 무료만, ntl- 세션만; 동시 둘째 T4는 05:31 'Allocation refused') | **진행: `ntl-v21h24f` 07:20:52 ~ (하드 08:07) R2-03 seed 2**. 끝난 세션 5개 1.8h: a 묶음 +0.0041 · b 묶음 +0.0015 · R2-03 묶음 +0.0030 · R2-04 묶음 fold0 +0.0037 · e H40bi BiScope 특징(06:52 ~ 07:11, 참고 판정 기각 −0.0133) | 대기: H44 GPU 점수 후보 → 없으면 H12 GPT class LM adisak 패널 넓힌 1h 판. 다음 세션: f 끝나고 30분 안 |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
@@ -76,6 +76,7 @@
 | v21-H44 | **Av734p20에 붙었지만 안 쓰는 입력**(WeMM-4B 5-fold · document-modernbert-07nov · ntl-specialists · ntl673-sibling · TabICL) + halley1812 LoRA 4종 OOF를 H34 틀(B + q38r4 위)로 거르기(R3 agy 2회차) | +0.0027 · +0.0022 · +0.0032 | **FAIL, 닫음(07:2x)**: 후보 11개(halley LoRA 4종 · WeMM-4B · modernbert · deberta · validation-cache 등) B + q38r4 위 PASS 0(−0.0063 ~ +0.0007; WeMM-4B는 B 위만 +0.0085). R75: 모두 A 코드에서 이름 0회. result e858704 |
 | v21-H45 | **Av734p20 버그 의심 둘**(R1 agy 2회차 경보: infer.py 단독 행 m = 1 온도 30 % 무너짐 · pngy_residual "" 마커) 재현 · 고친 판 대리 + **GSQ가 버리는 centered_logits 회수**(R1B-03) + olegzholobov 코퍼스 오염(Kimi 98.7 %) 사용 여부 grep | 버그면 큼 | **닫음(07:0x)**: (i) 단독 행 온도 재현(무게 비 0.8365, 16 %), 고친 판 대리 Δ +0.0000(test에서 결정 바뀌는 행 약 2 ~ 4, 추정) (ii) pngy "" 마커 재현, 효과 없음(위생) — R74로 둘 다 안 냄. R1B-03 GSQ 특징은 대리 없음. olegzholobov 오염 사용 0 |
 | v21-H46 | **Anthropic 크레딧으로 Claude 5종 예시 글**(사용자 12-13 07:2x 허락, 07:3x Message Batches API 50 % 할인 + prompt caching; 공개 프롬프트만, 키는 런타임 읽기만): H19 Claude head 다시 맞춤 대리(R74) | ? | T1 ctx_98437579cf4f 07:1x |
+| v21-H47 | **Kaggle Benchmarks AI 할당량($10/일 무료)으로 다른 회사 모델 글**: 모델 id 표 · 비용 · 규칙 확인 · smoke(Gemini 3.7/3.8 · GPT-5.6 형제 등 부족 무리) | ? | T1 ctx_8d5f6e393218 07:3x |
 | (R2B-01) | 9h GPU 예산 라우팅(OmniRouter + conformal cascade): H35 · H36 · H37 · CLM을 함께 실을 때의 시간 배분 — 단계 카드가 둘 이상 PASS한 뒤 | +0.0032 | 보류(조건부) |
 | (R2B-04) | test label shift 추정(MLLS) + BA 최적 디코딩 — H7 K4 EM prior(−0.0089) · K1 Sinkhorn 닫힘과 같은 갈래. R77 최종 2판 보호용으로만 | +0.0019 | 보류(H7 닫힘) |
 | (R2 K1) | Gemini 버전 표시 글을 무료 등급 생성으로 — **외부 서비스 생성이라 사용자 결정 필요**, 기본값 안 함 | +0.003 × 0.30 | 보류 |
