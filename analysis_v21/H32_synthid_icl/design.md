@@ -73,3 +73,7 @@ A가 무리(GPT · Claude · Gemini) 안에서 망설이는 행은, 열린 베�
 - PC: `analysis_v21/H32_synthid_icl/run_pc32.sh`(nohup, df < 80 % 확인, timeout 60분, 끝 표시 `== H32 ICL DONE` / 실패 `== H32 FAIL`). 입력: PC의 `data/name-that-llm/train.csv` + 서버가 만든 `out/v21/H32/k4/icl_plan.json`(행 id · 예시 id만, 글 없음). 출력 `out/v21/H32/k4/icl_scores.npz` → 서버로 받아 `judge_k4.py`.
 - PC는 v21-H21이 쓰는 중 → 끝난 뒤 S1이 띄움. Colab 대체: 같은 `icl_lik.py --budget_min 50`(무료 T4 1h, S4 요청서는 S1이 정하면 씀).
 - GPU 추정: PC 3060 ≤ 1h(① ~ ③ 약 25분 추정, ④는 남는 시간). 학습 0, 제출 0.
+
+## K5-6 덧붙임(05:3x, 결과 전 — Gemini 값은 아직 안 봄)
+- 검정력 점검(대조 라벨 gpt-5.5 하나만, 판정 아님): N 4,500 · n_k ≥ 5에서 h = 4 뒤 3토큰 묶음이 46개뿐(R 0.633) → 검정력 없음. N 6,900 · n_k ≥ 2에서 2,326개(R 0.523). 그래서 **NMIN 5 → 2, N 4,500 → 6,900**으로 바꿈. pool 행이 N보다 적은 라벨(qwen3.8-max 4,566)은 대조에서 뺌(13 비 Gemini 대조). Cw는 n(n−1) 꼴이라 n ≥ 2에서도 치우침 없음.
+- 시간: jackknife(20묶음)는 주 통계 h = 4에서만, h ∈ {3, 5}는 점 추정(z 분모 = 라벨 사이 SD만). 판정 문턱(K5-4)은 그대로. selftest(NMIN 2) z(wm) 12.37 · 열쇠 없는 seed z 0.42 → PASS.
