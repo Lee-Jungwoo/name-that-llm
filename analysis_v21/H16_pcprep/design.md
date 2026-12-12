@@ -40,3 +40,20 @@
 - 대리 `grp_gap.py`: A 근사 OOF(L24 세 칸 B0, A 무게 3/2/1)에서 H9 e2_real과 같은 가짜 test를 만듭니다(프롬프트마다 m개, m ∈ {2, 3, 6}, 5번). 그 위에 묶음 안 로짓 중심화 항 L + λ·(L − 묶음 평균)을 더합니다(λ = 0.35, A twin 무게와 같은 값으로 미리 고정). 묶음 G는 셋입니다. (가) 없음, (나) capped_agglo(A 그대로), (다) 참 prompt_id. 같은 방식으로 Hungarian(E2)도 (나) · (다)로 잽니다.
 - 잴 것: **gap = BA(다) − BA(나)**. 어떤 더 나은 grouper라도 이 칸에서 얻을 수 있는 상한입니다. paired 구간은 measure_h9.paired로 냅니다.
 - 문턱(결과 전): m = 3 pooled gap(중심화)이 **≥ +0.004이고 구간 아래 끝 > 0**이면 카드 2를 엽니다(PC P0 = 같은 프롬프트 대조 학습). **< +0.002**이면 카드 2를 닫습니다. 그 사이면 "낮은 순위"로 둡니다. 판정에는 m = 3을 쓰고, m = 2 · 6은 참고로 적습니다(test m은 모름, H9).
+
+## 5. 카드 3 P0 (02:1x 덧붙임, 결과 전): gauss 머리를 정직 OOF 특징으로 맞추기 (PC GPU 약 30분 + CPU 5분)
+- **가설 한 줄**: A의 gauss 머리(q14v5 몫 0.70 · q8v5 0.44)는 train 2,699행을 **그 행으로 학습한 full 어댑터**로 읽은 특징(in-sample, Ztr)에 맞춥니다. 그래서 클래스 · 프롬프트 공분산이 test(처음 보는 글)보다 좁게 잡힙니다. 각 train 행을 그 행을 안 본 fold 어댑터로 읽은 정직 OOF 특징에 맞추면 test 쪽 퍼짐과 맞아 gauss 점수가 오릅니다.
+- **바꾸는 요소 하나**: gauss.fit의 입력 특징(in-sample Ztr → OOF Ztr). 머리 구조 · cfg · T1 = Tg = 3.0 · test 쪽 Zte · 무게는 그대로입니다(R51 같은 구조 · 같은 출력 꼴). 배포는 H11 `--gauss_pre` 틀에서 prm 파일만 바꿉니다(채점 런 GPU 0, H11처럼 train 패스도 없음).
+- **P0(PC, q8v5만; 14B는 3060 fp16에 안 들어감)**: `feats_q8.py`가 Qwen3-8B-Base keep 24 fp16으로 q8v5_f0..f4 · full 6벌의 train 2,699행 특징을 셉니다(A featurize 그대로, bs 4). 그 뒤 `gauss_oof.py`(CPU)가 B0 fold k마다 어댑터 f_k를 "full 어댑터 대역"으로 씁니다.
+  - 기준(A 꼴): fit(Z_k[fold ≠ k]) — f_k 기준 in-sample.
+  - 후보: fit(Zoof[fold ≠ k]) — 각 행을 자기 fold 어댑터로 읽은 특징.
+  - 둘 다 Z_k[fold k] 행을 점수 매깁니다(프롬프트마다 m = 3, 5번, H9 표본 규칙). 묶음은 참 prompt_id입니다(카드 2: 되찾기 gap +0.001).
+  - 쌓기: L_A(L24 세 칸 B0 등가중) + W_G · gauss, W_G = 0.073으로 미리 고정(A 비례).
+- **문턱(결과 전 고정)**:
+  - 관문 K0(코드 일치): 내 특징 × heads plain의 argmax와 저장된 q8v5 B0 OOF 로짓의 일치가 fold마다 ≥ 0.97. 못 넘으면 GATE_FAIL이고 판정하지 않습니다.
+  - **PASS**: 쌓기 Δ(후보 − 기준) ≥ max(2 SD, +0.003)이고 95 % 구간 아래 끝 > 0.
+  - **FAIL**: Δ ≤ 0. 그 사이면 묶음 후보이고 다시 돌리지 않습니다. gauss 단독 Δ는 참고로 적습니다.
+- **PASS 뒤(S1 결정)**: q14v5 OOF 특징은 Kaggle K1 꼴 커널(GPU 약 0.6h, H11 kernel_trpre 고침)로 셉니다. 그다음 prm 두 개 데이터셋 → Av734tp의 TRPRE만 바꾼 판 FAST_COMMIT → R67 LB 탐침 1회. 문턱은 H15 꼴(≥ 0.735 기준 교체)입니다.
+- 기대(추정): 조건부 LB +0.002(0 ~ +0.006), p 0.2 → **E × p ≈ +0.0004**. 자원: PC GPU 약 0.5h, 디스크 +1.1GB 잠깐, 상한 2h. 서버 CPU 0(작은 smoke만), 제출 0.
+- 외부 가중치: A가 이미 쓰는 `dhruvtibarewal/nlm-l24-adapters-v5`(MIT, sha `adapters_q8v5.sha256`) + Qwen3-8B-Base(Apache 2.0). 새것은 없습니다.
+- R73: grep `gauss` → hypotheses_v19 · v20 · v21, EXPERIMENTS에서 시간(H11 train 패스 미리 계산)과 칸 바꾸기(C″) 줄만 나옵니다. grep `in-sample|과적합 특징|OOF 특징` 0건(HEAD 867212e). **gauss fit 데이터를 바꾼 판은 없음.** H11은 같은 prm을 미리 센 것이고, 이 카드는 prm 자체를 바꿉니다. R65(새 데이터 warm-start)와도 다릅니다. 어댑터는 그대로 두고 머리 맞춤 데이터만 정직 OOF로 바꾸기 때문입니다.

@@ -1,0 +1,11 @@
+== H16 START 일 12월 13 02:01:19 KST 2026 pid 5119 git bea4767
+df 59%
+gpu used 132 MiB
+BUILD {"kept_tensor_bytes": 10506096640, "all_tensor_bytes": 16381470720, "kept_keys": 266, "all_keys": 399, "keep": 24}
+df after build 63% 일 12월 13 02:01:31 KST 2026
+orig 1 cuda 4.41 s 10.11 GiB ceeb541072fa 9afc6087337a
+trunc 1 cuda 3.82 s 9.79 GiB ceeb541072fa 9afc6087337a
+orig 2 cuda 3.8 s 9.83 GiB ceeb541072fa 9afc6087337a
+trunc 2 cuda 3.71 s 9.79 GiB ceeb541072fa 9afc6087337a
+== H16 P0 FAIL {"verdict": "FAIL", "valid_cold": true, "a_same_params": true, "a_same_feat": true, "b_read_ratio": 0.9814, "c_time_ratio": 0.9172, "read_bytes_orig_med": 10709553216.0, "read_bytes_trunc_med": 10509834304.0, "load_s_orig_med": 4.105, "load_s_trunc_med": 3.7649999999999997, "kept_tensor_bytes": 10506096640, "all_tensor_bytes": 16381470720, "unused_frac": 0.3587, "n_runs": {"orig": 2, "trunc": 2}, "device": "cuda"}
+== H16 DONE FAIL 일 12월 13 02:02:50 KST 2026 1 min, df 59% (사본 지움)
