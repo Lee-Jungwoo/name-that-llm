@@ -34,3 +34,9 @@ diff 결과(`logs/diff_pub.log`): areebbb 0.735 · 0.734, IceFire, sanpier v5, d
 ### K4 대리(mzishran V7 단어 꼴 GPT 동점 깨기) — `proxy_k4_shape.py` (05:3x, 결과 전)
 - A 근사 OOF argmax가 GPT 넷(gpt-5.5 · luna · sol · terra)인 행만. 머리 = mzishran `style_reader(True)`(word_shape char 3–5 TF-IDF 22k + LR C 3 balanced) 그대로, B0 fold 밖 공식 GPT 넷 train 행으로 맞춤. 규칙 `nominate_gpt_siblings`(A 넷 안 log p 1·2위 차 ≤ 0.20 ∧ 머리 argmax = 2위 ∧ 2위 확률 ≥ 0.55 → 2위) 그대로.
 - PASS = 공통 문턱(Δ ≥ 2√(f/2699) ∧ 아래 > 0 ∧ 고침 > 망침 × 1.3, 섞은 라벨 대조 Δ ≤ 0). H19(진행 중)와 같은 행을 건드리므로 PASS여도 H19 LB 뒤에만 다음 단계(R48).
+
+### K5 대리(GLM 우도 읽기 길이 160 → 256 · 384, 같은 토큰 예산) — `proxy_k5_cap.py` (05:3x, 결과 전)
+- kirilltym 표의 "160 캡 vs 512 캡" 중 INT4가 아닌 몫(H36과 다른 요소: 같은 IQ3 · 같은 구조, 캡만). A는 `--max-text-tokens 160`(V46 셀 · ll_model.json).
+- 특징: teddybrown414 `glm53-user-prefix-likelihood-ntl-train` v1 `features_{160,256,384}.csv`(IQ3, 48열 = flash · glm53 각 24) + spec diff 열. 머리 = kirilltym `predict_pb115`(LR + LGBM), 맞춤 = 읽기 같은 캡, B0 5 fold.
+- 갱신은 K1과 같음(α 0.55, ramp). 덮개: 160 팔 = GLM 질량 순 0.40. 256 · 384 팔 = 같은 순서로 (min(길이, 캡) + 30 prefix 토큰) 누적이 160 팔 예산에 닿을 때까지(같은 토큰 예산). 참고 팔: 384 덮개 0.40(예산 무시, 위 한계).
+- 주 비교: 예산 맞춘 384 − 160(그리고 256 − 160). PASS = 공통 문턱. 섞은 대조: 384 특징 행 섞음 → Δ(vs base) ≤ 0.
