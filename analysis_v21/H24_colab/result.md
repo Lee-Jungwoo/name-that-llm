@@ -59,3 +59,9 @@
 
 ## 삭제함 (덧붙임)
 - 없음(서버 산출 r203 임베딩 · r204 특징 < 20MB 남김; VM은 세션 종료로 지움).
+
+## 카드 H40bi — H40 R2B-05 BiScope 특징 T4판 (design b17d2a3)
+- 세션 `ntl-v21h24e` 06:52:56 ~ 07:11:43(18.8분). Qwen3-8B-Base NF4 fp16(bitsandbytes 0.51.0 설치), safetensors sha256 `9983f1b9…` · `9aa12339…` · `c7dd5a19…` · `ad8b7087…` · `fbf24915…`(`out/v21/H24/h40bi/run_h40bi.log`).
+- smoke 16행 유한 True(16 × 22). 본판 2,699행 **418 s**(최대 메모리 7.5 GiB 근처), `bi_qwen3_8b_train.npz` md5 `509d8a028747da5e15e69f5b2ed257a4`.
+- H40 `judge_bi.py`(06:51 판, 결과 전 문턱)를 읽기 전용으로(OUT만 `out/v21/H24/h40bi/judge`로 돌림) 돌린 판정 입력(`logs/judge_h40bi.log` 원문): `판정 입력: R2B-05 BiScope 기각 — B−ctrl Δ -0.0133 [-0.0248, -0.0019] 2SD 0.0127 고침 128 / 망침 164; B−F -0.0059; 섞음−F -0.0060; F(H10 재현) -0.0074; Bo -0.0067`
+- 판정은 H40 몫(특징 파일 경로를 S1 · H40에 알림). 참고 판정 = **기각**.
