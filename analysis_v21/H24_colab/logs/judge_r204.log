@@ -1,0 +1,90 @@
+{
+ "classes": [
+  "gemini-3.7-flash",
+  "gemini-3.8-flash"
+ ],
+ "W": 0.5,
+ "MAXCH": 0.4,
+ "ba_A": 0.6402,
+ "ba_A_fold0": 0.6426,
+ "ok_rows": 335,
+ "p0_fold0": {
+  "n": 540,
+  "ba_old": 0.6426,
+  "ba_new": 0.6463,
+  "delta": 0.0037,
+  "ci95": [
+   -0.0037,
+   0.0111
+  ],
+  "fix": 3,
+  "brk": 1,
+  "f": 0.0074,
+  "sd": 0.0037,
+  "two_sd": 0.0074,
+  "read": 58,
+  "changed": 4,
+  "share": 0.069,
+  "applied": true,
+  "C": 0.03,
+  "routed_not_ok": 0,
+  "pass": false,
+  "verdict": "\ubb36\uc74c"
+ },
+ "ref_5fold": {
+  "n": 2699,
+  "ba_old": 0.6402,
+  "ba_new": 0.6383,
+  "delta": -0.0019,
+  "ci95": [
+   -0.0048,
+   0.0011
+  ],
+  "fix": 5,
+  "brk": 10,
+  "f": 0.0056,
+  "sd": 0.0014,
+  "two_sd": 0.0029,
+  "per_fold": [
+   {
+    "read": 58,
+    "changed": 4,
+    "share": 0.069,
+    "applied": true,
+    "C": 0.03
+   },
+   {
+    "read": 66,
+    "changed": 5,
+    "share": 0.0758,
+    "applied": true,
+    "C": 0.1
+   },
+   {
+    "read": 56,
+    "changed": 3,
+    "share": 0.0536,
+    "applied": true,
+    "C": 0.03
+   },
+   {
+    "read": 54,
+    "changed": 3,
+    "share": 0.0556,
+    "applied": true,
+    "C": 0.03
+   },
+   {
+    "read": 58,
+    "changed": 3,
+    "share": 0.0517,
+    "applied": true,
+    "C": 0.03
+   }
+  ]
+ },
+ "head_alone_ba_k": 0.5933,
+ "A_within_ba_k": 0.6333
+}
+판정 입력: P0 묶음 — fold 0 Δ +0.0037 [-0.0037, +0.0111] (2 SD 0.0074, f 0.0074), 고침 3 / 망침 1 (× 1.5 조건 True), 읽은 행 58 바뀜 4 (6.9%, 적용 True), C 0.03; 참고 5 fold Δ -0.0019 [-0.0048, +0.0011] 고침 5 / 망침 10 (2 SD 0.0029); head 단독 2-way BA 0.5933 vs A 무리 안 0.6333
+판정 입력 R2-04: 묶음 — fold 0 Δ +0.0037 [-0.0037, +0.0111] (2 SD 0.0074), 고침 3 / 망침 1; head 단독 3.7↔3.8 BA 0.5933 (문턱 0.78) vs A 0.6333; 바뀜 6.9% 적용 True; 참고 5 fold Δ -0.0019 [-0.0048, +0.0011]

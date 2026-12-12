@@ -7741,3 +7741,4 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `b034257`(결과 전). 자세한 것: [result.md](analysis_v21/H39_rcd/result.md).
 - K1 꼴(W 0.25, rt + n-gram): K1_D2 vs K1_adisak **−0.0030 [−0.0081, +0.0019]**(18 / 26), m 3 −0.0037. C2(Claude D5) −0.0007.
 - 자기 대조 K1_adisak +0.0133(74 / 38) · m 3 +0.0115(66 / 35) = H17 · H19 값과 같음. D2 head는 혼자서만 나음 — rt head와 합치면 겹침(추정). Av734rcd 짓지 않음, Av734rcc 그대로.
+- (06:1x 덧붙임) R2-03 ModernBERT SupCon + train k-NN 묶음 Δ +0.0030(head 0.417) · R2-04 Qwen3-4B SPO 3.7↔3.8 묶음 fold 0 +0.0037 / 5 fold −0.0019(head 0.593 < A 0.633). Colab 합 1.5h.
