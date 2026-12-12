@@ -8,7 +8,7 @@ import argparse, hashlib, json, shutil, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SLUG, K1 = "blkbeansoymilk/ntl-v21-h11-trpre-ds", "blkbeansoymilk/ntl-v21-h11-trpre"
+SLUG, K1 = "blkbeansoymilk/ntl-v21-h11-trpre-ds", "blkbeansoymilk/ntl-v21-h11-trpre2"
 
 
 def sha(p):
