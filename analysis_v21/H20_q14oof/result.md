@@ -17,7 +17,7 @@
 1. S1이 Kaggle 칸에 `req/q14oof.json`을 push(expq, timeout 1.5h). 받기 약 1.3 GB → `out/v21/H20/kernel_out_q14oof/`.
 2. `proxy_h20.py out/v21/H20/kernel_out_q14oof/h20 out/v21/H20/proxy` → 관문 · 대리 판정.
 3. PASS면 `make_oof2.py` → 데이터셋 `ntl-v21-h20-oofprm2-ds` create → `req/av734oof2.json` FAST_COMMIT → 제출 요청서 `req/submit_av734oof2.json`(S1).
-- 특징 보관(S1 03:4x 요청, H23 plain 머리 OOF용): 판정 뒤에도 `out/v21/H20/kernel_out_q14oof/h20/`(Zown_q14v5 · Zown_q8v5 · 대리 fold 나머지 행 · heads)을 지우지 않습니다. full 어댑터는 anchor 배치(≤ 16행)만 셉니다(design 2장).
+- 특징 보관: S1 03:4x 요청(H23용 보관)은 03:54에 거둠(H23 FAIL). 판정 입력이 나오면 평소대로 `out/v21/H20/kernel_out_q14oof/h20/` 특징 npy를 지우고 prm · json · 로그만 남깁니다. full 어댑터는 anchor 배치(≤ 16행)만 셉니다(design 2장).
 
 ## 삭제함
 - scratchpad smoke 산출물(가짜 특징 · 가짜 /kaggle 트리 약 0.6 GB). CPU torch venv(1.4 GB)는 다음 smoke용으로 남김(scratchpad).
