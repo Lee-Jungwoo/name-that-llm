@@ -1,0 +1,29 @@
+--- Av734b: lightningv08/0-734-qwen3-8-27b-glm-gpt-style-pairs (38 cells) -> blkbeansoymilk/ntl-v20-h21-av734b (39 cells)
+PASS Av734b N1 셀 수 = 원본 + 1 38 -> 39
+PASS Av734b N2 새 셀 = assert 셀, 자리 규칙 'after input check'(4) 자리 4
+PASS Av734b N3 마크다운 셀 바뀜 0 []
+PASS Av734b N4 바뀐 코드 셀의 바뀐 줄 = 슬러그 이름 한 단어뿐 어긋남 []
+PASS Av734b N5 바뀐 셀 = make_record 목록(장착 점검) 셀 [], 줄 0
+PASS Av734b N6 옛 슬러그가 코드 셀에 남지 않음 
+PASS Av734b N7 노트북 metadata·nbformat 같음 
+PASS Av734b N8 class LM 셀 그대로(CLM_W 0.50 · STYLE_SCALE 0.50 · correct_crowding) · GLM mirror2 이름 그대로 CLM 셀 1개, correct_crowding 1, mirror2 이름 3개
+PASS Av734b M1 메타 차이 ⊆ id·title·code_file·dataset_sources·is_private·docker_image·id_no ['code_file', 'dataset_sources', 'docker_image', 'id', 'id_no', 'is_private', 'title']
+PASS Av734b M2 dataset_sources 한 칸만: crtproduction/name-that-llm-open-pool -> blkbeansoymilk/ntl-open-pool-v20 칸 [5], 28개
+PASS Av734b M3 id 우리 계정·새 슬러그 blkbeansoymilk/ntl-v20-h21-av734b
+PASS Av734b M4 비공개·인터넷 끔·GPU·T4·docker_image·id_no 없음 
+PASS Av734b M5 code_file = 폴더의 노트북 하나 
+PASS Av734b M6 sanpier/ntl-classlm-gpt4 · tbn12321 mirror2 3개 붙음, 원본과 같은 kernel·model 입력 
+PASS Av734b R1 요청자 = T1 v20-H21 ctx_33cde716b42e, kaggle_kernel, kernel_dir, timeout 1.0 
+PASS Av734b R2 download_dir 비었거나 없음 out/v20/H21/kernel_out_Av734b
+PASS Av734b R3 expq.validate 오류 0 []
+--- assert cell selftest
+PASS S0 v20 파일 sha256 = 우리 사본(135ab360…) data/open-pool-v13/ntl_open_pool.parquet 135ab360b3791ac776d051f2705d516d77bf98c6ebe792041ca601a4a76780ec
+H3 Open Pool files: ['/tmp/tmp362acoaz/datasets/blkbeansoymilk/ntl-open-pool-v20/ntl_open_pool.parquet'] rows: [245586] (v20 = 245,586)
+PASS S1 v20 파일 하나 → 통과 
+H3 Open Pool files: ['/tmp/tmpn8y81q_o/datasets/blkbeansoymilk/ntl-open-pool-v20/ntl_open_pool.parquet', '/tmp/tmpn8y81q_o/datasets/crtproduction/name-that-llm-open-pool/ntl_open_pool.parquet'] rows: [245586, 245586] (v20 = 245,586)
+   (기대한 실패) ('H3 FAIL: Open Pool is not exactly one v20 file', ['/tmp/tmpn8y81q_o/datasets/blkbeansoymilk/ntl-open-pool-v20/ntl_open_pool.parquet', '/tmp/tmpn8y81q_o/datase
+PASS S2 v20 + 다른 pool 파일 하나 더 → 실패 
+H3 Open Pool files: ['/tmp/tmpw6sr6ngz/datasets/x/y/ntl_open_pool.parquet'] rows: [1000] (v20 = 245,586)
+   (기대한 실패) ('H3 FAIL: Open Pool is not exactly one v20 file', ['/tmp/tmpw6sr6ngz/datasets/x/y/ntl_open_pool.parquet'], [1000])
+PASS S3 행 수 다른 파일 하나 → 실패 
+== CHECK AV734B PASS ==
