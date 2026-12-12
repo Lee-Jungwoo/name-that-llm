@@ -7598,3 +7598,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 고친 infer.py(`--gauss_pre/dump/check`, 키가 다르면 live 길) · K1 `ntl-v21-h11-trpre` · K2 `ntl-v21-h11-trchk` · Av734tp / Av734pftp 빌드. test 21/21, make 21/21 PASS. K2 문턱: max|ΔZtr| ≤ 1e-3, gauss argmax ≥ 0.999.
 - 장부: W20 여유 0.275h(S10의 4.1 %). 카드 3 ΔBA 대리 nominal +0.0013 ~ +0.0023, s 1.04 ~ 1.10에서 +0.003 ~ +0.011. 카드 2는 단독 여유 0.17 ~ 0.22h < 0.25h → 내지 않음. 카드 3과 함께면 OK지만, X 4.13 ~ 5.59h를 정하려면 단계 시간 실측이 필요.
 - 삭제함: 없음.
+
+## 실험 21-H6. 아이디어 T1(R72) — 우리 판독기 · class LM 넓히기: 카드 4장, 첫 카드 = GPT class LM에 adisak 완전 패널 이어 학습 (CPU 약 24분, GPU 0, 제출 0)
+- design `a2e5b29`(결과 전), 결과 `56edc4e`. 자세한 것: [result.md](analysis_v21/H6_clmdata/result.md).
+- sanpier GPT class LM이 학습한 39개 데이터셋(queue-ramp 셀 73 목록)에 adisak이 없습니다. adisak GPT 넷 완전 패널은 7,831개로, sanpier 8,690개를 약 1.9배로 늘립니다. 이 LM은 공식 글을 안 보므로 판독기 warm-start FAIL의 구조(추가 행 단계가 공식 단계를 덮어씀, −0.059 / −0.080)가 없습니다.
+- CPU 대리(외부 글만 TF-IDF + LinearSVC → 공식 무리 행 무리 안 BA)에서 + adisak Δ는 GPT **+0.0467** [+0.0167, +0.0783], Gemini +0.0333, Claude +0.0068(약함), gpt-5.5↔kimi +0.0500입니다. 교정 관문은 FAIL(대리 GPT 0.542 < Gemini 0.577, 알려진 순서와 반대)이라 확률은 고치지 않았습니다.
+- 카드(E × p): ① GPT LM adisak 이어 학습 +0.0005(P0 Kaggle 3.6h) ② gpt-5.5↔kimi 짝 LM +0.0002(1.9h, PC 가능) ③ q8v5 replay 섞기 +0.0001(12-14 22:20 뒤 대기) ④ Claude +0.0001(내지 않음). 삭제함: 없음.
