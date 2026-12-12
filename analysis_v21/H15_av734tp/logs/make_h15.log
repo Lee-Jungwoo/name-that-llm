@@ -1,0 +1,13 @@
+PASS H11 Av734tp sha  [ef0ac41143bb]
+PASS Av734p20 sha
+PASS cell 3 = FAST_COMMIT input check ending in the assert
+PASS vs H11 build: only cell 3  [[3]]
+PASS vs Av734p20: only cells 3 · 24 · 27  [[3, 24, 27]]
+PASS cell 3 new text = old + env block only
+PASS cell 27 scoring path unchanged + --gauss_pre
+PASS cell 3 compiles
+PASS env block runs, prints one line with q14v5 · q8v5 match keys, no raise  [TRPRE env check: {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'gpu': 'none'} | match: {'q14v5': False, 'q8v5': False} | manifest: /tmp/tmp19lozykj/in/x/trpre_manifest.json]
+PASS metadata = H11 build (slug ntl-v21-h11-av734tp, private, T4, no docker pin, trpre-ds)
+PASS expq.validate 0 errors (both)
+ipynb sha 1a7a4139b77e1410403968881096fcc057431ac95196bfa086b3c2f514a4a9c3
+== MAKE H15 PASS ==
