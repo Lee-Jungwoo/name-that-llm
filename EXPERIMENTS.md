@@ -7760,3 +7760,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - (i) infer.py `blend` 전역 active 16: 단독 행은 묶음 행보다 무게 합 비 0.8365배(16 %, agy의 30 %는 svc4 12 빠뜨림)로 평탄. 행별 무게 고침 F1은 Sinkhorn 길 대리(H25 표본 9,000행, 단독 몫 0.4) **Δ +0.0000 [−0.0004, +0.0003]**(1 / 1, 바뀐 결정 4) → 형식상 고침 카드, agy 강한 기준 FAIL. NLL 최적 상대 배율 1.107(F1은 1.195). native 길은 대리 없음. test 영향 약 2 ~ 4행(추정).
 - (ii) pngy `""` 열 = (len + 1) / n, chars / n과 상관 0.99995(복제 열, 상수 잡음 아님). 백틱 고침이 다른 결정 0 / 2,699 → 효과 없음(위생 고침).
 - R1B-03: GSQ는 train 전부로 학습, train 쪽 centered · features 없음 → 대리 없음. 오염: A · H17 · H19 · H26 자료 모두 olegzholobov short 보기와 키 겹침 0, 코드에서 판에 들어간 곳 없음.
+
+## 실험 21-H31. 꺼진 ATLAS 단계 켜기 — 8B 켜기 FAIL(시간 · 공개 계보, 실행 중 0행), 4B 쌍 결투 B + q38r4 위 묶음 +0.0011 (서버 CPU 약 10분, GPU 0, 제출 0)
+- design `e2d8d9d`(결과 전) + 덧붙임 B `3996496` · B2 `10c69d5`. 자세한 것: [result.md](analysis_v21/H31_atlas/result.md).
+- R75: A에 붙은 `josephadamski91/ntl-atlas-qwen3-8b-v1`은 무게 0 · 0행입니다. 스위치만 켜도 묶음에 `config` 열쇠가 없어(`training_config`뿐) KeyError → ATLAS SKIPPED입니다. R76: 텐서는 맞지만 lite · head 보정 파일이 없습니다. 어댑터가 공식 train 전부로 학습돼 train 대리는 in-sample입니다.
+- 공개 계보: 10 ~ 20 % 섞기 LB +0.002 ~ +0.007(바탕 0.55 ~ 0.60) → 0.651 위 +0.001. 몇 시간이 드는 시간 문제로 꺼진 것으로 보입니다(추정). 8B Kaggle P0는 QUEUED만 1.6h 있다가 S1이 지웠습니다(GPU 0h).
+- 4B 결투(kirilltym 규칙 + harshitakumari256 OOF): 재현 PASS(471쌍 +0.0056). A_w 위 +0.0041 [−0.0011, +0.0089] 묶음, H34 B 위 0.0000 FAIL, **B + q38r4 위 +0.0011 [−0.0011, +0.0037](7 / 4) 묶음**. 바탕이 셀수록 이득이 0으로 줄어듭니다. R74 합친 판 재료로 둡니다.
