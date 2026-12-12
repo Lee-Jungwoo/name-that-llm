@@ -40,11 +40,21 @@ fp32 · dropout 0(LoRA · 머리), 같은 seed · 같은 micro 순서. `ntl_ws.p
 | SPMD 꼴(q14v5) | 6 micro = 18행 + 덧댐 2 = 20행 × 1 | 5.2e-07 | 1.8e-07 | 1.4e-03 | PASS |
 손실도 세 업데이트 모두 1e-5 안에서 같습니다(예: 12.408991 vs 12.408989). micro 크기에 1행 · 2행 micro가 섞여 덧댐 칸(가중 0) · centered 끔(keep 0) 길도 지났습니다.
 
-### 2.3 (x) XLA 길 · (r) 실가중치 적재 — Kaggle CPU 커널 `ntl-v20-h16-chk`(expq, 쿼터 0)
-**대기(이 T1 시간 안에 안 끝남, design 5장 마지막 줄)**. 1회차 `v20_h16_chk`(v1)는 내 빌드 버그(A 대역 셀에 JSON `null`)로 5분 만에 실패 → 고친 `v20_h16_chk2`(v2)가 12-12 03:5x부터 RUNNING(05:1x 현재 약 1.3h; 실가중치 (r)는 8B fp32 · bf16 · 14B bf16 forward를 Kaggle CPU 4코어에서 돌려 몇 시간 걸릴 수 있음, 셀당 55분 상한).
-- 끝나면 expq가 `out/v20/H16/chk_out2/`에 받습니다. 읽는 법: `xla_cpu_test_result.json`(= (x): 노트북 셀 전부를 torch_xla 2.8.0 PJRT CPU 가상 장치 8에서 xla1(q8v5) + SPMD 4 × 2(q14v5), fp32, 위 (c)와 같은 검사 a · k · e · b · c · g, 마지막 줄 `CPU TEST PASS/FAIL`), `realchk/realchk.json`(= (r): 칸 · 경로마다 `cos_min` · `cos_median` · `argmax_agree`; `cell_ok` = q8v5 · ll8v5 fp32 cos 최소 ≥ 0.999, q14v5 bf16 cos 중앙값 ≥ 0.999).
-- 그사이 같은 일은 TPU 커널 안 K0 문이 합니다(칸마다 업데이트 전 fold k 540행 전부 vs 공개 OOF, 못 넘으면 그 일만 멈춤) → (r)가 늦어도 잘못된 적재로 학습된 어댑터가 나오지는 않습니다.
-- (r)에서 fp32는 맞는데 bf16만 문턱 아래인 칸이 있으면 4.1의 K0류 여유를 씁니다. (x)가 FAIL이면 XLA 길 버그 → 고친 뒤 재push 필요(TPU v1 결과가 그 길로 실패했는지 로그로 확인).
+### 2.3 (x) XLA 길 · (r) 실가중치 적재 — Kaggle CPU 커널 `ntl-v20-h16-chk` v2 (S1 12-12 09:0x 읽음, `out/v20/H16/chk_out2/`)
+- 커널은 `== H16CHK DONE`까지 돌았습니다(5.8h). expq는 `xla_cpu_test_result.json`이 없어 failed로 적었습니다.
+- **(r) 실가중치 적재: 세 칸 모두 cell_ok**(`== REALCHK {"q8v5": true, "ll8v5": true, "q14v5": true}`, 32행씩).
+
+| 칸 · 꼴 | cos 최소 | cos 중앙값 | argmax 일치 | 최대 \|Δlog p\| | K0 기본(0.999 / 0.98) |
+|---|---|---|---|---|---|
+| q8v5 fp32 | 0.999999 | 1.000000 | 1.000 | 0.021 | — |
+| q8v5 bf16 | 0.99970 | 0.99999 | 1.000 | 0.135 | 넘음 |
+| ll8v5 fp32 | 0.999996 | 1.000000 | 1.000 | 0.040 | — |
+| ll8v5 bf16 | 0.99992 | 0.99999 | 1.000 | 0.253 | 넘음 |
+| q14v5 bf16 | 0.99994 | 0.99999 | **0.969(31 / 32)** | 0.178 | **argmax 못 넘음** |
+
+- q14v5는 cos는 넉넉하고 argmax만 32행 중 1행 다릅니다. 540행에서 0.98(10행 이하 다름)을 넘을지는 이 표본으로 가릴 수 없습니다(추정).
+- **(x) XLA 길: 부분 PASS.** xla1(q8v5) 6일 중 f2 · f3 · f4 · full은 PJRT CPU에서 끝까지 돌았고, K0는 6일 모두 PASS(cos 1.000000, argmax 1.000)였습니다. f0 · f1은 두 번씩 학습 중간에 로그가 끊겼습니다. 그때 SUMMARY의 RAM free가 1 ~ 3 GB였으므로, CPU 커널(30 GB)에서 XLA CPU 프로세스 3개가 함께 돈 메모리 부족으로 봅니다(Traceback 없음, 추정). SPMD(q14v5)는 남은 시간 2.05h < 예상 1.9h로 큐가 건너뛰어 이번에 안 돌았습니다. 그 뒤 `cpu_test.py`가 `job_f0.json` 없음으로 멈춰 결과 json이 없습니다.
+- **S1 판단: v1(04:22 push, QUEUED)을 그대로 둡니다.** 다시 내면 대기열을 처음부터 다시 섭니다. q8v5 · ll8v5는 bf16에서도 K0 기본을 넘었고, XLA 길 코드 버그 흔적은 없습니다. q14v5는 4.1 길을 따릅니다. TPU에서 q14v5 fold 일이 **모두 k0_fail**이고 cos 중앙값이 바닥(0.995) 위이면, `--runs q14v5 --k0 q14v5=0.997,0.94`(bf16 측정 − 0.002 / − 0.03)로 그 칸만 다시 냅니다(K0류).
 
 ### 2.4 A 꼴 확인 커널 · 판정 스크립트 점검 (로컬)
 - `astyle_h16.py`를 로컬 CPU에서 작은 q8v5 run 출력(CPU 시험 1회차 A 꼴 폴더)에 돌림(이 서버엔 `accelerate`가 없어 시험 사본에서만 `device_map='auto'`를 뺌; Kaggle 이미지엔 있음) → `logs/astyle_local_cpu.log`. fold 0 · 1(각 540행) 끝난 뒤 학습 코드 끝 예측(fp32)과 같은 행 비교: **최대 |Δlog p| 0.018 / 0.035(< 0.05 = (c) fp16 문턱), argmax 일치 1.000** → `<칸>_fk` ↔ fold k 행 짝과 ids 순서가 맞음. astyle의 B0 규칙(`sorted prompt_id` → `RandomState(0).shuffle` → `i % 5`)은 `fold_B0.csv`와 2,699 / 2,699행 같음.
