@@ -9,7 +9,7 @@
 
 | 줄 | 진행 | 대기 |
 |---|---|---|
-| Kaggle T4×2 (주 30h 토 09:00 갱신, 남은 약 11h 추정) | 칸1 = **빔(05:11~)**: H12 gptp0e 끝(묶음). 칸2 = probe6 QUEUED(04:55~, Kaggle 쪽 대기) → 돌면 H20 q14oofc 자동. 다음: H25 Av734all 커밋(PASS면) · H20 | H19 09:02 자동 제출 |
+| Kaggle T4×2 (주 30h 토 09:00 갱신) | 칸1 = v21-H30 `ntl-v21-h30-p0` QUEUED(05:28~), 칸2 = v21-H31 `ntl-v21-h31-atlasp0` QUEUED(05:30~) — 우리 RUNNING 0, 메타 trimmed; probe6도 04:55 ~ 05:30 QUEUED → Kaggle 쪽 대기(추정 아님: probe 근거). 06:10 다시 봄. 대기: H35 Kimi P0 · H37 q38r P0 | H19 09:02 자동 제출 |
 | Kaggle TPU v5e-8 (20h/주) | **이번 주 빔(Kaggle 쪽)**: 22:53 H16 지움(QUEUED 18.5h) → TPU probe tprobe1도 30분 QUEUED → 23:25 지움. 새 TPU 카드 안 지음(S8 28회 3.3). 다음 주(12-19 09:00 갱신)에 probe 먼저 | 없음 |
 | WSL 3060 (PC) | H22 03:55 ~ 04:45(묶음 → 닫음) → v21-H25 gauss 몫 PC 04:53 ~ 05:11 끝( 디스크 70 % 문턱 때문에 쓰지 않는 Qwen3-4B-Base 7.6GB 지움 → 69 %). PC에 남은 베이스: Qwen3-8B(H25) · Qwen3-14B(H21 B안) · deberta-v3-large → 빔 05:11 ~ 05:15 → **v21-H21 q14v5 OOF 특징 PC 05:15 시작**(상한 2.5h) | 다음 PC 카드: H26 ~ H29 · 웹 조사 카드 |
 | Colab 무료 T4 (사용자 12-13 04:0x 다시: 1h 단위, 무료만, ntl- 세션만) | **v21-H24 Colab 줄 T1 ctx_c5e13e0d45ac 04:1x**: 첫 세션 05:00 전(H22 짝 판 또는 H17 GPU 판), 끝나면 바로 다음 1h 카드 | — |
@@ -59,7 +59,7 @@
 | v21-H29 | 아이디어: 공개 최신판(12-12 ~ 13, ≥ 0.733) 부품 중 Av734p20에 없는 것 | — | T1 ctx_da48c1c80f1f 05:1x |
 | v21-H30 | **V1 GLM 우도를 되찾은 prompt로 조건화**(R2 K2, arXiv 2403.20127): Kaggle T4 1h Flash 300행 세 팔 P0 | +0.005 × 0.18 | T1 ctx_d55beb514819 05:2x |
 | v21-H31 | **꺼진 ATLAS 단계 켜기**(R2 K3, `ntl-atlas-qwen3-8b-v1` 붙어 있으나 off): R75 · R76 먼저, Kaggle ≤ 1h 대리 P0 | +0.004 × 0.20 | T1 ctx_903c597092bc 05:2x |
-| v21-H32 | **Gemini SynthID 흔적 CPU 검사**(R2 K5, 복권) + **조건부 우도 ICL P0 설계**(R2 K4, PC · Colab) | +0.020 × 0.03 · +0.006 × 0.12 | T1 ctx_c660a3a0f9c6 05:2x |
+| v21-H32 | **Gemini SynthID 흔적 CPU 검사**(R2 K5, 복권) + **조건부 우도 ICL P0 설계**(R2 K4, PC · Colab) | +0.020 × 0.03 · +0.006 × 0.12 | K4 ICL 조건부 우도 PC run 05:39 띄움(H21 뒤 자동 시작, Qwen3-8B NF4, 저마진 69행 → 364행, 상한 60분, design 56e3faa · bd526b2 · db89393). K5 SynthID는 result에 |
 | v21-H33 | **R2 agy CPU 둘**: R2-01 gauss v2(다중 백본 · heavy-tailed, 두 틀 모두 2SD) · R2-02 전 무리 탈어휘 문체 LM(KN/PPMd, H19 셀과 합친 대리 R74). R2-03 · R2-04 → Colab(H24), R2-05 → H31 | +0.0025 · +0.0022 | **R2-02 묶음 · R2-01 미결(05:3x)**: 문체 LM 단독 +0.0063 [+0.0004, +0.0122], H19와 합친 +0.0159 < T 0.0194(H19 위 몫 +0.0044, 구간 0 위) → 다음 R74 합친 판 재료. R2-01 gauss v2는 q8v5 · q14v5 특징이 없어 미결(PC 약 21분 필요 — H21 뒤, gauss 몫 자체가 H18 LB 판단 대기). result afc3a1d |
 | v21-H34 | **R3 · R1 공개 판독기 · 파이프라인 직교성**: siddhantrajhans 0.727 Apache-2.0 판(R3-01 · R1-01), ministral3-8b(R3-04), 양방향 그룹 문맥 판독기 정직 OOF(R1-04) — CPU 대리 먼저 | +0.0035 · +0.0027 · +0.0018 | **R3-01 강한 PASS(05:3x)**: q38r4(siddhantrajhans 27B, Apache-2.0) 정직 OOF가 기준 B 위 Δ +0.0200 [+0.0093, +0.0308](고침 137 / 망침 83, 2SD 0.0110), 다른 27B 대역 뒤에도 +0.0096 ~ +0.0111, 낮은 확신 25 % 행만 +0.0170. R1-04 q14_seth +0.0167이나 Gemini 조건 FAIL, R3-04 Ministral FAIL, R1-01 ATLAS 설계만. design 5f208c0 · result b15b84f → v21-H37 |
 | v21-H35 | **Kimi-K3 INT3 층 스트리밍 우도 단계**(R1 ① · R1-02 · R3-02, 공개 12-12, 저자 LB 2위): R76 · R43 먼저, Kaggle 45분 P0(kimi AUC ≥ 0.90 ∧ nested Δ ≥ +0.005) | +0.0024 ~ +0.0032 | T1 ctx_9404120280c9 05:2x |
