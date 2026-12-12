@@ -1,0 +1,100 @@
+
+######## alexchilton_name-that-llm-0-734-what-moved-the-board  (cells 47, writefile 19, other code 20)
+  md head: # Name That LLM 0.734 | What Moved the Board |  | This notebook runs **lightningv08's** *GPT author styles and same-prompt evidence* pipeline (2026-12-11 15:31 UTC version), every cell of it unchanged from our private copy that scored **0.734** from our account (59720973, 2026-12-11). | Version 15 ran **s
+  same modules: 19
+  [other code] 26 changed lines (pub 1070 / V46 1044)
+
+######## areebbb_0-734-every-model-leaves-a-fingerprint  (cells 68, writefile 18, other code 19)
+  md head: # Who Wrote It? |  | **Task:** name which of 18 frontier models wrote a 40–250 word passage. **Metric:** balanced accuracy, the mean recall over the 18 models. Higher is better. |  | ## Update: how this version reached 0.729 |  | > **What this version is running.** The 0.729 configuration described below with t
+  clm_member.py: 11 lines changed
+  gpt_writing_style.py: only V46
+  same modules: 17
+  [other code] 343 changed lines (pub 1043 / V46 1044)
+
+######## areebbb_0-735-the-model-lineup  (cells 56, writefile 18, other code 16)
+  md head: # The Model Lineup | GLM Queue Ramp + Exact Group Joint + Class-Tagged GPT Sibling LM |  | **Task:** name which of 18 frontier models wrote a 40–250 word passage. **Metric:** balanced accuracy, the mean recall over the 18 models. Higher is better. |  | **This version's code** is the public 0.730 GLM Queue R
+  /kaggle/working/prefix_variant_stage.py: 3 lines changed
+  clm_member.py: 11 lines changed
+  comp_stack.py: 4 lines changed
+  gpt_writing_style.py: only V46
+  same modules: 15
+  [other code] 413 changed lines (pub 878 / V46 1044)
+  dataset_sources: +['jinghengwu/ntl-flash-iq3xxs-segs', 'jinghengwu/ntl-glm53-iq3xxs-segs-a', 'jinghengwu/ntl-glm53-iq3xxs-segs-b'] -['tbn12321/glm53-flash-iq3xxs-segs-mirror2', 'tbn12321/glm53-iq3xxs-segs-a-mirror2', 'tbn12321/glm53-iq3xxs-segs-b-mirror2']
+
+######## dennis6886_name-that-llm-glm-review-and-sibling-odds  (cells 43, writefile 18, other code 16)
+  md head: # [Mod-1212-2] IceFire v4 | GLM 0.525 to 0.625 |  | Interpolate between the two leading GLM settings with the GPT reader fixed at 0.60. |  | | Setting | [Roman Rozen's IceFire v4 Ember](https://www.kaggle.com/code/romanrozen/icefire-v4-ember-glm-0-55-class-lm-0-6?scriptVersionId=381471032) | This run | | | --
+  /kaggle/working/prefix_variant_stage.py: 3 lines changed
+  clm_member.py: 11 lines changed
+  comp_stack.py: 4 lines changed
+  gpt_writing_style.py: only V46
+  same modules: 15
+  [other code] 397 changed lines (pub 860 / V46 1044)
+  dataset_sources: +['jinghengwu/ntl-flash-iq3xxs-segs', 'jinghengwu/ntl-glm53-iq3xxs-segs-a', 'jinghengwu/ntl-glm53-iq3xxs-segs-b'] -['tbn12321/glm53-flash-iq3xxs-segs-mirror2', 'tbn12321/glm53-iq3xxs-segs-a-mirror2', 'tbn12321/glm53-iq3xxs-segs-b-mirror2']
+
+######## kirilltym_lora-glm-exact-prompt-matching-in-2-18-sets  (cells 66, writefile 28, other code 12)
+  md head: <div style="background:#10283d;color:#f0f7fa;padding:22px 26px;border-radius:12px;border-left:6px solid #41d7b8"> | <div style="font-size:12px;letter-spacing:2px;color:#8ce6d5;font-weight:bold">NAME THAT LLM &nbsp; / &nbsp; 18 AUTHORS</div> | <div style="font-size:28px;line-height:1.23;font-weight:700;m
+  /kaggle/working/prefix_variant_stage.py: only V46
+  adapter.py: 12 lines changed
+  atlas_infer.py: only V46
+  check_glm.py: NEW (153 lines)
+  check_prompt_dp.py: NEW (51 lines)
+  clm_member.py: 229 lines changed
+  comp_stack.py: only V46
+  delta_turing.py: 17 lines changed
+  features.py: NEW (52 lines)
+  gauss.py: 168 lines changed
+  glm_reader.py: NEW (669 lines)
+  gpt_writing_style.py: only V46
+  gsq_infer.py: 68 lines changed
+  gsq_infer_layers.py: 71 lines changed
+  gsq_infer_model.py: 220 lines changed
+  gsq_stage.py: 86 lines changed
+  infer.py: 660 lines changed
+  ll_model.json: NEW (420 lines)
+  native_q8.py: 126 lines changed
+  ntl660_readout.py: 86 lines changed
+  paired_reader.py: NEW (286 lines)
+  pipe.py: 13 lines changed
+  pngy_residual.py: 73 lines changed
+  prefix_decisions.py: 14 lines changed
+  prompt_dp.py: NEW (90 lines)
+  prompt_groups.py: NEW (47 lines)
+  qwen_groups.py: 51 lines changed
+  run_pipeline.py: NEW (650 lines)
+  segio.py: NEW (65 lines)
+  stream_author.py: NEW (104 lines)
+  v1_stage.py: NEW (543 lines)
+  v1_token_features.py: NEW (204 lines)
+  same modules: 0
+  [other code] 1581 changed lines (pub 1086 / V46 1044)
+  dataset_sources: +['jinghengwu/ntl-flash-iq3xxs-segs', 'jinghengwu/ntl-glm53-iq3xxs-segs-a', 'jinghengwu/ntl-glm53-iq3xxs-segs-b', 'siddhantrajhans/name-that-llm-pipeline-code', 'teddybrown414/glm53-user-prefix-likelihood-ntl-train'] -['abdullah1afify/ntl-generations', 'bbucxi/qwen35-9b-safetensors', 'crtproduction/name-that-llm-open-pool', 'dhruvtibarewal/nlm-enc-v5', 'dhruvtibarewal/nlm-l24-adapters', 'dhruvtibarewal/nlm-matched-clean', 'dhruvtibarewal/nlm-offline-wheels', 'dophuchung/ntl-proxy-generations', 'josephadamski91/ntl-atlas-qwen3-8b-v1', 'kirilltym/ntl-spectral-style-heads-paired-4404', 'lucasboesen/ntl-free-proxy-generations', 'nishantdahal/ntl-two-stage-lora', 'nuridudak/ntl-q14-lora', 'nuridudak/ntl-svc-prefit-pool-v4n', 'nuridudak/ntl-two-stage-encoders', 'pjmathematician/ultrabert-380m-ntl', 'prvsiyan/prvsiyans-extended-name-that-llm-dataset', 'seyitkaangunes/ntl-extra-api-passages', 'tbn12321/glm53-flash-iq3xxs-segs-mirror2', 'tbn12321/glm53-iq3xxs-segs-a-mirror2', 'tbn12321/glm53-iq3xxs-segs-b-mirror2', 'zbigniewkirchner/ntl-qwen3-8b-lora-claude-head']
+  kernel_sources: +[] -['estopadilla/ntl-glm-likelihood-train', 'lucasboesen/name-that-llm-desklib-weights', 'lucasboesen/name-that-llm-electra-large-weights', 'lucasboesen/name-that-llm-extract-encoders2', 'lucasboesen/name-that-llm-glm4-9b-trunc25', 'lucasboesen/name-that-llm-train-lora24-s7', 'lucasboesen/name-that-llm-train-tokattn', 'lucasboesen/name-that-llm-train-tokattn2', 'vnton37nguyn/ntl-train-lora-qwen25-instyle']
+  model_sources: +['rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p1/1', 'rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p2/1', 'rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p3/1', 'rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p4/1', 'rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p5/1', 'rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p6/1'] -['qwen-lm/qwen-3/Transformers/14b/1', 'qwen-lm/qwen-3/Transformers/8b/1', 'qwen-lm/qwen2.5/Transformers/7b/1']
+
+######## mzishran_name-that-llm-style-evidence-for-gpt-siblings  (cells 60, writefile 18, other code 17)
+  md head: # Name That LLM | Style Evidence for GPT Siblings |  | | Reference | Public balanced accuracy | | |---|---:| | | Earlier best reported in this workspace | 0.730 | | | Icefire v4 Ember attachment | Unverified | | | Icefire's cited parent | 0.734, reported in the attachment | | | Public rank 1 / rank 10 · 6 Dec 202
+  /kaggle/working/prefix_variant_stage.py: 3 lines changed
+  clm_member.py: 11 lines changed
+  comp_stack.py: 4 lines changed
+  gpt_writing_style.py: only V46
+  same modules: 15
+  [other code] 445 changed lines (pub 993 / V46 1044)
+  dataset_sources: +['jinghengwu/ntl-flash-iq3xxs-segs', 'jinghengwu/ntl-glm53-iq3xxs-segs-a', 'jinghengwu/ntl-glm53-iq3xxs-segs-b'] -['tbn12321/glm53-flash-iq3xxs-segs-mirror2', 'tbn12321/glm53-iq3xxs-segs-a-mirror2', 'tbn12321/glm53-iq3xxs-segs-b-mirror2']
+
+######## potterhan_ntl-0733-model-lineup  (cells 56, writefile 18, other code 16)
+  md head: # The Model Lineup | GLM Queue Ramp + Exact Group Joint + Class-Tagged GPT Sibling LM |  | **Task:** name which of 18 frontier models wrote a 40–250 word passage. **Metric:** balanced accuracy, the mean recall over the 18 models. Higher is better. |  | **This version's code** is the public 0.730 GLM Queue R
+  /kaggle/working/prefix_variant_stage.py: 3 lines changed
+  clm_member.py: 11 lines changed
+  comp_stack.py: 4 lines changed
+  gpt_writing_style.py: only V46
+  same modules: 15
+  [other code] 417 changed lines (pub 882 / V46 1044)
+  dataset_sources: +['jinghengwu/ntl-flash-iq3xxs-segs', 'jinghengwu/ntl-glm53-iq3xxs-segs-a', 'jinghengwu/ntl-glm53-iq3xxs-segs-b'] -['tbn12321/glm53-flash-iq3xxs-segs-mirror2', 'tbn12321/glm53-iq3xxs-segs-a-mirror2', 'tbn12321/glm53-iq3xxs-segs-b-mirror2']
+
+######## sanpier_0-734-glm-ramp-class-tagged-gpt-sibling-lm  (cells 39, writefile 18, other code 18)
+  md head: # 🔥 GLM Likelihood Ramp + a Class-Tagged LM for the GPT Siblings · IceFire Ember settings 🧬 |  | This is the GLM queue-ramp stack of mathleteutd / dennis6886 / lightningv08 / lumibee / estopadilla | (and everyone credited at the end), with **two additions of ours**: an exact group rule, and a new **class-
+  clm_member.py: 11 lines changed
+  gpt_writing_style.py: only V46
+  same modules: 17
+  [other code] 227 changed lines (pub 926 / V46 1044)
+== DIFF PUB DONE ==

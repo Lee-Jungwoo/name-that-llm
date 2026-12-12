@@ -21,3 +21,12 @@
 
 ## 자원
 - 서버 CPU ≤ 1.5h(`nice -n 10`, 2코어 이하), GPU 0, 제출 0, 받기 ≤ 2GB(df 84 % 확인).
+
+## 덧붙임 1 (05:2x, 대리 결과 전): 카드별 CPU P0
+diff 결과(`logs/diff_pub.log`): areebbb 0.735 · 0.734, IceFire, sanpier v5, dennis6886, potterhan 0733, mzishran, alexchilton은 모두 V46 모듈과 같고 손잡이(GLM 몫 0.55 · CLM_W 0.6)만 다르거나 GPT 문체 모듈을 뺀 판이다 → R69로 카드 없음. 새 부품은 kirilltym `lora-glm-exact-prompt-matching-in-2-18-sets`(GLM-5.3 INT4 층 흘려 읽기 + Flash 같은 토큰 파일 · 512 캡, 2^18 집합 정확 DP, MIX_FROM 10)와 그 출처 siddhantrajhans `name-that-llm-pipeline-code` v1(Kimi-K3 INT3 우도 + 층 69 탐침), mzishran 단어 꼴 GPT 문체 동점 깨기.
+
+### K1 대리(GLM INT4 판독기 교체) — `proxy_k1_int4.py`
+- 같은 B0 5 fold로 PB-115 머리(kirilltym `predict_pb115` 그대로: LR C 0.025 55 % + LGBM 셋 45 %)를 두 특징으로 맞춤: (a) IQ3 = lumibee 115열(맞춤) + teddybrown 160 토큰 흔적(읽기, A의 test 읽기 흉내), (b) INT4 = siddhantrajhans `pb_train_int4_d9.parquet`(맞춤 = 읽기).
+- 갱신: A 근사 OOF(mean3) 위에 v1_stage `compute_hybrid_delta`(W 1.5, entropy_ref 0.5692, marg_w 1.2, marg_href 0.90, α 0.55, 30 ~ 40 % 구간 ramp +0.10) 를 GLM 질량 상위 40 % 행에만.
+- 주 비교: (b) − (a) 18-way BA. PASS = Δ ≥ 2√(f/2699)(f = (a) · (b) 예측이 다른 행 비율 기준 고침+망침) ∧ 묶음 bootstrap 아래 > 0 ∧ 고침 > 망침 × 1.3. 참고: 3-way log loss(kirilltym 0.20955 → 0.18079 재현 여부, ±0.005 안이면 재현).
+- LGBM은 서버에 없어 scratch에 lightgbm만 따로 깜(공유 .venv 안 건드림).
