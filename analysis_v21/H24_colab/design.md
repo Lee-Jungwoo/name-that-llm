@@ -48,3 +48,16 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
 - 조사 카드 문턱(참고 줄로 함께 적음): g3(GPU head만) Δ ≥ max(+0.005, 2 SD) ∧ 95 % 아래 끝 > 0.
 - 시간: 세션 `ntl-v21h24c`, ≤ 50분. 서버 CPU ≈ 10분.
 - 고침(05:2x, 결과 전): 첫 띄움 smoke 3 step이 OOM(8묶음 ≈ 96글 × 320토큰, 14.3GB) → gradient checkpointing 켬 · 묶음 6개(≈ 48 ~ 72글) · expandable_segments. 세션 1h 안에 들도록 deadline 시작 + 37분, 하드 45분. 학습 전 임베딩 k-NN은 smoke에서 공식 0.3581 · dev 0.2899(우연 수준 근처)로 나옴(학습 전 대조 값, 판정 아님).
+
+## 카드 R2-04 (S1 05:2x, 같은 조사 파일; 결과 전 커밋)
+- 가설 한 줄: 같은 prompt 3.7 ↔ 3.8 쌍에 DPO형 문체 선호 최적화(SPO, ImBD AAAI 2025)를 건 Qwen3-4B-Base LoRA의 Δ_y(log π_θ − log π_ref 토큰 평균)와 Style-CPC(Fast-DetectGPT 해석식)가 SFT class LM(H20 · H13 FAIL)보다 3.7 ↔ 3.8을 잘 가른다.
+- 바꾸는 요소: head 학습 방식(SFT → 같은 prompt 쌍 선호 손실). 쓰는 자리 = A가 3.7 또는 3.8로 답한 행의 두 열 안 결정(H20 decide 꼴).
+- 외부 가중치: `Qwen/Qwen3-4B-Base`(Qwen, Apache 2.0, HF main 12-13, safetensors sha256은 VM run 로그). ImBD 코드 안 씀(수식 직접 구현).
+- 데이터(`make_pairs_r204.py`): Open Pool 판 22(`out/v20/T/pool22/ntl_open_pool.parquet`) gemini-3.7-flash · 3.8-flash, 정리(flag_kb_proxy_after_ruling · flag_train_prompt_regen 뺌, max_cos_train < 0.3, served-model 불일치 뺌) 뒤 3.7 7,035 · 3.8 27,092행 → 같은 prompt 묶음마다 쌍 하나 = **4,088쌍**(c0nn1e/ntl-gemini-37-38-flash-matched-pairs 3,418 · alperen5252525 666 · 그 밖 4), dev = 묶음 md5 < 0.06(255쌍, 앞 120쌍만 점검에 씀). `pairs.parquet` sha256 앞 `35e66108629668fb`. 공개 자료만 VM에 올림.
+- 학습(`spo.py`): fp16 + LoRA r 8(q · k · v · o, α 16), 쌍 하나씩, 손실 -log σ(β(Δ_38 − Δ_37)), **β 10**(Δ가 토큰 평균이라 — 조사 카드 β 0.1은 합 기준 꼴; 평균 100토큰이면 같은 급), AdamW lr 1e-4, warmup 5 % · 선형 감소, 최대 256토큰, 쌍 최대 1,500(시간 맞춤: deadline 시작 + 38분), 시드 0. grad ckpt.
+- 점검 5번(0 · 25 · 50 · 75 · 100 %): dev 쌍 정답률 · 평균 여유(`curve.json`).
+- 읽기: A 근사 OOF에서 정답 ∈ {3.7, 3.8} 또는 A 답 ∈ {3.7, 3.8}인 train **335행**만(`rows_mask.npy`, 정답 300) 특징 6열 [Δ, logp_pol, logp_ref, CPC_pol, CPC_ref, log 토큰 수]. 나머지 행 ok = False(판정 길이 안 씀).
+- 판정(`judge_r204.py` = `judge_h20.run` 그대로, classes [3.7, 3.8], W 0.5, head = 특징 6열 로지스틱(fold 1 ~ 4 정답 행 맞춤, C 격자 묶음 5-fold) → fold 0 적용): **PASS** = fold 0 Δ ≥ max(+0.005, 2 SD) ∧ 고침 > 1.5 × 망침 ∧ head 단독 3.7 ↔ 3.8 BA(5 fold 교차) ≥ 0.78. **묶음** 0 < Δ. **FAIL** Δ ≤ 0. 참고: 5 fold 교차 Δ.
+  - **MAXCH 0.25 → 0.40**(결과 전): 2-way에서 A 무리 안 BA 0.633이라 BA 0.78 head도 바뀐 비율 > 25 %로 건너뛰어 판정이 막힘(selftest 누설 특징: 0.25면 Δ 0 · 바뀜 37.9 %에서 건너뜀). selftest(`logs/selftest_r204.log`): 무작위 특징 Δ 0(FAIL) · 정답 누설 특징 Δ +0.0370 [+0.0241, +0.0500] 고침 20 / 망침 0, BA 1.0(PASS).
+- R73: v20-H20(Gemini 4-tag class LM SFT, head 4-way 0.555 FAIL) · v21-H13(gpt-5.5 ↔ kimi SFT, 18-way Δ 0) · K5(Gemini n-gram 닫음, adisak 3.8 130행) — 여기는 손실이 쌍 선호(내용 소거)이고 자료가 3.7 ↔ 3.8 matched pairs 4,088쌍(판 22)이라 다름.
+- 시간: 다음 세션 `ntl-v21h24d`, 하드 50분(받기 8GB ≈ 3분 · smoke · 학습 ≤ 38분 · 읽기 335행). 서버 CPU 판정 1분.
