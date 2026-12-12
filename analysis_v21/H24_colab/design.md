@@ -92,3 +92,7 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
 ### ATLAS 8B P0 fp16 판 (int8 관문 FAIL 07:49 뒤, 결과 전 커밋)
 - int8 판 관문 FAIL(result.md). 바꾼 것은 적재 방식 하나: `--quant` 없이 fp16 그대로, 원본 `--emb_cpu`에 더해 **`--head_stream`**(lm_head 1.24GB를 CPU pinned에 두고 8,192행 vocab 조각으로 GPU에 흘려 fp16 matmul → fp32 logsumexp · 정답 logit; 원본 `head(hid).float()` + cross_entropy와 같은 셈). GPU = 층 12.9GiB + LoRA 0.4GiB(T4 14.7GiB 안). 러너 `vm_run_atlas8f.sh`(로그 `run_atlas8f.log`).
 - 관문 · 행 · 판정 · 문턱은 위 카드 그대로(행 중심화 max|Δ| < 0.01, 아니면 멈춤; PASS = Δ ≥ max(+0.006, 2 SD) ∧ 아래 > 0 ∧ Claude 고침 > 1.5 × 망침).
+
+### ATLAS 8B fp16 PC판 (S1 07:5x; 결과 전 커밋)
+- `atlas_pc.py`: atlas_member2_q의 SourceLinear · Route 그대로, 층 0 ~ 17 / 18 ~ 35 두 묶음을 3060에 번갈아(fp16, 임베딩 CPU, lm_head GPU; chunk 64행의 모든 (행, source) 통과를 A로 → 중간 hidden CPU → B로 끝까지). 러너 `run_pc_atlas8.sh`(GPU 대기 · df < 75 % · sha256 · 관문 → 아니면 멈춤 · 하드 2h).
+- 나눔: Colab h = GPT 962행 낮은 확신부터 → Claude; PC = 관문 16행 → Claude 1,121행 → GPT 거꾸로(높은 확신 끝부터). 합칠 때 같은 행이 둘 다 있으면 **PC 값과 Colab 값의 평균**(둘 다 fp16 원본과 같은 셈이라 차는 관문 급), 판정은 합친 npy로 `judge_atlas.py` 그대로. 관문은 각 장비 따로(행 중심화 max|Δ| < 0.01).
