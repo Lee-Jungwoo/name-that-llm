@@ -17,7 +17,7 @@ PF_OLD = "V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = False, 1, 8, False
 PF_NEW = "V1_PACK, V1_UBATCH_DIV, V1_SEQ_BATCH, V1_PREFETCH = False, 1, 8, True"
 OWNER = "blkbeansoymilk"
 K1, K2, DS = "ntl-v21-h11-trpre", "ntl-v21-h11-trchk", "ntl-v21-h11-trpre-ds"
-DISPATCH = "ctx_a11a4c5d140a"
+DISPATCH = "ctx_43da29dc69e7"   # 12-12 23:0x S1 push dispatch (build was ctx_a11a4c5d140a)
 ok = True
 
 
@@ -216,12 +216,12 @@ def main():
                    title=f"v21-H11 K1 {K1}: q14v5 · q8v5 gauss train 패스(Ztr + prm) 미리 셈, Av734p20 셀 27 인자 · 바이트 같은 코드, T4×2, GPU 약 0.3h / T1 v21-H11 ({DISPATCH})",
                    kernel_dir=str(d1.relative_to(ROOT)), download_dir="out/v21/H11/kernel_out_k1",
                    outputs=["out/v21/H11/kernel_out_k1/k1_summary.json", "out/v21/H11/kernel_out_k1/trpre/trpre_manifest.json"],
-                   done_marker="== H11 K1 DONE ==", fail_marker="H11 K1 FAIL", timeout_h=0.8),
+                   done_marker="== H11 K1 DONE ==", fail_marker="H11 K1 FAIL", timeout_h=0.6),
         "k2": dict(requester_name="T1 v21-H11", requester_dispatch=DISPATCH, kind="kaggle_kernel", job_id="v21_h11_k2",
                    title=f"v21-H11 K2 {K2}: 미리 센 gauss(K1 출력) 대 live 일치 점검(max|ΔZtr| ≤ 1e-3, argmax ≥ 0.999), 가짜 test 72행, T4×2, GPU 약 0.35h / T1 v21-H11 ({DISPATCH})",
                    kernel_dir=str(d2.relative_to(ROOT)), download_dir="out/v21/H11/kernel_out_k2",
                    outputs=["out/v21/H11/kernel_out_k2/h11_verdict.json"],
-                   done_marker="== H11 K2 DONE", fail_marker="H11 K2 FAIL", timeout_h=1.0),
+                   done_marker="== H11 K2 DONE", fail_marker="H11 K2 FAIL", timeout_h=0.7),
     }
     (HERE / "req").mkdir(exist_ok=True)
     for k, r in reqs.items():
