@@ -117,3 +117,16 @@
 삭제함: 없음. 이 가설은 체크포인트 · 캐시를 만들지 않았습니다. scratchpad에 풀어 본 V46 셀 · 페이로드(약 0.3 MB)는 세션 임시 폴더라 저장소 밖입니다. 남긴 것: `out/v21/H2/`(목록 JSON 0.1 MB, README류 · GGUF 머리 9.5 MB, 노트북 1.05 MB).
 
 판정 입력: shookiyama 10개(w-g8 801 GB GLM-5.3 Q8_0(추정) · w-f8 341 GB GLM-5.3-Flash Q8_0(머리 확인, unsloth) · t4f 가장자리 층만, 모두 v1 12-05 · 07, 공개 노트북 0) — w-g8 · w-f8는 gguf-split 4 GiB 원시 조각이라 매 런 다시 써야 함 + R43 덮개 12.1 % · 18.5 % → 막힘; kilupy Q8 층 조각 791 GB → R43 10.9 % 막힘; tbn12321 IQ4_XS 39조각 361 GB(A와 같은 이름 꼴) → 덮개 22.1 %(나쁜 쪽 18.6 %), train 재계산 2.6h → 조건부 통과. 공개 정밀도-BA 숫자 없음; 공개 OOF 분석상 GLM 쌍은 iq3로 이미 0.996. 제안: Q8 닫음, IQ4_XS 카드 낮은 순위(P0 GPU 2.4h, 기대 LB +0.001, P(≥ +0.002) ≈ 0.15).
+
+---
+
+## P0 (S1 판정 12-12 19:2x: "Q8 닫음, IQ4_XS 카드로 감", task task_57a8acc323de, dispatch ctx_a30f2fc30d87)
+
+- 빌드: `p0/select_rows.py`(v11 SK 사전에서 GLM 질량 위 900행, GLM 참 299/300, 프롬프트 150, 추정 132.8k행) → `p0/rows_900.json`. `p0/nb_p0.py` + `p0/make_p0.py` → **MAKE P0 PASS 27/27**(`logs/make_p0*.log`): Av734p20 페이로드 sha `8e955eb2ef80` · ntl-segrun `a9e071e1529b` 바이트 그대로, A V1 호출(seq-batch 8, state auto, 160토큰, prefix + user_template, pack 없음) + `--shrink-min 450`, 첫 셀 `ntl.layer_start/end` 확인. 두 노트북 차이는 ARM · SEG_PATTERN · GUARD_H 세 줄뿐.
+- CPU 점검: `p0/dryrun_p0.py`(가짜 GGUF 머리 · 가짜 바이너리): 열쇠 있음 → DONE, 열쇠 없음 → `H2 P0 NOKEYS` + FAIL(두 팔 모두). `p0/judge_p0.py --selftest` PASS(같은 특징 Δ 0, 잡음 특징 Δ −0.077). 커밋 `ad4936f`.
+- 새 입력: `tbn12321/glm53-iq4xs-segs-a-mirror2` · `-b-mirror2`(올린 이 tbn12321, 라이선스 칸 Other(GLM-5.3 License 계열), 판 v1, 12-05 13:16 · 13:44 UTC 갱신, 361 GB). 대조 팔은 A와 같은 `tbn12321/glm53-iq3xxs-segs-a/b-mirror2`. 커널 소스 `estopadilla/ntl-glm-prefix-ab`(A와 같음).
+- Kaggle 대기열(12-12 19:27 ~ 22:54): iq3 · iq32 각 8 ~ 10분 QUEUED → R45로 지움. qprobe1(19:48 ~ 20:43) · qprobe2(21:27 ~ 21:56) · qprobe3(22:30 ~ 22:54)도 QUEUED → 지움. S1 지시로 22:54 iq33 · iq43 expq. GPU 쓴 것 0h.
+- **iq33(대조) DONE 23:55**(커널 0.97h): 열쇠 19/19(`(0,6)…(74,78)`), file_type 23. run_pipeline이 첫 조각 뒤 비관적으로 내다봐(rest 3,895 s 대 남은 3,840 s) **900 → 689행으로 shrink**. 실제 합 3,461 s, 조각당 131 ~ 291 s. 출력 점검 모두 통과(열 · 순서 앞부분 · 유한 · f32 · seq-batch 그대로).
+  - 대조 팔만 본 값(`logs/judge_iq3_self.log`, 689행, GLM 참 291): GLM 이진 BA **0.7621**, 3-way 0.6997, GLM 쌍 0.9416.
+  - 보고만: 우리 iq3 특징 대 공개 PB-115 glm53 특징(같은 id) 상관은 lp_mean 0.851 · fdg 0.778 · ent_mean 0.985, n_tok는 1.000 같음. 공개 train 특징은 A V1과 다른 호출로 만든 것입니다(v20-H5도 같은 낌새). **그래서 P0는 같은 코드로 센 자기 대조 팔이 꼭 필요합니다**(공개 특징과 견주면 정밀도 효과와 호출 차이가 섞임).
+- iq4 팔: 판정은 두 팔 공통 행(우선순위 앞쪽)이라 iq4가 689행 이상 남아야 합니다. 그래서 가드를 1.4 → 1.6h로 올렸습니다(합 0.97 + 1.6 = 2.57h ≤ 2.6h). 같은 바이트(가드 줄만 다름) 슬러그 `iq44`를 냈습니다. 그러나 00:22 push 뒤 Kaggle QUEUED였고, S1이 H14(09:00 마감)를 먼저 살리려고 00:37에 지웠습니다. 다음은 `iq45`(같은 바이트, `make_p0_s5.log` PASS)를 S1 신호 뒤에 냅니다.
