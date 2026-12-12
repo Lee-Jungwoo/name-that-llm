@@ -1,0 +1,12 @@
+[    1.3s] claude P rows 49680 {'claude-opus-4-8': 11390, 'claude-sonnet-5': 11328, 'claude-opus-4-6': 10341, 'claude-opus-5': 8862, 'claude-fable-5': 7759}
+[    1.3s] claude A rows 26010 {'claude-fable-5': 5375, 'claude-opus-5': 5347, 'claude-sonnet-5': 5304, 'claude-opus-4-8': 5244, 'claude-opus-4-6': 4740}
+[    1.3s] claude eval rows 749; A_w(3/2/1) 무리 안 강제 BA 0.7849
+[  104.0s] claude P X (49680, 365470)
+[  142.4s] claude P: 무리 안 BA 0.6605
+[  307.6s] claude P+A X (75690, 400000)
+[  362.6s] claude P+A: 무리 안 BA 0.6673
+[  418.9s] claude A X (26010, 347885)
+[  436.1s] claude A: 무리 안 BA 0.6206
+[  436.3s] claude Δ(P+A − P) +0.0068 [-0.0158, +0.0293] P(>0) 0.711 고침 46 / 망침 41
+[  436.5s] claude Δ(A − P) -0.0399 [-0.0706, -0.0092] P(>0) 0.009 고침 76 / 망침 106
+[  436.5s] claude == 판정 입력 (v21-H6 대리 claude): BA P 0.6605 → P+A 0.6673 | Δ +0.0068 구간 아래 -0.0158 | 약함 ==

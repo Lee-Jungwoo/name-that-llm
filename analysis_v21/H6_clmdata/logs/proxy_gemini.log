@@ -1,0 +1,12 @@
+[    0.7s] gemini P rows 43669 {'gemini-3.8-flash': 18251, 'gemini-3.6-flash': 12283, 'gemini-3.1-pro-preview': 7018, 'gemini-3.7-flash': 6117}
+[    0.7s] gemini A rows 14637 {'gemini-3.6-flash': 5932, 'gemini-3.1-pro-preview': 5932, 'gemini-3.7-flash': 2643, 'gemini-3.8-flash': 130}
+[    0.7s] gemini eval rows 600; A_w(3/2/1) 무리 안 강제 BA 0.6917
+[   87.1s] gemini P X (43669, 342724)
+[  116.6s] gemini P: 무리 안 BA 0.5767
+[  235.3s] gemini P+A X (58306, 361722)
+[  275.6s] gemini P+A: 무리 안 BA 0.6100
+[  322.9s] gemini A X (14637, 202253)
+[  339.0s] gemini A: 무리 안 BA 0.5533
+[  339.5s] gemini Δ(P+A − P) +0.0333 [+0.0067, +0.0617] P(>0) 0.990 고침 49 / 망침 29
+[  340.0s] gemini Δ(A − P) -0.0233 [-0.0650, +0.0167] P(>0) 0.110 고침 127 / 망침 141
+[  340.0s] gemini == 판정 입력 (v21-H6 대리 gemini): BA P 0.5767 → P+A 0.6100 | Δ +0.0333 구간 아래 +0.0067 | PASS ==
