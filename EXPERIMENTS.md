@@ -7512,3 +7512,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - `judge_p0.py`: 단독 BA 0.6130 vs 공개 OOF 0.6241, Δ −0.0111 [−0.0406, +0.0218], P(Δ>0) 0.249, 고침 26 / 망침 32, f 0.161 → **FAIL**(문턱 Δ ≥ +0.010 · 구간 아래 > 0, 결과 전 고정). R54 가드 값 pass(판정 밖).
 - 파일: [result.md](analysis_v20/H10_q8v5ws/result.md) "P0 결과", `logs/p0_judge.log` · `logs/p0_run.log`.
 - 삭제함: P0 어댑터 116 MB. 남김: `out/v20/H10/p0_out/`(240 KB).
+
+## 실험 20-H2 P0. native Q8 warm-start(공식 fold 0) — FAIL 제안: Δ −0.0426 [−0.0766, −0.0089], dist_guard FAIL (Kaggle T4×2 1.77h, 제출 0)
+- 12-12 T1 v20-GPU1212가 냄(칸 1). `ntl-v20-h2-nq8f0` v1(노트북 b99fa23d…, 빌드 그대로), 09:05 → 10:57, 시간 멈춤 없음, 건너뜀 0.
+- 곡선: start 0.6259 → 추가 행 뒤 0.5667 · 0.5815 → 공식 0.5889 · 0.5796 · **0.5833**.
+- `judge_nq8_p0.py`(결과 전 f2fb4a1): 단독 BA 0.5833 vs 공개 OOF 0.6259, Δ −0.0426 [−0.0766, −0.0089], P(Δ>0) 0.007, 고침 29 / 망침 52, f 0.207 → **FAIL**. v20-H4 dist_guard FAIL(plain 과신 Δm +0.059, 온도 0.82 뒤에도 클래스 차 0.028 > 0.025).
+- 파일: [result.md](analysis_v20/H2_cellretrain/result.md) "P0 결과", `logs/nq8f0_judge.log`.
+- 삭제함: fold 0 가중치 171 MB. 남김: `out/v20/H2/nq8f0_out/`(268 KB).

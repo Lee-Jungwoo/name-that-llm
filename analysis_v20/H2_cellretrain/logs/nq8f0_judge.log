@@ -1,0 +1,9 @@
+fold0: rows 540 (centered eligible 540), plain_scale 1.1040, centered_scale 1.2175
+head      stage       t |  m ours   m pub      Δm |      g25/50/75 ratio |  max|Δc| (cls) | BA ours  BA pub | ok(m,g,c)
+plain     raw    1.0000 |  0.7438  0.6845 +0.0593 |  1.535  1.269  1.059 |   0.0292 ( 9) |  0.5833  0.6259 | xxx
+centered  raw    1.0000 |  0.8013  0.7137 +0.0876 |  1.680  1.395  1.080 |   0.0143 (11) |  0.6630  0.6926 | xxo
+plain     temp   0.8199 |  0.6845  0.6845 -0.0000 |  1.185  1.036  0.970 |   0.0281 ( 9) |  0.5833  0.6259 | oox
+centered  temp   0.6695 |  0.7137  0.7137 +0.0000 |  1.028  0.988  1.015 |   0.0143 (11) |  0.6630  0.6926 | ooo
+== DIST_GUARD fold0 FAIL (AN8 내지 않음, S1에 올림) t_plain 0.8198850635235198 t_centered 0.6694567942048926 ==
+CURVE start 0.6259 extra@212 0.5667 extra@423 0.5815 official@40 0.5889 official@80 0.5796 official@120 0.5833
+== 판정 입력 (v20-H2 P0 native, 공식 fold 0 540행, plain): 단독 BA 0.5833 vs 공개 OOF 0.6259 | Δ -0.0426 [-0.0766, -0.0089] P(Δ>0) 0.007 | 고침 29 / 망침 52 | f 0.2074 | dist_guard FAIL | FAIL

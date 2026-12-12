@@ -38,3 +38,14 @@ design 80c9a38(문턱 먼저) → survey 8a0becf → 이 파일·다음 카드 �
   - 뒤집힌 행은 공개 plain top1−top2 차가 0.0275(행 86)·0.0635(행 90)인 거의 동률 행입니다. 우리 plain 최대 차 0.0903은 fp16 수준입니다(추정).
   - 고친 기준: cos_min > 0.999이면 공개 top1−top2 차 < 0.1인 행은 argmax 비교에서 뺍니다. 그러면 남은 행은 모두 일치합니다.
 - P0 문턱(fold 0 BA Δ ≥ +0.010 vs 0.6259, 구간 아래 > 0)은 바꾸지 않습니다. P0는 12-12 09:0x 쿼터 갱신 뒤 K2-s2·gsqf0 다음 칸에 냅니다.
+
+## P0 결과 (12-12, T1 v20-GPU1212, expq `v20_h2_nq8f0`, `ntl-v20-h2-nq8f0` v1, 요청서 `req/nq8f0.json`)
+- 노트북 sha256 b99fa23d…(빌드 79ed463 그대로, 다시 빌드 안 함). 09:05 push → 10:57 done(expq 1시간 51분 30초), 자식 **1.77h**(stop 3.0h 안, 시간 멈춤 없음), 업데이트 extra 423 · official 120, GradScaler 건너뜀 0 / 0, 학습 0.805(추가) · 0.956(공식) s/행.
+- 판정 스크립트 `judge_nq8_p0.py`(결과 전 커밋 f2fb4a1, 공개 OOF 자기 대조 fold 0 0.6259 · Δ 0 확인) + v20-H4 `dist_guard.py`. 로그 `logs/nq8f0_judge.log`, `logs/nq8f0_judge.json`, 커널 로그 `logs/nq8f0_kernel.log`.
+  - `CURVE start 0.6259 extra@212 0.5667 extra@423 0.5815 official@40 0.5889 official@80 0.5796 official@120 0.5833`
+  - `== 판정 입력 (v20-H2 P0 native, 공식 fold 0 540행, plain): 단독 BA 0.5833 vs 공개 OOF 0.6259 | Δ -0.0426 [-0.0766, -0.0089] P(Δ>0) 0.007 | 고침 29 / 망침 52 | f 0.2074 | dist_guard FAIL | FAIL`
+  - dist_guard: `== DIST_GUARD fold0 FAIL (AN8 내지 않음, S1에 올림) t_plain 0.8199 t_centered 0.6695 ==` — raw plain Δm +0.059, g25 비 1.535(과신), 온도 뒤에도 plain 클래스 차 0.0281 > 0.025. centered BA 0.6630 vs 공개 0.6926.
+- **판정 제안: FAIL**(Δ −0.0426 ≤ 0, 구간 위 끝도 < 0, dist_guard FAIL). 추가 행 단계에서 0.6259 → 0.5667로 떨어지고 공식 단계에서 0.5889 뒤 다시 내려감(마지막 구간 +0.0037). 같은 날 #4 q8v5 P0(v20-H10)도 추가 행 단계에서 크게 떨어져 FAIL(Δ −0.0111) — 두 칸 모두 "추가 5,004행 + 1 epoch warm-start"에서 공개 가중치를 망침(공통 원인은 추정: 추가 행 분포 · lr).
+- 다음 걸음(nq8f12 · nq8f34 · AN8 · AQ8 · 제출)은 S1 몫, 하지 않음.
+
+삭제함: 우리 fold 0 가중치 `out/v20/H2/nq8f0_out/nq8/fold0/trainables.safetensors`(171 MB, FAIL이라 안 남김), `out/v20/H2/nq8f0_out/__pycache__/`(27 KB). 남김: `out/v20/H2/nq8f0_out/`(268 KB: oof_fold0.npz, result_fold0.json, judge_p0_fold0.json, 노트북 로그, 코드 사본).
