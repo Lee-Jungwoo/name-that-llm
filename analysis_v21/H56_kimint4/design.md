@@ -104,3 +104,9 @@
 
 ## 9. 삭제 계획
 - 가짜 /kaggle/input(희소 파일, 실제 디스크 수 MB) · dry-run 산출물은 점검 뒤 지움. 받은 머리 · 작은 파일(`out/v21/H56/ext/`)은 R76 근거로 남김. 체크포인트 · 캐시 없음.
+
+## 10. 덧붙임 1 (결과 전, 12-13 12:0x — 장부만 돌린 뒤, 대리 돌리기 전; 시간 상수만, 성능 문턱 그대로)
+
+- 장부 첫 실행(`KIMI_RES` 2,700)에서 V27 `paired_read`가 이미 `GPT_RESERVE` 960 s를 남겨 두므로 예약이 겹쳐 Kimi 뒤 약 0.37h가 빔 → **`KIMI_RES` = FULL 2,700 + APEX 120 − GPT_RESERVE 960 = 1,860 s**로 고침(1장 2번 · 3장 값 대체).
+- Kimi 기준 공유가 켜지면 GLM 한 패스 184k position 중 ≤ 20,000을 Kimi 후보 기준이 씀(V27 `GLM_POSITIONS_FOR_KIMI`) → 예약 덮개를 164k 상한으로 셈.
+- 결과(`logs/ledger_h56.log`): B nominal 덮개 0.3264 → **0.2946**(c_kim), V1 끝 8.00h, Kimi full(남은 2,757 s), Kimi 끝 8.65h ≤ 8.8h. B 느린 노드 0.2349 · Kimi full. **A안에서 q38r이 돌면(0.289 · 0.38h) 예약 덮개 0.09 · 0.06 < 0.20 → 가드가 Kimi를 끔**(V1 0.3264 그대로) → A안 = q38r + INT4만, q38r 건너뛰면 B안과 같음.
