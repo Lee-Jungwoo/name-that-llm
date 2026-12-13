@@ -46,8 +46,18 @@ def groups_of(df, key):
     return out
 
 
+class Tok:
+    """DeBERTa-v3 spm 직접(v21-H22 Tok 그대로: PC venv의 transformers 5.24는 spm → fast 변환에 protobuf/tiktoken이 없어 실패). [CLS]=1 · [SEP]=2 · [PAD]=0."""
+    pad_token_id = 0
+
+    def __init__(self, base):
+        import sentencepiece as spm
+        self.sp = spm.SentencePieceProcessor(model_file=str(Path(base) / 'spm.model'))
+        assert [self.sp.id_to_piece(i) for i in range(3)] == ['[PAD]', '[CLS]', '[SEP]']
+
+
 def encode(tok, texts, maxlen):
-    return [tok(t, truncation=True, max_length=maxlen)['input_ids'] for t in texts]
+    return [[1] + ids[: maxlen - 2] + [2] for ids in tok.sp.encode([str(t) for t in texts])]
 
 
 def collate(ids_list, pad, dev):
@@ -135,8 +145,8 @@ def main():
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     dev = torch.device(a.device if (a.device == 'cpu' or torch.cuda.is_available()) else 'cpu'); amp = dev.type == 'cuda'
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    from transformers import AutoTokenizer, AutoModelForSequenceClassification
-    tok = AutoTokenizer.from_pretrained(a.base); pad = tok.pad_token_id
+    from transformers import AutoModelForSequenceClassification
+    tok = Tok(a.base); pad = tok.pad_token_id
     # ---- data ----
     h = pd.read_parquet(a.h46); h = h[h['keep']].reset_index(drop=True) if 'keep' in h else h
     assert set(h.model) <= set(LAB), set(h.model) - set(LAB)

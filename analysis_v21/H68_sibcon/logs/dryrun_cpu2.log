@@ -1,0 +1,28 @@
+[17:19:12 +  0.0m] H46 train 45 texts / 9 prompts, dev 15; train.csv 108 rows, Claude 30; device cpu
+[17:19:12 +  0.0m] tokenized; truncated share 0.9085
+Loading weights:   0%|          | 0/42 [00:00<?, ?it/s]Loading weights: 100%|██████████| 42/42 [00:00<00:00, 3761.95it/s]
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H68_sibcon/sibcon_h68.py:104: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  model.train(); yt = torch.as_tensor(y, device=dev); st = 0
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H68_sibcon/sibcon_h68.py:115: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  loss = (l_ce + a.lam * l_sb) / len(steps[st]); loss.backward(); ls.append((float(l_ce), float(l_sb)))
+[17:19:15 +  0.1m] CHECK {"stage": "A", "step": 1, "total": 5, "frac": 0.2, "min": 0.0, "h46_dev_ba": 0.2, "train_claude_ba": 0.2}
+[17:19:15 +  0.1m] CHECK {"stage": "A", "step": 2, "total": 5, "frac": 0.4, "min": 0.01, "h46_dev_ba": 0.2, "train_claude_ba": 0.2}
+[17:19:16 +  0.1m] CHECK {"stage": "A", "step": 3, "total": 5, "frac": 0.6, "min": 0.01, "h46_dev_ba": 0.2, "train_claude_ba": 0.2}
+[17:19:16 +  0.1m] A step 5/5 ce 1.6084 sib 1.6084 lr 0.00e+00
+[17:19:16 +  0.1m] CHECK {"stage": "A", "step": 5, "total": 5, "frac": 1.0, "min": 0.01, "h46_dev_ba": 0.2, "train_claude_ba": 0.2}
+[17:19:16 +  0.1m] HA scored (108, 5) train Claude BA 0.2
+[17:19:16 +  0.1m] CHECK {"stage": "B0", "step": 3, "total": 6, "frac": 0.5, "min": 0.0, "fold": 0, "fold_claude_ba": 0.2}
+[17:19:16 +  0.1m] B0 step 6/6 ce 1.6098 sib 1.6098 lr 0.00e+00
+[17:19:17 +  0.1m] CHECK {"stage": "B0", "step": 6, "total": 6, "frac": 1.0, "min": 0.01, "fold": 0, "fold_claude_ba": 0.2}
+[17:19:17 +  0.1m] B0 done: fold Claude BA 0.2000
+[17:19:17 +  0.1m] CHECK {"stage": "B1", "step": 3, "total": 6, "frac": 0.5, "min": 0.0, "fold": 1, "fold_claude_ba": 0.2}
+[17:19:17 +  0.1m] B1 step 6/6 ce 1.6089 sib 1.6088 lr 0.00e+00
+[17:19:17 +  0.1m] CHECK {"stage": "B1", "step": 6, "total": 6, "frac": 1.0, "min": 0.01, "fold": 1, "fold_claude_ba": 0.2}
+[17:19:17 +  0.1m] B1 done: fold Claude BA 0.2000
+[17:19:17 +  0.1m] CHECK {"stage": "B3", "step": 1, "total": 2, "frac": 0.5, "min": 0.0, "fold": 3, "fold_claude_ba": 0.2}
+[17:19:17 +  0.1m] B3 step 2/2 ce 1.6100 sib 1.6099 lr 0.00e+00
+[17:19:17 +  0.1m] CHECK {"stage": "B3", "step": 2, "total": 2, "frac": 1.0, "min": 0.0, "fold": 3, "fold_claude_ba": 0.2}
+[17:19:18 +  0.1m] B3 done: fold Claude BA 0.2000
+[17:19:18 +  0.1m] == H68 TRAIN DONE {"ba_HA_claude": 0.2, "ba_HB_claude": 0.2, "hb_rows": 108, "minutes": 0.12, "max_mem_gb": null}
+EXIT 0
