@@ -1,0 +1,337 @@
+{
+ "rl_gemma2_9b_v5": {
+  "measure": "BUNDLE",
+  "final": "BUNDLE",
+  "why": null
+ },
+ "rl_glm4_9b_v5": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "rl_qemb8b_v5": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "rl_q14b_v5": {
+  "measure": "BUNDLE",
+  "final": "BUNDLE",
+  "why": null
+ },
+ "rl_mf_crel_lgb": {
+  "measure": "PASS(strong)",
+  "final": "GATE-FAIL(centered k>1 + val early stop)",
+  "why": "ensemble.py 3절: build_cross_family_logprob_features(fold_cids) 군집 상대 z + center_by_cluster(stylo, fold_cids) 열 포함, 그리고 LGBM early_stopping eval_set = 같은 val fold"
+ },
+ "rl_mf_joint_probe": {
+  "measure": "PASS(strong)",
+  "final": "GATE-FAIL(centered k>1)",
+  "why": "ensemble.py 2B: load_multilayer_centered_matrix(npz, fold_cids) — 은닉을 val fold 안 군집(build_fold_clean_val_clusters, 크기 ≤ 18 형제 군집) 평균으로 중심화 후 probe. H62 1.1 규칙(centered · k>1 → 주 줄 아님), H19/H14 묶음 의존꼴"
+ },
+ "rl_q4b_lp_lgb": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "rl_q4b_ml_raw": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "rl_deberta_l": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "rl_track1": {
+  "measure": "BUNDLE",
+  "final": "BUNDLE",
+  "why": null
+ },
+ "rl_stylo_lgb": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "rl_stylo_lr": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "rl_stylo_svc": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "rl_qemb8b_v4": {
+  "measure": "REF:BUNDLE",
+  "final": "REF:BUNDLE",
+  "why": null
+ },
+ "rl_ref_gemma2": {
+  "measure": "BUNDLE",
+  "final": "BUNDLE",
+  "why": null
+ },
+ "rl_ref_glm4": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "rl_ref_llama31": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "rl_ref_qwen14b": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "rl_ref_all4": {
+  "measure": "BUNDLE",
+  "final": "BUNDLE",
+  "why": null
+ },
+ "rl_ref_all4x": {
+  "measure": "BUNDLE",
+  "final": "BUNDLE",
+  "why": null
+ },
+ "rl_stylo323": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "ay_g4deep": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "ay_g4deep_ref": {
+  "measure": "REF:GATE-FAIL",
+  "final": "REF:GATE-FAIL",
+  "why": null
+ },
+ "pv_q8l24_seedavg": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "abh_eg2": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "abh_loglik": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "abh_q4b_L24": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "abh_q8b_L24": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "mc_styledistance": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "mc_mpnet": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "su_encoder": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "su_sparse": {
+  "measure": "BUNDLE",
+  "final": "BUNDLE",
+  "why": null
+ },
+ "zk_instyle_plain": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "zk_claude5": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "dh_style": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "dh_oofpred": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "wm_stylo": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "ra_stylo": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "pd_stylo": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "ab_q14v2": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "ab_q8emb": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "ab_mbert": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "ab_qwen8": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "ab_ll8": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "az_e6_warm": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "az_e6_resid": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "nk_lgbm_r005": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "nk_glm53": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "er_deb_gauss": {
+  "measure": "PASS(split unconfirmed)",
+  "final": "PASS(split unconfirmed) 유지",
+  "why": "fold_0 wpca_d128 class 평균 m vs 전 2,699행 평균 max 차 0.192(m 크기 0.60) → 전행 적합 아님(val 뺀 적합과 맞음, 저자 분할 미공개라 확정 못 함)"
+ },
+ "er_deb_logits": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "gg_q4b": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "gg_q9b": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "mm_affix_svc": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "mm_skeleton_svc": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "mm_style_lgbm": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "mm_tfidf_logreg": {
+  "measure": "BUNDLE",
+  "final": "BUNDLE",
+  "why": null
+ },
+ "ds_lora": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "ds_tfidf": {
+  "measure": "BUNDLE",
+  "final": "BUNDLE",
+  "why": null
+ },
+ "lz_rob_s43": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "lz_rob_s44": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "rl_v5_mean2": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "rl_v5_mean4": {
+  "measure": "PASS",
+  "final": "PASS → 진단만(라이선스 없음 · 가중치 비공개)",
+  "why": "train_single_v4.py: Stage-1 best 체크포인트를 공식 train fold0 BA로 고름(394 ~ 397행) → fold0 약한 낙관; Stage-2는 --save-last-epoch(카드) — 중심화 없음(k=1) 확인. LICENSE 없음 · yongleliu 가중치 403"
+ },
+ "su_mean2": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "lz_rob_mean2": {
+  "measure": "FAIL",
+  "final": "FAIL",
+  "why": null
+ },
+ "_self_q38r4": {
+  "measure": "REF:PASS(strong)(split unconfirmed)",
+  "final": "REF:PASS(strong)(split unconfirmed)",
+  "why": null
+ },
+ "_self_lora24": {
+  "measure": "REF:FAIL",
+  "final": "REF:FAIL",
+  "why": null
+ },
+ "ab_q14v2_swap": {
+  "measure": "SWAP-LOSS",
+  "final": "SWAP-LOSS",
+  "why": null
+ }
+}
