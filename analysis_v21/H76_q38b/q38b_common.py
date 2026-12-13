@@ -19,3 +19,19 @@ BNB_SNIPPET = '''        # ours v21-H76: bitsandbytes for the reader subprocess 
         _qenv = dict(os.environ, PYTHONPATH=_qbnb + (os.pathsep + os.environ['PYTHONPATH'] if os.environ.get('PYTHONPATH') else ''))
         print('Q38R bnb for the reader:', _qbnb_info, flush=True)
 '''
+
+
+def fake_wheel(path):
+    """CPU tests only: a py3-none-any stand-in for the bitsandbytes 0.50.2 wheel (bitsandbytes/__init__.py + dist-info)."""
+    import base64, hashlib, zipfile
+    files = {'bitsandbytes/__init__.py': "__version__ = '0.50.2'\n",
+             'bitsandbytes-0.50.2.dist-info/METADATA': 'Metadata-Version: 2.1\nName: bitsandbytes\nVersion: 0.50.2\n',
+             'bitsandbytes-0.50.2.dist-info/WHEEL': 'Wheel-Version: 1.0\nGenerator: h76\nRoot-Is-Purelib: true\nTag: py3-none-any\n'}
+    rec = []
+    for n, s in files.items():
+        d = base64.urlsafe_b64encode(hashlib.sha256(s.encode()).digest()).rstrip(b'=').decode(); rec.append(f'{n},sha256={d},{len(s.encode())}')
+    rec.append('bitsandbytes-0.50.2.dist-info/RECORD,,')
+    with zipfile.ZipFile(path, 'w') as z:
+        for n, s in files.items():
+            z.writestr(n, s)
+        z.writestr('bitsandbytes-0.50.2.dist-info/RECORD', '\n'.join(rec) + '\n')
