@@ -48,3 +48,8 @@
 
 ## 삭제 계획
 - PC 토막(`/home/linux/jw/h65_parts`, 최대 8.83 GB)은 스크립트가 쓰고 바로 지움(실패해도 지움). 27B 베이스 19 GB는 남김(H37 · S1 몫). 서버 dry-run 산출물은 임시 폴더(자동 삭제). pool_h65.npz · json · 로그는 남김.
+
+## 덧붙임 1 (결과 전, S1 14:4x 지적 · PC run 띄운 뒤 · pool 결과 받기 전)
+- **R73 grep 빠짐 고침**: v21-H54 K2(Colab T4, 27B 베이스 LoRA 끔 **중간층** pooled → Gemini · GPT **무리 안** head, Cq 위)가 **FAIL**(GPT 0.0000 · Gemini −0.0011, 5b94f83) — 카드 1과 가장 가까운 닫힌 길. 카드 1과 다른 점: (i) 무리 안 2 ~ 4-way가 아니라 **18-way** 정직 머리를 Cq sel 행에 융합, (ii) 층 **6개**(16 · 26 · 35 · 45 · 54 · 63) × 풀링 **2개**(masked mean · **마지막 토큰**) 중 nested 고르기, (iii) **Kimi 몫 줄**(L69 probe AUC 0.8391 재현 여부)은 K2에 없던 질문. 그래도 같은 특징원이라 **p 0.15 → 0.08**, E × p ≈ **+0.0003**으로 낮춤. 문턱은 그대로.
+- 판정 도구 `judge_h65.py` + selftest(`logs/selftest_h65.log`, **`== SELFTEST H65 PASS ==`**): 무작위 특징 → 기각 · Kimi AUC 0.478(갈래 닫음), 저랭크 라벨 누설 → 채택 후보 Δ +0.1205 · Kimi AUC 1.0. 앞 두 번 FAIL은 도구가 아닌 합성 자료 문제(한 차원에만 누설 → 표준화 → PCA가 지움; 누설 3은 머리 BA가 kill 규칙에 걸림)라 로그를 남김(`selftest_h65_run1_leak3.log` · `run2_leak8.log`). 문턱 · 머리 설정은 바꾸지 않음.
+- 카드 2는 이 덧붙임 전에 돌렸음(`logs/card2_h65.log`, 문턱은 4e13274에 고정돼 있었음).

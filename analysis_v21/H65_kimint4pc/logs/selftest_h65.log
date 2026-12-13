@@ -1,0 +1,15 @@
+fold {'fold': 0, 'cfg': 'last_16', 'inner_ba': 0.0639, 'w': 0.25}
+fold {'fold': 1, 'cfg': 'last_16', 'inner_ba': 0.0653, 'w': 0.25}
+fold {'fold': 2, 'cfg': 'last_63', 'inner_ba': 0.0616, 'w': 0.25}
+fold {'fold': 3, 'cfg': 'last_16', 'inner_ba': 0.0621, 'w': 0.25}
+fold {'fold': 4, 'cfg': 'last_16', 'inner_ba': 0.0644, 'w': 0.25}
+판정 입력: v21-H65 카드 1 (Cq 바탕, 27B LoRA 끔 풀링 머리 nested) Δ +0.0019 [-0.0019, +0.0056] (2SD 0.0039, 문턱 0.0060, 고침 16 망침 11, f 0.01, 바뀐 행 44) | 머리 BA 0.0656 vs q38r4 0.6691 (argmax 일치 0.0634) | 기각 | Kimi 몫 AUC 0.478 (후보 547행, L69 probe 0.8391 · F1 0.9419) → 갈래 닫음 | design 4e13274
+PASS selftest random: 기각 Δ 0.0019 kimi AUC 0.478
+fold {'fold': 0, 'cfg': 'mean_16', 'inner_ba': 1.0, 'w': 1.5}
+fold {'fold': 1, 'cfg': 'mean_16', 'inner_ba': 1.0, 'w': 1.5}
+fold {'fold': 2, 'cfg': 'mean_16', 'inner_ba': 1.0, 'w': 1.5}
+fold {'fold': 3, 'cfg': 'mean_16', 'inner_ba': 1.0, 'w': 1.5}
+fold {'fold': 4, 'cfg': 'mean_16', 'inner_ba': 1.0, 'w': 1.5}
+판정 입력: v21-H65 카드 1 (Cq 바탕, 27B LoRA 끔 풀링 머리 nested) Δ +0.1205 [+0.1086, +0.1322] (2SD 0.0134, 문턱 0.0134, 고침 325 망침 0, f 0.1204, 바뀐 행 325) | 머리 BA 1.0 vs q38r4 0.6691 (argmax 일치 0.6691) | 채택 후보 | Kimi 몫 AUC 1.0 (후보 547행, L69 probe 0.8391 · F1 0.9419) → Kimi 단계 대체 카드 | design 4e13274
+PASS selftest leak: 채택 후보 Δ 0.1205 kimi AUC 1.0
+== SELFTEST H65 PASS ==
