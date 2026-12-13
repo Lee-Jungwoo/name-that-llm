@@ -10,7 +10,7 @@
 
 | 줄 | 진행 | 대기 |
 |---|---|---|
-| Kaggle GPU (할당량 13h 남음) | T4×2 10:1x에 다시 열림 → H37 · H50 V1 커밋 COMPLETE · 제출(59782111 · 59782127). **10:53 칸1 = v21-H35 Kimi P0 `ntl-v21-h35-p0`, 칸2 = v21-H30 V1 prompt P0 `ntl-v21-h30-p0b`**(둘 다 S1이 expq, timeout 4h; 판정은 S1 — judge_h35.py · H30 judge) | 12-13 UTC 남은 제출 2 |
+| Kaggle GPU (할당량 13h 남음) | H35 Kimi P0(10:53 ~ 11:34 PASS, 합친 판) · H30 P0(10:53 ~ 11:39 기각). **11:43 칸1 = v21-H58 Kimi 다른 584행 RUNNING**, 칸2 = 빔(H56 Av734kim 빌드 · R80 뒤 커밋) | 12-13 UTC 남은 제출 2 |
 | Kaggle TPU v5e-8 (20h/주, 이번 주 안 씀 — 사용자 화면 20h/20h) | 07:28 TPU probe tprobe2 push(다시 시도). 돌면 작은 TPU 판 카드 | — |
 | WSL 3060 (PC) | 12-13 밤: H10(닫음) · H13(FAIL) · H16 카드 1 · 3 · H18 · H23 · H21 · H32 K4 · R2-03(+0.0007) 차례로. 07:24 ~ 08:00 빔 → v21-H37 q38r PC판 08:00 ~ 08:1x(관문 PASS) → H48 ATLAS 8B PC판 08:1x ~ 08:4x → **ATLAS 8B 넓힌 판 PC 08:55 시작**(top-k 밖 GPT 1,737 · Claude 1,578행, 약 55분, 하드 2h, 4c3075c — H49 시간 가드 몫 곡선). PC 규칙: df < 80 %(지금 57 %, 14B · 4B 베이스 지움), nvidia-smi 절대 경로 | PC v21-H53 Rényi 09:58 ~ 10:07(EXIT 0, npz 서버로) → 빔 10:07 ~ 10:26 → R2C-03 PC짝(MLE) 10:26 ~ 10:35 S1이 멈춤(Colab 중간 dev 0.840 → 0.680) → **R2C-03d 판별판(Claude 5 source 5-way CE, τ 0.03) 10:37 시작**(약 1h, 하드 2h); 대기열: H55 q8v7(11:03 띄움, GPU 빌 때) → H54 K4 |
 | Colab 무료 T4 (사용자 12-13 04:0x, 1h 단위, 무료만, ntl- 세션만) | 오늘 세션 13개 ≈ 5.6h(≤ 8h): BiScope(기각) · R2-03 seed 2(소멸) · ATLAS 8B(GPT · Claude PASS, Gemini · GLM류 FAIL) · H37 q38r T4 실측(0.9274) · R2C-03 MLE(10:51 FAIL −0.0015). m(11:03 ~ 11:30) H54 K2 FAIL(GPT +0.0000 · Gemini −0.0011); PC R2C-03d 판별판 FAIL(−0.0018, dev 0.84 → 0.74) → R2C-03 갈래 닫음 제안. **쉼(11:30~)**: S1 카드 대기 | — |
@@ -90,6 +90,7 @@
 | v21-H54 | 아이디어: Cq(q38r 넣은 바탕) 남은 오류 → GPU 1h 카드 · 묶음 재고 Cq 합친 판 | — | 카드 5장. **K2 Colab FAIL(11:30)**: 27B 중간층 무리 안 head GPT Δ 0.0000 · Gemini −0.0011(head 안쪽 BA 0.37 ~ 0.49로 약함). K4 PC는 안 띄움. 5b94f83 |
 | v21-H55 | 아이디어: fold 어댑터는 공개 · 정직 OOF 없는 판독기에 Colab · PC로 OOF 만들기(R82) | — | **끝(11:0x)**: 카드 5장(result 3739bc3). 공개 OOF 다섯 CPU: **fc_cardia_q8 Bq 위 +0.0137 [+0.0041, +0.0233] 문턱 PASS이나 R76 재현 FAIL** — 공개 head × 특징이 공개 oof_probs를 못 만들고, 가장 가까운 식(argmax 0.81)은 참 prompt 묶음 중심 'rel' head(test엔 없는 정보, 누수 의심) → 안 씀. ut_lora_v3 −0.0018 · arumpuri −0.0022 · gougou1 4B −0.0026 · 9B −0.0037 FAIL. PC q8v7 정직 OOF 대기열(11:03 띄움), glm9v3 그 뒤 |
 | v21-H56 | **Av734kim = INT4 GLM V1 + Kimi-K3 단계**(H35 B안 PASS): R78 A 눈금 대리 다시 · R43 장부(V1 덮개 ≥ 20 %) · 입력 ≤ 50 · R80 CPU dry-run → 빌드 · 요청서 | A_w 위 +0.0171 | T1 ctx_e7f55469e569 11:3x |
+| v21-H58 | Kaggle 칸 채우기: **P0-a Kimi 다른 584행 `ntl-v21-h58-kimi2` RUNNING(11:43, GPU 약 0.65h)** — 두 판 합친 1,168행으로 판정(H35 문턱), P0-b(INT4 GLM + Flash INT4)는 GPU 커널이 없어 H56 V1 셀이 나오면 그것으로 | H56 근거 | T1 ctx_c8af8e11201d 11:4x |
 | (R2B-01) | 9h GPU 예산 라우팅(OmniRouter + conformal cascade): H35 · H36 · H37 · CLM을 함께 실을 때의 시간 배분 — 단계 카드가 둘 이상 PASS한 뒤 | +0.0032 | 보류(조건부) |
 | (R2B-04) | test label shift 추정(MLLS) + BA 최적 디코딩 — H7 K4 EM prior(−0.0089) · K1 Sinkhorn 닫힘과 같은 갈래. R77 최종 2판 보호용으로만 | +0.0019 | 보류(H7 닫힘) |
 | (R2 K1) | Gemini 버전 표시 글을 무료 등급 생성으로 — **외부 서비스 생성이라 사용자 결정 필요**, 기본값 안 함 | +0.003 × 0.30 | 보류 |
