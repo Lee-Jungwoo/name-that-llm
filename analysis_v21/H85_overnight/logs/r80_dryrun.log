@@ -1,0 +1,73 @@
+tiny gemma2 keys 46 norm shard ['model.embed_tokens.weight', 'model.layers.0.self_attn.q_proj.weight', 'model.layers.0.self_attn.k_proj.weight', 'model.layers.0.self_attn.v_proj.weight', 'model.layers.0.self_attn.o_proj.weight', 'model.layers.0.mlp.gate_proj.weight', 'model.layers.0.mlp.up_proj.weight', 'model.layers.0.mlp.down_proj.weight', 'model.layers.0.input_layernorm.weight', 'model.layers.0.post_attention_layernorm.weight', 'model.layers.0.pre_feedforward_layernorm.weight', 'model.layers.0.post_feedforward_layernorm.weight', 'model.layers.1.self_attn.q_proj.weight', 'model.layers.1.self_attn.k_proj.weight', 'model.layers.1.self_attn.v_proj.weight', 'model.layers.1.self_attn.o_proj.weight', 'model.layers.1.mlp.gate_proj.weight', 'model.layers.1.mlp.up_proj.weight', 'model.layers.1.mlp.down_proj.weight', 'model.layers.1.input_layernorm.weight', 'model.layers.1.post_attention_layernorm.weight', 'model.layers.1.pre_feedforward_layernorm.weight', 'model.layers.1.post_feedforward_layernorm.weight', 'model.layers.2.self_attn.q_proj.weight', 'model.layers.2.self_attn.k_proj.weight', 'model.layers.2.self_attn.v_proj.weight', 'model.layers.2.self_attn.o_proj.weight', 'model.layers.2.mlp.gate_proj.weight', 'model.layers.2.mlp.up_proj.weight', 'model.layers.2.mlp.down_proj.weight', 'model.layers.2.input_layernorm.weight', 'model.layers.2.post_attention_layernorm.weight', 'model.layers.2.pre_feedforward_layernorm.weight', 'model.layers.2.post_feedforward_layernorm.weight', 'model.layers.3.self_attn.q_proj.weight', 'model.layers.3.self_attn.k_proj.weight', 'model.layers.3.self_attn.v_proj.weight', 'model.layers.3.self_attn.o_proj.weight', 'model.layers.3.mlp.gate_proj.weight', 'model.layers.3.mlp.up_proj.weight', 'model.layers.3.mlp.down_proj.weight', 'model.layers.3.input_layernorm.weight', 'model.layers.3.post_attention_layernorm.weight', 'model.layers.3.pre_feedforward_layernorm.weight', 'model.layers.3.post_feedforward_layernorm.weight', 'model.norm.weight']
+filtered index: kept 45 of 46 keys; dropped e.g. ['model.norm.weight']
+--- (i) disk guard FAIL path (DFMAX 1)
+df 85% (before train)
+== H85 PC FAIL: disk 85% (2026. 12. 13. (일) 23:40:43 KST)
+--- (ii) full path
+== H85 PC START 2026. 12. 13. (일) 23:40:43 KST pid 2898395 git b79a7ac
+df 85% (start)
+df 85% (before train)
+== H85 PC FAIL: disk 85% (2026. 12. 13. (일) 23:40:43 KST)
+== H85 PC START 2026. 12. 13. (일) 23:40:43 KST pid 2898419 git b79a7ac
+df 85% (start)
+df 85% (before train)
+               total        used        free      shared  buff/cache   available
+Mem:              23           7           3           0          12          15
+23:40:51 model Gemma2Model layers 3/4 hidden 64 lora modules 12 trainable 22,674 quant False attn eager norm|w| 0.0
+23:40:51 CHECK S1 {"step": 3, "frac": 0.125, "mon_ba18": 0.0833, "pool_dev_ba18": 0.0625, "elapsed_min": 0.1}
+23:40:52 CHECK S1 {"step": 6, "frac": 0.25, "mon_ba18": 0.0833, "pool_dev_ba18": 0.0625, "elapsed_min": 0.1}
+23:40:53 CHECK S1 {"step": 12, "frac": 0.5, "mon_ba18": 0.0833, "pool_dev_ba18": 0.0625, "elapsed_min": 0.1}
+23:40:53 R1' exit: BA50 0.0833 < BA12.5 0.0833 + 0.04 -> stage 1 ends at step 12
+23:40:53 stage1 done 12 steps in 0.0 min
+23:41:13 S1SCORED {"steps": 12, "all_train_ba18": 0.0648, "mon_last": 0.0833}
+23:41:21 CHECK S2 0 {"step": 16, "val_ba18": 0.0648}
+23:41:27 CHECK S2 0 {"step": 32, "val_ba18": 0.0648} fold 0 done 32 steps 0.2 min, elapsed 0.7 min
+23:41:34 CHECK S2 1 {"step": 16, "val_ba18": 0.0722}
+23:41:41 CHECK S2 1 {"step": 32, "val_ba18": 0.0685} fold 1 done 32 steps 0.2 min, elapsed 0.9 min
+23:41:50 CHECK S2 2 {"step": 16, "val_ba18": 0.0704}
+23:41:57 CHECK S2 2 {"step": 32, "val_ba18": 0.0722} fold 2 done 32 steps 0.3 min, elapsed 1.2 min
+23:42:05 CHECK S2 3 {"step": 16, "val_ba18": 0.0759}
+23:42:12 CHECK S2 3 {"step": 32, "val_ba18": 0.0759} fold 3 done 32 steps 0.2 min, elapsed 1.4 min
+23:42:19 CHECK S2 4 {"step": 16, "val_ba18": 0.0574}
+23:42:25 CHECK S2 4 {"step": 32, "val_ba18": 0.0556} fold 4 done 32 steps 0.2 min, elapsed 1.6 min
+23:42:25 OOFDONE {"oof_ba18": 0.0674, "fold_ba18": [0.0648, 0.0685, 0.0722, 0.0759, 0.0556], "minutes": 1.6}
+== H85 TRAIN DONE Sun Dec 13 23:42:25 2026
+df 85% (end)
+== H85 PC DONE rc 0 2026. 12. 13. (일) 23:42:26 KST 1 min; md5 9a80c002d450
+total 1832
+drwxrwxr-x 2 ubuntu ubuntu   4096 12월 13 23:42 .
+drwxrwxr-x 4 ubuntu ubuntu   4096 12월 13 23:40 ..
+-rw-rw-r-- 1 ubuntu ubuntu    321 12월 13 23:40 curve_s1.json
+-rw-rw-r-- 1 ubuntu ubuntu  99605 12월 13 23:41 fold0_lora_head.pt
+-rw-rw-r-- 1 ubuntu ubuntu  75180 12월 13 23:41 fold0.npz
+-rw-rw-r-- 1 ubuntu ubuntu  99605 12월 13 23:41 fold1_lora_head.pt
+-rw-rw-r-- 1 ubuntu ubuntu  75044 12월 13 23:41 fold1.npz
+-rw-rw-r-- 1 ubuntu ubuntu  99605 12월 13 23:41 fold2_lora_head.pt
+-rw-rw-r-- 1 ubuntu ubuntu  75180 12월 13 23:41 fold2.npz
+-rw-rw-r-- 1 ubuntu ubuntu  99605 12월 13 23:42 fold3_lora_head.pt
+-rw-rw-r-- 1 ubuntu ubuntu  75180 12월 13 23:42 fold3.npz
+-rw-rw-r-- 1 ubuntu ubuntu  99605 12월 13 23:42 fold4_lora_head.pt
+-rw-rw-r-- 1 ubuntu ubuntu  75180 12월 13 23:42 fold4.npz
+-rw-rw-r-- 1 ubuntu ubuntu 369870 12월 13 23:42 h85_oof.npz
+-rw-rw-r-- 1 ubuntu ubuntu  97717 12월 13 23:40 init_w.pt
+-rw-rw-r-- 1 ubuntu ubuntu    775 12월 13 23:42 meta.json
+-rw-rw-r-- 1 ubuntu ubuntu   2088 12월 13 23:42 run.log
+-rw-rw-r-- 1 ubuntu ubuntu  99509 12월 13 23:41 s1_lora_head.pt
+-rw-rw-r-- 1 ubuntu ubuntu 369870 12월 13 23:41 s1_train_logits.npz
+-rw-rw-r-- 1 ubuntu ubuntu    352 12월 13 23:41 stage1.json
+-rw-rw-r-- 1 ubuntu ubuntu   3363 12월 13 23:42 train.log
+--- (iii) resume path: remove fold3/fold4 npz, relaunch -> stage 1 + folds 0-2 skipped
+23:42:12 CHECK S2 3 {"step": 32, "val_ba18": 0.0759} fold 3 done 32 steps 0.2 min, elapsed 1.4 min
+23:42:25 CHECK S2 4 {"step": 32, "val_ba18": 0.0556} fold 4 done 32 steps 0.2 min, elapsed 1.6 min
+23:42:25 OOFDONE {"oof_ba18": 0.0674, "fold_ba18": [0.0648, 0.0685, 0.0722, 0.0759, 0.0556], "minutes": 1.6}
+== H85 TRAIN DONE Sun Dec 13 23:42:25 2026
+23:42:34 stage1: resume from s1_lora_head.pt (stage 1 already done)
+23:42:34 fold 0: exists, skip
+23:42:34 fold 1: exists, skip
+23:42:34 fold 2: exists, skip
+23:42:48 CHECK S2 3 {"step": 32, "val_ba18": 0.0759} fold 3 done 32 steps 0.2 min, elapsed 0.3 min
+23:43:01 CHECK S2 4 {"step": 32, "val_ba18": 0.0556} fold 4 done 32 steps 0.2 min, elapsed 0.5 min
+23:43:01 OOFDONE {"oof_ba18": 0.0674, "fold_ba18": [0.0648, 0.0685, 0.0722, 0.0759, 0.0556], "minutes": 0.5}
+== H85 TRAIN DONE Sun Dec 13 23:43:01 2026
+== H85 PC DONE rc 0 2026. 12. 13. (일) 23:43:03 KST 0 min; md5 9075c113ebda
+== H85 DRYRUN END
