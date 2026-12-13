@@ -1,0 +1,448 @@
+== base: mradermacher/Qwen3.5-9B-GGUF@664ad08c87 Qwen3.5-9B.Q4_K_M.gguf  gguf v3 arch qwen35 n_tensors 427 n_kv 48 data_start 10968320
+   general.architecture = qwen35
+   general.base_model.0.name = Qwen3.5 9B Base
+   general.base_model.0.organization = Qwen
+   general.base_model.0.repo_url = https://huggingface.co/Qwen/Qwen3.5-9B-Base
+   general.base_model.count = 1
+   general.basename = Qwen3.5
+   general.file_type = 15
+   general.license = apache-2.0
+   general.license.link = https://huggingface.co/Qwen/Qwen3.5-9B/blob/main/LICENSE
+   general.name = Qwen3.5 9B
+   general.quantization_version = 2
+   general.size_label = 9B
+   general.source.url = https://huggingface.co/Qwen/Qwen3.5-9B
+   general.tags = <str[1] sha 81ecf88279ba>
+   general.type = model
+   general.url = https://huggingface.co/mradermacher/Qwen3.5-9B-GGUF
+   qwen35.attention.head_count = 16
+   qwen35.attention.head_count_kv = 4
+   qwen35.attention.key_length = 256
+   qwen35.attention.layer_norm_rms_epsilon = 9.999999974752427e-07
+   qwen35.attention.value_length = 256
+   qwen35.block_count = 32
+   qwen35.context_length = 262144
+   qwen35.embedding_length = 4096
+   qwen35.feed_forward_length = 12288
+   qwen35.full_attention_interval = 4
+   qwen35.rope.dimension_count = 64
+   qwen35.rope.dimension_sections = [11, 11, 10, 0]
+   qwen35.rope.freq_base = 10000000.0
+   qwen35.ssm.conv_kernel = 4
+   qwen35.ssm.group_count = 16
+   qwen35.ssm.inner_size = 4096
+   qwen35.ssm.state_size = 128
+   qwen35.ssm.time_step_rank = 32
+   tokenizer.ggml.add_bos_token = False
+   tokenizer.ggml.eos_token_id = 248046
+   tokenizer.ggml.merges = <str[247587] sha 2d0d7c583fcd>
+   tokenizer.ggml.model = gpt2
+   tokenizer.ggml.pre = qwen35
+   tokenizer.ggml.token_type = <i[248320] sha d54439ef4819>
+   tokenizer.ggml.tokens = <str[248320] sha 49930cc8a751>
+   quant types {'Q6_K': 22, 'F32': 177, 'Q4_K': 204, 'Q5_K': 24}
+   T output.weight [4096, 248320] Q6_K
+   T output_norm.weight [4096] F32
+   T token_embd.weight [4096, 248320] Q4_K
+   T blk.0.attn_gate.weight [4096, 4096] Q4_K
+   T blk.0.attn_norm.weight [4096] F32
+   T blk.0.attn_qkv.weight [4096, 8192] Q5_K
+   T blk.0.ffn_down.weight [12288, 4096] Q6_K
+   T blk.0.ffn_gate.weight [4096, 12288] Q4_K
+   T blk.0.ffn_up.weight [4096, 12288] Q4_K
+   T blk.0.post_attention_norm.weight [4096] F32
+   T blk.0.ssm_a [32] F32
+   T blk.0.ssm_alpha.weight [4096, 32] Q4_K
+   T blk.0.ssm_beta.weight [4096, 32] Q4_K
+   T blk.0.ssm_conv1d.weight [4, 8192] F32
+   T blk.0.ssm_dt.bias [32] F32
+   T blk.0.ssm_norm.weight [128] F32
+   T blk.0.ssm_out.weight [4096, 4096] Q4_K
+   T blk.3.attn_k.weight [4096, 1024] Q4_K
+   T blk.3.attn_k_norm.weight [256] F32
+   T blk.3.attn_norm.weight [4096] F32
+   T blk.3.attn_output.weight [4096, 4096] Q4_K
+   T blk.3.attn_q.weight [4096, 8192] Q4_K
+   T blk.3.attn_q_norm.weight [256] F32
+   T blk.3.attn_v.weight [4096, 1024] Q6_K
+   T blk.3.ffn_down.weight [12288, 4096] Q6_K
+   T blk.3.ffn_gate.weight [4096, 12288] Q4_K
+   T blk.3.ffn_up.weight [4096, 12288] Q4_K
+   T blk.3.post_attention_norm.weight [4096] F32
+== opus: mradermacher/Qwen3.5-9B-Claude-4.6-Opus-Reasoning-Distilled-v2-GGUF@71f3b25259 Qwen3.5-9B-Claude-4.6-Opus-Reasoning-Distilled-v2.Q4_K_M.gguf  gguf v3 arch qwen35 n_tensors 427 n_kv 59 data_start 10965600
+   general.architecture = qwen35
+   general.base_model.0.name = Qwen3.5 9B
+   general.base_model.0.organization = Qwen
+   general.base_model.0.repo_url = https://huggingface.co/Qwen/Qwen3.5-9B
+   general.base_model.count = 1
+   general.basename = Qwen3.5
+   general.dataset.0.name = Opus 4.6 Reasoning 3000x Filtered
+   general.dataset.0.organization = Nohurry
+   general.dataset.0.repo_url = https://huggingface.co/nohurry/Opus-4.6-Reasoning-3000x-filtered
+   general.dataset.1.name = Qwen3.5 Reasoning 700x
+   general.dataset.1.organization = Jackrong
+   general.dataset.1.repo_url = https://huggingface.co/Jackrong/Qwen3.5-reasoning-700x
+   general.dataset.2.name = Claude Opus 4.6 10000x
+   general.dataset.2.organization = Roman1111111
+   general.dataset.2.repo_url = https://huggingface.co/Roman1111111/claude-opus-4.6-10000x
+   general.dataset.count = 3
+   general.file_type = 15
+   general.finetune = Claude-Opus-Reasoning-Distilled
+   general.languages = <str[3] sha 47a84d56062a>
+   general.license = apache-2.0
+   general.name = Qwen3.5 9B Claude 4.6 Opus Reasoning Distilled v2
+   general.quantization_version = 2
+   general.size_label = 9B
+   general.source.url = https://huggingface.co/Jackrong/Qwen3.5-9B-Claude-4.6-Opus-Reasoning-Distilled-v2
+   general.tags = <str[7] sha 7428a79db2e7>
+   general.type = model
+   general.url = https://huggingface.co/mradermacher/Qwen3.5-9B-Claude-4.6-Opus-Reasoning-Distilled-v2-GGUF
+   general.version = 4.6-v2
+   qwen35.attention.head_count = 16
+   qwen35.attention.head_count_kv = 4
+   qwen35.attention.key_length = 256
+   qwen35.attention.layer_norm_rms_epsilon = 9.999999974752427e-07
+   qwen35.attention.value_length = 256
+   qwen35.block_count = 32
+   qwen35.context_length = 262144
+   qwen35.embedding_length = 4096
+   qwen35.feed_forward_length = 12288
+   qwen35.full_attention_interval = 4
+   qwen35.rope.dimension_count = 64
+   qwen35.rope.dimension_sections = [11, 11, 10, 0]
+   qwen35.rope.freq_base = 10000000.0
+   qwen35.ssm.conv_kernel = 4
+   qwen35.ssm.group_count = 16
+   qwen35.ssm.inner_size = 4096
+   qwen35.ssm.state_size = 128
+   qwen35.ssm.time_step_rank = 32
+   tokenizer.ggml.eos_token_id = 248046
+   tokenizer.ggml.merges = <str[247587] sha 2d0d7c583fcd>
+   tokenizer.ggml.model = gpt2
+   tokenizer.ggml.pre = qwen35
+   tokenizer.ggml.token_type = <i[248320] sha d54439ef4819>
+   tokenizer.ggml.tokens = <str[248320] sha 49930cc8a751>
+   quant types {'Q6_K': 33, 'F32': 177, 'Q4_K': 217}
+   T output.weight [4096, 248320] Q6_K
+   T output_norm.weight [4096] F32
+   T token_embd.weight [4096, 248320] Q4_K
+   T blk.0.attn_gate.weight [4096, 4096] Q4_K
+   T blk.0.attn_norm.weight [4096] F32
+   T blk.0.attn_qkv.weight [4096, 8192] Q6_K
+   T blk.0.ffn_down.weight [12288, 4096] Q6_K
+   T blk.0.ffn_gate.weight [4096, 12288] Q4_K
+   T blk.0.ffn_up.weight [4096, 12288] Q4_K
+   T blk.0.post_attention_norm.weight [4096] F32
+   T blk.0.ssm_a [32] F32
+   T blk.0.ssm_alpha.weight [4096, 32] Q4_K
+   T blk.0.ssm_beta.weight [4096, 32] Q4_K
+   T blk.0.ssm_conv1d.weight [4, 8192] F32
+   T blk.0.ssm_dt.bias [32] F32
+   T blk.0.ssm_norm.weight [128] F32
+   T blk.0.ssm_out.weight [4096, 4096] Q4_K
+   T blk.3.attn_k.weight [4096, 1024] Q4_K
+   T blk.3.attn_k_norm.weight [256] F32
+   T blk.3.attn_norm.weight [4096] F32
+   T blk.3.attn_output.weight [4096, 4096] Q4_K
+   T blk.3.attn_q.weight [4096, 8192] Q4_K
+   T blk.3.attn_q_norm.weight [256] F32
+   T blk.3.attn_v.weight [4096, 1024] Q6_K
+   T blk.3.ffn_down.weight [12288, 4096] Q6_K
+   T blk.3.ffn_gate.weight [4096, 12288] Q4_K
+   T blk.3.ffn_up.weight [4096, 12288] Q4_K
+   T blk.3.post_attention_norm.weight [4096] F32
+== glm: mradermacher/Qwen3.5-9B-GLM5.1-Distill-v1-GGUF@8ad6a9f5c8 Qwen3.5-9B-GLM5.1-Distill-v1.Q4_K_M.gguf  gguf v3 arch qwen35 n_tensors 427 n_kv 57 data_start 10965696
+   general.architecture = qwen35
+   general.base_model.0.name = Qwen3.5 9B GLM5.1 Distill v1
+   general.base_model.0.organization = Jackrong
+   general.base_model.0.repo_url = https://huggingface.co/Jackrong/Qwen3.5-9B-GLM5.1-Distill-v1
+   general.base_model.0.version = v1
+   general.base_model.count = 1
+   general.basename = Qwen3.5
+   general.dataset.0.name = Qwen3.5 Reasoning 700x
+   general.dataset.0.organization = Jackrong
+   general.dataset.0.repo_url = https://huggingface.co/Jackrong/Qwen3.5-reasoning-700x
+   general.dataset.1.name = GLM 5.1 1000000x
+   general.dataset.1.organization = Kassadin88
+   general.dataset.1.repo_url = https://huggingface.co/Kassadin88/GLM-5.1-1000000x
+   general.dataset.count = 2
+   general.file_type = 15
+   general.finetune = GLM5.1-Distill
+   general.languages = <str[4] sha f869bb374c0c>
+   general.license = apache-2.0
+   general.name = Qwen3.5 9B GLM5.1 Distill v1
+   general.quantization_version = 2
+   general.size_label = 9B
+   general.source.url = https://huggingface.co/Jackrong/Qwen3.5-9B-GLM5.1-Distill-v1
+   general.tags = <str[27] sha e35ee4abd610>
+   general.type = model
+   general.url = https://huggingface.co/mradermacher/Qwen3.5-9B-GLM5.1-Distill-v1-GGUF
+   general.version = v1
+   qwen35.attention.head_count = 16
+   qwen35.attention.head_count_kv = 4
+   qwen35.attention.key_length = 256
+   qwen35.attention.layer_norm_rms_epsilon = 9.999999974752427e-07
+   qwen35.attention.value_length = 256
+   qwen35.block_count = 32
+   qwen35.context_length = 262144
+   qwen35.embedding_length = 4096
+   qwen35.feed_forward_length = 12288
+   qwen35.full_attention_interval = 4
+   qwen35.rope.dimension_count = 64
+   qwen35.rope.dimension_sections = [11, 11, 10, 0]
+   qwen35.rope.freq_base = 10000000.0
+   qwen35.ssm.conv_kernel = 4
+   qwen35.ssm.group_count = 16
+   qwen35.ssm.inner_size = 4096
+   qwen35.ssm.state_size = 128
+   qwen35.ssm.time_step_rank = 32
+   tokenizer.ggml.eos_token_id = 248046
+   tokenizer.ggml.merges = <str[247587] sha 2d0d7c583fcd>
+   tokenizer.ggml.model = gpt2
+   tokenizer.ggml.pre = qwen35
+   tokenizer.ggml.token_type = <i[248320] sha d54439ef4819>
+   tokenizer.ggml.tokens = <str[248320] sha 49930cc8a751>
+   quant types {'Q6_K': 33, 'F32': 177, 'Q4_K': 217}
+   T output.weight [4096, 248320] Q6_K
+   T output_norm.weight [4096] F32
+   T token_embd.weight [4096, 248320] Q4_K
+   T blk.0.attn_gate.weight [4096, 4096] Q4_K
+   T blk.0.attn_norm.weight [4096] F32
+   T blk.0.attn_qkv.weight [4096, 8192] Q6_K
+   T blk.0.ffn_down.weight [12288, 4096] Q6_K
+   T blk.0.ffn_gate.weight [4096, 12288] Q4_K
+   T blk.0.ffn_up.weight [4096, 12288] Q4_K
+   T blk.0.post_attention_norm.weight [4096] F32
+   T blk.0.ssm_a [32] F32
+   T blk.0.ssm_alpha.weight [4096, 32] Q4_K
+   T blk.0.ssm_beta.weight [4096, 32] Q4_K
+   T blk.0.ssm_conv1d.weight [4, 8192] F32
+   T blk.0.ssm_dt.bias [32] F32
+   T blk.0.ssm_norm.weight [128] F32
+   T blk.0.ssm_out.weight [4096, 4096] Q4_K
+   T blk.3.attn_k.weight [4096, 1024] Q4_K
+   T blk.3.attn_k_norm.weight [256] F32
+   T blk.3.attn_norm.weight [4096] F32
+   T blk.3.attn_output.weight [4096, 4096] Q4_K
+   T blk.3.attn_q.weight [4096, 8192] Q4_K
+   T blk.3.attn_q_norm.weight [256] F32
+   T blk.3.attn_v.weight [4096, 1024] Q6_K
+   T blk.3.ffn_down.weight [12288, 4096] Q6_K
+   T blk.3.ffn_gate.weight [4096, 12288] Q4_K
+   T blk.3.ffn_up.weight [4096, 12288] Q4_K
+   T blk.3.post_attention_norm.weight [4096] F32
+== kimi: mradermacher/Qwen3.5-9B-Kimi-k3-Distilled-GGUF@5172f92801 Qwen3.5-9B-Kimi-k3-Distilled.Q4_K_M.gguf  gguf v3 arch qwen35 n_tensors 442 n_kv 53 data_start 10969984
+   general.architecture = qwen35
+   general.base_model.0.name = Qwen3.5 9B
+   general.base_model.0.organization = Unsloth
+   general.base_model.0.repo_url = https://huggingface.co/unsloth/Qwen3.5-9B
+   general.base_model.count = 1
+   general.basename = Qwen3.5
+   general.dataset.0.name = Kimi K3 Coding And Debugging Traces
+   general.dataset.0.organization = Greghavens
+   general.dataset.0.repo_url = https://huggingface.co/greghavens/kimi-k3-coding-and-debugging-traces
+   general.dataset.count = 1
+   general.file_type = 15
+   general.finetune = Kimi-k3-Distilled
+   general.languages = <str[1] sha 6d045d0432f6>
+   general.license = apache-2.0
+   general.name = Qwen3.5 9B Kimi K3 Distilled
+   general.quantization_version = 2
+   general.size_label = 9B
+   general.source.url = https://huggingface.co/khazarai/Qwen3.5-9B-Kimi-k3-Distilled
+   general.tags = <str[10] sha fe34757de2d2>
+   general.type = model
+   general.url = https://huggingface.co/mradermacher/Qwen3.5-9B-Kimi-k3-Distilled-GGUF
+   qwen35.attention.head_count = 16
+   qwen35.attention.head_count_kv = 4
+   qwen35.attention.key_length = 256
+   qwen35.attention.layer_norm_rms_epsilon = 9.999999974752427e-07
+   qwen35.attention.value_length = 256
+   qwen35.block_count = 33
+   qwen35.context_length = 262144
+   qwen35.embedding_length = 4096
+   qwen35.feed_forward_length = 12288
+   qwen35.full_attention_interval = 4
+   qwen35.nextn_predict_layers = 1
+   qwen35.rope.dimension_count = 64
+   qwen35.rope.dimension_sections = [11, 11, 10, 0]
+   qwen35.rope.freq_base = 10000000.0
+   qwen35.ssm.conv_kernel = 4
+   qwen35.ssm.group_count = 16
+   qwen35.ssm.inner_size = 4096
+   qwen35.ssm.state_size = 128
+   qwen35.ssm.time_step_rank = 32
+   tokenizer.ggml.eos_token_id = 248046
+   tokenizer.ggml.merges = <str[247587] sha 2d0d7c583fcd>
+   tokenizer.ggml.model = gpt2
+   tokenizer.ggml.pre = qwen35
+   tokenizer.ggml.token_type = <i[248320] sha d54439ef4819>
+   tokenizer.ggml.tokens = <str[248320] sha 49930cc8a751>
+   quant types {'Q6_K': 35, 'F32': 184, 'Q4_K': 223}
+   T output.weight [4096, 248320] Q6_K
+   T output_norm.weight [4096] F32
+   T token_embd.weight [4096, 248320] Q4_K
+   T blk.0.attn_gate.weight [4096, 4096] Q4_K
+   T blk.0.attn_norm.weight [4096] F32
+   T blk.0.attn_qkv.weight [4096, 8192] Q6_K
+   T blk.0.ffn_down.weight [12288, 4096] Q6_K
+   T blk.0.ffn_gate.weight [4096, 12288] Q4_K
+   T blk.0.ffn_up.weight [4096, 12288] Q4_K
+   T blk.0.post_attention_norm.weight [4096] F32
+   T blk.0.ssm_a [32] F32
+   T blk.0.ssm_alpha.weight [4096, 32] Q4_K
+   T blk.0.ssm_beta.weight [4096, 32] Q4_K
+   T blk.0.ssm_conv1d.weight [4, 8192] F32
+   T blk.0.ssm_dt.bias [32] F32
+   T blk.0.ssm_norm.weight [128] F32
+   T blk.0.ssm_out.weight [4096, 4096] Q4_K
+   T blk.3.attn_k.weight [4096, 1024] Q4_K
+   T blk.3.attn_k_norm.weight [256] F32
+   T blk.3.attn_norm.weight [4096] F32
+   T blk.3.attn_output.weight [4096, 4096] Q4_K
+   T blk.3.attn_q.weight [4096, 8192] Q4_K
+   T blk.3.attn_q_norm.weight [256] F32
+   T blk.3.attn_v.weight [4096, 1024] Q6_K
+   T blk.3.ffn_down.weight [12288, 4096] Q6_K
+   T blk.3.ffn_gate.weight [4096, 12288] Q4_K
+   T blk.3.ffn_up.weight [4096, 12288] Q4_K
+   T blk.3.post_attention_norm.weight [4096] F32
+== dsv4f: mradermacher/Qwen3.5-9B-DeepSeek-V4-Flash-GGUF@c387443253 Qwen3.5-9B-DeepSeek-V4-Flash.Q4_K_M.gguf  gguf v3 arch qwen35 n_tensors 427 n_kv 53 data_start 10965248
+   general.architecture = qwen35
+   general.base_model.0.name = Qwen3.5 9B
+   general.base_model.0.organization = Unsloth
+   general.base_model.0.repo_url = https://huggingface.co/unsloth/Qwen3.5-9B
+   general.base_model.count = 1
+   general.basename = Qwen3.5
+   general.dataset.0.name = DeepSeek V4 Distill 8000x
+   general.dataset.0.organization = Jackrong
+   general.dataset.0.repo_url = https://huggingface.co/Jackrong/DeepSeek-V4-Distill-8000x
+   general.dataset.count = 1
+   general.file_type = 15
+   general.finetune = DeepSeek-Flash
+   general.languages = <str[6] sha adc86140edc6>
+   general.license = apache-2.0
+   general.name = Qwen3.5 9B DeepSeek V4 Flash
+   general.quantization_version = 2
+   general.size_label = 9B
+   general.source.url = https://huggingface.co/Jackrong/Qwen3.5-9B-DeepSeek-V4-Flash
+   general.tags = <str[15] sha 0ad5121ab3e9>
+   general.type = model
+   general.url = https://huggingface.co/mradermacher/Qwen3.5-9B-DeepSeek-V4-Flash-GGUF
+   general.version = V4
+   qwen35.attention.head_count = 16
+   qwen35.attention.head_count_kv = 4
+   qwen35.attention.key_length = 256
+   qwen35.attention.layer_norm_rms_epsilon = 9.999999974752427e-07
+   qwen35.attention.value_length = 256
+   qwen35.block_count = 32
+   qwen35.context_length = 262144
+   qwen35.embedding_length = 4096
+   qwen35.feed_forward_length = 12288
+   qwen35.full_attention_interval = 4
+   qwen35.rope.dimension_count = 64
+   qwen35.rope.dimension_sections = [11, 11, 10, 0]
+   qwen35.rope.freq_base = 10000000.0
+   qwen35.ssm.conv_kernel = 4
+   qwen35.ssm.group_count = 16
+   qwen35.ssm.inner_size = 4096
+   qwen35.ssm.state_size = 128
+   qwen35.ssm.time_step_rank = 32
+   tokenizer.ggml.eos_token_id = 248046
+   tokenizer.ggml.merges = <str[247587] sha 2d0d7c583fcd>
+   tokenizer.ggml.model = gpt2
+   tokenizer.ggml.pre = qwen35
+   tokenizer.ggml.token_type = <i[248320] sha d54439ef4819>
+   tokenizer.ggml.tokens = <str[248320] sha 49930cc8a751>
+   quant types {'Q6_K': 33, 'F32': 177, 'Q4_K': 217}
+   T output.weight [4096, 248320] Q6_K
+   T output_norm.weight [4096] F32
+   T token_embd.weight [4096, 248320] Q4_K
+   T blk.0.attn_gate.weight [4096, 4096] Q4_K
+   T blk.0.attn_norm.weight [4096] F32
+   T blk.0.attn_qkv.weight [4096, 8192] Q6_K
+   T blk.0.ffn_down.weight [12288, 4096] Q6_K
+   T blk.0.ffn_gate.weight [4096, 12288] Q4_K
+   T blk.0.ffn_up.weight [4096, 12288] Q4_K
+   T blk.0.post_attention_norm.weight [4096] F32
+   T blk.0.ssm_a [32] F32
+   T blk.0.ssm_alpha.weight [4096, 32] Q4_K
+   T blk.0.ssm_beta.weight [4096, 32] Q4_K
+   T blk.0.ssm_conv1d.weight [4, 8192] F32
+   T blk.0.ssm_dt.bias [32] F32
+   T blk.0.ssm_norm.weight [128] F32
+   T blk.0.ssm_out.weight [4096, 4096] Q4_K
+   T blk.3.attn_k.weight [4096, 1024] Q4_K
+   T blk.3.attn_k_norm.weight [256] F32
+   T blk.3.attn_norm.weight [4096] F32
+   T blk.3.attn_output.weight [4096, 4096] Q4_K
+   T blk.3.attn_q.weight [4096, 8192] Q4_K
+   T blk.3.attn_q_norm.weight [256] F32
+   T blk.3.attn_v.weight [4096, 1024] Q6_K
+   T blk.3.ffn_down.weight [12288, 4096] Q6_K
+   T blk.3.ffn_gate.weight [4096, 12288] Q4_K
+   T blk.3.ffn_up.weight [4096, 12288] Q4_K
+   T blk.3.post_attention_norm.weight [4096] F32
+== gemini: Jackrong/Qwen3.5-9B-Gemini-3.1-Pro-Reasoning-Distill-GGUF@2dccc73467 Qwen3.5-9B.Q4_K_M.gguf  gguf v3 arch qwen35 n_tensors 427 n_kv 35 data_start 10963840
+   general.architecture = qwen35
+   general.file_type = 15
+   general.name = Unsloth_Gguf_Cjioki1X
+   general.quantization_version = 2
+   general.quantized_by = Unsloth
+   general.repo_url = https://huggingface.co/unsloth
+   general.size_label = 9.0B
+   general.tags = <str[2] sha 09071a7de798>
+   general.type = model
+   qwen35.attention.head_count = 16
+   qwen35.attention.head_count_kv = 4
+   qwen35.attention.key_length = 256
+   qwen35.attention.layer_norm_rms_epsilon = 9.999999974752427e-07
+   qwen35.attention.value_length = 256
+   qwen35.block_count = 32
+   qwen35.context_length = 262144
+   qwen35.embedding_length = 4096
+   qwen35.feed_forward_length = 12288
+   qwen35.full_attention_interval = 4
+   qwen35.rope.dimension_count = 64
+   qwen35.rope.dimension_sections = [11, 11, 10, 0]
+   qwen35.rope.freq_base = 10000000.0
+   qwen35.ssm.conv_kernel = 4
+   qwen35.ssm.group_count = 16
+   qwen35.ssm.inner_size = 4096
+   qwen35.ssm.state_size = 128
+   qwen35.ssm.time_step_rank = 32
+   tokenizer.ggml.eos_token_id = 248046
+   tokenizer.ggml.merges = <str[247587] sha 2d0d7c583fcd>
+   tokenizer.ggml.model = gpt2
+   tokenizer.ggml.pre = qwen35
+   tokenizer.ggml.token_type = <i[248320] sha d54439ef4819>
+   tokenizer.ggml.tokens = <str[248320] sha 49930cc8a751>
+   quant types {'Q6_K': 49, 'F32': 177, 'Q4_K': 201}
+   T output.weight [4096, 248320] Q6_K
+   T output_norm.weight [4096] F32
+   T token_embd.weight [4096, 248320] Q4_K
+   T blk.0.attn_gate.weight [4096, 4096] Q4_K
+   T blk.0.attn_norm.weight [4096] F32
+   T blk.0.attn_qkv.weight [4096, 8192] Q6_K
+   T blk.0.ffn_down.weight [12288, 4096] Q6_K
+   T blk.0.ffn_gate.weight [4096, 12288] Q4_K
+   T blk.0.ffn_up.weight [4096, 12288] Q4_K
+   T blk.0.post_attention_norm.weight [4096] F32
+   T blk.0.ssm_a [32] F32
+   T blk.0.ssm_alpha.weight [4096, 32] Q4_K
+   T blk.0.ssm_beta.weight [4096, 32] Q4_K
+   T blk.0.ssm_conv1d.weight [4, 8192] F32
+   T blk.0.ssm_dt.bias [32] F32
+   T blk.0.ssm_norm.weight [128] F32
+   T blk.0.ssm_out.weight [4096, 4096] Q4_K
+   T blk.3.attn_k.weight [4096, 1024] Q4_K
+   T blk.3.attn_k_norm.weight [256] F32
+   T blk.3.attn_norm.weight [4096] F32
+   T blk.3.attn_output.weight [4096, 4096] Q4_K
+   T blk.3.attn_q.weight [4096, 8192] Q4_K
+   T blk.3.attn_q_norm.weight [256] F32
+   T blk.3.attn_v.weight [4096, 1024] Q6_K
+   T blk.3.ffn_down.weight [12288, 4096] Q6_K
+   T blk.3.ffn_gate.weight [4096, 12288] Q4_K
+   T blk.3.ffn_up.weight [4096, 12288] Q4_K
+   T blk.3.post_attention_norm.weight [4096] F32

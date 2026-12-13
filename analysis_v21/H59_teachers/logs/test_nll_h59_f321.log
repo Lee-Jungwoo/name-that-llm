@@ -1,0 +1,10 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+loaded tiny 56 tensors in 0s; gpu 0.00 GiB
+tiny 3/3 1s 0.191s/row nll/tok 12.783 peak 0.00GiB
+== H59 NLL DONE tiny rows 3/3 nll/tok 12.783 score 1s total 6s stopped ''
+ [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+Q8_0 tensors 0; rows 3; max |lp diff| 0.0038; corr 1.00000; mean lp ours -12.783 ref -12.783
+== H59 TEST F32 FAIL tol (0.001, 0.99999)
