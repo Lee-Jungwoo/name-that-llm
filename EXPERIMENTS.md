@@ -7888,6 +7888,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - H14 E2 Δ: K2 +0.0022 · K13 +0.0055 · P19 +0.0164 · FULL +0.1119 · **D13 −0.0025 [−0.0112, +0.0058]**(LA +0.0027). 라벨 겹친 묶음 K2 0.6 % · D13 17.6 % → 겹침은 크기가 아니라 밀도에서 나옴.
 - D13 다시 잼: H50 V1 −0.0015 · H19 rcc +0.0091 · H25 +0.0054(모두 2 SD 안). DG: P19 바뀐 행 9 < 20 → NO_LEVER. 자세한 것 `analysis_v21/H60_grpframe/result.md`.
 
+## 실험 21-H64. 묶음 재고 11단계 합친 판(R74, S8 30회 3.2 ②) — Bn · Cq 두 바탕 모두 FAIL → 묶음 재고 한꺼번에 닫음 제안 (서버 CPU 약 10분, GPU 0, 제출 0)
+- design `684b11a` · K0 `c95ed69`(결과 전). 고르기 규칙(카드 바탕 단독 Δ > 0 묶음 ∧ GPU 없이 다시 걸 수 있음) → 11개 전부: q14_seth · am_mt_lgb · jj qwen3-1.7b · rs exp020 → H49 ATLAS 8B → H61 14B Gemini → H53 Glo → H43 짝 → H19 셀 + H33 LM → H31 4B 결투(A 순서). K0 11개 모두 카드 값 재현.
+- **Cq: 합친 +0.0093 [+0.0000, +0.0194] 98/73 < T 0.0160(max 단독 q14_seth +0.0063 + 2SD 0.0097) FAIL. Bn: +0.0193 [+0.0075, +0.0304] < T 0.0282(q14_seth +0.0152 + 0.0130) FAIL.** H19 셀 단독 B0 +0.0115 → Bn +0.0067 → Cq +0.0037. CPU 부분집합(Glo · 짝 · H19 · LM) Cq +0.0011. 자세한 것 `analysis_v21/H64_bundle/result.md`.
+
 ## 실험 21-H63. 공개 정직 OOF · 단계 14장(R1 agy R82 2차) Cq 거르기 + E14v2 재현 — 주 줄 44 PASS 0 · BUNDLE 3(q14_seth +0.0063) · E14v2 재현 FAIL → 출처 불명으로 닫음 (서버 CPU 약 16분, 받기 23MB, GPU 0, 제출 0)
 - design `de44d9a` · 덧붙임 1 `c4cdbcc`(결과 전). 틀 · 문턱 v21-H62 그대로(Cq 0.7302, Cql 0.7283, G0 ~ G3).
 - BUNDLE: siddhantrajhans q14_seth(Apache) Cq 위 +0.0063 [−0.0004, +0.0133] 57/40(2SD 0.0073), Cql +0.0070 · amanatar mt_lgb +0.0019 · msamarth lik_qwen3_8b +0.0004(unknown). FAIL: navigator63 Run6A 540행(= B0 fold 0이라 주 대리 몫 0; 540행 안 참고 바꾸기 +0.0093 < 2SD 0.0213) · chatc PB115 · amanatar 비선형 8 · 깊이 15 · MiniCPM5 · Gemma-3-1B · andreshzapke 5 · kirito1sasa · msamarth 5. yukailiu는 공식 2,699행으로 학습(G1 사전 FAIL). OLMo-2 · ArcFace DeBERTa · ifuurh · rudrabhaskar 대리 없음(GPU).
