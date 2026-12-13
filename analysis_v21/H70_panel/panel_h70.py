@@ -77,7 +77,7 @@ def near_dup(panel_texts, train_texts):
         for i, t in enumerate(panel_texts):
             w = words(t); ex[i] = hash(' '.join(w)) in exact
             if len(w) >= 8:
-                q = np.fromiter((hash(tuple(w[j:j + 8])) for j in range(len(w) - 7)), dtype=np.int64); cont[i] = np.isin(q, H).mean()
+                q = np.fromiter((hash(tuple(w[j:j + 8])) for j in range(len(w) - 7)), dtype=np.int64); k = np.minimum(np.searchsorted(H, q), len(H) - 1); cont[i] = (H[k] == q).mean()   # 정렬된 H에 이분 탐색(np.isin은 행마다 다시 정렬해 느림)
         log(f'{n_rows_note}: rows {n} uniq8 {len(H)} exact {int(ex.sum())} cont>=0.8 {int((cont >= 0.8).sum())} cont>=0.5 {int((cont >= 0.5).sum())}')
         return ex, cont
     ex_p, c_p = contain(POOL20, 'pool20'); ex_a, c_a = contain(ADISAK, 'adisak')
