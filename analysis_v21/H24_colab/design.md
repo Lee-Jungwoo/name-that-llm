@@ -115,3 +115,10 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
 - 일: v21-H37 design 덧붙임 3의 T(T4 1장, train 200행 random_state=2, full LoRA, 토막 둘 forward 합 / 행 = s₁)를 Colab T4로. 코드는 H37 것 그대로(`q38r_split.py` sha256 21ccb5f3…, `q38r_reader.py` 14a7fc74…), 러너 `vm_run_h37t.sh`(run_pc37.sh 꼴: HF greghavens rev 26157380 7 샤드 sha256 → 두 토막 → `p0 --timing 200 --bs 4`). 입력 = H37 pc_in과 같은 5개(SHA256SUMS 일치 확인).
 - 문턱은 H37 덧붙임 3 · 4 그대로(R ≥ 0.90 ∧ P ≥ 0.5 ∧ C; T 1,584 s는 H37 · S1 몫). 내 산출 = s₁(full) · s(off) · 토막 올리기 s · peak · `nvidia-smi -L` · R · C · P 재확인 → S1 status(`make_h37.py --s-row`).
 - Colab 환경(09:3x 확인): T4, 디스크 113GB, RAM 12GB, transformers 5.24.1 · torch 2.14.1 · qwen3_5 import OK, bnb는 pip. 하드 50분.
+
+## 카드 R2C-03: ATLAS 8B Claude source 이어 학습(H46 글) (S1 10:0x; 결과 전 커밋)
+- 일(`atlas_train_c.py`, 러너 `vm_run_r2c03.sh`): atl8_stage1 그대로 올리고(fp16, 임베딩 · lm_head CPU) 기존 A · B · control 얼림. 학습 몫 = **Claude source 0 ~ 4 전용 덧 Δb(v_proj · o_proj, 0 초기화) + 덧 Δcontrol** — 다른 가족 source · 공유 A는 안 바뀜(기본 = '기존 head만 이어 학습'; Ortho-Hydra 직교 기저는 안 함). 목적 = 라벨 source로 그 글의 토큰 평균 NLL(stage 1 꼴의 우도). AdamW lr 1e-4(20 step warmup), bs 2(같은 라벨), 256토큰, grad ckpt, fp16 GradScaler, lm_head는 앞 · 뒤 모두 vocab 조각 흘리기. 시간 맞춤: 마감(T0 + 48분) − Claude 행 점수 예약(1,121 × 5 × 0.20 s + dev + 150 s)까지 학습.
+- 자료: H46 `gen_main1/2.parquet` keep 9,985글(공식 Claude 5종, Open Pool v13 프롬프트 중 near-train 깃발 뺀 새 프롬프트 — train 프롬프트와 겹침 없음). 프롬프트 묶음 30개를 dev로 떼서 라벨당 10글(50글) dev 5-way 정확도(학습 전 · 뒤) 기록.
+- **H39 · H46과 다른 점(한 줄)**: 그쪽은 판별용 n-gram · TF-IDF head에 글만 더해 rt head와 겹쳐 0이 됐고, 이쪽은 이미 PASS한 **우도 기반 생성 판독기(source별 LM)** 를 같은 프롬프트에 5종이 함께 쓴 공식 글로 맞춰 source 사이 우도 차(퓨전 특징)를 직접 날카롭게 함.
+- 관문: 학습 전 공개 16행 재현(중심화 max|Δ| < 0.01) — 아니면 멈춤.
+- 판정(`judge_r2c03.py`, H48 틀): 바탕 = B + q38r4 + ATLAS(GPT · Claude 원래) 0.7398, 새 Claude 점수를 같은 1,121행에서 같은 fuse로 한 번 더 더함. **PASS** = Δ ≥ max(+0.006, 2 SD) ∧ 95 % 아래 > 0 ∧ Claude 고침 > 1.5 × 망침; 묶음 0 < Δ; FAIL Δ ≤ 0; 점수 빈 행 있으면 미결. 참고 = 바꿔 끼우기(원래 Claude 대신 새 것). selftest(`logs/selftest_r2c03.log`): 원래 점수 그대로 넣으면 Δ −0.0018(바꿔 끼우기 정확히 0) · 정답 누설 +0.0479 PASS.
