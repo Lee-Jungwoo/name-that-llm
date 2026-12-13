@@ -1,0 +1,125 @@
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 13.91it/s]
+part 0 (0, 32) tensors 426 GB 0.07
+part 1 (32, 64) tensors 425 GB 0.0
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 8734.12it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /tmp/tmpjsll0fiz/parts/part0
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[   12.6s] part 0 {'n_lin4': 248, 'lin_params': 864256, 'n_delta': 24, 'part': 0, 'layers': [0, 32], 'load_s': 0.4, 'lora_modules': 200, 'gpu_gib': 0}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[   13.7s] P1 part 0 bs2_off: 0.87s  0.1089 s/row
+[   15.0s] P1 part 0 bs2_full: 1.13s  0.1414 s/row
+[   15.9s] P1 part 0 bs4_off: 0.64s  0.0803 s/row
+[   17.1s] P1 part 0 bs4_full: 0.82s  0.1019 s/row
+USDT:2026-12-13 15:54:52 2506283:2506283 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-13 15:54:53 2506283:2506283 SyncActivityProfilerHandler.cpp:46] profiler_stop
+-----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                 Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                             aten::mm        25.83%     150.952ms        25.90%     151.365ms     233.588us           648  
+                                            aten::bmm        10.67%      62.325ms        11.21%      65.524ms     124.099us           528  
+    aten::_scaled_dot_product_flash_attention_for_cpu         5.94%      34.728ms         5.98%      34.952ms       4.369ms             8  
+                                                DELTA         5.92%      34.580ms        39.32%     229.739ms       9.572ms            24  
+                                            aten::mul         4.93%      28.818ms         5.43%      31.740ms      32.823us           967  
+                                          aten::copy_         4.65%      27.199ms         4.65%      27.199ms      25.348us          1073  
+                                                 LORA         4.65%      27.196ms        21.09%     123.235ms     616.174us           200  
+                        aten::linalg_solve_triangular         4.27%      24.956ms         5.31%      31.001ms     645.849us            48  
+                                            aten::exp         3.93%      22.966ms         3.93%      22.966ms     159.489us           144  
+                                                 LIN4         3.80%      22.210ms        18.24%     106.553ms     429.649us           248  
+                                           aten::silu         3.68%      21.479ms         3.68%      21.479ms     268.493us            80  
+                                            aten::add         2.28%      13.346ms         2.52%      14.747ms      18.882us           781  
+                             aten::mkldnn_convolution         2.14%      12.482ms         2.75%      16.063ms     669.300us            24  
+                                         aten::matmul         2.12%      12.415ms        40.47%     236.480ms     201.089us          1176  
+                                   aten::masked_fill_         1.66%       9.682ms         1.66%       9.682ms     403.399us            24  
+                                            aten::sum         1.63%       9.553ms         1.70%       9.956ms      61.836us           161  
+                                     aten::as_strided         1.25%       7.301ms         1.25%       7.301ms       1.751us          4169  
+                                            aten::pow         0.93%       5.462ms         0.96%       5.619ms      53.518us           105  
+                                            aten::sub         0.84%       4.932ms         0.84%       4.932ms      29.355us           168  
+                                   aten::resolve_conj         0.62%       3.612ms         0.62%       3.612ms       0.142us         25392  
+                                        aten::reshape         0.56%       3.273ms         1.38%       8.085ms       3.927us          2059  
+                                          aten::where         0.50%       2.920ms         1.00%       5.820ms     363.769us            16  
+                                           aten::div_         0.43%       2.527ms         0.64%       3.729ms      34.852us           107  
+                                              aten::t         0.41%       2.398ms         0.87%       5.091ms       7.856us           648  
+                                      aten::transpose         0.41%       2.398ms         1.25%       7.280ms       5.909us          1232  
+                                             aten::to         0.41%       2.372ms         1.24%       7.272ms       3.718us          1956  
+                                         aten::linear         0.36%       2.132ms        28.45%     166.218ms     256.509us           648  
+                                       aten::_to_copy         0.34%       1.966ms         0.84%       4.901ms       8.223us           596  
+                   aten::scaled_dot_product_attention         0.32%       1.897ms         6.82%      39.829ms       4.979ms             8  
+                                   aten::_unsafe_view         0.29%       1.666ms         0.29%       1.666ms       1.353us          1232  
+-----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 584.327ms
+
+[   23.3s] P2 part 0 {"wall_s": 0.64, "kernel_sum_s": 0, "scope_s": {"LIN4": 0.0, "LORA": 0.0, "DELTA": 0.0, "DELTA_T": 0.0, "SDPA": 0.0}, "kernel_groups_s": {"dequant": 0.0, "trsm": 0.0, "attention": 0.0, "gemm": 0.0, "other": 0.0}}
+[   23.9s] P3 part 0 {'wall_s': 0.568, 'scope_s': {'LIN4': 0.093, 'LORA': 0.105, 'DELTA': 0.193, 'DELTA_T': 0.0, 'SDPA': 0.057}, 'rest_s': 0.119}
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 15), got 248044. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 15), got 248044. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/425 [00:00<?, ?it/s]Loading weights: 100%|██████████| 425/425 [00:00<00:00, 11081.21it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /tmp/tmpjsll0fiz/parts/part1
+Key                                      | Status  | 
+-----------------------------------------+---------+-
+model.language_model.embed_tokens.weight | MISSING | 
+score.weight                             | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[   24.8s] part 1 {'n_lin4': 248, 'lin_params': 864256, 'n_delta': 24, 'part': 1, 'layers': [32, 64], 'load_s': 0.4, 'lora_modules': 200, 'gpu_gib': 0}
+[   25.9s] P1 part 1 bs2_off: 0.97s  0.1208 s/row
+[   27.5s] P1 part 1 bs2_full: 1.30s  0.1629 s/row
+[   28.5s] P1 part 1 bs4_off: 0.75s  0.0944 s/row
+[   30.4s] P1 part 1 bs4_full: 1.00s  0.1255 s/row
+USDT:2026-12-13 15:55:05 2506283:2506283 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-13 15:55:06 2506283:2506283 SyncActivityProfilerHandler.cpp:46] profiler_stop
+-----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                 Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                             aten::mm        27.10%     190.312ms        27.14%     190.637ms     294.193us           648  
+                                            aten::bmm        10.53%      73.927ms        11.00%      77.280ms     146.363us           528  
+                                                DELTA         6.77%      47.522ms        38.76%     272.188ms      11.341ms            24  
+    aten::_scaled_dot_product_flash_attention_for_cpu         5.39%      37.842ms         5.43%      38.148ms       4.768ms             8  
+                                            aten::mul         5.31%      37.283ms         6.19%      43.483ms      44.874us           969  
+                                                 LORA         5.21%      36.606ms        20.95%     147.147ms     735.737us           200  
+                        aten::linalg_solve_triangular         4.50%      31.619ms         5.68%      39.898ms     831.205us            48  
+                                          aten::copy_         4.36%      30.623ms         4.36%      30.623ms      28.487us          1075  
+                                           aten::silu         3.77%      26.487ms         3.77%      26.487ms     331.082us            80  
+                                                 LIN4         3.45%      24.227ms        20.90%     146.816ms     591.998us           248  
+                                            aten::exp         3.31%      23.251ms         3.31%      23.251ms     161.464us           144  
+                                            aten::add         2.08%      14.618ms         2.30%      16.126ms      20.647us           781  
+                                            aten::sum         2.02%      14.170ms         2.09%      14.681ms      87.908us           167  
+                             aten::mkldnn_convolution         1.92%      13.451ms         2.34%      16.434ms     684.753us            24  
+                                         aten::matmul         1.80%      12.648ms        41.20%     289.317ms     246.018us          1176  
+                                   aten::masked_fill_         1.67%      11.746ms         1.67%      11.746ms     489.415us            24  
+                                     aten::as_strided         0.73%       5.160ms         0.73%       5.160ms       1.237us          4173  
+                                       aten::_to_copy         0.72%       5.060ms         1.17%       8.213ms      13.734us           598  
+                                            aten::sub         0.71%       4.958ms         0.71%       4.958ms      29.514us           168  
+                                   aten::resolve_conj         0.52%       3.678ms         0.52%       3.678ms       0.145us         25392  
+                                        aten::reshape         0.47%       3.287ms         1.14%       8.000ms       3.887us          2058  
+                                          aten::empty         0.46%       3.257ms         0.46%       3.257ms       6.703us           486  
+                                          aten::where         0.46%       3.204ms         0.91%       6.385ms     399.036us            16  
+                                            aten::pow         0.43%       3.020ms         0.46%       3.196ms      30.443us           105  
+                                   aten::_unsafe_view         0.42%       2.981ms         0.42%       2.981ms       2.420us          1232  
+                                           aten::div_         0.41%       2.910ms         0.59%       4.163ms      38.190us           109  
+                                              aten::t         0.40%       2.798ms         0.86%       6.005ms       9.267us           648  
+                                       aten::softplus         0.38%       2.659ms         0.38%       2.659ms     110.776us            24  
+                                      aten::transpose         0.37%       2.587ms         0.68%       4.786ms       3.885us          1232  
+                                             aten::to         0.34%       2.376ms         1.51%      10.588ms       5.375us          1970  
+-----------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 702.307ms
+
+[   38.9s] P2 part 1 {"wall_s": 0.776, "kernel_sum_s": 0, "scope_s": {"LIN4": 0.0, "LORA": 0.0, "DELTA": 0.0, "DELTA_T": 0.0, "SDPA": 0.0}, "kernel_groups_s": {"dequant": 0.0, "trsm": 0.0, "attention": 0.0, "gemm": 0.0, "other": 0.0}}
+[   39.6s] P3 part 1 {'wall_s': 0.664, 'scope_s': {'LIN4': 0.112, 'LORA': 0.124, 'DELTA': 0.237, 'DELTA_T': 0.0, 'SDPA': 0.038}, 'rest_s': 0.153}
+[   40.2s] summary {"P2_wall_s": 1.416, "category_s": {"dequant": 0.0, "base_gemm_etc": 0.0, "lora": 0.0, "deltanet": 0.0, "sdpa": 0.0, "gpu_idle": 1.416, "other": 0.0}, "category_frac": {"dequant": 0.0, "base_gemm_etc": 0.0, "lora": 0.0, "deltanet": 0.0, "sdpa": 0.0, "gpu_idle": 1.0, "other": 0.0}, "rule_ge_40": ["gpu_idle"], "verdict": "lever: gpu_idle", "s_per_row": {"bs2_off": 0.2296, "bs2_full": 0.3043, "bs4_off": 0.1746, "bs4_full": 0.2275}, "lora_ratio": {"2": 1.325, "4": 1.303}, "best_full_s_row": 0.2275, "speedup_vs_bs4_full": 1.338, "t4_s_row_est": 0.643, "cover_est": 0.334, "tflops": {"bs2_off": 0.0, "bs2_full": 0.0, "bs4_off": 0.0, "bs4_full": 0.0}, "lin_params": 1728512}
+== H69 PROF DONE ==
+PASS P1 all configs timed in both parts  [{'bs2_off': {'part0': 0.871, 'part1': 0.966}, 'bs2_full': {'part0': 1.131, 'part1': 1.303}, 'bs4_off': {'part0': 0.642, 'part1': 0.755}, 'bs4_full': {'part0': 0.816, 'part1': 1.004}}]
+PASS part 0 scopes fired (LIN4, LORA, SDPA, DELTA or DELTA_T)  [{'LIN4': 248, 'LORA': 200, 'DELTA': 24, 'DELTA_T': 0, 'SDPA': 8}]
+PASS part 0 P3 sync scopes > 0  [{'wall_s': 0.568, 'scope_s': {'LIN4': 0.093, 'LORA': 0.105, 'DELTA': 0.193, 'DELTA_T': 0.0, 'SDPA': 0.057}, 'rest_s': 0.119}]
+PASS part 1 scopes fired (LIN4, LORA, SDPA, DELTA or DELTA_T)  [{'LIN4': 248, 'LORA': 200, 'DELTA': 24, 'DELTA_T': 0, 'SDPA': 8}]
+PASS part 1 P3 sync scopes > 0  [{'wall_s': 0.664, 'scope_s': {'LIN4': 0.112, 'LORA': 0.124, 'DELTA': 0.237, 'DELTA_T': 0.0, 'SDPA': 0.038}, 'rest_s': 0.153}]
+PASS summary keys  [['P2_wall_s', 'category_s', 'category_frac', 'rule_ge_40', 'verdict', 's_per_row', 'lora_ratio', 'best_full_s_row', 'speedup_vs_bs4_full', 't4_s_row_est', 'cover_est', 'tflops', 'lin_params']]
+PASS LoRA modules per part = 200  [[200, 200]]
+{"P2_wall_s": 1.416, "category_s": {"dequant": 0.0, "base_gemm_etc": 0.0, "lora": 0.0, "deltanet": 0.0, "sdpa": 0.0, "gpu_idle": 1.416, "other": 0.0}, "category_frac": {"dequant": 0.0, "base_gemm_etc": 0.0, "lora": 0.0, "deltanet": 0.0, "sdpa": 0.0, "gpu_idle": 1.0, "other": 0.0}, "rule_ge_40": ["gpu_idle"], "verdict": "lever: gpu_idle", "s_per_row": {"bs2_off": 0.2296, "bs2_full": 0.3043, "bs4_off": 0.1746, "bs4_full": 0.2275}, "lora_ratio": {"2": 1.325, "4": 1.303}, "best_full_s_row": 0.2275, "speedup_vs_bs4_full": 1.338, "t4_s_row_est": 0.643, "cover_est": 0.334, "tflops": {"bs2_off": 0.0, "bs2_full": 0.0, "bs4_off": 0.0, "bs4_full": 0.0}, "lin_params": 1728512}
+== H69 PROF SMOKE PASS ==
