@@ -1,0 +1,36 @@
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 48.13it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 256/398 [00:00<00:00, 2555.69it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2902.20it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 258/398 [00:00<00:00, 2562.55it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2953.10it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 246/398 [00:00<00:00, 2435.85it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3331.38it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4642.21it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 291/398 [00:00<00:00, 2907.71it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3642.83it/s]
+ are this adapter OOF rows)
+[     12s] unit q1 adapter f1 r4 a8 1s (0.037 s/row) | best variant vs public mean_nobos_pre median cos -0.0279 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     13s] unit q1 adapter f2 r4 a8 1s (0.032 s/row) | best variant vs public mean_all_post median cos 0.0666 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     14s] unit q1 adapter f3 r4 a8 1s (0.032 s/row) | best variant vs public last_post median cos 0.0756 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     15s] unit q1 adapter f4 r4 a8 1s (0.034 s/row) | best variant vs public mean_nobos_post median cos 0.2279 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     16s] unit q2 adapter f0 r4 a8 1s (0.033 s/row) | best variant vs public last_post median cos 0.0598 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     16s] unit q2 adapter f1 r4 a8 1s (0.033 s/row) | best variant vs public last_post median cos 0.1297 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     17s] unit q2 adapter f2 r4 a8 1s (0.033 s/row) | best variant vs public last_pre median cos -0.0196 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     18s] unit q2 adapter f3 r4 a8 1s (0.034 s/row) | best variant vs public last_post median cos 0.0311 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     19s] unit q2 adapter f4 r4 a8 1s (0.033 s/row) | best variant vs public last_post median cos 0.0185 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     20s] unit q3 adapter f0 r4 a8 1s (0.033 s/row) | best variant vs public last_post median cos 0.1043 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     21s] unit q3 adapter f1 r4 a8 1s (0.033 s/row) | best variant vs public last_post median cos 0.0071 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     22s] unit q3 adapter f2 r4 a8 1s (0.033 s/row) | best variant vs public mean_all_post median cos 0.1813 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     23s] unit q3 adapter f3 r4 a8 1s (0.034 s/row) | best variant vs public mean_nobos_post median cos 0.0757 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     24s] unit q3 adapter f4 r4 a8 1s (0.033 s/row) | best variant vs public last_post median cos 0.1552 (all rows of this quarter; only ~1/5 are this adapter OOF rows)
+[     24s] full quarters [0, 1, 2, 3] rows 90
+[     24s] stats {"rows": 90, "variant": "mean_nobos_post", "G1_median_cos": 1.0, "G1_cos_by_variant": {"mean_all_post": 0.9996, "mean_nobos_post": 1.0, "last_post": 0.48773, "mean_all_pre": 0.7777, "mean_nobos_pre": 0.77741, "last_pre": 0.37689}, "fold_rule": "cos", "fold_cos_vs_judge_agree": 0.2, "fold_sizes": [18, 18, 18, 18, 18], "prompt_disjoint": true, "oof_abs_acc": 0.1, "inbag_abs_acc_mean": 0.0556, "mid_checks": [[0, 0, "last_post", 0.0577], [1, 0, "mean_all_post", 0.0697], [2, 0, "last_pre", -0.0103], [3, 0, "last_pre", -0.005], [4, 0, "mean_nobos_post", 0.0878], [0, 1, "mean_all_post", 0.0161], [1, 1, "mean_nobos_pre", -0.0279], [2, 1, "mean_all_post", 0.0666], [3, 1, "last_post", 0.0756], [4, 1, "mean_nobos_post", 0.2279], [0, 2, "last_post", 0.0598], [1, 2, "last_post", 0.1297], [2, 2, "last_pre", -0.0196], [3, 2, "last_post", 0.0311], [4, 2, "last_post", 0.0185], [0, 3, "last_post", 0.1043], [1, 3, "last_post", 0.0071], [2, 3, "mean_all_post", 0.1813], [3, 3, "mean_nobos_post", 0.0757], [4, 3, "last_post", 0.1552]], "unit_s": [[0.800000011920929, 0.699999988079071, 0.699999988079071, 0.699999988079071], [0.800000011920929, 0.8999999761581421, 0.699999988079071, 0.699999988079071], [0.800000011920929, 0.699999988079071, 0.699999988079071, 0.699999988079071], [0.699999988079071, 0.699999988079071, 0.699999988079071, 0.699999988079071], [0.699999988079071, 0.800000011920929, 0.699999988079071, 0.699999988079071]], "stopped": ""}
+== H66 PROBE DONE 20/20 G1 1.0 rule cos oof_abs_acc 0.1
+
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4046.68it/s]
+
+stats {"rows": 90, "variant": "mean_nobos_post", "G1_median_cos": 1.0, "G1_cos_by_variant": {"mean_all_post": 0.9996, "mean_nobos_post": 1.0, "last_post": 0.48773, "mean_all_pre": 0.7777, "mean_nobos_pre": 0.77741, "last_pre": 0.37689}, "fold_rule": "cos", "fold_cos_vs_judge_agree": 0.2, "fold_sizes": [18, 18, 18, 18, 18], "prompt_disjoint": true, "oof_abs_acc": 0.1, "inbag_abs_acc_mean": 0.0556, "unit_s": [[0.800000011920929, 0.699999988079071, 0.699999988079071, 0.699999988079071], [0.800000011920929, 0.8999999761581421, 0.699999988079071, 0.699999988079071], [0.800000011920929, 0.699999988079071, 0.699999988079071, 0.699999988079071], [0.699999988079071, 0.699999988079071, 0.699999988079071, 0.699999988079071], [0.699999988079071, 0.800000011920929, 0.699999988079071, 0.699999988079071]], "stopped": ""}
+PASS T1 exit0+20/20
+PASS T2 G1 variant mean_nobos_post cos>=0.999
+PASS T3 folds recovered, prompt-disjoint
+PASS T4 oof_abs == merged ref (max |d| 8.14e-03, scale 57.5, rel 1.4e-04 < 1e-3; fp16 feature storage ulp)
+PASS T5 labels order
+== H66 DRYRUN PASS (28s probe, tmp /tmp/claude-1001/s/075512442197/scratchpad/h66dry_59ouk1dy)
