@@ -1,0 +1,29 @@
+80e8212 v21-H68 R55 고침: 토크나이저를 H22 Tok(spm 직접)으로 — PC transformers 5.24 spm→fast 변환 tiktoken FAIL(17:18), 서버 dry-run2 spm만 둔 판 EXIT 0
+52 MiB
+2
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  warnings.warn(
+  model.train(); yt = torch.as_tensor(y, device=dev); st = 0
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  loss = (l_ce + a.lam * l_sb) / len(steps[st]); loss.backward(); ls.append((float(l_ce), float(l_sb)))
+[17:19:47 +  0.1m] CHECK {"stage": "A", "step": 1, "total": 4, "frac": 0.25, "min": 0.05, "h46_dev_ba": 0.2, "train_claude_ba": 0.2}
+[17:19:51 +  0.2m] CHECK {"stage": "A", "step": 2, "total": 4, "frac": 0.5, "min": 0.12, "h46_dev_ba": 0.2, "train_claude_ba": 0.2}
+[17:19:55 +  0.3m] CHECK {"stage": "A", "step": 3, "total": 4, "frac": 0.75, "min": 0.18, "h46_dev_ba": 0.2, "train_claude_ba": 0.2}
+[17:19:57 +  0.3m] A step 4/4 ce 1.6084 sib 1.6010 lr 0.00e+00
+[17:19:59 +  0.3m] CHECK {"stage": "A", "step": 4, "total": 4, "frac": 1.0, "min": 0.24, "h46_dev_ba": 0.2, "train_claude_ba": 0.2}
+[17:20:00 +  0.4m] HA scored (179, 5) train Claude BA 0.2
+[17:20:04 +  0.4m] B0 step 2/2 ce 1.6163 sib 1.5334 lr 0.00e+00
+[17:20:04 +  0.4m] CHECK {"stage": "B0", "step": 2, "total": 2, "frac": 1.0, "min": 0.05, "fold": 0, "fold_claude_ba": 0.2}
+[17:20:05 +  0.4m] B0 done: fold Claude BA 0.2000
+[17:20:08 +  0.5m] B1 step 2/2 ce 1.6247 sib 1.6182 lr 0.00e+00
+[17:20:09 +  0.5m] CHECK {"stage": "B1", "step": 2, "total": 2, "frac": 1.0, "min": 0.06, "fold": 1, "fold_claude_ba": 0.2}
+[17:20:09 +  0.5m] B1 done: fold Claude BA 0.2000
+[17:20:11 +  0.5m] B3 step 1/1 ce 1.6134 sib 1.5811 lr 0.00e+00
+[17:20:12 +  0.6m] CHECK {"stage": "B3", "step": 1, "total": 1, "frac": 1.0, "min": 0.04, "fold": 3, "fold_claude_ba": 0.2}
+[17:20:13 +  0.6m] B3 done: fold Claude BA 0.2000
+[17:20:16 +  0.6m] B4 step 2/2 ce 1.6759 sib 1.6662 lr 0.00e+00
+[17:20:16 +  0.6m] CHECK {"stage": "B4", "step": 2, "total": 2, "frac": 1.0, "min": 0.05, "fold": 4, "fold_claude_ba": 0.2}
+[17:20:17 +  0.6m] B4 done: fold Claude BA 0.2000
+[17:20:17 +  0.6m] == H68 TRAIN DONE {"ba_HA_claude": 0.2, "ba_HB_claude": 0.2, "hb_rows": 179, "minutes": 0.64, "max_mem_gb": 3.21}
+EXIT 0

@@ -49,3 +49,7 @@ ssh linux@6p-wsl 'cd /home/linux/jw/name-that-llm && git pull -q --ff-only --reb
 ```
 끝 표시 `out/v21/H68/pc/run.log`의 `== H68 PC DONE` 또는 `== H68 PC FAIL: …`. 받기: `tools/workflow/wsl_sync.sh pull out/v21/H68/pc`(약 0.2 MB). 판정: `judge_h68.py out/v21/H68/pc/h68_scores.npz out/v21/H68/judge`.
 - 삭제: PC에 남는 큰 파일 없음(가중치 저장 안 함). 서버 dry-run 산출 · xsmall은 scratchpad.
+
+## 덧붙임 (17:2x, 결과 전 · R55 코드 일치 고침)
+- 17:17 PC 첫 띄움 → 17:18 FAIL: transformers 5.24가 spm → fast 변환에 protobuf/tiktoken을 요구(`AutoTokenizer`). 서버 dry-run은 tokenizer.json이 있는 판이라 못 잡음(R80 빈틈). 고침 80e8212: v21-H22 `Tok`(sentencepiece 직접, [CLS] 1 · [SEP] 2 · [PAD] 0) 그대로. 서버 dry-run2(spm.model만 둔 판) EXIT 0 `logs/dryrun_cpu2.log`.
+- **PC smoke**(17:19, 진짜 deberta-v3-large, GPU, H46 30 프롬프트 · train 10 프롬프트): EXIT 0, 0.64분, 최대 3.21 GB, A 점검 4점 · B fold 0 · 1 · 3 · 4 · TRAIN DONE — `logs/pc_smoke.log`. step(30글) ≈ 2.5 ~ 4 s → A 3 epoch(약 950 step) ≈ 40 ~ 60분이라 **A 시간 맞춤 30 → 40분**(합 예상 65 ~ 70분, 하드 85분, 승인 1.5h 안). 성능 문턱 · 판정 규칙은 그대로.

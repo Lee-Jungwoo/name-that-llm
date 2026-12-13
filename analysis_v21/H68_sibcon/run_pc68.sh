@@ -7,7 +7,7 @@
 # Inputs already on the PC, no push and no download: out/v21/H24/r2c03/h46_claude.parquet (sha256 d820ff51…, byte-identical to the
 #   server out/v21/H68/pc_in/h46_claude.parquet), analysis_v21/H68_sibcon/folds_h68.csv (git), data/name-that-llm/train.csv.
 # Limits: df < 75 % (run adds < 0.1 GB: no checkpoint files, weights kept in RAM only), GPU wait until < 1.5 GB used (max 2h, not GPU time),
-#   hard 85 min for the GPU run (timeout 5100); stage A time-fit 30 min, stage B 4 min per fold. Expected about 50 ~ 60 min.
+#   hard 85 min for the GPU run (timeout 5100); stage A time-fit 40 min (R55 17:2x after PC smoke ~2.5-4 s/step), stage B 4 min per fold. Expected about 65 ~ 70 min.
 # End marker in out/v21/H68/pc/run.log: '== H68 PC DONE …' or '== H68 PC FAIL: <reason>'.
 # Result: out/v21/H68/pc/{h68_scores.npz (~0.2 MB), curve.json, meta.json, train.log}; S1 pulls (wsl_sync.sh pull out/v21/H68/pc).
 set -u
@@ -41,7 +41,7 @@ echo "gpu used ${USED} MiB, waited $(( ($(date +%s) - W0) / 60 )) min" >> $L
 free -g | head -2 >> $L
 T0=$(date +%s)
 timeout 5100 $PY -u analysis_v21/H68_sibcon/sibcon_h68.py --base $M --h46 $H46 --folds $FO --train_csv data/name-that-llm/train.csv \
-  --out $OUT --grad_ckpt --a_min 30 --b_min 4 >> $OUT/train.log 2>&1
+  --out $OUT --grad_ckpt --a_min 40 --b_min 4 >> $OUT/train.log 2>&1
 RC=$?
 grep -E "time-fit|CHECK|HA scored|B[0-4] done|H68 TRAIN DONE|Error|error" $OUT/train.log | cut -c1-400 >> $L
 [ -f $OUT/h68_scores.npz ] || fail "rc $RC, no scores (train.log)"
