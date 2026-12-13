@@ -99,6 +99,8 @@
 | v21-H62 | **정직 OOF 있는 공개 판독기 16장 Cq 바탕 CPU 거르기**(R82 방향 웹 조사 첫 회: winterandchaiyun Gemma-4-12B Gemini Flash 3-way · Qwen3.5-9B OpenAI 4-way · 18-class 생성형 LM · 이종 백본 셋 등, 라이선스 깨끗 후보 따로) | 상위 +0.0021 · +0.0016 · +0.0014 | **끝(13:2x)**: 공개 정직 OOF 30장(R2 16 + R3 14) Cq 0.7302 바탕 거르기 — PASS 1: petertony25 E14v2(라이선스 unknown) +0.0115 [+0.0030, +0.0204] 90/59, 그러나 재현 FAIL(몫이 거의 E11 바탕, 공개 임베딩 재구성판 −0.0007, 출처 불명) → A 칸 빌드 전 CPU 재현 카드가 먼저. 라이선스 깨끗 PASS 0, BUNDLE 7(jj qwen3-1.7b +0.0019 · rs exp020 +0.0015 등), 나머지 FAIL |
 | v21-H63 | **공개 정직 OOF · 단계 14장 Cq 거르기(R82 2차, R1 agy)** + H62 E14v2 재현 카드 | 상위 +0.0014 · +0.0011 · +0.0010 | **끝(14:0x)**: 주 줄 44 중 PASS 0 · BUNDLE 3(sd_q14_seth Cq 위 +0.0063 [−0.0004, +0.0133] Apache · am mt_lgb +0.0019 · lik_qwen3_8b +0.0004). navigator63 Run6A 540행은 B0 fold 0과 같은 행이라 주 대리 0(참고 FAIL), yukailiu 공식 행 학습 G1 FAIL. **E14v2 재현 FAIL → 출처 불명으로 닫음**. result afd957f |
 | v21-H64 | **묶음 재고 합친 판 하나(R74, S8 30회 ②)** — Bn · Cq 두 바탕에서 H19 · H33 · H43 · H31 · H49 · H53 Glo · H61 · H62/H63 BUNDLE 합친 Δ, 결과 전 고르기 규칙 | ? | T1 14:3x |
+| v21-H65 | 아이디어 · PC: Kimi · INT4 몫 PC 재현 · 넓히기(층 · 풀링 · 순위 통계 · q38r 다른 몫) | — | T1 ctx_88753eb92fbe 14:4x |
+| v21-H66 | 아이디어 · PC: 우리 손 판독기 fold 더하기 · 시드 평균 · 다른 층 풀링 · 부분 OOF 채우기 | — | T1 ctx_be2688cf7343 14:4x |
 | (R2B-01) | 9h GPU 예산 라우팅(OmniRouter + conformal cascade): H35 · H36 · H37 · CLM을 함께 실을 때의 시간 배분 — 단계 카드가 둘 이상 PASS한 뒤 | +0.0032 | 보류(조건부) |
 | (R2B-04) | test label shift 추정(MLLS) + BA 최적 디코딩 — H7 K4 EM prior(−0.0089) · K1 Sinkhorn 닫힘과 같은 갈래. R77 최종 2판 보호용으로만 | +0.0019 | 보류(H7 닫힘) |
 | (R2 K1) | Gemini 버전 표시 글을 무료 등급 생성으로 — **외부 서비스 생성이라 사용자 결정 필요**, 기본값 안 함 | +0.003 × 0.30 | 보류 |
