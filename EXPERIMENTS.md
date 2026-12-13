@@ -7998,3 +7998,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 자료: served-model 확인 3.8 글 8,438행(KB 프록시 뺌) → '라벨 붙은 3.8 글 없음'은 사실이 아니었음. 새 글 = colajia/ntllm-vertex-gemini-aug(CC0) 3.7 2,192행. coiland1 3.8은 colajia 사본, kirderf는 KB 프록시라 뺌. 대회 겹침은 정확 글 0 · 25단어 0.
 - 실행: 첫 둘은 WSL GPU mapping 실패, bs 4 셋째는 50 %에서 붕괴(판정 안 씀), lr 선형 축소한 넷째 3,072스텝(0.90 epoch) 74분. 점검(dev / 공식 0-shot): 0.567 / 0.533 · 0.588 / 0.613 · 0.636 / 0.600 · 0.647 / 0.630.
 - 판정: Bn Δ +0.0026(2 SD 0.0046), 고침 23 / 망침 16, w 1.4 ~ 1.8, 섞음 −0.0015. Cq Δ +0.0011. 판독기 단독 짝 0.630, 외부 패널 0.572. 마지막 1/4 오름 +0.03 > 0.02 → 미결. 다음 수 v2-A(H77 가중치에서 1 epoch 더) · v2-B(날짜 순수 · 열린 라이선스 3.7 자료 + 순도 관문).
+
+## 실험 21-H83. Av734q38b R88 채점 환경 덮개 탐침(리허설) — ①~④ PASS(q38r 250/250 scored · 덮개 0.25 · 판독기 env bnb OK · 출력 1,000=입력), QUEUED 원인 ipynb 이미지 핀 → 다듬은 판 Av734q38b2 커밋 COMPLETE (Kaggle GPU 약 0.35h, 서버 CPU 약 5분, 제출 0)
+- design `3edca8a`(결과 전), 빌드 · R80 dry-run `10bd710`, 다듬기 `a861746`. result `analysis_v21/H83_q38brehearsal/result.md`. 커널 `ntl-v21-h83-q38brehearsalc` v1(리허설, 제출 안 함) · `ntl-v21-h83-av734q38b2` v1(제출 후보).
+- 리허설: Av734q38b + 스위치(셀 9 A의 V1_REHEARSAL 길 + 새 셀 넷, 셀 28 · 29 바이트 그대로), train 1,000행이 test 자리, S10 대역(prefit core votes), 경과 6.80h. 셀 9 준비 364 s, q38r load 172.8 s · 0.659 s/행 · OOM 0 · deadline 안 닿음, 주 env bnb rc 1 · 판독기 env rc 0.
+- 옛 Av734q38b는 3h+ QUEUED(ipynb dockerImageVersionId 31523 + dataSources) → S1 승인으로 지우고 셀 바이트 그대로 metadata만 다듬은 Av734q38b2 커밋(입력 37 absent 0, Q38R sha ok, pool 245,586, TRPRE match True). 제출 요청서 `req/submit_av734q38b2.json`.

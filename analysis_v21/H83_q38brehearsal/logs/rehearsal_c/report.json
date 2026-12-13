@@ -1,0 +1,94 @@
+{
+ "card": "v21-H83",
+ "design": "3edca8a",
+ "n": 1000,
+ "elapsed_h": 6.8,
+ "stand_in": "prefit core votes",
+ "q38r_proof": {
+  "status": "used",
+  "rows_test": 1000,
+  "rows_selected": 250,
+  "elapsed_h": 6.8,
+  "est_min_h": 0.1076,
+  "est_all_h": 0.1189,
+  "v1_start_by_h": 6.975,
+  "s_row": 0.7382,
+  "load_s": 204.5,
+  "reader_rc": 0,
+  "rows_scored": 250,
+  "reader_load_s": 172.8,
+  "reader_score": {
+   "halvings": 0,
+   "deadline_hit": false,
+   "score_s": 164.8,
+   "rows": 250,
+   "scored": 250,
+   "nonfinite": 0,
+   "s_per_row": 0.6591261615753173,
+   "mean_tokens": 134.952
+  },
+  "weight": 1.2,
+  "changed": 0,
+  "changed_share": 0.0,
+  "agree": 0.912,
+  "minutes": 6.57
+ },
+ "bnb_import": {
+  "main_env": {
+   "rc": 1,
+   "out": "",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import bitsandbytes as b; print(b.__version__)\n    ^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'bitsandbytes'"
+  },
+  "reader_env": {
+   "rc": 0,
+   "out": "0.50.2",
+   "err": ""
+  }
+ },
+ "rows": {
+  "rows_in": 1000,
+  "rows_out": 1000,
+  "same_ids": true,
+  "unique": true
+ },
+ "times": {
+  "cells_3_26_s": 379.1,
+  "stand_in_s": 10.8,
+  "cells_28_29_s": 394.2,
+  "q38r_minutes": 6.57,
+  "reader_load_s": 172.8,
+  "reader_score": {
+   "halvings": 0,
+   "deadline_hit": false,
+   "score_s": 164.8,
+   "rows": 250,
+   "scored": 250,
+   "nonfinite": 0,
+   "s_per_row": 0.6591261615753173,
+   "mean_tokens": 134.952
+  }
+ },
+ "ref": {
+  "acc_stand_in": 0.999,
+  "acc_after_cell29": 0.999,
+  "q38r_acc_scored_in_sample": 0.912,
+  "stand_in_acc_on_selected": 0.996,
+  "gpus": [
+   "GPU 0: Tesla T4 (UUID: GPU-0850f76c-48f7-102b-b905-744a85e30342)",
+   "GPU 1: Tesla T4 (UUID: GPU-e93404e5-fee4-817f-06de-73f85a4bf2de)"
+  ],
+  "disk_free_gb": {
+   "/kaggle/tmp": 2497.8,
+   "/kaggle/temp": 2497.8,
+   "/tmp": 2497.8,
+   "/kaggle/working": 19.5
+  }
+ },
+ "gates": {
+  "1_scored_gt_0": true,
+  "2_cover_ge_0.10": true,
+  "3_bnb_import_reader_env": true,
+  "4_rows_out_eq_in": true
+ },
+ "verdict": "PASS"
+}

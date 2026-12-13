@@ -1,0 +1,351 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Q38R REHEARSAL: 1000 train texts as the test; cells 5-9 and 28-29 on the scoring path, S10 stand-in
+sources checked: 37 absent: [] models checked: 9 missing: [] files under /kaggle/input: 1817
+optional inputs: {'**/bitsandbytes-*.whl': 2, '**/ntl_extra_passages_claude.csv': 1, '**/gen_passages.csv': 1, '**/ntl_generations.csv': 1, '**/ntl_proxy_generations.csv': 1, '**/ntl_generated*.csv': 0, '**/passages_clean.csv': 1, '**/ntl_open_pool.parquet': 1, '**/lora24/final/COMPLETE.json': 1, '**/name-that-llm-train-lora24-s7/lora_out/job_final/COMPLETE.json': 1, '**/ntl-qwen3-8b-lora-claude-head/**/final/COMPLETE.json': 1, '**/ntl-train-lora-qwen25-instyle/lora_out/job_final/COMPLETE.json': 1, '**/tokattn_final.pt': 1, '**/tokattn_debl23_final.pt': 1, '**/deberta-v3-large/config.json': 1, '**/electra-large-discriminator/config.json': 1, '**/desklib-detector/config.json': 1, '**/ultrabert-380m-ntl/fold*/config.json': 5}
+optional inputs with no hit: ['**/ntl_generated*.csv']
+input roots checked: 37 missing: []
+top-level: []
+competition: ['/kaggle/input/competitions/name-that-llm']
+model alexchilton/llama-3-1-8b-base/Transformers/default/1 ['/kaggle/input/models/alexchilton/llama-3-1-8b-base/transformers/default']
+model qwen-lm/qwen-3-embedding/Transformers/8b/1 ['/kaggle/input/models/qwen-lm/qwen-3-embedding/transformers/8b']
+model qwen-lm/qwen-3/Transformers/14b-base/1 ['/kaggle/input/models/qwen-lm/qwen-3/transformers/14b-base']
+model qwen-lm/qwen-3/Transformers/14b/1 ['/kaggle/input/models/qwen-lm/qwen-3/transformers/14b']
+model qwen-lm/qwen-3/Transformers/4b-base/1 ['/kaggle/input/models/qwen-lm/qwen-3/transformers/4b-base']
+model qwen-lm/qwen-3/Transformers/8b-base/1 ['/kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base']
+model qwen-lm/qwen-3/Transformers/8b/1 ['/kaggle/input/models/qwen-lm/qwen-3/transformers/8b']
+model qwen-lm/qwen2.5/Transformers/14b/1 ['/kaggle/input/models/qwen-lm/qwen2.5/transformers/14b']
+model qwen-lm/qwen2.5/Transformers/7b/1 ['/kaggle/input/models/qwen-lm/qwen2.5/transformers/7b']
+H3 Open Pool files: ['/kaggle/input/datasets/blkbeansoymilk/ntl-open-pool-v20/ntl_open_pool.parquet'] rows: [245586] (v20 = 245,586)
+V1 REHEARSAL: 1000 train texts as the test, full pipeline
+FAST_COMMIT False
+svc pool rows 245586
+external rows 24443 matched_clean rows 24443
+B8         /kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1
+B14        /kaggle/input/models/qwen-lm/qwen-3/transformers/14b-base/1
+B25_14     /kaggle/input/models/qwen-lm/qwen2.5/transformers/14b/1
+BL         /tmp/llama-3.1/8b
+N14B       /kaggle/input/datasets/nishantdahal/ntl-handwriting-blend/lora_qwen3_14b
+Q25_14     /kaggle/input/datasets/nishantdahal/ntl-handwriting-blend/lora_qwen25_14b
+OQ1        /kaggle/input/datasets/nuridudak/ntl-q14-lora
+OQ4        /kaggle/input/datasets/nuridudak/ntl-q14-lora-v4
+NATIVE     /kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets/ntl-native-q8-multidepth-fivefold-0679
+NATIVE_BASE /kaggle/input/models/qwen-lm/qwen-3-embedding/transformers/8b/1
+PREFIT     /kaggle/temp/ntl666-prefit
+GSQ_ASSETS /kaggle/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets
+DEB        /kaggle/working/deberta_v3_large
+PB115_DIR   /kaggle/input/datasets/lumibee/ntl-prefixb-full-115
+setup 364 s
+Writing pngy_residual.py
+Writing pipe.py
+Writing gauss.py
+Writing atlas_infer.py
+Writing native_q8.py
+Writing ntl660_readout.py
+Writing gsq_infer_model.py
+Writing gsq_infer_layers.py
+Writing delta_turing.py
+Writing adapter.py
+Writing gsq_infer.py
+Writing gsq_stage.py
+Writing qwen_groups.py
+Writing infer.py
+Writing comp_stack.py
+comp stack disabled (COMP_SEC=0.0): +30m GPU headroom reserved for V1
+Q38R REHEARSAL: cells 3-26 took 379 s; S10 skipped
+Q38R REHEARSAL stand-in: prefit core votes (1000, 18), 11 s; NB_T0 = now - 6.8 h
+model
+glm-5.3                   61
+qwen3.8-max               60
+gemini-3.1-pro-preview    60
+gpt-5.6-sol               60
+kimi-k3                   59
+claude-opus-4-6           58
+claude-opus-5             58
+claude-opus-4-8           58
+gemini-3.8-flash          56
+claude-fable-5            56
+gpt-6-astra               56
+gemini-3.6-flash          55
+gpt-5.6-luna              54
+gemini-3.7-flash          53
+glm-5.3-flash             53
+claude-sonnet-5           52
+gpt-5.6-terra             51
+gpt-5.5                   40
+total 24480 s
+Q38R plan: 250/1000 rows, elapsed 6.80 h, estimate 200 rows 0.11 h (all 0.12 h), V1 must start by 6.975 h
+Q38R bnb for the reader: {'wheels': 2, 'wheel': '/kaggle/input/datasets/dhruvtibarewal/nlm-offline-wheels/bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl', 'target': '/kaggle/temp/q38r_bnb', 'pip_rc': 0, 'pip_err': '', 'installed': True}
+[q38r 13:50:48 |   2.4 min] staged base {'lm_gb': 15.11, 'free_gb': 2682.043, 'n_lm': 3330, 'path': 'copy', 's': 78.9}
+[q38r 13:50:48 |   2.4 min] staged base {'lm_gb': 15.11, 'free_gb': 2682.043, 'n_lm': 3330, 'path': 'copy', 's': 78.9}
+Loading weights:   0%|          | 0/850 [00:00<?, ?it/s]Loading weights:   0%|          | 0/850 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/850 [00:00<?, ?it/s]Loading weights:   0%|          | 1/850 [00:15<3:35:54, 15.26s/it]Loading weights:   0%|          | 1/850 [00:15<3:35:54, 15.26s/it]
+Loading weights:   0%|          | 1/850 [00:15<3:35:54, 15.26s/it]Loading weights:   1%|          | 6/850 [00:17<30:40,  2.18s/it]  Loading weights:   1%|          | 7/850 [00:17<24:49,  1.77s/it]Loading weights:   1%|          | 6/850 [00:17<30:40,  2.18s/it]  Loading weights:   1%|          | 7/850 [00:17<24:49,  1.77s/it]
+Loading weights:   1%|          | 6/850 [00:17<30:40,  2.18s/it]  Loading weights:   1%|          | 7/850 [00:17<24:49,  1.77s/it]Loading weights:   1%|          | 8/850 [00:17<19:50,  1.41s/it]Loading weights:   1%|          | 9/850 [00:17<15:42,  1.12s/it]Loading weights:   1%|          | 8/850 [00:17<19:50,  1.41s/it]Loading weights:   1%|          | 9/850 [00:17<15:42,  1.12s/it]
+Loading weights:   1%|          | 8/850 [00:17<19:50,  1.41s/it]Loading weights:   1%|          | 9/850 [00:17<15:42,  1.12s/it]Loading weights:   2%|▏         | 13/850 [00:17<06:59,  2.00it/s]Loading weights:   3%|▎         | 23/850 [00:17<02:21,  5.83it/s]Loading weights:   2%|▏         | 13/850 [00:17<06:59,  2.00it/s]Loading weights:   3%|▎         | 23/850 [00:17<02:21,  5.83it/s]
+Loading weights:   2%|▏         | 13/850 [00:17<06:59,  2.00it/s]Loading weights:   3%|▎         | 23/850 [00:17<02:21,  5.83it/s]Loading weights:   3%|▎         | 27/850 [00:18<02:06,  6.53it/s]Loading weights:   3%|▎         | 27/850 [00:18<02:06,  6.53it/s]
+Loading weights:   3%|▎         | 27/850 [00:18<02:06,  6.53it/s]Loading weights:   4%|▍         | 34/850 [00:18<01:23,  9.78it/s]Loading weights:   4%|▍         | 37/850 [00:18<01:17, 10.55it/s]Loading weights:   4%|▍         | 34/850 [00:18<01:23,  9.78it/s]Loading weights:   4%|▍         | 37/850 [00:18<01:17, 10.55it/s]
+Loading weights:   4%|▍         | 34/850 [00:18<01:23,  9.78it/s]Loading weights:   4%|▍         | 37/850 [00:18<01:17, 10.55it/s]Loading weights:   5%|▍         | 42/850 [00:18<00:57, 14.02it/s]Loading weights:   5%|▍         | 42/850 [00:18<00:57, 14.02it/s]
+Loading weights:   5%|▍         | 42/850 [00:18<00:57, 14.02it/s]Loading weights:   6%|▌         | 47/850 [00:19<00:55, 14.48it/s]Loading weights:   6%|▌         | 51/850 [00:19<00:51, 15.62it/s]Loading weights:   6%|▌         | 47/850 [00:19<00:55, 14.48it/s]Loading weights:   6%|▌         | 51/850 [00:19<00:51, 15.62it/s]
+Loading weights:   6%|▌         | 47/850 [00:19<00:55, 14.48it/s]Loading weights:   6%|▌         | 51/850 [00:19<00:51, 15.62it/s]Loading weights:   6%|▋         | 54/850 [00:19<00:50, 15.65it/s]Loading weights:   7%|▋         | 62/850 [00:19<00:32, 24.51it/s]Loading weights:   6%|▋         | 54/850 [00:19<00:50, 15.65it/s]Loading weights:   7%|▋         | 62/850 [00:19<00:32, 24.51it/s]
+Loading weights:   6%|▋         | 54/850 [00:19<00:50, 15.65it/s]Loading weights:   7%|▋         | 62/850 [00:19<00:32, 24.51it/s]Loading weights:   8%|▊         | 66/850 [00:19<00:39, 19.98it/s]Loading weights:   8%|▊         | 70/850 [00:20<00:38, 20.42it/s]Loading weights:   8%|▊         | 66/850 [00:19<00:39, 19.98it/s]Loading weights:   8%|▊         | 70/850 [00:20<00:38, 20.42it/s]
+Loading weights:   8%|▊         | 66/850 [00:19<00:39, 19.98it/s]Loading weights:   8%|▊         | 70/850 [00:20<00:38, 20.42it/s]Loading weights:   9%|▊         | 73/850 [00:20<00:39, 19.43it/s]Loading weights:   9%|▊         | 73/850 [00:20<00:39, 19.43it/s]
+Loading weights:   9%|▊         | 73/850 [00:20<00:39, 19.43it/s]Loading weights:   9%|▉         | 76/850 [00:20<01:04, 12.08it/s]Loading weights:  10%|▉         | 81/850 [00:21<00:51, 14.97it/s]Loading weights:   9%|▉         | 76/850 [00:20<01:04, 12.08it/s]Loading weights:  10%|▉         | 81/850 [00:21<00:51, 14.97it/s]
+Loading weights:   9%|▉         | 76/850 [00:20<01:04, 12.08it/s]Loading weights:  10%|▉         | 81/850 [00:21<00:51, 14.97it/s]Loading weights:  12%|█▏        | 98/850 [00:21<00:21, 34.48it/s]Loading weights:  12%|█▏        | 98/850 [00:21<00:21, 34.48it/s]
+Loading weights:  12%|█▏        | 98/850 [00:21<00:21, 34.48it/s]Loading weights:  12%|█▏        | 104/850 [00:21<00:32, 22.77it/s]Loading weights:  13%|█▎        | 109/850 [00:21<00:31, 23.63it/s]Loading weights:  12%|█▏        | 104/850 [00:21<00:32, 22.77it/s]Loading weights:  13%|█▎        | 109/850 [00:21<00:31, 23.63it/s]
+Loading weights:  12%|█▏        | 104/850 [00:21<00:32, 22.77it/s]Loading weights:  13%|█▎        | 109/850 [00:21<00:31, 23.63it/s]Loading weights:  14%|█▍        | 118/850 [00:21<00:22, 32.19it/s]Loading weights:  15%|█▍        | 126/850 [00:22<00:19, 37.63it/s]Loading weights:  14%|█▍        | 118/850 [00:21<00:22, 32.19it/s]Loading weights:  15%|█▍        | 126/850 [00:22<00:19, 37.63it/s]
+Loading weights:  14%|█▍        | 118/850 [00:21<00:22, 32.19it/s]Loading weights:  15%|█▍        | 126/850 [00:22<00:19, 37.63it/s]Loading weights:  16%|█▌        | 132/850 [00:22<00:31, 23.14it/s]Loading weights:  16%|█▋        | 140/850 [00:22<00:23, 29.93it/s]Loading weights:  16%|█▌        | 132/850 [00:22<00:31, 23.14it/s]Loading weights:  16%|█▋        | 140/850 [00:22<00:23, 29.93it/s]
+Loading weights:  16%|█▌        | 132/850 [00:22<00:31, 23.14it/s]Loading weights:  16%|█▋        | 140/850 [00:22<00:23, 29.93it/s]Loading weights:  17%|█▋        | 146/850 [00:23<00:37, 18.66it/s]Loading weights:  18%|█▊        | 150/850 [00:23<00:36, 19.10it/s]Loading weights:  17%|█▋        | 146/850 [00:23<00:37, 18.66it/s]Loading weights:  18%|█▊        | 150/850 [00:23<00:36, 19.10it/s]
+Loading weights:  17%|█▋        | 146/850 [00:23<00:37, 18.66it/s]Loading weights:  18%|█▊        | 150/850 [00:23<00:36, 19.10it/s]Loading weights:  18%|█▊        | 154/850 [00:23<00:42, 16.24it/s]Loading weights:  18%|█▊        | 157/850 [00:24<00:42, 16.21it/s]Loading weights:  18%|█▊        | 154/850 [00:23<00:42, 16.24it/s]Loading weights:  18%|█▊        | 157/850 [00:24<00:42, 16.21it/s]
+Loading weights:  18%|█▊        | 154/850 [00:23<00:42, 16.24it/s]Loading weights:  18%|█▊        | 157/850 [00:24<00:42, 16.21it/s]Loading weights:  20%|██        | 170/850 [00:24<00:22, 29.92it/s]Loading weights:  20%|██        | 170/850 [00:24<00:22, 29.92it/s]
+Loading weights:  20%|██        | 170/850 [00:24<00:22, 29.92it/s]Loading weights:  21%|██        | 175/850 [00:24<00:27, 24.87it/s]Loading weights:  21%|██        | 175/850 [00:24<00:27, 24.87it/s]
+Loading weights:  21%|██        | 175/850 [00:24<00:27, 24.87it/s]Loading weights:  21%|██        | 179/850 [00:24<00:33, 19.88it/s]Loading weights:  22%|██▏       | 187/850 [00:25<00:24, 26.99it/s]Loading weights:  21%|██        | 179/850 [00:24<00:33, 19.88it/s]Loading weights:  22%|██▏       | 187/850 [00:25<00:24, 26.99it/s]
+Loading weights:  21%|██        | 179/850 [00:24<00:33, 19.88it/s]Loading weights:  22%|██▏       | 187/850 [00:25<00:24, 26.99it/s]Loading weights:  23%|██▎       | 194/850 [00:25<00:20, 32.20it/s]Loading weights:  23%|██▎       | 194/850 [00:25<00:20, 32.20it/s]
+Loading weights:  23%|██▎       | 194/850 [00:25<00:20, 32.20it/s]Loading weights:  23%|██▎       | 199/850 [00:25<00:32, 19.96it/s]Loading weights:  24%|██▍       | 204/850 [00:25<00:27, 23.53it/s]Loading weights:  23%|██▎       | 199/850 [00:25<00:32, 19.96it/s]Loading weights:  24%|██▍       | 204/850 [00:25<00:27, 23.53it/s]
+Loading weights:  23%|██▎       | 199/850 [00:25<00:32, 19.96it/s]Loading weights:  24%|██▍       | 204/850 [00:25<00:27, 23.53it/s]Loading weights:  25%|██▍       | 209/850 [00:25<00:24, 26.16it/s]Loading weights:  25%|██▍       | 209/850 [00:25<00:24, 26.16it/s]
+Loading weights:  25%|██▍       | 209/850 [00:25<00:24, 26.16it/s]Loading weights:  25%|██▌       | 213/850 [00:26<00:32, 19.67it/s]Loading weights:  26%|██▌       | 219/850 [00:26<00:27, 22.73it/s]Loading weights:  25%|██▌       | 213/850 [00:26<00:32, 19.67it/s]Loading weights:  26%|██▌       | 219/850 [00:26<00:27, 22.73it/s]
+Loading weights:  25%|██▌       | 213/850 [00:26<00:32, 19.67it/s]Loading weights:  26%|██▌       | 219/850 [00:26<00:27, 22.73it/s]Loading weights:  26%|██▌       | 223/850 [00:26<00:27, 22.44it/s]Loading weights:  26%|██▌       | 223/850 [00:26<00:27, 22.44it/s]
+Loading weights:  26%|██▌       | 223/850 [00:26<00:27, 22.44it/s]Loading weights:  27%|██▋       | 226/850 [00:27<00:37, 16.48it/s]Loading weights:  28%|██▊       | 234/850 [00:27<00:27, 22.29it/s]Loading weights:  27%|██▋       | 226/850 [00:27<00:37, 16.48it/s]Loading weights:  28%|██▊       | 234/850 [00:27<00:27, 22.29it/s]
+Loading weights:  27%|██▋       | 226/850 [00:27<00:37, 16.48it/s]Loading weights:  28%|██▊       | 234/850 [00:27<00:27, 22.29it/s]Loading weights:  29%|██▉       | 246/850 [00:27<00:16, 36.14it/s]Loading weights:  29%|██▉       | 246/850 [00:27<00:16, 36.14it/s]
+Loading weights:  29%|██▉       | 246/850 [00:27<00:16, 36.14it/s]Loading weights:  30%|██▉       | 252/850 [00:27<00:25, 23.91it/s]Loading weights:  30%|███       | 256/850 [00:28<00:25, 23.63it/s]Loading weights:  30%|██▉       | 252/850 [00:27<00:25, 23.91it/s]Loading weights:  30%|███       | 256/850 [00:28<00:25, 23.63it/s]
+Loading weights:  30%|██▉       | 252/850 [00:27<00:25, 23.91it/s]Loading weights:  30%|███       | 256/850 [00:28<00:25, 23.63it/s]Loading weights:  31%|███       | 265/850 [00:28<00:17, 32.74it/s]Loading weights:  32%|███▏      | 273/850 [00:28<00:14, 38.48it/s]Loading weights:  31%|███       | 265/850 [00:28<00:17, 32.74it/s]Loading weights:  32%|███▏      | 273/850 [00:28<00:14, 38.48it/s]
+Loading weights:  31%|███       | 265/850 [00:28<00:17, 32.74it/s]Loading weights:  32%|███▏      | 273/850 [00:28<00:14, 38.48it/s]Loading weights:  33%|███▎      | 279/850 [00:28<00:24, 23.09it/s]Loading weights:  34%|███▎      | 286/850 [00:28<00:19, 28.96it/s]Loading weights:  33%|███▎      | 279/850 [00:28<00:24, 23.09it/s]Loading weights:  34%|███▎      | 286/850 [00:28<00:19, 28.96it/s]
+Loading weights:  33%|███▎      | 279/850 [00:28<00:24, 23.09it/s]Loading weights:  34%|███▎      | 286/850 [00:28<00:19, 28.96it/s]Loading weights:  34%|███▍      | 291/850 [00:29<00:23, 24.24it/s]Loading weights:  34%|███▍      | 291/850 [00:29<00:23, 24.24it/s]
+Loading weights:  34%|███▍      | 291/850 [00:29<00:23, 24.24it/s]Loading weights:  35%|███▍      | 295/850 [00:29<00:28, 19.24it/s]Loading weights:  35%|███▌      | 299/850 [00:29<00:28, 19.68it/s]Loading weights:  35%|███▍      | 295/850 [00:29<00:28, 19.24it/s]Loading weights:  35%|███▌      | 299/850 [00:29<00:28, 19.68it/s]
+Loading weights:  35%|███▍      | 295/850 [00:29<00:28, 19.24it/s]Loading weights:  35%|███▌      | 299/850 [00:29<00:28, 19.68it/s]Loading weights:  36%|███▌      | 302/850 [00:30<00:35, 15.33it/s]Loading weights:  36%|███▌      | 305/850 [00:30<00:35, 15.48it/s]Loading weights:  36%|███▌      | 302/850 [00:30<00:35, 15.33it/s]Loading weights:  36%|███▌      | 305/850 [00:30<00:35, 15.48it/s]
+Loading weights:  36%|███▌      | 302/850 [00:30<00:35, 15.33it/s]Loading weights:  36%|███▌      | 305/850 [00:30<00:35, 15.48it/s]Loading weights:  37%|███▋      | 316/850 [00:30<00:19, 27.73it/s]Loading weights:  38%|███▊      | 321/850 [00:30<00:17, 29.86it/s]Loading weights:  37%|███▋      | 316/850 [00:30<00:19, 27.73it/s]Loading weights:  38%|███▊      | 321/850 [00:30<00:17, 29.86it/s]
+Loading weights:  37%|███▋      | 316/850 [00:30<00:19, 27.73it/s]Loading weights:  38%|███▊      | 321/850 [00:30<00:17, 29.86it/s]Loading weights:  38%|███▊      | 325/850 [00:31<00:24, 21.13it/s]Loading weights:  39%|███▊      | 329/850 [00:31<00:24, 20.96it/s]Loading weights:  38%|███▊      | 325/850 [00:31<00:24, 21.13it/s]Loading weights:  39%|███▊      | 329/850 [00:31<00:24, 20.96it/s]
+Loading weights:  38%|███▊      | 325/850 [00:31<00:24, 21.13it/s]Loading weights:  39%|███▊      | 329/850 [00:31<00:24, 20.96it/s]Loading weights:  39%|███▉      | 332/850 [00:31<00:23, 22.00it/s]Loading weights:  40%|███▉      | 339/850 [00:31<00:17, 28.98it/s]Loading weights:  39%|███▉      | 332/850 [00:31<00:23, 22.00it/s]Loading weights:  40%|███▉      | 339/850 [00:31<00:17, 28.98it/s]
+Loading weights:  39%|███▉      | 332/850 [00:31<00:23, 22.00it/s]Loading weights:  40%|███▉      | 339/850 [00:31<00:17, 28.98it/s]Loading weights:  40%|████      | 343/850 [00:32<00:31, 16.09it/s]Loading weights:  42%|████▏     | 353/850 [00:32<00:18, 26.17it/s]Loading weights:  40%|████      | 343/850 [00:32<00:31, 16.09it/s]Loading weights:  42%|████▏     | 353/850 [00:32<00:18, 26.17it/s]
+Loading weights:  40%|████      | 343/850 [00:32<00:31, 16.09it/s]Loading weights:  42%|████▏     | 353/850 [00:32<00:18, 26.17it/s]Loading weights:  42%|████▏     | 358/850 [00:32<00:27, 18.20it/s]Loading weights:  42%|████▏     | 358/850 [00:32<00:27, 18.20it/s]
+Loading weights:  42%|████▏     | 358/850 [00:32<00:27, 18.20it/s]Loading weights:  43%|████▎     | 362/850 [00:33<00:36, 13.32it/s]Loading weights:  43%|████▎     | 365/850 [00:33<00:35, 13.66it/s]Loading weights:  43%|████▎     | 362/850 [00:33<00:36, 13.32it/s]Loading weights:  43%|████▎     | 365/850 [00:33<00:35, 13.66it/s]
+Loading weights:  43%|████▎     | 362/850 [00:33<00:36, 13.32it/s]Loading weights:  43%|████▎     | 365/850 [00:33<00:35, 13.66it/s]Loading weights:  43%|████▎     | 369/850 [00:33<00:31, 15.04it/s]Loading weights:  44%|████▍     | 378/850 [00:33<00:19, 23.93it/s]Loading weights:  43%|████▎     | 369/850 [00:33<00:31, 15.04it/s]Loading weights:  44%|████▍     | 378/850 [00:33<00:19, 23.93it/s]
+Loading weights:  43%|████▎     | 369/850 [00:33<00:31, 15.04it/s]Loading weights:  44%|████▍     | 378/850 [00:33<00:19, 23.93it/s]Loading weights:  45%|████▍     | 382/850 [00:34<00:23, 19.97it/s]Loading weights:  45%|████▍     | 382/850 [00:34<00:23, 19.97it/s]
+Loading weights:  45%|████▍     | 382/850 [00:34<00:23, 19.97it/s]Loading weights:  45%|████▌     | 386/850 [00:34<00:28, 16.53it/s]Loading weights:  46%|████▌     | 392/850 [00:34<00:20, 21.84it/s]Loading weights:  45%|████▌     | 386/850 [00:34<00:28, 16.53it/s]Loading weights:  46%|████▌     | 392/850 [00:34<00:20, 21.84it/s]
+Loading weights:  45%|████▌     | 386/850 [00:34<00:28, 16.53it/s]Loading weights:  46%|████▌     | 392/850 [00:34<00:20, 21.84it/s]Loading weights:  47%|████▋     | 396/850 [00:34<00:24, 18.91it/s]Loading weights:  47%|████▋     | 396/850 [00:34<00:24, 18.91it/s]
+Loading weights:  47%|████▋     | 396/850 [00:34<00:24, 18.91it/s]Loading weights:  47%|████▋     | 399/850 [00:35<00:29, 15.11it/s]Loading weights:  48%|████▊     | 406/850 [00:35<00:20, 22.16it/s]Loading weights:  47%|████▋     | 399/850 [00:35<00:29, 15.11it/s]Loading weights:  48%|████▊     | 406/850 [00:35<00:20, 22.16it/s]
+Loading weights:  47%|████▋     | 399/850 [00:35<00:29, 15.11it/s]Loading weights:  48%|████▊     | 406/850 [00:35<00:20, 22.16it/s]Loading weights:  48%|████▊     | 410/850 [00:35<00:23, 19.10it/s]Loading weights:  48%|████▊     | 410/850 [00:35<00:23, 19.10it/s]
+Loading weights:  48%|████▊     | 410/850 [00:35<00:23, 19.10it/s]Loading weights:  49%|████▊     | 413/850 [00:36<00:34, 12.81it/s]Loading weights:  49%|████▉     | 416/850 [00:36<00:31, 13.62it/s]Loading weights:  49%|████▊     | 413/850 [00:36<00:34, 12.81it/s]Loading weights:  49%|████▉     | 416/850 [00:36<00:31, 13.62it/s]
+Loading weights:  49%|████▊     | 413/850 [00:36<00:34, 12.81it/s]Loading weights:  49%|████▉     | 416/850 [00:36<00:31, 13.62it/s]Loading weights:  49%|████▉     | 419/850 [00:36<00:30, 14.27it/s]Loading weights:  50%|████▉     | 422/850 [00:36<00:29, 14.75it/s]Loading weights:  49%|████▉     | 419/850 [00:36<00:30, 14.27it/s]Loading weights:  50%|████▉     | 422/850 [00:36<00:29, 14.75it/s]
+Loading weights:  49%|████▉     | 419/850 [00:36<00:30, 14.27it/s]Loading weights:  50%|████▉     | 422/850 [00:36<00:29, 14.75it/s]Loading weights:  51%|█████     | 431/850 [00:36<00:16, 25.86it/s]Loading weights:  51%|█████     | 431/850 [00:36<00:16, 25.86it/s]
+Loading weights:  51%|█████     | 431/850 [00:36<00:16, 25.86it/s]Loading weights:  51%|█████     | 435/850 [00:37<00:19, 21.09it/s]Loading weights:  51%|█████     | 435/850 [00:37<00:19, 21.09it/s]
+Loading weights:  51%|█████     | 435/850 [00:37<00:19, 21.09it/s]Loading weights:  52%|█████▏    | 438/850 [00:37<00:25, 16.03it/s]Loading weights:  52%|█████▏    | 438/850 [00:37<00:25, 16.03it/s]
+Loading weights:  52%|█████▏    | 438/850 [00:37<00:25, 16.03it/s]Loading weights:  52%|█████▏    | 446/850 [00:37<00:18, 21.38it/s]Loading weights:  52%|█████▏    | 446/850 [00:37<00:18, 21.38it/s]
+Loading weights:  52%|█████▏    | 446/850 [00:37<00:18, 21.38it/s]Loading weights:  53%|█████▎    | 449/850 [00:38<00:24, 16.59it/s]Loading weights:  53%|█████▎    | 452/850 [00:38<00:23, 16.68it/s]Loading weights:  53%|█████▎    | 449/850 [00:38<00:24, 16.59it/s]Loading weights:  53%|█████▎    | 452/850 [00:38<00:23, 16.68it/s]
+Loading weights:  53%|█████▎    | 449/850 [00:38<00:24, 16.59it/s]Loading weights:  53%|█████▎    | 452/850 [00:38<00:23, 16.68it/s]Loading weights:  54%|█████▍    | 459/850 [00:38<00:15, 24.48it/s]Loading weights:  54%|█████▍    | 459/850 [00:38<00:15, 24.48it/s]
+Loading weights:  54%|█████▍    | 459/850 [00:38<00:15, 24.48it/s]Loading weights:  54%|█████▍    | 463/850 [00:38<00:19, 20.21it/s]Loading weights:  54%|█████▍    | 463/850 [00:38<00:19, 20.21it/s]
+Loading weights:  54%|█████▍    | 463/850 [00:38<00:19, 20.21it/s]Loading weights:  55%|█████▍    | 466/850 [00:39<00:29, 13.06it/s]Loading weights:  55%|█████▍    | 466/850 [00:39<00:29, 13.06it/s]
+Loading weights:  55%|█████▍    | 466/850 [00:39<00:29, 13.06it/s]Loading weights:  55%|█████▌    | 469/850 [00:39<00:32, 11.56it/s]Loading weights:  55%|█████▌    | 469/850 [00:39<00:32, 11.56it/s]
+Loading weights:  55%|█████▌    | 469/850 [00:39<00:32, 11.56it/s]Loading weights:  56%|█████▌    | 475/850 [00:39<00:24, 15.15it/s]Loading weights:  57%|█████▋    | 484/850 [00:39<00:15, 24.02it/s]Loading weights:  56%|█████▌    | 475/850 [00:39<00:24, 15.15it/s]Loading weights:  57%|█████▋    | 484/850 [00:39<00:15, 24.02it/s]
+Loading weights:  56%|█████▌    | 475/850 [00:39<00:24, 15.15it/s]Loading weights:  57%|█████▋    | 484/850 [00:39<00:15, 24.02it/s]Loading weights:  57%|█████▋    | 488/850 [00:40<00:18, 20.00it/s]Loading weights:  57%|█████▋    | 488/850 [00:40<00:18, 20.00it/s]
+Loading weights:  57%|█████▋    | 488/850 [00:40<00:18, 20.00it/s]Loading weights:  58%|█████▊    | 491/850 [00:40<00:22, 15.63it/s]Loading weights:  59%|█████▊    | 498/850 [00:40<00:15, 22.30it/s]Loading weights:  58%|█████▊    | 491/850 [00:40<00:22, 15.63it/s]Loading weights:  59%|█████▊    | 498/850 [00:40<00:15, 22.30it/s]
+Loading weights:  58%|█████▊    | 491/850 [00:40<00:22, 15.63it/s]Loading weights:  59%|█████▊    | 498/850 [00:40<00:15, 22.30it/s]Loading weights:  59%|█████▉    | 502/850 [00:41<00:22, 15.61it/s]Loading weights:  59%|█████▉    | 505/850 [00:41<00:21, 15.72it/s]Loading weights:  59%|█████▉    | 502/850 [00:41<00:22, 15.61it/s]Loading weights:  59%|█████▉    | 505/850 [00:41<00:21, 15.72it/s]
+Loading weights:  59%|█████▉    | 502/850 [00:41<00:22, 15.61it/s]Loading weights:  59%|█████▉    | 505/850 [00:41<00:21, 15.72it/s]Loading weights:  60%|██████    | 512/850 [00:41<00:14, 22.67it/s]Loading weights:  60%|██████    | 512/850 [00:41<00:14, 22.67it/s]
+Loading weights:  60%|██████    | 512/850 [00:41<00:14, 22.67it/s]Loading weights:  61%|██████    | 516/850 [00:41<00:17, 19.13it/s]Loading weights:  61%|██████    | 516/850 [00:41<00:17, 19.13it/s]
+Loading weights:  61%|██████    | 516/850 [00:41<00:17, 19.13it/s]Loading weights:  61%|██████    | 519/850 [00:42<00:22, 14.85it/s]Loading weights:  61%|██████    | 519/850 [00:42<00:22, 14.85it/s]
+Loading weights:  61%|██████    | 519/850 [00:42<00:22, 14.85it/s]Loading weights:  61%|██████▏   | 522/850 [00:42<00:26, 12.56it/s]Loading weights:  62%|██████▏   | 524/850 [00:42<00:26, 12.25it/s]Loading weights:  61%|██████▏   | 522/850 [00:42<00:26, 12.56it/s]Loading weights:  62%|██████▏   | 524/850 [00:42<00:26, 12.25it/s]
+Loading weights:  61%|██████▏   | 522/850 [00:42<00:26, 12.56it/s]Loading weights:  62%|██████▏   | 524/850 [00:42<00:26, 12.25it/s]Loading weights:  62%|██████▏   | 528/850 [00:42<00:22, 14.03it/s]Loading weights:  63%|██████▎   | 537/850 [00:42<00:13, 22.57it/s]Loading weights:  62%|██████▏   | 528/850 [00:42<00:22, 14.03it/s]Loading weights:  63%|██████▎   | 537/850 [00:42<00:13, 22.57it/s]
+Loading weights:  62%|██████▏   | 528/850 [00:42<00:22, 14.03it/s]Loading weights:  63%|██████▎   | 537/850 [00:42<00:13, 22.57it/s]Loading weights:  64%|██████▎   | 541/850 [00:43<00:18, 16.57it/s]Loading weights:  64%|██████▍   | 544/850 [00:43<00:18, 16.48it/s]Loading weights:  64%|██████▎   | 541/850 [00:43<00:18, 16.57it/s]Loading weights:  64%|██████▍   | 544/850 [00:43<00:18, 16.48it/s]
+Loading weights:  64%|██████▎   | 541/850 [00:43<00:18, 16.57it/s]Loading weights:  64%|██████▍   | 544/850 [00:43<00:18, 16.48it/s]Loading weights:  65%|██████▍   | 551/850 [00:43<00:13, 22.02it/s]Loading weights:  65%|██████▍   | 551/850 [00:43<00:13, 22.02it/s]
+Loading weights:  65%|██████▍   | 551/850 [00:43<00:13, 22.02it/s]Loading weights:  65%|██████▌   | 555/850 [00:44<00:14, 19.98it/s]Loading weights:  65%|██████▌   | 555/850 [00:44<00:14, 19.98it/s]
+Loading weights:  65%|██████▌   | 555/850 [00:44<00:14, 19.98it/s]Loading weights:  66%|██████▌   | 558/850 [00:44<00:19, 15.35it/s]Loading weights:  66%|██████▋   | 565/850 [00:44<00:12, 22.46it/s]Loading weights:  66%|██████▌   | 558/850 [00:44<00:19, 15.35it/s]Loading weights:  66%|██████▋   | 565/850 [00:44<00:12, 22.46it/s]
+Loading weights:  66%|██████▌   | 558/850 [00:44<00:19, 15.35it/s]Loading weights:  66%|██████▋   | 565/850 [00:44<00:12, 22.46it/s]Loading weights:  67%|██████▋   | 569/850 [00:44<00:14, 18.80it/s]Loading weights:  67%|██████▋   | 569/850 [00:44<00:14, 18.80it/s]
+Loading weights:  67%|██████▋   | 569/850 [00:44<00:14, 18.80it/s]Loading weights:  67%|██████▋   | 572/850 [00:45<00:22, 12.35it/s]Loading weights:  68%|██████▊   | 575/850 [00:45<00:21, 13.05it/s]Loading weights:  67%|██████▋   | 572/850 [00:45<00:22, 12.35it/s]Loading weights:  68%|██████▊   | 575/850 [00:45<00:21, 13.05it/s]
+Loading weights:  67%|██████▋   | 572/850 [00:45<00:22, 12.35it/s]Loading weights:  68%|██████▊   | 575/850 [00:45<00:21, 13.05it/s]Loading weights:  68%|██████▊   | 577/850 [00:45<00:21, 12.57it/s]Loading weights:  68%|██████▊   | 581/850 [00:45<00:18, 14.45it/s]Loading weights:  68%|██████▊   | 577/850 [00:45<00:21, 12.57it/s]Loading weights:  68%|██████▊   | 581/850 [00:45<00:18, 14.45it/s]
+Loading weights:  68%|██████▊   | 577/850 [00:45<00:21, 12.57it/s]Loading weights:  68%|██████▊   | 581/850 [00:45<00:18, 14.45it/s]Loading weights:  69%|██████▉   | 590/850 [00:46<00:11, 23.09it/s]Loading weights:  69%|██████▉   | 590/850 [00:46<00:11, 23.09it/s]
+Loading weights:  69%|██████▉   | 590/850 [00:46<00:11, 23.09it/s]Loading weights:  70%|██████▉   | 594/850 [00:46<00:12, 20.63it/s]Loading weights:  70%|██████▉   | 594/850 [00:46<00:12, 20.63it/s]
+Loading weights:  70%|██████▉   | 594/850 [00:46<00:12, 20.63it/s]Loading weights:  70%|███████   | 597/850 [00:46<00:16, 15.66it/s]Loading weights:  71%|███████   | 604/850 [00:46<00:10, 22.81it/s]Loading weights:  70%|███████   | 597/850 [00:46<00:16, 15.66it/s]Loading weights:  71%|███████   | 604/850 [00:46<00:10, 22.81it/s]
+Loading weights:  70%|███████   | 597/850 [00:46<00:16, 15.66it/s]Loading weights:  71%|███████   | 604/850 [00:46<00:10, 22.81it/s]Loading weights:  72%|███████▏  | 608/850 [00:47<00:12, 18.91it/s]Loading weights:  72%|███████▏  | 608/850 [00:47<00:12, 18.91it/s]
+Loading weights:  72%|███████▏  | 608/850 [00:47<00:12, 18.91it/s]Loading weights:  72%|███████▏  | 611/850 [00:47<00:16, 14.87it/s]Loading weights:  73%|███████▎  | 618/850 [00:47<00:11, 20.30it/s]Loading weights:  72%|███████▏  | 611/850 [00:47<00:16, 14.87it/s]Loading weights:  73%|███████▎  | 618/850 [00:47<00:11, 20.30it/s]
+Loading weights:  72%|███████▏  | 611/850 [00:47<00:16, 14.87it/s]Loading weights:  73%|███████▎  | 618/850 [00:47<00:11, 20.30it/s]Loading weights:  73%|███████▎  | 622/850 [00:47<00:12, 18.98it/s]Loading weights:  73%|███████▎  | 622/850 [00:47<00:12, 18.98it/s]
+Loading weights:  73%|███████▎  | 622/850 [00:47<00:12, 18.98it/s]Loading weights:  74%|███████▎  | 625/850 [00:48<00:21, 10.68it/s]Loading weights:  74%|███████▍  | 628/850 [00:48<00:19, 11.66it/s]Loading weights:  74%|███████▎  | 625/850 [00:48<00:21, 10.68it/s]Loading weights:  74%|███████▍  | 628/850 [00:48<00:19, 11.66it/s]
+Loading weights:  74%|███████▎  | 625/850 [00:48<00:21, 10.68it/s]Loading weights:  74%|███████▍  | 628/850 [00:48<00:19, 11.66it/s]Loading weights:  75%|███████▍  | 634/850 [00:49<00:14, 15.30it/s]Loading weights:  76%|███████▌  | 643/850 [00:49<00:08, 24.07it/s]Loading weights:  75%|███████▍  | 634/850 [00:49<00:14, 15.30it/s]Loading weights:  76%|███████▌  | 643/850 [00:49<00:08, 24.07it/s]
+Loading weights:  75%|███████▍  | 634/850 [00:49<00:14, 15.30it/s]Loading weights:  76%|███████▌  | 643/850 [00:49<00:08, 24.07it/s]Loading weights:  76%|███████▌  | 647/850 [00:49<00:10, 20.10it/s]Loading weights:  76%|███████▌  | 647/850 [00:49<00:10, 20.10it/s]
+Loading weights:  76%|███████▌  | 647/850 [00:49<00:10, 20.10it/s]Loading weights:  76%|███████▋  | 650/850 [00:49<00:12, 15.65it/s]Loading weights:  77%|███████▋  | 657/850 [00:49<00:08, 22.35it/s]Loading weights:  76%|███████▋  | 650/850 [00:49<00:12, 15.65it/s]Loading weights:  77%|███████▋  | 657/850 [00:49<00:08, 22.35it/s]
+Loading weights:  76%|███████▋  | 650/850 [00:49<00:12, 15.65it/s]Loading weights:  77%|███████▋  | 657/850 [00:49<00:08, 22.35it/s]Loading weights:  78%|███████▊  | 661/850 [00:50<00:09, 18.94it/s]Loading weights:  78%|███████▊  | 661/850 [00:50<00:09, 18.94it/s]
+Loading weights:  78%|███████▊  | 661/850 [00:50<00:09, 18.94it/s]Loading weights:  78%|███████▊  | 664/850 [00:50<00:12, 14.87it/s]Loading weights:  79%|███████▉  | 671/850 [00:50<00:08, 21.82it/s]Loading weights:  78%|███████▊  | 664/850 [00:50<00:12, 14.87it/s]Loading weights:  79%|███████▉  | 671/850 [00:50<00:08, 21.82it/s]
+Loading weights:  78%|███████▊  | 664/850 [00:50<00:12, 14.87it/s]Loading weights:  79%|███████▉  | 671/850 [00:50<00:08, 21.82it/s]Loading weights:  79%|███████▉  | 675/850 [00:50<00:07, 23.50it/s]Loading weights:  79%|███████▉  | 675/850 [00:50<00:07, 23.50it/s]
+Loading weights:  79%|███████▉  | 675/850 [00:50<00:07, 23.50it/s]Loading weights:  80%|███████▉  | 679/850 [00:51<00:13, 12.61it/s]Loading weights:  80%|███████▉  | 679/850 [00:51<00:13, 12.61it/s]
+Loading weights:  80%|███████▉  | 679/850 [00:51<00:13, 12.61it/s]Loading weights:  80%|████████  | 682/850 [00:51<00:14, 11.33it/s]Loading weights:  80%|████████  | 682/850 [00:51<00:14, 11.33it/s]
+Loading weights:  80%|████████  | 682/850 [00:51<00:14, 11.33it/s]Loading weights:  81%|████████  | 687/850 [00:52<00:11, 13.84it/s]Loading weights:  82%|████████▏ | 696/850 [00:52<00:07, 21.03it/s]Loading weights:  81%|████████  | 687/850 [00:52<00:11, 13.84it/s]Loading weights:  82%|████████▏ | 696/850 [00:52<00:07, 21.03it/s]
+Loading weights:  81%|████████  | 687/850 [00:52<00:11, 13.84it/s]Loading weights:  82%|████████▏ | 696/850 [00:52<00:07, 21.03it/s]Loading weights:  82%|████████▏ | 700/850 [00:52<00:09, 16.39it/s]Loading weights:  83%|████████▎ | 703/850 [00:52<00:09, 16.23it/s]Loading weights:  82%|████████▏ | 700/850 [00:52<00:09, 16.39it/s]Loading weights:  83%|████████▎ | 703/850 [00:52<00:09, 16.23it/s]
+Loading weights:  82%|████████▏ | 700/850 [00:52<00:09, 16.39it/s]Loading weights:  83%|████████▎ | 703/850 [00:52<00:09, 16.23it/s]Loading weights:  84%|████████▎ | 710/850 [00:53<00:06, 23.15it/s]Loading weights:  84%|████████▎ | 710/850 [00:53<00:06, 23.15it/s]
+Loading weights:  84%|████████▎ | 710/850 [00:53<00:06, 23.15it/s]Loading weights:  84%|████████▍ | 714/850 [00:53<00:07, 19.28it/s]Loading weights:  84%|████████▍ | 714/850 [00:53<00:07, 19.28it/s]
+Loading weights:  84%|████████▍ | 714/850 [00:53<00:07, 19.28it/s]Loading weights:  84%|████████▍ | 717/850 [00:53<00:08, 15.08it/s]Loading weights:  85%|████████▌ | 724/850 [00:53<00:05, 21.99it/s]Loading weights:  84%|████████▍ | 717/850 [00:53<00:08, 15.08it/s]Loading weights:  85%|████████▌ | 724/850 [00:53<00:05, 21.99it/s]
+Loading weights:  84%|████████▍ | 717/850 [00:53<00:08, 15.08it/s]Loading weights:  85%|████████▌ | 724/850 [00:53<00:05, 21.99it/s]Loading weights:  86%|████████▌ | 728/850 [00:54<00:06, 18.74it/s]Loading weights:  86%|████████▌ | 728/850 [00:54<00:06, 18.74it/s]
+Loading weights:  86%|████████▌ | 728/850 [00:54<00:06, 18.74it/s]Loading weights:  86%|████████▌ | 731/850 [00:54<00:09, 12.45it/s]Loading weights:  86%|████████▌ | 731/850 [00:54<00:09, 12.45it/s]
+Loading weights:  86%|████████▌ | 731/850 [00:54<00:09, 12.45it/s]Loading weights:  86%|████████▋ | 735/850 [00:55<00:09, 11.93it/s]Loading weights:  86%|████████▋ | 735/850 [00:55<00:09, 11.93it/s]
+Loading weights:  86%|████████▋ | 735/850 [00:55<00:09, 11.93it/s]Loading weights:  87%|████████▋ | 740/850 [00:55<00:07, 14.40it/s]Loading weights:  88%|████████▊ | 749/850 [00:55<00:04, 21.56it/s]Loading weights:  87%|████████▋ | 740/850 [00:55<00:07, 14.40it/s]Loading weights:  88%|████████▊ | 749/850 [00:55<00:04, 21.56it/s]
+Loading weights:  87%|████████▋ | 740/850 [00:55<00:07, 14.40it/s]Loading weights:  88%|████████▊ | 749/850 [00:55<00:04, 21.56it/s]Loading weights:  89%|████████▊ | 753/850 [00:55<00:05, 16.48it/s]Loading weights:  89%|████████▉ | 756/850 [00:56<00:05, 16.48it/s]Loading weights:  89%|████████▊ | 753/850 [00:55<00:05, 16.48it/s]Loading weights:  89%|████████▉ | 756/850 [00:56<00:05, 16.48it/s]
+Loading weights:  89%|████████▊ | 753/850 [00:55<00:05, 16.48it/s]Loading weights:  89%|████████▉ | 756/850 [00:56<00:05, 16.48it/s]Loading weights:  90%|████████▉ | 762/850 [00:56<00:03, 22.23it/s]Loading weights:  90%|█████████ | 766/850 [00:56<00:03, 23.73it/s]Loading weights:  90%|████████▉ | 762/850 [00:56<00:03, 22.23it/s]Loading weights:  90%|█████████ | 766/850 [00:56<00:03, 23.73it/s]
+Loading weights:  90%|████████▉ | 762/850 [00:56<00:03, 22.23it/s]Loading weights:  90%|█████████ | 766/850 [00:56<00:03, 23.73it/s]Loading weights:  91%|█████████ | 770/850 [00:56<00:05, 14.81it/s]Loading weights:  91%|█████████▏| 777/850 [00:57<00:03, 19.95it/s]Loading weights:  91%|█████████ | 770/850 [00:56<00:05, 14.81it/s]Loading weights:  91%|█████████▏| 777/850 [00:57<00:03, 19.95it/s]
+Loading weights:  91%|█████████ | 770/850 [00:56<00:05, 14.81it/s]Loading weights:  91%|█████████▏| 777/850 [00:57<00:03, 19.95it/s]Loading weights:  92%|█████████▏| 781/850 [00:57<00:03, 18.82it/s]Loading weights:  92%|█████████▏| 781/850 [00:57<00:03, 18.82it/s]
+Loading weights:  92%|█████████▏| 781/850 [00:57<00:03, 18.82it/s]Loading weights:  92%|█████████▏| 784/850 [00:57<00:05, 12.43it/s]Loading weights:  92%|█████████▏| 784/850 [00:57<00:05, 12.43it/s]
+Loading weights:  92%|█████████▏| 784/850 [00:57<00:05, 12.43it/s]Loading weights:  93%|█████████▎| 787/850 [00:58<00:05, 11.14it/s]Loading weights:  93%|█████████▎| 787/850 [00:58<00:05, 11.14it/s]
+Loading weights:  93%|█████████▎| 787/850 [00:58<00:05, 11.14it/s]Loading weights:  93%|█████████▎| 793/850 [00:58<00:03, 14.77it/s]Loading weights:  94%|█████████▍| 802/850 [00:58<00:02, 23.50it/s]Loading weights:  93%|█████████▎| 793/850 [00:58<00:03, 14.77it/s]Loading weights:  94%|█████████▍| 802/850 [00:58<00:02, 23.50it/s]
+Loading weights:  93%|█████████▎| 793/850 [00:58<00:03, 14.77it/s]Loading weights:  94%|█████████▍| 802/850 [00:58<00:02, 23.50it/s]Loading weights:  95%|█████████▍| 806/850 [00:58<00:02, 19.75it/s]Loading weights:  95%|█████████▍| 806/850 [00:58<00:02, 19.75it/s]
+Loading weights:  95%|█████████▍| 806/850 [00:58<00:02, 19.75it/s]Loading weights:  95%|█████████▌| 809/850 [00:59<00:02, 15.49it/s]Loading weights:  96%|█████████▌| 816/850 [00:59<00:01, 22.04it/s]Loading weights:  95%|█████████▌| 809/850 [00:59<00:02, 15.49it/s]Loading weights:  96%|█████████▌| 816/850 [00:59<00:01, 22.04it/s]
+Loading weights:  95%|█████████▌| 809/850 [00:59<00:02, 15.49it/s]Loading weights:  96%|█████████▌| 816/850 [00:59<00:01, 22.04it/s]Loading weights:  96%|█████████▋| 820/850 [00:59<00:01, 18.80it/s]Loading weights:  96%|█████████▋| 820/850 [00:59<00:01, 18.80it/s]
+Loading weights:  96%|█████████▋| 820/850 [00:59<00:01, 18.80it/s]Loading weights:  97%|█████████▋| 823/850 [00:59<00:01, 14.88it/s]Loading weights:  98%|█████████▊| 830/850 [01:00<00:00, 21.57it/s]Loading weights:  97%|█████████▋| 823/850 [00:59<00:01, 14.88it/s]Loading weights:  98%|█████████▊| 830/850 [01:00<00:00, 21.57it/s]
+Loading weights:  97%|█████████▋| 823/850 [00:59<00:01, 14.88it/s]Loading weights:  98%|█████████▊| 830/850 [01:00<00:00, 21.57it/s]Loading weights:  98%|█████████▊| 834/850 [01:00<00:00, 18.50it/s]Loading weights:  98%|█████████▊| 834/850 [01:00<00:00, 18.50it/s]
+Loading weights:  98%|█████████▊| 834/850 [01:00<00:00, 18.50it/s]Loading weights:  98%|█████████▊| 837/850 [01:00<00:01, 12.29it/s]Loading weights:  99%|█████████▉| 840/850 [01:01<00:00, 13.05it/s]Loading weights:  98%|█████████▊| 837/850 [01:00<00:01, 12.29it/s]Loading weights:  99%|█████████▉| 840/850 [01:01<00:00, 13.05it/s]
+Loading weights:  98%|█████████▊| 837/850 [01:00<00:01, 12.29it/s]Loading weights:  99%|█████████▉| 840/850 [01:01<00:00, 13.05it/s]Loading weights:  99%|█████████▉| 842/850 [01:01<00:00, 12.50it/s]Loading weights: 100%|█████████▉| 846/850 [01:01<00:00, 14.43it/s]Loading weights:  99%|█████████▉| 842/850 [01:01<00:00, 12.50it/s]Loading weights: 100%|█████████▉| 846/850 [01:01<00:00, 14.43it/s]
+Loading weights:  99%|█████████▉| 842/850 [01:01<00:00, 12.50it/s]Loading weights: 100%|█████████▉| 846/850 [01:01<00:00, 14.43it/s]Loading weights: 100%|██████████| 850/850 [01:01<00:00, 13.81it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /kaggle/temp/q38r_base
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Loading weights: 100%|██████████| 850/850 [01:01<00:00, 13.81it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /kaggle/temp/q38r_base
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
+Loading weights: 100%|██████████| 850/850 [01:01<00:00, 13.81it/s]
+[transformers] [1mTextOnly LOAD REPORT[0m from: /kaggle/temp/q38r_base
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[q38r 13:53:01 |   4.6 min] q38r: 144/250 | 0.429 s/row
+[q38r 13:53:01 |   4.6 min] q38r: 144/250 | 0.429 s/row
+[q38r 13:54:09 |   5.7 min] q38r: 224/250 | 0.579 s/row
+[q38r 13:54:09 |   5.7 min] q38r: 224/250 | 0.579 s/row
+[q38r 13:54:44 |   6.3 min] q38r: 250/250 | 0.659 s/row
+== Q38R DONE {"load_s": 172.8, "total_s": 380.0} {"halvings": 0, "deadline_hit": false, "score_s": 164.8, "rows": 250, "scored": 250, "nonfinite": 0, "s_per_row": 0.6591261615753173, "mean_tokens": 134.952} ==
+[q38r 13:54:44 |   6.3 min] q38r: 250/250 | 0.659 s/row
+== Q38R DONE {"load_s": 172.8, "total_s": 380.0} {"halvings": 0, "deadline_hit": false, "score_s": 164.8, "rows": 250, "scored": 250, "nonfinite": 0, "s_per_row": 0.6591261615753173, "mean_tokens": 134.952} ==
+Q38R used: rows 250/250 scored, weight 1.2, changed 0 (share of scored 0.000), q38r agrees with S10 on 0.912, 6.6 min
+{
+ "card": "v21-H83",
+ "design": "3edca8a",
+ "n": 1000,
+ "elapsed_h": 6.8,
+ "stand_in": "prefit core votes",
+ "q38r_proof": {
+  "status": "used",
+  "rows_test": 1000,
+  "rows_selected": 250,
+  "elapsed_h": 6.8,
+  "est_min_h": 0.1076,
+  "est_all_h": 0.1189,
+  "v1_start_by_h": 6.975,
+  "s_row": 0.7382,
+  "load_s": 204.5,
+  "reader_rc": 0,
+  "rows_scored": 250,
+  "reader_load_s": 172.8,
+  "reader_score": {
+   "halvings": 0,
+   "deadline_hit": false,
+   "score_s": 164.8,
+   "rows": 250,
+   "scored": 250,
+   "nonfinite": 0,
+   "s_per_row": 0.6591261615753173,
+   "mean_tokens": 134.952
+  },
+  "weight": 1.2,
+  "changed": 0,
+  "changed_share": 0.0,
+  "agree": 0.912,
+  "minutes": 6.57
+ },
+ "bnb_import": {
+  "main_env": {
+   "rc": 1,
+   "out": "",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import bitsandbytes as b; print(b.__version__)\n    ^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'bitsandbytes'"
+  },
+  "reader_env": {
+   "rc": 0,
+   "out": "0.50.2",
+   "err": ""
+  }
+ },
+ "rows": {
+  "rows_in": 1000,
+  "rows_out": 1000,
+  "same_ids": true,
+  "unique": true
+ },
+ "times": {
+  "cells_3_26_s": 379.1,
+  "stand_in_s": 10.8,
+  "cells_28_29_s": 394.2,
+  "q38r_minutes": 6.57,
+  "reader_load_s": 172.8,
+  "reader_score": {
+   "halvings": 0,
+   "deadline_hit": false,
+   "score_s": 164.8,
+   "rows": 250,
+   "scored": 250,
+   "nonfinite": 0,
+   "s_per_row": 0.6591261615753173,
+   "mean_tokens": 134.952
+  }
+ },
+ "ref": {
+  "acc_stand_in": 0.999,
+  "acc_after_cell29": 0.999,
+  "q38r_acc_scored_in_sample": 0.912,
+  "stand_in_acc_on_selected": 0.996,
+  "gpus": [
+   "GPU 0: Tesla T4 (UUID: GPU-0850f76c-48f7-102b-b905-744a85e30342)",
+   "GPU 1: Tesla T4 (UUID: GPU-e93404e5-fee4-817f-06de-73f85a4bf2de)"
+  ],
+  "disk_free_gb": {
+   "/kaggle/tmp": 2497.8,
+   "/kaggle/temp": 2497.8,
+   "/tmp": 2497.8,
+   "/kaggle/working": 19.5
+  }
+ },
+ "gates": {
+  "1_scored_gt_0": true,
+  "2_cover_ge_0.10": true,
+  "3_bnb_import_reader_env": true,
+  "4_rows_out_eq_in": true
+ },
+ "verdict": "PASS"
+}
+Q38R REHEARSAL: scored_rows=250 cover=0.250 bnb_reader_rc=0 bnb_main_rc=1 rows_out=1000/1000 verdict=PASS
+== H83 REHEARSAL REPORT ==
+Writing /kaggle/working/prefix_variant_stage.py
+Writing prefix_decisions.py
+Writing clm_member.py
+Writing gpt_writing_style.py
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 485939 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Support files will be in __results___files/
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Writing 2183094 bytes to __results__.html
