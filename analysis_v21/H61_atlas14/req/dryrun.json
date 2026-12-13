@@ -1,5 +1,5 @@
 {"title": "v21-H61 R80 CPU dry-run (가짜 /kaggle + 진짜 train · siddhant 코드 · atl14 sha, 작은 Qwen3; gatefail · pass 두 길), 1코어 약 5분 / T1 v21-H61 (ctx_d4b57894a351)",
- "requester_name": "T1 v21-H61", "requester_dispatch": "ctx_d4b57894a351", "kind": "cpu", "job_id": "v21_h61_dryrun",
+ "requester_name": "T1 v21-H61", "requester_dispatch": "ctx_d4b57894a351", "kind": "cpu", "job_id": "v21_h61_dryrun3",
  "cmd": "set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=/tmp/claude-1001/s/529562531661/scratchpad/pylib; nice -n 10 out/venv_torch/venv/bin/python -W ignore analysis_v21/H61_atlas14/dryrun_h61.py analysis_v21/H61_atlas14/kernel_p0/ntl-v21-h61-atlas14g.ipynb /tmp/claude-1001/s/529562531661/scratchpad/dry61g gatefail; nice -n 10 out/venv_torch/venv/bin/python -W ignore analysis_v21/H61_atlas14/dryrun_h61.py analysis_v21/H61_atlas14/kernel_p0/ntl-v21-h61-atlas14g.ipynb /tmp/claude-1001/s/529562531661/scratchpad/dry61p pass; echo '== H61 DRYRUN BOTH OK'",
- "log": "analysis_v21/H61_atlas14/logs/r80_dryrun.log", "est_mem_gb": 2.5, "est_cores": 1, "timeout_h": 0.5,
+ "log": "analysis_v21/H61_atlas14/logs/r80_dryrun3.log", "est_mem_gb": 2.5, "est_cores": 1, "timeout_h": 0.5,
  "done_marker": "== H61 DRYRUN BOTH OK", "fail_marker": "Traceback"}

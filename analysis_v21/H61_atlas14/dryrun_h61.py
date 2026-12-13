@@ -3,7 +3,8 @@ fake /kaggle (scratch root) with the REAL competition train.csv, the REAL siddha
 and the REAL atl14_stage1.safetensors (all sha256 checked by the notebook as on Kaggle), and a tiny random Qwen3 (hidden 64, 4 layers,
 untied head, real Qwen3 tokenizer) under .../qwen-3/transformers/14b-base/1. Replacements (only these):
   /kaggle/ → root; EXPECT_CFG → tiny cfg; NGPU_MIN → 0; STATE_RUN → a tiny state with the real key names/shapes for the tiny model;
-  SCRIPT_RUN → a copy of atlas_member2.py with `.pin_memory()` removed (CPU torch has no pinned memory); time.sleep(15) → 1.
+  SCRIPT_RUN → a copy of atlas_member2.py with `.pin_memory()` removed (CPU torch has no pinned memory); time.sleep(15) → 1;
+  ARGS + '--dtype bf16 --max_len 48' and in the CPU copy 'bf16' → float32 (this ARM CPU has no fp16/bf16 GEMM: fp16 > 3 min for 64 passes; speed only).
 mode gatefail: real reference → gate FAIL → kill path.  mode pass: GATE_TOL → 1e9 → full scoring path.
   PYTHONPATH=<scratch>/pylib out/venv_torch/venv/bin/python analysis_v21/H61_atlas14/dryrun_h61.py <ipynb> <root> gatefail|pass"""
 import json, os, shutil, sys
@@ -38,7 +39,8 @@ for i in range(4):
         sd[f'lm.model.layers.{i}.self_attn.{p}.b'] = torch.randn(18, o, 16, generator=g) * 0.05
 TS = root / 'tiny_state.safetensors'; save_file(sd, str(TS))
 PS = root / 'atlas_member2_cpu.py'
-s = (SIDD / 'atlas_member2.py').read_text(); n = s.count('.pin_memory()'); PS.write_text(s.replace('.pin_memory()', ''))
+s = (SIDD / 'atlas_member2.py').read_text(); n = s.count('.pin_memory()'); assert s.count("'bf16': torch.bfloat16}") == 1
+PS.write_text(s.replace('.pin_memory()', '').replace("'bf16': torch.bfloat16}", "'bf16': torch.float32}"))
 print('fake input ready; pin_memory removed', n)
 nb = json.loads(nbp.read_text()); src = ''.join(nb['cells'][0]['source'])
 assert nb['metadata']['kaggle'] == {'accelerator': 'nvidiaTeslaT4', 'isInternetEnabled': False, 'language': 'python', 'sourceType': 'notebook', 'isGpuEnabled': True}
@@ -47,7 +49,8 @@ rep = [('/kaggle/', str(root) + '/'),
         "EXPECT_CFG = dict(hidden_size=64, num_hidden_layers=4, num_key_value_heads=2, tie_word_embeddings=False)"),
        ('NGPU_MIN = 2', 'NGPU_MIN = 0'),
        ('SCRIPT_RUN, STATE_RUN = SCRIPT, STATE', f'SCRIPT_RUN, STATE_RUN = {str(PS)!r}, {str(TS)!r}'),
-       ('time.sleep(15)', 'time.sleep(1)')]
+       ('time.sleep(15)', 'time.sleep(1)'),
+       ("ARGS = '--emb_cpu --bs 8 --lchunk 16'.split()", "ARGS = '--emb_cpu --bs 8 --lchunk 16 --dtype bf16 --max_len 48'.split()")]
 if mode == 'pass':
     rep.append(('GATE_TOL, GATE_TOL_AUTHOR = 0.01, 0.05', 'GATE_TOL, GATE_TOL_AUTHOR = 1e9, 1e9'))
 for a, b in rep:

@@ -1,0 +1,15 @@
+===== expq v21_h61_dryrun 시작 2026-12-13 12:55:30 =====
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 64.32it/s]
+fake input ready; pin_memory removed 5
+[      0s] sha ok atlas_member2.py e34e8fcc3025 /tmp/claude-1001/s/529562531661/scratchpad/dry61g/input/datasets/siddhantrajhans/name-that-llm-pipeline-code/atlas_member2.py
+[      1s] sha ok atl14_stage1.safetensors 8e4237faf9d8 /tmp/claude-1001/s/529562531661/scratchpad/dry61g/input/datasets/siddhantrajhans/name-that-llm-pipeline-weights/atl14_stage1.safetensors
+[      1s] sha ok atl_ref16_14g.npz 72c0f1fc97f0 /tmp/claude-1001/s/529562531661/scratchpad/dry61g/input/datasets/siddhantrajhans/name-that-llm-pipeline-code/atl_ref16_14g.npz
+[      1s] base /tmp/claude-1001/s/529562531661/scratchpad/dry61g/input/models/qwen-lm/qwen-3/transformers/14b-base/1 safetensors 1 {'hidden_size': 64, 'num_hidden_layers': 4, 'num_key_value_heads': 2, 'tie_word_embeddings': False}
+[      1s] versions {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'python': '3.12.3'} gpus []
+[      1s]                total        used        free      shared  buff/cache   available
+Mem:              23           9           1           0          12          14
+Swap:              0           0           0
+/dev/sda1       193G  164G   30G  85% /
+/dev/sda1       193G  164G   30G  85% /
+
+[      1s] run /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/bin/python -u /tmp/claude-1001/s/529562531661/scratchpad/dry61g/atlas_member2_cpu.py /tmp/claude-1001/s/529562531661/scratchpad/dry61g/temp/h61/rows.csv /tmp/claude-1001/s/529562531661/scratchpad/dry61g/input/models/qwen-lm/qwen-3/transformers/14b-base/1 /tmp/claude-1001/s/529562531661/scratchpad/dry61g/tiny_state.safetensors --budget 3059 --emb_cpu --bs 8 --lchunk 16 --job /tmp/claude-1001/s/529562531661/scratchpad/dry61g/temp/h61/rows_ref.npy:5,6,7,8:/tmp/claude-1001/s/529562531661/scratchpad/dry61g/working/h61/ref_gemini.npy --job /tmp/claude-1001/s/529562531661/scratchpad/dry61g/temp/h61/rows_ref.npy:11,12,13,14,15:/tmp/claude-1001/s/529562531661/scratchpad/dry61g/working/h61/ref_gpt.npy --job /tmp/claude-1001/s/529562531661/scratchpad/dry61g/temp/h61/rows_ref.npy:0,1,2,3,4:/tmp/claude-1001/s/529562531661/scratchpad/dry61g/working/h61/ref_claude.npy --job /tmp/claude-1001/s/529562531661/scratchpad/dry61g/temp/h61/rows_gem.npy:5,6,7,8:/tmp/claude-1001/s/529562531661/scratchpad/dry61g/working/h61/gem.npy

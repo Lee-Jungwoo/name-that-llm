@@ -1,0 +1,83 @@
+===== expq v21_h61_dryrun3 시작 2026-12-13 13:02:03 =====
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 70.87it/s]
+fake input ready; pin_memory removed 5
+[      0s] sha ok atlas_member2.py e34e8fcc3025 /tmp/claude-1001/s/529562531661/scratchpad/dry61g/input/datasets/siddhantrajhans/name-that-llm-pipeline-code/atlas_member2.py
+[      3s] sha ok atl14_stage1.safetensors 8e4237faf9d8 /tmp/claude-1001/s/529562531661/scratchpad/dry61g/input/datasets/siddhantrajhans/name-that-llm-pipeline-weights/atl14_stage1.safetensors
+[      3s] sha ok atl_ref16_14g.npz 72c0f1fc97f0 /tmp/claude-1001/s/529562531661/scratchpad/dry61g/input/datasets/siddhantrajhans/name-that-llm-pipeline-code/atl_ref16_14g.npz
+[      3s] base /tmp/claude-1001/s/529562531661/scratchpad/dry61g/input/models/qwen-lm/qwen-3/transformers/14b-base/1 safetensors 1 {'hidden_size': 64, 'num_hidden_layers': 4, 'num_key_value_heads': 2, 'tie_word_embeddings': False}
+[      3s] versions {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'python': '3.12.3'} gpus []
+[      3s]                total        used        free      shared  buff/cache   available
+Mem:              23           9           0           0          13          13
+Swap:              0           0           0
+/dev/sda1       193G  167G   26G  87% /
+/dev/sda1       193G  167G   26G  87% /
+
+[      3s] run /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/bin/python -u /tmp/claude-1001/s/529562531661/scratchpad/dry61g/atlas_member2_cpu.py /tmp/claude-1001/s/529562531661/scratchpad/dry61g/temp/h61/rows.csv /tmp/claude-1001/s/529562531661/scratchpad/dry61g/input/models/qwen-lm/qwen-3/transformers/14b-base/1 /tmp/claude-1001/s/529562531661/scratchpad/dry61g/tiny_state.safetensors --budget 3056 --emb_cpu --bs 8 --lchunk 16 --dtype bf16 --max_len 48 --job /tmp/claude-1001/s/529562531661/scratchpad/dry61g/temp/h61/rows_ref.npy:5,6,7,8:/tmp/claude-1001/s/529562531661/scratchpad/dry61g/working/h61/ref_gemini.npy --job /tmp/claude-1001/s/529562531661/scratchpad/dry61g/temp/h61/rows_ref.npy:11,12,13,14,15:/tmp/claude-1001/s/529562531661/scratchpad/dry61g/working/h61/ref_gpt.npy --job /tmp/claude-1001/s/529562531661/scratchpad/dry61g/temp/h61/rows_ref.npy:0,1,2,3,4:/tmp/claude-1001/s/529562531661/scratchpad/dry61g/working/h61/ref_claude.npy --job /tmp/claude-1001/s/529562531661/scratchpad/dry61g/temp/h61/rows_gem.npy:5,6,7,8:/tmp/claude-1001/s/529562531661/scratchpad/dry61g/working/h61/gem.npy
+[     37s] GATE FAIL {"gemini": {"raw": 10.482993841171265, "centred": 0.16245275735855103}, "gpt": {"raw": 10.483110666275024, "centred": 0.12406349182128906}, "claude": {"raw": 10.747872471809387, "centred": 0.19738955497741717}}
+[     38s]   13:02:23 layers per gpu [4]
+[     38s]   
+[     38s]   Loading weights:   0%|          | 0/47 [00:00<?, ?it/s]
+[     38s]   Loading weights: 100%|██████████| 47/47 [00:00<00:00, 7969.77it/s]
+[     38s]   13:02:24 input embeddings on CPU: (151936, 64) torch.float32; first layer on cpu
+[     38s]   13:02:24 state loaded: 32 LoRA tensors, 18 sources (bf16); load took 6 s
+[     38s]   13:02:30 ref_gemini.npy: 16/16 rows | 64 passes, 0.105 s a pass | 0.2 min
+[     38s]   13:02:40 ref_gpt.npy: 16/16 rows | 144 passes, 0.111 s a pass | 0.4 min
+[     38s]   13:02:48 ref_claude.npy: 16/16 rows | 224 passes, 0.109 s a pass | 0.5 min
+[     38s] H61 P0 FAIL gate FAIL rc -9
+summary {"versions": {"torch": "2.15.0+cpu", "transformers": "5.24.1", "python": "3.12.3"}, "gpus": [], "n_ref": 16, "n_gem": 624, "gate": {"gemini": {"raw": 10.482993841171265, "centred": 0.16245275735855103}, "gpt": {"raw": 10.483110666275024, "centred": 0.12406349182128906}, "claude": {"raw": 10.747872471809387, "centred": 0.19738955497741717}, "verdict": "FAIL"}, "rc": -9, "killed": "gate", "scored_ref_gemini": [16, 16], "scored_ref_gpt": [16, 16], "scored_ref_claude": [16, 16], "scored_gem": [0, 624], "wall_s": 38.3}
+DRYRUN OK gatefail
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 95.92it/s]
+fake input ready; pin_memory removed 5
+[      0s] sha ok atlas_member2.py e34e8fcc3025 /tmp/claude-1001/s/529562531661/scratchpad/dry61p/input/datasets/siddhantrajhans/name-that-llm-pipeline-code/atlas_member2.py
+[      0s] sha ok atl14_stage1.safetensors 8e4237faf9d8 /tmp/claude-1001/s/529562531661/scratchpad/dry61p/input/datasets/siddhantrajhans/name-that-llm-pipeline-weights/atl14_stage1.safetensors
+[      0s] sha ok atl_ref16_14g.npz 72c0f1fc97f0 /tmp/claude-1001/s/529562531661/scratchpad/dry61p/input/datasets/siddhantrajhans/name-that-llm-pipeline-code/atl_ref16_14g.npz
+[      0s] base /tmp/claude-1001/s/529562531661/scratchpad/dry61p/input/models/qwen-lm/qwen-3/transformers/14b-base/1 safetensors 1 {'hidden_size': 64, 'num_hidden_layers': 4, 'num_key_value_heads': 2, 'tie_word_embeddings': False}
+[      0s] versions {'torch': '2.15.0+cpu', 'transformers': '5.24.1', 'python': '3.12.3'} gpus []
+[      0s]                total        used        free      shared  buff/cache   available
+Mem:              23           9           0           0          13          13
+Swap:              0           0           0
+/dev/sda1       193G  170G   24G  88% /
+/dev/sda1       193G  170G   24G  88% /
+
+[      1s] run /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/bin/python -u /tmp/claude-1001/s/529562531661/scratchpad/dry61p/atlas_member2_cpu.py /tmp/claude-1001/s/529562531661/scratchpad/dry61p/temp/h61/rows.csv /tmp/claude-1001/s/529562531661/scratchpad/dry61p/input/models/qwen-lm/qwen-3/transformers/14b-base/1 /tmp/claude-1001/s/529562531661/scratchpad/dry61p/tiny_state.safetensors --budget 3059 --emb_cpu --bs 8 --lchunk 16 --dtype bf16 --max_len 48 --job /tmp/claude-1001/s/529562531661/scratchpad/dry61p/temp/h61/rows_ref.npy:5,6,7,8:/tmp/claude-1001/s/529562531661/scratchpad/dry61p/working/h61/ref_gemini.npy --job /tmp/claude-1001/s/529562531661/scratchpad/dry61p/temp/h61/rows_ref.npy:11,12,13,14,15:/tmp/claude-1001/s/529562531661/scratchpad/dry61p/working/h61/ref_gpt.npy --job /tmp/claude-1001/s/529562531661/scratchpad/dry61p/temp/h61/rows_ref.npy:0,1,2,3,4:/tmp/claude-1001/s/529562531661/scratchpad/dry61p/working/h61/ref_claude.npy --job /tmp/claude-1001/s/529562531661/scratchpad/dry61p/temp/h61/rows_gem.npy:5,6,7,8:/tmp/claude-1001/s/529562531661/scratchpad/dry61p/working/h61/gem.npy
+[     34s] GATE PASS {"gemini": {"raw": 10.482993841171265, "centred": 0.16245275735855103}, "gpt": {"raw": 10.483110666275024, "centred": 0.12406349182128906}, "claude": {"raw": 10.747872471809387, "centred": 0.19738955497741717}}
+[    393s]   
+[    393s]   Loading weights:   0%|          | 0/47 [00:00<?, ?it/s]
+[    393s]   Loading weights: 100%|██████████| 47/47 [00:00<00:00, 2270.61it/s]
+[    393s]   13:03:08 input embeddings on CPU: (151936, 64) torch.float32; first layer on cpu
+[    393s]   13:03:08 state loaded: 32 LoRA tensors, 18 sources (bf16); load took 5 s
+[    393s]   13:03:16 ref_gemini.npy: 16/16 rows | 64 passes, 0.117 s a pass | 0.2 min
+[    393s]   13:03:25 ref_gpt.npy: 16/16 rows | 144 passes, 0.120 s a pass | 0.4 min
+[    393s]   13:03:33 ref_claude.npy: 16/16 rows | 224 passes, 0.112 s a pass | 0.5 min
+[    393s]   13:06:19 gem.npy: 256/624 rows | 1248 passes, 0.153 s a pass | 3.3 min
+[    393s]   13:08:11 gem.npy: 512/624 rows | 2272 passes, 0.133 s a pass | 5.1 min
+[    393s]   13:09:31 gem.npy: 624/624 rows | 2720 passes, 0.141 s a pass | 6.5 min
+[    393s]   13:09:31 ATLAS_MEMBER_DONE in 6.5 min (2720 passes)
+[    393s] == H61 P0 DONE gate PASS rc 0 gem [624, 624]
+summary {"versions": {"torch": "2.15.0+cpu", "transformers": "5.24.1", "python": "3.12.3"}, "gpus": [], "n_ref": 16, "n_gem": 624, "gate": {"gemini": {"raw": 10.482993841171265, "centred": 0.16245275735855103}, "gpt": {"raw": 10.483110666275024, "centred": 0.12406349182128906}, "claude": {"raw": 10.747872471809387, "centred": 0.19738955497741717}, "verdict": "PASS"}, "rc": 0, "killed": null, "scored_ref_gemini": [16, 16], "scored_ref_gpt": [16, 16], "scored_ref_claude": [16, 16], "scored_gem": [624, 624], "wall_s": 393.3}
+read_kernel (624, 4) 624
+DRYRUN OK pass
+== H61 DRYRUN BOTH OK
+	Command being timed: "bash -c set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=/tmp/claude-1001/s/529562531661/scratchpad/pylib; nice -n 10 out/venv_torch/venv/bin/python -W ignore analysis_v21/H61_atlas14/dryrun_h61.py analysis_v21/H61_atlas14/kernel_p0/ntl-v21-h61-atlas14g.ipynb /tmp/claude-1001/s/529562531661/scratchpad/dry61g gatefail; nice -n 10 out/venv_torch/venv/bin/python -W ignore analysis_v21/H61_atlas14/dryrun_h61.py analysis_v21/H61_atlas14/kernel_p0/ntl-v21-h61-atlas14g.ipynb /tmp/claude-1001/s/529562531661/scratchpad/dry61p pass; echo '== H61 DRYRUN BOTH OK'"
+	User time (seconds): 268.40
+	System time (seconds): 60.00
+	Percent of CPU this job got: 72%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:33.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 882284
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 409
+	Minor (reclaiming a frame) page faults: 30131990
+	Voluntary context switches: 7467
+	Involuntary context switches: 117579
+	Swaps: 0
+	File system inputs: 993936
+	File system outputs: 204168
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

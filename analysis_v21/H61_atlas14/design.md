@@ -49,7 +49,7 @@ R76 머리 표(서버 CPU, safetensors 메타만): 텐서 321개 = control `[18,
 - ATLAS 관련 닫힌 줄: v21-H31(8B ATLAS 켜기, 키 없음 FAIL) · H48(8B Gemini source −0.0011 FAIL, GLM류 FAIL) · H49(8B GC 눈금 맞추면 작음) · R2C-03/03d(8B Claude 이어 학습 FAIL). Gemini 무리 안: v20-H20 class LM FAIL, H54 K2 중간층 FAIL, H22 DeBERTa 닫음. **14B Gemini 특징 · 저자 14B 전용 규칙은 닫힌 줄 없음.**
 
 ## 8. R80 CPU dry-run (push 전, `dryrun_h61.py`, 로그 `logs/r80_dryrun.log`)
-- 가짜 /kaggle에 진짜 train.csv · 진짜 siddhant 코드 바이트 · 진짜 atl14(sha 대조)와 작은 무작위 Qwen3(hidden 64, 4층, untied, 진짜 Qwen3 토크나이저) → 노트북 셀 그대로 실행. 바꾼 줄만: /kaggle 뿌리, EXPECT_CFG(작은 cfg), NGPU_MIN 0, STATE_RUN(같은 열쇠 이름의 작은 상태), SCRIPT_RUN(`.pin_memory()` 뺀 사본 — CPU torch엔 고정 메모리 없음), sleep 1.
+- 가짜 /kaggle에 진짜 train.csv · 진짜 siddhant 코드 바이트 · 진짜 atl14(sha 대조)와 작은 무작위 Qwen3(hidden 64, 4층, untied, 진짜 Qwen3 토크나이저) → 노트북 셀 그대로 실행. 바꾼 줄만: /kaggle 뿌리, EXPECT_CFG(작은 cfg), NGPU_MIN 0, STATE_RUN(같은 열쇠 이름의 작은 상태), SCRIPT_RUN(`.pin_memory()` 뺀 사본 — CPU torch엔 고정 메모리 없음; 사본에서 'bf16' → float32), ARGS에 `--dtype bf16 --max_len 48`(이 ARM 서버는 fp16 · bf16 GEMM이 없어 64통과에 3분 넘음 — 속도만), sleep 1. 앞 두 시도(v21_h61_dryrun · dryrun2)는 이 느림 때문에 취소(로그 `logs/r80_dryrun.log` · `r80_dryrun2.log`).
 - 두 길: gatefail(진짜 참조 → 관문 FAIL → 죽임 길) · pass(관문 허용치 1e9 → 624행 끝까지 → `judge_h61.read_kernel`).
 
 ## 9. 산출물 · 커널
