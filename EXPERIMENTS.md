@@ -8026,3 +8026,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `2e8a2bd`(결과 전), 빌드 · R80 dry-run `8c4ae05`. result `analysis_v22/H1_avkirq38/result.md`. 커널 `ntl-v22-h1-avkirq38rehearsal` v1(리허설, 제출 안 함).
 - 자리 = ATLAS 뒤(셀 88 앞): ATLAS 앞이면 q38r이 바꾼 행이 ATLAS 줄(a == current)에서 빠짐. 장부상 다른 단계 덮개 변화 0, q38r 덮개 @S10 6.70h 1,014행(1.00).
 - 이번 노드 V1 Flash 1,613.6 s(H84 1,096.4 s, ×1.47) → V1 끝 추정 8.315h, Kimi 닫힘(664 s), ATLAS 예산 1,633 s(완주). push · 제출은 S1(Av734q38b2 LB ≥ 0.736일 때, `req/avkirq38.json` · `req/submit_avkirq38.json`).
+
+## 실험 21-H85. PC 밤샘 Gemma-2-9B L26 NF4 LoRA 18-way 판독기 정직 5 fold OOF — 규칙 미결(예산 부족, Stage 1 곡선 +0.031) · Bn Δ −0.0022 [−0.0063, +0.0015] → 닫기 제안 (PC GPU 7.6h, 받기 23 G, 서버 CPU 약 5분, 제출 0)
+- design `33fbdc5` · A1 `9c3aa82`(WSL GPU mapping 오류 → max_len 256) · A2 `c89bb8a`(v22 기준 R18). result `analysis_v21/H85_overnight/result.md`.
+- 베이스 `google/gemma-2-9b` 공식 rev 33c19302(Gemma ToU) 앞 26/42층. Stage 1 Open Pool 표본 45,000행(train 행 0) 1 epoch(감시 BA 0.349 → 0.541), Stage 2 B0 fold 2 epoch. OOF BA18 0.5742(fold 0.561 ~ 0.597), Stage-1만 0.5272.
+- Bn 위 nested Δ −0.0022(2 SD 0.0041, 고침 12 / 망침 18, w 0 ~ 0.1), Cq −0.0011. 공개 rl_gemma2_9b_v5(단독 0.646, +0.0067)보다 약함. PC 27B 베이스 지움(19 G).
