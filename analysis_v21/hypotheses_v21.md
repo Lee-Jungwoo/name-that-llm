@@ -117,7 +117,7 @@
 | v21-H79 | **tbn12321(0.737) 공개 OOF(CC0) 섞기 측정**(R1e-07, 오케스트레이터 18:50): 문턱 ΔBA ≥ +0.010 ∧ Bn 오답 행 정확도 ≥ 0.30. 팀 합치기 판단 자료(사용자 결정) | — | **PASS(상한, 낙관 OOF) 18:5x**: Bn + w · tbn +0.0678(Bn 오답 780행 중 tbn 0.395) — 그러나 tbn OOF는 낙관(멤버는 host-train 끝 학습, 단독 0.7914). 반대 방향 tbn + w · Bn **+0.0007**(tbn 오답 563행 중 Bn 0.162) → **합치면 팀 점수 ≈ 그쪽 0.737이 바닥, 우리 몫 ≈ 0(불확실)**. 사용자 판단 자료. result de114cd |
 | v21-H80 | agy R2 14장 + agy R1 16장(R1E-02 arbaazk q14 two-stage = R77 깨끗한 판 대체 후보) 공개 정직 OOF 한 번에 거르기(Bn, H62 · H63 틀) — R82 마지막 회차, PASS 0이면 공개 OOF 줄 닫음 | 합 +0.0068(각 < +0.001) | **끝(19:4x), 공개 OOF 줄 닫음(R82 마지막 회차)**: 주 줄 62 중 깨끗한 PASS 1 = er_deb_gauss(DeBERTa WPCA, CC0+MIT) Bn +0.0119(2.33SD) · Cq +0.0063 — 62줄 우연 PASS 기대 1.4와 구별 안 됨, R84 (a) +0.0009 < +0.001 → 안 씀. 겉보기 PASS 둘은 val fold 형제 중심화 누수로 GATE-FAIL. R1E-02 arbaazk q14v2 단독 0.560 < 우리 q14v5 0.635 → 깨끗한 판 대체 SWAP-LOSS |
 | v21-H81 | **H77 v2**: v2-A 1 epoch 더(예산 팔) → v2-B 열린 라이선스 큰 자료(VoightKampff CC-BY 46k · evaleval 3.8 77.7k · 날짜 순수 3.7) — PC | +0.004 × 0.2 | **v2-A · v2-B 둘 다 묶음 → Gemini 3.7↔3.8 판독기 줄(H77 · H81) 닫음(23:3x)**: v2-A Bn +0.0019 · 짝 0.653, v2-B(날짜 순수 · 의심 출처 뺌) Bn +0.0011 · 짝 0.647. 의심 출처를 빼니 나빠짐 → H26 순도 가설 반대 증거. lechmazur 둘째 눈금 등록. result 9942825 |
-| v21-H82 | **공개 0.737 커널 둘 사본(R64)**: kozykappa atlas-pair-review · aikhmelnytskyy glm-kimi-atlas-tiebreak-lora24-cl5 — LB 실측 · diff → 사본 빌드 → 커밋 줄 맨 앞, 오늘 칸 후보(Av734clean 대신) | +0.003 × ? | Avkir(kirilltym V27 바이트 사본, 실측 0.737, Apache-2.0) 커밋 21:03 COMPLETE → **제출 59807275(21:03, 12-13 UTC 5/5)** 채점 중. 문턱(결과 전): ≥ 0.736 → 두 번째 읽기 뒤 v22 기준 후보 · 0.734 ~ 0.735 무승부 · ≤ 0.733 R83 '같은 바이트, 런 시간 차(Kimi · ATLAS 건너뜀)' |
+| v21-H82 | **공개 0.737 커널 둘 사본(R64)**: kozykappa atlas-pair-review · aikhmelnytskyy glm-kimi-atlas-tiebreak-lora24-cl5 — LB 실측 · diff → 사본 빌드 → 커밋 줄 맨 앞, 오늘 칸 후보(Av734clean 대신) | +0.003 × ? | **LB 0.737(59807275, 04:4x) — 기준 0.734 위 +0.003 → v22 기준 = Avkir**(kirilltym V27 바이트 사본, Apache-2.0). R91: 바이트 사본 · 공개 0.737 동점 ≥ 20팀(약 50) · 첫 읽기 공개 ± 0.001 안 → 두 번째 읽기 없이 확정. 우리 노드에서 Kimi 문 닫힘 · ATLAS 9.8 %(H84)인데도 0.737 |
 | v21-H83 | **Av734q38b R88 리허설 탐침**(같은 바이트 + train 부분 행, q38r scored_rows > 0 ∧ 덮개 ≥ 10 % ∧ bnb OK) → PASS면 12-14 첫 칸 q38b | — | **R88 리허설 PASS(22:5x)**: q38brehearsalc — q38r rows_scored 250/250 · 덮개 0.250 · 판독기 env bnb 0.50.2 rc 0 · 출력 1,000 = 입력 · load 173 s · 0.659 s/행 · OOM 0. 제출 판 = 다듬은 Av734q38b2 v1 → **12-14 09:02 KST 자동 제출(첫 칸)**. 문턱: ≥ 0.736 두 번째 읽기 · ≤ 0.733 R83 |
 | v21-H84 | **Avkir R88 리허설**: Kimi 문 · ATLAS 결투가 우리 노드에서 도는 행 수 → Avkir LB 해석 · 다음 수(v22 또는 시간 가드 고친 판) | — | **R88 리허설 PASS(00:1x, Kaggle 0.68h)**: 우리 노드 장부(추정, S10 6.70h) — **Kimi 문 닫힘**(남은 2,242 s < 3,000 s; S10 ≤ 6.48h일 때만 열림), ATLAS 덮개 9.8 %(약 399행), V1 INT4 + Flash 1,350행(33 %). Avkir LB 읽기: ≥ 0.736 → 두 번째 읽기 → v22 · 0.734 ~ 0.735 → q38b 먼저 · ≤ 0.733 → Kimi 문 닫힘이 원인 후보(시간 가드 고친 판). result 5da92f8 |
 | v21-H85 | **PC 밤샘 큰 판독기**(R10 · 오케스트레이터 23:33): A에 없는 계열 베이스(Gemma · Mistral · Llama 8 ~ 12B) NF4 LoRA 정직 5 fold OOF, 8 ~ 10h | — | Gemma-2-9B L26 NF4 LoRA 정직 5 fold(design 33fbdc5). **PC 23:45 시작**(8 ~ 10h), PC 27B 베이스 지움(df 70 → 62 %) |
@@ -165,3 +165,10 @@
 | Kaggle TPU | 없음 — v6e 열리면 H16 TPU 학습 재개 검토 |
 | Colab T4 | H85 다른 시드 · 다른 fold 묶음(PC와 겹치지 않게) |
 | PC 3060 | H85 결과 뒤 · 웹 조사 12-14 17:37 카드 |
+
+
+## v22 기준 전환 (12-14 04:4x)
+
+- **v22 기준 = Avkir**(kirilltym V27 바이트 사본, 커널 blkbeansoymilk/ntl-v21-h41-avkir v1, LB 0.737, 제출 59807275). v21 기준 Av734p20(0.734) 대비 +0.003.
+- 12-14 09:02 q38b2(A 위 q38r)는 결정 나무대로 '뜻이 바뀐' 관문 칸으로 냄: q38b2 ≥ 0.736 → Avkir + q38r 판(R94 단계 하나, R88 리허설 뒤), ≤ 0.735 → Avkir 위 외부 큰 판독기 얹기 안 함.
+- 앞으로 대리 바탕 · 단계 카드는 Avkir 위(R94). spec_v22는 S1이 다음 정리 때.
