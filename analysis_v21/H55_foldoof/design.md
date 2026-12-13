@@ -48,3 +48,9 @@
 - 서버 CPU: 검색 · 메타 · dry-run · selftest 약 3분. 받은 것: 어댑터 10개 1.1GB(`out/v21/H55/pc_in/`, gitignore), 메타 json 몇 KB.
 - GPU 0(이 T1). PC 1h × 1 ~ 2(S1이 띄움). 제출 0.
 - 삭제: 판정 입력이 나오면 PC의 GLM shard(10GB)는 지움(FAIL · 묶음이면), pc_in 어댑터 1.1GB는 PASS 아니면 지움. selftest 산출물(`out/v21/H55/judge_selftestq8v5/`)은 결과 커밋 때 지움.
+
+## 4. 덧붙임(11:1x, 결과 전): K3 CPU 즉시 — 행별 정직 OOF가 공개됐는데 아직 안 잰 판독기 다섯
+- 찾은 것(받은 크기 약 2MB, `out/v21/H55/dl/oof/`, 코드 실행 0): gougou1 `ntllm-4b-soft`(Qwen3-4B 5-fold, oof_4b.csv 2,699행, CC0) · gougou1 `ntllm-9b-soft`(Qwen3.5-9B fold 0 + 1만, 1,079행, CC0) · fcscardia `cardia-qwen3-lora-v1`(Qwen3-8B 5-fold LoRA, oof_probs + targets, Apache-2.0) · utkarshkviim `ntl-lora-v3-qwen3-artifacts`(Qwen3-8B 두 단계 LoRA24, lora_oof_logits, Apache-2.0) · arumpuri `ntl-model1-v1`(Qwen3-8B **instruct** 36층 readout 8깊이 5-fold, oof logits + fold id, Apache-2.0, 저자 OOF 0.5405; R3b-12 카드가 적고 안 잰 것).
+- 행 순서: id 열(gougou1) 또는 train.csv 순서 가정 → **정렬 관문**: targets(fcscardia)가 train 라벨과 같음, 나머지는 단독 argmax 정확도 ≥ 0.35(어긋나면 ≈ 0.06) — 못 넘으면 그 줄 뺌.
+- 판정: 2.3과 같음(Bq 위 Δ ≥ 2SD ∧ 구간 아래 > 0 ∧ 단독 ≤ 0.76 ∧ lora24 가드 > 0 → PASS; 0 < Δ < 2SD 묶음; ≤ 0 FAIL). gougou1 9b는 1,079행 부분이라 **참고 줄**(같은 행 nested, 판정 안 함) — PASS 같은 꼴이면 남은 fold 2 ~ 4 GPU 카드(K4) 후보.
+- 스크립트 `measure_pub_h55.py`(H34 틀 runpy, measure_h55와 같은 함수).
