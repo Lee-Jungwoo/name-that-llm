@@ -348,7 +348,7 @@ def frames():
             wf = lambda c: WS[c][fold[src]][:, None]
             covf = cover_v1(Bs)
             for c in cards:
-                term = TM[c] * (covf[:, None] if c in COVSEL else 1.0)
+                term = TM[c][src] * (covf[:, None] if c in COVSEL else 1.0)
                 S = S0 + wf(c) * term; d1 = dec(S)
                 A[c].append(veto_fix(np.exp(lsm(S))[sc], d1[sc], src[sc]) if c.startswith('R1f01') else d1[sc])
             cellf = covf.astype(int) * 2 + low_conf(Bs).astype(int); S3 = S0.copy(); fk = fold[src]
