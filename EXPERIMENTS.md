@@ -7892,3 +7892,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `2a94703` · 덧붙임 1 `87c2b86`(결과 전). 바탕 R78 Cq 0.7302, 가드 Cql 0.7283. 관문 G0 정렬 · G1 누수 · G2 분할(프롬프트 가로지름) · G3 참 묶음 신호(라벨 층화 가짜 묶음 대비 ρ).
 - 주 줄 약 60: **pt_e14v2 PASS** +0.0115 [+0.0030, +0.0204] 90/59(2SD 0.0090), Cql +0.0070. 결과 뒤 참고: 몫은 E11 바탕(+0.0104)에서 나오고, E10 성분을 공개 임베딩으로 다시 만든 판은 Cq 위 −0.0007 → 재현 FAIL(출처 E02-EXT 불명). BUNDLE: jj qwen3-1.7b(Apache) +0.0019 · rs exp020 linear(CC0) +0.0015 · wc exp70c mahal · exp60d · exp69 · exp74b(표기 없음) +0.0007 ~ +0.0019. 나머지 FAIL(7B ~ 14B 공개 판독기는 Bn 위 +0.004 ~ +0.010이지만 Cq 위 ≤ 0).
 - ozertuu tokattn 라벨 순서 미결(G0 FAIL), cl6 = H5 판 같음, R3D-01은 H31 +0.0011 인용. 자세한 것 `analysis_v21/H62_honestoof/result.md`.
+
+## 실험 21-H61. ATLAS 14B(siddhantrajhans atl14_stage1) Gemini 융합 Kaggle P0 — 관문 PASS, Cq 위 +0.0022 묶음 (Kaggle GPU 약 13분, 서버 CPU 약 15분, 제출 0)
+- design `d027ea6` · R80 dry-run `ce95dd3`(결과 전). 커널 `ntl-v21-h61-atlas14g2` v1(첫 슬러그는 30분 QUEUED라 S1이 지움). Qwen3-14B-Base fp16, 2×T4 층 나눔(최고 13.64 / 13.89 GiB), 0.23 s/통과, 적재 67 s.
+- 관문 atl_ref16_14g: 중심화 Gemini 0.0097 · GPT 0.0016 · Claude 0.0017 → PASS. Cq top-2 Gemini 608행 × source 4개.
+- 저자 규칙을 B0 fold로 다시 맞춤(Cq 바탕, R78): **Δ +0.0022 [−0.0007, +0.0052]**, 고침/망침 12/6, 문턱 0.006 → 묶음. 저자 고정 W −0.0004, 섞음 +0.0004. 장부 net 약 +0.0015(추정) → 단독 탐침 안 냄. R3d-11은 띄우지 않음. 자세한 것 `analysis_v21/H61_atlas14/result.md`.
+
