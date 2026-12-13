@@ -30,7 +30,7 @@ chk $LMP e7743f47d257fb62605fafab27fd82acea26456b38b2951957decfa4d5adcc8d
 if [ "$ARM" = a ]; then
   DA=out/v21/H77/data/h77_train.parquet; chk $DA 562627f81e143eccd537da10a22bb94cb05e928272117e1198cbce5870aa0ca3; LMI=--lm_init
 else
-  DA=out/v21/H81/data/h81b_train.parquet; chk $DA "${H81B_SHA:-H81B_SHA_UNSET}"; LMI=
+  DA=out/v21/H81/data/h81b_train.parquet; chk $DA "${H81B_SHA:-cf4ed74da37b0197ed2583ca64f2331f637dccdd5c86237d189e054ef05e4a87}"; LMI=
 fi
 [ -f $M/config.json ] && [ -f $M/tokenizer.json ] && ls $M/*.safetensors >/dev/null 2>&1 || fail "no model files in $M"
 if [ "${H81_NOGPU:-0}" != 1 ]; then

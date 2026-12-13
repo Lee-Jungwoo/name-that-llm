@@ -1,0 +1,73 @@
+Writing model shards:   0%|          | 0/3 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 3/3 [00:00<00:00, 163.01it/s]
+---- real H77 weights: keys / shapes
+keys 194 expected 194 equal True head (2, 4096) q.A (16, 4096)
+---- tiny init by the H77 trainer (4 steps)
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]Loading weights: 100%|██████████| 24/24 [00:00<00:00, 3864.98it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /tmp/claude-1001/-home-ubuntu-develop-jungwoo-cau-26-2-name-that-llm/c0c19872-8cb7-4585-a271-9ba8da6e2650/scratchpad/dry81b/tiny
+Key                                                 | Status     |  | 
+----------------------------------------------------+------------+--+-
+model.layers.{2, 3}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{2, 3}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{2, 3}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{2, 3}.input_layernorm.weight          | UNEXPECTED |  | 
+lm_head.weight                                      | UNEXPECTED |  | 
+model.layers.{2, 3}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{2, 3}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{2, 3}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{2, 3}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{2, 3}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{2, 3}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{2, 3}.mlp.down_proj.weight            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/venv_torch/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+20:49:54 HSCORED {"steps": 4, "epoch_frac": 1.0, "official_pair_ba": 0.5067, "panel_pair_ba": 0.5042, "minutes": 0.1}
+== H77 TRAIN DONE Sun Dec 13 20:49:54 2026
+---- (i) disk guard path (server disk vs default 75 %)
+df 86% (start)
+== H81a PC FAIL: disk 86% (2026. 12. 13. (일) 20:49:55 KST)
+---- (a) full arm
+== H81a PC START 2026. 12. 13. (일) 20:49:55 KST pid 2787934 git 2f99dd7
+df 86% (start)
+               total        used        free      shared  buff/cache   available
+Mem:              23           7           4           0          11          15
+20:50:02 model layers 2/4 hidden 64 lora modules 8 trainable 14,466 quant False
+20:50:02 init from out/v21/H77/pc/h77_lora_head.pt: 18 tensors, head |w| 0.06887
+20:50:05 LM0 (init weights) story pair BA 0.5038 chunk pair BA 0.5025
+20:50:05 CHECK {"step": 3, "frac": 0.25, "dev_pair_ba": 0.5417, "official_pair_ba": 0.5067, "elapsed_min": 0.1}
+20:50:06 CHECK {"step": 6, "frac": 0.5, "dev_pair_ba": 0.5417, "official_pair_ba": 0.5, "elapsed_min": 0.1}
+20:50:07 CHECK {"step": 9, "frac": 0.75, "dev_pair_ba": 0.5417, "official_pair_ba": 0.4967, "elapsed_min": 0.1}
+20:50:07 CHECK {"step": 12, "frac": 1.0, "dev_pair_ba": 0.5417, "official_pair_ba": 0.4967, "elapsed_min": 0.1}
+20:50:07 train done 12 steps in 0.0 min (checks 0.0 min)
+20:50:14 HSCORED {"steps": 12, "epoch_frac": 0.5, "official_pair_ba": 0.4967, "panel_pair_ba": 0.5235, "lm_story_pair_ba": [0.5038, 0.5012], "minutes": 0.2}
+== H81a TRAIN DONE Sun Dec 13 20:50:14 2026
+df 86% (end)
+== H81a PC DONE rc 0 2026. 12. 13. (일) 20:50:15 KST 0 min; md5 81f353a38cfd
+20:50:07 train done 12 steps in 0.0 min (checks 0.0 min)
+20:50:14 HSCORED {"steps": 12, "epoch_frac": 0.5, "official_pair_ba": 0.4967, "panel_pair_ba": 0.5235, "lm_story_pair_ba": [0.5038, 0.5012], "minutes": 0.2}
+== H81a TRAIN DONE Sun Dec 13 20:50:14 2026
+---- (a) judge read path
+판정 입력 v21-H81 v2-A 예산 팔(H77 가중치 + 1 epoch) (R80 dry-run): 묶음 — Bn 위 Δ +0.0011 [+0.0000, +0.0026] (2 SD 0.0013), 짝 BA 0.6367 → 0.6467 (문턱 0.6867), 고침 3 / 망침 0, f 0.0011, 고른 행 252, w [0.3, 0.1, 0.2, 0.2, 0.2]; 판독기 단독 짝 BA 0.4967; 곡선 마지막 1/4 0.0; Cq 위 Δ -0.0011 [-0.0026, +0.0000] 짝 BA 0.6433 → 0.6333 (기각); 섞음 Bn Δ +0.0007; R3f-05 lechmazur 편 짝 BA H77 0.5038 → 0.5012 (같은 부호 True); v2-B 갈래: v2-A 짝 0.6467 < 0.65 (FAIL) -> v2-B 한 번만(자료 원인 가름) — design 4 조건(새 날짜 순수 3.7 >= 1,000행 또는 감사 의심 출처 >= 1)일 때만, 아니면 닫음
+---- (b) full arm
+== H81b PC START 2026. 12. 13. (일) 20:50:19 KST pid 2788269 git 2f99dd7
+df 86% (start)
+               total        used        free      shared  buff/cache   available
+Mem:              23           7           5           0          11          16
+20:50:26 model layers 2/4 hidden 64 lora modules 8 trainable 14,466 quant False
+20:50:26 init from out/v21/H77/pc/h77_lora_head.pt: 18 tensors, head |w| 0.06887
+20:50:26 CHECK {"step": 3, "frac": 0.25, "dev_pair_ba": 0.5417, "official_pair_ba": 0.4867, "elapsed_min": 0.0}
+20:50:27 CHECK {"step": 6, "frac": 0.5, "dev_pair_ba": 0.5417, "official_pair_ba": 0.49, "elapsed_min": 0.1}
+20:50:27 CHECK {"step": 9, "frac": 0.75, "dev_pair_ba": 0.5417, "official_pair_ba": 0.5, "elapsed_min": 0.1}
+20:50:28 CHECK {"step": 12, "frac": 1.0, "dev_pair_ba": 0.5417, "official_pair_ba": 0.5033, "elapsed_min": 0.1}
+20:50:28 train done 12 steps in 0.0 min (checks 0.0 min)
+20:50:35 HSCORED {"steps": 12, "epoch_frac": 0.5, "official_pair_ba": 0.5033, "panel_pair_ba": 0.5211, "lm_story_pair_ba": [null, 0.5038], "minutes": 0.2}
+== H81b TRAIN DONE Sun Dec 13 20:50:35 2026
+df 86% (end)
+== H81b PC DONE rc 0 2026. 12. 13. (일) 20:50:36 KST 0 min; md5 b1e7ed560483
+20:50:28 train done 12 steps in 0.0 min (checks 0.0 min)
+20:50:35 HSCORED {"steps": 12, "epoch_frac": 0.5, "official_pair_ba": 0.5033, "panel_pair_ba": 0.5211, "lm_story_pair_ba": [null, 0.5038], "minutes": 0.2}
+== H81b TRAIN DONE Sun Dec 13 20:50:35 2026
+---- (b) judge read path
+판정 입력 v21-H81 v2-B 자료 팔(H77 가중치 + 넓힌 자료 1 epoch) (R80 dry-run): 묶음 — Bn 위 Δ +0.0011 [+0.0000, +0.0026] (2 SD 0.0013), 짝 BA 0.6367 → 0.6467 (문턱 0.6867), 고침 3 / 망침 0, f 0.0011, 고른 행 252, w [0.3, 0.1, 0.2, 0.2, 0.2]; 판독기 단독 짝 BA 0.5033; 곡선 마지막 1/4 0.0033; Cq 위 Δ -0.0011 [-0.0026, +0.0000] 짝 BA 0.6433 → 0.6333 (기각); 섞음 Bn Δ +0.0000; R3f-05 lechmazur 편 짝 BA H77 None → 0.5038 (같은 부호 None)

@@ -1,0 +1,63 @@
+sha256 eli5/dataset.jsonl 90b9b86ddf00e049
+sha256 aita/dataset.jsonl 1141db8f318e1f15
+sha256 slop/train.parquet 0c141d721f8b446f
+sha256 slop/validation.parquet 48027a6640c36988
+sha256 slop/test.parquet 0f973c24206b1d55
+sha256 eee/elephant_samples.jsonl 73f26ccf656901a6
+sha256 ct/ntl_panel_completion.csv 3daaf91213914f34
+sha256 z22168870/d.zip 6f740a07c6cc0ae0
+sha256 z23541076/d.zip 95c3db2f32f8155d
+chunked rows by source x y (before overlap):
+y                                                 0      1
+tier source                                               
+1    mild-rgb/aita-human-vs-ai                 1203      0
+     mild-rgb/eli5-human-vs-ai                 1157      0
+     zenodo/22168870                             58      0
+3    VoightKampffLabs/slop-detect-dataset-v6  20728  21637
+     zenodo/23541076                           1691   2048
+4    coltondowning/ntl-panel-completion        1591    834
+5    davidpiln/ntl-vertex-gemini-gen           1978   2156
+6    evaleval/EEE_datastore euaio_elephant        0  34528
+dedup / both-label drop 4
+overlap with train+test: exact 0 key25 0
+overlap with H77 train/dev + lechmazur panel (exact or key25) 660 {'coltondowning/ntl-panel-completion': np.int64(660)}
+max cos to train: q50 0.040 q99 0.078 max 0.208; >=0.30 0
+after overlap rules:
+y                                                 0      1
+tier source                                               
+1    mild-rgb/aita-human-vs-ai                 1203      0
+     mild-rgb/eli5-human-vs-ai                 1157      0
+     zenodo/22168870                             58      0
+3    VoightKampffLabs/slop-detect-dataset-v6  20728  21637
+     zenodo/23541076                           1689   2046
+4    coltondowning/ntl-panel-completion        1591    174
+5    davidpiln/ntl-vertex-gemini-gen           1978   2156
+6    evaleval/EEE_datastore euaio_elephant        0  34528
+gate AUC_ref lechmazur writing 0.6868 (400 prompts) -> PASS threshold 0.6000
+gate VoightKampffLabs/slop-detect-dataset-v6: AUC 0.574 on 342 two-label groups -> FAIL
+gate coltondowning/ntl-panel-completion: AUC 0.5804 on 150 two-label groups -> FAIL
+gate davidpiln/ntl-vertex-gemini-gen: AUC 0.5646 on 1846 two-label groups -> FAIL
+gate zenodo/23541076: AUC 0.7539 on 644 two-label groups -> PASS
+gate H77 source alperen5252525/ntl-vertex-gemini-proxy-gpt-generations (3.7 vs pool 3.8 same prompt_canon): AUC 0.5665 on 704 groups -> SUSPECT
+gate H77 source c0nn1e/ntl-gemini-37-38-flash-matched-pairs (3.7 vs pool 3.8 same prompt_canon): AUC 0.5751 on 3000 groups -> SUSPECT
+gate H77 source colajia/ntllm-vertex-gemini-aug (3.7 vs pool 3.8 same prompt_canon): AUC None on 0 groups -> n/a (<50 groups)
+gate H77 source lxdlxdlxd/ntl-synth-generations-v1 (3.7 vs pool 3.8 same prompt_canon): AUC 0.5725 on 261 groups -> SUSPECT
+gate H77 source prvsiyan/prvsiyans-extended-name-that-llm-dataset (3.7 vs pool 3.8 same prompt_canon): AUC None on 7 groups -> n/a (<50 groups)
+gate H77 source zeminglii/ntl-own-exact-route-generations (3.7 vs pool 3.8 same prompt_canon): AUC 0.5819 on 263 groups -> SUSPECT
+class size n 5954 (6,805 if fillable; A1 fallback otherwise) — 3,402 steps x 4 = 13608 row visits -> 1.14 epochs
+final v2-B train (5954 / class) by origin x source x y:
+y                                                            0     1
+origin source                                                       
+h77    arxitekton/ntl-claude-gen-v1                          0   307
+       coiland1/ntl-newauth-cg                               0  1197
+       colajia/ntllm-vertex-gemini-aug                    2085    88
+       prvsiyan/prvsiyans-extended-name-that-llm-dataset   254     0
+       willrice/name-that-llm-openrouter-harvest             0   620
+new    evaleval/EEE_datastore euaio_elephant                 0  2000
+       mild-rgb/aita-human-vs-ai                           988     0
+       mild-rgb/eli5-human-vs-ai                           963     0
+       zenodo/22168870                                      49     0
+       zenodo/23541076                                    1615  1742
+new rows: 3.7 3615 (unmatched date-pure 2000 ) 3.8 3742 | suspect H77 sources ['alperen5252525/ntl-vertex-gemini-proxy-gpt-generations', 'c0nn1e/ntl-gemini-37-38-flash-matched-pairs', 'lxdlxdlxd/ntl-synth-generations-v1', 'zeminglii/ntl-own-exact-route-generations']
+available date-pure (1) 3.7 rows after rules 2418 (FAIL-branch condition >= 1,000)
+{"n_class": 5954, "new37": 3615, "new38": 3742, "unmatched_date_pure": 2000, "date_pure_available": 2418, "gate_ref": 0.6868, "gate_thr": 0.6, "gate": {"VoightKampffLabs/slop-detect-dataset-v6": {"auc": 0.574, "groups": 342, "passed": false}, "coltondowning/ntl-panel-completion": {"auc": 0.5804, "groups": 150, "passed": false}, "davidpiln/ntl-vertex-gemini-gen": {"auc": 0.5646, "groups": 1846, "passed": false}, "zenodo/23541076": {"auc": 0.7539, "groups": 644, "passed": true}, "H77:alperen5252525/ntl-vertex-gemini-proxy-gpt-generations": {"auc": 0.5665, "groups": 704, "passed": false}, "H77:c0nn1e/ntl-gemini-37-38-flash-matched-pairs": {"auc": 0.5751, "groups": 3000, "passed": false}, "H77:colajia/ntllm-vertex-gemini-aug": {"auc": null, "groups": 0, "passed": null}, "H77:lxdlxdlxd/ntl-synth-generations-v1": {"auc": 0.5725, "groups": 261, "passed": false}, "H77:prvsiyan/prvsiyans-extended-name-that-llm-dataset": {"auc": null, "groups": 7, "passed": null}, "H77:zeminglii/ntl-own-exact-route-generations": {"auc": 0.5819, "groups": 263, "passed": false}}, "suspect_h77": ["alperen5252525/ntl-vertex-gemini-proxy-gpt-generations", "c0nn1e/ntl-gemini-37-38-flash-matched-pairs", "lxdlxdlxd/ntl-synth-generations-v1", "zeminglii/ntl-own-exact-route-generations"], "sha256": "cf4ed74da37b0197ed2583ca64f2331f637dccdd5c86237d189e054ef05e4a87"}
