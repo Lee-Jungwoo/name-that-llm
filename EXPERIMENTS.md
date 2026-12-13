@@ -7928,6 +7928,11 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 카드 2: H56 Cq 팔 몫 가르기 — Kimi KN +0.0052 = sel 안 +0.0022 · 밖 +0.0030(문턱 0.004 → 묶음), INT4 +0.0082 = 안 +0.0022 · 밖 +0.0059.
 - **P0b(PC, 15:13 ~ 15:40, probe 27분)**: G1 코사인 1.0(mean_all_post, fold 539/540 × 4 prompt-disjoint) — 공개 특징 = 우리 재추출. **pc_oof_abs GATE-FAIL: 단독 0.3015, Cq 위 −0.0007 [−0.0022, +0.0004] 1/3** · 참고 pc_feat_lr +0.0015. cardia 공개 몫은 rel 머리(참 묶음 중심화)에서 나옴 → **기각 제안, cardia · K2 닫음**. 지움: PC feats_all 1.3 GB · pc_in 970 MB × 2.
 
+## 실험 21-H79. tbn12321(공개 LB 0.737) 공개 stack OOF(CC0) × Bn 섞기 — 문턱 PASS지만 OOF 낙관(상한), 반대 방향 우리 몫 +0.0007 ≈ 0 (서버 CPU 약 2분, 받기 110 KB, GPU 0, 제출 0)
+- design `e2afc66`(결과 전). result `analysis_v21/H79_tbnoof/result.md`. ids · 라벨(sorted, 우리 순서로 열 바꿈) 맞춤 ✓, prompt 묶음 fold(걸침 0, B0와 다른 분할).
+- Bn + w·tbn Δ +0.0678 [+0.0552, +0.0805](w 격자 끝 3.0 근처, 섞은 판 < tbn 단독 −0.0126) · Bn 오답 780행 tbn 정확도 0.3949 → 문턱 PASS. 단독 0.7914 > 0.76 누수 표시 + README "combiner만 OOF" → 상한.
+- 반대 방향 tbn + w·Bn +0.0007 [−0.0015, +0.0033](w 0.05, 고침 7 / 망침 5) · tbn 오답 563행 Bn 정확도 0.1616 → 합치기 이득 추정 ≈ 그쪽 0.737(+0.003) + 우리 몫 ≈ 0. 연락 · 합치기는 사용자 결정.
+
 ## 실험 21-H72. 0.735 공개 프리셋 판(R85 순위용) — 패치 스크립트(A 사본 일곱 140 PASS) + Av734tppre 빌드 23 PASS (서버 CPU 약 2분, GPU 0, 제출 0)
 - design `a87b108`(결과 전). 0.735 V46 계보(areebbb V66 = proamari · leoprovorov 사본, Apache 2.0) 대비 바뀐 상수: GLM 몫 `--hybrid-alpha` 0.50 → 0.55 · CLM_W 0.5 → 0.6 + `STYLE_SCALE = 0.5`(문체 몫은 그대로). IceFire / prvsiyan 계보는 상수가 같지만 모듈이 다름(문체 모듈 · 전체 글 머리 없음)이라 옮기지 않음.
 - `make_h72.py --base <kernel dir>`: 세 줄 패치 + 바이트 diff(셀 2개, 줄 3 → 4) + 출처 대조 + R80 CPU(compile · 상수 exec · 실제 _cmd argparse · compute_hybrid_delta). 커널 `analysis_v21/H72_preset/kernel_av734tppre`(sha `a327caf7…`), 요청서 `req/av734tppre.json`(T4×2; 1 GPU는 GSQ SM ≥ 7.5 assert로 불가) · `req/submit_av734tppre.json`. push · 제출은 S1.

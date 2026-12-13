@@ -1,0 +1,206 @@
+{
+ "check": {
+  "ids_same_order": true,
+  "labels_eq_sorted_train": true,
+  "labels_eq_ours": false,
+  "y_matches_train": 1.0,
+  "rowsum_exp_maxdev": 0.0003,
+  "y_after_perm_eq_ours": true
+ },
+ "fold": {
+  "prompts_crossing_folds": 0,
+  "n_prompts": 150,
+  "same_split_as_B0": false,
+  "crosstab": [
+   [
+    90,
+    90,
+    108,
+    162,
+    90
+   ],
+   [
+    144,
+    126,
+    144,
+    54,
+    72
+   ],
+   [
+    126,
+    126,
+    72,
+    126,
+    90
+   ],
+   [
+    108,
+    72,
+    108,
+    108,
+    144
+   ],
+   [
+    72,
+    125,
+    108,
+    90,
+    144
+   ]
+  ]
+ },
+ "honesty": {
+  "ba_single_ourfold": 0.7914,
+  "leak_flag_gt_0p76": true,
+  "ba_by_tbn_fold": [
+   0.7833,
+   0.8,
+   0.7833,
+   0.7815,
+   0.8088
+  ],
+  "ba_by_B0_fold": [
+   0.7796,
+   0.7957,
+   0.7778,
+   0.8352,
+   0.7685
+  ],
+  "G3_rho": {
+   "tbn": 2.297,
+   "self_Bn": 2.101,
+   "self_q38r4": 2.282
+  },
+  "verdict": "낙관(누수 가능)"
+ },
+ "single": {
+  "Bn": 0.7109,
+  "Cq": 0.7302,
+  "tbn": 0.7914
+ },
+ "overlap_Bn_tbn": {
+  "both_wrong": 472,
+  "only_Bn_wrong": 308,
+  "only_tbn_wrong": 91,
+  "both_right": 1828,
+  "Bn_wrong_n": 780,
+  "tbn_acc_on_Bn_wrong": 0.3949,
+  "tbn_wrong_n": 563,
+  "Bn_acc_on_tbn_wrong": 0.1616,
+  "err_phi": 0.6222,
+  "argmax_agree": 0.8118
+ },
+ "overlap_Cq_tbn": {
+  "both_wrong": 460,
+  "only_Cq_wrong": 268,
+  "only_tbn_wrong": 103,
+  "both_right": 1868,
+  "Cq_wrong_n": 728,
+  "tbn_acc_on_Cq_wrong": 0.3681,
+  "tbn_wrong_n": 563,
+  "Cq_acc_on_tbn_wrong": 0.1829,
+  "err_phi": 0.6331,
+  "argmax_agree": 0.8244
+ },
+ "blend": {
+  "Bn+tbn@B0": {
+   "w": [
+    2.45,
+    3.0,
+    2.05,
+    3.0,
+    3.0
+   ],
+   "n": 2699,
+   "ba_old": 0.7109,
+   "ba_new": 0.7788,
+   "delta": 0.0678,
+   "ci95": [
+    0.0552,
+    0.0805
+   ],
+   "fix": 257,
+   "brk": 74,
+   "f": 0.1226,
+   "sd": 0.0067,
+   "two_sd": 0.0135,
+   "vs_tbn_alone": -0.0126
+  },
+  "Bn+tbn@tbnfold": {
+   "w": [
+    2.1,
+    2.45,
+    3.0,
+    2.1,
+    2.55
+   ],
+   "n": 2699,
+   "ba_old": 0.7109,
+   "ba_new": 0.7791,
+   "delta": 0.0682,
+   "ci95": [
+    0.0556,
+    0.0807
+   ],
+   "fix": 259,
+   "brk": 75,
+   "f": 0.1237,
+   "sd": 0.0068,
+   "two_sd": 0.0135
+  },
+  "Cq+tbn@B0": {
+   "w": [
+    2.45,
+    3.0,
+    2.45,
+    3.0,
+    3.0
+   ],
+   "n": 2699,
+   "ba_old": 0.7302,
+   "ba_new": 0.7817,
+   "delta": 0.0515,
+   "ci95": [
+    0.0407,
+    0.0626
+   ],
+   "fix": 190,
+   "brk": 51,
+   "f": 0.0893,
+   "sd": 0.0058,
+   "two_sd": 0.0115
+  },
+  "tbn+Bn@B0": {
+   "w": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "n": 2699,
+   "ba_old": 0.7914,
+   "ba_new": 0.7921,
+   "delta": 0.0007,
+   "ci95": [
+    -0.0015,
+    0.0033
+   ],
+   "fix": 7,
+   "brk": 5,
+   "f": 0.0044,
+   "sd": 0.0013,
+   "two_sd": 0.0026
+  }
+ },
+ "judge": {
+  "delta_over_Bn": 0.0678,
+  "thr_delta": 0.01,
+  "pass_delta": true,
+  "tbn_acc_on_Bn_wrong": 0.3949,
+  "thr_acc": 0.3,
+  "pass_acc": true,
+  "honesty": "낙관(누수 가능)",
+  "verdict": "PASS(상한, 낙관 OOF)"
+ }
+}
