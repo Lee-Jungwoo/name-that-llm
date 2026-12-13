@@ -57,7 +57,7 @@ w.write_header_to_file(); w.write_kv_data_to_file(); w.write_tensors_to_file(); 
 texts = ['The quick brown fox jumps over the lazy dog. ' * 3, 'Short one.', 'Large language models write text in many styles, and this is a test of the loader path.']
 pd.DataFrame(dict(id=['a', 'b', 'c'], text=texts)).to_csv(tmp / 'tr.csv', index=False); (tmp / 'ids.txt').write_text('c\na\nb\n')
 cmd = [sys.executable, str(HERE / 'nll_h59.py'), '--gguf', str(tmp / 'tiny.gguf'), '--name', 'tiny', '--cfg', str(cfg_path), '--tok', TOK,
-       '--csv', str(tmp / 'tr.csv'), '--ids', str(tmp / 'ids.txt'), '--out', str(tmp / 'o.npz'), '--max_tok', '32', '--bs', '2', '--device', 'cpu', '--quant', 'none']
+       '--csv', str(tmp / 'tr.csv'), '--ids', str(tmp / 'ids.txt'), '--out', str(tmp / 'o.npz'), '--max_tok', '32', '--bs', '2', '--device', os.environ.get('H59_DEV', 'cpu'), '--quant', os.environ.get('H59_Q', 'none')]
 env = dict(os.environ, PYTHONPATH=os.environ.get('PYTHONPATH', ''), HF_HUB_OFFLINE='1')
 pr = subprocess.run(cmd, capture_output=True, text=True, env=env); print(pr.stdout[-3000:], pr.stderr[-3000:])
 assert pr.returncode == 0, 'nll_h59 failed'
@@ -73,4 +73,5 @@ c = np.corrcoef(allo, allr)[0, 1]; mx = max(errs)
 print(f'Q8_0 tensors {nq}; rows {len(errs)}; max |lp diff| {mx:.4f}; corr {c:.5f}; mean lp ours {np.mean(allo):.3f} ref {np.mean(allr):.3f}')
 # negative control: same check WITHOUT the V reorder inverse must break (shows the test can fail)
 tol = (0.01, 0.99999) if os.environ.get('H59_F32') == '1' else (0.15, 0.998)
-print('== H59 TEST', 'F32' if os.environ.get('H59_F32') == '1' else 'Q8_0', 'PASS' if (mx < tol[0] and c > tol[1]) else 'FAIL', 'tol', tol)
+if os.environ.get('H59_DEV', 'cpu') != 'cpu': tol = (1.5, 0.95)   # PC smoke: bf16 / NF4 on a random tiny model, loose
+print('== H59 TEST', os.environ.get('H59_DEV', 'cpu'), os.environ.get('H59_Q', 'none'), 'F32' if os.environ.get('H59_F32') == '1' else 'Q8_0', 'PASS' if (mx < tol[0] and c > tol[1]) else 'FAIL', 'tol', tol)
