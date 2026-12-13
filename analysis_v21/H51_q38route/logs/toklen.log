@@ -1,0 +1,6 @@
+# v21-H51 R2c-05 R75 pre-check (server CPU ~20 s, tokenizers from scratchpad, q38r tokenizer out/v21/H37/dl/bundle/base/tokenizer.json)
+train p10/25/50/75/90/99/100 tokens: [64.0, 85.0, 130.0, 198.0, 259.0, 315.02, 378.0]
+ cap 384 binds 0.0 mean tokens 147.5
+ cap 256 binds 0.1074 mean tokens 144.4
+ cap 192 binds 0.2731 mean tokens 132.4
+adisak (6,000 sample) p10/50/90/99: [66.0, 130.0, 262.0, 319.0]; binds at 384/256/192: [0.0, 0.1147, 0.2798]
