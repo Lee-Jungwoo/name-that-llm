@@ -1,0 +1,18 @@
+rehearsal: {"setup_s": 323.9, "v1": {"real_s": 1705.2, "status": "applied", "reason": null, "streamed_reason": null, "int4_rows": 240, "text_tokens": 32467, "int4_s": 553.365513451, "flash_s": 1096.395786284, "fit_s": 46.19349467200027, "flash_rows": 240, "coverage": 0.4, "member_mode": "int4_512_flash_iq3_pb115"}, "sibling_s": 2.9, "kimi": {"status": "skipped", "reason": "TimeoutError('Insufficient time for Kimi')", "seconds": 0.0, "real_s": 0.2}, "clm": {"real_s": 130.5, "status": "applied", "reason": null, "routed": 137, "read": 137, "changed": 6, "warm_s": 39.9810049533844, "est_s": 221.1, "left_s_at_start": 3742.0267462730408, "seconds": 129.9220519065857}, "clm_readers": [{"status": "done", "load_s": 22.60915732383728, "ref": {"rows": 8, "max_abs_dfeat_z": 0.9435111557754358, "mean_abs_dfeat_z": 0.07760549669457778, "max_abs_dp": 0.021834419530248894, "argmax_equal": 8, "tol_p": 0.05, "s": 2.8736424446105957}, "seconds": 25.14391279220581, "s_per_text_4tags": 0.3644045332203741, "gpu": "Tesla T4"}, {"status": "done", "load_s": 22.610839366912842, "ref": {"rows": 8, "max_abs_dfeat_z": 0.9435111557754358, "mean_abs_dfeat_z": 0.07760549669457778, "max_abs_dp": 0.021834419530248894, "argmax_equal": 8, "tol_p": 0.05, "s": 2.8366599082946777}, "seconds": 23.04572105407715, "s_per_text_4tags": 0.3389076625599581, "gpu": "Tesla T4"}], "atlas": {"status": "applied", "read": 59, "positions": 16116, "changed": 11, "seconds": 39.3, "real_s": 39.5, "load_probe": {"rc": 0, "load_s": 8.01032152200014, "err": ""}}, "real_total_min": 37.0}
+guards (rehearsal, scoring clock): {"v1": {"clock_h": 6.7, "left_s_at_start": 7380, "int4_plan_needs": 3450, "share_kimi_needs": 10600}, "kimi": {"seconds": 2242, "open": false, "full_time": false, "need_probe": 3000.0, "need_full": 4000.0, "queue_rows": 50, "queue_paired": 0, "locked": 70, "queue_min": 24, "clock_h": 7.8772}, "clm": {"left_s": 3742, "need": 1200, "kimi_s_assumed": 0.0, "clock_h": 7.8772}, "atlas": {"seconds_left": 3211, "need": 780, "budget": 1800, "clock_h": 7.9414}}
+notes: []
+checks: {'v1': True, 'kimi': True, 'atlas': True, 'out': True} verdict: PASS
+
+| S10(h) | V1 끝(h) | V1 INT4 · Flash 행(채점) | Kimi 문(남음 s, 3,000) | CLM | ATLAS 시작(h) · 예산 s · 필요 s | ATLAS | 덮개 | 끝(h) |
+|---|---|---|---|---|---|---|---|---|
+| 5.5 | 6.676 | 1350 · 1350 | 열림 (6562) | run | 7.852 · 1800 · 219 | applied | 0.0983 | 7.913 |
+| 5.75 | 6.926 | 1350 · 1350 | 열림 (5662) | run | 8.102 · 1800 · 219 | applied | 0.0983 | 8.163 |
+| 6.0 | 7.176 | 1350 · 1350 | 열림 (4762) | run | 8.352 · 1731 · 219 | applied | 0.0983 | 8.413 |
+| 6.16 | 7.336 | 1350 · 1350 | 열림 (4186) | run | 8.512 · 1155 · 219 | applied | 0.0983 | 8.573 |
+| 6.25 | 7.426 | 1350 · 1350 | 열림 (3862) | run | 8.325 · 1800 · 219 | applied | 0.0983 | 8.386 |
+| 6.5 | 7.676 | 1350 · 1350 | 닫힘 (2962) | run | 7.741 · 1800 · 219 | applied | 0.0983 | 7.802 |
+| 6.7 | 7.876 | 1350 · 1350 | 닫힘 (2242) | run | 7.941 · 1800 · 219 | applied | 0.0983 | 8.002 |
+| 7.0 | 8.097 | 1224 · 1224 | 닫힘 (1449) | run | 8.162 · 1800 · 219 | applied | 0.0983 | 8.222 |
+
+Kimi gate opens only if S10 <= 6.48 h | ATLAS completes for S10 in (4.5, 7.49) (not contiguous if Kimi eats the window: [] )
+FIRST LINE @S10 6.7 h: Kimi 문 닫힘(남음 2242 s / 필요 3,000) · ATLAS 덮개 9.8 % (applied, 예산 1800 s · 필요 219 s) · V1 INT4 1350 행 · Flash 1350 행 (33.3 %)

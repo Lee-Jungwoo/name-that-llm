@@ -1,0 +1,65 @@
+{
+ "status": "applied",
+ "left_s_at_start": 3742.0267462730408,
+ "routed": 137,
+ "assets": "/kaggle/input/datasets/sanpier/ntl-classlm-gpt4",
+ "base": "/kaggle/input/models/qwen-lm/qwen-3/transformers/4b-base/1",
+ "warm_bytes": 8044982000,
+ "warm_s": 39.9810049533844,
+ "est_s": 221.1,
+ "exit_codes": [
+  0,
+  0
+ ],
+ "readers": [
+  {
+   "status": "done",
+   "load_s": 22.60915732383728,
+   "ref": {
+    "rows": 8,
+    "max_abs_dfeat_z": 0.9435111557754358,
+    "mean_abs_dfeat_z": 0.07760549669457778,
+    "max_abs_dp": 0.021834419530248894,
+    "argmax_equal": 8,
+    "tol_p": 0.05,
+    "s": 2.8736424446105957
+   },
+   "seconds": 25.14391279220581,
+   "s_per_text_4tags": 0.3644045332203741,
+   "gpu": "Tesla T4"
+  },
+  {
+   "status": "done",
+   "load_s": 22.610839366912842,
+   "ref": {
+    "rows": 8,
+    "max_abs_dfeat_z": 0.9435111557754358,
+    "mean_abs_dfeat_z": 0.07760549669457778,
+    "max_abs_dp": 0.021834419530248894,
+    "argmax_equal": 8,
+    "tol_p": 0.05,
+    "s": 2.8366599082946777
+   },
+   "seconds": 23.04572105407715,
+   "s_per_text_4tags": 0.3389076625599581,
+   "gpu": "Tesla T4"
+  }
+ ],
+ "read": 137,
+ "logits": "/kaggle/temp/prefix-votes.npz",
+ "changed": 6,
+ "changed_share": 0.043795620437956206,
+ "before": {
+  "gpt-5.6-terra": 38,
+  "gpt-5.6-luna": 35,
+  "gpt-5.5": 34,
+  "gpt-5.6-sol": 30
+ },
+ "after": {
+  "gpt-5.6-terra": 37,
+  "gpt-5.6-luna": 35,
+  "gpt-5.5": 34,
+  "gpt-5.6-sol": 31
+ },
+ "seconds": 129.9220519065857
+}

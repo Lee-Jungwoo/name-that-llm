@@ -8009,3 +8009,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `3edca8a`(결과 전), 빌드 · R80 dry-run `10bd710`, 다듬기 `a861746`. result `analysis_v21/H83_q38brehearsal/result.md`. 커널 `ntl-v21-h83-q38brehearsalc` v1(리허설, 제출 안 함) · `ntl-v21-h83-av734q38b2` v1(제출 후보).
 - 리허설: Av734q38b + 스위치(셀 9 A의 V1_REHEARSAL 길 + 새 셀 넷, 셀 28 · 29 바이트 그대로), train 1,000행이 test 자리, S10 대역(prefit core votes), 경과 6.80h. 셀 9 준비 364 s, q38r load 172.8 s · 0.659 s/행 · OOM 0 · deadline 안 닿음, 주 env bnb rc 1 · 판독기 env rc 0.
 - 옛 Av734q38b는 3h+ QUEUED(ipynb dockerImageVersionId 31523 + dataSources) → S1 승인으로 지우고 셀 바이트 그대로 metadata만 다듬은 Av734q38b2 커밋(입력 37 absent 0, Q38R sha ok, pool 245,586, TRPRE match True). 제출 요청서 `req/submit_av734q38b2.json`.
+
+## 실험 21-H84. Avkir R88 리허설 — Kimi 문 닫힘(S10 6.70h에서 남음 2,242 s < 3,000; S10 ≤ 6.48h면 열림) · ATLAS 완주 덮개 9.8 %(약 399행), V1 INT4+Flash 1,350행 1.18h (추정 장부, Kaggle GPU 약 0.68h, 서버 CPU 약 5분, 제출 0)
+- design `67e0e8a`(결과 전), 빌드 · R80 dry-run `c5d1115`. result `analysis_v21/H84_avkirrehearsal/result.md`. 커널 `ntl-v21-h84-avkirrehearsal` v1(리허설, 제출 안 함).
+- Avkir 92셀 바이트 그대로 + 새 셀 8: train 600행이 test 자리, S10 대역 = 대리 B 로그확률, 가드 시계 = 채점 4,053행 추정 경과(S10 6.70h + 실측에서 늘려 잡은 V1 · 형제 · CLM). 진짜 셀 71이 `Insufficient time for Kimi`로 건너뜀, CLM 137/137, ATLAS 59행 39.3 s.
+- 실측: INT4 553 s / 32,467 토큰(H74 점과 두 점 맞춤 468 s + 0.00263 s/토큰), Flash 1,096 s / 240행(저자 상수 배율 0.996), ATLAS load 8.0 s · 1.94 s/천 위치. Avkir LB 해석 표는 result 첫 줄(≥ 0.736 두 번째 읽기 → v22 · 0.734 ~ 0.735 q38b 먼저 · ≤ 0.733 R83 반쪽 → A로).
