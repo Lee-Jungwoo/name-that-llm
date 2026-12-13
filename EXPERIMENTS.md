@@ -7911,3 +7911,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 ## 실험 21-H59. 한 바탕 여러 선생 증류 우도 대조(R1d-01 + R3d-03, Qwen3.5-9B 여섯 판) — ① A_CG 0.485 · A_KG 0.545 즉시 닫음, Cq 위 Δ −0.0004 FAIL (PC GPU 51분, 받기 34 GB, 서버 CPU 약 25분, 제출 0)
 - design `d75f2be` · judge `66b649a`(결과 전). 같은 Qwen3.5-9B 바탕 + Claude-Opus-4.6 v2 · GLM-5.1 · Kimi-K3 · Gemini-3.1-Pro · DeepSeek-V4-Flash 증류(모두 Apache-2.0), GGUF Q4_K_M → gguf-py 풀기 → HF Qwen3_5 NF4(PC에 llama.cpp 없음; R76 역변환 텐서 대조 여섯 PASS, PC NF4 = HF NF4 corr 0.99964). train 1,561행(참/Cq 1·2위 ∈ Claude · GLM · Kimi · GPT-5.5) × 256토큰, 판당 0.152 s/행.
 - ① C_CG = NLL_opus − NLL_glm로 GLM 대 Claude AUC 0.4848, −C_KG로 kimi 대 gpt-5.5 0.5448(둘 다 < 0.62 → 닫음); R3d-03 패널 LR AUC 0.5523(< 0.75). ② Cq 위 집 경계 짝 head Δ −0.0004 [−0.0011, 0.0] 0/1. 학생 ΔNLL은 있으나(표준편차 0.13 ~ 0.19) 선생 집과 안 맞음(추정: 추론 trace 증류가 산문 문체를 못 옮김). R1d-03 · 04 · 07도 함께 닫힘. 자세한 것 `analysis_v21/H59_teachers/result.md`.
+
+## 실험 21-H66. 우리 손 판독기 fold 더하기(아이디어 · PC) — 카드 3장, K1 cardia abs-only 정직 OOF PC 1h 스크립트 · R80 dry-run PASS, P0a 대리 BUNDLE +0.0015 (서버 CPU 약 3분, 받기 970MB, GPU 0, 제출 0)
+- design `c2124a6`(결과 전). K1 = fcscardia `cardia-qwen3-lora-v1`(Apache-2.0, Qwen3-8B-Base 36층 LoRA r16 5-fold) abs 머리만(묶음 중심화 없음) 정직 OOF; H55 · H57(q8v7 · ut · ar Bq 위 0 이하, φ 0.45 ~ 0.46)과 달리 공개 OOF φ 0.29 · Gemini +0.037이던 판독기.
+- P0a(공개 oof_features → 우리 LR, 묶음 정보 0): 단독 0.390, **Cq 위 +0.0015 [−0.0015, +0.0044] (2SD 0.0031) BUNDLE** → 띄우기 관문 Δ > 0 통과. 참고: 공개 abs 머리 단독 0.31 ~ 0.36 · Cq 위 −0.0007, 공개 oof_probs Cq 위 +0.0033(Bq 위 +0.0137에서 줄어듦). R50: 기대 ≈ +0.00003, p 0.05.
+- P0b PC(`run_pc66.sh`, NF4 + LoRA 훅, 5 어댑터 × 2,699행 20 단위, 약 30 ~ 45분 추정, 하드 1.25h) S1이 H65 뒤 띄움 → `measure_h66.py`. K2(L24 깊은 층) · K3(q38r4 eos TTA) 안 지음.

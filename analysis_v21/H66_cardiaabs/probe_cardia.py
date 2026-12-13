@@ -20,8 +20,9 @@ LABELS = ['claude-fable-5','claude-opus-4-6','claude-opus-4-8','claude-opus-5','
 L2I = {l: i for i, l in enumerate(LABELS)}
 DEPTHS = (18, 27, 36)
 # pooling variants: (name, pool, final-norm on depth 36)
+# v21-H66 addendum (before any P0b result): 6 -> 4 variants so feats_all.npy is 1.33 GB, not 2.0 GB (PC df 73 % at 14:5x)
 VARIANTS = [('mean_all_post', 'mean_all', True), ('mean_nobos_post', 'mean_nobos', True), ('last_post', 'last', True),
-            ('mean_all_pre', 'mean_all', False), ('mean_nobos_pre', 'mean_nobos', False), ('last_pre', 'last', False)]
+            ('mean_nobos_pre', 'mean_nobos', False)]
 
 p = argparse.ArgumentParser()
 p.add_argument('--src', required=True); p.add_argument('--model_path', required=True); p.add_argument('--data', required=True)
