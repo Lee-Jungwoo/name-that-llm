@@ -7992,3 +7992,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - **er_deb_gauss**(ernestorafaelperez DeBERTa-v3-large + WPCA 가우스 머리, CC0 + MIT) Bn 위 +0.0119 [+0.0019, +0.0216] 110/78(2SD 0.0102), Cq 위 +0.0063. R84 (a) 약 +0.0009(추정, < +0.001) · (b) 약 0.6. 공개 fold 가중치 5 × 1.74GB, T4 5 fold 15 ~ 25분(추정).
 - rl_v5_mean4(richardyliu v5 4판) +0.0115이나 LICENSE 없음 · 가중치 403 · Cq 위 −0.0015 → 진단만. rl_mf_joint_probe +0.0245 · rl_mf_crel_lgb +0.0148은 `ensemble.py`가 val fold 안 형제 군집(≤ 18)으로 중심화(crel은 val early stop까지) → H62 1.1 'centered · k>1' 규칙으로 GATE-FAIL(결과 뒤 코드 감사, R55).
 - R1E-02 arbaazk q14v2: 단독 0.5601(우리 q14v5 0.6346), spine q14 자리에 바꿔 끼우면 −0.0111 [−0.0189, −0.0033] → 깨끗한 판 대체 후보 아님. BUNDLE 9(깨끗한 것 su_sparse · mm_tfidf_logreg · ds_tfidf 각 +0.0015 ~ +0.0018). 자세한 것 `analysis_v21/H80_agyoof/result.md`.
+
+## 실험 21-H77. Gemini 3.7 ↔ 3.8 전용 2-way 판독기(Qwen3-8B-Base L24 nf4 LoRA, served-model 확인 외부 글 6,805 / 6,805행) — Bn 위 +0.0026 [−0.0015, +0.0067], 짝 BA 0.637 → 0.660, 곡선 오름 중 → 미결(예산 부족) (PC 약 1.85h, 서버 CPU 약 0.4h, 제출 0)
+- design `6e6d8a5`(결과 전) · 덧붙임 `76ae823`(결과 전). result `analysis_v21/H77_gemini38/result.md`.
+- 자료: served-model 확인 3.8 글 8,438행(KB 프록시 뺌) → '라벨 붙은 3.8 글 없음'은 사실이 아니었음. 새 글 = colajia/ntllm-vertex-gemini-aug(CC0) 3.7 2,192행. coiland1 3.8은 colajia 사본, kirderf는 KB 프록시라 뺌. 대회 겹침은 정확 글 0 · 25단어 0.
+- 실행: 첫 둘은 WSL GPU mapping 실패, bs 4 셋째는 50 %에서 붕괴(판정 안 씀), lr 선형 축소한 넷째 3,072스텝(0.90 epoch) 74분. 점검(dev / 공식 0-shot): 0.567 / 0.533 · 0.588 / 0.613 · 0.636 / 0.600 · 0.647 / 0.630.
+- 판정: Bn Δ +0.0026(2 SD 0.0046), 고침 23 / 망침 16, w 1.4 ~ 1.8, 섞음 −0.0015. Cq Δ +0.0011. 판독기 단독 짝 0.630, 외부 패널 0.572. 마지막 1/4 오름 +0.03 > 0.02 → 미결. 다음 수 v2-A(H77 가중치에서 1 epoch 더) · v2-B(날짜 순수 · 열린 라이선스 3.7 자료 + 순도 관문).
