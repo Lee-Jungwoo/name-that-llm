@@ -1,0 +1,32 @@
+PASS found 8 R cells  [{'R0': 3, 'R1': 34, 'R2': 36, 'R3': 65, 'R4': 75, 'R5': 79, 'R6': 92, 'R7': 94}]
+PASS A runs to the end
+PASS A report final
+PASS A Kimi closed by the real cell 71  [{'seconds': 2148, 'open': False, 'full_time': False, 'need_probe': 3000.0, 'need_full': 4000.0, 'queue_rows': 53, 'queue_paired': 0, 'locked': 56, 'queue_min': 24, 'clock_h': 7.9035}]
+PASS A Kimi queue counted (CPU)  [{'queue_rows': 53, 'queue_paired': 0, 'locked': 56, 'queue_error': None}]
+PASS A V1 numbers  [{'s10_h': 6.7, 'left_s': 7380, 'remaining_s': 6420, 'tok_per_text': 138.0, 'status': 'applied', 'int4_rows': 1323, 'flash_rows': 1323, 'tokens': 182574, 'int4_s': 834, 'int4_model': 'two-point', 'int4_a': 562.8, 'int4_b': 0.001485, 'flash_k': 1.065, 'flash_s': 3437, 'shrunk': False, 'seconds': 4330, 'cover': 0.3264}]
+PASS A ATLAS scoring estimate  [{'seconds_left': 2944, 'need': 780.0, 'status': 'applied', 'budget_s': 1800, 'need_s': 1076, 'fixed_s': 60.0, 'per_kpos_s': 2.456, 'positions': 413636, 'rows': 797, 'cover': 0.1967, 'seconds': 1076}]
+PASS A verdict PASS  [{'v1': True, 'kimi': True, 'atlas': True, 'out': True}]
+PASS A commit tail: 3 public rows, short path
+PASS A sibling cell ran (real bytes)
+A line: H84 REHEARSAL: v1=applied int4_rows=240 flash_rows=240 int4_s=612.0 flash_s=1180.0 | kimi_gate(scoring 6.7 h)=closed left=2148 s kimi_status=skipped | clm=applied | atlas=applied read=118 positions=61234 atlas_s=210.4 | scoring atlas=applied cover=0.1967 | verdict=PASS
+   A ledger 5.5 v1_end 6.703 kimi True 6468 clm run atlas applied 0.1967 end 8.226
+   A ledger 5.75 v1_end 6.953 kimi True 5568 clm run atlas applied 0.1967 end 8.476
+   A ledger 6.0 v1_end 7.203 kimi True 4668 clm run atlas applied 0.1967 end 8.726
+   A ledger 6.25 v1_end 7.453 kimi True 3768 clm run atlas applied 0.1967 end 8.698
+   A ledger 6.5 v1_end 7.703 kimi False 2868 clm run atlas applied 0.1967 end 8.115
+   A ledger 6.7 v1_end 7.903 kimi False 2148 clm run atlas applied 0.1967 end 8.315
+   A ledger 7.0 v1_end 8.127 kimi False 1340 clm run atlas applied 0.1967 end 8.539
+PASS B runs to the end
+PASS B Kimi open -> disabled for the rehearsal, restored
+PASS B ATLAS real cell skipped with a reason  [ModuleNotFoundError("No module named 'tokenizers'")]
+PASS B commit tail
+B line: H84 REHEARSAL: v1=applied int4_rows=240 flash_rows=240 int4_s=612.0 flash_s=1180.0 | kimi_gate(scoring 4.0 h)=OPEN left=11869 s kimi_status=disabled | clm=applied | atlas=skipped read=None positions=None atlas_s=0.0 | scoring atlas=unknown (no rehearsal read) cover=None | verdict=FAIL
+PASS C runs, switch off
+PASS D rerun env -> inactive  [ 91, in <lambda>
+    ex = lambda s: exec(compile(fix(s), tag, 'exec'), g)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D", line 7, in <module>
+NameError: name 'B14' is not defined
+]
+dry-run 5 s
+== DRYRUN H84 PASS ==
