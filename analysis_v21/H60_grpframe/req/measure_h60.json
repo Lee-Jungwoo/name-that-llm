@@ -1,0 +1,15 @@
+{
+  "requester_name": "T1 v21-H60",
+  "requester_dispatch": "ctx_6d8799424293",
+  "kind": "cpu",
+  "title": "v21-H60 묶음 틀 대리(K2 · K13 · P19 · SINGLE · FULL · UNEVEN · F1 · Q04 · D13) — design 9822c39, CPU 2스레드 약 20분",
+  "job_id": "v21_h60_measure",
+  "cmd": "set -e; OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 10 .venv/bin/python analysis_v21/H60_grpframe/measure_h60.py out/v21/H60",
+  "log": "analysis_v21/H60_grpframe/logs/measure_h60.log",
+  "est_mem_gb": 3,
+  "est_cores": 2,
+  "outputs": ["out/v21/H60/h60.json"],
+  "done_marker": "== H60 DONE",
+  "fail_marker": "Traceback",
+  "timeout_h": 1.2
+}
