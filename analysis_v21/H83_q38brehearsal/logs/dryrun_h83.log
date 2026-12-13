@@ -1,0 +1,49 @@
+--- A real readout, reader ok: last lines ---
+Q38R REHEARSAL: 1000 train texts as the test; cells 5-9 and 28-29 on the scoring path, S10 stand-in
+V1 REHEARSAL: 1000 train texts as the test, full pipeline
+FAST_COMMIT False
+Q38R REHEARSAL: cells 3-26 took 0 s; S10 skipped
+Q38R REHEARSAL stand-in: random: FileNotFoundError(2, 'No such file or directory') (1000, 18), 0 s; NB_T0 = now - 6.8 h
+Q38R plan: 250/1000 rows, elapsed 6.80 h, estimate 200 rows 0.11 h (all 0.12 h), V1 must start by 6.975 h
+Q38R bnb for the reader: {'wheels': 2, 'wheel': '/tmp/claude-1001/s/456035436893/scratchpad/h83dry/a/input/datasets/dhruvtibarewal/nlm-offline-wheels/bitsandbytes-0.50.2-py3-none-any.whl', 'target': '/tmp/claude-1001/s/456035436893/scratchpad/h83dry/a/temp/q38r_bnb', 'pip_rc': 0, 'pip_err': '', 'installed': True}
+Q38R R54 guard: changed share 0.620 > 0.618, weight 1.2 -> 0.6
+Q38R used: rows 250/250 scored, weight 0.6, changed 126 (share of scored 0.504), q38r agrees with S10 on 0.052, 0.0 min
+Q38R REHEARSAL: scored_rows=250 cover=0.250 bnb_reader_rc=0 bnb_main_rc=1 rows_out=1000/1000 verdict=PASS
+== H83 REHEARSAL REPORT ==
+PASS A: no error through the commit tail (cell 40)
+PASS A: report PASS, gates 1-4 true  [{'1_scored_gt_0': True, '2_cover_ge_0.10': True, '3_bnb_import_reader_env': True, '4_rows_out_eq_in': True}]
+PASS A: 1,000 rehearsal rows, 250 selected, 250 scored, status used  [{'rows_selected': 250, 'rows_scored': 250, 'status': 'used', 'elapsed_h': 6.8}]
+PASS A: cell 29 saw elapsed 6.80 h (anytime guard; the old guard would skip)  [6.8]
+PASS A: bnb import main env fails, reader env ok (one of two same-byte wheels, --target)  [{'main_env': {'rc': 1, 'out': '', 'err': 'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\nModuleNotFoundError: No module named \'bitsandbytes\''}, 'reader_env': {'rc': 0, 'out': '0.50.2', 'err': ''}}]
+PASS A: stand-in fell back to random (no prefit in the fake tree) and says so  [random: FileNotFoundError(2, 'No such file or directory')]
+PASS A: variant-proof q38r = rehearsal proof (used, 250), rows = real test 3  [{'variant': 'calibration', 'visible_preview': True, 'rows': 3, 'sha256': 'e7c437baa042e727bc342fb52eb69dad802f7c2a90c3d2a9c7c9edd37da74679', 'q38r': {'status': 'used', 'rows_test': 1000, 'rows_selected': 250, 'elapsed_h': 6.8, 'est_min_h': 0.1076, 'est_all_h': 0.1189, 'v1_start_by_h': 6.975, 's_row': 0.7382, 'load_s': 204.5, 'reader_rc': 0, 'rows_scored': 250, 'reader_load_s': 111.0, 'reader_score': {'scored': 250, 's_per_row': 0.7, 'halvings': 0, 'deadline_hit': False}, 'weight': 0.6, 'changed': 126, 'changed_share': 0.504, 'agree': 0.052, 'minutes': 0.02}}]
+PASS A: commit tail back on the real test (OUT ids = test.csv 3 rows, FAST_COMMIT True, DATA real)
+PASS A: q38r npz copied into working
+--- B stub core votes, 120 rows scored: last lines ---
+Q38R REHEARSAL: 1000 train texts as the test; cells 5-9 and 28-29 on the scoring path, S10 stand-in
+V1 REHEARSAL: 1000 train texts as the test, full pipeline
+FAST_COMMIT False
+Q38R REHEARSAL: cells 3-26 took 0 s; S10 skipped
+Q38R REHEARSAL stand-in: prefit core votes (1000, 18), 0 s; NB_T0 = now - 6.8 h
+Q38R plan: 250/1000 rows, elapsed 6.80 h, estimate 200 rows 0.11 h (all 0.12 h), V1 must start by 6.975 h
+Q38R bnb for the reader: {'wheels': 2, 'wheel': '/tmp/claude-1001/s/456035436893/scratchpad/h83dry/b/input/datasets/dhruvtibarewal/nlm-offline-wheels/bitsandbytes-0.50.2-py3-none-any.whl', 'target': '/tmp/claude-1001/s/456035436893/scratchpad/h83dry/b/temp/q38r_bnb', 'pip_rc': 0, 'pip_err': '', 'installed': True}
+Q38R used: rows 120/250 scored, weight 1.2, changed 52 (share of scored 0.433), q38r agrees with S10 on 0.108, 0.0 min
+Q38R REHEARSAL: scored_rows=120 cover=0.120 bnb_reader_rc=0 bnb_main_rc=1 rows_out=1000/1000 verdict=PASS
+== H83 REHEARSAL REPORT ==
+PASS B: stand-in = prefit core votes; 120 scored -> cover 0.12, PASS  [('prefit core votes', {'1_scored_gt_0': True, '2_cover_ge_0.10': True, '3_bnb_import_reader_env': True, '4_rows_out_eq_in': True})]
+--- C reader crash: last lines ---
+Q38R REHEARSAL: 1000 train texts as the test; cells 5-9 and 28-29 on the scoring path, S10 stand-in
+V1 REHEARSAL: 1000 train texts as the test, full pipeline
+FAST_COMMIT False
+Q38R REHEARSAL: cells 3-26 took 0 s; S10 skipped
+Q38R REHEARSAL stand-in: random: FileNotFoundError(2, 'No such file or directory') (1000, 18), 0 s; NB_T0 = now - 6.8 h
+Q38R plan: 250/1000 rows, elapsed 6.80 h, estimate 200 rows 0.11 h (all 0.12 h), V1 must start by 6.975 h
+Q38R bnb for the reader: {'wheels': 2, 'wheel': '/tmp/claude-1001/s/456035436893/scratchpad/h83dry/c/input/datasets/dhruvtibarewal/nlm-offline-wheels/bitsandbytes-0.50.2-py3-none-any.whl', 'target': '/tmp/claude-1001/s/456035436893/scratchpad/h83dry/c/temp/q38r_bnb', 'pip_rc': 0, 'pip_err': '', 'installed': True}
+Q38R SKIPPED: AssertionError('reader exit 3') (0.0 min)
+Q38R REHEARSAL: scored_rows=0 cover=0.000 bnb_reader_rc=0 bnb_main_rc=1 rows_out=1000/1000 verdict=FAIL
+== H83 REHEARSAL REPORT ==
+PASS C: reader crash -> report FAIL on gates 1 · 2, 3 · 4 true, tail ends at cell 40, variant-proof q38r skipped  [(None, {'1_scored_gt_0': False, '2_cover_ge_0.10': False, '3_bnb_import_reader_env': True, '4_rows_out_eq_in': True})]
+--- D switch 0: last lines ---
+
+PASS D: N = 0 -> no rehearsal: no report, FAST_COMMIT True, cell 2 OUT kept until cell 39, variant-proof q38r "not run (FAST_COMMIT)"  [(None, 'not run (FAST_COMMIT)')]
+== DRYRUN H83 PASS ==
