@@ -69,3 +69,17 @@
 ## 5. 시간 · 삭제
 - CPU: 받기 수 분 + 측정(후보 약 50 × nested 3바탕 + bootstrap) 약 10 ~ 20분(추정). 1.5h 안.
 - 삭제: 체크포인트 · 캐시 없음. 받은 OOF는 남김(작음); PASS가 없으면 1MB 넘는 특징 파일은 지우고 result "삭제함" 줄에 적음.
+
+## 덧붙임 1 (결과 전, 13:4x — S1 13:1x R3 14장 추가 · 받은 파일 꼴 · 관문 표; `logs/fmt_h62.log` · `fmt_h62.json`, Δ · 몫은 아직 안 잼)
+- **R3 agy 13:08 14장 추가**(S1 13:1x, `out/orchestration/research/R3_external_data_agy_20261213-1308.md`). 같은 틀 · 같은 문턱(꼴 G).
+  - 주 줄: R3D-02 · 05 dnghoic `oof_plain` qwen3_14b · qwen35_9b · gemma4_12b · llama31_8b · 넷 평균(`oof_centered`는 안 씀) · R3D-03 aikhmelnytskyy cl8 gemma3_4b stage2 · R3D-04 cl7 olmo2_7b stage2 · 둘+cl6 평균 · R3D-07 pierrevanvolsem Qwen3.5-0.8B full · 4B lora16 · linear_ext_regen · 셋 평균 · R3D-11 petertony25 E14v2.
+  - 참고 줄(판정 안 함): R3D-08 **cl6 llama32_3b stage2 = H5 은행 `m_cl6`과 argmax 일치 1.000 → v21-H5에서 이미 잰 같은 판**(S1 지시대로 확인; cl7 · cl8은 m_cl6과 0.67 · 0.68 → 다른 판) · cl 셋 stage1 · R3D-10 liuyihuileo qwen27 문장 평균 · ModernBERT(2,159행만) · R3D-13 adityashukla q8pool a · b(540행만) · R3D-11 E05v2 `shared_prompt_gaussian_recovered_legacy`(되찾은 묶음 구조 = R79) · `raw_diag_gaussian`(주, 그러나 G0 0.245 < 0.35로 관문 FAIL).
+  - R3D-01 harshitakumari256 ATLAS 4B: **다시 안 잼**, v21-H31 값 인용(B + q38r4 위 +0.0011 묶음, 592bee9).
+  - 대리 없음(행별 OOF 없음): R3D-06 teddybrown414(토큰 우도 특징 CSV뿐), R3D-09 gibranfayzati(가중치 1.58GB · metrics만, 받기 한도 밖), R3D-12 siddhantdubey1 · takasuh168(선형 가중치 · 머리뿐), R3D-14 rudrabhaskar · fleongg(머리 · 요약뿐).
+- **라벨 순서(G0 보충)**: 파일에 라벨이 없는 것은 같은 생산자 다른 파일의 meta 순서(winterandchaiyun · yauwes · ozertuu 모두 알파벳)를 쓰고 G0 정확도로 맞는지 봄. **ozertuu tokattn 셋은 알파벳 순서에서 정확도 0.12 ~ 0.14 → G0 FAIL(순서 모름)**. 진단(판정 안 씀): 혼동행렬 최적 순열 정확도 0.37 ~ 0.41 → 파일은 다른 순서로 저장된 것(추정). 순서를 밝히는 meta가 없어 이 카드(R2D-13)는 "정렬 미결".
+- **G3 가짜 묶음은 라벨 층화**: 같은 B0 fold · 같은 참 라벨 칸 안에서만 행의 프롬프트 표지를 섞음(가짜 묶음도 라벨 하나씩 18행 — 참 묶음과 라벨 구성 같음). 셀프 점검 ρ: Bn 2.10 · q38r4 2.29 · lora24 4.80(모두 ≥ 0.5) → G3 유지. 후보 ρ 1.01(E16, R79 참고) ~ 7.0, 0.5 아래 없음.
+- G0 FAIL: exp68 gate google_flash(무리 안 0.424 < 0.433) · glm_fable(0.376 < 0.433), ozertuu 셋 · 평균, E05 raw_diag.
+- G2: 생산자 fold가 있는 줄은 모두 프롬프트 가로지름 0. B0와 같은 분할은 antopil LoRA 셋 · ozertuu뿐, 나머지는 다름(약한 섞임, 판정 안 바꿈). 분할 미확인(fold 정보 없음): exp68 · exp70 · exp80 · exp85 · exp86 · jj · rs · zr · ya · am · sb · dn · pv → PASS면 "(split unconfirmed)".
+- R79 참고로 돌림: E16(선택 판 `CONCAT_ALL__centered_recovered` = 되찾은 묶음 중심화) · E05 recovered.
+- "강한 PASS" = Δ ≥ 3 SD(코드 `1.5 × two_sd`).
+- 주 줄 수: 약 60(R2 45 + R3 15) → 우연 PASS 기대 약 1.4개(한쪽 2.3 %).
