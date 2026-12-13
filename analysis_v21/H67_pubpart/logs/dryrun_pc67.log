@@ -1,0 +1,23 @@
+== H67 PC START 2026. 12. 13. (일) 15:49:50 KST pid 2446385 git a4f6713 dry 1
+df 85% (start)
+df 85% (after base)
+[sib       1s] train 10 texts (seq 48), dev 5, world 1, device cpu, torch 2.15.0+cpu, tf 5.24.1
+[sib      33s] dev {"step": 0, "frac": 0.0, "dev_ba4": 0.0, "dev_ce": 8.9227, "s": 20.9, "t": 33}
+[sib     136s] step 1/1 loss 3.0160 gnorm 86.004 lr 1.00e-04 scale 1 0.04h
+[sib     148s] dev {"step": 1, "frac": 1.0, "dev_ba4": 0.0, "dev_ce": 8.6464, "s": 12.5, "t": 148}
+train start 2026. 12. 13. (일) 15:52:24 KST
+train exit 0 2026. 12. 13. (일) 15:54:23 KST
+[sib       1s] train 12 texts (seq 58), dev 5, world 1, device cpu, torch 2.15.0+cpu, tf 5.24.1
+[sib      21s] dev {"step": 0, "frac": 0.0, "dev_ba4": 0.0, "dev_ce": 8.9227, "s": 16.5, "t": 21}
+[sib     114s] dev {"step": 1, "frac": 1.0, "dev_ba4": 0.0, "dev_ce": 8.3349, "s": 22.8, "t": 114}
+[sib     114s] saved adapter (168 modules), steps 1/1, 0.032h
+df 85% (after train)
+[sibscore     56s] {"status": "done", "texts": 12, "ok": 12, "seconds": 50.95979881286621, "s_per_text": 4.2466499010721845, "device": "cpu", "gpu": "cpu"}
+2581127c082b85b9d7eb8f8ec7e8d1a7  adapter.safetensors
+d23fe758219ed6b5b0595b484ad0e2af  train_feats.npz
+e40d33a8dc7afb2069bb06c578007094  meta.json
+0aca6b7ab967b592e84f4ed140e4ac69  curve.json
+df 85% (end)
+== H67 PC DONE 2026. 12. 13. (일) 15:55:26 KST 5 min GPU-part
+wrapper exit 0
+{'ids': (12,), 'ok': (12,), 'ntok': (12,), 'mean_lp': (12, 5), 'sum_lp': (12, 5), 'feats': (12, 70), 'classes': (5,)} [np.str_('claude-fable-5'), np.str_('claude-opus-4-6'), np.str_('claude-opus-4-8'), np.str_('claude-opus-5'), np.str_('claude-sonnet-5')] True
