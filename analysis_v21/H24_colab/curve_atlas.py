@@ -27,7 +27,9 @@ def fuse(base, fam):
     isf = np.isin(y, cols); out = base.copy(); ws = []
     def fit(m):
         sc = StandardScaler().fit(F[m]); lr = LogisticRegression(C=1.0, max_iter=3000).fit(sc.transform(F[m]), [cols.index(v) for v in y[m]])
-        return lambda mm: np.log(np.clip(lr.predict_proba(sc.transform(F[mm])), 1e-9, 1))
+        def pr(mm):
+            q = np.full((int(mm.sum()), len(cols)), 1e-9); q[:, lr.classes_] = lr.predict_proba(sc.transform(F[mm])); return np.log(np.clip(q, 1e-9, 1))
+        return pr
     def add(lp):
         return lp - lp.mean(1, keepdims=True)
     for k in range(5):

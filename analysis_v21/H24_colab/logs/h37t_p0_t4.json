@@ -1,0 +1,319 @@
+{
+ "script": "q38r_split",
+ "where": "PC one GPU",
+ "parts": [
+  [
+   0,
+   32
+  ],
+  [
+   32,
+   64
+  ]
+ ],
+ "tokenizer_eos": 248046,
+ "gpu": "Tesla T4",
+ "R": {
+  "cands": {
+   "im_end_248046": {
+    "eos_id": 248046,
+    "agree": 1.0,
+    "med_maxabs": 0.0409,
+    "max_maxabs": 0.0897,
+    "acc": 0.5312
+   },
+   "endoftext_248044": {
+    "eos_id": 248044,
+    "agree": 1.0,
+    "med_maxabs": 0.7403,
+    "max_maxabs": 1.4783,
+    "acc": 0.5312
+   }
+  },
+  "chosen": "im_end_248046",
+  "eos_id": 248046,
+  "pass_": true
+ },
+ "C": {
+  "table": {
+   "stage1|train_head4|masked": {
+    "diag": [
+     0.5216,
+     0.5223,
+     0.3687,
+     0.5595
+    ],
+    "best_per_ref": [
+     0.5222,
+     0.5223,
+     0.373,
+     0.5596
+    ]
+   },
+   "stage1|train_head4|plain": {
+    "diag": [
+     0.5224,
+     0.5339,
+     0.3769,
+     0.5594
+    ],
+    "best_per_ref": [
+     0.5241,
+     0.5339,
+     0.3808,
+     0.5656
+    ]
+   },
+   "stage1|probe_first4|masked": {
+    "diag": [
+     0.5197,
+     0.5157,
+     0.3697,
+     0.5551
+    ],
+    "best_per_ref": [
+     0.5202,
+     0.5165,
+     0.3734,
+     0.5551
+    ]
+   },
+   "stage1|probe_first4|plain": {
+    "diag": [
+     0.5228,
+     0.5156,
+     0.3766,
+     0.5583
+    ],
+    "best_per_ref": [
+     0.5228,
+     0.524,
+     0.3779,
+     0.5588
+    ]
+   },
+   "off|train_head4|masked": {
+    "diag": [
+     1.0,
+     0.9998,
+     0.9997,
+     1.0
+    ],
+    "best_per_ref": [
+     1.0,
+     0.9998,
+     0.9997,
+     1.0
+    ]
+   },
+   "off|train_head4|plain": {
+    "diag": [
+     0.9873,
+     0.5611,
+     0.6415,
+     1.0
+    ],
+    "best_per_ref": [
+     0.9873,
+     0.9005,
+     0.751,
+     1.0
+    ]
+   },
+   "off|probe_first4|masked": {
+    "diag": [
+     0.7095,
+     0.6258,
+     0.7452,
+     0.6647
+    ],
+    "best_per_ref": [
+     0.7964,
+     0.6475,
+     0.7736,
+     0.6647
+    ]
+   },
+   "off|probe_first4|plain": {
+    "diag": [
+     0.4704,
+     0.6266,
+     0.4905,
+     0.4287
+    ],
+    "best_per_ref": [
+     0.7664,
+     0.6266,
+     0.7664,
+     0.6437
+    ]
+   },
+   "full|train_head4|masked": {
+    "diag": [
+     0.5223,
+     0.5241,
+     0.368,
+     0.5606
+    ],
+    "best_per_ref": [
+     0.5236,
+     0.5241,
+     0.3742,
+     0.5612
+    ]
+   },
+   "full|train_head4|plain": {
+    "diag": [
+     0.5232,
+     0.535,
+     0.3761,
+     0.5606
+    ],
+    "best_per_ref": [
+     0.5249,
+     0.535,
+     0.3815,
+     0.5664
+    ]
+   },
+   "full|probe_first4|masked": {
+    "diag": [
+     0.5203,
+     0.5169,
+     0.3707,
+     0.5562
+    ],
+    "best_per_ref": [
+     0.5215,
+     0.5176,
+     0.3747,
+     0.5562
+    ]
+   },
+   "full|probe_first4|plain": {
+    "diag": [
+     0.5228,
+     0.5169,
+     0.3769,
+     0.5587
+    ],
+    "best_per_ref": [
+     0.5228,
+     0.5246,
+     0.3776,
+     0.5593
+    ]
+   }
+  },
+  "best_cos": 1.0,
+  "best_min_over_refs": 0.9997,
+  "verdict": "PASS"
+ },
+ "P": {
+  "acc": 0.9688,
+  "mean_top": 0.8973,
+  "pass_": true
+ },
+ "time_raw": {
+  "C|im_end_248046|off|train_head4": [
+   3.18,
+   2.49
+  ],
+  "C|im_end_248046|off|probe_first4": [
+   1.63,
+   2.05
+  ],
+  "C|endoftext_248044|off|train_head4": [
+   2.03,
+   2.52
+  ],
+  "C|endoftext_248044|off|probe_first4": [
+   1.65,
+   2.11
+  ],
+  "T|off": [
+   69.1,
+   83.04
+  ],
+  "P|im_end_248046": [
+   15.35,
+   15.2
+  ],
+  "C|im_end_248046|full|train_head4": [
+   3.17,
+   3.07
+  ],
+  "C|im_end_248046|full|probe_first4": [
+   2.64,
+   2.52
+  ],
+  "P|endoftext_248044": [
+   16.22,
+   15.37
+  ],
+  "C|endoftext_248044|full|train_head4": [
+   3.08,
+   3.07
+  ],
+  "C|endoftext_248044|full|probe_first4": [
+   2.51,
+   2.51
+  ],
+  "T|full": [
+   92.79,
+   92.68
+  ],
+  "R|im_end_248046": [
+   15.06,
+   15.27
+  ],
+  "C|im_end_248046|stage1|train_head4": [
+   3.01,
+   3.06
+  ],
+  "C|im_end_248046|stage1|probe_first4": [
+   2.46,
+   2.51
+  ],
+  "R|endoftext_248044": [
+   15.02,
+   15.23
+  ],
+  "C|endoftext_248044|stage1|train_head4": [
+   3.02,
+   3.03
+  ],
+  "C|endoftext_248044|stage1|probe_first4": [
+   2.48,
+   2.49
+  ],
+  "_load": [
+   295.4,
+   294.2
+  ],
+  "_peak_gib": [
+   8.95,
+   8.43
+  ]
+ },
+ "T": {
+  "rows": 200,
+  "gpu_s_per_row_off": 0.7607,
+  "gpu_s_per_row_full": 0.9274,
+  "lora_ratio": 1.219,
+  "parts_load_s": [
+   295.4,
+   294.2
+  ],
+  "peak_gib": [
+   8.95,
+   8.43
+  ],
+  "t4_s_per_row_est": 0.9274,
+  "t4_load_s_assumed": 600,
+  "t4_est_1000_s": 1527.4,
+  "pass_": true
+ },
+ "RCP_PASS": true,
+ "total_s": 590.9
+}

@@ -32,3 +32,4 @@ E는 기대 LB(추정, 대리 Δ × 0.3), p는 성공 확률(추정).
 | 13 | ATLAS 8B P0 fp16 (Colab h + PC) | — | — | — | **PASS** Δ +0.0089 [+0.0023, +0.0152], Claude 17/3, B+q38r4 0.7309 → 0.7398 |
 | 14 | ATLAS 8B Gemini source 5 ~ 8 (Colab i) | — | — | — | **FAIL** Δ −0.0011 [−0.0041, +0.0019], Gemini 8/10 |
 | 15 | ATLAS 8B GLM · Kimi · Qwen source (Colab j) | — | — | — | **FAIL** Δ −0.0037, 가족 안 13/1 · 밖 망침 22 |
+| 16 | H37t q38r T4 1장 s/행 실측 (Colab k, S1 09:3x) | — | — | — | **끝** s₁ 0.9274 s/행, R·C·P PASS, est 1000행 1527 s |
