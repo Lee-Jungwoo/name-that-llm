@@ -64,3 +64,13 @@
 ## 6. 시간 · 삭제
 - CPU: 받기 수 분 + 측정(줄 약 30 × 3 바탕 + bootstrap) 약 10분 + LR 머리 · E02r(TF-IDF SVC 5 × 4 C × 3 안쪽) 약 10 ~ 20분(추정). 1.5h 안.
 - 삭제: 체크포인트 · 캐시 없음. 받은 OOF는 남김; PASS 없으면 1MB 넘는 특징 파일은 지우고 result "삭제함"에 적음.
+
+## 덧붙임 1 (결과 전, 받은 파일 꼴만 보고 — Δ · 몫은 아직 안 잼)
+- 받기 16MB(40파일 + navigator63 커널 출력 4파일, 가중치 0). `logs/dl_kaggle.log`.
+- **R1D-04 줄 확정(15줄)**: `pb115_depth_and_ensemble_oofs.npz` 키 = L160 · L224 · L256 · L320 · L512 × {`pb115_lr`, `pb115_lgb5`, `ll54_lr`}(ids · labels · groups 있음, centered 이름 없음). 15줄 모두 주 줄 → 주 줄 합 약 44, 우연 PASS 기대 약 1.0개.
+- **R1D-06**: `ensemble_oof.npz`에 `minicpm5_2b_base` · `gemma3_1b` 2699 × 18 배열이 있음 → 이것을 줄로 쓰고, `job_f0..4.npz`(`G[best_ckpt]`, `ev` 행 번호) 조립과 argmax 일치를 lab_src에 적음. 주의: `best_ckpt`는 저자가 **그 val fold BA로 6개 중 고른 것**(약한 낙관, 결과에 적음).
+- **R1D-01**: 커널 출력 `qwen38_fold0_logits.parquet`(540 × 18 로짓, `truth`) — `truth`가 train 라벨과 같은지 assert. 저자 fold0 = 우리 B0의 어느 fold들인지 G2에 적음.
+- **R1D-09**: CSV에 `text_sha256` · `true_model` 있음 → G0에 sha256 일치율 덧붙임. tfidf `metadata.json` `training_rows 89817`(공식 train 밖에서 학습, 2699행은 'validation'). qwen4b · stylometry 학습 행은 공개 메타로 확인 못 함 → G1(단독 ≤ 0.76)과 G3로만.
+- **R1D-13**: 4 lik 블록(각 14열) · fingerprints(132열), index = id. 저자 manifest는 `relative: true`(묶음 중심화) 방법을 쓰지만 **우리 머리는 중심화 없이 원 특징만** 씀.
+- G0 약한 판독기 문턱 0.14(H62 WEAK와 같은 뜻): 특징 위 우리 머리 · 문체 · TF-IDF · PB-115 머리 줄(`sd_chatc`, `ms_*`, `am_d_*`, `am_depth_*`, `az_stylo`, `az_tfidf_*`).
+- 코드: `measure_h62.py`는 import 때 실행되므로 `nested` · `g3_rho` · `split_gate` · 판정 줄을 **글자 그대로 복사**(g3_rho에 rows 제한 인자만 더함 — 540행 줄용). 후보 로더는 `cands_h63.py`.
