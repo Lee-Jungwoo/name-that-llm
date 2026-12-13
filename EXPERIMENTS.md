@@ -7921,3 +7921,4 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `4e13274` · 덧붙임 1 `0d24d2f`(결과 전). result `analysis_v21/H65_kimint4pc/result.md`.
 - 카드 1: PC 3060 24분, q38r 27B NF4 베이스 LoRA 끔 층 6 × 풀링 2(masked mean · 마지막 토큰) 2,699행, C 관문 PASS. nested 18-way 머리 BA 0.4134(q38r4 0.6691), Cq sel 융합 Δ −0.0018 [−0.0078, +0.0037] 고침 32 / 망침 37 → 기각. Kimi 대 나머지 AUC 0.7777 < L69 probe 0.8391 → 갈래 닫음. H54 K2(무리 안)와 같은 결론.
 - 카드 2: H56 Cq 팔 몫 가르기 — Kimi KN +0.0052 = sel 안 +0.0022 · 밖 +0.0030(문턱 0.004 → 묶음), INT4 +0.0082 = 안 +0.0022 · 밖 +0.0059.
+- **P0b(PC, 15:13 ~ 15:40, probe 27분)**: G1 코사인 1.0(mean_all_post, fold 539/540 × 4 prompt-disjoint) — 공개 특징 = 우리 재추출. **pc_oof_abs GATE-FAIL: 단독 0.3015, Cq 위 −0.0007 [−0.0022, +0.0004] 1/3** · 참고 pc_feat_lr +0.0015. cardia 공개 몫은 rel 머리(참 묶음 중심화)에서 나옴 → **기각 제안, cardia · K2 닫음**. 지움: PC feats_all 1.3 GB · pc_in 970 MB × 2.

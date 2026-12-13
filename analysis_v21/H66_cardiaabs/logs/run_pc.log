@@ -1,0 +1,29 @@
+== H66 PC START 일 12월 13 15:12:59 KST 2026 pid 50921 git 80204c8
+df 70% (start)
+adapter base_model_name_or_path: /kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1
+base ok: /home/linux/jw/models/Qwen3-8B-Base
+df 70% (after base)
+gpu used 52 MiB, waited 0 min
+[     93s] unit q0 adapter f0 r16 a32 82s (0.122 s/row) | best variant vs public mean_all_post median cos 0.9894 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[    176s] unit q0 adapter f1 r16 a32 82s (0.122 s/row) | best variant vs public mean_all_post median cos 0.9870 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[    258s] unit q0 adapter f2 r16 a32 82s (0.122 s/row) | best variant vs public mean_all_post median cos 0.9903 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[    341s] unit q0 adapter f3 r16 a32 82s (0.122 s/row) | best variant vs public mean_all_post median cos 0.9911 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[    423s] unit q0 adapter f4 r16 a32 82s (0.122 s/row) | best variant vs public mean_all_post median cos 0.9913 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[    503s] unit q1 adapter f0 r16 a32 79s (0.118 s/row) | best variant vs public mean_all_post median cos 0.9896 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[    582s] unit q1 adapter f1 r16 a32 79s (0.117 s/row) | best variant vs public mean_all_post median cos 0.9869 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[    662s] unit q1 adapter f2 r16 a32 79s (0.117 s/row) | best variant vs public mean_all_post median cos 0.9902 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[    741s] unit q1 adapter f3 r16 a32 79s (0.117 s/row) | best variant vs public mean_all_post median cos 0.9914 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[    821s] unit q1 adapter f4 r16 a32 79s (0.117 s/row) | best variant vs public mean_all_post median cos 0.9909 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[    901s] unit q2 adapter f0 r16 a32 80s (0.119 s/row) | best variant vs public mean_all_post median cos 0.9896 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[    982s] unit q2 adapter f1 r16 a32 80s (0.119 s/row) | best variant vs public mean_all_post median cos 0.9866 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[   1062s] unit q2 adapter f2 r16 a32 80s (0.119 s/row) | best variant vs public mean_all_post median cos 0.9902 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[   1142s] unit q2 adapter f3 r16 a32 80s (0.119 s/row) | best variant vs public mean_all_post median cos 0.9910 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[   1223s] unit q2 adapter f4 r16 a32 80s (0.119 s/row) | best variant vs public mean_all_post median cos 0.9910 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[   1305s] unit q3 adapter f0 r16 a32 82s (0.121 s/row) | best variant vs public mean_all_post median cos 0.9895 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[   1387s] unit q3 adapter f1 r16 a32 82s (0.121 s/row) | best variant vs public mean_all_post median cos 0.9865 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[   1468s] unit q3 adapter f2 r16 a32 82s (0.121 s/row) | best variant vs public mean_all_post median cos 0.9902 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[   1550s] unit q3 adapter f3 r16 a32 82s (0.121 s/row) | best variant vs public mean_all_post median cos 0.9912 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+[   1632s] unit q3 adapter f4 r16 a32 82s (0.121 s/row) | best variant vs public mean_all_post median cos 0.9910 (all rows of this quarter; only ~1/5 are this adapter OOF rows) | gpu peak 5.63 GiB
+== H66 PROBE DONE 20/20 G1 1.0 rule cos oof_abs_acc 0.3016
+df 71% (end)
+== H66 PC DONE 20/20 G1 1.0 rule cos oof_abs_acc 0.3016 | 일 12월 13 15:40:18 KST 2026 27 min probe; out out/v21/H66/pc/cardia_oof_lp.npz

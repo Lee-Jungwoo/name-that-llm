@@ -1,9 +1,19 @@
-# v21-H66 결과(중간): 카드 3장 — K1 cardia abs-only 정직 OOF PC 1h 스크립트 · R80 dry-run PASS, P0a CPU 대리 BUNDLE(+0.0015) → 띄우기 관문 통과(문턱 그대로), 기대값은 낮춤(R50)
+# v21-H66 결과: K1 cardia abs-only 정직 OOF — PC P0b GATE-FAIL(단독 0.3015, Cq 위 −0.0007) → 기각 제안, K2 닫음 · P0a 대리 BUNDLE +0.0015
 
 - T1 v21-H66 (task task_7d06ef1d9235, dispatch ctx_be2688cf7343), 12-13 14:3x ~ 15:0x KST. design **c2124a6**(결과 전). 덧붙임(P0b 결과 전, 이 커밋): 풀링 후보 6 → 4(PC df 73 % — feats_all 2.0 → 1.33 GB), measure_h66 라벨 순서 이름으로 맞춤(probe = 알파벳 순, cq_base = A 순; 셀프 시험으로 잡음).
 - 비교 기준: v21 = Av734p20(LB 0.734). 대리 바탕 **Cq 0.7302**, 가드 **Cql 0.7283**(lora24 몫 0 · 0 · 0.05 · 0 · 0.1), Bn 0.7109 — H63와 같은 값 재현.
 - 자원: 서버 CPU 약 3분(dry-run 30 s × 3 · P0a 55 s · measure 셀프 시험 약 1분, nice 10, 2스레드), 받기 970 MB(Kaggle `fcscardia/cardia-qwen3-lora-v1`, Apache-2.0, 2026-12-05 판, `out/v21/H66/pc_in/SHA256SUMS` 26줄), GPU 0(P0b는 S1이 띄움), 제출 0.
 - 외부 가중치: cardia 5-fold LoRA(r 16 · α 32, 36층 × 7모듈 = 504 키, modules_to_save 없음; `lora_fold0/adapter_model.safetensors` sha256 앞 16 `ccefae0830be1dfb`) + head_fold{k}.pt. 베이스 = adapter_config `/kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1` = **Qwen3-8B-Base**(PC에 있음, 받기 0). 받은 코드 0(README는 빈 PEFT 틀 — 풀링 설명 없음).
+
+## 0. 최종 판정 입력 (P0b PC, `logs/measure_h66.log` · `measure_h66.json`)
+
+판정 입력: pc_oof_abs **GATE-FAIL** | 단독 0.3015 · G1 1.0 (mean_all_post, fold cos, disjoint True) | Cq 위 Δ **−0.0007 [−0.0022, +0.0004]** 고침 1 / 망침 3 (2SD 0.0015) | Cql +0.0026 | low25 −0.0007 | Gemini 열 +0.0007
+
+- **판정 제안: 기각** — G0 아래 끝 0.40 못 넘음(0.3015) · 관문을 빼고 봐도 Cq 위 Δ ≤ 0(design 문턱 그대로). 참고 줄 `pc_feat_lr`(PC 특징 → 우리 LR) 단독 0.3897 · Cq 위 +0.0015 [−0.0015, +0.0044] 11/7 = P0a와 같은 값(BUNDLE 크기, 판정 안 씀).
+- PC 실행(S1 자동 띄움, H65 뒤): 15:13 시작 · 15:40 끝, **probe 27분**(단위 79 ~ 82 s, 0.117 ~ 0.122 s/행, GPU 정점 5.63 GiB, 4-bit 베이스 4.51 GiB), 20/20, 시간 가드 안 걸림, df 70 → 71 %. 중간 점검 20줄 `logs/probe_pc.log`(쿼터 전체 행 코사인 0.987 ~ 0.991).
+- **G1 = 1.0**: 풀링 = BOS 포함 마스크 평균 · 깊이 36 final norm 뒤(mean_all_post 1.0 · mean_nobos_post 0.9933 · last_post 0.858 · pre-norm 0.594). fold = 코사인 최대 어댑터 → 539 · 540 · 540 · 540 · 540행, **prompt-disjoint**. judge 규칙(정답 확률 최저)과 일치 0.287뿐 — abs 머리가 약해 judge 규칙은 이 판독기에 안 맞음. OOF abs 정확도 0.3016, in-bag 평균 0.3764.
+- **읽기**: 공개 oof_features = 우리가 fold 어댑터로 다시 낸 특징(코사인 1.0, fold 분할까지 되찾음). 그 특징 위 abs 머리는 단독 0.30, 묶음 정보 없는 우리 LR도 0.39. 공개 oof_probs 0.529와 H55 Bq 위 +0.0137의 몫은 **rel 머리(참 prompt 묶음 중심화)** 쪽에서 나옴 — H55 R76 걱정이 맞음. test로 옮길 수 있는 몫은 Cq 위 ≤ +0.0015(잡음 안). → **cardia 갈래 닫음**, K2(L24 깊은 층, 'K1 PASS일 때만')도 닫음.
+- 자원 합계: PC GPU 27분(승인 1.5h 안) · 서버 CPU 약 5분 · 받기 970 MB(지움) · 제출 0.
 
 ## 판정 입력(P0a, 이 T1 몫)
 
@@ -43,4 +53,4 @@
 - K3 q38r4 eos TTA: 시드 평균은 27B 학습 · q14_seth 코드 비공개로 불가, TTA는 판 섞임(공개 fold OOF vs 우리 stage1) → 안 지음.
 
 ## 삭제함
-- 없음(P0b 미결 → `out/v21/H66/pc_in/cardia` 970 MB 남김). scratchpad 가짜 모델 · 셀프 시험 파일은 지움. 남김: `out/v21/H66/p0a_lp.npz`(작음).
+- 삭제함: PC `out/v21/H66/pc/feats_all.npy`(1.3 GB) · PC `out/v21/H66/pc_in/cardia`(970 MB) · 서버 `out/v21/H66/pc_in/cardia`(970 MB) — 15:4x, 판정 입력 뒤. scratchpad 가짜 모델 · 셀프 시험 파일도 지움. 남김: 서버 `out/v21/H66/pc/`(cardia_oof_lp.npz 2.3 MB · cardia_oof_feat.npy 66 MB · stats · 로그), `out/v21/H66/p0a_lp.npz`, PC `out/v21/H66/pc/`의 같은 작은 파일들.
