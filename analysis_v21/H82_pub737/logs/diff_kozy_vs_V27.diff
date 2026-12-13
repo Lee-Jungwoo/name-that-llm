@@ -1,0 +1,309 @@
+### module duel_apply.py
+--- 
++++ 
+@@ -132,3 +132,6 @@
+ 
+-def propose(frame, baseline, labels, logits, locked, moments, tokenizer, keep_kimi, read):
++def propose(
++    frame, baseline, labels, logits, locked, moments, tokenizer, keep_kimi, read,
++    captured=None,
++):
+     current = np.array([labels.index(x) for x in baseline.model])
+@@ -159,2 +162,4 @@
+     result["model"] = np.asarray(labels)[predicted]
++    if captured is not None:
++        captured.extend((rows, pairs, gap, lengths, values, delta))
+     return result, {"read": n, "positions": int(cumulative[n - 1]), "changed": changes}
+@@ -174,2 +179,3 @@
+     scratch=Path("/kaggle/temp"),
++    review_mode="baseline",
+ ):
+@@ -190,3 +196,4 @@
+         )
+-        moments = rules.fit_pairs(ll, target, sizes(tokenizer, tr))
++        training_lengths = sizes(tokenizer, tr)
++        moments = rules.fit_pairs(ll, target, training_lengths)
+         frame = pd.read_csv(test, dtype={"id": str})
+@@ -201,4 +208,6 @@
+ 
++        captured = None if review_mode == "baseline" else []
+         candidate, counts = propose(
+-            frame, prior, labels, logits, locked, moments, tokenizer, keep_kimi, read
++            frame, prior, labels, logits, locked, moments, tokenizer, keep_kimi, read,
++            captured=captured,
+         )
+@@ -219,2 +228,13 @@
+         report.update(status="applied", **counts)
++        if captured is not None:
++            try:
++                from atlas_pair_review import review
++
++                report["pair_review"] = review(
++                    review_mode, captured, prior, candidate, labels, tr, ll, target,
++                    training_lengths, Path(output), validate, root, stop,
++                )
++            except Exception as exc:
++                report["pair_review"] = {"status": "kept_baseline", "reason": repr(exc)[:200]}
++            print("ATLAS pair review", report["pair_review"], flush=True)
+     # A failure in this optional pass must leave the already validated file usable.
+### module atlas_pair_review.py
+--- 
++++ 
+@@ -1 +1,246 @@
+-
++"""Joint likelihood calibration for ATLAS sibling pairs."""
++import argparse
++import hashlib
++import json
++import os
++import time
++from pathlib import Path
++from tempfile import TemporaryDirectory
++
++import numpy as np
++
++import atlas_rules as rules
++from check_duels import read_qwen
++
++
++ARCHIVE_SHA256 = "d3e0bf8c9397c9663b329d383866bec32906c38aa450507ba87161f7334a23c7"
++FOLD_SEEDS = (0, 11, 29)
++COVARIANCE_SHRINKAGE = 0.45
++BASELINE_MARGIN_LIMIT = 0.35
++MAX_CHANGED_FRACTION = 0.01
++FEATURES_SOURCE = "datasets/siddhantrajhans/name-that-llm-pipeline-code"
++
++
++def pair_features(lengths, values):
++    first, second = values.T
++    return np.column_stack(
++        ((second - first) * np.sqrt(lengths), (second + first) / 2, np.log(lengths))
++    )
++
++
++def fit_joint(scores, truth, lengths, eligible_pairs):
++    """Fit equal-prior, shrinkage LDA to Claude and Gemini sibling scores."""
++    center, coefficients = {}, {}
++    for first, second in sorted(eligible_pairs):
++        rows = (truth == first) | (truth == second)
++        features = pair_features(lengths[rows], scores[rows][:, [first, second]])
++        left = features[truth[rows] == first]
++        right = features[truth[rows] == second]
++        if min(len(left), len(right)) < 80:
++            raise ValueError("Too few training examples for an ATLAS sibling pair")
++        means = np.stack([left.mean(0), right.mean(0)])
++        covariance = (
++            np.cov(left, rowvar=False, bias=True) + np.cov(right, rowvar=False, bias=True)
++        ) / 2
++        scale = np.sqrt(np.diag(covariance)).clip(1e-9)
++        correlation = covariance / np.outer(scale, scale)
++        shrunk = (
++            (1 - COVARIANCE_SHRINKAGE) * correlation
++            + COVARIANCE_SHRINKAGE * np.eye(features.shape[1])
++        )
++        direction = np.linalg.solve(shrunk, (means[1] - means[0]) / scale) / scale
++        center[first, second] = means.mean(0)
++        coefficients[first, second] = direction
++    return center, coefficients
++
++
++def sibling_pairs(labels):
++    return {
++        (first, second)
++        for first, label in enumerate(labels)
++        for second in range(first + 1, len(labels))
++        if label.startswith(("claude-", "gemini-"))
++        and label.split("-", 1)[0] == labels[second].split("-", 1)[0]
++    }
++
++
++def revised_votes(moments, pairs, lengths, values, baseline_votes):
++    """Score a pair in canonical order so reversing it reverses its evidence."""
++    centers, coefficients = moments
++    votes = baseline_votes.copy()
++    for pair in np.unique(np.sort(pairs, axis=1), axis=0):
++        key = tuple(pair)
++        if key not in centers:
++            continue
++        forward = (pairs == pair).all(axis=1)
++        reverse = (pairs == pair[::-1]).all(axis=1)
++        for mask, sign in ((forward, 1), (reverse, -1)):
++            values_in_order = values[mask] if sign == 1 else values[mask, ::-1]
++            features = pair_features(lengths[mask], values_in_order)
++            log_ratio = (features - centers[key]) @ coefficients[key]
++            votes[mask] = sign * np.clip(log_ratio, -rules.CLIP, rules.CLIP)
++    if not np.isfinite(votes).all():
++        raise ValueError("Nonfinite joint vote")
++    return votes
++
++
++def choose(gaps, original_votes, joint_votes):
++    original_margin = gaps - rules.WEIGHT * original_votes
++    original = original_margin < 0
++    joint = gaps - rules.WEIGHT * joint_votes < 0
++    return np.where(np.abs(original_margin) <= BASELINE_MARGIN_LIMIT, joint, original)
++
++
++def audit(train, labels, qwen, likelihoods, truth, lengths):
++    """Replay the original and joint calibration on identical held-out prompts."""
++    qwen_top = qwen.argmax(1)
++    rows, pairs, gaps = rules.request(
++        train, qwen, qwen_top, np.zeros(len(train), dtype=bool), labels, keep_kimi=True
++    )
++    if len(rows) < 48:
++        raise ValueError("Too few archived ATLAS comparisons")
++    eligible = sibling_pairs(labels)
++    groups, prompt_index = np.unique(train.prompt_id, return_inverse=True)
++    class_counts = np.bincount(truth, minlength=len(labels))
++
++    def balanced_accuracy(predictions):
++        return float((np.bincount(
++            truth, weights=predictions == truth, minlength=len(labels)
++        ) / class_counts).mean())
++
++    reports = []
++    for seed in FOLD_SEEDS:
++        assignment = np.argsort(np.random.RandomState(seed).permutation(len(groups))) % 5
++        folds = assignment[prompt_index]
++        original = qwen_top.copy()
++        joint = qwen_top.copy()
++        for fold in range(5):
++            fit = folds != fold
++            take = folds[rows] == fold
++            test_rows, test_pairs = rows[take], pairs[take]
++            values = likelihoods[test_rows[:, None], test_pairs]
++            moments = rules.fit_pairs(likelihoods[fit], truth[fit], lengths[fit])
++            votes = rules.compare(moments, test_pairs, lengths[test_rows], values)
++            joint_moments = fit_joint(likelihoods[fit], truth[fit], lengths[fit], eligible)
++            joint_vote = revised_votes(joint_moments, test_pairs, lengths[test_rows], values, votes)
++            pair_indices = np.arange(len(test_rows))
++            old_choice = rules.WEIGHT * votes > gaps[take]
++            new_choice = choose(gaps[take], votes, joint_vote)
++            original[test_rows] = test_pairs[pair_indices, old_choice.astype(int)]
++            joint[test_rows] = test_pairs[pair_indices, new_choice.astype(int)]
++        old_ba, joint_ba = balanced_accuracy(original), balanced_accuracy(joint)
++        difference = (joint == truth).astype(np.int8) - (original == truth).astype(np.int8)
++        rng = np.random.default_rng(315)
++        boot = rng.multinomial(len(groups), np.full(len(groups), 1 / len(groups)), size=4000)
++        prompt_totals = np.zeros((len(groups), len(labels)))
++        prompt_net = np.zeros_like(prompt_totals)
++        np.add.at(prompt_totals, (prompt_index, truth), 1)
++        np.add.at(prompt_net, (prompt_index, truth), difference)
++        sampled = ((boot @ prompt_net) / np.maximum(1, boot @ prompt_totals)).mean(1)
++        reports.append({
++            "seed": seed,
++            "read": len(rows),
++            "changed": int((joint != original).sum()),
++            "fixed": int((difference > 0).sum()),
++            "lost": int((difference < 0).sum()),
++            "baseline_ba": round(old_ba, 8),
++            "joint_ba": round(joint_ba, 8),
++            "delta": round(joint_ba - old_ba, 8),
++            "prompt_bootstrap_95": np.quantile(sampled, [0.025, 0.975]).round(6).tolist(),
++        })
++    return reports
++
++
++def read_archive(folder, train, labels):
++    path = folder / "oof__q38r4__oof.npz"
++    if path.stat().st_size != 326204 or hashlib.sha256(path.read_bytes()).hexdigest() != ARCHIVE_SHA256:
++        raise ValueError("Unrecognized Qwen validation archive")
++    return read_qwen(folder, train, labels)
++
++
++def review(mode, scored, prior, baseline, labels, train, likelihoods, truth, lengths,
++           base, validate, root, stop):
++    """Keep the base artifact usable while independently validating the variant."""
++    if not scored or time.monotonic() >= stop:
++        return {"status": "skipped", "reason": "No ATLAS scores or time remaining"}
++    locations = (root / FEATURES_SOURCE, root / Path(FEATURES_SOURCE).name)
++    archive = next(
++        (folder for folder in locations if (folder / "oof__q38r4__oof.npz").is_file()),
++        None,
++    )
++    if archive is None:
++        raise FileNotFoundError(f"Attach {FEATURES_SOURCE} for the optional Qwen replay")
++    qwen = read_archive(archive, train, labels)
++    replay = audit(train, labels, qwen, likelihoods, truth, lengths)
++    report = {"status": "audit_failed", "prompt_replays": replay}
++    # Repeated splits share the same prompts. Consistent positive deltas are a
++    # minimum for the opt-in experiment, not a significance test.
++    if any(item["delta"] <= 0 for item in replay):
++        return report
++    rows, pairs, gaps, token_counts, values, votes = scored
++    fitted = fit_joint(likelihoods, truth, lengths, sibling_pairs(labels))
++    joint_votes = revised_votes(fitted, pairs, token_counts, values, votes)
++    original = rules.WEIGHT * votes > gaps
++    joint = choose(gaps, votes, joint_votes)
++    affected = joint != original
++    baseline_choices = np.asarray(labels)[pairs[np.arange(len(rows)), original.astype(int)]]
++    if not np.array_equal(baseline.model.to_numpy()[rows], baseline_choices):
++        raise ValueError("ATLAS review disagrees with the saved baseline")
++    if not np.array_equal(prior.model.to_numpy()[rows], np.asarray(labels)[pairs[:, 0]]):
++        raise ValueError("ATLAS review disagrees with the original top choice")
++    count = int(affected.sum())
++    report.update(changed=count, cap=int(MAX_CHANGED_FRACTION * len(baseline)))
++    if not count:
++        report["status"] = "no_changes"
++        return report
++    if count > report["cap"]:
++        report["status"] = "change_cap"
++        return report
++    if time.monotonic() >= stop:
++        report["status"] = "late"
++        return report
++    if mode == "shadow":
++        report["status"] = "shadow"
++        return report
++    if mode != "experiment":
++        raise ValueError(f"Unknown ATLAS review mode {mode!r}")
++    alternative = baseline.copy()
++    predictions = alternative.model.to_numpy(dtype=object, copy=True)
++    predictions[rows[affected]] = np.asarray(labels)[pairs[affected, joint[affected].astype(int)]]
++    alternative["model"] = predictions
++    with TemporaryDirectory(prefix=".atlas-review-", dir=base.parent) as folder:
++        path = Path(folder) / base.name
++        alternative.to_parquet(path, index=False)
++        verified = validate(path)
++        if not np.array_equal(verified.model.to_numpy(), predictions):
++            raise ValueError("ATLAS review changed during serialization")
++        if time.monotonic() >= stop:
++            report["status"] = "late"
++            return report
++        os.replace(path, base)
++    report["status"] = "applied"
++    return report
++
++
++def main():
++    from tokenizers import Tokenizer
++    from duel_apply import sizes
++
++    parser = argparse.ArgumentParser(description=__doc__)
++    for arg in ("competition", "features", "atlas", "base"):
++        parser.add_argument("--" + arg, type=Path, required=True)
++    options = parser.parse_args()
++    config = json.loads((options.atlas / "atlas_config.json").read_text())
++    labels = sorted(config["labels"])
++    train, likelihoods, truth = rules.read_train(
++        options.competition / "train.csv", options.atlas / "oof_all.parquet",
++        labels, config["labels"]
++    )
++    qwen = read_archive(options.features, train, labels)
++    tokenizer = Tokenizer.from_file(str(options.base / "tokenizer.json"))
++    print(json.dumps(audit(train, labels, qwen, likelihoods, truth, sizes(tokenizer, train)), indent=2))
++
++
++if __name__ == "__main__":
++    main()
++
+### non-writefile code
+--- 
++++ 
+@@ -77,0 +78,4 @@
++
++# "baseline" submits the reference. "shadow" logs the review. "experiment" can apply it.
++ATLAS_REVIEW_MODE = "baseline"
++
+@@ -1114,0 +1119 @@
++            review_mode=ATLAS_REVIEW_MODE,

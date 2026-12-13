@@ -1,0 +1,36 @@
+V31: cells 66, code 40, writefile 28, other code 12
+V27: cells 92, code 53, writefile 39, other code 14
+V46: cells 40, code 37, writefile 19, other code 18
+kozy: cells 94, code 54, writefile 40, other code 14
+aikh: cells 77, code 50, writefile 31, other code 19
+
+== kozy vs V31: modules same 25, changed 3, new 12, gone 0
+  same: ['adapter.py', 'check_prompt_dp.py', 'clm_member.py', 'delta_turing.py', 'features.py', 'gauss.py', 'glm_reader.py', 'gsq_infer.py', 'gsq_infer_layers.py', 'gsq_infer_model.py', 'gsq_stage.py', 'infer.py', 'll_model.json', 'native_q8.py', 'ntl660_readout.py', 'pipe.py', 'pngy_residual.py', 'prefix_decisions.py', 'prompt_dp.py', 'prompt_groups.py', 'qwen_groups.py', 'run_pipeline.py', 'segio.py', 'stream_author.py', 'v1_token_features.py']
+  new: ['atlas_duel.py', 'atlas_pair_review.py', 'atlas_rules.py', 'check_duels.py', 'check_kimi_plan.py', 'compare_weights.html', 'duel_apply.py', 'duel_worker.py', 'kimi_apply.py', 'kimi_plan.py', 'kimi_reader.py', 'kimi_worker.py']
+  gone: []
+  changed check_glm.py: +0 -79
+  changed paired_reader.py: +60 -4
+  changed v1_stage.py: +19 -24
+  non-writefile code: +47 -4
+
+== kozy vs V27: modules same 38, changed 1, new 1, gone 0
+  same: ['adapter.py', 'atlas_duel.py', 'atlas_rules.py', 'check_duels.py', 'check_glm.py', 'check_kimi_plan.py', 'check_prompt_dp.py', 'clm_member.py', 'compare_weights.html', 'delta_turing.py', 'duel_worker.py', 'features.py', 'gauss.py', 'glm_reader.py', 'gsq_infer.py', 'gsq_infer_layers.py', 'gsq_infer_model.py', 'gsq_stage.py', 'infer.py', 'kimi_apply.py', 'kimi_plan.py', 'kimi_reader.py', 'kimi_worker.py', 'll_model.json', 'native_q8.py', 'ntl660_readout.py', 'paired_reader.py', 'pipe.py', 'pngy_residual.py', 'prefix_decisions.py', 'prompt_dp.py', 'prompt_groups.py', 'qwen_groups.py', 'run_pipeline.py', 'segio.py', 'stream_author.py', 'v1_stage.py', 'v1_token_features.py']
+  new: ['atlas_pair_review.py']
+  gone: []
+  changed duel_apply.py: +23 -3
+  non-writefile code: +5 -0
+
+== aikh vs V31: modules same 28, changed 0, new 3, gone 0
+  same: ['adapter.py', 'check_glm.py', 'check_prompt_dp.py', 'clm_member.py', 'delta_turing.py', 'features.py', 'gauss.py', 'glm_reader.py', 'gsq_infer.py', 'gsq_infer_layers.py', 'gsq_infer_model.py', 'gsq_stage.py', 'infer.py', 'll_model.json', 'native_q8.py', 'ntl660_readout.py', 'paired_reader.py', 'pipe.py', 'pngy_residual.py', 'prefix_decisions.py', 'prompt_dp.py', 'prompt_groups.py', 'qwen_groups.py', 'run_pipeline.py', 'segio.py', 'stream_author.py', 'v1_stage.py', 'v1_token_features.py']
+  new: ['cl1_load.py', 'cl5_infer_worker.py', 'cl6_worker.py']
+  gone: []
+  non-writefile code: +281 -0
+
+== aikh vs V27: modules same 25, changed 3, new 3, gone 11
+  same: ['adapter.py', 'check_prompt_dp.py', 'clm_member.py', 'delta_turing.py', 'features.py', 'gauss.py', 'glm_reader.py', 'gsq_infer.py', 'gsq_infer_layers.py', 'gsq_infer_model.py', 'gsq_stage.py', 'infer.py', 'll_model.json', 'native_q8.py', 'ntl660_readout.py', 'pipe.py', 'pngy_residual.py', 'prefix_decisions.py', 'prompt_dp.py', 'prompt_groups.py', 'qwen_groups.py', 'run_pipeline.py', 'segio.py', 'stream_author.py', 'v1_token_features.py']
+  new: ['cl1_load.py', 'cl5_infer_worker.py', 'cl6_worker.py']
+  gone: ['atlas_duel.py', 'atlas_rules.py', 'check_duels.py', 'check_kimi_plan.py', 'compare_weights.html', 'duel_apply.py', 'duel_worker.py', 'kimi_apply.py', 'kimi_plan.py', 'kimi_reader.py', 'kimi_worker.py']
+  changed check_glm.py: +79 -0
+  changed paired_reader.py: +4 -60
+  changed v1_stage.py: +24 -19
+  non-writefile code: +283 -40

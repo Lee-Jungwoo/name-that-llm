@@ -1,0 +1,21 @@
+PASS A1 V27 source sha256 = H41 record 3394f032…  [3394f032e0d6204b]
+PASS A1 Avkir ipynb sha256 = H41 make_record af2b6d0a…  [af2b6d0aad7b0f15]
+PASS A1 Avkir cells = V27 cells (count, type, source bytes, all)  [92]
+PASS A1 metadata.kaggle = 5-key form (T4, no internet, GPU on, no dataSources/docker)  [{'accelerator': 'nvidiaTeslaT4', 'isInternetEnabled': False, 'language': 'python', 'sourceType': 'notebook', 'isGpuEnabled': True}]
+PASS A1 nb metadata other keys same
+PASS A2 kozykappa V38 (independent V27-line pull) shares >= 38 of V27's modules byte-identical  [38/39; differs: ['duel_apply.py']]
+PASS A3 inputs = V27 (dataset 13 · model 20 · kernel estopadilla) as sets  [{'dataset_sources': 13, 'model_sources': 20, 'kernel_sources': 1}]
+PASS A3 private, T4 machine, GPU on, internet off, no docker pin
+PASS A3 our slug, code_file present
+   pip site (28, 76, 'check=True', '"install",')
+PASS R80a no !pip/%pip magic; every pip install call has check=True  [1]
+   capture_output sites: [(28, 85), (41, 482), (74, 66)]
+PASS R80a capture_output+pip only in gsq_stage.py; caller wraps in try/except with 'GSQ SKIPPED' log  [[(28, 85)]]
+PASS R80a gsq_stage.py AST-identical to V46 (A, LB 0.734) — same install path as our scored A
+PASS R80a other capture_output sites are nvidia-smi reads (no install)  [[(41, 482), (74, 66)]]
+PASS R80b %%writefile bodies byte-identical to V27 incl. trailing newline (→ same file sha)  [39]
+PASS R80b all written .py compile  [[]]
+PASS R80b in-notebook sha pins (DIGESTS/PART_HASHES) unchanged since cells same  [follows from A1]
+PASS R80c Open Pool not read (no 'open pool' in code cells, no pool input)
+PASS E expq.validate 0 errors (2 files)  [[]]
+== CHECK H82 PASS ==
