@@ -1,0 +1,175 @@
+run A exit 3
+run B exit 0
+--- relay A
+12-14 05:00:21 == H89 RELAY START session fakeA vm /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H89/dry/vmA budget 480 min, used before 0.0 min
+12-14 05:00:21 up data/train.csv ok (2.0 MiB)
+12-14 05:00:22 up data/h85_s1.parquet ok (21.7 MiB)
+12-14 05:00:22 up data/q8v5_oof_B0.npz ok (0.4 MiB)
+12-14 05:00:22 up h89_train.py ok (0.0 MiB)
+12-14 05:00:22 up vm_run_h89.sh ok (0.0 MiB)
+12-14 05:00:22 chunk 1 launched (H89PID 3085635)
+12-14 05:00:30 chunk 1 running phase s1 step 0 seq 0 s1_total None sps None |   warnings.warn( / 05:00:29 model LlamaModel layers 3 hidden 64 lora modules 12 trainable 22,674 quant False attn sdpa dtype fp32
+12-14 05:00:46 chunk 1 chunk_end phase s1 step 25 seq 2 s1_total 100 sps 0.4989 | 05:00:42 deadline before stage-1 check / == H89 CHUNK END phase s1 step 25 Mon Dec 14 05:00:42 2026
+12-14 05:00:46 pulled ckpt.pt (0.2 MiB)
+12-14 05:00:47 chunk 2 launched (H89PID 3086023)
+12-14 05:00:55 chunk 2 running phase s1 step 25 seq 3 s1_total 100 sps 0.4989 | 05:00:54 CHECK S1 {"step": 25, "frac": 0.25, "mon_ba18": 0.1771, "pool_dev_ba18": 0.0, "chunk": 2} / 05:00:54 CKPT seq 3 phase s1 step 25 sha 123d3b6128a5
+12-14 05:00:55 pulled ckpt.pt (0.2 MiB)
+12-14 05:01:11 chunk 2 chunk_end phase s1 step 50 seq 4 s1_total 100 sps 0.561 | 05:01:07 deadline before stage-1 check / == H89 CHUNK END phase s1 step 50 Mon Dec 14 05:01:07 2026
+12-14 05:01:11 pulled ckpt.pt (0.2 MiB)
+12-14 05:01:11 chunk 3 launched (H89PID 3086272)
+12-14 05:01:19 chunk 3 running phase s1 step 50 seq 5 s1_total 50 sps 0.561 | 05:01:18 R1' exit: BA50 0.1354 < BA12.5 0.1771 + 0.04 -> stage 1 ends at step 50 / 05:01:18 CKPT seq 5 phase s1 step 50 sha 476570761f92
+12-14 05:01:35 poll failed 1/3: "Session 'fakeA' appears to be lost (404/401). Cleaning up.\n"
+12-14 05:01:35 == H89 RELAY LOST chunk 3 (server state = last pulled ckpt) session minutes this relay 1.2, all sessions 1.2
+--- relay B
+12-14 05:01:35 == H89 RELAY START session fakeB vm /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H89/dry/vmB budget 480 min, used before 1.2 min
+12-14 05:01:36 up data/train.csv ok (2.0 MiB)
+12-14 05:01:36 up data/h85_s1.parquet ok (21.7 MiB)
+12-14 05:01:36 up data/q8v5_oof_B0.npz ok (0.4 MiB)
+12-14 05:01:36 up h89_train.py ok (0.0 MiB)
+12-14 05:01:36 up vm_run_h89.sh ok (0.0 MiB)
+12-14 05:01:36 fresh VM state (vm seq 0, server seq 5) -> push server state
+12-14 05:01:36 up out/ckpt.pt ok (0.2 MiB)
+12-14 05:01:37 up out/ledger.json ok (0.0 MiB)
+12-14 05:01:37 chunk 1 launched (H89PID 3086530)
+12-14 05:01:45 chunk 1 running phase s1 step 50 seq 5 s1_total 50 sps 0.561 | 05:01:43 model LlamaModel layers 3 hidden 64 lora modules 12 trainable 22,674 quant False attn sdpa dtype fp32 / 05:01:43 resume ckpt phase s1 step 50 (seq 5)
+12-14 05:02:01 chunk 1 running phase f0 step 1 seq 6 s1_total 50 sps 0.561 | 05:01:57 S1SCORED {"steps": 50, "all_train_ba18": 0.06, "mon_last": 0.1354} / 05:01:58 CKPT seq 6 phase f0 step 1 sha 3e524ff50d34
+12-14 05:02:01 pulled s1_train_logits.npz (0.4 MiB)
+12-14 05:02:01 pulled s1_lora_head.pt (0.1 MiB)
+12-14 05:02:01 pulled stage1.json (0.0 MiB)
+12-14 05:02:01 pulled ckpt.pt (0.2 MiB)
+12-14 05:02:09 chunk 1 chunk_end phase f0 step 16 seq 7 s1_total 50 sps 0.561 | 05:02:06 deadline before fold 0 mid check / == H89 CHUNK END phase f0 step 16 Mon Dec 14 05:02:06 2026
+12-14 05:02:09 pulled ckpt.pt (0.2 MiB)
+12-14 05:02:10 chunk 2 launched (H89PID 3086843)
+12-14 05:02:18 chunk 2 running phase f0 step 16 seq 7 s1_total 50 sps 0.561 | 05:02:16 model LlamaModel layers 3 hidden 64 lora modules 12 trainable 22,674 quant False attn sdpa dtype fp32 / 05:02:16 resume ckpt phase f0 step 16 (seq 7)
+12-14 05:02:34 chunk 2 chunk_end phase f0 step 32 seq 8 s1_total 50 sps 0.561 | 05:02:28 deadline before fold 0 scoring / == H89 CHUNK END phase f0 step 32 Mon Dec 14 05:02:28 2026
+12-14 05:02:34 pulled ckpt.pt (0.2 MiB)
+12-14 05:02:34 chunk 3 launched (H89PID 3087074)
+12-14 05:02:42 chunk 3 running phase f0 step 32 seq 8 s1_total 50 sps 0.561 | 05:02:41 model LlamaModel layers 3 hidden 64 lora modules 12 trainable 22,674 quant False attn sdpa dtype fp32 / 05:02:41 resume ckpt phase f0 step 32 (seq 8)
+12-14 05:02:58 chunk 3 chunk_end phase f1 step 16 seq 9 s1_total 50 sps 0.561 | 05:02:52 deadline before fold 1 mid check / == H89 CHUNK END phase f1 step 16 Mon Dec 14 05:02:52 2026
+12-14 05:02:58 pulled fold0.npz (0.1 MiB)
+12-14 05:02:58 pulled fold0_lora_head.pt (0.1 MiB)
+12-14 05:02:58 pulled ckpt.pt (0.2 MiB)
+12-14 05:02:59 chunk 4 launched (H89PID 3087299)
+12-14 05:03:07 chunk 4 running phase f1 step 16 seq 9 s1_total 50 sps 0.561 | 05:03:05 model LlamaModel layers 3 hidden 64 lora modules 12 trainable 22,674 quant False attn sdpa dtype fp32 / 05:03:05 resume ckpt phase f1 step 16 (seq 9)
+12-14 05:03:23 chunk 4 chunk_end phase f1 step 32 seq 10 s1_total 50 sps 0.561 | 05:03:17 deadline before fold 1 scoring / == H89 CHUNK END phase f1 step 32 Mon Dec 14 05:03:17 2026
+12-14 05:03:23 pulled ckpt.pt (0.2 MiB)
+12-14 05:03:23 chunk 5 launched (H89PID 3087566)
+12-14 05:03:31 chunk 5 running phase f1 step 32 seq 10 s1_total 50 sps 0.561 | 05:03:30 model LlamaModel layers 3 hidden 64 lora modules 12 trainable 22,674 quant False attn sdpa dtype fp32 / 05:03:30 resume ckpt phase f1 step 32 (seq 10)
+12-14 05:03:48 chunk 5 chunk_end phase f2 step 16 seq 11 s1_total 50 sps 0.561 | 05:03:41 deadline before fold 2 mid check / == H89 CHUNK END phase f2 step 16 Mon Dec 14 05:03:41 2026
+12-14 05:03:48 pulled fold1.npz (0.1 MiB)
+12-14 05:03:48 pulled fold1_lora_head.pt (0.1 MiB)
+12-14 05:03:48 pulled ckpt.pt (0.2 MiB)
+12-14 05:03:48 chunk 6 launched (H89PID 3087788)
+12-14 05:03:56 chunk 6 running phase f2 step 16 seq 11 s1_total 50 sps 0.561 | 05:03:55 model LlamaModel layers 3 hidden 64 lora modules 12 trainable 22,674 quant False attn sdpa dtype fp32 / 05:03:55 resume ckpt phase f2 step 16 (seq 11)
+12-14 05:04:12 chunk 6 chunk_end phase f2 step 32 seq 12 s1_total 50 sps 0.561 | 05:04:06 deadline before fold 2 scoring / == H89 CHUNK END phase f2 step 32 Mon Dec 14 05:04:06 2026
+12-14 05:04:12 pulled ckpt.pt (0.2 MiB)
+12-14 05:04:13 chunk 7 launched (H89PID 3088022)
+12-14 05:04:21 chunk 7 running phase f2 step 32 seq 12 s1_total 50 sps 0.561 | 05:04:19 model LlamaModel layers 3 hidden 64 lora modules 12 trainable 22,674 quant False attn sdpa dtype fp32 / 05:04:19 resume ckpt phase f2 step 32 (seq 12)
+12-14 05:04:37 chunk 7 chunk_end phase f3 step 16 seq 13 s1_total 50 sps 0.561 | 05:04:31 deadline before fold 3 mid check / == H89 CHUNK END phase f3 step 16 Mon Dec 14 05:04:31 2026
+12-14 05:04:37 pulled fold2.npz (0.1 MiB)
+12-14 05:04:37 pulled fold2_lora_head.pt (0.1 MiB)
+12-14 05:04:37 pulled ckpt.pt (0.2 MiB)
+12-14 05:04:37 chunk 8 launched (H89PID 3088251)
+12-14 05:04:45 chunk 8 running phase f3 step 16 seq 13 s1_total 50 sps 0.561 | 05:04:44 model LlamaModel layers 3 hidden 64 lora modules 12 trainable 22,674 quant False attn sdpa dtype fp32 / 05:04:44 resume ckpt phase f3 step 16 (seq 13)
+12-14 05:05:01 chunk 8 chunk_end phase f3 step 32 seq 14 s1_total 50 sps 0.561 | 05:04:56 deadline before fold 3 scoring / == H89 CHUNK END phase f3 step 32 Mon Dec 14 05:04:56 2026
+12-14 05:05:02 pulled ckpt.pt (0.2 MiB)
+12-14 05:05:02 chunk 9 launched (H89PID 3088563)
+12-14 05:05:10 chunk 9 running phase f3 step 32 seq 14 s1_total 50 sps 0.561 | 05:05:08 model LlamaModel layers 3 hidden 64 lora modules 12 trainable 22,674 quant False attn sdpa dtype fp32 / 05:05:08 resume ckpt phase f3 step 32 (seq 14)
+12-14 05:05:26 chunk 9 chunk_end phase f4 step 16 seq 15 s1_total 50 sps 0.561 | 05:05:20 deadline before fold 4 mid check / == H89 CHUNK END phase f4 step 16 Mon Dec 14 05:05:20 2026
+12-14 05:05:26 pulled fold3.npz (0.1 MiB)
+12-14 05:05:26 pulled fold3_lora_head.pt (0.1 MiB)
+12-14 05:05:26 pulled ckpt.pt (0.2 MiB)
+12-14 05:05:26 chunk 10 launched (H89PID 3088904)
+12-14 05:05:35 chunk 10 running phase f4 step 16 seq 15 s1_total 50 sps 0.561 | 05:05:33 model LlamaModel layers 3 hidden 64 lora modules 12 trainable 22,674 quant False attn sdpa dtype fp32 / 05:05:33 resume ckpt phase f4 step 16 (seq 15)
+12-14 05:05:51 chunk 10 chunk_end phase f4 step 32 seq 16 s1_total 50 sps 0.561 | 05:05:44 deadline before fold 4 scoring / == H89 CHUNK END phase f4 step 32 Mon Dec 14 05:05:44 2026
+12-14 05:05:51 pulled ckpt.pt (0.2 MiB)
+12-14 05:05:51 chunk 11 launched (H89PID 3089276)
+12-14 05:05:59 chunk 11 running phase f4 step 32 seq 16 s1_total 50 sps 0.561 | 05:05:58 model LlamaModel layers 3 hidden 64 lora modules 12 trainable 22,674 quant False attn sdpa dtype fp32 / 05:05:58 resume ckpt phase f4 step 32 (seq 16)
+12-14 05:06:07 chunk 11 done phase done step 0 seq 16 s1_total 50 sps 0.561 | 05:06:01 CHECK S2 4 {"step": 32, "val_ba18": 0.0481, "chunk": 14} fold 4 done 32 steps, this chunk 0.0 min / == H89 TRAIN DONE Mon Dec 14 05:06:01 2026
+12-14 05:06:07 pulled fold4.npz (0.1 MiB)
+12-14 05:06:07 pulled fold4_lora_head.pt (0.1 MiB)
+12-14 05:06:08 OOFDONE {"oof_ba18": 0.0648, "fold_ba18": [0.063, 0.0722, 0.0722, 0.0685, 0.0481], "chunks": 14, "sha256": "699517e2d73c4d81d8c39e291dcccf69e611af2be5908882b800fe1a237cfb4c"}
+== H89 ASSEMBLE DONE 
+12-14 05:06:08 == H89 RELAY ALL DONE session minutes this relay 4.5, all sessions 5.7
+--- sessions.tsv
+fakeA@1797192021	12-14 05:00	12-14 05:01	1.2
+fakeB@1797192095	12-14 05:01	12-14 05:06	4.5
+--- vmA train.log (filtered)
+05:00:40 CHECK S1 {"step": 21, "frac": 0.21, "mon_ba18": 0.1771, "pool_dev_ba18": 0.0, "chunk": 1}
+05:00:40 CKPT seq 1 phase s1 step 21 sha def3f29cc0fa
+05:00:42 CKPT seq 2 phase s1 step 25 sha 31e95c725feb
+05:00:42 deadline before stage-1 check
+== H89 CHUNK END phase s1 step 25 Mon Dec 14 05:00:42 2026
+05:00:53 resume ckpt phase s1 step 25 (seq 2)
+05:00:54 CHECK S1 {"step": 25, "frac": 0.25, "mon_ba18": 0.1771, "pool_dev_ba18": 0.0, "chunk": 2}
+05:00:54 CKPT seq 3 phase s1 step 25 sha 123d3b6128a5
+05:01:07 CKPT seq 4 phase s1 step 50 sha 476570761f92
+05:01:07 deadline before stage-1 check
+== H89 CHUNK END phase s1 step 50 Mon Dec 14 05:01:07 2026
+05:01:18 resume ckpt phase s1 step 50 (seq 4)
+05:01:18 CHECK S1 {"step": 50, "frac": 0.5, "mon_ba18": 0.1354, "pool_dev_ba18": 0.0, "chunk": 3}
+05:01:18 CKPT seq 5 phase s1 step 50 sha 476570761f92
+05:01:32 S1SCORED {"steps": 50, "all_train_ba18": 0.06, "mon_last": 0.1354}
+05:01:33 CKPT seq 6 phase f0 step 3 sha 813d3c811290
+05:01:40 CKPT seq 7 phase f0 step 16 sha ba7aa3a31817
+05:01:40 deadline before fold 0 mid check
+== H89 CHUNK END phase f0 step 16 Mon Dec 14 05:01:40 2026
+--- vmB train.log (filtered)
+05:01:43 resume ckpt phase s1 step 50 (seq 5)
+05:01:57 S1SCORED {"steps": 50, "all_train_ba18": 0.06, "mon_last": 0.1354}
+05:01:58 CKPT seq 6 phase f0 step 1 sha 3e524ff50d34
+05:02:06 CKPT seq 7 phase f0 step 16 sha ba7aa3a31817
+05:02:06 deadline before fold 0 mid check
+== H89 CHUNK END phase f0 step 16 Mon Dec 14 05:02:06 2026
+05:02:16 resume ckpt phase f0 step 16 (seq 7)
+05:02:19 CHECK S2 0 {"step": 16, "val_ba18": 0.0574, "chunk": 5}
+05:02:28 CKPT seq 8 phase f0 step 32 sha d61ca9f3e4a0
+05:02:28 deadline before fold 0 scoring
+== H89 CHUNK END phase f0 step 32 Mon Dec 14 05:02:28 2026
+05:02:41 resume ckpt phase f0 step 32 (seq 8)
+05:02:43 CHECK S2 0 {"step": 32, "val_ba18": 0.063, "chunk": 6} fold 0 done 32 steps, this chunk 0.0 min
+05:02:52 CKPT seq 9 phase f1 step 16 sha 0a6fc58a0675
+05:02:52 deadline before fold 1 mid check
+== H89 CHUNK END phase f1 step 16 Mon Dec 14 05:02:52 2026
+05:03:05 resume ckpt phase f1 step 16 (seq 9)
+05:03:08 CHECK S2 1 {"step": 16, "val_ba18": 0.0685, "chunk": 7}
+05:03:17 CKPT seq 10 phase f1 step 32 sha c4f7c08178fd
+05:03:17 deadline before fold 1 scoring
+== H89 CHUNK END phase f1 step 32 Mon Dec 14 05:03:17 2026
+05:03:30 resume ckpt phase f1 step 32 (seq 10)
+05:03:33 CHECK S2 1 {"step": 32, "val_ba18": 0.0722, "chunk": 8} fold 1 done 32 steps, this chunk 0.0 min
+05:03:41 CKPT seq 11 phase f2 step 16 sha 33176315e174
+05:03:41 deadline before fold 2 mid check
+== H89 CHUNK END phase f2 step 16 Mon Dec 14 05:03:41 2026
+05:03:55 resume ckpt phase f2 step 16 (seq 11)
+05:03:58 CHECK S2 2 {"step": 16, "val_ba18": 0.0722, "chunk": 9}
+05:04:06 CKPT seq 12 phase f2 step 32 sha 72bac597899c
+05:04:06 deadline before fold 2 scoring
+== H89 CHUNK END phase f2 step 32 Mon Dec 14 05:04:06 2026
+05:04:19 resume ckpt phase f2 step 32 (seq 12)
+05:04:22 CHECK S2 2 {"step": 32, "val_ba18": 0.0722, "chunk": 10} fold 2 done 32 steps, this chunk 0.0 min
+05:04:31 CKPT seq 13 phase f3 step 16 sha d5c64e5814a3
+05:04:31 deadline before fold 3 mid check
+== H89 CHUNK END phase f3 step 16 Mon Dec 14 05:04:31 2026
+05:04:44 resume ckpt phase f3 step 16 (seq 13)
+05:04:47 CHECK S2 3 {"step": 16, "val_ba18": 0.063, "chunk": 11}
+05:04:56 CKPT seq 14 phase f3 step 32 sha 860915e7ae2c
+05:04:56 deadline before fold 3 scoring
+== H89 CHUNK END phase f3 step 32 Mon Dec 14 05:04:56 2026
+05:05:08 resume ckpt phase f3 step 32 (seq 14)
+05:05:11 CHECK S2 3 {"step": 32, "val_ba18": 0.0685, "chunk": 12} fold 3 done 32 steps, this chunk 0.0 min
+05:05:20 CKPT seq 15 phase f4 step 16 sha b8de9def7711
+05:05:20 deadline before fold 4 mid check
+== H89 CHUNK END phase f4 step 16 Mon Dec 14 05:05:20 2026
+05:05:33 resume ckpt phase f4 step 16 (seq 15)
+05:05:36 CHECK S2 4 {"step": 16, "val_ba18": 0.05, "chunk": 13}
+05:05:44 CKPT seq 16 phase f4 step 32 sha 43a0b5cbe83e
+05:05:44 deadline before fold 4 scoring
+== H89 CHUNK END phase f4 step 32 Mon Dec 14 05:05:44 2026
+05:05:58 resume ckpt phase f4 step 32 (seq 16)
+05:06:01 CHECK S2 4 {"step": 32, "val_ba18": 0.0481, "chunk": 14} fold 4 done 32 steps, this chunk 0.0 min
+== H89 TRAIN DONE Mon Dec 14 05:06:01 2026
+--- judge dry
+main_h89_oof DRY 기각 {"ba_single": 0.0648, "fold_ba": [0.063, 0.0722, 0.0722, 0.0685, 0.0481], "agree_Bn": 0.0615, "err_phi": 0.0152, "acc_on_Bn_wrong": 0.059, "G3_rho": 5.148, "leak": false, "over_Bn": {"w": [0.25, 0.25, 0.25, 0.05, 0.25], "n": 2699, "ba_old": 0.7109, "ba_new": 0.7094, "delta": -0.0015, "ci95": [-0.0056, 0.0026], "fix": 13, "brk": 17, "f": 0.0111, "sd": 0.002, "two_sd": 0.0041}, "over_Bnl": {"w": [0.25, 0.25, 0.25, 0.05, 0.25], "n": 2699, "ba_old": 0.7109, "ba_new": 0.7094, "delta": -0.0015, "ci95": [-0.0056, 0.0026], "fix": 13, "brk": 17, "f": 0.0111, "sd": 0.002, "two_sd": 0.0041}, "over_Cq_ref": {"w": [0.0, 0.15, 0.15, 0.0, 0.0], "n": 2699, "ba_old": 0.7302, "ba_new": 0.7295, "delta": -0.0007, "ci95": [-0.0019, 0.0], "fix": 0, "brk": 2, "f": 0.0007, "sd": 0.0005, "two_sd": 0.001}, "spec_frame": "reject", "verdict": "DRY \uae30\uac01"}
+ref_stage1_only DRY 기각 {"ba_single": 0.06, "fold_ba": [0.0611, 0.0593, 0.0648, 0.0574, 0.0574], "agree_Bn": 0.0567, "err_phi": 0.0131, "acc_on_Bn_wrong": 0.0551, "G3_rho": 5.644, "leak": false, "over_Bn": {"w": [0.25, 0.25, 0.25, 0.05, 0.25], "n": 2699, "ba_old": 0.7109, "ba_new": 0.7098, "delta": -0.0011, "ci95": [-0.0052, 0.003], "fix": 14, "brk": 17, "f": 0.0115, "sd": 0.0021, "two_sd": 0.0041}, "over_Bnl": {"w": [0.25, 0.25, 0.25, 0.05, 0.25], "n": 2699, "ba_old": 0.7109, "ba_new": 0.7098, "delta": -0.0011, "ci95": [-0.0052, 0.003], "fix": 14, "brk": 17, "f": 0.0115, "sd": 0.0021, "two_sd": 0.0041}, "over_Cq_ref": {"w": [0.0, 0.5, 0.5, 0.5, 0.0], "n": 2699, "ba_old": 0.7302, "ba_new": 0.728, "delta": -0.0022, "ci95": [-0.0048, -0.0004], "fix": 1, "brk": 7, "f": 0.003, "sd": 0.001, "two_sd": 0.0021}, "spec_frame": "reject", "verdict": "DRY \uae30\uac01"}
+판정 입력 v21-H89 Llama-3.2-3B NF4 LoRA 정직 5 fold OOF (Colab 이어 하기): DRY 기각 — Bn 위 nested Δ -0.0015 [-0.0056, +0.0026] (2 SD 0.0041), 고침 13 / 망침 17, f 0.0111, w [0.25, 0.25, 0.25, 0.05, 0.25]; Bnl 위 Δ -0.0015; Cq 위 Δ -0.0007 [-0.0019, +0.0000]; 단독 BA 0.0648 (fold [0.063, 0.0722, 0.0722, 0.0685, 0.0481]), err φ 0.0152, G3 ρ 5.148; Stage 1 200행 마지막 1/4 -0.0417; 참고 Stage-1만 Bn Δ -0.0011 단독 0.06; spec 틀 reject

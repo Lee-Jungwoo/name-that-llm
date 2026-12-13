@@ -102,3 +102,13 @@ T1 카드(S1 12-14 04:4x, task_15fd88673938 / 자기 dispatch ctx_283f77ba366f).
 - 판정 뒤 지움: `state/ckpt.pt`(재개용), dry-run 산출(`out/v21/H89/dry*`).
 - 남김: `s1_lora_head.pt` · `fold*_lora_head.pt`(최종 가중치), npz · 곡선 · 장부 · 로그.
 - VM은 세션이 끝나면 사라집니다.
+
+## 덧붙임 A1 (12-14 05:0x, 실제 세션 전 — 결과 없음)
+- **R80 꼴 CPU dry-run 통과**(`dryrun_h89.sh`, 로그 `logs/dryrun_h89.log`).
+  - 가짜 colab CLI(`out/v21/H89/dry/fake_colab.sh`: exec는 이 서버에서 돌고, upload · download는 복사)와 작은 무작위 Llama(3층, 실제 unsloth 토크나이저 rev d4446454)를 썼습니다. 청크는 1분입니다.
+  - 확인한 길: 올리기 sha256 → 청크 셋(Stage 1 점검 · R1′ 출구 작동) → **세션 사라짐**(`RELAY LOST`, 종료 3) → 새 VM(빈 폴더)에 서버 상태 올리기 → ckpt에서 이어 감(Stage 1 끝 점수 → fold 0 ~ 4, fold마다 청크 두 개로 끊겨 이어 감) → `TRAIN DONE` → `assemble_h89.py`(sha256 · 행 덮개 assert) → `== H89 RELAY ALL DONE` → `judge_h89.py --dry`가 판정 입력 줄 꼴까지 냄.
+- dry-run이 잡은 버그 둘을 고쳤습니다(코드 길만, 문턱 · 학습 규칙은 그대로).
+  1. `opt.state_dict()`의 param 상태 dict가 살아 있는 최적화기 상태와 같은 객체였습니다. 그래서 bf16 변환이 학습 중 모멘트를 바꿨습니다(`expected dtype BFloat16`) → 사본을 만들어 바꿉니다.
+  2. 점수 시간 추정이 청크 하나보다 길면 매 청크가 진행 없이 끝났습니다(dry의 느린 s/스텝에서 남). → 아직 한 스텝도 안 돈 청크는 추정과 상관없이 점수를 매깁니다(하드 timeout +5분이 막음). relay는 진행 없는 청크가 셋 이어지면 `RELAY FAIL`로 끝냅니다.
+- dry-run이 못 덮는 것: nf4 · CUDA · fp16 GradScaler 길, 실제 `colab upload/download/exec`(H24 줄에서 같은 CLI로 돌았음), HF 받기 6.4 GB.
+  - 실패는 첫 청크의 `== H89 VM FAIL` / `RELAY FAIL`로 바로 드러납니다. 그때 세션은 H24가 다른 카드에 씁니다.
