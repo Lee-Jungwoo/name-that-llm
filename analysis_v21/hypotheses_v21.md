@@ -13,7 +13,7 @@
 | Kaggle GPU (할당량 약 8h 남음, 12-14 00:5x) | 지금 빔. 채점 중: Avkir 59807275(12-13 5/5). **12-14 09:02 KST Av734q38b2 자동 제출 예약**(R88 리허설 H83 PASS). H84 Avkir 리허설 끝(Kimi 문 닫힘 · ATLAS 9.8 %) | 12-14 UTC 5칸 |
 | Kaggle TPU (20h/주, 이번 주 안 씀) | 이번 주 v5e-8 · v6e-8 모두 QUEUED만(Kaggle 쪽 자리 없음). 다음 probe 12-14 09:00 | — |
 | WSL 3060 (PC) | 12-13: H55 · H57 · H59 · H65 · H66 · H67 · H69 · H68 · H77 · H81(모두 FAIL · 묶음) → **H85 Gemma-2-9B L26 NF4 LoRA 정직 5 fold 밤샘 23:57 ~ 12-14 오전**(WSL GPU mapping 오류 → max_len 256). PC 27B 베이스 지움, df 64 % | — |
-| Colab 무료 T4 (무료만, 1h 단위) | 12-13 11:35부터 T4 assign 'Service Unavailable'(Colab 쪽), 30분마다 다시 시도(H24 worker), 세션 0 다시 시도(30분마다): 01:11 Service Unavailable; 01:41 Service Unavailable; 02:11 Service Unavailable; 02:41 Service Unavailable; 03:11 Service Unavailable; 03:41 Service Unavailable; 04:11 Service Unavailable; 04:40 READY(ntl-v21h24p) → 카드 없음(H85 fp16 넘침, H88 5c151f2 E×p ≥ +0.0003 카드 없음) → 04:43 stop; | — |
+| Colab 무료 T4 (무료만, 1h 단위) | 12-13 11:35 ~ 12-14 04:10 'Service Unavailable' 40번 → **04:40 세션 받음 → 맞는 카드 없음(H85 fp16 · H88 E×p < +0.0003)으로 놓음**, 30분 다시 시도로 | — |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
 
 ## 진행 중 (앞 번호로 끝냄, v21 0.734 위에서 판정)
@@ -123,6 +123,7 @@
 | v21-H85 | **PC 밤샘 큰 판독기**(R10 · 오케스트레이터 23:33): A에 없는 계열 베이스(Gemma · Mistral · Llama 8 ~ 12B) NF4 LoRA 정직 5 fold OOF, 8 ~ 10h | — | Gemma-2-9B L26 NF4 LoRA 정직 5 fold(design 33fbdc5). **PC 23:45 시작**(8 ~ 10h), PC 27B 베이스 지움(df 70 → 62 %) |
 | v21-H86 | banany338 0.737 공개 판(12-13 17:15) — 판 단위 실측 · kirilltym V27과 같은 계열인지 → 다르면 사본(R64) | — | **V27 계열, 사본 안 함(02:5x)**: banany V2 = V27 모듈 39/39 바이트 같음 + 요약 셀 · 마크다운만. 실측 V1 0.734, V2 채점 중(제목 0.737은 상류 V27). Avkir 59807275 결과 대기; banany V2 점수는 같은 바이트 재실행 잡음 눈금으로 씀. result f83e06a |
 | v21-H87 | **Avkir 시간 가드 판 — Kimi 문 열기**(R93 결과 전 빌드): 미리 계산할 단계 ≥ 0.25h면 Av734tp 꼴 + R88 리허설(Kimi scored_rows > 0) | +0.003 × 0.3 | **닫음(04:2x, 결과 전 관문)**: 미리 계산 몫 0.181h(gauss train pass q14v5 467 s + q8v5 135 s + V1 맞춤 46 s) < 0.25h — 다 빼도 Kimi 남음 2,893 s < 3,000 s(107 s 모자람). 빌드 · Kaggle 0 |
+| v21-H88 | Colab T4 1h 카드 고르기(04:40 세션 받음) | — | **없음(04:4x)**: 다른 시드 1 fold(H66 닫힘) · 작은 계열 ≤ 4B 모두 E×p ≤ +0.0002 < +0.0003 → 세션 놓음. H85는 Gemma fp16 넘침 · 1h 안 들어감. result 5c151f2 |
 | (R2B-01) | 9h GPU 예산 라우팅(OmniRouter + conformal cascade): H35 · H36 · H37 · CLM을 함께 실을 때의 시간 배분 — 단계 카드가 둘 이상 PASS한 뒤 | +0.0032 | 보류(조건부) |
 | (R2B-04) | test label shift 추정(MLLS) + BA 최적 디코딩 — H7 K4 EM prior(−0.0089) · K1 Sinkhorn 닫힘과 같은 갈래. R77 최종 2판 보호용으로만 | +0.0019 | 보류(H7 닫힘) |
 | (R2 K1) | Gemini 버전 표시 글을 무료 등급 생성으로 — **외부 서비스 생성이라 사용자 결정 필요**, 기본값 안 함 | +0.003 × 0.30 | 보류 |
