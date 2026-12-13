@@ -1,0 +1,25 @@
+PASS H15 Av734tp sha  [1a7a4139b77e]
+PASS cell 24 = infer.py, target line once
+PASS cell 25 = comp_stack.py, GAUSS_SETTING line once
+PASS cell 27: --comp_w 0.0 (cell 25 gauss weight 0)
+PASS av734noinj: vs Av734tp only cells [24, 25], cell count + nb metadata same  [[24, 25]]
+PASS av734noinj: cell 24 exactly one line differs  [[476]]
+PASS av734noinj: cell 25 exactly one line differs  [[44]]
+PASS av734noinj: _gcfg (fit + TRPRE key input) line unchanged
+PASS av734noinj: infer.py · comp_stack.py compile
+PASS av734noinj: patched prm T1=Tg=3, cfg {'inj': False, 'repel': False}, n_exact 5 kept
+PASS av734noinj: size 1 same, 3 · 5 differ from base and = cfg override, 8 differs  [{1: {'eq_base': True, 'eq_override': True, 'max_diff': 0.0}, 3: {'eq_base': False, 'eq_override': True, 'max_diff': 4.56544351019576}, 5: {'eq_base': False, 'eq_override': True, 'max_diff': 4.899751821717327}, 8: {'eq_base': False, 'eq_override': True, 'max_diff': 7.992611255316387}}]
+PASS av734noinj: metadata vs Av734tp only id · title · code_file; private, T4, no internet, trpre-ds  [['id', 'title', 'code_file']]
+av734noinj ipynb sha 3e04fea9128809f4e95fdd352427d13152045e29e626a0ae8b648163f51f731e
+PASS av734noinj1: vs Av734tp only cells [24], cell count + nb metadata same  [[24]]
+PASS av734noinj1: cell 24 exactly one line differs  [[476]]
+PASS av734noinj1: _gcfg (fit + TRPRE key input) line unchanged
+PASS av734noinj1: infer.py · comp_stack.py compile
+PASS av734noinj1: patched prm T1=Tg=3, cfg {'inj': False}, n_exact 5 kept
+PASS av734noinj1: size 1 same, 3 · 5 differ from base and = cfg override, 8 same  [{1: {'eq_base': True, 'eq_override': True, 'max_diff': 0.0}, 3: {'eq_base': False, 'eq_override': True, 'max_diff': 4.56544351019576}, 5: {'eq_base': False, 'eq_override': True, 'max_diff': 4.899751821717327}, 8: {'eq_base': True, 'eq_override': True, 'max_diff': 0.0}}]
+PASS av734noinj1: metadata vs Av734tp only id · title · code_file; private, T4, no internet, trpre-ds  [['id', 'title', 'code_file']]
+av734noinj1 ipynb sha 1140b29ba9b31f180ae46bcecf0e443a0b6cee7923c50200b01a59682bd34c54
+[expq] 남의 출처 42개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq3xxs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq3xxs-segs-b-mirror2, dataset_sources tbn12321/glm53-flash-iq3xxs-segs-mirror2, dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations …
+[expq] 남의 출처 42개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq3xxs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq3xxs-segs-b-mirror2, dataset_sources tbn12321/glm53-flash-iq3xxs-segs-mirror2, dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations …
+PASS expq.validate 0 errors (4 files)
+== MAKE H50 PASS ==
