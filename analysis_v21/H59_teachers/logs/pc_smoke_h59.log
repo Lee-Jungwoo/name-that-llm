@@ -1,0 +1,6 @@
+# v21-H59 PC smoke 12-13 13:1x (tiny random Qwen3_5, test_nll_h59.py on the PC 3060, ~1 min GPU; gguf 0.19.0 installed into venv-ntl by uv --no-deps;
+# tokenizer Qwen/Qwen3.5-9B rev c2022362 -> /home/linux/jw/models/Qwen3.5-9B-tok). Copied from the ssh output.
+H59_DEV=cuda:0 H59_Q=none (bf16), GGUF Q8_0:   Q8_0 tensors 33; rows 3; max |lp diff| 0.1182; corr 0.99856 -> PASS
+H59_DEV=cuda:0 H59_Q=nf4, GGUF Q8_0:           Q8_0 tensors 33; rows 3; max |lp diff| 0.9738; corr 0.87525 (vs fp32 ref: 4-bit noise)
+H59_F32=1 H59_Q=nf4, ref = fp32 HF:            Q8_0 tensors 0; rows 3; max |lp diff| 0.8367; corr 0.87967 (same 4-bit noise)
+H59_F32=1 H59_Q=nf4, ref = HF's own NF4 load:  Q8_0 tensors 0; rows 3; max |lp diff| 0.0408; corr 0.99964 -> PASS (our NF4 path == transformers bitsandbytes NF4)

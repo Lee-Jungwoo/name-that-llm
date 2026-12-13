@@ -31,6 +31,7 @@
 - 시간(추정): 받기 22 MB/s(H55 glm9v3 10 GB 458 s) → 판당 약 4.3분(앞 판 셈과 겹침), 풀기 + NF4 올리기 약 2 ~ 3분, 셈 1,561행 × 약 0.15 s ≈ 4분(H37 27B 0.55 s/행 × 9/27) → 판당 약 7분 GPU, 여섯 약 45 ~ 60분.
 - 끝 표시: `out/v21/H59/pc/run.log`의 `== H59 PC DONE <k>/6 models …` / `== H59 PC FAIL: <까닭>`. 결과 `out/v21/H59/pc/nll_<키>.npz`(각 약 1 MB) → 서버 같은 경로 → `judge_h59.py`.
 - R80 CPU dry-run(서버): ① `test_nll_h59.py` 작은 무작위 Qwen3_5(4층, 선형 3 + 전체 1) → llama.cpp 정방향 변환 → GGUF → `nll_h59.py --device cpu --quant none` → HF 참조와 토큰 log p 비교: **F32 corr 1.00000 · 최대 |차| 0.0038**(상대 3e-4), Q8_0 corr 0.9989 · 0.087(`logs/test_nll_h59_f32{1,0}.log`). ② 실제 kimi GGUF(MTP 포함, sha256 OK)를 `--layers 4 --limit 4 --dtype bf16`로 서버 CPU에서 읽기 · 풀기 · 올리기 · 셈(`logs/dryrun_real_kimi.log`). 첫 판은 **RSS 13.8 GB에서 OOM**(248,320행 embed · output을 한 번에 풀기) → embed · output을 8,192행 토막으로 풀어 bf16 텐서에 바로 채우게 고침 → 'loaded kimi_dry 56 tensors in 61s'(빠진 매개변수 assert 통과), 셈 단계 RSS 8.3 GB. PC는 RAM 23 GB · 판마다 embed/output bf16 4 GB가 GPU로 감.
+- PC smoke(13:1x, 약 1분 GPU, `logs/pc_smoke_h59.log`): 작은 무작위 모델로 cuda bf16 corr 0.9986, **우리 NF4 길 = transformers 자체 NF4 적재 corr 0.99964**(fp32 대비 0.88은 4비트 잡음). gguf 0.19.0을 venv-ntl에 넣음(uv --no-deps), 토크나이저 받아 둠.
 - 판정 smoke: `judge_h59.py <가짜 npz 6개> --fake` → `logs/judge_h59_fake.log`(무작위: A_CG 0.476 · A_KG 0.521, Δ −0.0007 → FAIL; 판정 아님).
 
 ## 판정 (결과 전 고정; `judge_h59.py`는 결과가 오기 전에 이 절 그대로 커밋)
