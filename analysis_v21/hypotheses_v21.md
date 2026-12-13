@@ -13,7 +13,7 @@
 | Kaggle GPU (할당량 13h 남음) | H35 Kimi P0(10:53 ~ 11:34 PASS, 합친 판) · H30 P0(10:53 ~ 11:39 기각). **11:43 칸1 = v21-H58 Kimi 다른 584행 RUNNING**, 칸2 = 빔(H56 Av734kim 빌드 · R80 뒤 커밋) | 12-13 UTC 남은 제출 2 |
 | Kaggle TPU v5e-8 (20h/주, 이번 주 안 씀 — 사용자 화면 20h/20h) | 07:28 TPU probe tprobe2 push(다시 시도). 돌면 작은 TPU 판 카드 | — |
 | WSL 3060 (PC) | 12-13 밤: H10(닫음) · H13(FAIL) · H16 카드 1 · 3 · H18 · H23 · H21 · H32 K4 · R2-03(+0.0007) 차례로. 07:24 ~ 08:00 빔 → v21-H37 q38r PC판 08:00 ~ 08:1x(관문 PASS) → H48 ATLAS 8B PC판 08:1x ~ 08:4x → **ATLAS 8B 넓힌 판 PC 08:55 시작**(top-k 밖 GPT 1,737 · Claude 1,578행, 약 55분, 하드 2h, 4c3075c — H49 시간 가드 몫 곡선). PC 규칙: df < 80 %(지금 57 %, 14B · 4B 베이스 지움), nvidia-smi 절대 경로 | PC v21-H53 Rényi 09:58 ~ 10:07(EXIT 0, npz 서버로) → 빔 10:07 ~ 10:26 → R2C-03 PC짝(MLE) 10:26 ~ 10:35 S1이 멈춤(Colab 중간 dev 0.840 → 0.680) → **R2C-03d 판별판(Claude 5 source 5-way CE, τ 0.03) 10:37 시작**(약 1h, 하드 2h); H55 q8v7 11:33 meta tensor FAIL → H57 고침 e889713 → q8v7 11:5x ~ 12:0x(FAIL) → **H55 glm9v3 PC 12:10 시작**(GLM-4-9B 받기, Colab assign 실패로 옮김) |
-| Colab 무료 T4 (사용자 12-13 04:0x, 1h 단위, 무료만, ntl- 세션만) | 오늘 세션 13개 ≈ 5.6h(≤ 8h). 다음 = H55 glm9v3 정직 OOF(러너 924a48a) — **11:35 ~ 11:49 T4 assign 'Service Unavailable' 4번**(Colab 쪽 GPU 없음), 12:20까지 3분마다 재시도, 안 되면 PC(q8v7 뒤 약 12:4x)로 옮김 | — |
+| Colab 무료 T4 (사용자 12-13 04:0x, 1h 단위, 무료만, ntl- 세션만) | 오늘 세션 13개 ≈ 5.6h(≤ 8h). 다음 = H55 glm9v3 정직 OOF(러너 924a48a) — **11:35 ~ 11:49 T4 assign 'Service Unavailable' 4번**(Colab 쪽 GPU 없음), 12:20까지 3분마다 재시도, 안 되면 PC(q8v7 뒤 약 12:4x)로 옮김 | —; H55g glm9v3: Colab 'Service Unavailable' 9번(11:35 ~ 12:09) → PC로, **쉼(12:1x~)** |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
 
 ## 진행 중 (앞 번호로 끝냄, v21 0.734 위에서 판정)

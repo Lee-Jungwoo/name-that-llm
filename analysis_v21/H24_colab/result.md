@@ -152,3 +152,7 @@ wide q 1.0 rows GPT 2699 Claude 2699 (26990 통과) Δ +0.0085 [+0.0022, +0.0148
 - R2C-03 갈래(MLE · 판별 둘 다) 닫음 제안: H46 공식 글로 atl8 Claude source를 고치면 dev도 판정도 나빠짐. 전 층 Colab판은 안 지음.
 
 ## H54 K2 대신 띄움 · 판정 — FAIL (세션 m 11:03:58 ~ 11:30:30, 결과는 analysis_v21/H54_cqerr/result.md)
+
+## 카드 H55g (glm9v3 OOF Colab) — 못 띄움, PC로 넘어감 (design 924a48a)
+- `colab new -s ntl-v21h24n --gpu T4` 11:35:53 ~ 12:09:21 아홉 번 모두 원문 `ColabRequestError: Failed to issue request POST https://colab.research.google.com/tun/m/assign?…&variant=GPU&accelerator=T4: Service Unavailable`(logs: out/v21/H24/logs/sessions.log). 세션 생긴 적 없음.
+- S1 12:1x: glm9v3는 PC(run_pc55.sh glm9v3)로 띄움, Colab 재시도 멈춤 · 쉼. 판정은 결과 오면 S1 또는 H24(judge.py · measure_h55.py glm9v3).
