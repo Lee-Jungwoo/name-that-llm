@@ -127,3 +127,14 @@ T1 카드(S1 12-14 04:4x, task_15fd88673938 / 자기 dispatch ctx_283f77ba366f).
 - R80 CPU dry-run(`logs/dryrun_pc89.log`, `out/v21/H89/dry/split`):
   - 작은 Llama에서 Colab 꼴(folds 0,1,2: Stage 1 → f0 ~ f2 → done) → `seed_split.py` → PC 꼴(folds 3,4, `--dtype bf16`) → `assemble_h89.py A B`까지 통과(`== H89 ASSEMBLE DONE`).
   - `run_pc89.sh`도 그대로 돌렸습니다(가짜 root: pc_in 기다림 1분 → 씨앗 → fold 3 · 4 → `== H89 PC DONE`).
+
+## 덧붙임 A3 (12-14 08:2x, Colab 세션 사라짐 뒤; fold 결과 0개 — 결과 전)
+- 08:15 `ntl-v21h24p`가 사라졌습니다(VM 약 185분, 404). 서버에는 08:09에 받은 ckpt가 있습니다(seq 24, **Stage 1 step 10,630 / 11,025**, sha256 `61abda09…`). 감시 곡선 75 %까지는 위와 같습니다.
+- **바꿈(실행 자리만, 학습 규칙 · 문턱은 그대로)**: Colab 새 세션을 기다리지 않습니다. **PC 3060이 서버 ckpt에서 Stage 1 남은 395스텝 + 100 % 점검 + Stage 1 끝 점수를 하고, fold 0 ~ 4 다섯 모두를 합니다**(`folds.txt` = 0,1,2,3,4). A2의 Colab 0 · 1 · 2 / PC 3 · 4 나눔은 거둡니다. Colab relay는 H24에 "다시 띄우지 않음"을 알렸습니다(H24 확인: 세션 0 · relay 0).
+  - 까닭: Colab 다음 세션 시각을 알 수 없고(12-13 17h 가뭄), PC가 비어 있습니다. 한 자리에서 Stage 1 끝 가중치와 다섯 fold가 모두 같은 수치 형식(bf16)을 씁니다. Colab 0 · 1 · 2(fp16)와 PC 3 · 4(bf16)를 섞는 것보다 fold 사이 차이가 작습니다.
+- 정밀도: Stage 1의 0 ~ 10,630스텝은 T4 fp16(GradScaler), 10,630 ~ 11,025스텝과 Stage 2 전부는 PC bf16(nf4 compute bf16, GradScaler 없음)입니다. ckpt의 AdamW 모멘트(bf16 저장)는 그대로 이어 씁니다. 꺼진 GradScaler의 `load_state_dict`는 아무 일도 하지 않습니다(torch 소스 확인).
+- 방법: 서버 `out/v21/H89/pc/ckpt.pt`(= state ckpt)를 먼저 PC에 올렸고(sha256 `61abda09` 일치), 그다음 `pc_in/{ledger.json(= state 장부, phase s1 step 10630), folds.txt, s1_lora_head.pt}`를 올렸습니다.
+  - `s1_lora_head.pt`는 run_pc89.sh 기다림 조건을 채우는 자리표시 파일입니다. phase s1에서는 읽지 않고, Stage 1 끝에 진짜 가중치로 덮어씁니다.
+  - 08:2x에 run_pc89.sh가 씨앗을 받았습니다(`seeded from pc_in (0,1,2,3,4)`).
+- 합치기: `assemble_h89.py out/v21/H89/pc`(PC 장부만). 판정은 §5 그대로, 5 fold가 다 모인 뒤 한 번 합니다.
+- Colab 사용: 세션 1개, 185분(서버 장부 `relay/sessions.tsv`).
