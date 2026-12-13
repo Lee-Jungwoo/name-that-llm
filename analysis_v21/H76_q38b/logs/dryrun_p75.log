@@ -1,0 +1,47 @@
+notebook ntl-v21-h76-q38rp75.ipynb sha ff149b784e54
+---- [two] rc 0
+  GPUs []
+  rows 1014 reader /tmp/claude-1001/s/601400222822/scratchpad/h76dry/kaggle_two/input/datasets/blkbeansoymilk/ntl-v21-h37-q38r-ds/q38r_reader.py abb96b353c75
+  P75a env {'wheels': ['/tmp/claude-1001/s/601400222822/scratchpad/h76dry/kaggle_two/input/datasets/dhruvtibarewal/nlm-offline-wheels/bitsandbytes-0.50.2-py3-none-any.whl', '/tmp/claude-1001/s/601400222822/scratchpad/h76dry/kaggle_two/input/datasets/lightningv08
+  P75a {"rc": 1, "wall_s": 0.6, "smi_peak_mib": {}, "bnb_error": true}
+     | [stub] real locate ok /tmp/claude-1001/s/601400222822/scratchpad/h76dry/kaggle_two/input/datasets/blkbeansoymilk/ntl-v21-h37-q38r-ds/q38r__full.pt 7 shards
+     | Traceback (most recent call last):
+     |   File "/tmp/claude-1001/s/601400222822/scratchpad/h76dry/kaggle_two/input/datasets/blkbeansoymilk/ntl-v21-h37-q38r-ds/q38r_reader.py", line 10, in <module>
+     |     import bitsandbytes   # the real reader's 4-bit load needs it (transformers raises ImportError without it)
+     |     ^^^^^^^^^^^^^^^^^^^
+     | ModuleNotFoundError: No module named 'bitsandbytes'
+  P75a gates {'1_rc0_all_scored_1014': False, '2_load_s_le_600': False, '3_s_row_le_0.95': False, '4_acc32_ge_0.90': False, '5_gpu_peak_le_14336MiB': False}
+  Q38R bnb for the reader: {'wheels': 2, 'wheel': '/tmp/claude-1001/s/601400222822/scratchpad/h76dry/kaggle_two/input/datasets/dhruvtibarewal/nlm-offline-wheels/bitsandbytes-0.50.2-py3-none-any.whl', 'target': '/tmp/claude-1001/s/601400222822/scratchpad/h76dry/k
+  P75b env {'bnb_import_rc': 0, 'bnb': '0.50.2 /tmp/claude-1001/s/601400222822/scratchpad/h76dry/kaggle_two/temp/q38r_bnb/bitsandbytes/__init__.py', 'err': ''}
+  P75b {"rc": 0, "wall_s": 0.6, "smi_peak_mib": {}, "bnb_error": false, "load_s": 123.4, "stage": {"path": "copy"}, "versions": {}, "transformers_from": null, "alloc_after_load_gib": null, "total_s": null, "score": {"score_s": 870.0, "rows": 1014, "scored": 1014
+     | [stub] real locate ok /tmp/claude-1001/s/601400222822/scratchpad/h76dry/kaggle_two/input/datasets/blkbeansoymilk/ntl-v21-h37-q38r-ds/q38r__full.pt 7 shards
+     | [stub] bitsandbytes 0.50.2 /tmp/claude-1001/s/601400222822/scratchpad/h76dry/kaggle_two/temp/q38r_bnb/bitsandbytes/__init__.py
+     | == Q38R DONE (stub)
+  P75b gates {'1_rc0_all_scored_1014': True, '2_load_s_le_600': True, '3_s_row_le_0.95': True, '4_acc32_ge_0.90': True, '5_gpu_peak_le_14336MiB': False}
+  P75 gates on b {'1_rc0_all_scored_1014': True, '2_load_s_le_600': True, '3_s_row_le_0.95': True, '4_acc32_ge_0.90': True, '5_gpu_peak_le_14336MiB': False}
+  H37 diagnosis: reader fails in A environment: bitsandbytes
+  == H76 P75 END FAIL used=b == 3.2s
+PASS [two copies = A] notebook ends with END marker
+PASS [two copies] rows 1,014 · probe 32
+PASS [two copies] a env: pip of A cell 9 leaves bitsandbytes not importable  [back (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'bitsandbytes']
+PASS [two copies] a reader fails on bitsandbytes (real locate passed first)  [ModuleNotFoundError: No module named 'bitsandbytes']
+PASS [two copies] b env: reader env imports the wheel from /kaggle/temp/q38r_bnb  [{'bnb_import_rc': 0, 'bnb': '0.50.2 /tmp/claude-1001/s/601400222822/scratchpad/h76dry/kaggle_two/temp/q38r_bnb/bitsandbytes/__init__.py', 'err': ''}]
+PASS [two copies] b: gates 1-4 PASS on the stub (1,014 scored, acc32 1.0), gate 5 has no nvidia-smi here (FAIL expected)  [{'1_rc0_all_scored_1014': True, '2_load_s_le_600': True, '3_s_row_le_0.95': True, '4_acc32_ge_0.90': True, '5_gpu_peak_le_14336MiB': False}]
+PASS [two copies] diagnosis = bitsandbytes  [reader fails in A environment: bitsandbytes]
+PASS [two copies] main process still has no bitsandbytes after b (fix is reader-env only)  [True]
+---- [one] rc 0
+  GPUs []
+  rows 1014 reader /tmp/claude-1001/s/601400222822/scratchpad/h76dry/kaggle_one/input/datasets/blkbeansoymilk/ntl-v21-h37-q38r-ds/q38r_reader.py abb96b353c75
+  P75a env {'wheels': ['/tmp/claude-1001/s/601400222822/scratchpad/h76dry/kaggle_one/input/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts/qwen38-offline-linux/bitsandbytes-0.50.2-py3-none-any.whl'], 'bnb_import_rc': 0, 'b
+  P75a {"rc": 0, "wall_s": 0.6, "smi_peak_mib": {}, "bnb_error": false, "load_s": 123.4, "stage": {"path": "copy"}, "versions": {}, "transformers_from": null, "alloc_after_load_gib": null, "total_s": null, "score": {"score_s": 870.0, "rows": 1014, "scored": 1014
+     | [stub] real locate ok /tmp/claude-1001/s/601400222822/scratchpad/h76dry/kaggle_one/input/datasets/blkbeansoymilk/ntl-v21-h37-q38r-ds/q38r__full.pt 7 shards
+     | [stub] bitsandbytes 0.50.2 /tmp/claude-1001/s/601400222822/scratchpad/h76dry/venv_one/lib/python3.12/site-packages/bitsandbytes/__init__.py
+     | == Q38R DONE (stub)
+  P75a gates {'1_rc0_all_scored_1014': True, '2_load_s_le_600': True, '3_s_row_le_0.95': True, '4_acc32_ge_0.90': True, '5_gpu_peak_le_14336MiB': False}
+  P75 gates on a {'1_rc0_all_scored_1014': True, '2_load_s_le_600': True, '3_s_row_le_0.95': True, '4_acc32_ge_0.90': True, '5_gpu_peak_le_14336MiB': False}
+  H37 diagnosis: reader ok with A environment
+  == H76 P75 END FAIL used=a == 1.9s
+PASS [one copy] a env installs, a reader ok, b skipped, gates on a  [('0.50.2', 'a')]
+== DRYRUN P75 PASS ==
