@@ -7949,3 +7949,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `5da906c`(결과 전). v0 + R55 코드 고침 `344ee74`(OVO 짝 로지스틱 sample_weight 1/n → 평균 1; v0는 계수 약 0.05). result `analysis_v21/H69_stack/result.md`.
 - 판정 판 M = HIER(무리별 무게 + 공통 사전, λ 안쪽 fold) + H64 5 ~ 7 + OVO(짝 K10 · K20 중 작은 Δ) + H64 8 ~ 11. **Cq M10 +0.0160 [+0.0037, +0.0281] 163/120 < T 0.0188 → FAIL**(S1: R78대로 Cq 판정). Bn M10 +0.0360 [+0.0244, +0.0485] ≥ T 0.0288(참고). v0(as-coded)는 둘 다 FAIL. 참고: Cq Hn +0.0119 · M10 + DIR +0.0196(T 넘음, 참고 판) · S0(H64) +0.0093. OVO에서 q38r4 빼도 Bn +0.0330 · Cq +0.0156.
 - PC 프로파일: NF4 dequant 1.6 %, 기본 fp16 GEMM 약 59 %, DeltaNet(순수 torch, tf 5.24는 H37 triangular 패치 안 씀) 16 %, LoRA fp32 훅 15 %. 결과 전 규칙 출력 'lever: lora'는 토막 0 bs16의 WSL 메모리 넘침 탓(추정). bs8 full 0.593 s/행 → 덮개 25 → 약 26.5 %, 2배 없음(두 레버 다 해도 약 1.4배 상한, 추정).
+
+## 실험 21-H73. H56 Av734tpkim LB 0.684(−0.050) 원인 — V1 몫이 통째로 빠짐(streamed INT4 길 늦은 실패 또는 test 특징 어긋남), q38kim 같은 셀 → 보류 (서버 CPU 약 6분, 출력 받기 1, 제출 0)
+- design `0d4cbaa`(결과 전). result `analysis_v21/H73_tpkimdiag/result.md`. 커밋 런은 FAST_COMMIT 3행이라 채점 경로가 커밋 산출에 없음 → 코드 추적 + 대리.
+- design 주 바탕 Bn · Cq는 V1이 대리 BA를 내려(PB-115 겹침) LB 눈금이 무효. 결과 뒤 참고 바탕 B0(V1 몫 +0.0459, 공개 V1 끔 −0.045와 맞음)에서 예측 LB: V1 없음 0.689 · INT4 투표 쓰레기 0.677(창 안), IQ3 대체 3 % 0.700, INT4 정상 0.741 · INT4 타임아웃 0.725 ~ 0.728 · 이른 실패 0.734 배제, Kimi 최악 −0.003.
+- 코드: 라벨 순서 · NaN 분기 문제 없음. streamed Flash 단계는 timeout 없이 V1 창 끝까지 감 → 실패 때 IQ3 left ≤ 2,965 s(덮개 0 ~ 3 %). IQ3 0.20에는 left 약 6,300 s가 필요해 우리 노드에서는 streamed + 대리 보장이 함께 안 들어감. 다음: 탐침 P(GPU 약 1h, train 600행 리허설: INT4 초 · Flash exit · 115열 동치).

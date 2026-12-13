@@ -1,0 +1,38 @@
+ledger v1_start 6.533h | A_now(no streamed)                            left  7981 s -> IQ3 cover 0.2831 (1147 test texts)
+ledger v1_start 6.533h | F1 early fail(+60s)                           left  7921 s -> IQ3 cover 0.2801 (1135 test texts)
+ledger v1_start 6.533h | F2 INT4 timeout(+120+2200s)                   left  5661 s -> IQ3 cover 0.1664 (674 test texts)
+ledger v1_start 6.533h | F3 Flash fail at end, Kimi reserve on         left  2965 s -> IQ3 cover 0.0330 (134 test texts)
+ledger v1_start 6.533h | F3 Flash fail at end, reserve off             left  1105 s -> IQ3 cover 0.0000 (0 test texts)
+ledger v1_start 6.533h | F4 fit/predict fail after Flash, reserve on   left  2820 s -> IQ3 cover 0.0263 (107 test texts)
+ledger v1_start 6.7h | A_now(no streamed)                            left  7380 s -> IQ3 cover 0.2527 (1024 test texts)
+ledger v1_start 6.7h | F1 early fail(+60s)                           left  7320 s -> IQ3 cover 0.2497 (1012 test texts)
+ledger v1_start 6.7h | F2 INT4 timeout(+120+2200s)                   left  5060 s -> IQ3 cover 0.1356 (550 test texts)
+ledger v1_start 6.7h | F3 Flash fail at end, Kimi reserve on         left  2965 s -> IQ3 cover 0.0330 (134 test texts)
+ledger v1_start 6.7h | F3 Flash fail at end, reserve off             left  1105 s -> IQ3 cover 0.0000 (0 test texts)
+ledger v1_start 6.7h | F4 fit/predict fail after Flash, reserve on   left  2820 s -> IQ3 cover 0.0263 (107 test texts)
+Bn S0 no V1 (fallback_s10)                  BA 0.7109  Δ vs X_A +0.0052 [-0.0019, +0.0130]  pred LB 0.6890  MATCH
+Bn S1 IQ3 fallback cover 0.0263             BA 0.7109  Δ vs X_A +0.0052 [-0.0022, +0.0134]  pred LB 0.6890  MATCH
+Bn S1 IQ3 fallback cover 0.0330             BA 0.7109  Δ vs X_A +0.0052 [-0.0026, +0.0133]  pred LB 0.6890  MATCH
+Bn S1 IQ3 fallback cover 0.0340             BA 0.7109  Δ vs X_A +0.0052 [-0.0022, +0.0130]  pred LB 0.6890  MATCH
+Bn S1 IQ3 fallback cover 0.0800             BA 0.7109  Δ vs X_A +0.0052 [-0.0022, +0.0126]  pred LB 0.6890  MATCH
+Bn S1 IQ3 fallback cover 0.1460             BA 0.7091  Δ vs X_A +0.0033 [-0.0015, +0.0082]  pred LB 0.7051  excluded
+Bn S1 IQ3 fallback cover 0.1664             BA 0.7079  Δ vs X_A +0.0022 [-0.0015, +0.0060]  pred LB 0.7148  excluded
+Bn S2 INT4 ok cover 0.2946                  BA 0.7143  Δ vs X_A +0.0085 [+0.0012, +0.0157]  pred LB 0.6602  excluded
+Bn S2 INT4 ok cover 0.3272                  BA 0.7139  Δ vs X_A +0.0082 [+0.0011, +0.0156]  pred LB 0.6634  excluded
+Bn S3 INT4 garbage (rows shuffled) 0.2946   BA 0.6709  Δ vs X_A -0.0348 [-0.0456, -0.0237]  pred LB 1.0347  excluded
+Bn S3b IQ3 garbage (rows shuffled) 0.243    BA 0.6750  Δ vs X_A -0.0307 [-0.0411, -0.0203]  pred LB 0.9995  excluded
+Bn S4 INT4 glm-5.3<->flash swapped 0.2946   BA 0.6395  Δ vs X_A -0.0662 [-0.0752, -0.0570]  pred LB 1.3063  excluded
+Bn S5 Kimi worst (117 queue rows -> 2nd)    BA 0.7057  Δ vs X_A +0.0000 [-0.0085, +0.0085]  pred LB 0.7339  excluded
+Cq S0 no V1 (fallback_s10)                  BA 0.7302  Δ vs X_A +0.0045 [-0.0015, +0.0107]  pred LB 0.6890  MATCH
+Cq S1 IQ3 fallback cover 0.0263             BA 0.7302  Δ vs X_A +0.0045 [-0.0015, +0.0108]  pred LB 0.6890  MATCH
+Cq S1 IQ3 fallback cover 0.0330             BA 0.7302  Δ vs X_A +0.0045 [-0.0015, +0.0107]  pred LB 0.6890  MATCH
+Cq S1 IQ3 fallback cover 0.0340             BA 0.7302  Δ vs X_A +0.0045 [-0.0015, +0.0104]  pred LB 0.6890  MATCH
+Cq S1 IQ3 fallback cover 0.0800             BA 0.7295  Δ vs X_A +0.0037 [-0.0022, +0.0100]  pred LB 0.6965  -
+Cq S1 IQ3 fallback cover 0.1460             BA 0.7268  Δ vs X_A +0.0011 [-0.0037, +0.0056]  pred LB 0.7227  excluded
+Cq S1 IQ3 fallback cover 0.1664             BA 0.7265  Δ vs X_A +0.0008 [-0.0033, +0.0052]  pred LB 0.7264  excluded
+Cq S2 INT4 ok cover 0.2946                  BA 0.7346  Δ vs X_A +0.0089 [+0.0030, +0.0152]  pred LB 0.6442  excluded
+Cq S2 INT4 ok cover 0.3272                  BA 0.7335  Δ vs X_A +0.0078 [+0.0019, +0.0142]  pred LB 0.6554  excluded
+Cq S3 INT4 garbage (rows shuffled) 0.2946   BA 0.6880  Δ vs X_A -0.0378 [-0.0463, -0.0292]  pred LB 1.1144  excluded
+Cq S3b IQ3 garbage (rows shuffled) 0.243    BA 0.6921  Δ vs X_A -0.0337 [-0.0426, -0.0244]  pred LB 1.0733  excluded
+Cq S4 INT4 glm-5.3<->flash swapped 0.2946   BA 0.6558  Δ vs X_A -0.0699 [-0.0767, -0.0626]  pred LB 1.4386  excluded
+Cq S5 Kimi worst (117 queue rows -> 2nd)    BA 0.7232  Δ vs X_A -0.0026 [-0.0107, +0.0056]  pred LB 0.7598  excluded

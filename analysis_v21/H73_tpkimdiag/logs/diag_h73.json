@@ -1,0 +1,423 @@
+{
+ "design": "0d4cbaa",
+ "iq3_fallback_cover": {
+  "6.533": {
+   "A_now(no streamed)": {
+    "cover": 0.28306780288995925,
+    "n_test": 1147,
+    "left_s": 7981
+   },
+   "F1 early fail(+60s)": {
+    "cover": 0.2801037421267136,
+    "n_test": 1135,
+    "left_s": 7921
+   },
+   "F2 INT4 timeout(+120+2200s)": {
+    "cover": 0.1663579103371619,
+    "n_test": 674,
+    "left_s": 5661
+   },
+   "F3 Flash fail at end, Kimi reserve on": {
+    "cover": 0.032975175991107816,
+    "n_test": 134,
+    "left_s": 2965
+   },
+   "F3 Flash fail at end, reserve off": {
+    "cover": 0.0,
+    "n_test": 0,
+    "left_s": 1105
+   },
+   "F4 fit/predict fail after Flash, reserve on": {
+    "cover": 0.026306039273805114,
+    "n_test": 107,
+    "left_s": 2820
+   }
+  },
+  "6.7": {
+   "A_now(no streamed)": {
+    "cover": 0.25268618006669136,
+    "n_test": 1024,
+    "left_s": 7380
+   },
+   "F1 early fail(+60s)": {
+    "cover": 0.24972211930344573,
+    "n_test": 1012,
+    "left_s": 7320
+   },
+   "F2 INT4 timeout(+120+2200s)": {
+    "cover": 0.13560577991848832,
+    "n_test": 550,
+    "left_s": 5060
+   },
+   "F3 Flash fail at end, Kimi reserve on": {
+    "cover": 0.032975175991107816,
+    "n_test": 134,
+    "left_s": 2965
+   },
+   "F3 Flash fail at end, reserve off": {
+    "cover": 0.0,
+    "n_test": 0,
+    "left_s": 1105
+   },
+   "F4 fit/predict fail after Flash, reserve on": {
+    "cover": 0.026306039273805114,
+    "n_test": 107,
+    "left_s": 2820
+   }
+  }
+ },
+ "Bn": {
+  "ba_base": 0.7109,
+  "ba_XA": 0.7057,
+  "k": -8.641,
+  "sc": {
+   "S0 no V1 (fallback_s10)": {
+    "ba": 0.7109,
+    "d_vs_XA": 0.0052,
+    "ci95": [
+     -0.0019,
+     0.013
+    ],
+    "fix": 48,
+    "brk": 34,
+    "pred_lb": 0.689,
+    "match": true,
+    "excluded": false
+   },
+   "S1 IQ3 fallback cover 0.0263": {
+    "ba": 0.7109,
+    "d_vs_XA": 0.0052,
+    "ci95": [
+     -0.0022,
+     0.0134
+    ],
+    "fix": 48,
+    "brk": 34,
+    "pred_lb": 0.689,
+    "match": true,
+    "excluded": false
+   },
+   "S1 IQ3 fallback cover 0.0330": {
+    "ba": 0.7109,
+    "d_vs_XA": 0.0052,
+    "ci95": [
+     -0.0026,
+     0.0133
+    ],
+    "fix": 48,
+    "brk": 34,
+    "pred_lb": 0.689,
+    "match": true,
+    "excluded": false
+   },
+   "S1 IQ3 fallback cover 0.0340": {
+    "ba": 0.7109,
+    "d_vs_XA": 0.0052,
+    "ci95": [
+     -0.0022,
+     0.013
+    ],
+    "fix": 48,
+    "brk": 34,
+    "pred_lb": 0.689,
+    "match": true,
+    "excluded": false
+   },
+   "S1 IQ3 fallback cover 0.0800": {
+    "ba": 0.7109,
+    "d_vs_XA": 0.0052,
+    "ci95": [
+     -0.0022,
+     0.0126
+    ],
+    "fix": 47,
+    "brk": 33,
+    "pred_lb": 0.689,
+    "match": true,
+    "excluded": false
+   },
+   "S1 IQ3 fallback cover 0.1460": {
+    "ba": 0.7091,
+    "d_vs_XA": 0.0033,
+    "ci95": [
+     -0.0015,
+     0.0082
+    ],
+    "fix": 25,
+    "brk": 16,
+    "pred_lb": 0.7051,
+    "match": false,
+    "excluded": true
+   },
+   "S1 IQ3 fallback cover 0.1664": {
+    "ba": 0.7079,
+    "d_vs_XA": 0.0022,
+    "ci95": [
+     -0.0015,
+     0.006
+    ],
+    "fix": 18,
+    "brk": 12,
+    "pred_lb": 0.7148,
+    "match": false,
+    "excluded": true
+   },
+   "S2 INT4 ok cover 0.2946": {
+    "ba": 0.7143,
+    "d_vs_XA": 0.0085,
+    "ci95": [
+     0.0012,
+     0.0157
+    ],
+    "fix": 51,
+    "brk": 28,
+    "pred_lb": 0.6602,
+    "match": false,
+    "excluded": true
+   },
+   "S2 INT4 ok cover 0.3272": {
+    "ba": 0.7139,
+    "d_vs_XA": 0.0082,
+    "ci95": [
+     0.0011,
+     0.0156
+    ],
+    "fix": 53,
+    "brk": 31,
+    "pred_lb": 0.6634,
+    "match": false,
+    "excluded": true
+   },
+   "S3 INT4 garbage (rows shuffled) 0.2946": {
+    "ba": 0.6709,
+    "d_vs_XA": -0.0348,
+    "ci95": [
+     -0.0456,
+     -0.0237
+    ],
+    "fix": 72,
+    "brk": 166,
+    "pred_lb": 1.0347,
+    "match": false,
+    "excluded": true
+   },
+   "S3b IQ3 garbage (rows shuffled) 0.243": {
+    "ba": 0.675,
+    "d_vs_XA": -0.0307,
+    "ci95": [
+     -0.0411,
+     -0.0203
+    ],
+    "fix": 62,
+    "brk": 145,
+    "pred_lb": 0.9995,
+    "match": false,
+    "excluded": true
+   },
+   "S4 INT4 glm-5.3<->flash swapped 0.2946": {
+    "ba": 0.6395,
+    "d_vs_XA": -0.0662,
+    "ci95": [
+     -0.0752,
+     -0.057
+    ],
+    "fix": 69,
+    "brk": 248,
+    "pred_lb": 1.3063,
+    "match": false,
+    "excluded": true
+   },
+   "S5 Kimi worst (117 queue rows -> 2nd)": {
+    "ba": 0.7057,
+    "d_vs_XA": 0.0,
+    "ci95": [
+     -0.0085,
+     0.0085
+    ],
+    "fix": 78,
+    "brk": 78,
+    "pred_lb": 0.7339,
+    "match": false,
+    "excluded": true,
+    "queue": 631
+   }
+  }
+ },
+ "Cq": {
+  "ba_base": 0.7302,
+  "ba_XA": 0.7257,
+  "k": -10.074,
+  "sc": {
+   "S0 no V1 (fallback_s10)": {
+    "ba": 0.7302,
+    "d_vs_XA": 0.0045,
+    "ci95": [
+     -0.0015,
+     0.0107
+    ],
+    "fix": 43,
+    "brk": 31,
+    "pred_lb": 0.689,
+    "match": true,
+    "excluded": false
+   },
+   "S1 IQ3 fallback cover 0.0263": {
+    "ba": 0.7302,
+    "d_vs_XA": 0.0045,
+    "ci95": [
+     -0.0015,
+     0.0108
+    ],
+    "fix": 43,
+    "brk": 31,
+    "pred_lb": 0.689,
+    "match": true,
+    "excluded": false
+   },
+   "S1 IQ3 fallback cover 0.0330": {
+    "ba": 0.7302,
+    "d_vs_XA": 0.0045,
+    "ci95": [
+     -0.0015,
+     0.0107
+    ],
+    "fix": 43,
+    "brk": 31,
+    "pred_lb": 0.689,
+    "match": true,
+    "excluded": false
+   },
+   "S1 IQ3 fallback cover 0.0340": {
+    "ba": 0.7302,
+    "d_vs_XA": 0.0045,
+    "ci95": [
+     -0.0015,
+     0.0104
+    ],
+    "fix": 43,
+    "brk": 31,
+    "pred_lb": 0.689,
+    "match": true,
+    "excluded": false
+   },
+   "S1 IQ3 fallback cover 0.0800": {
+    "ba": 0.7295,
+    "d_vs_XA": 0.0037,
+    "ci95": [
+     -0.0022,
+     0.01
+    ],
+    "fix": 41,
+    "brk": 31,
+    "pred_lb": 0.6965,
+    "match": false,
+    "excluded": false
+   },
+   "S1 IQ3 fallback cover 0.1460": {
+    "ba": 0.7268,
+    "d_vs_XA": 0.0011,
+    "ci95": [
+     -0.0037,
+     0.0056
+    ],
+    "fix": 24,
+    "brk": 21,
+    "pred_lb": 0.7227,
+    "match": false,
+    "excluded": true
+   },
+   "S1 IQ3 fallback cover 0.1664": {
+    "ba": 0.7265,
+    "d_vs_XA": 0.0008,
+    "ci95": [
+     -0.0033,
+     0.0052
+    ],
+    "fix": 20,
+    "brk": 18,
+    "pred_lb": 0.7264,
+    "match": false,
+    "excluded": true
+   },
+   "S2 INT4 ok cover 0.2946": {
+    "ba": 0.7346,
+    "d_vs_XA": 0.0089,
+    "ci95": [
+     0.003,
+     0.0152
+    ],
+    "fix": 51,
+    "brk": 27,
+    "pred_lb": 0.6442,
+    "match": false,
+    "excluded": true
+   },
+   "S2 INT4 ok cover 0.3272": {
+    "ba": 0.7335,
+    "d_vs_XA": 0.0078,
+    "ci95": [
+     0.0019,
+     0.0142
+    ],
+    "fix": 52,
+    "brk": 31,
+    "pred_lb": 0.6554,
+    "match": false,
+    "excluded": true
+   },
+   "S3 INT4 garbage (rows shuffled) 0.2946": {
+    "ba": 0.688,
+    "d_vs_XA": -0.0378,
+    "ci95": [
+     -0.0463,
+     -0.0292
+    ],
+    "fix": 63,
+    "brk": 165,
+    "pred_lb": 1.1144,
+    "match": false,
+    "excluded": true
+   },
+   "S3b IQ3 garbage (rows shuffled) 0.243": {
+    "ba": 0.6921,
+    "d_vs_XA": -0.0337,
+    "ci95": [
+     -0.0426,
+     -0.0244
+    ],
+    "fix": 63,
+    "brk": 154,
+    "pred_lb": 1.0733,
+    "match": false,
+    "excluded": true
+   },
+   "S4 INT4 glm-5.3<->flash swapped 0.2946": {
+    "ba": 0.6558,
+    "d_vs_XA": -0.0699,
+    "ci95": [
+     -0.0767,
+     -0.0626
+    ],
+    "fix": 57,
+    "brk": 246,
+    "pred_lb": 1.4386,
+    "match": false,
+    "excluded": true
+   },
+   "S5 Kimi worst (117 queue rows -> 2nd)": {
+    "ba": 0.7232,
+    "d_vs_XA": -0.0026,
+    "ci95": [
+     -0.0107,
+     0.0056
+    ],
+    "fix": 78,
+    "brk": 85,
+    "pred_lb": 0.7598,
+    "match": false,
+    "excluded": true,
+    "queue": 381
+   }
+  }
+ }
+}
