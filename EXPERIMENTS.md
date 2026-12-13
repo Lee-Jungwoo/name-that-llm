@@ -7887,3 +7887,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `9822c39`(결과 전). Bn 바탕(R78), gauss 대역 머리(H50 재현기). 틀 9개(K2 · K13 · P19 · SINGLE · FULL · UNEVEN · F1 · Q04 · D13; D13 = K13 + Open Pool 글로 판 4,053행).
 - H14 E2 Δ: K2 +0.0022 · K13 +0.0055 · P19 +0.0164 · FULL +0.1119 · **D13 −0.0025 [−0.0112, +0.0058]**(LA +0.0027). 라벨 겹친 묶음 K2 0.6 % · D13 17.6 % → 겹침은 크기가 아니라 밀도에서 나옴.
 - D13 다시 잼: H50 V1 −0.0015 · H19 rcc +0.0091 · H25 +0.0054(모두 2 SD 안). DG: P19 바뀐 행 9 < 20 → NO_LEVER. 자세한 것 `analysis_v21/H60_grpframe/result.md`.
+
+## 실험 21-H62. 정직 OOF 공개 판독기 30장(R2 16 + R3 14) Cq 바탕 CPU 거르기 — PASS 1(petertony25 E14v2 +0.0115, 라이선스 unknown · R76 재현 FAIL) · 깨끗한 판 PASS 0 · BUNDLE 7 (서버 CPU 약 15분, 받기 64MB, GPU 0, 제출 0)
+- design `2a94703` · 덧붙임 1 `87c2b86`(결과 전). 바탕 R78 Cq 0.7302, 가드 Cql 0.7283. 관문 G0 정렬 · G1 누수 · G2 분할(프롬프트 가로지름) · G3 참 묶음 신호(라벨 층화 가짜 묶음 대비 ρ).
+- 주 줄 약 60: **pt_e14v2 PASS** +0.0115 [+0.0030, +0.0204] 90/59(2SD 0.0090), Cql +0.0070. 결과 뒤 참고: 몫은 E11 바탕(+0.0104)에서 나오고, E10 성분을 공개 임베딩으로 다시 만든 판은 Cq 위 −0.0007 → 재현 FAIL(출처 E02-EXT 불명). BUNDLE: jj qwen3-1.7b(Apache) +0.0019 · rs exp020 linear(CC0) +0.0015 · wc exp70c mahal · exp60d · exp69 · exp74b(표기 없음) +0.0007 ~ +0.0019. 나머지 FAIL(7B ~ 14B 공개 판독기는 Bn 위 +0.004 ~ +0.010이지만 Cq 위 ≤ 0).
+- ozertuu tokattn 라벨 순서 미결(G0 FAIL), cl6 = H5 판 같음, R3D-01은 H31 +0.0011 인용. 자세한 것 `analysis_v21/H62_honestoof/result.md`.
