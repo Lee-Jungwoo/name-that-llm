@@ -6,7 +6,7 @@
 #                 index trimmed to the shards present. = lucasboesen glm4_9b_trunc25 source (trunc_info: zai-org/GLM-4-9B-0414, fp16 cast)
 # S1 launches by ssh after pushing the adapters (server: tools/workflow/wsl_sync.sh push out/v21/H55/pc_in/<MEMBER>_f0 … _f4 out/v21/H55/pc_in/SHA256SUMS_<MEMBER>):
 #   ssh linux@6p-wsl 'cd /home/linux/jw/name-that-llm && git pull -q --ff-only --rebase=false && nohup bash analysis_v21/H55_foldoof/run_pc55.sh q8v7 > /dev/null 2>&1 &'
-# Probe: probe_l24.py (v20-H7 probe_v5 = A l24_predict copy; meta.json cfg; embed on CPU; fp16), 5 adapters x 2,699 train rows in 4 quarters
+# Probe: probe_l24.py (v20-H7 probe_v5 = A l24_predict copy; meta.json cfg; v21-H57: whole keep-24 fp16 body on cuda:0, feats_q8 load), 5 adapters x 2,699 train rows in 4 quarters
 #   (20 units, a log line + npz save per unit = the 4+ mid checks). Time guard: --stop_h 1.0 from the probe start (npz keeps finished quarters;
 #   judge needs >= 2 full quarters). Limits: df < 80 % at every step, GPU wait < 1.5 GB used (max 2h), hard timeout 1.25h for the probe.
 # End marker in out/v21/H55/pc/run_<MEMBER>.log: '== H55 PC DONE <MEMBER> <units>/20 …' or '== H55 PC FAIL <MEMBER>: <reason>'.
@@ -15,6 +15,8 @@ set -u
 MEMBER=${1:-q8v7}
 cd /home/linux/jw/name-that-llm || exit 1
 OUT=out/v21/H55/pc; IN=out/v21/H55/pc_in; mkdir -p $OUT; L=$OUT/run_${MEMBER}.log
+# v21-H57: keep an earlier attempt's logs/npz under a time suffix so the end marker in $L is this run's only
+for f in $L $OUT/probe_${MEMBER}.log $OUT/${MEMBER}_lp.npz; do [ -f $f ] && mv $f $f.prev$(date +%m%d-%H%M%S); done
 PY=/home/linux/jw/venv-ntl/bin/python
 fail() { echo "== H55 PC FAIL ${MEMBER}: $* ($(date))" >> $L; exit 1; }
 dfck() { U=$(df --output=pcent /home/linux | tail -1 | tr -dc 0-9); echo "df ${U}% ($1)" >> $L; [ "$U" -lt 80 ] || fail "disk ${U}% at $1"; }
@@ -61,7 +63,7 @@ done
 echo "gpu used ${USED} MiB, waited $(( ($(date +%s) - W0) / 60 )) min" >> $L
 T0=$(date +%s)
 timeout 4500 $PY -u analysis_v21/H55_foldoof/probe_l24.py --data data/name-that-llm --out $OUT --t0 $T0 --stop_h 1.0 --quarters 4 \
-  --model_path $M --adapters "$AD" --name $MEMBER --bs 4 --embed_cpu 1 >> $OUT/probe_${MEMBER}.log 2>&1 || { tail -5 $OUT/probe_${MEMBER}.log >> $L; fail "probe (probe_${MEMBER}.log)"; }
+  --model_path $M --adapters "$AD" --name $MEMBER --bs 4 --device cuda:0 >> $OUT/probe_${MEMBER}.log 2>&1 || { tail -5 $OUT/probe_${MEMBER}.log >> $L; fail "probe (probe_${MEMBER}.log)"; }
 grep -E "quarter|== H55 PROBE" $OUT/probe_${MEMBER}.log | tail -21 >> $L
 V=$($PY -c "import numpy as np;d=np.load('$OUT/${MEMBER}_lp.npz');print(int(d['done'].sum()), 'quarters_full', int(d['done'].all(0).sum()), 'stopped', repr(str(d['stopped'])))")
 dfck end

@@ -6,6 +6,9 @@ v20-H7 probe_v5.py(A Av20c 셀 23 l24_predict 사본, 그 diff는 analysis_v20/H
   ③ --embed_cpu: 임베딩만 CPU에 두어 3060 12GB에 fp16 몸통을 올림(값은 같음, 임베딩 찾기는 연산 없음)
   ④ LoRA 키가 keep 밖 층이면 건너뜀(그 층은 읽지 않으므로 출력에 영향 없음) — 건너뛴 수를 로그에 적음
 pipe.py = Av734p20 셀 12 바이트 그대로. 설계: analysis_v21/H55_foldoof/design.md (결과 전 커밋).
+v21-H57 고침(12-13 11:33 PC FAIL `Cannot copy out of meta tensor`, accelerate hook send_to_device): ③ 임베딩 CPU device_map을 버리고
+  v21-H16 feats_q8.py 꼴로 올림 — keep 24층만 fp16 · device_map={'': --device}(한 장치, accelerate 분할 없음) · set_grad_enabled(False) ·
+  requires_grad_(False) · 올린 뒤 meta 텐서 0개 assert · LoRA 병합 모듈 수 assert(keep 안 lora_A 키 수와 같음). 셈은 그대로.
 """
 import os, sys, time, gc, argparse, json, re, glob, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -28,8 +31,11 @@ p.add_argument('--model_path', required=True)
 p.add_argument('--adapters', required=True)                # 쉼표로 이은 폴더 5개(_f0.._f4 순서)
 p.add_argument('--name', required=True)
 p.add_argument('--bs', type=int, default=4)
-p.add_argument('--embed_cpu', type=int, default=1)
+p.add_argument('--embed_cpu', type=int, default=0)        # v21-H57: 1은 없앰(meta tensor FAIL 길)
+p.add_argument('--device', default='cuda:0')              # v21-H57: 몸통 전체를 이 장치 하나에(CPU dry-run은 cpu)
 a = p.parse_args()
+assert not a.embed_cpu, 'v21-H57: --embed_cpu 1 길은 meta tensor FAIL — --device 하나로 올림'
+torch.set_grad_enabled(False)   # feats_q8: 병합(W +=)이 leaf requires_grad 오류를 내지 않게
 torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = False
 T0 = time.time()
 STOP_AT = a.t0 + a.stop_h * 3600
@@ -109,12 +115,17 @@ def l24_probe(spec, texts, row_sets):
             log(f'  l24 {spec["name"]}: one split copy instead of one per GPU ({_e!r:.80})'); _ms = []
         gc.collect(); torch.cuda.empty_cache()
     if not _ms:
-        if a.embed_cpu:   # ③ 임베딩만 CPU(값 같음)
-            _dm = {'embed_tokens': 'cpu', 'layers': 0, 'norm': 0, 'rotary_emb': 0}
-            _ms = [AutoModel.from_pretrained(spec['path'], config=cfg, dtype=torch.float16, device_map=_dm).eval()]
-        else:
-            _ms = [AutoModel.from_pretrained(spec['path'], config=cfg, dtype=torch.float16, device_map='auto').eval()]
+        # v21-H57: feats_q8.py 꼴 — 한 장치에 keep층 fp16 몸통 전부(PC 3060에서 9.79 GiB, H16 p0_run_pc.log)
+        _ms = [AutoModel.from_pretrained(spec['path'], config=cfg, dtype=torch.float16, device_map={'': a.device}).eval()]
     m = _ms[0]
+    for _m in _ms:
+        _m.requires_grad_(False)
+        _meta = [n for n, t in list(_m.named_parameters()) + list(_m.named_buffers()) if t.is_meta]
+        assert not _meta, f'v21-H57: meta 텐서 {len(_meta)}개 {_meta[:3]}'
+        _devs = {t.device for t in list(_m.parameters()) + list(_m.buffers())}
+        assert len(_devs) == 1, f'v21-H57: 장치 여럿 {_devs}'
+        assert len(_m.layers) == spec['keep'], (len(_m.layers), spec['keep'])
+    log(f'  l24 {spec["name"]}: loaded on {_devs.pop()}, layers {len(m.layers)}, dtype {next(m.parameters()).dtype}')
     if spec.get('no_final_norm'):
         for _m in _ms: _m.norm = torch.nn.Identity()
     mods = dict(m.named_modules()); first = next(m.parameters()).device; L = spec['layers']
@@ -196,7 +207,7 @@ def l24_probe(spec, texts, row_sets):
             tu = time.time()
             adp = os.path.join(ad, 'adapter') if os.path.exists(os.path.join(ad, 'adapter', 'adapter_config.json')) else ad
             acfg = json.load(open(os.path.join(adp, 'adapter_config.json'))); scale = acfg['lora_alpha'] / acfg['r']
-            sd = load_file(os.path.join(adp, 'adapter_model.safetensors')); deltas = []
+            sd = load_file(os.path.join(adp, 'adapter_model.safetensors')); deltas = []; _skip0 = SKIP[0]
             for k, v in sd.items():
                 if '.lora_A.' not in k: continue
                 name = k.replace('base_model.model.', '', 1).split('.lora_A.')[0]
@@ -209,6 +220,8 @@ def l24_probe(spec, texts, row_sets):
                     W = _md[name].weight
                     W += ((B.to(W.device, torch.float32) @ v.to(W.device, torch.float32)) * scale).to(W.dtype)
                     deltas.append((W, B, v))
+            _n_in = sum('.lora_A.' in k for k in sd) - (SKIP[0] - _skip0)
+            assert _n_in > 0 and len(deltas) == _n_in * len(_mods), f'v21-H57: LoRA 병합 {len(deltas)} 모듈 ≠ keep 안 키 {_n_in} × {len(_mods)}'
             if os.path.exists(os.path.join(ad, 'heads.pt')): H = torch.load(os.path.join(ad, 'heads.pt'), map_location='cpu')
             else: H = dict(load_file(os.path.join(ad, 'heads.safetensors')))
             if os.path.exists(os.path.join(ad, 'meta.json')):

@@ -1,0 +1,58 @@
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 50.98it/s]
+tiny base /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H57/tiny/base 10588608 params qwen3
+fake adapters 196 lora modules each (layers 0..27; 24..27 beyond keep)
+[      0s] train 48 quarters [12, 12, 12, 12] stop at T0+ 900 s
+[      0s] base /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H57/tiny/base
+[      0s]   q8tiny_f0 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H57/tiny/q8tiny_f0
+[      0s]   q8tiny_f1 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H57/tiny/q8tiny_f1
+[      0s]   q8tiny_f2 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H57/tiny/q8tiny_f2
+[      0s]   q8tiny_f3 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H57/tiny/q8tiny_f3
+[      0s]   q8tiny_f4 /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H57/tiny/q8tiny_f4
+[      0s] meta cfg {'keep': 24, 'layers': [2, 4, 6, 8, 12, 16, 20, 24], 'max_len': 384, 'eos_id': None, 'no_final_norm': True, 'base': '1', 'r': 16, 'alpha': 32.0, 'skeleton_words': None}
+[      0s] spec {'name': 'q8tiny', 'type': 'l24', 'path': '/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H57/tiny/base', 'keep': 24, 'layers': [2, 4, 6, 8, 12, 16, 20, 24], 'bs': 4, 'max_len': 384, 'eos_id': None, 'no_final_norm': True, 'dp': False}
+[      4s]   l24 q8tiny: loaded on cpu, layers 24, dtype torch.float16
+[      4s]   l24 q8tiny: 1 model copies loaded, 
+[     32s]   l24 q8tiny: quarter 0 adapter q8tiny_f0 done 28s (12 rows, 2.308 s/row, bf16 redo batches 0, lora keys skipped 28) | mean correct-prob 0.0717 acc 0.0833 | gpu peak 0.00 GiB
+[     60s]   l24 q8tiny: quarter 0 adapter q8tiny_f1 done 28s (12 rows, 2.312 s/row, bf16 redo batches 0, lora keys skipped 56) | mean correct-prob 0.0717 acc 0.0833 | gpu peak 0.00 GiB
+[     88s]   l24 q8tiny: quarter 0 adapter q8tiny_f2 done 28s (12 rows, 2.331 s/row, bf16 redo batches 0, lora keys skipped 84) | mean correct-prob 0.1055 acc 0.1667 | gpu peak 0.00 GiB
+[    117s]   l24 q8tiny: quarter 0 adapter q8tiny_f3 done 30s (12 rows, 2.459 s/row, bf16 redo batches 0, lora keys skipped 112) | mean correct-prob 0.0242 acc 0.0000 | gpu peak 0.00 GiB
+[    146s]   l24 q8tiny: quarter 0 adapter q8tiny_f4 done 28s (12 rows, 2.370 s/row, bf16 redo batches 0, lora keys skipped 140) | mean correct-prob 0.0239 acc 0.0000 | gpu peak 0.00 GiB
+[    173s]   l24 q8tiny: quarter 1 adapter q8tiny_f0 done 28s (12 rows, 2.302 s/row, bf16 redo batches 0, lora keys skipped 168) | mean correct-prob 0.0895 acc 0.0833 | gpu peak 0.00 GiB
+[    201s]   l24 q8tiny: quarter 1 adapter q8tiny_f1 done 28s (12 rows, 2.324 s/row, bf16 redo batches 0, lora keys skipped 196) | mean correct-prob 0.0895 acc 0.0833 | gpu peak 0.00 GiB
+[    229s]   l24 q8tiny: quarter 1 adapter q8tiny_f2 done 28s (12 rows, 2.303 s/row, bf16 redo batches 0, lora keys skipped 224) | mean correct-prob 0.1270 acc 0.1667 | gpu peak 0.00 GiB
+[    257s]   l24 q8tiny: quarter 1 adapter q8tiny_f3 done 28s (12 rows, 2.317 s/row, bf16 redo batches 0, lora keys skipped 252) | mean correct-prob 0.1567 acc 0.1667 | gpu peak 0.00 GiB
+[    284s]   l24 q8tiny: quarter 1 adapter q8tiny_f4 done 28s (12 rows, 2.302 s/row, bf16 redo batches 0, lora keys skipped 280) | mean correct-prob 0.0459 acc 0.0833 | gpu peak 0.00 GiB
+[    309s]   l24 q8tiny: quarter 2 adapter q8tiny_f0 done 25s (12 rows, 2.066 s/row, bf16 redo batches 0, lora keys skipped 308) | mean correct-prob 0.1126 acc 0.0833 | gpu peak 0.00 GiB
+[    334s]   l24 q8tiny: quarter 2 adapter q8tiny_f1 done 25s (12 rows, 2.065 s/row, bf16 redo batches 0, lora keys skipped 336) | mean correct-prob 0.1126 acc 0.0833 | gpu peak 0.00 GiB
+[    359s]   l24 q8tiny: quarter 2 adapter q8tiny_f2 done 25s (12 rows, 2.077 s/row, bf16 redo batches 0, lora keys skipped 364) | mean correct-prob 0.0054 acc 0.0000 | gpu peak 0.00 GiB
+[    384s]   l24 q8tiny: quarter 2 adapter q8tiny_f3 done 25s (12 rows, 2.066 s/row, bf16 redo batches 0, lora keys skipped 392) | mean correct-prob 0.0941 acc 0.0833 | gpu peak 0.00 GiB
+[    408s]   l24 q8tiny: quarter 2 adapter q8tiny_f4 done 25s (12 rows, 2.063 s/row, bf16 redo batches 0, lora keys skipped 420) | mean correct-prob 0.1085 acc 0.1667 | gpu peak 0.00 GiB
+[    436s]   l24 q8tiny: quarter 3 adapter q8tiny_f0 done 28s (12 rows, 2.326 s/row, bf16 redo batches 0, lora keys skipped 448) | mean correct-prob 0.0343 acc 0.0000 | gpu peak 0.00 GiB
+[    465s]   l24 q8tiny: quarter 3 adapter q8tiny_f1 done 28s (12 rows, 2.341 s/row, bf16 redo batches 0, lora keys skipped 476) | mean correct-prob 0.0343 acc 0.0000 | gpu peak 0.00 GiB
+[    492s]   l24 q8tiny: quarter 3 adapter q8tiny_f2 done 28s (12 rows, 2.321 s/row, bf16 redo batches 0, lora keys skipped 504) | mean correct-prob 0.1614 acc 0.1667 | gpu peak 0.00 GiB
+[    520s]   l24 q8tiny: quarter 3 adapter q8tiny_f3 done 28s (12 rows, 2.319 s/row, bf16 redo batches 0, lora keys skipped 532) | mean correct-prob 0.0405 acc 0.0833 | gpu peak 0.00 GiB
+[    548s]   l24 q8tiny: quarter 3 adapter q8tiny_f4 done 28s (12 rows, 2.320 s/row, bf16 redo batches 0, lora keys skipped 560) | mean correct-prob 0.0454 acc 0.0833 | gpu peak 0.00 GiB
+== H55 PROBE DONE 20/20
+ 
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 266/266 [00:00<00:00, 3535.60it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/out/v21/H57/tiny/base
+Key                                                     | Status     |  | 
+--------------------------------------------------------+------------+--+-
+layers.{24, 25, 26, 27}.input_layernorm.weight          | UNEXPECTED |  | 
+layers.{24, 25, 26, 27}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27}.mlp.down_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25, 26, 27}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27}.post_attention_layernorm.weight | UNEXPECTED |  | 
+layers.{24, 25, 26, 27}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+layers.{24, 25, 26, 27}.mlp.up_proj.weight              | UNEXPECTED |  | 
+layers.{24, 25, 26, 27}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+layers.{24, 25, 26, 27}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+{"rc": 0, "done_marker": true, "done": 20, "finite": true, "lp_shape": [5, 48, 18], "rowsum_prob": 2.384185791015625e-07, "f0_f1_maxdiff": 0.0018463134765625, "f0_f2_maxdiff": 10.668933868408203, "skipped_logged": true, "loaded_cpu": true, "embed_cpu_refused": true}
+== H57 TINY DRYRUN PASS
