@@ -69,3 +69,9 @@
 ## 삭제함
 - `out/v21/H55/judge_selftestq8v5/`(selftest 입력 사본 0.2MB) — 지움. `out/v21/H55/cardia_recon/`(분할 못 되찾은 재구성 OOF 3개, 참고 전용) — 지움. 체크포인트 · 캐시 없음.
 - 남김: `out/v21/H55/pc_in/`(1.1GB, 카드 2 · 3 입력 — 판정 뒤 PASS 아니면 지움), cardia `oof_features.npy` 133MB(카드 1 G1 관문 입력).
+
+## 덧붙임 (v21-H57, 12-13 12:1x): 카드 2 K1 q8v7 결과 — 재현 PASS, Bq 위 FAIL
+- 11:33 PC FAIL(meta tensor)은 v21-H57이 고침(`e889713`: 적재를 feats_q8 꼴 cuda:0 한 장치로). 11:49 다시 띄움 → 20/20 · 17분.
+- judge: GK 분할 일대일 · 차이 ≥ 0.117 · 순도 1.000 → "fold 다름 PASS(GK)". G1: 단독 0.6209(저자 0.621) 통과.
+- 판정 입력(design 2.3 문턱 그대로): Bq 위 **+0.0000**(nested 몫 다섯 fold 모두 0) → **FAIL**. 참고 B 위 −0.0033 [−0.0067, −0.0004] 2 / 11, lora24 가드 0.
+- 자세한 것: [../H57_q8v7fix/result.md](../H57_q8v7fix/result.md). 삭제: pc_in q8v7 어댑터 580 MB(서버 · PC).

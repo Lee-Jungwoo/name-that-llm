@@ -7866,3 +7866,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - cardia 결과 뒤 R76 재현 FAIL: 공개 머리 × 특징이 oof_probs를 재현 못 함, 가장 가까운 식이 참 prompt 묶음 중심화 rel 머리(일치 0.81) → test에 없는 묶음 신호 의심, A 이득으로 안 읽음 → 카드 1 = abs만 PC 재측정.
 - 카드 2 q8v7 · 카드 3 glm9v3: `run_pc55.sh`(A l24_predict 사본 probe), R80 dry-run PASS, S1이 PC로 띄움(E×p 각 ≈ +0.0001).
 
+
+## 실험 21-H57. H55 q8v7 PC 판 고침(meta tensor) → 정직 OOF — 재현 PASS(단독 0.6209), Bq 위 +0.0000 FAIL (PC GPU 17분, 서버 CPU 약 15분, 제출 0)
+- design `e889713`(결과 전, 문턱 = H55 2.3). 자세한 것: [result.md](analysis_v21/H57_q8v7fix/result.md).
+- 고침: probe_l24 적재 embed_cpu device_map(accelerate meta 텐서) → feats_q8 꼴 cuda:0 한 장치 + meta · 병합 수 assert. R80 가짜 Qwen3 CPU dry-run PASS.
+- judge GK 분할 PASS(순도 1.000), 단독 0.6209. Bq 위 nested 몫 0 → Δ 0.0000 FAIL, B 위 −0.0033. 같은 베이스 L24가 이미 척추에 있음(추정).
