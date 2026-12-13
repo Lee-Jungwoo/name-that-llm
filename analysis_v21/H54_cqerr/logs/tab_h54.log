@@ -1,0 +1,88 @@
+{'N': 2699, 'ba_Bn': 0.7109, 'ba_Cq': 0.7302, 'ba_Q': 0.6691}
+
+## 1. 라벨별 (Cq): n, recall, BA 손실 몫, 가장 많이 간 곳
+gpt-5.5                  n= 150 rec=0.707 loss=0.0163 → kimi-k3(14) gpt-5.6-terra(12)
+gpt-5.6-luna             n= 150 rec=0.720 loss=0.0156 → gpt-5.6-sol(17) gpt-5.6-terra(12)
+gpt-5.6-sol              n= 150 rec=0.627 loss=0.0207 → gpt-5.6-terra(20) gpt-5.6-luna(17)
+gpt-5.6-terra            n= 150 rec=0.687 loss=0.0174 → gpt-5.5(14) gpt-5.6-luna(12)
+gpt-6-astra              n= 150 rec=0.913 loss=0.0048 → gpt-5.6-luna(6) gpt-5.6-sol(4)
+gemini-3.1-pro-preview   n= 150 rec=0.867 loss=0.0074 → gemini-3.6-flash(11) gemini-3.8-flash(5)
+gemini-3.6-flash         n= 150 rec=0.813 loss=0.0104 → gemini-3.8-flash(12) gemini-3.1-pro-preview(8)
+gemini-3.7-flash         n= 150 rec=0.493 loss=0.0281 → gemini-3.8-flash(54) gemini-3.6-flash(17)
+gemini-3.8-flash         n= 150 rec=0.667 loss=0.0185 → gemini-3.7-flash(37) gemini-3.6-flash(11)
+claude-fable-5           n= 149 rec=0.523 loss=0.0265 → glm-5.3(19) glm-5.3-flash(15)
+claude-opus-4-6          n= 150 rec=0.887 loss=0.0063 → glm-5.3(4) claude-sonnet-5(4)
+claude-opus-4-8          n= 150 rec=0.760 loss=0.0133 → claude-sonnet-5(15) claude-fable-5(8)
+claude-opus-5            n= 150 rec=0.853 loss=0.0081 → claude-fable-5(8) glm-5.3-flash(5)
+claude-sonnet-5          n= 150 rec=0.760 loss=0.0133 → claude-fable-5(11) claude-opus-4-8(8)
+qwen3.8-max              n= 150 rec=0.820 loss=0.0100 → gpt-5.5(7) kimi-k3(7)
+glm-5.3                  n= 150 rec=0.713 loss=0.0159 → claude-fable-5(17) claude-opus-5(10)
+glm-5.3-flash            n= 150 rec=0.753 loss=0.0137 → claude-fable-5(13) claude-sonnet-5(6)
+kimi-k3                  n= 150 rec=0.580 loss=0.0233 → gpt-5.5(17) claude-fable-5(11)
+
+## 2. 무리 안 · 무리 밖 오류 (BA 손실 몫 = Σ_label (오류 비율)/L)
+gpt      rows= 750 무리안 오류  160 (BA 몫 0.0593) | 무리밖   42 (0.0156)
+gemini   rows= 600 무리안 오류  171 (BA 몫 0.0633) | 무리밖    3 (0.0011)
+claude   rows= 749 무리안 오류  107 (BA 몫 0.0397) | 무리밖   75 (0.0279)
+qwen3.8  rows= 150 무리안 오류    0 (BA 몫 0.0000) | 무리밖   27 (0.0100)
+glm      rows= 300 무리안 오류    6 (BA 몫 0.0022) | 무리밖   74 (0.0274)
+kimi     rows= 150 무리안 오류    0 (BA 몫 0.0000) | 무리밖   63 (0.0233)
+전체 BA 손실 0.2698
+
+## 3. 짝 오류 상위 20 (참 → 예측, 개수, BA 몫, 짝 대칭 합)
+gemini-3.7-flash       → gemini-3.8-flash         54 0.0200 대칭   91 누적 0.0200
+gemini-3.8-flash       → gemini-3.7-flash         37 0.0137 대칭   91 누적 0.0337
+gpt-5.6-sol            → gpt-5.6-terra            20 0.0074 대칭   32 누적 0.0411
+claude-fable-5         → glm-5.3                  19 0.0071 대칭   36 누적 0.0482
+kimi-k3                → gpt-5.5                  17 0.0063 대칭   31 누적 0.0545
+glm-5.3                → claude-fable-5           17 0.0063 대칭   36 누적 0.0608
+gemini-3.7-flash       → gemini-3.6-flash         17 0.0063 대칭   24 누적 0.0671
+gpt-5.6-sol            → gpt-5.6-luna             17 0.0063 대칭   34 누적 0.0734
+gpt-5.6-luna           → gpt-5.6-sol              17 0.0063 대칭   34 누적 0.0797
+claude-fable-5         → glm-5.3-flash            15 0.0056 대칭   28 누적 0.0853
+claude-opus-4-8        → claude-sonnet-5          15 0.0056 대칭   23 누적 0.0908
+gpt-5.6-terra          → gpt-5.5                  14 0.0052 대칭   26 누적 0.0960
+gpt-5.5                → kimi-k3                  14 0.0052 대칭   31 누적 0.1012
+glm-5.3-flash          → claude-fable-5           13 0.0048 대칭   28 누적 0.1060
+gemini-3.6-flash       → gemini-3.8-flash         12 0.0044 대칭   23 누적 0.1105
+gpt-5.6-terra          → gpt-5.6-sol              12 0.0044 대칭   32 누적 0.1149
+gpt-5.6-terra          → gpt-5.6-luna             12 0.0044 대칭   24 누적 0.1193
+gpt-5.6-luna           → gpt-5.6-terra            12 0.0044 대칭   24 누적 0.1238
+gpt-5.5                → gpt-5.6-terra            12 0.0044 대칭   26 누적 0.1282
+claude-fable-5         → claude-opus-5            11 0.0041 대칭   19 누적 0.1323
+
+## 4. Bn 확신 4분위별 (Cq 정확도, 오류 수, Bn → Cq 바뀐 수)
+Q1 margin (0.00,0.66] n=675 acc_Cq=0.519 acc_Q=0.465 err=325 Bn≠Cq=278
+Q2 margin (0.66,1.55] n=675 acc_Cq=0.609 acc_Q=0.563 err=264 Bn≠Cq=0
+Q3 margin (1.55,3.31] n=674 acc_Cq=0.813 acc_Q=0.724 err=126 Bn≠Cq=0
+Q4 margin (3.31,11.88] n=675 acc_Cq=0.981 acc_Q=0.924 err=13 Bn≠Cq=0
+
+## 5. 오류 행에서 정답 순위: ≤2:0.530 ≤3:0.762 ≤5:0.940 | 오류 728
+   무리 안 오류 중 정답이 2위: 261 / 444
+
+## 6. q38r 덮개 넓히기: Cq(25 %) 대비 Δ, 고침/망침 (w 1.2 고정 · nested w 격자 0~2 / 0.1)
+s=0.25 rows= 675 fixed Δ +0.0000 [0.0, 0.0] 0/0 2SD 0.0 | nested Δ -0.0011 [-0.0026, 0.0] 0/3 ws [1.2, 1.0, 1.6, 1.3, 1.2]
+s=0.33 rows= 891 fixed Δ +0.0011 [-0.0037, 0.0059] 24/21 2SD 0.005 | nested Δ -0.0019 [-0.007, 0.0033] 28/33 ws [1.2, 1.0, 0.5, 0.7, 0.6]
+s=0.40 rows=1080 fixed Δ +0.0052 [-0.0011, 0.0115] 45/31 2SD 0.0065 | nested Δ +0.0019 [-0.0048, 0.0085] 42/37 ws [1.0, 1.0, 0.5, 1.2, 1.2]
+s=0.50 rows=1350 fixed Δ +0.0045 [-0.003, 0.0122] 62/50 2SD 0.0078 | nested Δ +0.0007 [-0.0067, 0.0078] 55/53 ws [1.0, 1.0, 0.5, 1.2, 1.1]
+s=0.60 rows=1619 fixed Δ +0.0041 [-0.0041, 0.0123] 71/60 2SD 0.0085 | nested Δ +0.0019 [-0.0059, 0.0093] 62/57 ws [1.0, 1.0, 0.5, 1.0, 1.0]
+s=0.75 rows=2024 fixed Δ +0.0033 [-0.0051, 0.0115] 71/62 2SD 0.0085 | nested Δ +0.0015 [-0.006, 0.0089] 62/58 ws [1.0, 1.0, 0.5, 1.0, 1.0]
+s=1.00 rows=2699 fixed Δ +0.0030 [-0.0052, 0.0111] 71/63 2SD 0.0086 | nested Δ +0.0015 [-0.006, 0.0089] 62/58 ws [1.0, 1.0, 0.5, 1.0, 1.0]
+
+## 7. Cq 오류 행에서 다른 OOF의 top1 정답 몫(망침 몫 = Cq 맞은 행에서 틀린 몫)
+m_cl5_olmo2_1b                   단독 BA 0.582 | Cq 오류 728 중 맞힘 197 (0.271) | Cq 맞은 1971 중 틀림 597
+q14_gfl__stage1_on_train         단독 BA 0.621 | Cq 오류 728 중 맞힘 188 (0.258) | Cq 맞은 1971 중 틀림 482
+m_cl5_llama32_3b                 단독 BA 0.599 | Cq 오류 728 중 맞힘 186 (0.255) | Cq 맞은 1971 중 틀림 541
+m_cl5_granite33_2b               단독 BA 0.584 | Cq 오류 728 중 맞힘 184 (0.253) | Cq 맞은 1971 중 틀림 579
+q14_seth__stage1_on_train        단독 BA 0.649 | Cq 오류 728 중 맞힘 183 (0.251) | Cq 맞은 1971 중 틀림 401
+m_cl5_smollm2_1p7b               단독 BA 0.583 | Cq 오류 728 중 맞힘 181 (0.249) | Cq 맞은 1971 중 틀림 579
+q38_mix__stage1_on_train         단독 BA 0.622 | Cq 오류 728 중 맞힘 172 (0.236) | Cq 맞은 1971 중 틀림 465
+q38r4__stage1_on_train           단독 BA 0.642 | Cq 오류 728 중 맞힘 168 (0.231) | Cq 맞은 1971 중 틀림 405
+m_cl6                            단독 BA 0.593 | Cq 오류 728 중 맞힘 166 (0.228) | Cq 맞은 1971 중 틀림 536
+q8_mix__stage1_on_train          단독 BA 0.614 | Cq 오류 728 중 맞힘 159 (0.218) | Cq 맞은 1971 중 틀림 473
+m_cl5_qwen3_4b_base              단독 BA 0.573 | Cq 오류 728 중 맞힘 157 (0.216) | Cq 맞은 1971 중 틀림 581
+q25_v5e2__stage1_on_train        단독 BA 0.587 | Cq 오류 728 중 맞힘 156 (0.214) | Cq 맞은 1971 중 틀림 542
+m_q14v5                          단독 BA 0.635 | Cq 오류 728 중 맞힘 133 (0.183) | Cq 맞은 1971 중 틀림 391
+m_nq8                            단독 BA 0.652 | Cq 오류 728 중 맞힘 125 (0.172) | Cq 맞은 1971 중 틀림 337
+Q_q38r4_oof                      단독 BA 0.669 | Cq 오류 728 중 맞힘 124 (0.170) | Cq 맞은 1971 중 틀림 289
+m_q8v5                           단독 BA 0.615 | Cq 오류 728 중 맞힘 123 (0.169) | Cq 맞은 1971 중 틀림 435
