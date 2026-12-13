@@ -170,7 +170,8 @@ def ovo(Z, X, pairs):
             if tr.sum() < 20 or min(na, nb) < 5:
                 it['fit'].append('skip'); continue
             Xtr = ovo_feats(Z, X, tr, a, b); sc = StandardScaler().fit(Xtr)
-            lr = LogisticRegression(C=0.3, max_iter=3000).fit(sc.transform(Xtr), (y[tr] == a).astype(int), sample_weight=1.0 / cw[y[tr]])
+            sw = 1.0 / cw[y[tr]]; sw = sw / sw.mean()   # R55 code fix (after v0): mean-1 weights so C = 0.3 has sklearn's per-row meaning (v0 1/n: coef ~0.05, logs/diag_ovo.log)
+            lr = LogisticRegression(C=0.3, max_iter=3000).fit(sc.transform(Xtr), (y[tr] == a).astype(int), sample_weight=sw)
             p = np.clip(lr.predict_proba(sc.transform(ovo_feats(Z, X, te, a, b)))[:, 1], 1e-6, 1 - 1e-6)
             r = np.flatnonzero(te); m = logsumexp(np.c_[Z[r, a], Z[r, b]], 1)
             out[r, a] = m + np.log(p); out[r, b] = m + np.log(1 - p); it['fit'].append(int(tr.sum()))
