@@ -122,3 +122,8 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
 - **H39 · H46과 다른 점(한 줄)**: 그쪽은 판별용 n-gram · TF-IDF head에 글만 더해 rt head와 겹쳐 0이 됐고, 이쪽은 이미 PASS한 **우도 기반 생성 판독기(source별 LM)** 를 같은 프롬프트에 5종이 함께 쓴 공식 글로 맞춰 source 사이 우도 차(퓨전 특징)를 직접 날카롭게 함.
 - 관문: 학습 전 공개 16행 재현(중심화 max|Δ| < 0.01) — 아니면 멈춤.
 - 판정(`judge_r2c03.py`, H48 틀): 바탕 = B + q38r4 + ATLAS(GPT · Claude 원래) 0.7398, 새 Claude 점수를 같은 1,121행에서 같은 fuse로 한 번 더 더함. **PASS** = Δ ≥ max(+0.006, 2 SD) ∧ 95 % 아래 > 0 ∧ Claude 고침 > 1.5 × 망침; 묶음 0 < Δ; FAIL Δ ≤ 0; 점수 빈 행 있으면 미결. 참고 = 바꿔 끼우기(원래 Claude 대신 새 것). selftest(`logs/selftest_r2c03.log`): 원래 점수 그대로 넣으면 Δ −0.0018(바꿔 끼우기 정확히 0) · 정답 누설 +0.0479 PASS.
+
+### R2C-03 PC짝 (S1 10:2x; 결과 전 커밋)
+- `atlas_pc_train.py` + `run_pc_r2c03.sh`: 3060 12GB라 층 0 ~ 17(A) / 18 ~ 35(B) 번갈아. 학습 몫 = Claude source Δb를 **B 묶음 v/o에만**(Δcontrol 없음) → A 출력이 학습과 무관해 학습 글 3,000(라벨당 600)의 A 출력을 한 번 CPU에 캐시, B만 올려 30분 학습(교체 2번). seed 1, lr 2e-4, bs 2, 256토큰, lm_head GPU. dev 50글 = Colab l과 같은 프롬프트.
+- 판정 = `judge_r2c03.py` 그대로(같은 문턱; claude_pc2.npy를 넣음). 둘 다 나오면 참고로 Colab · PC 새 Claude 점수의 평균도 같은 판정에.
+- R78(S1): 판정 바탕은 A 눈금 — 이 카드는 H48 · H34 틀 그대로 B + q38r4(0.7309, Cq 0.7302와 같은 꼴) + ATLAS GC(0.7398). 바꾸지 않음(design d06b468 결과 전 고정).
