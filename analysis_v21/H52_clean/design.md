@@ -68,3 +68,8 @@
 
 ## 5. 삭제
 - 받은 wheel 두 벌(약 86MB)은 sha 비교 뒤 지움. 체크포인트 · 캐시 없음.
+
+## 6. 덧붙임 (대리 뒤 · 빌드 전, 코드 일치 탐침 = R55 K0류, 성능 문턱 아님)
+- W 탐침(`logs/wheel_sha.log`): 두 wheel sha256 같음(`55348a9a…`, 43,139,553 B). pip 26.3 시험(같은 바이트 가짜 wheel 두 경로): **두 경로 → `ResolutionImpossible`(아무것도 설치 안 함)**, 한 경로 → 설치. 곧 A의 셀 9 `pip install`(capture_output)은 아마 bitsandbytes를 설치하지 않았고, wheel 데이터셋만 빼면 **설치되는 쪽으로 바뀜**(Kaggle 이미지 pip도 새 resolver라 같다고 봄, 추정). 주 프로세스에 bnb 사용처는 없지만(GSQ는 자기 `--target`에 따로 설치) A와 같은 입력을 지키려고 빌드 변경을 하나 더함:
+  6. 셀 9: wheel glob 결과가 한 벌이면 같은 파일을 `/kaggle/temp/h52-whl/`에 복사해 경로 두 개로 pip에 넘김(A와 같은 "같은 바이트 두 경로" 입력 → pip 버전과 무관하게 A와 같은 결과).
+- 점검 N의 '바뀐 셀' 목록은 그대로 {3, 6, 7, 9, 27}(셀 9 안 줄만 늘어남).
