@@ -1,0 +1,13 @@
+Avkir gauss readers: [('q14v5', '0.70'), ('q8v5', '0.44')]
+spec q14v5 keep 27 bs 8 / q8v5 bs 16 dp: Avkir == A(H11 K1)
+
++    467.4 s  S10 gauss train 패스 q14v5 (featurize + fit, H11 K2)
++    134.5 s  S10 gauss train 패스 q8v5 (featurize + fit, H11 K2)
++     46.2 s  V1 PB-115 맞춤 (train 2,699행, H84)
++      2.9 s  형제 잔차 · 활자 셀 64 전체 상한 (H84)
+     317.8 s  셀 15 입력 복사 · prefit 풀기 · deberta 복사 (I/O, 셈 안 함)
+H11 K2 wall live − pre = 634.2 s (train 패스 실측 절약)
+T_pre = 651.0 s = 0.181 h  (관문 0.25 h = 900 s) -> 닫음
+상한(I/O까지 셈) = 968.8 s = 0.269 h
+Kimi @S10 6.70h: 남음 2242 + T_pre 651 = 2893 s vs 3000 -> 닫힘 (모자람 107 s)
+Kimi 문이 열리는 S10 상한: 6.48 h(H84) + 0.181 h = 6.66 h (우리 추정 6.70 h)

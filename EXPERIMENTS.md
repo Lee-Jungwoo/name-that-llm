@@ -8017,3 +8017,7 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 
 ## 실험 21-H86. banany338 "0.737 explained" 판 점검 — V2 = kirilltym V27 계열(모듈 39/39 같음 + 요약 셀), V1 실측 0.734 · V2 채점 중 → 사본 안 함, Avkir 결과 대기 (서버 CPU 약 3분, GPU 0, 제출 0)
 - result `analysis_v21/H86_banany/result.md`. 제목 0.737 = 상류 V27 점수(R64). V2 제출 59820927 = V27 같은 바이트 재실행 잡음 눈금 후보.
+## 실험 21-H87. Avkir 시간 가드 판(Kimi 문 열기) — 1단계 관문 닫음: 미리 계산 가능 합 651 s = 0.181h < 0.25h, 다 빼도 Kimi @S10 6.70h 남음 2,893 s < 3,000 (서버 CPU 약 2분, GPU 0, 제출 0)
+- design `da0d4dc`(결과 전). result `analysis_v21/H87_avkirkimi/result.md`, 장부 `ledger_h87.py` → `logs/ledger_h87.log`.
+- 미리 계산 가능 = S10 gauss train 패스 q14v5 467.4 s + q8v5 134.5 s(H11 K2 실측, Avkir spec = A 확인) + V1 PB-115 맞춤 46.2 s + 형제 ≤ 2.9 s. 셀 15 I/O 317.8 s는 셈 밖(R94 꼴 아님). Kimi 문은 S10 ≤ 6.66h일 때만 열림 → 빌드 안 함, 결정 나무의 3.3 몫 = '판 없음'.
+
