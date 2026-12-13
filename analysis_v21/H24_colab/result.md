@@ -140,3 +140,8 @@ wide q 1.0 rows GPT 2699 Claude 2699 (26990 통과) Δ +0.0085 [+0.0022, +0.0148
 - `ntl-v21h24k` 09:35:33 ~ 10:00:21(≈ 25분). `GPU 0: Tesla T4`, `env 2.14.1+cu130 5.24.1 bnb 0.51.0`. 받기 + sha256 384 s(7 샤드 일치), 토막 160 s(part 0 8.83 GB · part 1 6.28 GB), p0 10분.
 - 로그 원문(`logs/h37t_run.log`): `RCP PASS R im_end_248046 1.0 P 0.9688 C PASS 1.0` · `T s1(full) s/row 0.9274 off 0.7607 ratio 1.219 parts load s [295.4, 294.2] peak GiB [8.95, 8.43] est 1000 rows s 1527.4`.
 - → S1에 s₁ 0.9274(`make_h37.py --s-row`). est 1000행 1527.4 s ≤ 1,584(H37 덧붙임 3 환산, 판정은 H37 · S1 몫). 원본 `logs/h37t_p0_t4.json`.
+
+## 카드 R2C-03 ATLAS 8B Claude 이어 학습(H46 글, MLE) — **FAIL** (design d06b468)
+- `ntl-v21h24l` 10:04:47 ~ 10:51:12(≈ 46분). 관문(학습 전) `GATE PASS gpt raw 0.0042 centered 0.0035 claude raw 0.0023 centered 0.0026`. 학습 778 step · 1,556글(0.16 회), loss 2.1664 → 2.0153, peak 13.86 GiB, 1.46 s/step. **dev 5-way 0.840 → 0.680**(떨어짐). Claude 1,121행 다 점수.
+- 판정(`logs/judge_r2c03.log` 원문): `판정 입력 R2C-03 ATLAS Claude 이어 학습: FAIL — Δ -0.0015 [-0.0033, +0.0000] (2 SD 0.0018), 고침 1 / 망침 5; Claude 고침 1 / 망침 0; w [0.0, 0.0, 0.0, 0.5, 0.5]; 바탕 0.7398 → 0.7384 | 참고 바꿔 끼우기 Δ +0.0015 [-0.0019, +0.0048] Claude 10 / 4`.
+- 읽기: source별 MLE는 다섯 source를 공통 'Claude 공식 문체'로 함께 끌어 source 사이 차(퓨전 특징)를 흐림 → 더해도 원래 점수 복제(selftest −0.0018)와 같은 급. PC MLE짝은 S1이 멈춤(10:3x). 판별 목적판 R2C-03d(PC, design 3474cb1)는 S1 띄움 대기.

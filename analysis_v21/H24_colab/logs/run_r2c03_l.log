@@ -1,0 +1,24 @@
+== R2C03 START Sun Dec 13 01:07:41 AM UTC 2026 Tesla T4
+download 235 s
+488f3d48481a827a94ccbd9c779782d0  atl8_stage1.safetensors
+61f581c1bdd4664d588a7c23c413ba0a  train.csv
+2438ce10f664a5f5933b7a7d0a0194c1  h46_claude.parquet
+dc09cc847ee49068950e29937a40a937  atlas_train_c.py
+5e4eea3de9ea6a0a564d9ca051d94031  atlas_member2_q.py
+cab8e8d44cdb2eddf65a19d27aa07971  rows_claude_a.npy
+exit 0 Sun Dec 13 01:50:58 AM UTC 2026
+01:13:52 GATE PASS gpt raw 0.0042 centered 0.0035 claude raw 0.0023 centered 0.0026
+01:13:53 H46 Claude keep 9985, train 9835, dev 50 ({0: 10, 4: 10, 3: 10, 2: 10, 1: 10})
+01:14:36 dev acc before 0.840 (n 50)
+01:14:36 train until 01:33:40 (19.1 min), reserve 22.0 min
+01:17:06 step 100 texts 200 loss 2.2238 scale 4096 1.45 s/step peak 13.86 GiB
+01:19:30 step 200 texts 400 loss 2.1428 scale 4096 1.44 s/step peak 13.86 GiB
+01:21:54 step 300 texts 600 loss 2.1174 scale 4096 1.44 s/step peak 13.86 GiB
+01:24:28 step 400 texts 800 loss 2.1947 scale 4096 1.47 s/step peak 13.86 GiB
+01:26:54 step 500 texts 1000 loss 2.0697 scale 4096 1.47 s/step peak 13.86 GiB
+01:29:16 step 600 texts 1200 loss 2.1556 scale 4096 1.46 s/step peak 13.86 GiB
+01:31:43 step 700 texts 1400 loss 2.1802 scale 4096 1.46 s/step peak 13.86 GiB
+01:33:41 train done: 778 steps, 1556 texts (0.16 pass), loss first50 2.1664 last50 2.0153
+01:34:28 dev acc after 0.680 (n 50)
+01:50:54 R2C03_DONE {"gate": {"gpt": [0.0042378902435302734, 0.003464412689209162], "claude": [0.002325296401977539, 0.0025839328765870917]}, "dev_acc_before": 0.84, "dev_acc_after": 0.68, "steps": 778, "texts": 1556, "train_n": 9835, "loss_first50": 2.1664252376556394, "loss_last50": 2.015296473503113, "scored": 1121, "rows": 1121, "lr": 0.0001, "bs": 2, "tlen": 256, "peak_gib": 13.86, "minutes":
+== R2C03 END Sun Dec 13 01:50:58 AM UTC 2026 43 min
