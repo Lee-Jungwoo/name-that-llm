@@ -115,6 +115,8 @@ def make_mods(a_stage):
     out['paired_reader.py'] = HDR + s
     # kimi_plan
     fus = (HERE / 'kint3_fusion_h56.json').read_bytes()
+    if not fus.endswith(b'\n'):
+        fus += b'\n'   # S1 12-13 12:4x: %%writefile adds a trailing newline on Kaggle -> pinned sha must include it (v1 commit: 'Unexpected contrast weights')
     s = (V27 / 'kimi_plan.py').read_text()
     s = sub1(s, 'PROBE_SECONDS = 3_000\nFULL_SECONDS = 4_000\n',
              '# ours v21-H56: one measured pass is 2,190 s (2,217 s with staging, v21-H35 P0, 86,688 positions); was 3,000 / 4,000.\n'

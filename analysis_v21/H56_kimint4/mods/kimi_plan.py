@@ -42,7 +42,7 @@ PREFIX = "kimi_prefix.txt"
 # ours v21-H56: contrast weights fitted on our A-scale proxy (same four features and format as the
 # public file, which verify_inputs still checks); analysis_v21/H56_kimint4/proxy_h56.py.
 OWN_CONTRAST = "kint3_fusion_h56.json"
-OWN_CONTRAST_SHA256 = "b1fdc0ce3908d354706d989d6122d8f36779d89846dff634cd30cdd7762462d7"
+OWN_CONTRAST_SHA256 = "7c45de4811b7bf72ef46d66b4f883b881b9fba5dc25a13b2c21ca1653e8b871a"
 
 
 def digest(file):
