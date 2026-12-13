@@ -64,9 +64,15 @@ assert pr.returncode == 0, 'nll_h59 failed'
 z = np.load(tmp / 'o.npz', allow_pickle=False)
 from transformers import AutoTokenizer
 tok = AutoTokenizer.from_pretrained(TOK); errs = []; allo, allr = [], []
+if os.environ.get('H59_REFQ') == 'nf4':   # reference = HF's own bitsandbytes NF4 load of the same tiny model (checks our NF4 path, not 4-bit noise)
+    from transformers import BitsAndBytesConfig
+    ref.save_pretrained(tmp / 'ref'); ref = MQ.Qwen3_5ForCausalLM.from_pretrained(tmp / 'ref', dtype=torch.bfloat16, device_map={'': 0},
+        quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16,
+                                               bnb_4bit_use_double_quant=True, llm_int8_skip_modules=['lm_head'])).eval()
+dref = next(ref.parameters()).device
 for j, i in enumerate(z['ids']):
     e = [248044] + tok(texts['abc'.index(str(i))], add_special_tokens=False)['input_ids'][:31]
-    with torch.no_grad(): ls = torch.log_softmax(ref(input_ids=torch.tensor([e]), use_cache=False).logits[0, :-1].float(), -1)
+    with torch.no_grad(): ls = torch.log_softmax(ref(input_ids=torch.tensor([e], device=dref), use_cache=False).logits[0, :-1].float(), -1).cpu()
     lr = ls.gather(-1, torch.tensor(e[1:])[:, None])[:, 0].numpy(); k = int(z['ntok'][j]); lo = z['lp'][j, :k].astype(np.float32)
     assert k == len(e) - 1, (k, len(e)); errs.append(np.abs(lo - lr).max()); allo += list(lo); allr += list(lr)
 c = np.corrcoef(allo, allr)[0, 1]; mx = max(errs)
