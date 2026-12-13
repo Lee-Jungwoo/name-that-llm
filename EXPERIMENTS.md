@@ -7859,3 +7859,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 남은 손실 0.270 = 무리 안 0.165(Gemini 0.063 · GPT 0.059 · Claude 0.040) + 무리 밖 0.105. 최대 짝 Gemini 3.7 ↔ 3.8 91행(0.034), 2-way 0.61 ~ 0.64.
 - K1 덮개 25 % → 40 ~ 100 %: 고정 w 최고 +0.0052 < 2SD 0.0065, nested 최고 +0.0019 → 안 지음.
 - K2 Colab 무료 T4: feat_h54(H37 두 토막 그대로, LoRA 끔, 층 4 ~ 63) 1,395행, judge 문턱 Δ ≥ max(2SD, +0.006). CPU 시험 PASS. K4 PC 같은 길 Claude 등. K3 Cq 묶음 재고는 S1 ②.
+
+## 실험 21-H55. 정직 OOF 없는 공개 fold 어댑터 → 카드 5장 · PC 1h 카드 둘(q8v7 · glm9v3) 준비 · 공개 OOF 다섯 CPU 즉시 판정 (서버 CPU 약 8분, GPU 0, 제출 0)
+- design `b349c8e` + `bd12de3`(결과 전). 자세한 것: [result.md](analysis_v21/H55_foldoof/result.md). 바탕 Bq 0.7309.
+- K3 Bq 위: fcscardia Qwen3-8B QLoRA +0.0137 [+0.0041, +0.0233] 문턱 PASS(lora24 가드 +0.0052), utkarshkviim −0.0018 · arumpuri −0.0022 · gougou1 4B −0.0026 FAIL, 9B 부분 −0.0037.
+- cardia 결과 뒤 R76 재현 FAIL: 공개 머리 × 특징이 oof_probs를 재현 못 함, 가장 가까운 식이 참 prompt 묶음 중심화 rel 머리(일치 0.81) → test에 없는 묶음 신호 의심, A 이득으로 안 읽음 → 카드 1 = abs만 PC 재측정.
+- 카드 2 q8v7 · 카드 3 glm9v3: `run_pc55.sh`(A l24_predict 사본 probe), R80 dry-run PASS, S1이 PC로 띄움(E×p 각 ≈ +0.0001).
+
