@@ -8014,3 +8014,6 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `67e0e8a`(결과 전), 빌드 · R80 dry-run `c5d1115`. result `analysis_v21/H84_avkirrehearsal/result.md`. 커널 `ntl-v21-h84-avkirrehearsal` v1(리허설, 제출 안 함).
 - Avkir 92셀 바이트 그대로 + 새 셀 8: train 600행이 test 자리, S10 대역 = 대리 B 로그확률, 가드 시계 = 채점 4,053행 추정 경과(S10 6.70h + 실측에서 늘려 잡은 V1 · 형제 · CLM). 진짜 셀 71이 `Insufficient time for Kimi`로 건너뜀, CLM 137/137, ATLAS 59행 39.3 s.
 - 실측: INT4 553 s / 32,467 토큰(H74 점과 두 점 맞춤 468 s + 0.00263 s/토큰), Flash 1,096 s / 240행(저자 상수 배율 0.996), ATLAS load 8.0 s · 1.94 s/천 위치. Avkir LB 해석 표는 result 첫 줄(≥ 0.736 두 번째 읽기 → v22 · 0.734 ~ 0.735 q38b 먼저 · ≤ 0.733 R83 반쪽 → A로).
+
+## 실험 21-H86. banany338 "0.737 explained" 판 점검 — V2 = kirilltym V27 계열(모듈 39/39 같음 + 요약 셀), V1 실측 0.734 · V2 채점 중 → 사본 안 함, Avkir 결과 대기 (서버 CPU 약 3분, GPU 0, 제출 0)
+- result `analysis_v21/H86_banany/result.md`. 제목 0.737 = 상류 V27 점수(R64). V2 제출 59820927 = V27 같은 바이트 재실행 잡음 눈금 후보.

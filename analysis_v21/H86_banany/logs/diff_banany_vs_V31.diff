@@ -1,0 +1,3337 @@
+### module check_glm.py
+--- 
++++ 
+@@ -114,74 +114,2 @@
+ 
+-def check_family(data, train, ll, y, labels, fold):
+-    """Hold label rankings within both groups fixed. Change only the boundary."""
+-    from scipy.special import log_softmax, logsumexp
+-    from v1_stage import adjust_glm, match_temperature, compute_hybrid_delta
+-
+-    path = data / "oof__q38r4__oof.npz"
+-    with np.load(path, allow_pickle=False) as archive:
+-        ids = pd.Index(archive["ids"])
+-        names = archive["labels"].tolist()
+-        raw = archive["lp"].astype(float)
+-    if not ids.is_unique or set(ids) != set(train.id) or sorted(names) != labels:
+-        raise ValueError("The Qwen archive and the training file disagree")
+-    raw = raw[ids.get_indexer(train.id)][:, [names.index(x) for x in labels]]
+-    if raw.shape != ll.shape or not np.isfinite(raw).all():
+-        raise ValueError("Expected one finite 18-way score per answer")
+-
+-    z = log_softmax(raw * match_temperature(raw, 0.75), axis=1)
+-    glm = [labels.index("glm-5.3"), labels.index("glm-5.3-flash")]
+-    other = np.setdiff1d(np.arange(len(labels)), glm)
+-    mass = np.exp(z[:, glm]).sum(1)
+-    # Use a fixed count. No unknown GPU timing enters this training replay.
+-    selected = np.argsort(-mass, kind="stable")[: int(0.30 * len(y))]
+-    spec = json.loads(Path(__file__).with_name("ll_model.json").read_text())
+-    delta, cal = compute_hybrid_delta(
+-        z, ll[selected], labels, spec["W"], spec["entropy_ref"], hybrid_alpha=0.55
+-    )
+-    before = z.copy()
+-    before[selected] += delta
+-    after = before.copy()
+-    amount = 0.50 * cal["w3"]
+-    after[selected] = adjust_glm(before[selected], labels, amount)
+-    np.testing.assert_allclose(
+-        before[:, glm[0]] - before[:, glm[1]],
+-        after[:, glm[0]] - after[:, glm[1]],
+-        atol=1e-12,
+-    )
+-    np.testing.assert_array_equal(before[:, other], after[:, other])
+-    np.testing.assert_array_equal(
+-        before[mass < mass[selected[-1]]], after[mass < mass[selected[-1]]]
+-    )
+-
+-    family = np.isin(y, glm)
+-    weights = 1.0 / (len(labels) * np.bincount(y)[y])
+-    print("One-reader test", len(selected), "pairs. Offset", round(amount, 5))
+-    for name, score in [("original", before), ("adjusted", after)]:
+-        pred = score.argmax(1)
+-        margin = logsumexp(score[:, glm], axis=1) - logsumexp(score[:, other], axis=1)
+-        loss = np.logaddexp(0, margin * (1 - 2 * family)).mean()
+-        print(
+-            name,
+-            "GLM picks",
+-            np.isin(pred, glm).sum(),
+-            "family log loss",
+-            round(loss, 5),
+-            "balanced accuracy",
+-            round(float(weights @ (pred == y)), 5),
+-        )
+-    a, b = before.argmax(1), after.argmax(1)
+-    assert not np.any(np.isin(b[a != b], glm))
+-    diff = (b == y).astype(int) - (a == y)
+-    print(
+-        "changed",
+-        (a != b).sum(),
+-        "won",
+-        (diff > 0).sum(),
+-        "lost",
+-        (diff < 0).sum(),
+-        "net by fold",
+-        [int(diff[fold == i].sum()) for i in range(5)],
+-    )
+-
+-
+ def main():
+@@ -190,6 +118,2 @@
+         parser.add_argument("--" + name, type=Path)
+-    parser.add_argument(
+-        "--family-only", action="store_true",
+-        help="Test the shared GLM offset using Qwen and the INT4 folds",
+-    )
+     args = parser.parse_args()
+@@ -217,5 +141,2 @@
+     loss = describe("INT4 + Flash", logits, y, labels.tolist(), fold)
+-    if args.family_only:
+-        check_family(data, train, logits, y, labels.tolist(), fold)
+-        return
+     if traces is None:
+### module paired_reader.py
+--- 
++++ 
+@@ -232,3 +232,5 @@
+ 
+-def paired_read(a, frame, order, labels, left, save, predict, root=Path("/kaggle/input")):
++def paired_read(
++    a, frame, order, labels, left, save, predict, root=Path("/kaggle/input"), base_logits=None
++):
+     """Return the 18-way prediction and the exact rows read. Never write submissions here."""
+@@ -244,2 +246,12 @@
+     tk, prefix, X, y = prepare(data, tokfile, a.train_csv, labels, spec)
++    share_enabled = False
++    if base_logits is not None and os.environ.get("NTL_KIMI") == "1" and left() >= 10_600:
++        try:
++            import kimi_plan
++
++            kimi_plan.verify_inputs(root)
++            order = kimi_plan.shared_priority(base_logits, labels, order)
++            share_enabled = True
++        except Exception as exc:
++            print("Using the original GLM queue", repr(exc)[:180], flush=True)
+     candidates = order[: int(a.max_cover * len(frame))]
+@@ -254,4 +266,38 @@
+         raise TimeoutError("Too few complete passages fit")
+-    rows = [(np.asarray(prefix + v, dtype=np.int32), len(prefix)) for v in answers[:n]]
+-    ids = passages.id.iloc[:n].tolist()
++    # Reserve GLM positions for close Kimi decisions only when a second pass can fit.
++    # This can shorten the Flash queue. The prefix and tokenizer stay fixed.
++    extra, side = [], []
++    cache = Path(a.work, "kimi_reference.npz")
++    cache.unlink(missing_ok=True)
++    share = False
++    if share_enabled:
++        try:
++            pos = np.cumsum([len(v) + 1 for v in answers[:n]])
++            count = int(np.count_nonzero(pos <= TOKEN_LIMIT - kimi_plan.GLM_POSITIONS_FOR_KIMI))
++            if count >= a.min_texts:
++                extra, side = kimi_plan.extra_references(
++                    frame,
++                    base_logits,
++                    labels,
++                    order[:count],
++                    tk,
++                    min(kimi_plan.GLM_POSITIONS_FOR_KIMI, TOKEN_LIMIT - int(pos[count - 1])),
++                )
++                if len(extra) >= 24:
++                    # Only make room for positions we will use.
++                    used = sum(1 + len(v) for v in side)
++                    n = int(np.count_nonzero(pos <= TOKEN_LIMIT - used))
++                    primary = set(order[:n])
++                    keep = [i for i, k in enumerate(extra) if k not in primary]
++                    extra, side = [extra[i] for i in keep], [side[i] for i in keep]
++                    share = True
++                else:
++                    extra, side = [], []
++        except Exception as exc:
++            print("Kimi references skipped", repr(exc)[:180], flush=True)
++            extra, side = [], []
++    rows = [(np.asarray(prefix + v, dtype=np.int32), len(prefix)) for v in answers[:n] + side]
++    ids = passages.id.iloc[:n].tolist() + frame.id.iloc[extra].tolist()
++    if len(set(ids)) != len(rows) or sum(len(a) - p + 1 for a, p in rows) > TOKEN_LIMIT:
++        raise ValueError("The shared queue contains duplicates or exceeds its token limit")
+     save(
+@@ -259,2 +305,3 @@
+         requested=n,
++        extra_references=len(extra),
+         text_tokens=sum(len(a) - p for a, p in rows),
+@@ -269,2 +316,11 @@
+         main = check_scores(job / "int4.npz", rows, ids)
++        if share:
++            try:
++                kimi_plan.save_reference(cache, frame, order[:n].tolist() + extra, main)
++            except Exception as exc:
++                print("No Kimi contrast cache", repr(exc)[:180], flush=True)
++        # Flash receives only the contiguous primary queue, identical to the INT4 prefix.
++        if extra:
++            shared = job / "flash-only.bin"
++            segio.write_tokens(shared, rows[:n])
+         mid = time.monotonic()
+@@ -275,3 +331,3 @@
+         flash_command(a, job, shared, passages.iloc[:n], timeout)
+-        flash = check_scores(job / "flash_scores.npz", rows, ids, allow_shrink=True)
++        flash = check_scores(job / "flash_scores.npz", rows[:n], ids[:n], allow_shrink=True)
+         if len(flash) < a.min_texts:
+### module v1_stage.py
+--- 
++++ 
+@@ -142,12 +142,2 @@
+ 
+-def adjust_glm(logits, labels, amount):
+-    """Subtract the same log-odds offset from both GLMs on paired rows only."""
+-    if not np.isfinite(amount) or amount < 0:
+-        raise ValueError("Expected a finite, nonnegative offset")
+-    glm = [labels.index("glm-5.3"), labels.index("glm-5.3-flash")]
+-    out = logits.copy()
+-    out[:, glm] -= amount
+-    return out
+-
+-
+ def compute_hybrid_delta(
+@@ -193,3 +183,5 @@
+     ap.add_argument(
+-        "--pb115-dir", default="", help="optional dir with full 2699 Prefix-B 115-dim train features"
++        "--pb115-dir",
++        default="",
++        help="optional dir with full 2699 Prefix-B 115-dim train features",
+     )
+@@ -205,3 +197,6 @@
+     ap.add_argument(
+-        "--w-override", type=float, default=0.0, help='if >0, overrides model["W"] for 18-class term'
++        "--w-override",
++        type=float,
++        default=0.0,
++        help='if >0, overrides model["W"] for 18-class term',
+     )
+@@ -212,6 +207,2 @@
+         "--marg-href", type=float, default=0.90, help="reference entropy for 3-way marginal term"
+-    )
+-    ap.add_argument(
+-        "--glm-offset", type=float, default=0.0,
+-        help="Shared penalty in units of the three-way scale, for paired 115-feature rows",
+     )
+@@ -250,3 +241,5 @@
+         out_report.write_text(json.dumps(rep, indent=1))
+-        print("V1", json.dumps({k: v for k, v in kw.items() if not isinstance(v, dict)}), flush=True)
++        print(
++            "V1", json.dumps({k: v for k, v in kw.items() if not isinstance(v, dict)}), flush=True
++        )
+ 
+@@ -285,3 +278,5 @@
+ 
+-            streamed = paired_read(a, frame, order, labels, left, save, predict_pb115)
++            streamed = paired_read(
++                a, frame, order, labels, left, save, predict_pb115, base_logits=z
++            )
+         except Exception as exc:
+@@ -422,3 +417,5 @@
+             if a.shrink:
+-                done = set(pd.read_csv(Path(a.outdir) / f"{tag}_features.csv", dtype={"id": str}).id)
++                done = set(
++                    pd.read_csv(Path(a.outdir) / f"{tag}_features.csv", dtype={"id": str}).id
++                )
+                 n_done = len(done)
+@@ -467,3 +464,4 @@
+                 print(
+-                    f"PB115 head failed, falling back to 54-dim ll_model.json: {_e_pb!r}", flush=True
++                    f"PB115 head failed, falling back to 54-dim ll_model.json: {_e_pb!r}",
++                    flush=True,
+                 )
+@@ -497,5 +495,3 @@
+     zl_post = zl.copy()
+-    # Every selected row has both GLM scores. Keep the 54-feature fallback unchanged.
+-    offset = a.glm_offset * cal_info["w3"] if ll_m3_override is not None else 0.0
+-    zl_post[sel] = adjust_glm(zl[sel] + delta, labels, offset)
++    zl_post[sel] = zl[sel] + delta
+     assert np.isfinite(zl_post).all()
+@@ -543,3 +539,2 @@
+         ramped_rows=int(np.count_nonzero(ramp)),
+-        family_log_odds_offset=float(offset),
+         effective_alpha_max=float(a.hybrid_alpha + 0.10 * ramp.max()),
+### module atlas_duel.py
+--- 
++++ 
+@@ -1 +1,203 @@
+-
++"""Compare two candidate authors with the public ATLAS adapter on Qwen3-4B-Base.
++
++Checkpoint and label order: harshitakumari256/ntl-atlas-bundle v1, CC BY-SA 4.0.
++Only the tensor file and the configuration are read from the adapter dataset.
++The paired layout and direct likelihood calculation below are independent.
++"""
++
++import json
++from pathlib import Path
++
++import numpy as np
++import torch
++from clm_member import load_model, sha256
++from safetensors.torch import load_file
++from tokenizers import Tokenizer
++from torch import nn
++from torch.nn import functional as F
++
++CONFIG = "atlas_config.json"
++ADAPTER = "atlas_trainable.safetensors"
++PUBLIC_OOF = "oof_all.parquet"
++FILE_HASHES = {
++    CONFIG: "7fc2a48025875946756bac4936221ea05440b6a107b445db94a4540412f43adc",
++    ADAPTER: "a5af76fc6bc5f465dac26f44dfb8e1122b149312e61ec8712e425db11e03e48c",
++    PUBLIC_OOF: "59088858785c577abc4d8f4f0a007cc3576521ccb9bfd41c22797e6373236798",
++}
++
++
++def read_config(folder, files=(CONFIG, ADAPTER)):
++    for name in files:
++        if sha256(folder / name) != FILE_HASHES[name]:
++            raise ValueError(f"Unexpected ATLAS asset {name}")
++    cfg = json.loads((folder / CONFIG).read_text())
++    if (
++        cfg["n_prefix"] != 8
++        or cfg["r"] != 16
++        or cfg["max_len"] != 384
++        or not cfg["append_eos"]
++        or len(set(cfg["labels"])) != 18
++    ):
++        raise ValueError("Incompatible ATLAS settings")
++    return cfg
++
++
++class RoutedProjection(nn.Module):
++    """Keep the base projection fixed and look up only the desired low-rank updates."""
++
++    def __init__(self, base, common, sources, factor):
++        super().__init__()
++        self.base = base
++        self.register_buffer("common", common)
++        self.register_buffer("sources", sources)
++        self.factor = factor
++        self.route = None
++
++    def forward(self, x):
++        base = self.base(x)
++        small = F.linear(x.to(self.common.dtype), self.common)
++        matrices = self.sources.index_select(0, self.route).transpose(1, 2)
++        delta = torch.bmm(small, matrices)
++        return base + (self.factor * delta).to(base.dtype)
++
++
++def attach(model, tensors, cfg):
++    """Verify every target and reject any extra or missing tensors."""
++    count = len(cfg["labels"])
++    rank = cfg["r"]
++    prefix = tensors["prefix"]
++    if tuple(prefix.shape) != (count, cfg["n_prefix"], model.config.hidden_size):
++        raise ValueError("Wrong prefix shape")
++    modules = dict(model.named_modules())
++    paths = {
++        name
++        for name, layer in modules.items()
++        if isinstance(layer, nn.Linear) and name.rsplit(".", 1)[-1] in cfg["targets"]
++    }
++    if len(paths) != len(cfg["targets"]) * model.config.num_hidden_layers:
++        raise ValueError("Unexpected decoder projection layout")
++    keys = {f"lm.{name}.lora_{letter}" for name in paths for letter in ("A", "B")}
++    if set(tensors) != keys | {"prefix"}:
++        raise ValueError("LoRA keys do not match this checkpoint")
++
++    dtype = model.get_input_embeddings().weight.dtype
++    device = model.get_input_embeddings().weight.device
++    projections = []
++    for name in sorted(paths):
++        base = modules[name]
++        a = tensors[f"lm.{name}.lora_A"]
++        b = tensors[f"lm.{name}.lora_B"]
++        if a.shape != (rank, base.in_features) or b.shape != (
++            count,
++            base.out_features,
++            rank,
++        ):
++            raise ValueError(f"Wrong adapter dimensions at {name}")
++        update = RoutedProjection(
++            base,
++            a.to(device=device, dtype=dtype),
++            b.to(device=device, dtype=dtype),
++            cfg["alpha"] / rank,
++        )
++        parent, attr = name.rsplit(".", 1)
++        setattr(modules[parent], attr, update)
++        projections.append(update)
++    return projections, prefix.to(device=device, dtype=dtype)
++
++
++def encode(tokenizer, texts, end_token, width):
++    """One EOS per text. The 384-token limit includes EOS."""
++    return [
++        t.ids[: width - 1] + [end_token]
++        for t in tokenizer.encode_batch(list(texts), add_special_tokens=False)
++    ]
++
++
++def token_logp(head, hidden, targets, chunk_size=128):
++    """Reduce the vocabulary dimension before moving on to the next chunk."""
++    pieces = []
++    for h, t in zip(hidden.split(chunk_size), targets.split(chunk_size), strict=True):
++        logits = head(h).float()
++        picked = logits.gather(1, t[:, None]).squeeze(1)
++        pieces.append(picked - torch.logsumexp(logits, dim=-1))
++        del logits
++    return torch.cat(pieces)
++
++
++class DuelReader:
++    """Compute exactly two mean log probabilities per answer, in candidate order."""
++
++    def __init__(self, model, tensors, cfg):
++        self.model = model
++        self.updates, self.prefix = attach(model, tensors, cfg)
++        self.device = self.prefix.device
++        self.max_tokens = cfg["max_len"]
++        self.eos = model.config.eos_token_id
++        self.model.eval()
++
++    @torch.inference_mode()
++    def score(self, seqs, pairs):
++        if len(seqs) == 0 or len(pairs) != len(seqs):
++            raise ValueError("Expected one author pair per passage")
++        pair = np.asarray(pairs)
++        if (
++            pair.shape != (len(seqs), 2)
++            or pair.dtype.kind not in "iu"
++            or (pair < 0).any()
++            or (pair >= self.prefix.size(0)).any()
++            or (pair[:, 0] == pair[:, 1]).any()
++        ):
++            raise ValueError("Invalid author pairs")
++        lengths = np.array([len(s) for s in seqs])
++        if lengths.min() < 1 or lengths.max() > self.max_tokens:
++            raise ValueError("Invalid sequence length")
++        if any(s[-1] != self.eos for s in seqs):
++            raise ValueError("Missing EOS")
++
++        # Place each answer twice, once for each candidate. Pad only on the right.
++        targets = np.full((len(seqs), lengths.max()), self.eos, dtype=np.int64)
++        for row, seq in zip(targets, seqs, strict=True):
++            row[: len(seq)] = seq
++        tokens = torch.as_tensor(targets, device=self.device).repeat_interleave(2, dim=0)
++        route = torch.as_tensor(pair.reshape(-1), dtype=torch.long, device=self.device)
++        for layer in self.updates:
++            layer.route = route
++
++        # EOS is a target only. The final prefix state predicts the first token.
++        prompt = self.prefix.index_select(0, route)
++        words = self.model.get_input_embeddings()(tokens[:, :-1])
++        embeds = torch.cat((prompt, words), dim=1)
++        hidden = self.model.model(inputs_embeds=embeds, use_cache=False).last_hidden_state
++        preds = hidden[:, prompt.shape[1] - 1 :]
++        if preds.shape[:2] != tokens.shape:
++            raise ValueError("Off-by-one error at the prefix boundary")
++        active = (
++            torch.arange(tokens.shape[1], device=self.device)[None, :]
++            < (torch.as_tensor(lengths, device=self.device).repeat_interleave(2)[:, None])
++        )
++        values = token_logp(self.model.get_output_embeddings(), preds[active], tokens[active])
++        total = values.new_zeros(tokens.shape)
++        total[active] = values
++        mean = total.sum(1) / active.sum(1)
++        scores = mean.reshape(-1, 2).cpu().numpy()
++        if not np.isfinite(scores).all() or np.max(scores) > 1e-4:
++            raise ValueError("Invalid language model score")
++        return scores
++
++
++def load(base, folder, device):
++    base = Path(base)
++    cfg = read_config(folder)
++    model = load_model(str(base), torch.float16, device)
++    if (
++        model.config.model_type != "qwen3"
++        or model.config.hidden_size != 2560
++        or model.config.num_hidden_layers != 36
++        or model.config.eos_token_id != 151643
++    ):
++        raise ValueError("Expected Qwen3-4B-Base")
++    tokenizer = Tokenizer.from_file(str(base / "tokenizer.json"))
++    if tokenizer.token_to_id("<|endoftext|>") != model.config.eos_token_id:
++        raise ValueError("Tokenizer EOS mismatch")
++    tensors = load_file(folder / ADAPTER, device="cpu")
++    return DuelReader(model, tensors, cfg), tokenizer, cfg
+### module atlas_rules.py
+--- 
++++ 
+@@ -1 +1,132 @@
++"""Use one comparison only when the second-ranked class can reasonably win.
+ 
++The ATLAS bundle provides out-of-fold likelihoods for all training passages.
++They calibrate the likelihood difference for each pair of candidate authors.
++"""
++
++import numpy as np
++import pandas as pd
++
++WEIGHT = 0.40
++MAX_GAP = 1.75
++CLIP = 8.0
++
++
++def fit_pairs(scores, truth, lengths):
++    """Estimate an equal-prior log likelihood ratio for every ordered pair.
++
++    A passage with n tokens supplies the statistic sqrt(n) * (LL_b - LL_a),
++    where LL is a mean over tokens, including EOS.
++    """
++    h = np.asarray(scores, dtype=np.float64)
++    n, k = h.shape
++    truth = np.asarray(truth)
++    lengths = np.asarray(lengths)
++    if (
++        not np.isfinite(h).all()
++        or (h > 0.0).any()
++        or truth.shape != (n,)
++        or truth.dtype.kind not in "iu"
++        or (truth < 0).any()
++        or (truth >= k).any()
++        or lengths.shape != (n,)
++        or not np.isfinite(lengths).all()
++        or (lengths < 1).any()
++        or (lengths > 384).any()
++        or np.bincount(truth, minlength=k).min() < 80
++    ):
++        raise ValueError("Invalid calibration rows")
++    center = np.zeros((k, k))
++    slope = np.zeros((k, k))
++    for a in range(k):
++        for b in range(a + 1, k):
++            diff = (h[:, b] - h[:, a]) * np.sqrt(lengths)
++            first = diff[truth == a]
++            second = diff[truth == b]
++            mid = (first.mean() + second.mean()) / 2
++            pooled = (first.var() + second.var()) / 2
++            center[a, b] = mid
++            center[b, a] = -mid
++            slope[a, b] = slope[b, a] = (second.mean() - first.mean()) / (pooled + 1e-8)
++    return center, slope
++
++
++def read_train(train_file, archived, labels, asset_labels):
++    train = pd.read_csv(train_file, dtype={"id": str})
++    scores = pd.read_parquet(archived)
++    if (
++        not train.id.is_unique
++        or not scores.id.is_unique
++        or set(train.id) != set(scores.id)
++        or set(labels) != set(asset_labels)
++        or len(set(asset_labels)) != 18
++        or len(labels) != 18
++    ):
++        raise ValueError("Training rows or labels changed")
++    scores = scores.set_index("id").loc[train.id]
++    if [asset_labels[i] for i in scores.y] != train.model.tolist():
++        raise ValueError("Label mismatch in training archive")
++    target = np.array([labels.index(m) for m in train.model])
++    data = scores[["LL_" + label for label in labels]].to_numpy(float)
++    return train, data, target
++
++
++def request(frame, logits, current, protected, labels, keep_kimi):
++    """Skip previous corrections, the GLMs and the classes with a dedicated reader."""
++    from kimi_plan import can_write
++
++    n = len(frame)
++    if (
++        logits.shape != (n, 18)
++        or not np.isfinite(logits).all()
++        or len(set(labels)) != 18
++        or protected.dtype != bool
++        or protected.shape != (n,)
++        or current.shape != (n,)
++        or current.dtype.kind not in "iu"
++        or (current < 0).any()
++        or (current >= 18).any()
++    ):
++        raise ValueError("Unexpected input to the pair selector")
++    pairs = np.argsort(-logits, axis=1, kind="stable")[:, :2]
++    a, b = pairs.T
++    gap = logits[np.arange(n), a] - logits[np.arange(n), b]
++    skip = np.array(
++        [
++            column.startswith(("glm-", "gpt-")) or (keep_kimi and column == "kimi-k3")
++            for column in labels
++        ]
++    )
++    use = (a == current) & ~protected & ~skip[a] & ~skip[b] & (gap < MAX_GAP)
++    rows = np.flatnonzero(use)
++    rows = [i for i in rows if can_write(labels[b[i]], frame.text.iloc[i])]
++    rows = np.asarray(rows, dtype=np.int64)
++    rows = rows[np.argsort(gap[rows], kind="stable")]
++    return rows, pairs[rows], gap[rows]
++
++
++def compare(moments, pairs, lengths, values):
++    """Positive values support the challenger. Reversing a pair reverses the sign."""
++    center, slope = moments
++    n = len(pairs)
++    if (
++        pairs.shape != (n, 2)
++        or pairs.dtype.kind not in "iu"
++        or (pairs < 0).any()
++        or (pairs >= len(center)).any()
++        or (pairs[:, 0] == pairs[:, 1]).any()
++        or lengths.shape != (n,)
++        or lengths.dtype.kind not in "iu"
++        or (lengths < 1).any()
++        or (lengths > 384).any()
++        or values.shape != pairs.shape
++        or not np.isfinite(values).all()
++        or (values > 1e-4).any()
++    ):
++        raise ValueError("Invalid paired likelihoods")
++    a, b = pairs.T
++    diff = (values[:, 1].astype(np.float64) - values[:, 0]) * np.sqrt(lengths)
++    logits = (diff - center[a, b]) * slope[a, b]
++    if not np.isfinite(logits).all():
++        raise ValueError("Nonfinite pair evidence")
++    return np.clip(logits, -CLIP, CLIP)
+### module check_duels.py
+--- 
++++ 
+@@ -1 +1,246 @@
+-
++"""Optional CPU check. Replay the two-reader comparison on training predictions.
++
++Only the tokenizer, official training file, two public score tables and the
++ATLAS label order are needed. No GPU, model parameters or test passages.
++"""
++
++import argparse
++import json
++from pathlib import Path
++
++import numpy as np
++from atlas_rules import WEIGHT, compare, fit_pairs, read_train, request
++from tokenizers import Tokenizer
++
++
++def use_folder(value, relative):
++    if value:
++        return value
++    root = Path("/kaggle/input")
++    locations = (root / relative, root / Path(relative).name)
++    return next(p for p in locations if p.is_dir())
++
++
++def read_qwen(source, train, labels):
++    with np.load(source / "oof__q38r4__oof.npz", allow_pickle=False) as obj:
++        ids, names, scores = obj["ids"].tolist(), obj["labels"].tolist(), obj["lp"]
++    if (
++        set(ids) != set(train.id)
++        or len(set(ids)) != len(ids)
++        or set(names) != set(labels)
++    ):
++        raise ValueError("Qwen IDs or labels do not match")
++    index = {item: i for i, item in enumerate(ids)}
++    logits = scores[[index[i] for i in train.id]][
++        :, [names.index(label) for label in labels]
++    ].astype(float)
++    if not np.isfinite(logits).all() or not np.allclose(np.exp(logits).sum(1), 1.0):
++        raise ValueError("Expected normalized Qwen predictions")
++    return logits
++
++
++def sensitivity(gap, vote, pairs, valid, has_winner, has_runner, counts, base):
++    """Each step reruns only the decision rule, keeping both readers fixed."""
++    for step in range(101):
++        weight = step / 100
++        margin = gap - weight * vote
++        change = margin < 0
++        gained = change & has_runner
++        lost = change & has_winner
++        # A gain or loss changes recall of the *true* author by 1 / its count.
++        per_class_gain = np.sum(1 / counts[pairs[gained, 1]])
++        per_class_loss = np.sum(1 / counts[pairs[lost, 0]])
++        ba = base + (per_class_gain - per_class_loss) / len(counts)
++        nll = np.logaddexp(0.0, np.where(has_winner, -margin, margin))[valid]
++        yield {
++            "weight": f"{weight:.2f}",
++            "changed": int(change.sum()),
++            "corrected": int(gained.sum()),
++            "lost": int(lost.sum()),
++            "still_wrong": int((change & ~valid).sum()),
++            "net": int(gained.sum() - lost.sum()),
++            "balanced_accuracy": f"{ba:.7f}",
++            "pair_log_loss": f"{nll.mean():.7f}",
++        }
++
++
++def replay(train, labels, qwen, ll, answers, lengths, keep_kimi, curve=None):
++    """Each pair's two means and pooled variance come from other prompts."""
++    n = len(train)
++    old = qwen.argmax(1)
++    rows, pairs, gap = request(train, qwen, old, np.zeros(n, bool), labels, keep_kimi)
++    groups, prompt = np.unique(train.prompt_id, return_inverse=True)
++    fold = (np.argsort(np.random.RandomState(0).permutation(len(groups))) % 5)[prompt]
++    d = np.full(len(rows), np.nan)
++    for j in range(5):
++        fit = fold != j
++        pos = fold[rows] == j
++        ix = rows[pos]
++        if np.intersect1d(prompt[fit], prompt[ix]).size:
++            raise ValueError("Prompt overlap in calibration")
++        params = fit_pairs(ll[fit], answers[fit], lengths[fit])
++        d[pos] = compare(params, pairs[pos], lengths[ix], ll[ix[:, None], pairs[pos]])
++    if not np.isfinite(d).all():
++        raise ValueError("Missing calibrated pairs")
++    adjusted = gap - WEIGHT * d
++    new = old.copy()
++    new[rows[adjusted < 0]] = pairs[adjusted < 0, 1]
++    target = answers[rows]
++    has_winner = target == pairs[:, 0]
++    has_runner = target == pairs[:, 1]
++    valid = has_winner | has_runner
++
++    def loss(margin):
++        return np.logaddexp(0.0, np.where(has_winner, -margin, margin))[valid].mean()
++
++    changed = adjusted < 0
++    print("Original winner correct", int(has_winner.sum()))
++    print("Runner-up correct", int(has_runner.sum()))
++    print("Neither label correct", int((~valid).sum()))
++    print("Changed but neither correct", int((changed & ~valid).sum()))
++    # Keep the number of replacements fixed. Flip only the closest baseline calls.
++    same_count = np.argsort(gap, kind="stable")[: changed.sum()]
++    print(
++        "Net from switching the smallest gaps",
++        int(has_runner[same_count].sum() - has_winner[same_count].sum()),
++    )
++    print("Margin     read  changed  gained  lost")
++    for lower, upper in ((0, 0.25), (0.25, 0.5), (0.5, 1.0), (1.0, 1.75)):
++        eligible = (gap >= lower) & (gap < upper)
++        take = eligible & changed
++        print(
++            f"{lower:4.2f}-{upper:4.2f} {eligible.sum():5} {take.sum():8} {(take & has_runner).sum():7} {(take & has_winner).sum():5}"
++        )
++    for description, subset in [("Correction", has_runner), ("Mistake", has_winner)]:
++        cases = np.flatnonzero(changed & subset)
++        if not len(cases):
++            continue
++        k = cases[len(cases) // 2]
++        i = rows[k]
++        print(
++            description,
++            train.id.iloc[i],
++            labels[old[i]],
++            "to",
++            labels[new[i]],
++            "gap",
++            round(float(gap[k]), 4),
++            "weighted vote",
++            round(float(WEIGHT * d[k]), 4),
++        )
++
++    print("Read", len(rows), "pairs, with the true label present in", int(valid.sum()))
++    print("Conditional log loss", round(loss(gap), 5), "to", round(loss(adjusted), 5))
++    print(
++        "Changed",
++        (old != new).sum(),
++        "corrected",
++        ((new == answers) & (old != new)).sum(),
++        "lost",
++        ((old == answers) & (old != new)).sum(),
++    )
++    print(
++        "Correct choices gained per fold",
++        [
++            int(
++                np.sum((new == answers) & (fold == j))
++                - np.sum((old == answers) & (fold == j))
++            )
++            for j in range(5)
++        ],
++    )
++
++    def ba(p):
++        return np.mean(
++            np.bincount(answers, weights=(p == answers)) / np.bincount(answers)
++        )
++
++    if curve:
++        import csv
++
++        changes = list(
++            sensitivity(
++                gap,
++                d,
++                pairs,
++                valid,
++                has_winner,
++                has_runner,
++                np.bincount(answers),
++                ba(old),
++            )
++        )
++        if (
++            abs(float(changes[round(100 * WEIGHT)]["balanced_accuracy"]) - ba(new))
++            > 1e-6
++        ):
++            raise ValueError("Sensitivity and full predictions disagree")
++        with curve.open("x", newline="", encoding="utf-8") as file:
++            writer = csv.DictWriter(file, fieldnames=list(changes[0]))
++            writer.writeheader()
++            writer.writerows(changes)
++        print("Saved 101 settings with fixed training predictions to", curve)
++
++    print("Balanced accuracy")
++    for name, p in [
++        ("ATLAS alone", ll.argmax(1)),
++        ("Qwen alone", old),
++        ("Qwen with a second opinion", new),
++    ]:
++        print(f"{name:<28} {ba(p):.5f}")
++    # Prompt resampling recomputes each class denominator, including a missing training row.
++    rng = np.random.default_rng(315)
++    change = (new == answers).astype(int) - (old == answers).astype(int)
++    boot = rng.multinomial(
++        len(groups), np.full(len(groups), 1.0 / len(groups)), size=10000
++    )
++    totals = np.zeros((len(groups), len(labels)), dtype=float)
++    increments = np.zeros_like(totals)
++    np.add.at(totals, (prompt, answers), 1)
++    np.add.at(increments, (prompt, answers), change)
++    delta = ((boot @ increments) / np.maximum(boot @ totals, 1)).mean(1)
++    print(
++        "Prompt bootstrap 95% interval for change",
++        np.quantile(delta, [0.025, 0.975]).round(5),
++    )
++    return new
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    for name in ("competition", "features", "atlas", "base"):
++        ap.add_argument("--" + name, type=Path)
++    ap.add_argument("--keep-kimi", action="store_true")
++    ap.add_argument(
++        "--curve",
++        type=Path,
++        help="New CSV file for 101 weights in [0, 1]. Existing files are kept.",
++    )
++    args = ap.parse_args()
++    comp = use_folder(args.competition, "competitions/name-that-llm")
++    features = use_folder(
++        args.features, "datasets/siddhantrajhans/name-that-llm-pipeline-code"
++    )
++    atlas = use_folder(args.atlas, "datasets/harshitakumari256/ntl-atlas-bundle")
++    base = args.base
++    if not base:
++        base = next(
++            p.parent
++            for p in Path("/kaggle/input").rglob("tokenizer.json")
++            if "/qwen-3/transformers/4b-base/1/" in str(p).lower()
++        )
++    cfg = json.loads((atlas / "atlas_config.json").read_text())
++    labels = sorted(cfg["labels"])
++    train, ll, answers = read_train(
++        comp / "train.csv", atlas / "oof_all.parquet", labels, cfg["labels"]
++    )
++    qwen = read_qwen(features, train, labels)
++    tokenizer = Tokenizer.from_file(str(base / "tokenizer.json"))
++    tokens = tokenizer.encode_batch(train.text.tolist(), add_special_tokens=False)
++    lengths = np.array([min(len(t.ids) + 1, cfg["max_len"]) for t in tokens])
++    replay(train, labels, qwen, ll, answers, lengths, args.keep_kimi, args.curve)
++    print("The inference ensemble and its test-set score are separate from this check.")
++
++
++if __name__ == "__main__":
++    main()
+### module check_kimi_plan.py
+--- 
++++ 
+@@ -1 +1,106 @@
++"""Optional CPU exercise using out-of-fold Qwen3.8-27B predictions on training prompts.
+ 
++Run this file with the adjacent kimi_plan.py and the two public inputs already
++attached to the notebook. No test labels, language models or accelerators are used.
++"""
++
++import argparse
++from pathlib import Path
++
++import numpy as np
++import pandas as pd
++
++from kimi_plan import GLM_POSITIONS_FOR_KIMI, kimi_margin, shared_priority
++
++
++def resolve(given, relative, name):
++    if given:
++        return given
++    root = Path("/kaggle/input")
++    return next(d for d in [root / relative / name, root / name] if d.is_dir())
++
++
++def select_by_cost(order, cost, budget):
++    return order[np.cumsum(cost[order]) <= budget]
++
++
++def compare(frame, lp, labels, positions, limit, share, soften=False):
++    """Which rows get a likelihood under each policy, before any new prediction?"""
++    glm = [labels.index("glm-5.3"), labels.index("glm-5.3-flash")]
++    rank, gap = kimi_margin(lp, labels)
++    top_glm = np.isin(lp.argmax(1), glm)
++    close = (rank <= 3) & (gap < 2.0) & ~top_glm
++    mass = np.exp(lp[:, glm]).sum(1)
++    order = np.argsort(-mass, kind="stable")
++    if soften:
++        order = shared_priority(lp, labels, order)
++    order = order[: int(0.40 * len(lp))]
++    main = select_by_cost(order, positions, limit - share)
++    side = np.zeros(0, dtype=int)
++    if share:
++        pending = rank <= 3
++        pending[main] = False
++        extra = np.flatnonzero(pending)
++        extra = extra[np.argsort(gap[extra], kind="stable")]
++        side = select_by_cost(extra, positions, share)
++        # If the reserved space did not fill, restore primary rows first.
++        main = select_by_cost(order, positions, limit - positions[side].sum())
++        side = side[~np.isin(side, main)]
++    used = np.r_[main, side]
++    assert len(np.unique(used)) == len(used) and positions[used].sum() <= limit
++    # Labels are used for reporting only, after the queue has been selected.
++    actual = frame.model.isin(("glm-5.3", "glm-5.3-flash")).to_numpy()
++    return dict(
++        primary=len(main),
++        extra=len(side),
++        positions=int(positions[used].sum()),
++        covered=int(close[used].sum()),
++        close=int(close.sum()),
++        glm=int(actual[main].sum()),
++        actual_glm=int(actual.sum()),
++    )
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--competition", type=Path)
++    ap.add_argument("--features", type=Path)
++    a = ap.parse_args()
++    comp = resolve(a.competition, "competitions", "name-that-llm")
++    src = resolve(a.features, "datasets/siddhantrajhans", "name-that-llm-pipeline-code")
++    train = pd.read_csv(comp / "train.csv", dtype={"id": str})
++    with np.load(src / "oof__q38r4__oof.npz", allow_pickle=False) as raw:
++        labels = raw["labels"].tolist()
++        scores = pd.DataFrame(raw["lp"].astype(float), index=raw["ids"])
++    token_counts = pd.read_parquet(
++        src / "pb_train_int4_d9.parquet", columns=["id", "glm53:n_tok"]
++    ).set_index("id")
++    assert train.id.is_unique and scores.index.is_unique and token_counts.index.is_unique
++    assert set(train.id) == set(scores.index) == set(token_counts.index)
++    assert sorted(train.model.unique()) == sorted(labels) and len(labels) == 18
++    lp = scores.loc[train.id].to_numpy()
++    assert np.isfinite(lp).all() and np.allclose(np.exp(lp).sum(1), 1.0)
++    positions = 1 + token_counts.loc[train.id, "glm53:n_tok"].to_numpy(dtype=int)
++    assert positions.min() >= 18 and positions.max() <= 513
++    # Scale both fixed budgets by the same factor because train has fewer passages.
++    limit = int(184_000 * len(train) / 4_000)
++    reserve = int(GLM_POSITIONS_FOR_KIMI * len(train) / 4_000)
++    print("Rows", len(train), "prompts", train.prompt_id.nunique(), "position cap", limit)
++    for name, share, soften in [
++        ("GLM only", 0, False),
++        ("Reserve", reserve, False),
++        ("Reorder", reserve, True),
++    ]:
++        r = compare(train, lp, labels, positions, limit, share, soften)
++        print(
++            f"{name:9}  {r['positions']:,} positions  {r['primary']} paired GLM rows  "
++            f"{r['extra']} extra references  close Kimi coverage {r['covered']}/{r['close']}  "
++            f"GLM labels in primary {r['glm']}/{r['actual_glm']}"
++        )
++    print(
++        "This exercise measures availability of a comparison. It does not run Kimi or predict its accuracy."
++    )
++
++
++if __name__ == "__main__":
++    main()
+### module compare_weights.html
+--- 
++++ 
+@@ -1 +1,151 @@
+-
++<!doctype html>
++<html lang="en">
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width,initial-scale=1">
++<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
++<title>When should the runner-up win? | Name That LLM</title>
++<style>
++*{box-sizing:border-box}
++body{margin:0;color:#152d41;background:#edf2f3;font:16px/1.48 system-ui,sans-serif}
++main{max-width:900px;margin:auto;padding:28px 20px 24px}
++h1,h2,p,dl,dd{margin:0}
++header{color:#f9faf7;background:#102b41;padding:28px 32px;border-radius:17px 17px 0 0}
++small{font:650 12px/1.4 system-ui,sans-serif;letter-spacing:1.6px;color:#8fe6cf}
++h1{font:500 clamp(31px,5vw,48px)/1.11 Georgia,serif;letter-spacing:-.025em;margin:11px 0}
++header p{max-width:680px;font-size:16px;color:#d9e8ee}
++form{background:white;padding:22px 32px;border-radius:0 0 17px 17px}
++fieldset{margin:0;padding:0;min-width:0;border:0}
++legend{font-size:15px;font-weight:650;margin-bottom:12px;padding:0}
++input{position:absolute;opacity:0;width:1px;height:1px}
++label{display:inline-block;width:calc((100% - 30px)/6);margin-right:6px;text-align:center;
++  cursor:pointer;border:1px solid #b9cbd4;border-radius:7px;font-size:16px;
++  padding:10px 0;color:#344e62;font-variant-numeric:tabular-nums}
++label:last-of-type{margin:0}
++label:hover{background:#e0eeef}
++input:focus-visible+label{outline:3px solid #cd7828;outline-offset:2px}
++input:checked+label{background:#0b6759;color:white;border-color:#0b6759;font-weight:bold}
++section{display:none}
++section h2{font-size:16px;font-weight:550;margin:20px 0 12px}
++b{font-weight:730}
++dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
++dl>div{background:#f0f5f5;border-radius:8px;padding:13px 16px}
++dt{font-size:14px;color:#334c5d}
++dd{font-size:clamp(20px,4vw,32px);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
++dd strong{color:#056956;font-weight:650}
++.row{display:grid;grid-template-columns:117px 1fr 30px;align-items:center;
++  gap:10px;margin:11px 0;font-size:15px}
++.row b{text-align:right;font-variant-numeric:tabular-nums}
++.track{background:#eff3f5;border-radius:4px;overflow:hidden}
++i{display:block;width:var(--part);background:#148473;height:16px}
++.lost i{background:#d37640}
++.other i{background:#8097a8}
++p.note{font-size:14px;line-height:1.5;color:#476071}
++.insight{padding:14px 16px;margin:17px 0 8px;border-left:4px solid #15947c;background:#eff8f5;font-size:15px}
++footer{padding:19px 6px;color:#415869;font-size:13px}
++footer p+p{margin-top:8px}
++a{color:#095d68;text-underline-offset:3px}
++@media(max-width:550px){
++  main{padding:10px}
++  form,header{padding:20px 15px}
++  label{padding:11px 0;font-size:13px;width:calc((100% - 20px)/6);margin-right:4px}
++  dl{gap:4px}
++  dl>div{padding:8px 6px}
++  dt{font-size:12px;line-height:1.15;min-height:2.4em}
++  dd{font-size:clamp(15px,4.6vw,22px)}
++  .row{grid-template-columns:90px 1fr 24px;gap:6px;font-size:14px}
++  p.insight{font-size:14px}
++}
++#w0:checked~.at0,#w20:checked~.at20,#w40:checked~.at40,#w60:checked~.at60,#w80:checked~.at80,#w100:checked~.at100{display:block}
++</style>
++<main>
++<header>
++<small>NAME THAT LLM &nbsp; / &nbsp; TRAINING REPLAY</small>
++<h1>When should the runner-up win?</h1>
++<p>Qwen picks two authors. ATLAS compares them. Choose how much evidence ATLAS must supply to overturn Qwen’s first choice.</p>
++</header>
++<form>
++<fieldset>
++<legend>Weight on the ATLAS vote</legend>
++<input type="radio" id="w0" name="weight"><label for="w0">0.00</label><input type="radio" id="w20" name="weight"><label for="w20">0.20</label><input type="radio" id="w40" name="weight" checked><label for="w40">0.40</label><input type="radio" id="w60" name="weight"><label for="w60">0.60</label><input type="radio" id="w80" name="weight"><label for="w80">0.80</label><input type="radio" id="w100" name="weight"><label for="w100">1.00</label>
++<section class="at0">
++<h2>Weight 0.00 changes <b>0 of 471</b> close calls</h2>
++<dl>
++<div><dt>Net correct</dt><dd><strong>+0</strong></dd></div>
++<div><dt>Balanced accuracy</dt><dd>0.66906</dd></div>
++<div><dt>Pair log loss</dt><dd>0.66074</dd></div>
++</dl>
++<div class="row wins"><span>Corrected</span><div class="track" aria-hidden="true"><i style="--part:0.000%"></i></div><b>0</b></div>
++<div class="row lost"><span>Lost</span><div class="track" aria-hidden="true"><i style="--part:0.000%"></i></div><b>0</b></div>
++<div class="row other"><span>Still wrong</span><div class="track" aria-hidden="true"><i style="--part:0.000%"></i></div><b>0</b></div>
++<p class="insight">Qwen decides alone. Of 471 close calls, the winner is right on 232 and the runner-up on 146. The right model is absent from the top two on the other 93.</p>
++</section>
++<section class="at20">
++<h2>Weight 0.20 changes <b>28 of 471</b> close calls</h2>
++<dl>
++<div><dt>Net correct</dt><dd><strong>+15</strong></dd></div>
++<div><dt>Balanced accuracy</dt><dd>0.67461</dd></div>
++<div><dt>Pair log loss</dt><dd>0.64561</dd></div>
++</dl>
++<div class="row wins"><span>Corrected</span><div class="track" aria-hidden="true"><i style="--part:56.250%"></i></div><b>18</b></div>
++<div class="row lost"><span>Lost</span><div class="track" aria-hidden="true"><i style="--part:9.375%"></i></div><b>3</b></div>
++<div class="row other"><span>Still wrong</span><div class="track" aria-hidden="true"><i style="--part:21.875%"></i></div><b>7</b></div>
++<p class="insight">A small vote fixes 18 mistakes at a cost of 3 correct answers. Try 0.40. The same net gain hides seven more wins and seven more losses.</p>
++</section>
++<section class="at40">
++<h2>Weight 0.40 changes <b>47 of 471</b> close calls</h2>
++<dl>
++<div><dt>Net correct</dt><dd><strong>+15</strong></dd></div>
++<div><dt>Balanced accuracy</dt><dd>0.67461</dd></div>
++<div><dt>Pair log loss</dt><dd>0.64088</dd></div>
++</dl>
++<div class="row wins"><span>Corrected</span><div class="track" aria-hidden="true"><i style="--part:78.125%"></i></div><b>25</b></div>
++<div class="row lost"><span>Lost</span><div class="track" aria-hidden="true"><i style="--part:31.250%"></i></div><b>10</b></div>
++<div class="row other"><span>Still wrong</span><div class="track" aria-hidden="true"><i style="--part:37.500%"></i></div><b>12</b></div>
++<p class="insight">Twice the weight of 0.20 changes 19 more answers. Seven help, seven hurt and five stay wrong. The net gain is identical, but the probabilities improve.</p>
++</section>
++<section class="at60">
++<h2>Weight 0.60 changes <b>61 of 471</b> close calls</h2>
++<dl>
++<div><dt>Net correct</dt><dd><strong>+10</strong></dd></div>
++<div><dt>Balanced accuracy</dt><dd>0.67276</dd></div>
++<div><dt>Pair log loss</dt><dd>0.64506</dd></div>
++</dl>
++<div class="row wins"><span>Corrected</span><div class="track" aria-hidden="true"><i style="--part:81.250%"></i></div><b>26</b></div>
++<div class="row lost"><span>Lost</span><div class="track" aria-hidden="true"><i style="--part:50.000%"></i></div><b>16</b></div>
++<div class="row other"><span>Still wrong</span><div class="track" aria-hidden="true"><i style="--part:59.375%"></i></div><b>19</b></div>
++<p class="insight">Compared with 0.40, another 14 answers change. Only one more mistake is fixed and six correct answers are lost.</p>
++</section>
++<section class="at80">
++<h2>Weight 0.80 changes <b>79 of 471</b> close calls</h2>
++<dl>
++<div><dt>Net correct</dt><dd><strong>+9</strong></dd></div>
++<div><dt>Balanced accuracy</dt><dd>0.67239</dd></div>
++<div><dt>Pair log loss</dt><dd>0.65631</dd></div>
++</dl>
++<div class="row wins"><span>Corrected</span><div class="track" aria-hidden="true"><i style="--part:96.875%"></i></div><b>31</b></div>
++<div class="row lost"><span>Lost</span><div class="track" aria-hidden="true"><i style="--part:68.750%"></i></div><b>22</b></div>
++<div class="row other"><span>Still wrong</span><div class="track" aria-hidden="true"><i style="--part:81.250%"></i></div><b>26</b></div>
++<p class="insight">This recovers six more correct answers than 0.40. It also loses twelve more. The extra influence cuts the net gain from fifteen to nine.</p>
++</section>
++<section class="at100">
++<h2>Weight 1.00 changes <b>88 of 471</b> close calls</h2>
++<dl>
++<div><dt>Net correct</dt><dd><strong>+4</strong></dd></div>
++<div><dt>Balanced accuracy</dt><dd>0.67054</dd></div>
++<div><dt>Pair log loss</dt><dd>0.67304</dd></div>
++</dl>
++<div class="row wins"><span>Corrected</span><div class="track" aria-hidden="true"><i style="--part:96.875%"></i></div><b>31</b></div>
++<div class="row lost"><span>Lost</span><div class="track" aria-hidden="true"><i style="--part:84.375%"></i></div><b>27</b></div>
++<div class="row other"><span>Still wrong</span><div class="track" aria-hidden="true"><i style="--part:93.750%"></i></div><b>30</b></div>
++<p class="insight">Giving ATLAS its full vote fixes 31 mistakes but loses 27 correct choices. Pair log loss rises above the Qwen baseline. Both models use some of the same evidence.</p>
++</section>
++<p class="note">Balanced accuracy covers 2,699 training passages. Pair log loss uses the 378 close calls where one of the two candidates is right. Lower loss is better.</p>
++</fieldset>
++</form>
++<footer>
++<p><b>How it works.</b> The second author wins when the weight times the calibrated ATLAS log odds exceeds Qwen’s lead. The two readers are fixed. Calibration uses five folds grouped by prompt. Several settings were explored on these data.</p>
++<p>Training data only. To reproduce all 101 weights, run <code>python check_duels.py --keep-kimi --curve curve.csv</code> with the public inputs listed in the notebook.</p>
++<p>Kirill Tymchishin · <a href="https://www.kaggle.com/competitions/name-that-llm">Name That LLM</a> · <a href="https://www.kaggle.com/datasets/siddhantrajhans/name-that-llm-pipeline-code/versions/1">Qwen predictions, Siddhant Rajhans et al.</a> · <a href="https://www.kaggle.com/datasets/harshitakumari256/ntl-atlas-bundle/versions/1">ATLAS, Harshita Kumari</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
++</footer>
++</main>
++</html>
+### module duel_apply.py
+--- 
++++ 
+@@ -1 +1,225 @@
+-
++"""An optional final comparison. Require both workers and preserve the validated file on failure."""
++
++import hashlib
++import json
++import os
++import subprocess
++import sys
++import time
++from pathlib import Path
++from tempfile import TemporaryDirectory
++
++import atlas_rules as rules
++import kimi_plan
++import numpy as np
++import pandas as pd
++
++MAX_POSITIONS = 500_000
++MIN_BUDGET = 780
++MAX_BUDGET = 1800
++FINAL_RESERVE = 600
++
++
++def folders(root):
++    """Find only the two expected public mounts."""
++    slug = "ntl-atlas-bundle"
++    adapter = next(
++        p for p in (root / "datasets/harshitakumari256" / slug, root / slug) if p.is_dir()
++    )
++    for name, expected in (
++        ("atlas_config.json", "7fc2a48025875946756bac4936221ea05440b6a107b445db94a4540412f43adc"),
++        ("oof_all.parquet", "59088858785c577abc4d8f4f0a007cc3576521ccb9bfd41c22797e6373236798"),
++    ):
++        if hashlib.sha256((adapter / name).read_bytes()).hexdigest() != expected:
++            raise ValueError(f"Unrecognized ATLAS asset {name}")
++    if (adapter / "atlas_trainable.safetensors").stat().st_size != 518202304:
++        raise ValueError("Missing full adapter")
++    bases = [
++        p.parent
++        for p in root.rglob("tokenizer.json")
++        if "/qwen-3/transformers/4b-base/1/" in str(p).lower()
++    ]
++    if len(bases) != 1:
++        raise ValueError("Expected one Qwen3-4B-Base model")
++    return bases[0], adapter
++
++
++def sizes(tokenizer, frame):
++    raw = tokenizer.encode_batch(frame.text.tolist(), add_special_tokens=False)
++    return np.array([min(len(obj.ids) + 1, 384) for obj in raw], dtype=np.int64)
++
++
++def partition(lengths):
++    """Give the next longest pair to the device with fewer positions so far."""
++    totals = [0, 0]
++    groups = [[], []]
++    for i in np.argsort(-lengths, kind="stable"):
++        device = int(totals[0] > totals[1])
++        groups[device].append(int(i))
++        totals[device] += 2 * (int(lengths[i]) + 8)
++    return [np.asarray(block, dtype=np.int64) for block in groups]
++
++
++def collect(path, requested):
++    with np.load(path, allow_pickle=False) as result:
++        for tag, column in (
++            ("ids", "id"),
++            ("a", "first_label"),
++            ("b", "second_label"),
++            ("n", "n_tokens"),
++        ):
++            if result[tag].tolist() != requested[column].tolist():
++                raise ValueError(f"Unexpected ATLAS reply for {column}")
++        values = result["values"]
++        if (
++            values.shape != (len(requested), 2)
++            or values.dtype.kind != "f"
++            or not np.isfinite(values).all()
++            or values.max() > 1e-4
++        ):
++            raise ValueError("Expected two finite mean log probabilities per passage")
++        return values
++
++
++def run_both(request, base, adapter, scratch, stop):
++    groups = partition(request.n_tokens.to_numpy())
++    scores = np.full((len(request), 2), np.nan)
++    with TemporaryDirectory(dir=scratch, prefix="pairs-") as folder:
++        workers = []
++        try:
++            for device, rows in enumerate(groups):
++                src = Path(folder) / f"rows_{device}.parquet"
++                dst = Path(folder) / f"part_{device}.npz"
++                request.iloc[rows].to_parquet(src, index=False)
++                cmd = [
++                    sys.executable,
++                    "-u",
++                    str(Path(__file__).with_name("duel_worker.py")),
++                    "--base",
++                    str(base),
++                    "--adapter",
++                    str(adapter),
++                    "--request",
++                    str(src),
++                    "--output",
++                    str(dst),
++                    "--device",
++                    str(device),
++                    "--deadline",
++                    str(stop),
++                ]
++                process = subprocess.Popen(
++                    cmd,
++                    env={
++                        **os.environ,
++                        "OMP_NUM_THREADS": "1",
++                        "MKL_NUM_THREADS": "1",
++                        "OPENBLAS_NUM_THREADS": "1",
++                    },
++                )
++                workers.append((process, dst, rows))
++            for process, dst, rows in workers:
++                if process.wait(timeout=max(0.1, stop - time.monotonic())) != 0:
++                    raise RuntimeError("ATLAS worker failed")
++                scores[rows] = collect(dst, request.iloc[rows])
++        finally:
++            for process, _, _ in workers:
++                if process.poll() is None:
++                    process.kill()
++                process.wait()
++    return scores
++
++
++def propose(frame, baseline, labels, logits, locked, moments, tokenizer, keep_kimi, read):
++    current = np.array([labels.index(x) for x in baseline.model])
++    rows, pairs, gap = rules.request(frame, logits, current, locked, labels, keep_kimi)
++    if len(rows) < 48:
++        raise ValueError("Too few close pairs")
++    lengths = sizes(tokenizer, frame.iloc[rows])
++    cumulative = np.cumsum(2 * (lengths + 8))
++    n = int((cumulative <= MAX_POSITIONS).sum())
++    rows, pairs, gap, lengths = rows[:n], pairs[:n], gap[:n], lengths[:n]
++    if n < 48:
++        raise ValueError("Too few pairs fit")
++    request = frame.iloc[rows][["id", "text"]].copy().reset_index(drop=True)
++    request["first_label"] = np.asarray(labels)[pairs[:, 0]]
++    request["second_label"] = np.asarray(labels)[pairs[:, 1]]
++    request["n_tokens"] = lengths
++    values = read(request)
++    delta = rules.compare(moments, pairs, lengths, values)
++    replace = rules.WEIGHT * delta > gap
++    changes = int(replace.sum())
++    if changes > 0.25 * n or changes > 0.08 * len(frame):
++        raise ValueError("ATLAS changed too many answers")
++    predicted = current.copy()
++    predicted[rows[replace]] = pairs[replace, 1]
++    if (predicted[locked] != current[locked]).any() or np.sum(predicted != current) != changes:
++        raise ValueError("Unexpected change outside the pair queue")
++    result = baseline.copy()
++    result["model"] = np.asarray(labels)[predicted]
++    return result, {"read": n, "positions": int(cumulative[n - 1]), "changed": changes}
++
++
++def run(
++    test,
++    output,
++    labels,
++    base,
++    refined,
++    posterior,
++    keep_kimi,
++    started,
++    validate,
++    root=Path("/kaggle/input"),
++    scratch=Path("/kaggle/temp"),
++):
++    report = {"status": "skipped"}
++    begin = time.monotonic()
++    try:
++        from tokenizers import Tokenizer
++
++        seconds = started + 9 * 3600 - FINAL_RESERVE - time.time()
++        if seconds < MIN_BUDGET:
++            raise TimeoutError("Not enough time for two conditional reads")
++        stop = begin + min(MAX_BUDGET, seconds)
++        backbone, adapter = folders(root)
++        cfg = json.loads((adapter / "atlas_config.json").read_text())
++        tokenizer = Tokenizer.from_file(str(backbone / "tokenizer.json"))
++        tr, ll, target = rules.read_train(
++            Path(test).with_name("train.csv"), adapter / "oof_all.parquet", labels, cfg["labels"]
++        )
++        moments = rules.fit_pairs(ll, target, sizes(tokenizer, tr))
++        frame = pd.read_csv(test, dtype={"id": str})
++        frame["text"] = frame.text.fillna("").astype(str)
++        prior = validate(output)
++        if not frame.id.is_unique or prior.id.tolist() != frame.id.tolist():
++            raise ValueError("Unexpected test order")
++        logits, locked = kimi_plan.decision_scores(refined, base, labels, posterior)
++
++        def read(request):
++            return run_both(request, backbone, adapter, scratch, stop)
++
++        candidate, counts = propose(
++            frame, prior, labels, logits, locked, moments, tokenizer, keep_kimi, read
++        )
++        if time.monotonic() > stop:
++            raise TimeoutError("Late pair results")
++        temporary = Path(output).with_name(".paired_candidate.parquet")
++        try:
++            candidate.to_parquet(temporary, index=False)
++            verified = validate(temporary)
++            if (
++                verified.id.tolist() != frame.id.tolist()
++                or verified.model.tolist() != candidate.model.tolist()
++            ):
++                raise ValueError("Pair result changed during serialization")
++            os.replace(temporary, output)
++        finally:
++            temporary.unlink(missing_ok=True)
++        report.update(status="applied", **counts)
++    # A failure in this optional pass must leave the already validated file usable.
++    except Exception as exc:  # noqa: BLE001
++        report["reason"] = repr(exc)[:200]
++    report["seconds"] = round(time.monotonic() - begin, 1)
++    print("ATLAS", report, flush=True)
++    return report
+### module duel_worker.py
+--- 
++++ 
+@@ -1 +1,96 @@
++"""Score a length-sorted batch of close decisions on one offline device."""
+ 
++import argparse
++import os
++import time
++from pathlib import Path
++
++os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
++
++import atlas_duel
++import numpy as np
++import pandas as pd
++import torch
++
++
++def batches(lengths, positions=3072, prefix=8):
++    """Keep both source conditions of an answer in the same batch."""
++    pending = []
++    longest = 0
++    for i in np.argsort(-lengths, kind="stable"):
++        if pending and 2 * (len(pending) + 1) * (longest + prefix) > positions:
++            yield pending
++            pending = []
++        if not pending:
++            longest = lengths[i]
++        if 2 * (longest + prefix) > positions:
++            raise ValueError("An individual pair exceeds the batch budget")
++        pending.append(int(i))
++    if pending:
++        yield pending
++
++
++def predict(frame, reader, tokenizer, cfg, deadline):
++    """Reject incomplete output. The parent can fall back to an existing parquet."""
++    labels = cfg["labels"]
++    pairs = np.array(
++        [
++            [labels.index(a), labels.index(b)]
++            for a, b in zip(frame.first_label, frame.second_label, strict=True)
++        ]
++    )
++    tokens = atlas_duel.encode(tokenizer, frame.text, reader.eos, reader.max_tokens)
++    lengths = np.array([len(s) for s in tokens])
++    if not np.array_equal(lengths, frame.n_tokens):
++        raise ValueError("The parent and worker tokenizers disagree")
++    result = np.full((len(frame), 2), np.nan)
++    for batch in batches(lengths):
++        if time.monotonic() > deadline:
++            raise TimeoutError("Pair reader stopped at a safe batch boundary")
++        scores = reader.score([tokens[i] for i in batch], pairs[batch])
++        if scores.shape != (len(batch), 2):
++            raise ValueError("Wrong score dimensions")
++        result[batch] = scores
++    if not np.isfinite(result).all():
++        raise ValueError("Missing ATLAS likelihoods")
++    return {
++        "ids": frame.id.to_numpy(dtype=str),
++        "a": frame.first_label.to_numpy(dtype=str),
++        "b": frame.second_label.to_numpy(dtype=str),
++        "n": lengths,
++        "values": result,
++    }
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    for key in ("base", "adapter", "request", "output"):
++        parser.add_argument("--" + key, type=Path, required=True)
++    parser.add_argument("--deadline", type=float, required=True)
++    parser.add_argument("--device", type=int, choices=[0, 1], required=True)
++    args = parser.parse_args()
++    if torch.cuda.device_count() != 2:
++        raise RuntimeError("Two GPUs required for the pair reader")
++    torch.cuda.set_device(args.device)
++    torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = False
++    data = pd.read_parquet(args.request)
++    if not data.id.is_unique or data.empty:
++        raise ValueError("Invalid request")
++    started = time.monotonic()
++    reader, tokenizer, cfg = atlas_duel.load(args.base, args.adapter, f"cuda:{args.device}")
++    out = predict(data, reader, tokenizer, cfg, args.deadline)
++    np.savez(args.output, **out)
++    print(
++        "ATLAS device",
++        args.device,
++        "paired",
++        len(data),
++        "texts in",
++        round(time.monotonic() - started, 1),
++        "s",
++        flush=True,
++    )
++
++
++if __name__ == "__main__":
++    main()
+### module kimi_apply.py
+--- 
++++ 
+@@ -1 +1,140 @@
++"""Apply a single optional vote only after its IDs, labels and scope are verified."""
+ 
++import os
++from pathlib import Path
++import subprocess
++import sys
++from tempfile import TemporaryDirectory
++import time
++
++import numpy as np
++import pandas as pd
++
++import kimi_plan as plan
++
++
++def apply_vote(path, frame, labels, scores, locked, previous, reference):
++    """Check both the request and reply. A changed row must be in the planned queue."""
++    q, paired = plan.candidates(scores, labels, previous, locked, reference)
++    with np.load(path, allow_pickle=False) as z:
++        idx = z["rows"]
++        if (
++            idx.dtype.kind not in "iu"
++            or idx.ndim != 1
++            or len(idx) == 0
++            or np.any(idx < 0)
++            or np.any(idx >= len(frame))
++            or z["ids"].tolist() != frame.id.iloc[idx].tolist()
++            or z["labels"].tolist() != list(labels)
++            or not np.isin(idx, q).all()
++        ):
++            raise ValueError("Kimi row or label alignment failed")
++        compare = z["contrast"]
++        if compare.dtype != bool or compare.shape != (len(idx),) or np.any(compare & ~paired[idx]):
++            raise ValueError("Unmatched Kimi contrast")
++        pred = plan.update(
++            frame, labels, scores, previous, locked, idx, z["probe"], z["shift"], compare
++        )
++    changed = pred != previous
++    if np.any(changed & locked):
++        raise ValueError("A protected decision was changed")
++    return pred, dict(read=len(idx), paired=int(compare.sum()), changed=int(changed.sum()))
++
++
++def run(
++    test,
++    output,
++    labels,
++    base,
++    refined,
++    posterior,
++    started,
++    validate,
++    root=Path("/kaggle/input"),
++    scratch=Path("/kaggle/temp"),
++):
++    """A failed, skipped or late process always leaves the previous file in place."""
++    report = {"status": "skipped"}
++    start = time.monotonic()
++    try:
++        # Leave 30 minutes for the four-tag reader, the final check and startup variance.
++        seconds = started + 9 * 3600 - 1800 - time.time()
++        if seconds < plan.PROBE_SECONDS:
++            raise TimeoutError("Insufficient time for Kimi")
++        plan.verify_inputs(root)
++        frame = pd.read_csv(test, dtype={"id": str})
++        frame["text"] = frame.text.fillna("").astype(str)
++        baseline = validate(output)
++        if baseline.id.tolist() != frame.id.tolist():
++            raise ValueError("Test order changed")
++        current = np.array([labels.index(n) for n in baseline.model])
++        scores, locked = plan.decision_scores(refined, base, labels, posterior)
++        cache = scratch / "v1-work/kimi_reference.npz"
++        ref = plan.load_reference(cache, frame)
++        queue, _ = plan.candidates(scores, labels, current, locked, ref)
++        if len(queue) < 24:
++            raise ValueError("Too few close calls for a Kimi pass")
++        # Bound the optional reader independently of the rest of the pipeline.
++        stop = start + min(5_000, seconds)
++        with TemporaryDirectory(dir=scratch, prefix="kimi-") as wd:
++            tmp = Path(wd)
++            source = tmp / "plan.npz"
++            result = tmp / "result.npz"
++            np.savez(
++                source,
++                ids=frame.id.to_numpy(dtype=str),
++                labels=np.asarray(labels, dtype=str),
++                scores=scores,
++                current=current,
++                locked=locked,
++            )
++            cmd = [
++                sys.executable,
++                "-u",
++                str(Path(__file__).with_name("kimi_worker.py")),
++                "--test",
++                str(test),
++                "--request",
++                str(source),
++                "--reference",
++                str(cache),
++                "--output",
++                str(result),
++                "--deadline",
++                str(stop),
++                "--root",
++                str(root),
++            ]
++            subprocess.run(
++                cmd,
++                check=True,
++                timeout=max(1.0, stop - time.monotonic()),
++                env=dict(
++                    os.environ,
++                    OMP_NUM_THREADS="1",
++                    MKL_NUM_THREADS="1",
++                    OPENBLAS_NUM_THREADS="1",
++                    TOKENIZERS_PARALLELISM="false",
++                ),
++            )
++            chosen, counts = apply_vote(result, frame, labels, scores, locked, current, ref)
++            candidate = baseline.copy()
++            candidate["model"] = np.asarray(labels)[chosen]
++            file = Path(output).with_name(".kimi_candidate.parquet")
++            try:
++                candidate.to_parquet(file, index=False)
++                verified = validate(file)
++                if (
++                    verified.model.tolist() != candidate.model.tolist()
++                    or verified.id.tolist() != frame.id.tolist()
++                ):
++                    raise ValueError("Kimi candidate changed on readback")
++                os.replace(file, output)
++            finally:
++                file.unlink(missing_ok=True)
++            report.update(status="applied", **counts)
++    except Exception as exc:
++        report["reason"] = repr(exc)[:260]
++    report["seconds"] = round(time.monotonic() - start, 1)
++    print("Kimi", report, flush=True)
++    return report
+### module kimi_plan.py
+--- 
++++ 
+@@ -1 +1,330 @@
+-
++"""Plan one Kimi-K3 pass, borrowing GLM scores from the existing INT4 read.
++
++The competition file is only touched by the notebook after a complete result.
++This module is CPU-only and operates on arrays or small JSON manifests.
++"""
++
++import hashlib
++import json
++from pathlib import Path
++
++import numpy as np
++
++# Manifest hashes refer to andy2709/kimi-k3-int3-t4 on Kaggle.
++# The first seven parts use version 1. Only part 7 is at version 2.
++PART_HASHES = [
++    "6ce61fcdf88187fb8a280309a77e09363cc9a1de88b16d13ba8e6e3ef53707ea",
++    "c440cb60f82fd86edc6cbc0d57ddea58ccad497eec9b702f9b61242b58f83629",
++    "d4eb9e3b3cd996fbe87a74de147d9237f78a9b670dd5e310bd483ab51356b9b1",
++    "ee950e2ac0d1317d6aab6e39ad90d762056af9b58f9e47a94ab913e06cd1c254",
++    "e4b38e489f0f6a1e3be36dd6d626b70f347f2dca60ac7611bcf7b49be0251479",
++    "56a2830fb6ad97eadc573ee4aca35e897a55a81979ce312502fc5d565e4b024b",
++    "deb07444588388c887716df5d9b3e8d81e67ef67e86293b06fa8f6ba5ec925bb",
++    "903694bcfee29a8f0d48ddabd690e2283ab601fb78dc8539f8a78511fb117155",
++]
++ARTIFACTS = {
++    "kimi_prefix.txt": "5f7d2da75aa736421e82f0194ed57dad4915b5c15cc3f0fc4f0faf15b2564b7a",
++    "kint3_fusion_d9i_top3_kp69.json": "d5d149fe04aac933245379828a41503efc38e37b83b9c06f7c6df9d93601162d",
++    "kprobe_d9_69_c01.npz": "f132c238e109e4d783b7ac23c53a00521cc06a25597b38548c815536de410165",
++}
++
++PROBE_LAYER = 69
++PROBE_WEIGHT = 0.10
++GLM_POSITIONS_FOR_KIMI = 20_000
++KIMI_POSITIONS = 104_000
++PROBE_SECONDS = 3_000
++FULL_SECONDS = 4_000
++CONTRAST = "kint3_fusion_d9i_top3_kp69.json"
++PROBE = "kprobe_d9_69_c01.npz"
++PREFIX = "kimi_prefix.txt"
++
++
++def digest(file):
++    return hashlib.sha256(file.read_bytes()).hexdigest()
++
++
++def verify_inputs(root=Path("/kaggle/input")):
++    def find(relative, name):
++        paths = [root / relative / name, root / name]
++        return next(p for p in paths if p.is_dir())
++
++    model = find("models/andy2709", "kimi-k3-int3-t4")
++    roots = []
++    shards = set()
++    for i, expected in enumerate(PART_HASHES):
++        version = 2 if i == 7 else 1
++        paths = [
++            p
++            for p in model.glob(f"*/int3-t4-p{i}/{version}")
++            if p.parent.parent.name.lower() == "pytorch"
++        ]
++        if len(paths) != 1:
++            raise ValueError(f"Expected exactly one mount for Kimi part {i}")
++        part = paths[0]
++        manifest = part / "manifest.json"
++        if digest(manifest) != expected:
++            raise ValueError(f"Unexpected Kimi part {i}")
++        spec = json.loads(manifest.read_bytes())
++        for path in part.glob("*.safetensors"):
++            if path.name in shards or path.stat().st_size != spec[path.name]["bytes"]:
++                raise ValueError(f"Invalid Kimi shard {path.name}")
++            shards.add(path.name)
++        if not i:
++            for name in ("config.json", "tiktoken.model"):
++                if digest(part / name) != spec[name]["sha256"]:
++                    raise ValueError(f"Unexpected Kimi {name}")
++        roots.append(part)
++    if shards != {f"model-{i:05}-of-00094.safetensors" for i in range(1, 95)}:
++        raise ValueError("Expected 94 unique Kimi shards")
++
++    data = find("datasets/siddhantrajhans", "name-that-llm-pipeline-code")
++    weights = find("datasets/siddhantrajhans", "name-that-llm-pipeline-weights")
++    for name, expected in ARTIFACTS.items():
++        if digest((weights if name == PROBE else data) / name) != expected:
++            raise ValueError(f"Unexpected Kimi input {name}")
++    return roots, data, weights
++
++
++def kimi_margin(z, labels):
++    k = labels.index("kimi-k3")
++    against = np.delete(z, k, axis=1).max(axis=1)
++    rank = 1 + np.sum(z > z[:, k, None], axis=1)
++    return rank, np.abs(z[:, k] - against)
++
++
++def shared_priority(scores, labels, order):
++    """Preserve the first fifth. Reorder the rest with a flatter two-GLM mass."""
++    if not np.isfinite(scores).all() or scores.shape != (len(order), 18):
++        raise ValueError("Invalid GLM priority scores")
++    glm = [labels.index("glm-5.3"), labels.index("glm-5.3-flash")]
++    cut = int(0.20 * len(order))
++    tail = order[cut:]
++    values = scores[tail]
++    weights = np.exp(0.60 * (values - values.max(axis=1, keepdims=True)))
++    mass = weights[:, glm].sum(1) / weights.sum(1)
++    return np.concatenate([order[:cut], tail[np.argsort(-mass, kind="stable")]])
++
++
++def extra_references(frame, z, labels, main, tokenizer, capacity):
++    """Spend only unallocated GLM positions. Keep the original Flash queue first."""
++    if capacity < 2:
++        return [], []
++    rank, margin = kimi_margin(z, labels)
++    candidate = rank <= 3
++    candidate[main] = False
++    eligible = np.flatnonzero(candidate)
++    order = eligible[np.argsort(margin[eligible], kind="stable")]
++    indices, answers = [], []
++    for row, tokens in zip(
++        order,
++        tokenizer.encode_batch(frame.text.iloc[order].tolist(), add_special_tokens=False),
++        strict=True,
++    ):
++        ids = tokens.ids[:512]
++        if len(ids) < 17:
++            continue
++        if len(ids) + 1 > capacity:
++            break
++        indices.append(int(row))
++        answers.append(ids)
++        capacity -= len(ids) + 1
++    return indices, answers
++
++
++def row_digest(ids, texts):
++    """Make a stale ID or passage a cache miss, including changes to trailing spaces."""
++    h = hashlib.sha256()
++    for row in zip(ids, texts, strict=True):
++        h.update(json.dumps(row, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
++        h.update(b"\n")
++    return h.hexdigest()
++
++
++def reference_stats(values):
++    lp = np.asarray(values, dtype=float)
++    if lp.ndim != 1 or len(lp) <= 16 or not np.isfinite(lp).all() or lp.max() > 0.001:
++        raise ValueError("The likelihood contrast needs at least 17 valid tokens")
++    return [lp.mean(), lp[16:].mean()]
++
++
++def save_reference(path, frame, rows, scores):
++    keep = [(i, reference_stats(x[:, 0])) for i, x in zip(rows, scores, strict=True) if len(x) > 16]
++    if not keep:
++        return
++    rows, values = zip(*keep)
++    file = path.with_suffix(".new.npz")
++    np.savez(
++        file,
++        digest=np.array(row_digest(frame.id, frame.text)),
++        rows=np.array(rows, dtype=np.int64),
++        mean_tail=np.array(values),
++    )
++    file.replace(path)
++
++
++def load_reference(path, frame):
++    result = np.full((len(frame), 2), np.nan)
++    if not path.is_file():
++        return result
++    with np.load(path, allow_pickle=False) as saved:
++        rows, stats = saved["rows"], saved["mean_tail"]
++        if str(saved["digest"].item()) != row_digest(frame.id, frame.text):
++            raise ValueError("The cached GLM rows do not match this test file")
++        if (
++            rows.dtype.kind not in "iu"
++            or rows.ndim != 1
++            or len(np.unique(rows)) != len(rows)
++            or np.any(rows < 0)
++            or np.any(rows >= len(frame))
++            or stats.shape != (len(rows), 2)
++            or not np.isfinite(stats).all()
++            or np.any(stats > 0.001)
++        ):
++            raise ValueError("Invalid GLM statistics")
++        result[rows] = stats
++    return result
++
++
++def decision_scores(refined, base, labels, posterior=None):
++    """Recover the logits used immediately before the typography checks.
++
++    Keep GLM winners and GLM reversals out of this pass. Family odds act only
++    inside the original family and when the margin was below 0.8.
++    """
++    family = np.array([c.split("-")[0] for c in labels])
++    initial = base.argmax(1)
++    scores = refined.copy()
++    locked = family[initial] == "glm"
++    if posterior is None:
++        return scores, locked
++    locked |= family[posterior.argmax(1)] == "glm"
++    delta = posterior - base
++    adjusted = refined.copy()
++    for name in ("claude", "gpt", "gemini"):
++        group = np.flatnonzero(family == name)
++        d = delta[:, group]
++        adjusted[:, group] += 0.55 * np.clip(d - d.mean(1, keepdims=True), -3.0, 3.0)
++    top = np.sort(refined, axis=1)[:, -2:]
++    same = family[refined.argmax(1)] == family[adjusted.argmax(1)]
++    use = same & ((top[:, 1] - top[:, 0]) < 0.8)
++    scores[use] = adjusted[use]
++    scores[locked] = posterior[locked]
++    return scores, locked
++
++
++def can_write(label, text):
++    if " — " in text and label not in {
++        "claude-opus-4-6",
++        "claude-opus-5",
++        "glm-5.3",
++        "glm-5.3-flash",
++    }:
++        return False
++    if "—" in text and label.startswith("gemini-"):
++        return False
++    if label.startswith(("glm-", "claude-")) and any(c in text for c in "’‘“”"):
++        return False
++    return True
++
++
++def candidates(z, labels, current, locked, reference):
++    """Read near Kimi decisions first. Fill spare positions with other small margins."""
++    order = np.argsort(-z, axis=1, kind="stable")
++    a, b = order[:, 0], order[:, 1]
++    i = np.arange(len(z))
++    gap = z[i, a] - z[i, b]
++    rank, margin = kimi_margin(z, labels)
++    family = np.array([c.split("-")[0] for c in labels])
++    siblings = np.array([x.startswith("gpt-5.") for x in labels])
++    allowed = (~locked) & (current == a) & (family[a] != "glm") & (family[b] != "glm")
++    near = (rank <= 3) & (margin < 2.0) & allowed
++    extra = (gap < 1.0) & ~(siblings[a] & siblings[b]) & allowed & ~near
++    contrast = near & np.isfinite(reference).all(1)
++
++    def ordered(mask, value):
++        rows = np.flatnonzero(mask)
++        return rows[np.argsort(value[rows], kind="stable")]
++
++    queue = np.concatenate((ordered(near, margin), ordered(extra, gap)))
++    return queue, contrast
++
++
++def probe_logits(states, weights):
++    """Apply the released layer-69 classifier, preserving its label order."""
++    z = np.asarray(states, dtype=float)
++    if z.ndim != 2 or z.shape[1] != 7168 or not np.isfinite(z).all():
++        raise ValueError("Unexpected pooled states")
++    with np.load(weights / PROBE, allow_pickle=False) as p:
++        standard = (z - p["mu"]) / p["sd"]
++        low = (standard - p["pmean"]) @ p["comps"].T
++        logits = low @ p["coef"].T + p["icpt"]
++    if logits.shape != (len(z), 18) or not np.isfinite(logits).all():
++        raise ValueError("Invalid probe output")
++    return logits - logits.mean(1, keepdims=True)
++
++
++def contrast_shift(kimi, glm, spec):
++    """Order the four averages exactly as they were fitted, Kimi then GLM."""
++    if spec["features"] != [
++        [model, stat]
++        for model in ("kint3", "glm53q3")
++        for stat in ("chatc_mean", "chatc_tail_mean")
++    ]:
++        raise ValueError("Unexpected contrast features")
++    if spec["tail_from"] != 16 or spec["target"] != ["kimi-k3"] or spec["topk"] != 3:
++        raise ValueError("Unexpected contrast settings")
++    v = (np.column_stack((kimi, glm)) - np.asarray(spec["mean"])) / np.asarray(spec["scale"])
++    d = v @ np.asarray(spec["W"])
++    if not np.isfinite(d).all() or d.shape != (len(kimi), 18):
++        raise ValueError("Invalid likelihood shift")
++    return d
++
++
++def update(frame, labels, scores, current, locked, selected, probe, shift, contrast):
++    """Restrict the vote to the original top two and a paired Kimi challenger."""
++    n = len(scores)
++    if (
++        scores.shape != (n, 18)
++        or len(labels) != 18
++        or len(set(labels)) != 18
++        or selected.ndim != 1
++        or selected.dtype.kind not in "iu"
++        or len(set(selected.tolist())) != len(selected)
++        or np.any(selected < 0)
++        or np.any(selected >= n)
++        or len(frame) != n
++    ):
++        raise ValueError("Bad IDs, labels or score shape")
++    if (
++        probe.shape != shift.shape
++        or probe.shape != (len(selected), 18)
++        or contrast.shape != (len(selected),)
++    ):
++        raise ValueError("Bad vote shape")
++    if not np.isfinite(probe).all() or not np.isfinite(shift).all():
++        raise ValueError("Non-finite vote")
++    k = labels.index("kimi-k3")
++    if np.any(np.delete(shift, k, axis=1) != 0.0) or np.any(shift[~contrast] != 0.0):
++        raise ValueError("Unexpected change outside paired Kimi rows")
++    out = current.copy()
++    order = np.argsort(-scores, axis=1, kind="stable")
++    delta = PROBE_WEIGHT * probe + shift
++    for pos, i in enumerate(selected):
++        a, b = order[i, :2]
++        if locked[i] or a != current[i] or labels[a].startswith("glm-"):
++            continue
++        options = [a, b]
++        if contrast[pos] and k not in options and order[i, 2] == k:
++            options.append(k)
++        valid = [
++            j
++            for j in options
++            if j == a
++            or (not labels[j].startswith("glm-") and can_write(labels[j], frame.text.iloc[i]))
++        ]
++        vote = scores[i, valid] + delta[pos, valid]
++        out[i] = valid[int(vote.argmax())]
++    changes = np.count_nonzero(out != current)
++    if changes > 0.25 * len(selected) or changes > 0.08 * n:
++        raise ValueError("Too many changes from one optional reader")
++    return out
+### module kimi_reader.py
+--- 
++++ 
+@@ -1 +1,1096 @@
+-
++"""One layer at a time for Kimi-K3, across two disjoint queues of passages.
++
++Adapted from Siddhant Rajhans and collaborators, Apache-2.0,
++siddhantrajhans/name-that-llm-pipeline-code v1, kimi_reader.py.
++The multi-device math and tokenizer are unchanged. This version removes
++the single-device entry point and timing test. It also checks tensor
++boundaries, limits prefetch and closes the store explicitly.
++"""
++
++# Layer-streamed PyTorch reader for Kimi-K3 from andy2709/kimi-k3-int3-t4 (bf16 dense weights, INT3 experts), for
++# Kaggle's T4s. Passages run behind a fixed chat prefix through all 93 layers while each layer's weights stream from the
++# safetensors files; the output is per-token log-probs (plus entropy, log-prob moments, rank-1 flags) and pooled hidden
++# states. The math follows modeling_kimi_linear.py of the K3 release, with KDA as in fla and sglang: safe gate
++# g = lb * sigmoid(exp(A_log) * (f_b(f_a(x)) + dt_bias)), q and k l2-normalised (eps 1e-6 inside the sqrt), q scaled by
++# head_dim^-0.5, beta = sigmoid(b), S <- diag(exp(g)) S; u = beta * (v - k S); S <- S + k^T u; o = q S.
++# INT3 layout as read off the data (correlation 0.93 against the GGUF experts): codes of a 16x64 block sit in 32 word
++# triples, nibble j of a triple's 3 words is a 12-bit lane of 4 codes, k = 8*j0 + 2*t4 + j2 and n = 16*s + 8*j1 + tn
++# (t = 4*tn + t4, j = 4*j2 + 2*j1 + j0); scales and 4-bit zero points use Marlin's 64-column scale permutation;
++# w = (q - z) * s, w13 = [gate | up] along n.
++import os, json, struct, math, time, threading, queue
++from concurrent.futures import ThreadPoolExecutor
++import numpy as np, torch, torch.nn.functional as F
++
++DT = {"BF16": torch.bfloat16, "F16": torch.float16, "F32": torch.float32, "I32": torch.int32}
++PFX = "language_model.model."
++_SP = []
++for _i in range(8):
++    _SP.extend([_i + 8 * _j for _j in range(8)])
++INV_SPERM = np.argsort(np.array(_SP))
++
++
++class Cfg:
++    def __init__(self, t):
++        self.H = t["hidden_size"]
++        self.L = t["num_hidden_layers"]
++        self.V = t["vocab_size"]
++        la = t["linear_attn_config"]
++        self.NH = la["num_heads"]
++        self.HD = la["head_dim"]
++        self.conv = la["short_conv_kernel_size"]
++        self.kda = set(la["kda_layers"])
++        self.lb = la.get("gate_lower_bound")
++        self.full_gate = la.get("use_full_rank_gate", False)
++        self.MH = t["num_attention_heads"]
++        self.qlr = t["q_lora_rank"]
++        self.kvlr = t["kv_lora_rank"]
++        self.nope = t["qk_nope_head_dim"]
++        self.rope = t["qk_rope_head_dim"]
++        self.vhd = t["v_head_dim"]
++        self.E = t["num_experts"]
++        self.topk = t["num_experts_per_token"]
++        self.lat = t.get("routed_expert_hidden_size")
++        self.mi = t["moe_intermediate_size"]
++        self.nsh = t["num_shared_experts"]
++        self.dense_i = t["intermediate_size"]
++        self.first_dense = t["first_k_dense_replace"]
++        self.eps = t["rms_norm_eps"]
++        self.beta = t.get("activation_situ_beta") or 1.0
++        self.lbeta = t.get("activation_situ_linear_beta")
++        self.res_block = t.get("attn_res_block_size")
++        self.rsf = t.get("routed_scaling_factor", 1.0)
++        self.renorm = t.get("moe_renormalize", True)
++        self.out_gate = t.get("mla_use_output_gate", False)
++        self.lat_norm = t.get("latent_moe_use_norm", False)
++
++    def is_kda(self, i):
++        return i + 1 in self.kda
++
++    def is_moe(self, i):
++        return i >= self.first_dense
++
++
++class Store:
++    def __init__(self, roots, threads=16, piece_mb=32, many=False):
++        self.loc = {}
++        self.many = many
++        for r in roots:
++            for f in sorted(os.listdir(r)):
++                if not f.endswith(".safetensors"):
++                    continue
++                p = os.path.join(r, f)
++                with open(p, "rb") as fh:
++                    n = struct.unpack("<Q", fh.read(8))[0]
++                    if not 2 <= n <= 100_000_000:
++                        raise ValueError(f"Invalid header size in {f}")
++                    h = json.loads(fh.read(n))
++                    size = os.fstat(fh.fileno()).st_size
++                for k, v in h.items():
++                    if k == "__metadata__":
++                        continue
++                    a, b = v["data_offsets"]
++                    if k in self.loc:
++                        raise ValueError(f"Duplicate Kimi tensor {k}")
++                    if v["dtype"] in DT:
++                        need = (
++                            math.prod(v["shape"])
++                            * torch.empty((), dtype=DT[v["dtype"]]).element_size()
++                        )
++                        if need != b - a:
++                            raise ValueError(f"Invalid byte count for {k}")
++                    if a < 0 or b < a or 8 + n + b > size:
++                        raise ValueError(f"Bad tensor bounds for {k}")
++                    self.loc[k] = (p, v["dtype"], v["shape"], 8 + n + a, b - a)
++        self.fds = {}
++        self.pool = ThreadPoolExecutor(threads)
++        self.piece = piece_mb << 20
++        self.lock = threading.Lock()
++        self.bytes = 0
++        self.secs = 0.0
++
++    def _fd(self, p):
++        with self.lock:
++            if p not in self.fds:
++                self.fds[p] = os.open(p, os.O_RDONLY)
++            return self.fds[p]
++
++    def _pread(self, p, off, nb, buf):
++        fd = self._fd(p)
++        P = self.piece
++        mv = memoryview(buf)
++
++        def job(a):
++            b = min(nb, a + P)
++            got = a
++            while got < b:
++                if hasattr(os, "preadv"):
++                    k = os.preadv(fd, [mv[got:b]], off + got)
++                else:
++                    data = os.pread(fd, b - got, off + got)
++                    k = len(data)
++                    mv[got : got + k] = data
++                if k <= 0:
++                    raise IOError("short read %s at %d" % (p, off + got))
++                got += k
++
++        list(self.pool.map(job, range(0, nb, P)))
++
++    def get(self, name, rows=None):
++        p, dt, shape, off, nb = self.loc[name]
++        shape = list(shape)
++        if rows is not None:
++            per = nb // shape[0]
++            off += rows[0] * per
++            nb = (rows[1] - rows[0]) * per
++            shape[0] = rows[1] - rows[0]
++        t0 = time.time()
++        buf = np.empty(nb, np.uint8)
++        self._pread(p, off, nb, buf)
++        self.secs += time.time() - t0
++        self.bytes += nb
++        return torch.from_numpy(buf).view(DT[dt]).reshape(shape)
++
++    def get_many(self, items):
++        t0 = time.time()
++        jobs = []
++        outs = {}
++        for name, rows in items:
++            p, dt, shape, off, nb = self.loc[name]
++            shape = list(shape)
++            if rows is not None:
++                per = nb // shape[0]
++                off += rows[0] * per
++                nb = (rows[1] - rows[0]) * per
++                shape[0] = rows[1] - rows[0]
++            buf = np.empty(nb, np.uint8)
++            outs[name] = (buf, dt, shape)
++            fd = self._fd(p)
++            mv = memoryview(buf)
++            jobs += [(fd, mv, a, min(nb, a + self.piece), off, p) for a in range(0, nb, self.piece)]
++
++        def job(j):
++            fd, mv, a, b, off, p = j
++            got = a
++            while got < b:
++                if hasattr(os, "preadv"):
++                    k = os.preadv(fd, [mv[got:b]], off + got)
++                else:
++                    data = os.pread(fd, b - got, off + got)
++                    k = len(data)
++                    mv[got : got + k] = data
++                if k <= 0:
++                    raise IOError("short read %s at %d" % (p, off + got))
++                got += k
++
++        list(self.pool.map(job, jobs))
++        self.secs += time.time() - t0
++        self.bytes += sum((o[0].nbytes for o in outs.values()))
++        return {
++            nm: torch.from_numpy(b).view(DT[dt]).reshape(sh) for nm, (b, dt, sh) in outs.items()
++        }
++
++    def close(self):
++        self.pool.shutdown(wait=True, cancel_futures=True)
++        with self.lock:
++            for fd in self.fds.values():
++                os.close(fd)
++            self.fds.clear()
++
++    def names(self, prefix):
++        return sorted((k for k in self.loc if k.startswith(prefix)))
++
++
++class Prefetch:
++    def __init__(self, store, plan, depth=2):
++        self.q = queue.Queue(maxsize=depth)
++        self.store = store
++        self.plan = plan
++        self.th = threading.Thread(target=self._run, daemon=True)
++        self.th.start()
++        self.wait = 0.0
++
++    def _run(self):
++        try:
++            for key, items in self.plan:
++                self.q.put(
++                    (
++                        key,
++                        self.store.get_many(items)
++                        if getattr(self.store, "many", False)
++                        else {nm: self.store.get(nm, rows) for nm, rows in items},
++                    )
++                )
++        except Exception as e:
++            self.q.put(("ERROR", e))
++
++    def get(self, key):
++        t0 = time.time()
++        k, d = self.q.get()
++        self.wait += time.time() - t0
++        if k == "ERROR":
++            raise d
++        assert k == key, (k, key)
++        return d
++
++
++def layer_plan(store, cfg, i, chunk):
++    pre = f"{PFX}layers.{i}."
++    dense = [(n, None) for n in store.names(pre) if ".experts.int3." not in n]
++    plan = [(("dense", i), dense)]
++    if cfg.is_moe(i):
++        ex = pre + "block_sparse_moe.experts.int3."
++        for e0 in range(0, cfg.E, chunk):
++            e1 = min(cfg.E, e0 + chunk)
++            plan.append(
++                (
++                    ("exp", i, e0),
++                    [
++                        (ex + s, (e0, e1))
++                        for s in (
++                            "w13_weight",
++                            "w13_weight_scale",
++                            "w13_zero_point",
++                            "w2_weight",
++                            "w2_weight_scale",
++                            "w2_zero_point",
++                        )
++                    ],
++                )
++            )
++    return plan
++
++
++def unpack_int3(qw, K, N):
++    E = qw.shape[0]
++    R = K // 16
++    NB = N // 64
++    w = qw.reshape(E, R, NB, 8, 4, 3)
++    sh = 4 * torch.arange(8, device=qw.device, dtype=torch.int32)
++
++    def nib(x):
++        return x.unsqueeze(-1) >> sh & 15
++
++    L = nib(w[..., 0]) | nib(w[..., 1]) << 4 | nib(w[..., 2]) << 8
++    A = L & 7
++    B = L >> 4 & 3 | L >> 1 & 4
++    C = L >> 8 & 1 | L >> 5 & 6
++    D = L >> 9 & 7
++    c = torch.stack([A, B, C, D], -1).to(torch.uint8)
++    c = c.reshape(E, R, NB, 8, 4, 2, 2, 2, 4)
++    return c.permute(0, 1, 7, 4, 5, 2, 8, 6, 3).reshape(E, K, N)
++
++
++def unperm_cols(x, N):
++    idx = torch.as_tensor(INV_SPERM, device=x.device)
++    return x.reshape(*x.shape[:-1], N // 64, 64)[..., idx].reshape(*x.shape[:-1], N)
++
++
++def dequant(qw, s, z, K, N, dtype=torch.float16):
++    E = qw.shape[0]
++    G = K // 128
++    codes = unpack_int3(qw, K, N)
++    zz = (z.unsqueeze(-1) >> 4 * torch.arange(8, device=z.device, dtype=torch.int32) & 15).reshape(
++        E, G, N
++    )
++    zz = unperm_cols(zz, N).to(dtype)
++    ss = unperm_cols(s, N).to(dtype)
++    return ((codes.reshape(E, G, 128, N).to(dtype) - zz[:, :, None]) * ss[:, :, None]).reshape(
++        E, K, N
++    )
++
++
++def rms(x, w, eps, out=torch.float16):
++    x = x.float()
++    x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + eps)
++    return (x * w.float()).to(out)
++
++
++def situ(gate, up, beta, lbeta, out=torch.float16):
++    g = gate.float()
++    u = up.float()
++    a = beta * torch.tanh(g / beta) * torch.sigmoid(g)
++    if lbeta is not None:
++        u = lbeta * torch.tanh(u / lbeta)
++    return (a * u).to(out)
++
++
++def attn_res(prefix, banks, w, eps, chunk=2048):
++    if not banks:
++        return prefix.float()
++    n = prefix.shape[0]
++    out = torch.empty(n, prefix.shape[1], dtype=torch.float32, device=prefix.device)
++    w = w.float()
++    for a in range(0, n, chunk):
++        v = torch.stack(
++            [b[a : a + chunk].float() for b in banks] + [prefix[a : a + chunk].float()], 1
++        )
++        sc = v @ w * torch.rsqrt(v.pow(2).mean(-1) + eps)
++        out[a : a + chunk] = torch.bmm(sc.softmax(-1).unsqueeze(1), v).squeeze(1)
++    return out
++
++
++def l2n(x, eps=1e-06):
++    return x * torch.rsqrt(x.pow(2).sum(-1, keepdim=True) + eps)
++
++
++def kda_naive(q, k, v, g, beta, S0=None):
++    B, T, H, D = q.shape
++    S = (
++        torch.zeros(B, H, D, v.shape[-1], dtype=torch.float32, device=q.device)
++        if S0 is None
++        else S0.clone()
++    )
++    o = torch.empty(B, T, H, v.shape[-1], dtype=torch.float32, device=q.device)
++    for t in range(T):
++        S = S * g[:, t].exp().unsqueeze(-1)
++        u = (v[:, t] - torch.einsum("bhk,bhkv->bhv", k[:, t], S)) * beta[:, t].unsqueeze(-1)
++        S = S + k[:, t].unsqueeze(-1) * u.unsqueeze(-2)
++        o[:, t] = torch.einsum("bhk,bhkv->bhv", q[:, t], S)
++    return (o, S)
++
++
++def kda_chunked(q, k, v, g, beta, S0=None, C=16):
++    B, T, H, D = q.shape
++    Dv = v.shape[-1]
++    pad = -T % C
++    if pad:
++        zp = lambda x: F.pad(x, (0, 0) * (x.dim() - 2) + (0, pad))
++        q, k, v, g, beta = (zp(q), zp(k), zp(v), zp(g), F.pad(beta, (0, 0, 0, pad)))
++    N = (T + pad) // C
++    r = lambda x: x.reshape(B, N, C, H, x.shape[-1]).permute(0, 3, 1, 2, 4)
++    q, k, v, g = (r(q), r(k), r(v), r(g))
++    beta = beta.reshape(B, N, C, H).permute(0, 3, 1, 2)
++    gc = g.cumsum(-2)
++    kt = k * gc.exp()
++    kh = k * (-gc).exp()
++    qt = q * gc.exp()
++    A = kt @ kh.transpose(-1, -2) * beta.unsqueeze(-2)
++    ones = torch.ones(C, C, dtype=torch.bool, device=q.device)
++    A = A.masked_fill(~torch.tril(ones, -1), 0.0)
++    I = torch.eye(C, dtype=torch.float32, device=q.device)
++    Tm = torch.linalg.solve_triangular(I + A, I.expand_as(A), upper=False, unitriangular=True)
++    M = (qt @ kh.transpose(-1, -2) * beta.unsqueeze(-2)).masked_fill(~torch.tril(ones), 0.0)
++    kbar = k * (gc[..., -1:, :] - gc).exp() * beta.unsqueeze(-1)
++    dl = gc[..., -1, :].exp()
++    S = torch.zeros(B, H, D, Dv, dtype=torch.float32, device=q.device) if S0 is None else S0.clone()
++    o = torch.empty(B, H, N, C, Dv, dtype=torch.float32, device=q.device)
++    for n in range(N):
++        U = Tm[:, :, n] @ (v[:, :, n] - kt[:, :, n] @ S)
++        o[:, :, n] = qt[:, :, n] @ S + M[:, :, n] @ U
++        S = dl[:, :, n].unsqueeze(-1) * S + kbar[:, :, n].transpose(-1, -2) @ U
++    o = o.permute(0, 2, 3, 1, 4).reshape(B, N * C, H, Dv)[:, :T]
++    return (o, S)
++
++
++def causal_conv(x, w, tail=None):
++    B, L, D = x.shape
++    K = w.shape[-1]
++    x = x.float()
++    ext = (
++        torch.cat([tail.float().unsqueeze(0).expand(B, K - 1, D), x], 1)
++        if tail is not None
++        else F.pad(x, (0, 0, K - 1, 0))
++    )
++    y = F.conv1d(ext.transpose(1, 2), w.float(), groups=D)
++    return F.silu(y).transpose(1, 2)
++
++
++def lin(x, w):
++    return x @ w.t()
++
++
++def kda_layer(x, W, cfg, pre, cache=None, chunked=True):
++    B, L, _ = x.shape
++    NH, HD = (cfg.NH, cfg.HD)
++    qp, kp, vp = (
++        lin(x, W[pre + "q_proj.weight"]),
++        lin(x, W[pre + "k_proj.weight"]),
++        lin(x, W[pre + "v_proj.weight"]),
++    )
++    K = cfg.conv
++    q = causal_conv(qp, W[pre + "q_conv1d.weight"], cache and cache["tq"])
++    k = causal_conv(kp, W[pre + "k_conv1d.weight"], cache and cache["tk"])
++    v = causal_conv(vp, W[pre + "v_conv1d.weight"], cache and cache["tv"])
++    graw = (
++        lin(lin(x, W[pre + "f_a_proj.weight"]), W[pre + "f_b_proj.weight"])
++        .float()
++        .reshape(B, L, NH, HD)
++    )
++    A = W[pre + "A_log"].float()[:NH].exp().reshape(1, 1, NH, 1)
++    graw = graw + W[pre + "dt_bias"].float().reshape(1, 1, NH, HD)
++    if cfg.lb is not None:
++        g = cfg.lb * torch.sigmoid(A * graw)
++    else:
++        g = -A * F.softplus(graw)
++    beta = torch.sigmoid(lin(x, W[pre + "b_proj.weight"]).float())
++    q = l2n(q.reshape(B, L, NH, HD)) * HD ** (-0.5)
++    k = l2n(k.reshape(B, L, NH, HD))
++    v = v.reshape(B, L, NH, HD)
++    S0 = None if cache is None else cache["S"].expand(B, -1, -1, -1)
++    o, S = (kda_chunked if chunked else kda_naive)(q, k, v, g, beta, S0)
++    gate = (
++        lin(x, W[pre + "g_proj.weight"])
++        if cfg.full_gate
++        else lin(lin(x, W[pre + "g_a_proj.weight"]), W[pre + "g_b_proj.weight"])
++    )
++    o = (
++        o
++        * torch.rsqrt(o.pow(2).mean(-1, keepdim=True) + cfg.eps)
++        * W[pre + "o_norm.weight"].float()
++        * torch.sigmoid(gate.float().reshape(B, L, NH, HD))
++    )
++    out = lin(o.reshape(B, L, NH * HD).to(x.dtype), W[pre + "o_proj.weight"])
++    newc = {
++        "S": S,
++        "tq": qp[0, L - (K - 1) :],
++        "tk": kp[0, L - (K - 1) :],
++        "tv": vp[0, L - (K - 1) :],
++    }
++    return (out, newc)
++
++
++def mla_layer(x, W, cfg, pre, cache=None, lens=None):
++    B, L, _ = x.shape
++    MH = cfg.MH
++    dq = cfg.nope + cfg.rope
++    qa = rms(lin(x, W[pre + "q_a_proj.weight"]), W[pre + "q_a_layernorm.weight"], 1e-06, x.dtype)
++    q = lin(qa, W[pre + "q_b_proj.weight"]).reshape(B, L, MH, dq)
++    ckv = lin(x, W[pre + "kv_a_proj_with_mqa.weight"])
++    kv = lin(
++        rms(ckv[..., : cfg.kvlr], W[pre + "kv_a_layernorm.weight"], 1e-06, x.dtype),
++        W[pre + "kv_b_proj.weight"],
++    ).reshape(B, L, MH, cfg.nope + cfg.vhd)
++    k = torch.cat(
++        [kv[..., : cfg.nope], ckv[..., cfg.kvlr :].unsqueeze(2).expand(B, L, MH, cfg.rope)], -1
++    )
++    v = kv[..., cfg.nope :]
++    newc = {"k": k[0], "v": v[0]}
++    P = 0
++    if cache is not None:
++        P = cache["k"].shape[0]
++        k = torch.cat([cache["k"].unsqueeze(0).expand(B, -1, -1, -1), k], 1)
++        v = torch.cat([cache["v"].unsqueeze(0).expand(B, -1, -1, -1), v], 1)
++    qi = torch.arange(L, device=x.device).unsqueeze(1)
++    ki = torch.arange(P + L, device=x.device).unsqueeze(0)
++    mask = ki <= qi + P
++    o = F.scaled_dot_product_attention(
++        q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2), attn_mask=mask, scale=dq ** (-0.5)
++    )
++    o = o.transpose(1, 2).reshape(B, L, MH * cfg.vhd)
++    if cfg.out_gate:
++        o = o * torch.sigmoid(lin(x, W[pre + "g_proj.weight"]).float()).to(o.dtype)
++    return (lin(o, W[pre + "o_proj.weight"]), newc)
++
++
++def mlp_tok(x, wg, wu, wd, cfg, chunk=8192):
++    out = torch.empty(x.shape[0], wd.shape[0], dtype=x.dtype, device=x.device)
++    for a in range(0, x.shape[0], chunk):
++        xb = x[a : a + chunk]
++        out[a : a + chunk] = lin(situ(lin(xb, wg), lin(xb, wu), cfg.beta, cfg.lbeta, x.dtype), wd)
++    return out
++
++
++def dense_mlp(x, W, cfg, pre):
++    return mlp_tok(
++        x, W[pre + "gate_proj.weight"], W[pre + "up_proj.weight"], W[pre + "down_proj.weight"], cfg
++    )
++
++
++def route(x, W, cfg, pre):
++    logits = x.float() @ W[pre + "gate.weight"].float().t()
++    scores = logits.sigmoid()
++    idx = torch.topk(
++        scores + W[pre + "gate.e_score_correction_bias"].float().unsqueeze(0),
++        cfg.topk,
++        dim=-1,
++        sorted=False,
++    ).indices
++    wts = scores.gather(1, idx)
++    if cfg.topk > 1 and cfg.renorm:
++        wts = wts / (wts.sum(-1, keepdim=True) + 1e-20)
++    return (idx, wts * cfg.rsf)
++
++
++class MoEAcc:
++    def __init__(self, x, W, cfg, pre):
++        self.cfg = cfg
++        self.pre = pre
++        self.idx, self.wts = route(x, W, cfg, pre)
++        self.xl = lin(x, W[pre + "routed_expert_down_proj.weight"]) if cfg.lat else x
++        fe = self.idx.reshape(-1)
++        self.order = torch.argsort(fe)
++        self.tok = self.order // cfg.topk
++        self.w = self.wts.reshape(-1)[self.order].float()
++        cnt = torch.bincount(fe, minlength=cfg.E)
++        self.start = [0] + torch.cumsum(cnt, 0).tolist()
++        self.y = torch.zeros(x.shape[0], self.xl.shape[1], dtype=torch.float32, device=x.device)
++
++    def feed(self, e0, W13, W2):
++        mi = self.cfg.mi
++        for j in range(W13.shape[0]):
++            a, b = (self.start[e0 + j], self.start[e0 + j + 1])
++            if a == b:
++                continue
++            rows = self.tok[a:b]
++            h = self.xl[rows] @ W13[j]
++            o = situ(h[:, :mi], h[:, mi:], self.cfg.beta, self.cfg.lbeta, h.dtype) @ W2[j]
++            self.y.index_add_(0, rows, o.float() * self.w[a:b].unsqueeze(1))
++
++    def finish(self, x, W):
++        pre, cfg = (self.pre, self.cfg)
++        y = self.y
++        self.y = None
++        if cfg.lat:
++            if cfg.lat_norm:
++                y = rms(y, W[pre + "routed_expert_norm.weight"], cfg.eps, x.dtype)
++            y = lin(y.to(x.dtype), W[pre + "routed_expert_up_proj.weight"])
++        sh = pre + "shared_experts."
++        s = mlp_tok(
++            x, W[sh + "gate_proj.weight"], W[sh + "up_proj.weight"], W[sh + "down_proj.weight"], cfg
++        )
++        return y.to(x.dtype) + s
++
++
++class Group:
++    def __init__(self, seqs, device, bucket_tokens=4096):
++        self.seqs = seqs
++        self.dev = device
++        self.lens = [len(s) for s in seqs]
++        self.off = np.concatenate([[0], np.cumsum(self.lens)]).astype(np.int64)
++        self.n = int(self.off[-1])
++        order = np.argsort(self.lens)[::-1]
++        self.buckets = []
++        cur = []
++        for i in order:
++            if cur and (len(cur) + 1) * self.lens[cur[0]] > bucket_tokens:
++                self.buckets.append(cur)
++                cur = []
++            cur.append(int(i))
++        if cur:
++            self.buckets.append(cur)
++        self.bidx = []
++        for bk in self.buckets:
++            Lm = self.lens[bk[0]]
++            pos = torch.full((len(bk), Lm), -1, dtype=torch.long)
++            for r, i in enumerate(bk):
++                pos[r, : self.lens[i]] = torch.arange(self.off[i], self.off[i + 1])
++            self.bidx.append(pos.to(device))
++
++    def seq_op(self, x_tok, fn):
++        out = None
++        for pos in self.bidx:
++            xb = x_tok[pos.clamp(min=0)]
++            ob = fn(xb)
++            if out is None:
++                out = torch.empty(self.n, ob.shape[-1], dtype=ob.dtype, device=x_tok.device)
++            m = pos >= 0
++            out[pos[m]] = ob[m]
++        return out
++
++
++def to_dev(d, dev, half=torch.float16):
++    out = {}
++    for k, v in d.items():
++        v = v.to(dev, non_blocking=False)
++        out[k] = v.to(half) if v.dtype == torch.bfloat16 else v
++    return out
++
++
++PAT = "|".join(
++    [
++        "[\\p{Han}]+",
++        "[^\\r\\n\\p{L}\\p{N}]?[\\p{Lu}\\p{Lt}\\p{Lm}\\p{Lo}\\p{M}&&[^\\p{Han}]]*[\\p{Ll}\\p{Lm}\\p{Lo}\\p{M}&&[^\\p{Han}]]+(?i:'s|'t|'re|'ve|'m|'ll|'d)?",
++        "[^\\r\\n\\p{L}\\p{N}]?[\\p{Lu}\\p{Lt}\\p{Lm}\\p{Lo}\\p{M}&&[^\\p{Han}]]+[\\p{Ll}\\p{Lm}\\p{Lo}\\p{M}&&[^\\p{Han}]]*(?i:'s|'t|'re|'ve|'m|'ll|'d)?",
++        "\\p{N}{1,3}",
++        " ?[^\\s\\p{L}\\p{N}]+[\\r\\n]*",
++        "\\s*[\\r\\n]+",
++        "\\s+(?!\\S)",
++        "\\s+",
++    ]
++)
++SPECIAL = {
++    "[BOS]": 163584,
++    "[EOS]": 163585,
++    "<|end_of_msg|>": 163586,
++    "<|open|>": 163587,
++    "<|close|>": 163588,
++    "<|sep|>": 163589,
++}
++
++
++class Tok:
++    def __init__(self, path):
++        import base64
++
++        self.ranks = {}
++        for line in open(path, "rb"):
++            if line.strip():
++                t, r = line.split()
++                self.ranks[base64.b64decode(t)] = int(r)
++        try:
++            import tiktoken
++
++            self.enc = tiktoken.Encoding(
++                name="kimi", pat_str=PAT, mergeable_ranks=self.ranks, special_tokens={}
++            )
++            self.kind = "tiktoken"
++        except Exception:
++            import regex
++
++            self.pat = regex.compile(PAT, flags=regex.V1)
++            self.enc = None
++            self.kind = "python"
++            self.cache = {}
++
++    def _bpe(self, b):
++        r = self.ranks.get(b)
++        if r is not None:
++            return [r]
++        parts = [bytes([c]) for c in b]
++        while len(parts) > 1:
++            best, bi = (None, -1)
++            for i in range(len(parts) - 1):
++                rr = self.ranks.get(parts[i] + parts[i + 1])
++                if rr is not None and (best is None or rr < best):
++                    best, bi = (rr, i)
++            if best is None:
++                break
++            parts[bi : bi + 2] = [parts[bi] + parts[bi + 1]]
++        return [self.ranks[p] for p in parts]
++
++    def encode(self, text):
++        if self.enc is not None:
++            return self.enc.encode_ordinary(text)
++        out = []
++        for m in self.pat.findall(text):
++            if m not in self.cache:
++                self.cache[m] = self._bpe(m.encode("utf-8"))
++            out += self.cache[m]
++        return out
++
++    def prefix(self, prefix_txt):
++        ids = []
++        for line in open(prefix_txt, encoding="utf-8"):
++            line = line.rstrip("\n")
++            if not line:
++                continue
++            kind, txt = (line[0], line[2:])
++            ids += [SPECIAL[txt]] if kind == "C" else self.encode(txt)
++        return ids
++
++
++class GState:
++    def __init__(
++        self,
++        cfg,
++        prefix_ids,
++        seqs,
++        dev,
++        dtype,
++        bank_dtype,
++        bank_host,
++        pool_layers,
++        bucket_tokens=4096,
++        pin=False,
++        gpu_banks=0,
++    ):
++        self.cfg = cfg
++        self.dev = torch.device(dev)
++        self.dtype = dtype
++        self.bank_dtype = bank_dtype
++        self.pin = pin
++        self.gpu_banks = gpu_banks
++        self.bank_host = bank_host
++        self.pool_layers = set(pool_layers)
++        self.P = len(prefix_ids)
++        self.prefix_ids = prefix_ids
++        self.seqs = seqs
++        self.grp = Group(seqs, self.dev, bucket_tokens)
++        g = self.grp
++        self.copy = []
++        for pos in g.bidx:
++            flat = pos.reshape(-1)
++            src = torch.nonzero(flat >= 0).squeeze(1)
++            self.copy.append((src, flat[src]))
++        npas = len(seqs)
++        t2p = np.repeat(np.arange(npas), g.lens)
++        first = np.zeros(g.n, bool)
++        first[g.off[:-1]] = True
++        self.t2p = torch.as_tensor(t2p, device=self.dev)
++        self.pw = torch.as_tensor(~first, dtype=torch.float32, device=self.dev)
++        self.pcnt = torch.as_tensor(
++            np.maximum(np.array(g.lens) - 1, 1), dtype=torch.float32, device=self.dev
++        )
++        self.banks, self.banks_p, self.pooled = ([], [], {})
++
++    def seq_op(self, x_tok, fn):
++        out = None
++        for pos, (src, dst) in zip(self.grp.bidx, self.copy):
++            ob = fn(x_tok[pos.clamp(min=0)])
++            if out is None:
++                out = torch.empty(self.grp.n, ob.shape[-1], dtype=ob.dtype, device=self.dev)
++            out[dst] = ob.reshape(-1, ob.shape[-1])[src]
++        return out
++
++    def embed(self, emb):
++        allids = torch.tensor([t for s in self.seqs for t in s], dtype=torch.long)
++        self.h = emb[allids].to(self.dev).float()
++        self.hp = (
++            emb[torch.tensor(self.prefix_ids, dtype=torch.long)].to(self.dev).float()
++            if self.P
++            else None
++        )
++
++    def _bank(self, x):
++        if self.bank_host and len(self.banks) >= self.gpu_banks:
++            b = x.to(self.bank_dtype).to("cpu")
++            return b.pin_memory() if self.pin and torch.cuda.is_available() else b
++        return x.to(self.bank_dtype)
++
++    def res_norm(self, h, banks, rw, nw, pool_key=None, chunk=2048):
++        cfg = self.cfg
++        n = h.shape[0]
++        out = torch.empty(n, h.shape[1], dtype=self.dtype, device=self.dev)
++        nwf = nw.float()
++        ps = (
++            torch.zeros(len(self.seqs), h.shape[1], dtype=torch.float32, device=self.dev)
++            if pool_key is not None
++            else None
++        )
++        for a in range(0, n, chunk):
++            b = min(n, a + chunk)
++            if rw is not None and banks:
++                v = torch.stack(
++                    [bk[a:b].to(self.dev, non_blocking=True).float() for bk in banks]
++                    + [h[a:b].float()],
++                    1,
++                )
++                sc = v @ rw * torch.rsqrt(v.pow(2).mean(-1) + cfg.eps)
++                x = torch.bmm(sc.softmax(-1).unsqueeze(1), v).squeeze(1)
++            else:
++                x = h[a:b].float()
++            y = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + cfg.eps) * nwf
++            if ps is not None:
++                ps.index_add_(0, self.t2p[a:b], y * self.pw[a:b].unsqueeze(1))
++            out[a:b] = y.to(self.dtype)
++        if ps is not None:
++            self.pooled[pool_key] = (ps / self.pcnt.unsqueeze(1)).cpu()
++        return out
++
++    def res_norm_p(self, hp, banks_p, rw, nw):
++        if hp is None:
++            return None
++        x = attn_res(hp, banks_p, rw, self.cfg.eps) if rw is not None and banks_p else hp.float()
++        return rms(x, nw, self.cfg.eps, self.dtype)
++
++    def attn(self, i, W, chunked=True):
++        cfg = self.cfg
++        pre = f"{PFX}layers.{i}."
++        sa = pre + "self_attn."
++        rw = (
++            W[pre + "self_attention_res_norm.weight"].float()
++            * W[pre + "self_attention_res_proj.weight"].float().reshape(-1)
++            if cfg.res_block
++            else None
++        )
++        xn = self.res_norm(
++            self.h,
++            self.banks,
++            rw,
++            W[pre + "input_layernorm.weight"],
++            i if i in self.pool_layers else None,
++        )
++        xpn = self.res_norm_p(self.hp, self.banks_p, rw, W[pre + "input_layernorm.weight"])
++        if cfg.res_block and i % cfg.res_block == 0:
++            self.banks.append(self._bank(self.h))
++            self.h = None
++            if self.P:
++                self.banks_p.append(self.hp.to(self.bank_dtype))
++                self.hp = None
++        cache = None
++        if self.P:
++            ap, cache = (
++                kda_layer(xpn.unsqueeze(0), W, cfg, sa, None, chunked)
++                if cfg.is_kda(i)
++                else mla_layer(xpn.unsqueeze(0), W, cfg, sa, None)
++            )
++            self.hp = ap[0].float() if self.hp is None else self.hp + ap[0].float()
++        if cfg.is_kda(i):
++            a = self.seq_op(xn, lambda xb: kda_layer(xb, W, cfg, sa, cache, chunked)[0])
++        else:
++            a = self.seq_op(xn, lambda xb: mla_layer(xb, W, cfg, sa, cache)[0])
++        del xn
++        if self.h is None:
++            self.h = a.float()
++        else:
++            self.h.add_(a)
++        self.a_max = a.abs().max()
++
++    def mlp_begin(self, i, W):
++        cfg = self.cfg
++        pre = f"{PFX}layers.{i}."
++        rw = (
++            W[pre + "mlp_res_norm.weight"].float()
++            * W[pre + "mlp_res_proj.weight"].float().reshape(-1)
++            if cfg.res_block
++            else None
++        )
++        self.x2 = self.res_norm(self.h, self.banks, rw, W[pre + "post_attention_layernorm.weight"])
++        self.x2p = self.res_norm_p(
++            self.hp, self.banks_p, rw, W[pre + "post_attention_layernorm.weight"]
++        )
++        if not cfg.is_moe(i):
++            return None
++        bm = pre + "block_sparse_moe."
++        self.accs = [MoEAcc(self.x2, W, cfg, bm)] + (
++            [MoEAcc(self.x2p, W, cfg, bm)] if self.P else []
++        )
++        used = torch.zeros(cfg.E, dtype=torch.bool, device=self.dev)
++        for acc in self.accs:
++            used[acc.idx.reshape(-1)] = True
++        return used.cpu().numpy()
++
++    def feed(self, e0, W13, W2):
++        for acc in self.accs:
++            acc.feed(e0, W13, W2)
++
++    def mlp_end(self, i, W):
++        cfg = self.cfg
++        pre = f"{PFX}layers.{i}."
++        if cfg.is_moe(i):
++            m = self.accs[0].finish(self.x2, W)
++            mp = self.accs[1].finish(self.x2p, W) if self.P else None
++            self.accs = None
++        else:
++            m = dense_mlp(self.x2, W, cfg, pre + "mlp.")
++            mp = dense_mlp(self.x2p, W, cfg, pre + "mlp.") if self.P else None
++        self.h.add_(m)
++        if self.P:
++            self.hp = self.hp + mp.float()
++        self.m_max = m.abs().max()
++        self.x2 = self.x2p = None
++
++    def final(self, Wf):
++        cfg = self.cfg
++        g = self.grp
++        rw = (
++            Wf[PFX + "output_attn_res_norm.weight"].float()
++            * Wf[PFX + "output_attn_res_proj.weight"].float().reshape(-1)
++            if cfg.res_block
++            else None
++        )
++        hn = self.res_norm(self.h, self.banks, rw, Wf[PFX + "norm.weight"], "final")
++        self.h = None
++        self.banks = []
++        lm = Wf["language_model.lm_head.weight"]
++        tgt = torch.full((g.n,), -1, dtype=torch.long)
++        for j, s in enumerate(self.seqs):
++            tgt[g.off[j] : g.off[j + 1] - 1] = torch.tensor(s[1:], dtype=torch.long)
++        tgt = tgt.to(self.dev)
++        out = {
++            k: torch.empty(g.n, dtype=torch.float32, device=self.dev)
++            for k in ("logp", "ent", "m2", "top1")
++        }
++        for a in range(0, g.n, 1024):
++            b = min(g.n, a + 1024)
++            lg = (hn[a:b] @ lm.t()).float()
++            lp = lg.log_softmax(-1)
++            del lg
++            p = lp.exp()
++            t = tgt[a:b].clamp(min=0)
++            out["logp"][a:b] = lp.gather(1, t.unsqueeze(1)).squeeze(1)
++            pl = p * lp
++            out["ent"][a:b] = -pl.sum(-1)
++            out["m2"][a:b] = (pl * lp).sum(-1)
++            del pl, p
++            out["top1"][a:b] = (lp.argmax(-1) == t).float()
++            del lp
++        out = {k: v.cpu() for k, v in out.items()}
++        res = {
++            k: [v[g.off[j] : g.off[j + 1] - 1].numpy() for j in range(len(self.seqs))]
++            for k, v in out.items()
++        }
++        res["pooled"] = {k: list(v) for k, v in self.pooled.items()}
++        return res
++
++
++def _expert_chunks(pf, cfg, i, chunk, sub, expert_src, dq_fn, dtype, ex):
++    if expert_src is None:
++        for e0 in range(0, cfg.E, chunk):
++            d = pf.get(("exp", i, e0))
++
++            def mk(s0, dv, d=d):
++                gg = lambda nm: d[ex + nm][s0 : s0 + sub].to(dv, non_blocking=False)
++                return (
++                    (dq_fn or dequant)(
++                        gg("w13_weight"),
++                        gg("w13_weight_scale"),
++                        gg("w13_zero_point"),
++                        cfg.lat,
++                        2 * cfg.mi,
++                        dtype,
++                    ),
++                    (dq_fn or dequant)(
++                        gg("w2_weight"),
++                        gg("w2_weight_scale"),
++                        gg("w2_zero_point"),
++                        cfg.mi,
++                        cfg.lat,
++                        dtype,
++                    ),
++                )
++
++            yield (e0, d[ex + "w13_weight"].shape[0], mk)
++    else:
++        for e0, W13s, W2s in expert_src(i):
++
++            def mk(s0, dv, W13s=W13s, W2s=W2s):
++                return (W13s[s0 : s0 + sub].to(dv, dtype), W2s[s0 : s0 + sub].to(dv, dtype))
++
++            yield (e0, W13s.shape[0], mk)
++
++
++def run_groups(
++    store,
++    cfg,
++    prefix_ids,
++    groups,
++    layers=None,
++    chunk=16,
++    sub=4,
++    log=print,
++    pool_layers=(),
++    stats_every=1,
++    expert_src=None,
++    dtype=torch.float16,
++    chunked=True,
++    bank_dtype=torch.bfloat16,
++    bank_host=False,
++    dq_fn=None,
++    bucket_tokens=4096,
++    gpu_banks=0,
++    final=True,
++):
++    L = cfg.L if layers is None else layers
++    plan = [(("emb",), [(PFX + "embed_tokens.weight", None)])]
++    for i in range(L):
++        if expert_src is None:
++            plan += layer_plan(store, cfg, i, chunk)
++        else:
++            plan.append(
++                (
++                    ("dense", i),
++                    [
++                        (n, None)
++                        for n in store.names(f"{PFX}layers.{i}.")
++                        if ".experts.int3." not in n
++                    ],
++                )
++            )
++    fin = [PFX + "norm.weight", "language_model.lm_head.weight"]
++    if cfg.res_block:
++        fin += [PFX + "output_attn_res_norm.weight", PFX + "output_attn_res_proj.weight"]
++    if final:
++        plan.append((("final",), [(n, None) for n in fin]))
++    missing = [nm for _, items in plan for nm, _ in items if nm not in store.loc]
++    assert not missing, ("missing tensors", missing[:8])
++    pf = Prefetch(store, plan)
++    sts = [
++        GState(
++            cfg,
++            prefix_ids,
++            seqs,
++            dev,
++            dtype,
++            bank_dtype,
++            bank_host,
++            pool_layers,
++            bucket_tokens,
++            gpu_banks=gpu_banks,
++        )
++        for dev, seqs in groups
++    ]
++    devs = []
++    for st in sts:
++        if st.dev not in devs:
++            devs.append(st.dev)
++    emb = pf.get(("emb",))[PFX + "embed_tokens.weight"]
++    for st in sts:
++        st.embed(emb)
++    del emb
++    t_start = time.time()
++    T = {"deq": 0.0, "skip": 0}
++    for i in range(L):
++        t0 = time.time()
++        Wh = pf.get(("dense", i))
++        Wd = {d: to_dev(Wh, d, dtype) for d in devs}
++        del Wh
++        for st in sts:
++            st.attn(i, Wd[st.dev], chunked)
++        useds = [st.mlp_begin(i, Wd[st.dev]) for st in sts]
++        if cfg.is_moe(i):
++            bm = f"{PFX}layers.{i}.block_sparse_moe."
++            ex = bm + "experts.int3."
++            used = np.any(np.stack(useds), 0)
++            T["skip"] += int((~used).sum())
++            for e0, ne, mk in _expert_chunks(pf, cfg, i, chunk, sub, expert_src, dq_fn, dtype, ex):
++                for s0 in range(0, ne, sub):
++                    lo, hi = (e0 + s0, min(e0 + ne, e0 + s0 + sub))
++                    need = [
++                        dv
++                        for dv in devs
++                        if any((st.dev == dv and u[lo:hi].any() for st, u in zip(sts, useds)))
++                    ]
++                    if not need:
++                        continue
++                    td = time.time()
++                    Wx = {dv: mk(s0, dv) for dv in need}
++                    T["deq"] += time.time() - td
++                    for st, u in zip(sts, useds):
++                        if u[lo:hi].any():
++                            st.feed(lo, *Wx[st.dev])
++                    del Wx
++        for st in sts:
++            st.mlp_end(i, Wd[st.dev])
++        del Wd
++        if stats_every and i % stats_every == 0:
++            hm = max((st.h.abs().max().item() for st in sts))
++            am = max((st.a_max.item() for st in sts))
++            mm = max((st.m_max.item() for st in sts))
++            log(
++                "layer %2d %s  %.1fs  |h| max %.3g |a| max %.3g |m| max %.3g  banks %d  wait %.0fs deq %.0fs read %.2f GB/s  t %.0fs"
++                % (
++                    i,
++                    "kda" if cfg.is_kda(i) else "mla",
++                    time.time() - t0,
++                    hm,
++                    am,
++                    mm,
++                    len(sts[0].banks),
++                    pf.wait,
++                    T["deq"],
++                    store.bytes / max(store.secs, 1e-09) / 1000000000.0,
++                    time.time() - t_start,
++                )
++            )
++    if not final:
++        return [
++            {
++                "pooled": {k: list(v) for k, v in st.pooled.items()},
++                "times": dict(
++                    T, total=time.time() - t_start, wait=pf.wait, read_gb=store.bytes / 1000000000.0
++                ),
++            }
++            for st in sts
++        ]
++    Wfh = pf.get(("final",))
++    out = []
++    for st in sts:
++        Wf = to_dev(Wfh, st.dev, dtype)
++        out.append(st.final(Wf))
++        del Wf
++    for r in out:
++        r["times"] = dict(
++            T, total=time.time() - t_start, wait=pf.wait, read_gb=store.bytes / 1000000000.0
++        )
++    return out
+### module kimi_worker.py
+--- 
++++ 
+@@ -1 +1,233 @@
+-
++"""Run Kimi once, keeping only the positions that might affect this submission."""
++
++import argparse
++import json
++import os
++import time
++from pathlib import Path
++
++os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
++import numpy as np
++import pandas as pd
++
++import kimi_plan as plan
++
++
++def prepare_pass(frame, queue, tokenizer, prefix, devices, token_limit):
++    """Keep whole answers. Each split gets at most half the two-card allowance."""
++    from stream_author import balanced_splits
++
++    rows, seqs = [], []
++    # Leave room for the longest answer when partitioning near the boundary.
++    remaining = token_limit - 513 * (len(devices) - 1)
++    for i in queue:
++        ids = tokenizer.encode(frame.text.iloc[i])[:512]
++        if len(ids) <= 16:
++            continue
++        if len(ids) + 1 > remaining:
++            break
++        rows.append(i)
++        seqs.append([prefix[-1]] + ids)
++        remaining -= len(ids) + 1
++    if not rows:
++        raise ValueError("No complete Kimi passages fit")
++    sizes = np.array([len(s) for s in seqs])
++    splits = balanced_splits(sizes, devices)
++    if max(sizes[part].sum() for _, part in splits) > token_limit // len(devices):
++        raise ValueError("Reduce the Kimi pass size")
++    return np.array(rows), seqs, splits
++
++
++def exact_dequantizer(reader):
++    """Try fused unpacking. Check the first result for each shape against PyTorch."""
++    import torch
++
++    if not hasattr(torch, "compile"):
++        return None
++    try:
++        compiled = torch.compile(reader.dequant, dynamic=False)
++    except Exception as exc:
++        print("Kimi uses plain PyTorch unpacking", type(exc).__name__, flush=True)
++        return None
++    checked = set()
++
++    def unpack(q, s, z, k, n, dtype):
++        nonlocal compiled
++        if compiled is None:
++            return reader.dequant(q, s, z, k, n, dtype)
++        key = (q.shape, k, n, dtype, q.device)
++        try:
++            w = compiled(q, s, z, k, n, dtype)
++            if key not in checked:
++                ref = reader.dequant(q, s, z, k, n, dtype)
++                if not torch.equal(w, ref):
++                    raise ValueError("Fused unpacking changed the expert weights")
++                checked.add(key)
++            return w
++        except Exception as e:
++            compiled = None
++            print("Kimi uses plain PyTorch unpacking", type(e).__name__, flush=True)
++            return reader.dequant(q, s, z, k, n, dtype)
++
++    return unpack
++
++
++def read_shards(roots, reader, cfg, prefix, seqs, splits, final):
++    """Stream a checkpoint once for both cards. For probe-only calls stop at layer 69."""
++    import torch
++
++    torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = False
++    store = reader.Store(roots, threads=32, piece_mb=8, many=True)
++    try:
++        groups = [(device, [seqs[j] for j in block]) for device, block in splits]
++        unpack = (
++            exact_dequantizer(reader) if all(str(d).startswith("cuda") for d, _ in groups) else None
++        )
++        with torch.inference_mode():
++            values = reader.run_groups(
++                store,
++                cfg,
++                prefix[:-1],
++                groups,
++                chunk=16,
++                sub=4,
++                log=lambda s: print(s, flush=True),
++                stats_every=10,
++                bank_host=True,
++                gpu_banks=3,
++                dq_fn=unpack,
++                pool_layers=(plan.PROBE_LAYER,),
++                layers=None if final else plan.PROBE_LAYER + 1,
++                final=final,
++            )
++    finally:
++        store.close()
++    return values
++
++
++def restore(values, n, seqs, splits, width, final):
++    """Undo the load-balancing permutation before fusing any likelihoods."""
++    states = np.zeros((n, width), np.float16)
++    means = np.full((n, 2), np.nan)
++    seen = np.zeros(n, bool)
++    for group, (_, block) in zip(values, splits, strict=True):
++        layer = group["pooled"][plan.PROBE_LAYER]
++        if len(layer) != len(block) or (final and len(group["logp"]) != len(block)):
++            raise ValueError("Missing GPU rows")
++        for j, i in enumerate(block):
++            if not 0 <= i < n or seen[i] or tuple(layer[j].shape) != (width,):
++                raise ValueError("Duplicate or invalid Kimi state")
++            seen[i] = True
++            states[i] = layer[j].numpy()
++            if final:
++                lp = np.asarray(group["logp"][j])
++                if len(lp) != len(seqs[i]) - 1:
++                    raise ValueError("Kimi text length changed")
++                means[i] = plan.reference_stats(np.round(lp.astype(float), 5))
++    if not seen.all() or not np.isfinite(states).all():
++        raise ValueError("Incomplete pooled states")
++    return states, means
++
++
++def compute(
++    frame,
++    ids,
++    labels,
++    scores,
++    current,
++    locked,
++    ref,
++    roots,
++    data,
++    weights,
++    seconds,
++    devices,
++    runner=read_shards,
++):
++    import kimi_reader as reader
++
++    spec = json.loads((data / plan.CONTRAST).read_text())
++    if set(labels) != set(spec["labels"]) or len(labels) != 18:
++        raise ValueError("Class order cannot be recovered")
++    if (
++        scores.shape != (len(frame), 18)
++        or not np.isfinite(scores).all()
++        or len(set(ids)) != len(frame)
++        or frame.id.tolist() != ids
++        or locked.dtype != bool
++        or current.shape != locked.shape
++        or current.shape != (len(ids),)
++    ):
++        raise ValueError("Invalid test inputs")
++    cfg = reader.Cfg(json.loads((roots[0] / "config.json").read_text())["text_config"])
++    if (cfg.L, cfg.H, cfg.E) != (93, 7168, 896):
++        raise ValueError("Unexpected Kimi model configuration")
++    tokenizer = reader.Tok(roots[0] / "tiktoken.model")
++    prefix = tokenizer.prefix(data / plan.PREFIX)
++    if len(prefix) != 37 or prefix[-1] != 163589:
++        raise ValueError("Kimi prefix changed")
++
++    queue, can_compare = plan.candidates(scores, labels, current, locked, ref)
++    rows, seqs, splits = prepare_pass(frame, queue, tokenizer, prefix, devices, plan.KIMI_POSITIONS)
++    compare = can_compare[rows]
++    full = int(compare.sum()) >= 24 and seconds >= plan.FULL_SECONDS
++    if not full:
++        compare[:] = False
++    mode = "probe and contrast" if full else "probe only"
++    print(f"Kimi {mode}, {len(rows)} rows, {sum(map(len, seqs))} positions", flush=True)
++    values = runner(roots, reader, cfg, prefix, seqs, splits, full)
++    states, lp = restore(values, len(rows), seqs, splits, cfg.H, full)
++
++    columns = [spec["labels"].index(label) for label in labels]
++    probe = plan.probe_logits(states, weights)[:, columns]
++    shift = np.zeros_like(probe)
++    if full:
++        d = plan.contrast_shift(lp[compare], ref[rows[compare]], spec)
++        shift[compare] = d[:, columns]
++    return dict(
++        rows=rows,
++        ids=np.asarray([ids[i] for i in rows], dtype=str),
++        labels=np.asarray(labels, dtype=str),
++        probe=probe,
++        contrast=compare,
++        shift=shift,
++    )
++
++
++def main():
++    import torch
++
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--test", required=True, type=Path)
++    parser.add_argument("--request", required=True, type=Path)
++    parser.add_argument("--reference", required=True, type=Path)
++    parser.add_argument("--output", required=True, type=Path)
++    parser.add_argument("--deadline", required=True, type=float)
++    parser.add_argument("--root", type=Path, default=Path("/kaggle/input"))
++    args = parser.parse_args()
++    if torch.cuda.device_count() != 2:
++        raise RuntimeError("The Kimi plan needs two T4s")
++    roots, data, weights = plan.verify_inputs(args.root)
++    frame = pd.read_csv(args.test, dtype={"id": str})
++    frame["text"] = frame.text.fillna("").astype(str)
++    ref = plan.load_reference(args.reference, frame)
++    with np.load(args.request, allow_pickle=False) as payload:
++        result = compute(
++            frame,
++            payload["ids"].tolist(),
++            payload["labels"].tolist(),
++            payload["scores"],
++            payload["current"],
++            payload["locked"],
++            ref,
++            roots,
++            data,
++            weights,
++            args.deadline - time.monotonic(),
++            ["cuda:0", "cuda:1"],
++        )
++    np.savez(args.output, **result)
++
++
++if __name__ == "__main__":
++    main()
+### non-writefile code
+--- 
++++ 
+@@ -2,0 +3,2 @@
++USE_KIMI = True
++USE_ATLAS = True
+@@ -4 +5,0 @@
+-GLM_OFFSET = 0.50
+@@ -505,0 +507 @@
++        "kimi_plan.py",
+@@ -536,0 +539 @@
++        NTL_KIMI="1" if USE_KIMI else "0",
+@@ -582,0 +586 @@
++            Path("/kaggle/temp/v1-work/kimi_reference.npz"),
+@@ -602,2 +605,0 @@
+-            "--glm-offset",
+-            repr(GLM_OFFSET),
+@@ -822,0 +825,17 @@
++if not FAST_COMMIT:
++    kimi_report = {"status": "disabled"}
++    if USE_KIMI:
++        from kimi_apply import run as run_kimi
++
++        kimi_report = run_kimi(
++            V1_TEST_CSV,
++            OUT,
++            labels,
++            base_lp,
++            refined_lp,
++            _post if _report.get("status") == "applied" else None,
++            NB_T0,
++            validate_submission,
++            root=Path("/kaggle/input"),
++            scratch=Path("/kaggle/temp"),
++        )
+@@ -1078,0 +1098,18 @@
++if not FAST_COMMIT:
++    atlas_report = {"status": "disabled"}
++    if USE_ATLAS:
++        from duel_apply import run as compare_final_pairs
++
++        atlas_report = compare_final_pairs(
++            V1_TEST_CSV,
++            OUT,
++            labels,
++            base_lp,
++            refined_lp,
++            _post if _report.get("status") == "applied" else None,
++            kimi_report.get("status") == "applied",
++            NB_T0,
++            validate_submission,
++            root=Path("/kaggle/input"),
++            scratch=Path("/kaggle/temp"),
++        )
+@@ -1087 +1124,2 @@
+-    print("Likelihood", report["status"], "GPT reader", _clm_report["status"])
++    print("Likelihood", report["status"], "Kimi", kimi_report["status"])
++    print("GPT reader", _clm_report["status"], "ATLAS", atlas_report["status"])
+@@ -1089,0 +1128,17 @@
++# [ours] Read-only summary of the file Kaggle scores; it never writes or changes the submission.
++try:
++    import pandas as pd
++    from pathlib import Path
++    _pred = pd.read_parquet(OUT)
++    _tab = pd.concat([_pred.model.value_counts(normalize=True).rename('pred_share'),
++                      pd.read_csv(Path(DATA) / 'train.csv').model.value_counts(normalize=True).rename('train_share')],
++                     axis=1).fillna(0.0).sort_values('pred_share', ascending=False)
++    _tab['ratio'] = _tab.pred_share / _tab.train_share.where(_tab.train_share > 0)
++    _tab['lab'] = [m.split('-')[0] for m in _tab.index]
++    print(f'{len(_pred)} predictions, {_pred.model.nunique()} of {len(_tab)} labels used')
++    print(_tab.round(3).to_string())
++    print()
++    print(_tab.groupby('lab')[['pred_share', 'train_share']].sum().round(3).to_string())
++except Exception as _e:
++    print('summary skipped:', _e)
++
