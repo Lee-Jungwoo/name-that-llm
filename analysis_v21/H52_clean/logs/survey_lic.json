@@ -1,0 +1,444 @@
+[
+ {
+  "kind": "dataset_sources",
+  "ref": "tbn12321/glm53-iq3xxs-segs-a-mirror2",
+  "title": "GLM-5.3 IQ3_XXS segments A (mirror)",
+  "licenses": [
+   "other"
+  ],
+  "desc": "Unmodified byte copy of the public Kaggle dataset jamesliebel/glm53-iq3xxs-segs-a-mirror (itself a mirror of jinghengwu's upload): layer-range IQ3_XXS GGUF segments of Z.AI's open weights. Original quantization and upload by jinghengwu; model by Z.AI (MIT-style license, LICENSE included). Mirrored so it stays available.",
+  "subtitle": ""
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "tbn12321/glm53-iq3xxs-segs-b-mirror2",
+  "title": "GLM-5.3 IQ3_XXS segments B (mirror)",
+  "licenses": [
+   "other"
+  ],
+  "desc": "Unmodified byte copy of the public Kaggle dataset jamesliebel/glm53-iq3xxs-segs-b-mirror (itself a mirror of jinghengwu's upload): layer-range IQ3_XXS GGUF segments of Z.AI's open weights. Original quantization and upload by jinghengwu; model by Z.AI (MIT-style license, LICENSE included). Mirrored so it stays available.",
+  "subtitle": ""
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "tbn12321/glm53-flash-iq3xxs-segs-mirror2",
+  "title": "GLM-5.3-Flash IQ3_XXS segments (mirror)",
+  "licenses": [
+   "other"
+  ],
+  "desc": "Unmodified byte copy of the public Kaggle dataset jamesliebel/glm53-flash-iq3xxs-segs-mirror (itself a mirror of jinghengwu's upload): layer-range IQ3_XXS GGUF segments of Z.AI's open weights. Original quantization and upload by jinghengwu; model by Z.AI (MIT-style license, LICENSE included). Mirrored so it stays available.",
+  "subtitle": ""
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "dhruvtibarewal/nlm-l24-adapters",
+  "title": "Identify the model behind text",
+  "licenses": [
+   "MIT"
+  ],
+  "desc": "Created for name that llm challenge. It is collected from various public sources plus kaggle api following daily limit and keeping to a minimal size needed to handle the model. Please check out the notebook work with public lb 0.611 ",
+  "subtitle": "For the name that LLM kaggle featured competition"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+  "title": "Name That LLM Artifacts",
+  "licenses": [
+   "other"
+  ],
+  "desc": "# Name That LLM Artifacts\n\nPreviously published inference assets, offline dependencies and validation artifacts for the Name That LLM competition. Each component keeps its original files and directory layout inside the folder named after its original dataset slug.\n\n| Component | Original version | Files | License |\n|---|---:|---:|---|\n| [ntl-olmo2-native24-final-inference-assets](https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets?select=ntl-olmo2-native24-final-inference-assets) | 1 | 9 | Apache 2.0 |\n| [ntl-smollm3-two-stage-final-inference-assets](https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets?select=ntl-smollm3-two-stage-final-inference-assets) | 1 | 13 | CC BY-SA 4.0 |\n| [ntl-qwen25-native20-final-inference-assets](https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets?select=ntl-qwen25-native20-final-inference-assets) | 1 | 10 | Apache 2.0 |\n| [ntl-smollm3-final-inference-assets](https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets?select=ntl-smollm3-final-inference-assets) | 1 | 15 | Apache 2.0 |\n| [ntl-tabicl-offline-assets](https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets?select=ntl-tabicl-offline-assets) | 1 | 10 | Other (specified in description) |\n| [ntl-tabular-offline-assets](https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets?select=ntl-tabular-offline-assets) | 2 | 11 | Other (specified in description) |\n| [ntl-gemma-final-inference](https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets?select=ntl-gemma-final-inference) | 1 | 13 | Apache 2.0 |\n| [ntl-exact-inference-artifacts](https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets?select=ntl-exact-inference-artifacts) | 1 | 28 | Apache 2.0 |\n| [ntl-tail-inference-public](https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets?select=ntl-tail-inference-public) | 1 | 13 | Apache 2.0 |\n| [ntl-oof-validation-cache](https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets?select=ntl-oof-validation-cache) | 2 | 182 | Apache 2.0 |\n| [ntl-oof-q35-heads](https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets?select=ntl-oof-q35-heads) | 1 | 28 | Apache 2.0 |\n\n## Files and provenance\n\nMANIFEST.json records SHA256 and byte size for every original file. The _source_metadata directory retains the original public metadata, descriptions, licenses and pinned file listings. Original license texts, contributor notices and model provenance remain inside their respective component folders.\n\nThe collection contains inference assets and derived training representations; it does not include raw competition passages. Full-training checkpoints and their readouts are not out-of-fold models; validation components retain their original documented scope.\n\n## Licenses\n\nThe collection uses the Kaggle Other license category because it contains separately licensed components. Apache 2.0, CC BY-SA 4.0, BSD and PriorLabs noncommercial terms retain their original scope; the collection category does not replace or relicense them. Consult each component's original metadata and included notices before reuse.\n\n## Large Qwen classifier\n\n### Qwen3.8-27B NF4 LoRA classifier\n\nBackbone: Qwen/Qwen3.8-27B; trainable NF4 conversion: greghavens/Qwen3.8-27B-bnb-4bit, revision 26157380225e427827263c34df23018a1e28dff5. Original model and conversion notices are retained under qwen38-27b-nf4. Apache 2.0 terms apply to that model component.\n\nThe task adapter trains the final eight decoder layers (56вЂ“63), rank 16 / alpha 32, with the full 64-layer backbone. Training uses 28,390 deduplicated external responses followed by two official-data epochs. Sources of the public pool are attributed by the notebook. Final weights use all official training rows and are NOT out-of-fold weights. External semantic prompt independence was not independently certified.\n\nOnly final inference weights and dependency wheels are added here. No raw competition texts, optimizer state or intermediate adapters are included in the large-Qwen component. Other component folders include separately documented feature banks. Each offline wheel retains its packaged license and upstream author metadata.\n\n## Cached ensemble components\n\n`ntl611-prefit` contains precomputed text classifiers, Gaussian projections and class statistics, vocabulary masks, and three derived feature banks for the 2,699 official training records. Final full-fit feature banks are not OOF predictions. This moves fixed training work out of scoring; unseen test passages still require real model inference. `ntl611-runtime-v2` provides the explicit-path runtime using the Llama checkpoint below.\n\n## Llama 3.1 classifier backbone\n\nBuilt with Llama. `llama31-prefix24` retains the original BF16 embedding, decoder layers 0вЂ“23 and final normalization from Llama 3.1-8B. It omits unused layers and the language-model head. Source: [NousResearch/Meta-Llama-3.1-8B](https://huggingface.co/NousResearch/Meta-Llama-3.1-8B) revision `1f47e50cdbe801ad8a5174156ec3a0655108fb9f`; upstream weight-file SHA256 and config/tokenizer/index blob identifiers match the official Meta checkpoint. No tensor values or tokenizer settings were changed. This component is covered by the **Llama 3.1 Community License**, not Apache 2.0. Its `LICENSE`, `USE_POLICY.md`, `NOTICE.txt` and provenance are included. Original base-model attribution belongs to Meta; task adapters are separately credited to Dhruv Tibarewal's [nlm-v21](https://www.kaggle.com/code/dhruvtibarewal/nlm-v21).\n\n\n",
+  "subtitle": "Versioned inference assets, offline dependencies and validation artifacts"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "blkbeansoymilk/ntl-open-pool-v20",
+  "title": "ntl-open-pool-v20",
+  "licenses": [
+   "CC-BY-SA-4.0"
+  ],
+  "desc": "Private, unmodified copy of `ntl_open_pool.parquet` from Kaggle version 20 (2026-11-30, 245,586 rows, 30 columns, sha256 135ab360b3791ac776d051f2705d516d77bf98c6ebe792041ca601a4a76780ec) of the dataset crtproduction/name-that-llm-open-pool (https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool) by crtproduction, licensed CC BY-SA 4.0. Kept so a kernel can pin that version (Kaggle mounts the latest version of an attached dataset). Each row keeps its original source and licence in source_dataset and source_license. Shared under the same licence (CC BY-SA 4.0).",
+  "subtitle": "Private copy of crtproduction Open Pool, Kaggle version 20"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "seyitkaangunes/ntl-extra-api-passages",
+  "title": "Name That LLM: Extra API Passages",
+  "licenses": [
+   "Attribution 4.0 International (CC BY 4.0)"
+  ],
+  "desc": "# Name That LLM — Extra API Passages (new prompts) · v1: Claude models\n\n**Synthetic data.** Every passage in this dataset was generated by a large language model through its official API.\n\nThis dataset adds fresh labelled paragraphs for the [Name That LLM](https://www.kaggle.com/competitions/name-that-llm) competition. The prompts are **new**, written to resemble the style and domain mix of the competition prompts, they do **not** reuse the competition's training prompts, and they were filtered against its training topics. No competition data (texts, labels or prompts) is included.\n\nv1 covers the **5 Anthropic labels** of the competition, with 1,000 prompts × 5 models (4,998 passages after 2 refusals were dropped). Later versions are planned to add the other providers under the same protocol.\n\n## Files\n| File | Rows | Description |\n|---|---|---|\n| `ntl_extra_passages_claude.csv` | 4,998 | One passage per (prompt, model). |\n| `prompts.csv` | 1,000 | The prompts: `prompt_id`, `domain`, `task_type`, `topic`, `prompt`. |\n\n### Columns of `ntl_extra_passages_claude.csv`\n- `id`: stable 12-character id.\n- `prompt_id`: joins to `prompts.csv`. Use it as the **group** in cross-validation, because every prompt has one passage per model.\n- `model`: label, using the competition's label names: `claude-fable-5`, `claude-opus-4-6`, `claude-opus-4-8`, `claude-opus-5`, `claude-sonnet-5`.\n- `text`: the passage, a single paragraph.\n- `n_words`: number of words in `text`.\n- `target_words`: the length requested in the call.\n- `domain`, `task_type`, `topic`: copied from the prompt.\n\n## Provenance and collection methodology\n- **Source.** Generated by the dataset author through the official Claude API in October 2026. The 5 requested model IDs are the competition's label names, and the model ID returned in every response matched the requested one.\n- **Prompts.** The 1,000 English prompts were written for this dataset by an LLM agent workflow, then deduplicated and filtered against the competition's training topics (TF-IDF similarity).\n- **Collection.** One generation per (prompt, model) pair: 1,000 × 5 = 5,000 responses. 4,998 were kept; the 2 dropped responses (both `claude-fable-5`) ended with the API stop reason `refusal`. The request format, length sampling and cleanup are listed under *Generation protocol* below.\n- **What comes from the competition.** Only the length distribution: each requested length `N` was drawn from the word counts of the competition training passages. No competition texts, labels or prompts, and no scraped or third-party text, are included.\n\n## Generation protocol\n- **API.** Official Claude API, October 2026: 4,900 requests through Message Batches and a 100-request pilot (the first 20 prompts) through the standard Messages endpoint, with identical parameters. The model ID returned in every response was checked against the requested one: 0 mismatches.\n- **Request.** One user message: `{prompt}` followed by `Write a single paragraph of about N words, with no title or headings.`\n  - No system prompt.\n  - No temperature or thinking parameters, so each model ran with its API defaults.\n  - `max_tokens` 8000.\n- **Length.** `N` was drawn per (prompt, model) from the empirical word-count distribution of the competition training passages, so the realised lengths roughly follow the competition's length distribution. Requested lengths run from 36 to 274 words; the passages have a median of 106 words and run from 34 to 297 (98% between 41 and 262).\n- **Prompts.** 1,000 prompts across physics, biology, philosophy, mathematics, history, creative prose, computer science, psychology, economics and other fields.\n  - Task mix: ~57% explain, ~30% describe/narrate, ~7% argue, ~5% story.\n  - Deduplicated and filtered against the competition's training topics.\n- **Cleanup.** Light only: whitespace normalisation (a rule to strip a bold wrapper around a whole passage was in place, but no passage needed it). The two responses that ended with stop reason `refusal` were dropped.\n\n## How close is it to the competition data?\nA style classifier was trained **only on the competition train set** (character, word, shape and function-word TF-IDF, LinearSVC) and applied to these passages. In the [companion notebook](https://www.kaggle.com/code/seyitkaangunes/does-extra-data-help-ntl-extra-passages) it assigns the correct **provider** to 65% of them and the exact model to 30%. A slightly richer variant (the same TF-IDF views plus typography counts) gives 68% and 31%; on prompt-grouped cross-validation over the competition train set that variant scores about 70% and 38%. This suggests the passages are close to the competition distribution but not identical to it. The host's exact generation settings (system prompt, reasoning settings, length instruction) are unknown.\n\n## Does it help? (quick ablation)\nStyle-only model (the TF-IDF + LinearSVC above), 5-fold cross-validation **grouped by prompt on the competition train set**. The extra passages are added to every training fold only. They never enter validation, and their prompts are disjoint from the train prompts. Sample weights keep each Claude class's total weight equal to its train weight; `w` is the share of that weight moved to the extra passages. Numbers from the companion notebook:\n\n| w | Balanced accuracy (18-class) | Claude recalls (fable-5 / opus-4-6 / opus-4-8 / opus-5 / sonnet-5) |\n|---|---|---|\n| 0 (train only) | 0.372 | 0.10 / 0.42 / 0.22 / 0.66 / 0.43 |\n| 0.25 | 0.380 | 0.17 / 0.55 / 0.29 / 0.72 / 0.53 |\n| 0.5 | **0.388** | 0.20 / 0.59 / 0.32 / 0.73 / 0.63 |\n| 0.75 | 0.384 | 0.20 / 0.55 / 0.27 / 0.71 / 0.66 |\n\nWith the richer variant (plus typography counts) the gain is similar: 0.383 → 0.395 at w = 0.5. The GLM classes, which are stylistically close to Claude, lose some recall when only Claude data is added. Adding the other providers should fix this.\n\n## Companion notebook\n[Does extra data help? NTL extra passages](https://www.kaggle.com/code/seyitkaangunes/does-extra-data-help-ntl-extra-passages) uses this dataset on CPU: the fidelity check, the prompt-grouped CV ablation above (the table's numbers), and a submission fitted on the train set plus these passages.\n\n## Updates\nv1 (October 2026) covers the 5 Claude labels only. New versions are planned to add the other competition providers under the same protocol. Expected update frequency: monthly while the competition runs (final deadline 2027-01-13); the exact timing is not fixed.\n\n## Limitations\n- So far only the 5 Claude labels are covered. If you train on this together with the competition data, use per-class weights so the 18-class balance is not distorted.\n- The models ran with their API defaults, which may differ from the host's settings.\n- In our tests the gain is clearest for style models. When the style model was blended with strong frozen-LLM features, the blend did not improve in our tests.\n- Passages are model outputs and can contain factual errors.\n\n## License\nCC BY 4.0. The prompts and passages were created for this dataset. Generated with Anthropic models under Anthropic's commercial terms, which assign ownership of outputs to the customer.\n",
+  "subtitle": "Fresh model-written paragraphs on new prompts, labelled by model (synthetic)"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "abdullah1afify/ntl-generations",
+  "title": "Name That LLM: extra GPT and Gemini generations",
+  "licenses": [
+   "Attribution 4.0 International (CC BY 4.0)"
+  ],
+  "desc": "",
+  "subtitle": "Free-quota Kaggle Benchmarks passages on the public 1,000-prompt bank"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "dophuchung/ntl-proxy-generations",
+  "title": "Name That LLM: free-proxy generations",
+  "licenses": [
+   "Attribution 4.0 International (CC BY 4.0)"
+  ],
+  "desc": "",
+  "subtitle": ""
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "zbigniewkirchner/ntl-qwen3-8b-lora-claude-head",
+  "title": "Name That LLM: Qwen3-8B LoRA + Claude Head",
+  "licenses": [
+   "apache-2.0"
+  ],
+  "desc": "# Qwen3-8B LoRA for Name That LLM (with an auxiliary within-Claude head)\n\nA LoRA fine-tune of **Qwen3-8B-Base truncated to 24 layers** for the [Name That LLM](https://www.kaggle.com/competitions/name-that-llm) competition. It follows the public lora24 design (mean pools of layers 2/4/6/8/12/16/20/24, per-layer LayerNorm, linear heads, same-prompt triplets, plain + prompt-centered 18-way heads) and adds one thing: a **5-way within-Claude head** trained on the original Claude rows **plus** the free public [Extra API Passages](https://www.kaggle.com/datasets/seyitkaangunes/ntl-extra-api-passages).\n\nThe 18-way heads only ever see original competition data, so the API prompts' topics can't leak into the 18-way decision.\n\n## Held-out results (same 539 validation rows as the public lora24 `outer0` fold)\n\n| Model | balanced accuracy |\n|---|---|\n| public lora24, plain head | 0.4559 |\n| **this LoRA, plain head** | **0.4838** |\n| **this LoRA + Claude-head gate** | **0.4932** |\n\n**Public LB:** added as a third LoRA to the 0.549 LoRA x Adaptive Centering blend together with Claude gates, it scores **0.552**. See [0.552 | Adaptive Centering + Own LoRA + Claude Gates](https://www.kaggle.com/code/zbigniewkirchner/0-552-adaptive-centering-own-lora-claude-gates).\n\nWithin-Claude accuracy on true Claude rows: 0.63 (plain head restricted to Claude) -> **0.69** (Claude head).\n\n## Files\n* `final/`: fit on all 2,699 training rows. **Use this one for inference.** It contains `adapter/` (PEFT), `heads.safetensors` (the 8 LayerNorms), `readouts.npz` (`plain_*`, `center_*`, `claude_*` coefficients), `tokenizer/` and `anchor_features.npz` (features of train rows 0-2, for a parity check).\n* `fold0/`: the validation fit plus `validation_features.npz`.\n\nBase model: attach `qwen-lm/qwen-3/Transformers/8b-base/1`. Inference is a drop-in for the `lora_plain_proba` function of the public LoRA x Adaptive Centering notebooks. Point the glob at this dataset's `final/COMPLETE.json` (e.g. `/kaggle/input/**/ntl-qwen3-8b-lora-claude-head/**/final/COMPLETE.json`), and use `claude_coef`/`claude_intercept` to choose *which* Claude when the blend predicts Claude.\n\nTraining notebook: [ntl lora24 claude aux](https://www.kaggle.com/code/zbigniewkirchner/ntl-lora24-claude-aux).",
+  "subtitle": "Qwen3-8B LoRA + within-Claude head; fold0 0.493, LB 0.552 in blend"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "dhruvtibarewal/nlm-matched-clean",
+  "title": "nlm-matched-clean",
+  "licenses": [
+   "MIT"
+  ],
+  "desc": "37k de-duplicated passages from public Name That LLM generation datasets\n\n`nlm_pool_v2.parquet`: 37,252 passages (`text`, `model`, `prompt_key`, `src`) written by the 18 competition models under the\ncompetition's own protocol (single user message, *\"Write a single paragraph of about N words\"*), used as stage-1 data for the two-stage LoRA models and as extra data for the n-gram SVM. `nlm_matched_clean.parquet` is an earlier, smaller version.\n\nCleaning: exact and near-duplicate removal, removal of any text present in the official train set, chat/trace/benchmark-style corpora dropped\n(they hurt), and passages dropped if they use a typographic mark their labelled model never uses in train.\n\nCompiled from these public Kaggle datasets, all credit to their authors: \n\nwillrice/name-that-llm-openrouter-harvest, seyitkaangunes/ntl-extra-api-passages,\nlxdlxdlxd/ntl-synth-generations-v1, prvsiyan/prvsiyans-extended-name-that-llm-dataset, michaelsemenoff/ntl-own-extra-v1,\nalperen5252525/ntl-vertex-gemini-proxy-gpt-generations, sunny114514/ntl-mega-corpus, ziyuzhou1207/ntl-zz-proxy-generations,\ndophuchung/ntl-proxy-generations, haileycheng/name-that-llm-same-prompt-passages, lucasboesen/ntl-free-proxy-generations,\nkaplinskiy/ntl-gpt-proxy-passages, prvsiyan/ntl-own-prompt-generations-v1, abdullah1afify/ntl-generations, keshavatearth/ntl-gpt-new-prompts-v1;\nplus ~1.1k passages we generated through the Kaggle Benchmarks model proxy. \nUpstream licences apply to their rows (`src` column).\n",
+  "subtitle": "use it to identify which llm generated the text"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "dhruvtibarewal/nlm-offline-wheels",
+  "title": "nlm-offline-wheels",
+  "licenses": [
+   "other"
+  ],
+  "desc": "",
+  "subtitle": ""
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "josephadamski91/ntl-atlas-qwen3-8b-v1",
+  "title": "NTL ATLAS Qwen3 8B v1",
+  "licenses": [
+   "other"
+  ],
+  "desc": "An ATLAS adapter for Name That LLM, trained on the official 2,699 training\nrows for five epochs with frozen Qwen3-8B-Base. The package contains 18\nsource-specific adapters, inference code, configuration, and provenance.\n\n**Licenses:** The adapter weights and package documentation are **CC BY-SA\n4.0**. The bundled Python code is **Apache 2.0**. See `LICENSES.md`,\n`LICENSE-WEIGHTS-CC-BY-SA-4.0.txt`, and `LICENSE-CODE-APACHE-2.0.txt` for the\nscope and full terms. Kaggle's “Other” field refers to this combination.\n\nCredit the adapter to Joseph Adamski (`josephadamski91`) and link to this\ndataset when reusing it. The [ATLAS method](https://arxiv.org/abs/2610.19583)\nis by Minseok Ko and coauthors. The\n[Qwen3-8B-Base model](https://huggingface.co/Qwen/Qwen3-8B-Base) is by the\nQwen Team and is Apache 2.0. The official training data is provided through\n[Name That LLM](https://www.kaggle.com/competitions/name-that-llm) under the\ncompetition's CC BY-SA 4.0 data terms.\n\nThe base model weights and training CSV are obtained separately. Their terms\nand the licenses of third-party dependencies remain applicable. See\n`CREDITS.md` for attribution and provenance.\n",
+  "subtitle": "Atlas adapter for LLM competition"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "sanpier/ntl-classlm-gpt4",
+  "title": "NTL Class-Tagged GPT Sibling LM",
+  "licenses": [
+   "apache-2.0"
+  ],
+  "desc": "### ***Please upvote as a token of appreciation if you are using this dataset, thank you!***\n\n# Class-Tagged GPT Sibling LM: Qwen3-4B-Base LoRA + logistic head (Name That LLM)\n\n**In one sentence:** a small language model that has learned how each of the four GPT siblings writes, so that for a passage\nalready known to be \"some GPT\", it can say **which one**: `gpt-5.5`, `gpt-5.6-luna`, `gpt-5.6-sol` or `gpt-5.6-terra`.\n\nIt is the last stage of the public notebook\n[🏆 0.733 | GLM Ramp + Class-Tagged GPT Sibling LM](https://www.kaggle.com/code/sanpier/0-733-glm-ramp-class-tagged-gpt-sibling-lm),\nwhich scored **0.733 twice** on the public leaderboard (the same notebook without this stage: 0.730 / 0.729 / 0.728).\n\n---\n\n## 1. Why it exists\n\nIn Name That LLM the four GPT-5.x models are the hardest group to separate: same lab, same house style, often the same\nanswer to the same prompt. Strong public stacks are good at telling *labs* apart but leave about 0.06 of balanced accuracy\ninside the GPT family. This dataset adds one new piece of evidence for exactly that decision.\n\n## 2. The idea: \"which tag makes this text most likely?\"\n\nThe LM was fine-tuned on texts that start with a tag line:\n\n```\nModel: gpt-5.6-sol\n(the passage text)\n```\n\nAt test time the same passage is read **four times**, once under each tag. For every token of the passage the model gives a\nlog-probability, so each passage produces four log-prob traces (one per tag). If the passage was written by sol, the trace\nunder `Model: gpt-5.6-sol` tends to be higher than the other three.\n\nTraining used a **discriminative loss**: normal next-token loss under the true tag **plus** a cross-entropy over the four\nsummed log-likelihoods (the true tag must win against the other three on the same text). Every training example is a\n**panel**: one prompt answered by all four GPT siblings inside the same public dataset. So the tag can only be learned from\n*how* the model writes, never from topic, prompt or which dataset a text came from.\n\n## 3. Files and their contents\n\n### `ntl_classlm_adapter.safetensors` (132 MB): the LoRA weights\n| Item | Value |\n|---|---|\n| Base model | Qwen3-4B-Base (**not included**; attach Kaggle Model `qwen-lm/qwen-3/Transformers/4b-base/1`) |\n| Tensors | 504 = 252 adapted layers x (`lora_A`, `lora_B`); dtype float32 |\n| Adapted layers | all 36 decoder layers x 7 projections: `q_proj k_proj v_proj o_proj gate_proj up_proj down_proj` |\n| Tensor names | `model.layers.{i}.{self_attn|mlp}.{proj}.lora_A` with shape (16, in_features) and `...lora_B` with shape (out_features, 16) |\n| Rank / alpha | r = 16, alpha = 32 (stored in the file metadata) -> scale = alpha / r = **2.0** |\n| How to apply | for every adapted layer: `W = W + 2.0 * (lora_B @ lora_A)` (merge in fp32, then cast to the model dtype) |\n\nPlain safetensors (no pickle, no PEFT config needed). The SHA-256 is stored in the head file so a loader can verify it.\n\n### `ntl_classlm_head.json` (9 KB): the classifier on top, as plain numbers\n| Field | Meaning |\n|---|---|\n| `format` | `ntl-classlm-head-1` (file version) |\n| `classes` | class order used everywhere: `[\"gpt-5.5\", \"gpt-5.6-luna\", \"gpt-5.6-sol\", \"gpt-5.6-terra\"]` |\n| `prefix` | the tag line, `\"Model: {c}\\n\"` with `{c}` = class name |\n| `prefix_ids` | the Qwen3 token ids of the four tag lines (to check the tokenizer matches) |\n| `max_text_tokens` | 288: only the first 288 tokens of a passage are read |\n| `min_text_tokens` | 16: passages shorter than this are not scored (the notebook leaves them untouched) |\n| `base_model` | which base weights the adapter belongs to |\n| `adapter_sha256` | checksum of the adapter file |\n| `lora_scale`, `lora_modules` | 2.0 and 252 (see above) |\n| `mean`, `scale` | 54 numbers each: StandardScaler parameters, `x_std = (x - mean) / scale` |\n| `coef` | 4 x 54 logistic-regression coefficients (rows in `classes` order) |\n| `intercept` | 4 intercepts |\n| `C` | the regularisation picked by inner prompt-grouped CV (0.03); `inner_cv_logloss` holds the CV loss of each C tried |\n| `n_rows`, `source` | fitted on 600 official GPT train passages (150 per class), read in fp16 as on Kaggle T4s |\n\n`p_head = softmax(coef @ x_std + intercept)`\n\n### `ntl_classlm_reference.json` (14 KB): a drift check\nEight official **train** passages (two per class) with the numbers this model must reproduce, so a loader can stop if its\nreading differs (other GPU, other library versions, wrong base weights).\n| Field | Meaning |\n|---|---|\n| `ids` | the `id` of each passage in the competition's `train.csv` (texts themselves are not stored) |\n| `tok_ids` | the expected Qwen3 token ids of each passage (first 288) |\n| `feats` | the expected 54 features per passage |\n| `p` | the expected 4 head probabilities per passage |\n| `y` | the true class index (0-3, in `classes` order) |\n| `tol_p` | tolerance: every probability must agree within 0.05 and the argmax must match |\n\n## 4. The 54 features (exact order)\n\nLet `lp[c, t]` be the log-prob of text token `t` under tag `c` (4 x T), and `D = lp - mean over the 4 tags` (per token).\nFor each tag `c` in class order, **12 features** from `d = D[c]`:\n\n1. mean of `d`\n2. std of `d`\n3. to 7. percentiles 10, 25, 50, 75, 90 of `d`\n8. mean of the first 16 tokens\n9. mean of the first 32 tokens\n10. mean of the first 64 tokens\n11. mean of the second half (tokens T//2 ... T)\n12. share of tokens where tag `c` has the highest log-prob\n\nThat is 4 x 12 = 48. Then, for the 6 tag pairs (a, b) in order (0,1) (0,2) (0,3) (1,2) (1,3) (2,3), one **t-statistic**:\n`mean(lp[a] - lp[b]) / (std(lp[a] - lp[b]) / sqrt(T) + 1e-6)`. Total **54**.\n\nAll features are *differences between tags*. None of them uses the absolute likelihood level or the passage length, so the\nhead cannot learn \"short texts are terra\" or \"easy texts are luna\".\n\n## 5. How it was trained\n\n- **Data:** 8,690 complete four-way panels = **34,760 passages** from **39 public community generation datasets** on Kaggle\n  (no single dataset above 18 %). Leak filter: any passage whose prompt or text was close to an official train item\n  (prompt similarity or text cosine >= 0.3) was dropped. The LM **never saw an official competition text**.\n- **Recipe:** Qwen3-4B-Base in bf16, LoRA r 16 on all projections, input `Model: {class}\\n` + passage (288 tokens),\n  one panel (four passages x four tags) per step, 8,690 steps (one epoch), learning rate 2e-4.\n- **Compute:** 4.4 GPU-hours on one RTX 4070 Ti.\n- **Head:** fitted on the 600 official GPT train passages with prompt-grouped 5-fold CV, using the fp16 reading.\n\n## 6. How good it is\n\nOn the 600 official GPT train passages, prompt-grouped out-of-fold, four-way balanced accuracy:\n\n| What | Accuracy |\n|---|---|\n| this head alone | 0.672 |\n| a strong public stack, GPT columns only | 0.713 |\n| **stack log-probs + 0.5 x log p_head** | **0.748** (+0.035, CI90 +0.018 to +0.053) |\n\nPer class (head alone): gpt-5.5 0.81, luna 0.69, sol 0.56, terra 0.60. sol vs terra stays the hardest pair.\n\nAcross all 18 classes the stage adds +0.0067 offline (CI90 +0.003 to +0.010), and on the leaderboard it moved the notebook\nfrom 0.730 to 0.733 (twice).\n\n## 7. How to use it\n\n```python\n# 1) load Qwen3-4B-Base (fp16 on T4), merge the LoRA: W += 2.0 * lora_B @ lora_A for each of the 252 layers\n# 2) for each passage: ids = tokenizer(text, add_special_tokens=False).input_ids[:288]  (skip if shorter than 16 tokens)\n#    for each of the 4 tags: input = prefix_ids[c] + ids; keep the log-prob of every passage token -> lp (4 x T)\n# 3) x = 54 features (section 4); x_std = (x - mean) / scale; p_head = softmax(coef @ x_std + intercept)\n# 4) only for passages your model already labels as one of the four GPT classes:\n#       new_label = argmax over the four of  log p_yours[c] + 0.5 * log p_head[c]\n```\n\n- **Use weight 0.5.** At weight 1 the head breaks about as many rows as it fixes.\n- **Leave it to the GPT family.** It cannot move a passage between labs. Widening the same idea to the five Claude models or\n  to GPT + kimi + qwen did not beat the four-way version in our tests.\n- **Speed:** about 0.11 s per passage for all four tags on an RTX 4070 Ti, about 0.2-0.35 s on one T4. Around 900 test\n  passages routed to it take a few minutes on T4 x2.\n\nThe 0.733 notebook contains the full loader (`clm_member.py`): SHA-256 check, reference drift check, fp16 reading on both\nT4s, and a fail-safe that leaves the submission unchanged on any error.\n\n## 8. Limits\n\n- Trained on public, community-made generations, not on the hosts' data; it transfers well here (pool 0.651 vs official 0.655\n  for the raw best tag), but that is measured on 600 rows only.\n- One seed, one epoch, one 4B base.\n- The head is fitted to one specific stack's errors only through the 0.5 weight; with another stack, check the weight on\n  your own out-of-fold rows.\n\n## 9. Licence and credits\n\n- **Licence: Apache 2.0.** Free to use, change and share, also commercially; keep the licence notice. Same licence as the\n  base model.\n- Qwen team for Qwen3-4B-Base (Apache 2.0).\n- The authors of the 39 community generation datasets whose GPT passages made the training panels; they are listed in\n  the credits cell of the 0.733 notebook. Thank you all.\n- If you use it in a notebook, a link back to this dataset or the 0.733 notebook is appreciated.\n",
+  "subtitle": "Tells gpt-5.5 / 5.6-luna / sol / terra apart by tag-conditioned likelihood"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "lucasboesen/ntl-free-proxy-generations",
+  "title": "NTL free-proxy GPT and Gemini generations",
+  "licenses": [
+   "Attribution 4.0 International (CC BY 4.0)"
+  ],
+  "desc": "# Name That LLM: free-proxy GPT and Gemini generations (lucasboesen)\n\nThese are single-paragraph passages from the 8 GPT and Gemini labels of the\n[Name That LLM](https://www.kaggle.com/competitions/name-that-llm) competition. They were generated through the\n**Kaggle Benchmarks Model Proxy on Kaggle's free daily AI quota**, which every participant has; no paid API key was used.\nNo competition text, id or prompt was sent to any model, and none is included here.\n\nThis data is used by our public notebook [LoRA x Adaptive Centering](https://www.kaggle.com/code/lucasboesen/lora-x-adaptive-centering),\nwhere it trains a GPT-family gate.\n\n## Protocol\n- **Prompts:** the CC BY 4.0 prompt bank of\n  [seyitkaangunes/ntl-extra-api-passages](https://www.kaggle.com/datasets/seyitkaangunes/ntl-extra-api-passages)\n  (`prompt_id` g0000-g0999). This version covers g0000-g0059, g0400-g0729 plus 1482 prompt-bank-v2 prompts (1872 prompts, 7,906 passages).\n  - Every prompt here has all 8 labels. Together with Seyit's 5 Claude passages, each prompt has 13 of the 18 labels.\n  - We use the same prompts as abdullah1afify/ntl-generations (g0000 upward) and dophuchung/ntl-proxy-generations (g0999 downward). Our batches from g0400 on stay clear of both.\n- **Request:** one user message, no system prompt: `<prompt>` + a blank line + `Write a single paragraph of about N words, with no title or headings.`\n  - One fresh conversation per call.\n  - Reasoning effort `low`.\n  - `max_tokens` 4096.\n  - No temperature, top_p or seed.\n- **Length:** `N` (`target_words`) is drawn per (prompt, label) from the word counts of the competition train passages (numbers only), with a fixed seed. The median ratio of produced to requested words is 1.00.\n- **Models (proxy slug -> label):**\n  - openai/gpt-5.5-2026-04-23 -> gpt-5.5\n  - openai/gpt-5.6-luna, gpt-5.6-sol, gpt-5.6-terra\n  - openai/gpt-6-astra\n  - google/gemini-3.1-pro-preview, gemini-3.6-flash, gemini-3.8-flash\n\n  The slug each run actually used is in `model_slug`.\n- **Cleaning:** surrounding whitespace stripped. Nothing else.\n\n## Columns (`gen_passages.csv`)\n| column | meaning |\n|---|---|\n| `prompt_id` | id in the seyit prompt bank (the prompt text is in that dataset's `prompts.csv`) |\n| `model` | competition label |\n| `model_slug` | proxy model identifier of the run |\n| `target_words` | the requested N |\n| `n_words` | whitespace word count of the passage |\n| `setting` | reasoning effort sent (`low`) |\n| `batch` | generation batch |\n| `text` | the passage |\n\n## Things to know\n- **Typography shift.**\n  - Train Gemini passages contain no em-dash. Here, 13-18% of the Gemini passages contain one (the other public proxy datasets show the same).\n  - The GPT passages use curly quotes a little more often than train (60-67% vs 47-58%).\n  - Rules that rely on train-only punctuation invariants may therefore not hold on proxy text, or possibly on the hidden test.\n- **What it was useful for (our CV, prompt-grouped folds).** Extra prompts must carry (almost) all reachable labels.\n  - Adding Claude-only prompts to an 18-way head lowered Claude recall: the topic becomes a label shortcut.\n  - Adding our full 13-label prompts helped a frozen-DeBERTa head by +0.010.\n  - A 5-way GPT gate trained on train GPT rows plus these passages helped. The same gate without them did not.\n\n## License\nCC BY 4.0. The prompts come from seyitkaangunes/ntl-extra-api-passages (CC BY 4.0). Please credit both.\n",
+  "subtitle": "GPT/Gemini passages on the seyit prompt bank via the free Kaggle proxy"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "nuridudak/ntl-q14-lora",
+  "title": "NTL Ours Qwen3-14B LoRA",
+  "licenses": [
+   "other"
+  ],
+  "desc": "",
+  "subtitle": ""
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "nuridudak/ntl-q14-lora-v4",
+  "title": "NTL Ours Qwen3-14B LoRA v4",
+  "licenses": [
+   "other"
+  ],
+  "desc": "",
+  "subtitle": ""
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "lumibee/ntl-prefixb-full-115",
+  "title": "NTL PrefixB Full 115",
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "desc": "",
+  "subtitle": ""
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "kirilltym/ntl-spectral-style-heads-paired-4404",
+  "title": "NTL Spectral Style Heads - Paired 4404",
+  "licenses": [
+   "unknown"
+  ],
+  "desc": "Trained readout heads for the Name That LLM paired experiment: 0.639 with 4,404 additional synthetic passages versus 0.637 for the official-only control (public baseline 0.636).\n\nFiles: official_only.joblib, synthetic4404.joblib, readouts.py and COMPLETE.json. These are full-fit classifier banks, not fold adapters. Both use all 2,699 official training rows; only the augmented bank uses our 4,404 synthetic training passages. No raw passages, test predictions, training feature matrices or LoRA backbone weights are included.\n\nThe heads combine late-layer Fourier features, PCA Fourier features, word/character prompt residuals, Laplace, kNN and RBF readouts. They reuse the exact public LoRA24 checkpoint features. The public LoRA adapters are unchanged. COMPLETE.json records label order, training provenance and file hashes.\n\nBased on fleongg/ntl-part-two-complement, scored V1 361351359, with upstream model and method credits retained in the accompanying notebooks.\n\nAugmented inference: https://www.kaggle.com/code/kirilltym/teach-more-spectral-signature-4404-texts\nOfficial-only control: https://www.kaggle.com/code/kirilltym/remove-the-prompt-spectral-style-ensemble",
+  "subtitle": "Fourier, PCA and kernel heads for the 0.639 and 0.637 submissions"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "nuridudak/ntl-svc-prefit-pool-v4n",
+  "title": "NTL SVC Prefit Pool v4n and Top34",
+  "licenses": [
+   "CC-BY-SA-4.0"
+  ],
+  "desc": "",
+  "subtitle": ""
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "dhruvtibarewal/nlm-enc-v5",
+  "title": "NTL Two-Stage Encoders (120k pool)",
+  "licenses": [
+   "other"
+  ],
+  "desc": "",
+  "subtitle": ""
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "nuridudak/ntl-two-stage-encoders",
+  "title": "NTL Two-Stage Encoders: ModernBERT + DeBERTa",
+  "licenses": [
+   "apache-2.0"
+  ],
+  "desc": "# Name That LLM: two-stage encoder members (ModernBERT-large + DeBERTa-v3-large)\n\nTwo fine-tuned **18-way LLM-attribution classifiers** for the [Name That LLM](https://www.kaggle.com/competitions/name-that-llm)\ncompetition, plus the hashed n-gram member and the out-of-fold fusion weights. **Inference only, no training needed.**\n\nUsed in the public notebook [0.624 | When LLM Decoders Meet BERT Encoders](https://www.kaggle.com/code/nuridudak/0-624-when-llm-decoders-meet-bert-encoders),\nwhere adding them to Nishant Dahal's 0.620 notebook gave **0.624 public LB**.\n\n| folder / file | what it is | balanced accuracy (prompt-grouped 5-fold OOF, official train) |\n|---|---|---|\n| `modernbert/` | ModernBERT-large, full fine-tune, `AutoModelForSequenceClassification`, bf16 safetensors | **0.569** |\n| `desklib/` | [desklib/ai-text-detector-v1.01](https://huggingface.co/desklib/ai-text-detector-v1.01) (DeBERTa-v3-large AI-text detector), full fine-tune | 0.523 |\n| `light_members.npz` | hashed 4-view TF-IDF (char / word / shape / function-word) multinomial LR: column maps, IDF, weights | 0.468 |\n| `fusion.json` | log-space fusion weights fitted out of fold | blend 0.592 |\n\n## Quick start\n```python\nfrom transformers import AutoTokenizer, AutoModelForSequenceClassification\npath = \"/kaggle/input/ntl-two-stage-encoders/modernbert\"      # or .../desklib\ntok = AutoTokenizer.from_pretrained(path)\nmodel = AutoModelForSequenceClassification.from_pretrained(path).cuda().eval()\nlabels = [model.config.id2label[i] for i in range(model.config.num_labels)]\n```\nUse `max_length=512`. fp16 autocast on a T4 is fine (both models together score ~2,700 passages in under 20 s).\n\n## How they were trained\n**Stage 1:** 2 epochs on **122,425 external passages** (15,446 prompt groups), class-weighted cross-entropy.\n**Stage 2:** 2 epochs on the 2,699 official training passages at half the learning rate.\n\n| setting | value |\n|---|---|\n| learning rate | stage 1: 2e-5 (ModernBERT, batch 32) / 2.8e-5 (desklib, batch 64); stage 2: 1e-5, batch 32 |\n| schedule | 10 % linear warm-up, cosine decay, AdamW (weight decay 0.01), grad-clip 1.0 |\n| precision / length | bf16 autocast, max 512 tokens, length-grouped batches; gradient checkpointing for DeBERTa |\n\nStage 1 alone (no official data seen) already scores 0.542 (ModernBERT) and 0.522 (desklib) on the official train.\nThe desklib checkpoint stores its encoder under `model.`; it was renamed to `deberta.` so the standard\n`DebertaV2ForSequenceClassification` loads it; only the classification head is new.\n\n## The external pool: merged from 45 public datasets\nAll public Name That LLM passage datasets available on 2026-10-22 were merged (1.27 M raw rows), then:\n- **deduplicated** on lower-cased alphanumerics, keeping the raw generation over re-processed pool copies (so original typography survives);\n- **style-filtered** to the competition format: one paragraph, 25 to 350 words, no markdown, code, or API logs;\n- rows with **conflicting labels** across sources, **near duplicates** (MinHash Jaccard >= 0.8), exact copies of official\n  passages, and one source with inconsistent provenance were **removed**.\n\n843 of the passages are our own API-verified generations (the model the API reported matches the label).\nEverything else comes from these datasets; thank you to every author:\n\n| dataset | passages used |\n|---|---:|\n| [drjcfmd/ntl-generated-v2](https://www.kaggle.com/datasets/drjcfmd/ntl-generated-v2) | 13,981 |\n| [arxitekton/ntl-claude-gen-v1](https://www.kaggle.com/datasets/arxitekton/ntl-claude-gen-v1) | 12,378 |\n| [willrice/name-that-llm-openrouter-harvest](https://www.kaggle.com/datasets/willrice/name-that-llm-openrouter-harvest) | 10,750 |\n| [trnhip/ntl-api-gen](https://www.kaggle.com/datasets/trnhip/ntl-api-gen) | 8,409 |\n| [maniceet/name-that-llm-openrouter-openai-generations](https://www.kaggle.com/datasets/maniceet/name-that-llm-openrouter-openai-generations) | 7,572 |\n| [prvsiyan/prvsiyans-extended-name-that-llm-dataset](https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset) | 6,412 |\n| [seyitkaangunes/ntl-extra-api-passages](https://www.kaggle.com/datasets/seyitkaangunes/ntl-extra-api-passages) | 4,985 |\n| [lxdlxdlxd/ntl-synth-generations-v1](https://www.kaggle.com/datasets/lxdlxdlxd/ntl-synth-generations-v1) | 4,545 |\n| [alperen5252525/ntl-vertex-gemini-proxy-gpt-generations](https://www.kaggle.com/datasets/alperen5252525/ntl-vertex-gemini-proxy-gpt-generations) | 3,914 |\n| [michaelsemenoff/ntl-pool-v3](https://www.kaggle.com/datasets/michaelsemenoff/ntl-pool-v3) | 3,508 |\n| [arxitekton/ntl-claude-gen-v2](https://www.kaggle.com/datasets/arxitekton/ntl-claude-gen-v2) | 3,311 |\n| [abhinavsaipodugu/ntl-proxy-gpt-gemini-passages](https://www.kaggle.com/datasets/abhinavsaipodugu/ntl-proxy-gpt-gemini-passages) | 3,061 |\n| [ayhampar/ntl-ft-olmo-pair](https://www.kaggle.com/datasets/ayhampar/ntl-ft-olmo-pair) | 3,055 |\n| [lucasboesen/ntl-free-proxy-generations](https://www.kaggle.com/datasets/lucasboesen/ntl-free-proxy-generations) | 2,872 |\n| [pardheev/ntl-proxy-extra-passages](https://www.kaggle.com/datasets/pardheev/ntl-proxy-extra-passages) | 2,791 |\n| [aswathvanan/ntl-proxy-passages](https://www.kaggle.com/datasets/aswathvanan/ntl-proxy-passages) | 2,696 |\n| [chosunghwan/ntl-gemini-new-prompts](https://www.kaggle.com/datasets/chosunghwan/ntl-gemini-new-prompts) | 2,328 |\n| [kenandemirci/ntl-glm-gemini-generations](https://www.kaggle.com/datasets/kenandemirci/ntl-glm-gemini-generations) | 2,161 |\n| [zbigniewkirchner/ntl-extra-gpt-passages](https://www.kaggle.com/datasets/zbigniewkirchner/ntl-extra-gpt-passages) | 1,996 |\n| [ahmedberatozer/ntl-pool-v4](https://www.kaggle.com/datasets/ahmedberatozer/ntl-pool-v4) | 1,920 |\n| [bingli283/ntl-gen-pilot-v1](https://www.kaggle.com/datasets/bingli283/ntl-gen-pilot-v1) | 1,583 |\n| [dedruck/ntl-proxy-gen](https://www.kaggle.com/datasets/dedruck/ntl-proxy-gen) | 1,545 |\n| [tadeuhayashida/ntl-claude-fable-5-generations](https://www.kaggle.com/datasets/tadeuhayashida/ntl-claude-fable-5-generations) | 1,460 |\n| [trnhip/ntl-proxy-gen](https://www.kaggle.com/datasets/trnhip/ntl-proxy-gen) | 1,440 |\n| [dhruvtibarewal/nlm-matched-clean](https://www.kaggle.com/datasets/dhruvtibarewal/nlm-matched-clean) | 1,278 |\n| [darragh1walsh/ntl-kaggle-ai-gen-run-1](https://www.kaggle.com/datasets/darragh1walsh/ntl-kaggle-ai-gen-run-1) | 1,232 |\n| [illiadolenko/ntl-generated-corpus-v1](https://www.kaggle.com/datasets/illiadolenko/ntl-generated-corpus-v1) | 1,156 |\n| [abdullah1afify/ntl-generations](https://www.kaggle.com/datasets/abdullah1afify/ntl-generations) | 1,032 |\n| [dophuchung/ntl-proxy-generations](https://www.kaggle.com/datasets/dophuchung/ntl-proxy-generations) | 1,029 |\n| [nishantdahal/ntl-two-stage-lora](https://www.kaggle.com/datasets/nishantdahal/ntl-two-stage-lora) | 982 |\n| [ziyuzhou1207/ntl-zz-proxy-generations](https://www.kaggle.com/datasets/ziyuzhou1207/ntl-zz-proxy-generations) | 959 |\n| [haileycheng/name-that-llm-same-prompt-passages](https://www.kaggle.com/datasets/haileycheng/name-that-llm-same-prompt-passages) | 902 |\n| [kaplinskiy/ntl-gpt-proxy-passages](https://www.kaggle.com/datasets/kaplinskiy/ntl-gpt-proxy-passages) | 886 |\n| [zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations](https://www.kaggle.com/datasets/zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations) | 825 |\n| [sharipov7ar/ntl-same-prompt-passages-benchmarks-proxy](https://www.kaggle.com/datasets/sharipov7ar/ntl-same-prompt-passages-benchmarks-proxy) | 750 |\n| [jadkutbi/ntl-own-proxy-generations](https://www.kaggle.com/datasets/jadkutbi/ntl-own-proxy-generations) | 658 |\n| [keshavatearth/ntl-gpt-new-prompts-v1](https://www.kaggle.com/datasets/keshavatearth/ntl-gpt-new-prompts-v1) | 490 |\n| [abdelghanyrageh/ntl-extra-merged](https://www.kaggle.com/datasets/abdelghanyrageh/ntl-extra-merged) | 456 |\n| [pukkei37/ntl-pool-v2](https://www.kaggle.com/datasets/pukkei37/ntl-pool-v2) | 115 |\n| [prvsiyan/ntl-public-in-style-pool-v1](https://www.kaggle.com/datasets/prvsiyan/ntl-public-in-style-pool-v1) | 61 |\n| [sunny114514/ntl-mega-corpus](https://www.kaggle.com/datasets/sunny114514/ntl-mega-corpus) | 51 |\n| [michaelsemenoff/ntl-own-extra-v1](https://www.kaggle.com/datasets/michaelsemenoff/ntl-own-extra-v1) | 26 |\n| [prvsiyan/ntl-own-prompt-generations-v1](https://www.kaggle.com/datasets/prvsiyan/ntl-own-prompt-generations-v1) | 18 |\n| [illiadolenko/ntl-merged-corpus-v2](https://www.kaggle.com/datasets/illiadolenko/ntl-merged-corpus-v2) | 2 |\n| [pukkei37/ntl-external-clean](https://www.kaggle.com/datasets/pukkei37/ntl-external-clean) | 1 |\n\nMost source datasets are CC BY 4.0; please respect each source's license.\n\n## Credits\n- Base models: [ModernBERT-large](https://huggingface.co/answerdotai/ModernBERT-large) (Answer.AI & LightOn, Apache-2.0),\n  [desklib/ai-text-detector-v1.01](https://huggingface.co/desklib/ai-text-detector-v1.01) (MIT, on DeBERTa-v3-large by Microsoft).\n- Recipe inspiration: the two-stage (public pool, then train) scheme of\n  [Nishant Dahal's notebooks](https://www.kaggle.com/code/nishantdahal/two-stage-lora-part-two).\n- Competition data: the 2,699 official passages are used for stage 2 only and are **not** redistributed here.\n",
+  "subtitle": "Fine-tuned ModernBERT-large & DeBERTa-v3-large for 18-way LLM attribution"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "nishantdahal/ntl-two-stage-lora",
+  "title": "NTL two-stage LoRA checkpoints and public pool",
+  "licenses": [
+   "CC-BY-SA-4.0"
+  ],
+  "desc": "Inference assets for the notebook \"Two-stage LoRA on the public pool\" (Name That LLM, public LB 0.592).\n\n**Contents**\n- `lora8b_v1/`: LoRA adapter + heads for the first 24 layers of Qwen3-8B-Base (local CV 0.569 alone).\n- `lora14b_v1/`: LoRA adapter + heads for the first 27 layers of Qwen3-14B-Base (local CV 0.569 alone).\n- `pool_v1.parquet`: 34,940 public passages from the 18 competition models, merged and cleaned from the datasets below (single paragraph, 30-300 words, no markdown, deduplicated, train punctuation rules).\n\nEach checkpoint folder has `adapter/` (PEFT LoRA r16/alpha 32), `heads.safetensors` (8 LayerNorms + plain and centred linear heads) and `meta.json` (layers, max length, label order). Training: 1 epoch on the pool, then 2 epochs on the competition's training passages. Details are in the notebook.\n\n**Licence and attribution.** CC BY-SA 4.0, because the pool includes CC BY-SA 4.0 material. The pool is built from these public datasets (CC BY 4.0 unless noted):\nseyitkaangunes/ntl-extra-api-passages, willrice/name-that-llm-openrouter-harvest, lxdlxdlxd/ntl-synth-generations-v1, prvsiyan/prvsiyans-extended-name-that-llm-dataset, prvsiyan/ntl-own-prompt-generations-v1 (CC BY-SA 4.0), alperen5252525/ntl-vertex-gemini-proxy-gpt-generations, haileycheng/name-that-llm-same-prompt-passages, kaplinskiy/ntl-gpt-proxy-passages, lucasboesen/ntl-free-proxy-generations, abdullah1afify/ntl-generations, dophuchung/ntl-proxy-generations, ziyuzhou1207/ntl-zz-proxy-generations, keshavatearth/ntl-gpt-new-prompts-v1, michaelsemenoff/ntl-own-extra-v1. The passages are model outputs generated by those datasets' authors. Base models: Qwen3-8B-Base, Qwen3-14B-Base (Apache 2.0). No competition text is included.\n",
+  "subtitle": "Qwen3-8B and 14B LoRA classifiers + 34,940 cleaned public passages"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "nishantdahal/ntl-handwriting-blend",
+  "title": "NTL two-stage LoRA part two",
+  "licenses": [
+   "CC-BY-SA-4.0"
+  ],
+  "desc": "Inference assets for the notebook \"Two-stage LoRA, part two\" in the Name That LLM competition. Public LB 0.620.\n\n**What is inside**\n\n- `lora_qwen3_14b` holds a LoRA adapter and heads for the first 27 layers of Qwen3-14B-Base. Alone it scores 0.611 balanced accuracy in 5-fold CV split by prompt.\n- `lora_qwen25_14b` holds the same for the first 32 layers of Qwen2.5-14B. Alone it scores 0.569.\n- `deberta_v3_large` holds a fully fine tuned DeBERTa-v3-large encoder and its linear head. Alone it scores 0.546.\n- `pool_v4.parquet` holds 75,783 public passages from the 18 competition models, merged and cleaned from 25 public datasets. One paragraph each, 30 to 300 words, no markdown, no duplicates, nothing identical to a train passage.\n\nEach LoRA folder has `adapter` with the LoRA weights at rank 16 and alpha 32, `heads.safetensors` with 8 LayerNorms and the plain and centred heads, and `meta.json` with the pooled layers, the max length, the end token used in training and the label order. Every checkpoint was trained in two stages, first on public passages and then on the competition's training passages.\n\n**License and credit.** CC BY-SA 4.0, because the pool includes CC BY-SA 4.0 material. The passages are model outputs generated and shared by the authors of these datasets, CC BY 4.0 unless noted. seyitkaangunes/ntl-extra-api-passages, willrice/name-that-llm-openrouter-harvest, lxdlxdlxd/ntl-synth-generations-v1, prvsiyan/prvsiyans-extended-name-that-llm-dataset, alperen5252525/ntl-vertex-gemini-proxy-gpt-generations, haileycheng/name-that-llm-same-prompt-passages, kaplinskiy/ntl-gpt-proxy-passages, lucasboesen/ntl-free-proxy-generations, abdullah1afify/ntl-generations, dophuchung/ntl-proxy-generations, ziyuzhou1207/ntl-zz-proxy-generations, keshavatearth/ntl-gpt-new-prompts-v1, michaelsemenoff/ntl-own-extra-v1, jadkutbi/ntl-own-proxy-generations, pardheev/ntl-proxy-extra-passages, abhinavsaipodugu/ntl-proxy-gpt-gemini-passages, zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations, zbigniewkirchner/ntl-extra-gpt-passages, arxitekton/ntl-claude-gen-v1, arxitekton/ntl-claude-gen-v2, maniceet/name-that-llm-openrouter-openai-generations, dedruck/ntl-proxy-gen, prvsiyan/ntl-own-prompt-generations-v1 under CC BY-SA 4.0, drjcfmd/ntl-generated-v2 under CC BY-SA 4.0, illiadolenko/ntl-generated-corpus-v1 under CC0. The Qwen3-14B LoRA also saw aswathvanan/ntl-proxy-passages, under CC BY-SA 4.0, in stage one. Base models Qwen3-14B-Base and Qwen2.5-14B, Apache 2.0, and DeBERTa-v3-large, MIT. No competition text is included.\n",
+  "subtitle": "Qwen3-14B and Qwen2.5-14B LoRAs, a DeBERTa and 75,783 public passages"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "dhruvtibarewal/nlm-l24-adapters-v5",
+  "title": "NTL Two-Stage LoRA24 Adapters (120k pool)",
+  "licenses": [
+   "MIT"
+  ],
+  "desc": "This dataset contains self trained adapters  made public for reference and use . I would request citing this in your solution if you use it for 'Name that LLM' or other open source tasks.",
+  "subtitle": "Self-Trained adapters"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+  "title": "prvsiyan's Extended Name That LLM Dataset",
+  "licenses": [
+   "Attribution 4.0 International (CC BY 4.0)"
+  ],
+  "desc": "# prvsiyan's Extended Name That LLM Dataset — Version 15\n\n## Version 15: stylometry features, one row per passage\n\nAdds `stylometry_features.csv`: 15,226 rows, one per row of `passages.csv` (same `id`, `split`, `model`), with 20 surface-style measurements computed from the text alone: word and sentence counts, mean sentence length, type-token ratio over the first 200 words, dash, semicolon, comma and parenthesis rates per 100 words, curly versus straight quote shares, a markdown flag, digit share, long-word share, first word, ending punctuation and an opening-\"I\" flag. Nothing is generated and no row is changed, added or removed; every earlier file, including `passages.csv`, is byte-identical to version 14.\n\nUsage: join on `id` to `passages.csv`, for example `pd.read_csv(\"stylometry_features.csv\").merge(pd.read_csv(\"passages.csv\")[[\"id\", \"text\"]], on=\"id\")`. The features are cheap baselines and sanity checks for a classifier, not a model; the per-label profile is in `label_summary.csv`. The features are deterministic (rebuild with the description above). Version 14's prompt-grouped results stand as they were measured.\n\n## Version 14\n\nAdds 700 rows (35 per label plus 35 extra each for Qwen 3.8 Max and Gemini 3.7 Flash; 448 source prompt groups) across all 18 labels while preserving every file from the downloaded current version. New passages are in `additional_open_rows.csv`; the original `passages.csv`, `passages_clean.csv`, and starter notebook are unchanged.\n\nSelected additions by label: claude-fable-5: 35; claude-opus-4-6: 35; claude-opus-4-8: 35; claude-opus-5: 35; claude-sonnet-5: 35; gemini-3.1-pro-preview: 35; gemini-3.6-flash: 35; gemini-3.7-flash: 70; gemini-3.8-flash: 35; glm-5.3: 35; glm-5.3-flash: 35; gpt-5.5: 35; gpt-5.6-luna: 35; gpt-5.6-sol: 35; gpt-5.6-terra: 35; gpt-6-astra: 35; kimi-k3: 35; qwen3.8-max: 70.\n\n## Sources and credits\n\n- [`arxitekton/ntl-claude-gen-v1`](https://www.kaggle.com/datasets/arxitekton/ntl-claude-gen-v1) (CC BY 4.0): 595 rows across 16 labels, including 70 Qwen rows served as `qwen/qwen3.8-max-0902`; each source ID, label, served model, route, license, canonical prompt ID, and normalized text was matched against the local Open Pool. Credit: Passages by Kaggle user arxitekton (dataset arxitekton/ntl-claude-gen-v1, CC BY 4.0); copied via crtproduction/name-that-llm-open-pool.\n- [`willrice/name-that-llm-openrouter-harvest`](https://www.kaggle.com/datasets/willrice/name-that-llm-openrouter-harvest) (CC BY 4.0): 105 Gemini 3.6/3.7 rows served by Google AI Studio with exact model IDs and source prompt text. Its source card credits the prompts to [seyitkaangunes/ntl-extra-api-passages](https://www.kaggle.com/datasets/seyitkaangunes/ntl-extra-api-passages) (CC BY 4.0). Credit: Passages by Kaggle user willrice (dataset willrice/name-that-llm-openrouter-harvest, CC BY 4.0); copied via willrice/name-that-llm-openrouter-harvest.\n\n## Construction and validation\n\nCandidates were filtered to 40–250 words, one paragraph, no refusal opener, Markdown, or URL, and no flagged near-train prompt or Gemini routing risk. Exact normalized-text checks and 32-signature MinHash over 4-word shingles (8 bands × 4; estimated Jaccard cutoff 0.8) checked against the official training passages, all current raw passages, and earlier accepted additions. Will Rice prompt text was checked against available reconstructed train prompts. Arxitekton exposes canonical prompt IDs rather than prompt text, so its source near-train and train-prompt-regeneration flags were used. The sample has 35 base rows per label plus 35 additional rows for Qwen 3.8 Max and Gemini 3.7 Flash, one row per source prompt group and label. `additional_prompt_folds.csv` keeps every response to a prompt together in the same validation fold; `dedup_audit.csv` records every candidate decision.\n\n## Experiment\n\nTF-IDF character 2–5-grams and word 1–2-grams with LinearSVC (C=0.3, balanced class weights), evaluated on fixed five-fold prompt-grouped primary and confirmation splits. The old arm uses official train plus current clean passages; the new arm adds the 700 selected rows. Fifteen sealed prompts were excluded from evaluation and training; the exported fold map omits those prompt IDs.\n\n- primary: 0.3659 → 0.3696 (Δ +0.0037; paired prompt bootstrap 95% CI [-0.0070, +0.0148]).\n  - qwen3.8-max: recall 0.415 → 0.489 (Δ +0.074, n=135).\n  - gemini-3.7-flash: recall 0.452 → 0.504 (Δ +0.052, n=135).\n- confirm: 0.3671 → 0.3630 (Δ -0.0041; paired prompt bootstrap 95% CI [-0.0144, +0.0058]).\n  - qwen3.8-max: recall 0.407 → 0.467 (Δ +0.059, n=135).\n  - gemini-3.7-flash: recall 0.489 → 0.511 (Δ +0.022, n=135).\n\nThese are local validation results, not Kaggle leaderboard scores. The current downloaded metadata reports usability rating `1`; this local prepared package has complete resource and per-column descriptions, but its eventual Kaggle rating cannot be checked until the lead publishes it.\n\n## Review status\n\nReview-candidate only: the overall balanced-accuracy adoption gate did not pass (target was at least +0.008 with paired prompt-bootstrap CI lower bound above zero on both schemes). Qwen and Gemini 3.7 recall improved on both schemes, but the broad macro balanced-accuracy result is mixed and does not establish a general gain. This local folder is for lead review only; it has not been uploaded or published.\n\n## License and known limits\n\nThe fresh Kaggle metadata declares the current owner dataset **Attribution 4.0 International (CC BY 4.0)**. Both new source dataset cards declare CC BY 4.0 and all selected rows retain per-row attribution. The inherited README says reconstructed train prompts remain CC BY-SA 4.0, while its Version 4 changelog says the dataset license became CC BY-SA 4.0; this conflicts with the fresh CC BY 4.0 metadata. The source passages are provider-generated outputs; provider terms were not independently checked for model-training use, and the inherited README warns that some providers restrict using outputs to build competing models. These scope and provider-term questions remain unresolved.\n\nQwen rows use the source's `-0902` model variant; Gemini model snapshot versions are not exposed by the source. Arxitekton supplies canonical prompt IDs and source flags but not raw prompt text, so direct train-prompt text comparison was unavailable for those rows. Prompt overlap checks reduce, but cannot prove the absence of, semantic/topic leakage. This is one local TF-IDF/SVM experiment and does not guarantee gains on every training pipeline or leaderboard split. The broad 7,069-row and 200-row thin-label-only candidate screens were rejected after reducing prompt-grouped balanced accuracy; none of those rows are included.\n\nThe accompanying `dataset-metadata.json` describes each package file and every CSV column.\n",
+  "subtitle": "15,226 passages + 700 licensed prompt-grouped rows"
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "bbucxi/qwen35-9b-safetensors",
+  "title": "Qwen3.5-9B safetensors",
+  "licenses": [
+   "unknown"
+  ],
+  "desc": "",
+  "subtitle": ""
+ },
+ {
+  "kind": "dataset_sources",
+  "ref": "pjmathematician/ultrabert-380m-ntl",
+  "title": "UltraBERT-380M Name That LLM 5-fold",
+  "licenses": [
+   "apache-2.0"
+  ],
+  "desc": "5 GroupKFold (by prompt_id) fine-tunes of dmis-lab/UltraBERT-380M (Apache-2.0) for the Name That LLM competition. fp16 safetensors. OOF balanced accuracy 0.408. `wheels/` contains transformers==5.16.1 and deps for offline install.",
+  "subtitle": "dmis-lab/UltraBERT-380M fine-tuned, 5 GroupKFold folds + transformers 5 wheels"
+ },
+ {
+  "kind": "kernel_sources",
+  "ref": "lucasboesen/name-that-llm-glm4-9b-trunc25",
+  "title": "name-that-llm-glm4-9b-trunc25",
+  "licenses": [
+   "(kernel: Kaggle notebook, license field not in API)"
+  ],
+  "is_private": false
+ },
+ {
+  "kind": "kernel_sources",
+  "ref": "lucasboesen/name-that-llm-extract-encoders2",
+  "title": "name-that-llm-extract-encoders2",
+  "licenses": [
+   "(kernel: Kaggle notebook, license field not in API)"
+  ],
+  "is_private": false
+ },
+ {
+  "kind": "kernel_sources",
+  "ref": "lucasboesen/name-that-llm-electra-large-weights",
+  "title": "name-that-llm-electra-large-weights",
+  "licenses": [
+   "(kernel: Kaggle notebook, license field not in API)"
+  ],
+  "is_private": false
+ },
+ {
+  "kind": "kernel_sources",
+  "ref": "lucasboesen/name-that-llm-desklib-weights",
+  "title": "name-that-llm-desklib-weights",
+  "licenses": [
+   "(kernel: Kaggle notebook, license field not in API)"
+  ],
+  "is_private": false
+ },
+ {
+  "kind": "kernel_sources",
+  "ref": "lucasboesen/name-that-llm-train-lora24-s7",
+  "title": "name-that-llm-train-lora24-s7",
+  "licenses": [
+   "(kernel: Kaggle notebook, license field not in API)"
+  ],
+  "is_private": false
+ },
+ {
+  "kind": "kernel_sources",
+  "ref": "lucasboesen/name-that-llm-train-tokattn",
+  "title": "name-that-llm-train-tokattn",
+  "licenses": [
+   "(kernel: Kaggle notebook, license field not in API)"
+  ],
+  "is_private": false
+ },
+ {
+  "kind": "kernel_sources",
+  "ref": "lucasboesen/name-that-llm-train-tokattn2",
+  "title": "name-that-llm-train-tokattn2",
+  "licenses": [
+   "(kernel: Kaggle notebook, license field not in API)"
+  ],
+  "is_private": false
+ },
+ {
+  "kind": "kernel_sources",
+  "ref": "vnton37nguyn/ntl-train-lora-qwen25-instyle",
+  "title": "NTL train LoRA qwen25 instyle",
+  "licenses": [
+   "(kernel: Kaggle notebook, license field not in API)"
+  ],
+  "is_private": false
+ },
+ {
+  "kind": "kernel_sources",
+  "ref": "estopadilla/ntl-glm-likelihood-train",
+  "title": "ntl-glm-likelihood-train",
+  "licenses": [
+   "(kernel: Kaggle notebook, license field not in API)"
+  ],
+  "is_private": false
+ },
+ {
+  "kind": "kernel_sources",
+  "ref": "estopadilla/ntl-glm-prefix-ab",
+  "title": "ntl-glm-prefix-ab",
+  "licenses": [
+   "(kernel: Kaggle notebook, license field not in API)"
+  ],
+  "is_private": false
+ },
+ {
+  "kind": "model_sources",
+  "ref": "alexchilton/llama-3-1-8b-base/Transformers/default/1",
+  "licenses": [
+   "Other (specified in description)"
+  ],
+  "desc": "meta-llama/Llama-3.1-8B base, files unchanged. Source: https://huggingface.co/meta-llama/Llama-3.1-8B. Llama 3.1 Community License (LICENSE in this instance).\n--usage--\nAutoModel.from_pretrained(path)"
+ },
+ {
+  "kind": "model_sources",
+  "ref": "qwen-lm/qwen-3/Transformers/8b/1",
+  "licenses": [
+   "Apache 2.0"
+  ],
+  "desc": "## Model Overview\n\n**Qwen3-8B** has the following features:\n- Type: Causal Language Models\n- Training Stage: Pretraining & Post-training\n- Number of Parameters: 8.2B\n- Number of Paramaters (Non-Embedding): 6.95B\n- Number of Layers: 36\n- Number of Attention Heads (GQA): 32 for Q and 8 for KV\n- Context Length: 32,768 natively and [131,072 tokens with YaRN](#processing-long-texts).\n--usage--\nThe following contains a code snippet illustrating how to use the model generate content based on given inputs. \n```python\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nimport kagglehub\n\nmodel_name = kagglehub.model_download(\"qwen-lm/qwen-3/transformers/8b\")\n\n\n# load the tokenizer and the model\ntokenizer = AutoTokenizer.from_pretrained(model_name)\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_name,\n    torch_dtype=\"auto\",\n    device_map=\"auto\"\n)\n\n# prepare the model input\nprompt = \"Give me a short introduction to large language model.\"\nmessages = [\n    {\"role\": \"user\", \"content\": prompt}\n]\ntext = tokenizer.apply_chat_template(\n    messages,\n    tokenize=False,\n    add_generation_prompt=True,\n    enable_thinking=True # Switches between thinking and non-thinking modes. Default is True.\n)\nmodel_inputs = tokenizer([text], return_tensors=\"pt\").to(model.device)\n\n# conduct text completion\ngenerated_ids = model.generate(\n    **model_inputs,\n    max_new_tokens=32768\n)\noutput_ids = generated_ids[0][len(model_inputs.input_ids[0]):].tolist() \n\n# parsing thinking content\ntry:\n    # rindex finding 151668 ()\n    index = len(output_ids) - output_ids[::-1].index(151668)\nexcept ValueError:\n    index = 0\n\nthinking_content = tokenizer.decode(output_ids[:index], skip_special_tokens=True).strip(\"\\n\")\ncontent = tokenizer.decode(output_ids[index:], skip_special_tokens=True).strip(\"\\n\")\n\nprint(\"thinking content:\", thinking_content)\nprint(\"content:\", content)\n\n```\n## Switching Between Thinking and Non-Thinking Mode\n### `enable_thinking=True`\n\nBy default, Qwen3 has thinking capabilities enabled, similar to QwQ-32B. This means the model will use its reasoning abilities to enhance the quality of generated responses. For example, when explicitly setting `enable_thinking=True` or leaving it as the default value in `tokenizer.apply_chat_template`, the model will engage its thinking mode.\n\n```python\ntext = tokenizer.apply_chat_template(\n    messages,\n    tokenize=False,\n   "
+ },
+ {
+  "kind": "model_sources",
+  "ref": "qwen-lm/qwen-3/Transformers/8b-base/1",
+  "licenses": [
+   "Apache 2.0"
+  ],
+  "desc": "## Model Overview\n\n**Qwen3-8B-Base** has the following features:\n- Type: Causal Language Models\n- Training Stage: Pretraining\n- Number of Parameters: 8.2B\n- Number of Paramaters (Non-Embedding): 6.95B\n- Number of Layers: 36\n- Number of Attention Heads (GQA): 32 for Q and 8 for KV\n- Context Length: 32,768\n--usage--\nThe following contains a code snippet illustrating how to use the model generate content based on given inputs. \n```python\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nimport kagglehub\n\nmodel_name = kagglehub.model_download(\"qwen-lm/qwen-3/transformers/8b-base\")\n\n\n# load the tokenizer and the model\ntokenizer = AutoTokenizer.from_pretrained(model_name)\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_name,\n    torch_dtype=\"auto\",\n    device_map=\"auto\"\n)\n\n# prepare the model input\nprompt = \"Give me a short introduction to large language model.\"\nmessages = [\n    {\"role\": \"user\", \"content\": prompt}\n]\ntext = tokenizer.apply_chat_template(\n    messages,\n    tokenize=False,\n    add_generation_prompt=True,\n    enable_thinking=True # Switches between thinking and non-thinking modes. Default is True.\n)\nmodel_inputs = tokenizer([text], return_tensors=\"pt\").to(model.device)\n\n# conduct text completion\ngenerated_ids = model.generate(\n    **model_inputs,\n    max_new_tokens=32768\n)\noutput_ids = generated_ids[0][len(model_inputs.input_ids[0]):].tolist() \n\n# parsing thinking content\ntry:\n    # rindex finding 151668 ()\n    index = len(output_ids) - output_ids[::-1].index(151668)\nexcept ValueError:\n    index = 0\n\nthinking_content = tokenizer.decode(output_ids[:index], skip_special_tokens=True).strip(\"\\n\")\ncontent = tokenizer.decode(output_ids[index:], skip_special_tokens=True).strip(\"\\n\")\n\nprint(\"thinking content:\", thinking_content)\nprint(\"content:\", content)\n\n```\n## Switching Between Thinking and Non-Thinking Mode\n### `enable_thinking=True`\n\nBy default, Qwen3 has thinking capabilities enabled, similar to QwQ-32B. This means the model will use its reasoning abilities to enhance the quality of generated responses. For example, when explicitly setting `enable_thinking=True` or leaving it as the default value in `tokenizer.apply_chat_template`, the model will engage its thinking mode.\n\n```python\ntext = tokenizer.apply_chat_template(\n    messages,\n    tokenize=False"
+ },
+ {
+  "kind": "model_sources",
+  "ref": "qwen-lm/qwen-3/Transformers/14b-base/1",
+  "licenses": [
+   "Apache 2.0"
+  ],
+  "desc": "## Model Overview\n\n**Qwen3-14B-Base** has the following features:\n- Type: Causal Language Models\n- Training Stage: Pretraining\n- Number of Parameters: 14.8B\n- Number of Paramaters (Non-Embedding): 13.2B\n- Number of Layers: 40\n- Number of Attention Heads (GQA): 40 for Q and 8 for KV\n- Context Length: 32,768\n--usage--\nThe following contains a code snippet illustrating how to use the model generate content based on given inputs. \n```python\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nimport kagglehub\n\nmodel_name = kagglehub.model_download(\"qwen-lm/qwen-3/transformers/14b-base\")\n\n\n# load the tokenizer and the model\ntokenizer = AutoTokenizer.from_pretrained(model_name)\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_name,\n    torch_dtype=\"auto\",\n    device_map=\"auto\"\n)\n\n# prepare the model input\nprompt = \"Give me a short introduction to large language model.\"\nmessages = [\n    {\"role\": \"user\", \"content\": prompt}\n]\ntext = tokenizer.apply_chat_template(\n    messages,\n    tokenize=False,\n    add_generation_prompt=True,\n    enable_thinking=True # Switches between thinking and non-thinking modes. Default is True.\n)\nmodel_inputs = tokenizer([text], return_tensors=\"pt\").to(model.device)\n\n# conduct text completion\ngenerated_ids = model.generate(\n    **model_inputs,\n    max_new_tokens=32768\n)\noutput_ids = generated_ids[0][len(model_inputs.input_ids[0]):].tolist() \n\n# parsing thinking content\ntry:\n    # rindex finding 151668 ()\n    index = len(output_ids) - output_ids[::-1].index(151668)\nexcept ValueError:\n    index = 0\n\nthinking_content = tokenizer.decode(output_ids[:index], skip_special_tokens=True).strip(\"\\n\")\ncontent = tokenizer.decode(output_ids[index:], skip_special_tokens=True).strip(\"\\n\")\n\nprint(\"thinking content:\", thinking_content)\nprint(\"content:\", content)\n\n```\n## Switching Between Thinking and Non-Thinking Mode\n### `enable_thinking=True`\n\nBy default, Qwen3 has thinking capabilities enabled, similar to QwQ-32B. This means the model will use its reasoning abilities to enhance the quality of generated responses. For example, when explicitly setting `enable_thinking=True` or leaving it as the default value in `tokenizer.apply_chat_template`, the model will engage its thinking mode.\n\n```python\ntext = tokenizer.apply_chat_template(\n    messages,\n    tokenize=Fals"
+ },
+ {
+  "kind": "model_sources",
+  "ref": "qwen-lm/qwen-3/Transformers/14b/1",
+  "licenses": [
+   "Apache 2.0"
+  ],
+  "desc": "## Model Overview\n\n**Qwen3-14B** has the following features:\n- Type: Causal Language Models\n- Training Stage: Pretraining & Post-training\n- Number of Parameters: 14.8B\n- Number of Paramaters (Non-Embedding): 13.2B\n- Number of Layers: 40\n- Number of Attention Heads (GQA): 40 for Q and 8 for KV\n- Context Length: 32,768 natively and [131,072 tokens with YaRN](#processing-long-texts).\n--usage--\nThe following contains a code snippet illustrating how to use the model generate content based on given inputs. \n```python\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nimport kagglehub\n\nmodel_name = kagglehub.model_download(\"qwen-lm/qwen-3/transformers/14b\")\n\n\n# load the tokenizer and the model\ntokenizer = AutoTokenizer.from_pretrained(model_name)\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_name,\n    torch_dtype=\"auto\",\n    device_map=\"auto\"\n)\n\n# prepare the model input\nprompt = \"Give me a short introduction to large language model.\"\nmessages = [\n    {\"role\": \"user\", \"content\": prompt}\n]\ntext = tokenizer.apply_chat_template(\n    messages,\n    tokenize=False,\n    add_generation_prompt=True,\n    enable_thinking=True # Switches between thinking and non-thinking modes. Default is True.\n)\nmodel_inputs = tokenizer([text], return_tensors=\"pt\").to(model.device)\n\n# conduct text completion\ngenerated_ids = model.generate(\n    **model_inputs,\n    max_new_tokens=32768\n)\noutput_ids = generated_ids[0][len(model_inputs.input_ids[0]):].tolist() \n\n# parsing thinking content\ntry:\n    # rindex finding 151668 ()\n    index = len(output_ids) - output_ids[::-1].index(151668)\nexcept ValueError:\n    index = 0\n\nthinking_content = tokenizer.decode(output_ids[:index], skip_special_tokens=True).strip(\"\\n\")\ncontent = tokenizer.decode(output_ids[index:], skip_special_tokens=True).strip(\"\\n\")\n\nprint(\"thinking content:\", thinking_content)\nprint(\"content:\", content)\n\n```\n## Switching Between Thinking and Non-Thinking Mode\n### `enable_thinking=True`\n\nBy default, Qwen3 has thinking capabilities enabled, similar to QwQ-32B. This means the model will use its reasoning abilities to enhance the quality of generated responses. For example, when explicitly setting `enable_thinking=True` or leaving it as the default value in `tokenizer.apply_chat_template`, the model will engage its thinking mode.\n\n```python\ntext = tokenizer.apply_chat_template(\n    messages,\n    tokenize=False,\n  "
+ },
+ {
+  "kind": "model_sources",
+  "ref": "qwen-lm/qwen-3/Transformers/4b-base/1",
+  "licenses": [
+   "Apache 2.0"
+  ],
+  "desc": "**Qwen3-4B-Base** has the following features:\n- Type: Causal Language Models\n- Training Stage: Pretraining\n- Number of Parameters: 4.0B\n- Number of Paramaters (Non-Embedding): 3.6B\n- Number of Layers: 36\n- Number of Attention Heads (GQA): 32 for Q and 8 for KV\n- Context Length: 32,768\n--usage--\nThe following contains a code snippet illustrating how to use the model generate content based on given inputs. \n```python\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nimport kagglehub\n\nmodel_name = kagglehub.model_download(\"qwen-lm/qwen-3/transformers/4b-base\")\n\n\n# load the tokenizer and the model\ntokenizer = AutoTokenizer.from_pretrained(model_name)\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_name,\n    torch_dtype=\"auto\",\n    device_map=\"auto\"\n)\n\n# prepare the model input\nprompt = \"Give me a short introduction to large language model.\"\nmessages = [\n    {\"role\": \"user\", \"content\": prompt}\n]\ntext = tokenizer.apply_chat_template(\n    messages,\n    tokenize=False,\n    add_generation_prompt=True,\n    enable_thinking=True # Switches between thinking and non-thinking modes. Default is True.\n)\nmodel_inputs = tokenizer([text], return_tensors=\"pt\").to(model.device)\n\n# conduct text completion\ngenerated_ids = model.generate(\n    **model_inputs,\n    max_new_tokens=32768\n)\noutput_ids = generated_ids[0][len(model_inputs.input_ids[0]):].tolist() \n\n# parsing thinking content\ntry:\n    # rindex finding 151668 ()\n    index = len(output_ids) - output_ids[::-1].index(151668)\nexcept ValueError:\n    index = 0\n\nthinking_content = tokenizer.decode(output_ids[:index], skip_special_tokens=True).strip(\"\\n\")\ncontent = tokenizer.decode(output_ids[index:], skip_special_tokens=True).strip(\"\\n\")\n\nprint(\"thinking content:\", thinking_content)\nprint(\"content:\", content)\n\n```\n## Switching Between Thinking and Non-Thinking Mode\n### `enable_thinking=True`\n\nBy default, Qwen3 has thinking capabilities enabled, similar to QwQ-32B. This means the model will use its reasoning abilities to enhance the quality of generated responses. For example, when explicitly setting `enable_thinking=True` or leaving it as the default value in `tokenizer.apply_chat_template`, the model will engage its thinking mode.\n\n```python\ntext = tokenizer.apply_chat_template(\n    messages,\n    tokenize=False"
+ },
+ {
+  "kind": "model_sources",
+  "ref": "qwen-lm/qwen-3-embedding/Transformers/8b/1",
+  "licenses": [
+   "Apache 2.0"
+  ],
+  "desc": "\n--usage--\n## Usage\n\nWith Transformers versions earlier than 4.51.0, you may encounter the following error:\n```\nKeyError: 'qwen3'\n```\n\n### Sentence Transformers Usage\n\n```python\n# Requires transformers&gt;=4.51.0\n\nfrom sentence_transformers import SentenceTransformer\nimport kagglehub\n\nmodel_dir = kagglehub.model_download(\"qwen-lm/qwen-3-embedding/transformers/8b\")\n\n# Load the model\nmodel = SentenceTransformer(model_dir)\n\n# We recommend enabling flash_attention_2 for better acceleration and memory saving,\n# together with setting `padding_side` to \"left\":\n# model = SentenceTransformer(\n#     model_dir,\n#     model_kwargs={\"attn_implementation\": \"flash_attention_2\", \"device_map\": \"auto\"},\n#     tokenizer_kwargs={\"padding_side\": \"left\"},\n# )\n\n# The queries and documents to embed\nqueries = [\n    \"What is the capital of China?\",\n    \"Explain gravity\",\n]\ndocuments = [\n    \"The capital of China is Beijing.\",\n    \"Gravity is a force that attracts two bodies towards each other. It gives weight to physical objects and is responsible for the movement of planets around the sun.\",\n]\n\n# Encode the queries and documents. Note that queries benefit from using a prompt\n# Here we use the prompt called \"query\" stored under `model.prompts`, but you can\n# also pass your own prompt via the `prompt` argument\nquery_embeddings = model.encode(queries, prompt_name=\"query\")\ndocument_embeddings = model.encode(documents)\n\n# Compute the (cosine) similarity between the query and document embeddings\nsimilarity = model.similarity(query_embeddings, document_embeddings)\nprint(similarity)\n# tensor([[0.7646, 0.1414],\n#         [0.1355, 0.6000]])\n```\n\n### Transformers Usage\n\n```python\n# Requires transformers&gt;=4.51.0\n\nimport torch\nimport torch.nn.functional as F\n\nfrom torch import Tensor\nfrom transformers import AutoTokenizer, AutoModel\nimport kagglehub\n\nmodel_dir = kagglehub.model_download(\"qwen-lm/qwen-3-embedding/transformers/8b\")\n\ndef last_token_pool(last_hidden_states: Tensor,\n                 attention_mask: "
+ },
+ {
+  "kind": "model_sources",
+  "ref": "qwen-lm/qwen2.5/Transformers/14b/1",
+  "licenses": [
+   "Apache 2.0"
+  ],
+  "desc": "\n--usage--\n"
+ },
+ {
+  "kind": "model_sources",
+  "ref": "qwen-lm/qwen2.5/Transformers/7b/1",
+  "licenses": [
+   "Apache 2.0"
+  ],
+  "desc": "\n--usage--\n"
+ }
+]
