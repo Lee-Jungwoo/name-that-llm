@@ -7837,3 +7837,12 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - R1c-01 q 틀: V2 Q0 −0.0004 · Q0.2 0.0000 · **Q0.4 +0.0104 [+0.0056, +0.0156]** → PASS. repel 끔은 큰 묶음에서 손해(A_full V2 −0.0185, V1 −0.0015).
 - 빌드: `ntl-v21-h50-av734noinj`(V2, S1 지시, 셀 24 · 25 한 줄씩) · `ntl-v21-h50-av734noinj1`(V1, 셀 24 inj만) CPU 점검 PASS, 요청서 `analysis_v21/H50_noinj/req/`. LB 문턱 ≥ 0.736 채택 · 0.735 v22 · 0.733 ~ 0.734 중립 · ≤ 0.732 닫음.
 - 삭제함: 없음.
+
+## 실험 21-H52. 라이선스 깨끗한 판 Av734clean(R1c-09, R77 (ii)안 후보) — 표기 없는 입력 6개 중 예측에 닿는 것은 q14-lora-v4(n14b_clean 0.72) 하나, 대리 Δ ≈ 0 · LB 기대 0.717 ~ 0.728, 빌드 CPU 점검 PASS, push · 제출 안 함 (서버 CPU 약 3분, GPU 0, 제출 0)
+- design `27b0ac1` · 덧붙임 `2ac1a3b`(결과 전 · 빌드 전). 자세한 것: [result.md](analysis_v21/H52_clean/result.md).
+- A 입력 47개 다시 조회(12-13): 표기 없음 6개 = nuridudak ntl-q14-lora · ntl-q14-lora-v4, kirilltym spectral heads, bbucxi qwen35-9b, dhruvtibarewal nlm-enc-v5 · nlm-offline-wheels(토론 763820과 같음). 비상업(lightningv08 묶음 안 PriorLabs TabICL)은 A가 읽지 않음.
+- 뺀 칸: n14b_clean `[OQ4, N14B] [0.72, 0.28]` → `[N14B] [1.0]`(w 2.5 그대로). 나머지 5개는 장착 점검 · 안 도는 comp_stack · wheel뿐(무게 0).
+- 대리(H34 B 틀, 대역 OQ4 = v15-H11 · N14B = v15-H3m): spine −0.0082 [−0.0152, −0.0011], B 위 **+0.0011 [−0.0041, +0.0063]**(s1042 −0.0019) → R1c-09 띠보다 가벼움. 토론 763824 실측(같은 6개 뺀 17판, −0.006 ~ −0.017)을 더 믿어 LB 기대 0.717 ~ 0.728(중심 0.725) 그대로.
+- wheel: 두 벌 sha 같음, pip는 같은 바이트 두 경로면 ResolutionImpossible → A와 같게 두 경로 유지(셀 9).
+- 빌드 `analysis_v21/H52_clean/kernel_Av734clean`(`ntl-v21-h52-av734clean`, 데이터셋 22) 점검 34줄 PASS, 요청서 `req/av734clean.json` validate 0 · 넣지 않음. 넣기 · 제출은 S1 · 사용자 결정(기본값 = 넣지 않음).
+- 삭제함: wheel 두 벌 83MB.

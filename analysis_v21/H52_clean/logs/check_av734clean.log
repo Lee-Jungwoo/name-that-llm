@@ -1,0 +1,36 @@
+PASS N1 셀 수 같음 41 -> 41
+PASS N2 바뀐 셀 = {3, 6, 7, 9, 27} [3, 6, 7, 9, 27]
+PASS N3 셀 종류 같음, 출력 · 셀 metadata 같음 
+PASS N4 셀 3: _SLUGS 한 줄만, 정확히 6개 빠짐 · 순서 그대로 (36, 30)
+PASS N4 셀 7: _SLUGS 한 줄만, 정확히 6개 빠짐 · 순서 그대로 (36, 30)
+PASS N5 셀 6: 빠진 줄 = 이름 6줄, 더한 줄 0 ['     "nlm-enc-v5",', '     "nlm-offline-wheels",', '     "ntl-q14-lora",', '     "ntl-q14-lora-v4",', '     "ntl-spectral-style-heads-paired-4404",', '     "qwen35-9b-safetensors",']
+PASS N5b 셀 6 _SLUGS = 기준 − 6개 (36, 30)
+PASS N6 셀 9: 빠진 줄 = OQ1 · OQ4 두 줄 + 'if wheels:' 자리, 더한 줄 = OQ None 두 줄 + wheel 두 경로 블록 (["    OQ1 = os.path.dirname(first('/kaggle/input/**/ntl-q14-lora/heads.safetensors'))", "    OQ4 = os.path.dirname(first('/kaggle/input/**/ntl-q14-lora-v4/heads.safetensors'))"], ['    # ours (v21-H52): A passed two byte-identical copies of this wheel (nlm-offline-wheels + lightningv08 assets, sha256', "    # 55348a9a...). nlm-offline-wheels is removed (licence not stated); a second path to the same bytes keeps pip's input as in A.", '    if len(wheels) == 1:', "        os.makedirs('/kaggle/temp/h52-whl', exist_ok=True)", "        shutil.copy(wheels[0], os.path.join('/kaggle/temp/h52-whl', os.path.basename(wheels[0])))", "        wheels.append(os.path.join('/kaggle/temp/h52-whl', os.path.basename(wheels[0])))", '    OQ1 = None   # ours (v21-H52): nuridudak/ntl-q14-lora removed (licence not stated; OQ1 was never used)', '    OQ4 = None   # ours (v21-H52): nuridudak/ntl-q14-lora-v4 removed (licence not stated); n14b_clean runs on N14B alone'])
+PASS N7 셀 27: 한 줄만, n14b_clean adapters · weights만 (['        {"name": "n14b_clean", "type": "l24", "path": B14, "adapters": [OQ4, N14B], "adapter_weights": [0.72, 0.28], "keep": N14BC[\'keep\'], "layers": N14BC[\'layers\'],'], ['        {"name": "n14b_clean", "type": "l24", "path": B14, "adapters": [N14B], "adapter_weights": [1.0], "keep": N14BC[\'keep\'], "layers": N14BC[\'layers\'],'])
+PASS N8 pool 판 20 assert 셀 그대로 [8]
+PASS N9 바탕 노트북 sha = 제출한 Av734p20(ce234b4f…) ce234b4f0c5d
+PASS M1 메타 차이 = id · title · code_file · dataset_sources ['code_file', 'dataset_sources', 'id', 'title']
+PASS M2 dataset_sources = 기준 − 6개(순서 그대로) (28, 22)
+PASS M3 kernel_sources · model_sources · competition 같음 
+PASS M4 비공개 · 인터넷 끔 · GPU T4 · docker_image 없음 
+PASS M5 ipynb metadata.kaggle = 손 노트북 5키 {'accelerator': 'nvidiaTeslaT4', 'isInternetEnabled': False, 'language': 'python', 'sourceType': 'notebook', 'isGpuEnabled': True}
+PASS M6 ipynb metadata 나머지 같음 
+PASS M7 폴더 노트북 하나 · id 슬러그 
+PASS L1 kernel-metadata에 뺀 슬러그 0 
+PASS L2 실행 경로 셀 3 · 6 · 7 · 27에 뺀 이름 0 {}
+L3 남은 곳: {"9": {"names": ["nlm-enc-v5", "nlm-offline-wheels", "ntl-q14-lora", "ntl-q14-lora-v4", "ntl-spectral-style-heads-paired-4404", "qwen35-9b-safetensors"], "kind": "code", "only_sortkey_dict": false, "comp_stack": false, "oq": ["# ours (v21-H52): A passed two byte-identical copies of this wheel (nlm-offline-wheels + l", "# 55348a9a...). nlm-offline-wheels is removed (licence not stated); a second path to the s", "OQ1 = None   # ours (v21-H52): nuridudak/ntl-q14-lora removed (licence not stated; OQ1 was", "OQ4 = None   # ours (v21-H52): nuridudak/ntl-q14-lora-v4 removed (licence not stated); n14"]}, "25": {"names": ["nlm-enc-v5", "ntl-spectral-style-heads-paired-4404", "qwen35-9b-safetensors"], "kind": "code", "only_sortkey_dict": true, "comp_stack": true, "oq": []}, "31": {"names": ["nlm-enc-v5", "ntl-spectral-style-heads-paired-4404", "qwen35-9b-safetensors"], "kind": "code", "only_sortkey_dict": true, "comp_stack": false, "oq": []}, "40": {"names": ["nlm-offline-wheels", "ntl-q14-lora-v4"], "kind": "markdown", "only_sortkey_dict": false, "comp_stack": false, "oq": ["- **Dhruv Tibarewal** supplied the [Qwen and Llama L24 adapters](https://www.kaggle.com/da", "- **Nuri Dudak** supplied the [Qwen3-14B v4 adapters](https://www.kaggle.com/datasets/nuri"]}}
+PASS L3 남은 곳 = glob 정렬 키 dict(셀 9 · 25 · 31) · 셀 9 OQ None 주석 · 마크다운 감사 글뿐 [9, 25, 31, 40]
+PASS L4 comp_stack.py(qwen35 tokattn) 실행 안 함: COMP_SEC 0.0 · --comp_w 0.0 · 부르는 셀 0 []
+PASS C1 모든 코드 셀 compile(매직 뺌, %%writefile 본문 포함) []
+PASS S1 셀 9 OQ1 · OQ4 = None 상수 
+PASS S2 셀 27에 OQ4 · OQ1 참조 0 
+PASS S3 n14b_clean adapters = [N14B], adapter_weights = [1.0], w 2.5, twin 0.35 
+PASS S4 다른 칸 5개(q14v5 · q8v5 · ll8v5 · q25_14 · deb) 그대로 
+PASS S5 셀 9 밖 OQ1 · OQ4 참조 0 []
+PASS W1 두 wheel sha256 같음(55348a9a…) ['55348a9a4a21bfd99cf8c7b32fe67b4030ae5c2a05738e03c1747f65fa6ec283', '55348a9a4a21bfd99cf8c7b32fe67b4030ae5c2a05738e03c1747f65fa6ec283']
+PASS W2 셀 9 wheel 블록: 한 벌이면 /kaggle/temp/h52-whl/ 복사본을 더해 두 경로 
+PASS W3 가짜 트리(한 벌) → 서로 다른 두 경로 · 같은 바이트 ['/tmp/tmp3rr8ej5n/in/datasets/lv/x/qwen38-offline-linux/bitsandbytes-0.50.2-py3-none-any.whl', '/tmp/tmp3rr8ej5n/tmp/h52-whl/bitsandbytes-0.50.2-py3-none-any.whl']
+PASS R1 요청자 = T1 v21-H52 ctx_a85802670a96, kaggle_kernel, timeout 1.0h 
+PASS R2 expq.validate 오류 0 []
+PASS R3 expq 대기열에 넣지 않음(push 0) []
+== CHECK AV734CLEAN PASS ==
