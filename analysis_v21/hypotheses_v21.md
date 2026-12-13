@@ -10,10 +10,10 @@
 
 | 줄 | 진행 | 대기 |
 |---|---|---|
-| Kaggle GPU (할당량 약 9h 남음) | Avkir 커밋 21:03 COMPLETE → 제출 59807275(오늘 5/5). Av734q38b(옛 핀) 취소 → **다듬은 Av734q38b2 커밋 22:46 COMPLETE(5m19s)** → H83 리허설 PASS(R88) 뒤 12-14 첫 칸. Av734clean 대체는 필요 없어짐 | 12-13 UTC 제출 끝(5/5) |
-| Kaggle TPU (20h/주, 이번 주 안 씀) | tprobe2(v5e-8, 스크립트 · 데이터 0 · docker 핀 없음) 07:28 ~ 12:51 **5h20m QUEUED → 지움**(메타에 문제 없음 = Kaggle 쪽 TPU 자리 없음). 12:52 tprobe3(TpuV6E8)도 13:30 QUEUED → 지움. **이번 주 TPU 빔(R8, Kaggle 쪽 자리 없음), 다음 probe 12-14 09:00**. TPU 카드는 없음(돌면 ATLAS · Kimi TPU 판 검토) | — |
-| WSL 3060 (PC) | 12-13 밤: H10(닫음) · H13(FAIL) · H16 카드 1 · 3 · H18 · H23 · H21 · H32 K4 · R2-03(+0.0007) 차례로. 07:24 ~ 08:00 빔 → v21-H37 q38r PC판 08:00 ~ 08:1x(관문 PASS) → H48 ATLAS 8B PC판 08:1x ~ 08:4x → **ATLAS 8B 넓힌 판 PC 08:55 시작**(top-k 밖 GPT 1,737 · Claude 1,578행, 약 55분, 하드 2h, 4c3075c — H49 시간 가드 몫 곡선). PC 규칙: df < 80 %(지금 57 %, 14B · 4B 베이스 지움), nvidia-smi 절대 경로 | PC v21-H53 Rényi 09:58 ~ 10:07(EXIT 0, npz 서버로) → 빔 10:07 ~ 10:26 → R2C-03 PC짝(MLE) 10:26 ~ 10:35 S1이 멈춤(Colab 중간 dev 0.840 → 0.680) → **R2C-03d 판별판(Claude 5 source 5-way CE, τ 0.03) 10:37 시작**(약 1h, 하드 2h); H55 q8v7 11:33 meta tensor FAIL → H57 고침 e889713 → q8v7 11:5x ~ 12:0x(FAIL) → H55 glm9v3 12:10 ~ 12:33(FAIL) → 빔 12:33 ~ 13:4x(H59 요청이 S1에 안 옴) → H59 13:4x ~ 14:3x(FAIL) → 빔 → H65 14:4x ~ 15:12(24분, 판정 중) → H66 15:13 ~ 15:40(기각) → 빔 → H67 15:56 ~ 17:06(BUNDLE) → H69 17:07 df 가드 FAIL(4B 지움) → H69 17:09 ~ 17:17(DONE) → H68 17:17 FAIL(tiktoken) → 고침 80e8212 → H68 17:2x ~ 18:1x(기각) → H77 18:36 ~ 20:3x(미결) → H81 v2-A 20:41 ~ 22:1x(묶음) → H81 v2-B 22:15 ~ 23:3x(묶음) → **H85 Gemma-2-9B 5 fold 밤샘 23:45** |
-| Colab 무료 T4 (사용자 12-13 04:0x, 1h 단위, 무료만) | 오늘 세션 13개 ≈ 5.6h. 11:35부터 T4 assign 'Service Unavailable'(Colab 쪽). **다시 시도: 13:40 · 14:10 · 14:40 …(30분마다, H24 워커)**. 다음 카드: H59 닫힘(PC FAIL c6acf31, S1 16:4x) → 세션 받으면 ntl-v21h24p 잡아 두고 S1이 카드(후보 H68 DeBERTa 형제 대조) 정함. 다시 시도(30분마다): 14:11 Service Unavailable; 14:41 Service Unavailable; 15:11 Service Unavailable; 15:41 Service Unavailable; 16:11 Service Unavailable; 16:41 Service Unavailable; 17:11 Service Unavailable; 17:41 Service Unavailable; 18:11 Service Unavailable; 18:41 Service Unavailable; 19:11 Service Unavailable; 19:41 Service Unavailable; 20:11 Service Unavailable; 20:41 Service Unavailable; 21:11 Service Unavailable; 21:41 Service Unavailable; 22:11 Service Unavailable; 22:41 Service Unavailable; 23:11 Service Unavailable; 23:41 Service Unavailable; 00:11 Service Unavailable; 00:41 Service Unavailable; | — |
+| Kaggle GPU (할당량 약 8h 남음, 12-14 00:5x) | 지금 빔. 채점 중: Avkir 59807275(12-13 5/5). **12-14 09:02 KST Av734q38b2 자동 제출 예약**(R88 리허설 H83 PASS). H84 Avkir 리허설 끝(Kimi 문 닫힘 · ATLAS 9.8 %) | 12-14 UTC 5칸 |
+| Kaggle TPU (20h/주, 이번 주 안 씀) | 이번 주 v5e-8 · v6e-8 모두 QUEUED만(Kaggle 쪽 자리 없음). 다음 probe 12-14 09:00 | — |
+| WSL 3060 (PC) | 12-13: H55 · H57 · H59 · H65 · H66 · H67 · H69 · H68 · H77 · H81(모두 FAIL · 묶음) → **H85 Gemma-2-9B L26 NF4 LoRA 정직 5 fold 밤샘 23:57 ~ 12-14 오전**(WSL GPU mapping 오류 → max_len 256). PC 27B 베이스 지움, df 64 % | — |
+| Colab 무료 T4 (무료만, 1h 단위) | 12-13 11:35부터 T4 assign 'Service Unavailable'(Colab 쪽), 30분마다 다시 시도(H24 worker), 세션 0 | — |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
 
 ## 진행 중 (앞 번호로 끝냄, v21 0.734 위에서 판정)
@@ -143,11 +143,11 @@
 - R83(음수 → 다음 가정): q38 ≤ 0.732 → 덮개 행에서 q38r 가중 1.2가 큼(가정) → 0.6 판 / tpkim ≤ 0.730 → Kimi 끈 INT4만 판.
 
 
-### R90 막힌 줄마다 대기 카드 (12-13 22:2x)
+### R90 막힌 줄마다 대기 카드 (지금 상태는 위 GPU 표 한 벌만 봄)
 
-| 줄 | 지금 | 열리면 바로 띄울 카드 |
-|---|---|---|
-| Kaggle T4×2 | 23:2x 빔 → H84 Avkir 리허설 | 다음: Avkir LB 결과대로(두 번째 읽기 또는 시간 가드 고친 판), q38b2 09:02 제출 예약 |
-| Kaggle TPU | 12-14 09:00 probe | (없음 — v6e 열리면 H16 TPU 학습 재개 검토) |
-| Colab T4 | Service Unavailable(30분 재시도) | H81 Gemini v2-B 판독기 Colab 판(PC와 겹치면 다른 시드) |
-| PC 3060 | H85 밤샘 23:45 ~ 12-14 오전 | 다음: H85 결과 · 웹 조사 12-14 17:37 카드 |
+| 줄 | 열리면 바로 띄울 카드 |
+|---|---|
+| Kaggle T4×2 | Avkir LB 결과대로: 두 번째 읽기(≥ 0.736) 또는 Kimi 시간 가드 고친 판(≤ 0.733) |
+| Kaggle TPU | 없음 — v6e 열리면 H16 TPU 학습 재개 검토 |
+| Colab T4 | H85 다른 시드 · 다른 fold 묶음(PC와 겹치지 않게) |
+| PC 3060 | H85 결과 뒤 · 웹 조사 12-14 17:37 카드 |
