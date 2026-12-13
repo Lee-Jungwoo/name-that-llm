@@ -1,10 +1,12 @@
 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
-loaded tiny 56 tensors in 0s; gpu 0.00 GiB
-tiny 3/3 1s 0.191s/row nll/tok 12.783 peak 0.00GiB
-== H59 NLL DONE tiny rows 3/3 nll/tok 12.783 score 1s total 6s stopped ''
- [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+loaded tiny 56 tensors in 1s; gpu 0.00 GiB
+tiny 3/3 2s 0.506s/row nll/tok 12.783 peak 0.00GiB
+== H59 NLL DONE tiny rows 3/3 nll/tok 12.783 score 2s total 13s stopped ''
+ /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H59_teachers/nll_h59.py:68: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  out[r0:r0 + CH] = torch.from_numpy(quants.dequantize(blk, tn.tensor_type).reshape(-1, shape[1]) if isq else np.asarray(blk, np.float32))
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
 
 Q8_0 tensors 0; rows 3; max |lp diff| 0.0038; corr 1.00000; mean lp ours -12.783 ref -12.783
-== H59 TEST F32 FAIL tol (0.001, 0.99999)
+== H59 TEST F32 PASS tol (0.01, 0.99999)

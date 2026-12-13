@@ -1,0 +1,15 @@
+opus: 행 1561 nll/tok 평균 2.394
+glm: 행 1561 nll/tok 평균 2.400
+kimi: 행 1561 nll/tok 평균 2.398
+base: 행 1561 nll/tok 평균 2.402
+gemini: 행 1561 nll/tok 평균 2.402
+dsv4f: 행 1561 nll/tok 평균 2.403
+{'D': '/tmp/claude-1001/s/984033871062/scratchpad/fake', 'fake': True, 'models': ['opus', 'glm', 'kimi', 'base', 'gemini', 'dsv4f'], 'rows_feat': 1561, 'ba_Cq': 0.7302, 'feats': ['C_CG', 'C_KG', 'cen_opus', 'cen_glm', 'cen_kimi', 'cen_gemini', 'cen_dsv4f', 'd_opus', 'd_glm', 'd_kimi', 'd_gemini', 'd_dsv4f', 'cq_margin']}
+① A_CG 0.4764 (n 1049) · A_KG 0.5209 (n 300) → 즉시 닫음
+참고 특징별 AUC [GLM vs Claude, kimi vs gpt-5.5(부호 −)]: {'C_CG': [0.4764, 0.5005], 'C_KG': [0.5013, 0.5209], 'cen_opus': [0.4923, 0.4834], 'cen_glm': [0.5223, 0.4845], 'cen_kimi': [0.5093, 0.4994], 'cen_gemini': [0.5139, 0.5005], 'cen_dsv4f': [0.4707, 0.5389], 'd_opus': [0.5168, 0.5284], 'd_glm': [0.552, 0.5207], 'd_kimi': [0.5228, 0.5317], 'd_gemini': [0.5333, 0.5181], 'd_dsv4f': [0.5068, 0.5479]}
+참고 R3d-03 ① 패널 LR 5-fold AUC GLM vs Claude 0.5170 (문턱 0.75)
+[CG] Δ -0.0007 [-0.0022, 0.0007] 고침 1 / 망침 3 2SD 0.0015 | 섞음 Δ -0.0004 | w [1.1, 0.3, 0.3, 0.8, 0.2] 적용 479
+[KG] Δ +0.0000 [0.0, 0.0] 고침 0 / 망침 0 2SD 0.0 | 섞음 Δ -0.0004 | w [0.0, 0.0, 0.0, 0.0, 0.0] 적용 144
+[합침 CG+KG] Δ -0.0007 [-0.0022, 0.0007] 고침 1 / 망침 3 2SD 0.0015 | 섞음 Δ -0.0007 | ① 0.4764/0.5209 → FAIL
+판정 입력: H59 FAKE ① A_CG 0.4764 A_KG 0.5209; Cq 위 짝 head Δ -0.0007 [-0.0022, 0.0007] 고침 1/망침 3 2SD 0.0015 섞음 -0.0007 → FAIL
+wrote /tmp/claude-1001/s/984033871062/scratchpad/fake/judge_h59_fake.json

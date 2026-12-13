@@ -60,7 +60,16 @@ for tn in rd.tensors:
     key = g2hf.hf_name(g)
     if key is None: raise SystemExit(f'unmapped tensor {g}')
     shape = [int(x) for x in reversed(tn.shape.tolist())]
-    x = quants.dequantize(tn.data, tn.tensor_type).reshape(shape) if tn.tensor_type.name not in ('F32', 'F16', 'BF16') else np.asarray(tn.data, np.float32).reshape(shape)
+    isq = tn.tensor_type.name not in ('F32', 'F16', 'BF16')
+    if g in ('token_embd.weight', 'output.weight'):   # 248,320 rows: dequant in row chunks straight into one DT tensor (RAM peak; no transform)
+        out = torch.empty(shape, dtype=DT); CH = 8192
+        for r0 in range(0, shape[0], CH):
+            blk = tn.data[r0:r0 + CH]
+            out[r0:r0 + CH] = torch.from_numpy(quants.dequantize(blk, tn.tensor_type).reshape(-1, shape[1]) if isq else np.asarray(blk, np.float32))
+        mod_name, pname = key.rsplit('.', 1); mod = model.get_submodule(mod_name)
+        assert tuple(getattr(mod, pname).shape) == tuple(out.shape), (key, out.shape)
+        setattr(mod, pname, torch.nn.Parameter(out.to(dev), requires_grad=False)); del out; seen.add(key); continue
+    x = quants.dequantize(tn.data, tn.tensor_type).reshape(shape) if isq else np.asarray(tn.data, np.float32).reshape(shape)
     put(key, g2hf.to_hf(g, x, gc)); seen.add(key)
 need = {k for k, _ in model.named_parameters()}
 miss = sorted(need - seen); assert not miss, f'missing params {miss[:8]} ({len(miss)})'

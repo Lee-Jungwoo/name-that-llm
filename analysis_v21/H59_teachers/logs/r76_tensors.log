@@ -1,0 +1,152 @@
+== base mradermacher/Qwen3.5-9B-GGUF
+   output_norm.weight               F32   None           hf model.norm.weight                            r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   token_embd.weight                Q4_K  (1000, 1256)   hf model.embed_tokens.weight                    r 0.99719 raw_r 0.99719 relRMSE 0.0749 ok
+   output.weight                    Q6_K  (1000, 1256)   hf lm_head.weight                               r 0.99984 raw_r 0.99984 relRMSE 0.0176 ok
+   blk.0.attn_norm.weight           F32   None           hf model.layers.0.input_layernorm.weight        r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.post_attention_norm.weight F32   None           hf model.layers.0.post_attention_layernorm.weight r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.attn_qkv.weight            Q5_K  (4096, 8192)   hf model.layers.0.linear_attn.in_proj_qkv.weight r 0.99934 raw_r 0.06429 relRMSE 0.0363 ok
+   blk.0.attn_gate.weight           Q4_K  None           hf model.layers.0.linear_attn.in_proj_z.weight  r 0.99737 raw_r 0.07056 relRMSE 0.0725 ok
+   blk.0.ssm_alpha.weight           Q4_K  None           hf model.layers.0.linear_attn.in_proj_a.weight  r 0.99739 raw_r 0.19814 relRMSE 0.0722 ok
+   blk.0.ssm_beta.weight            Q4_K  None           hf model.layers.0.linear_attn.in_proj_b.weight  r 0.99738 raw_r 0.17506 relRMSE 0.0724 ok
+   blk.0.ssm_a                      F32   None           hf model.layers.0.linear_attn.A_log             r 1.00000 raw_r 0.16973 relRMSE 0.0000 ok
+   blk.0.ssm_dt.bias                F32   None           hf model.layers.0.linear_attn.dt_bias           r 1.00000 raw_r -0.11245 relRMSE 0.0000 ok
+   blk.0.ssm_conv1d.weight          F32   None           hf model.layers.0.linear_attn.conv1d.weight     r 1.00000 raw_r 0.90792 relRMSE 0.0000 ok
+   blk.0.ssm_norm.weight            F32   None           hf model.layers.0.linear_attn.norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.ssm_out.weight             Q4_K  None           hf model.layers.0.linear_attn.out_proj.weight   r 0.99732 raw_r 0.06119 relRMSE 0.0733 ok
+   blk.0.ffn_down.weight            Q6_K  (0, 256)       hf model.layers.0.mlp.down_proj.weight          r 0.99984 raw_r 0.99984 relRMSE 0.0181 ok
+   blk.3.attn_q.weight              Q4_K  (0, 1024)      hf model.layers.3.self_attn.q_proj.weight       r 0.99742 raw_r 0.99742 relRMSE 0.0718 ok
+   blk.3.attn_k.weight              Q4_K  None           hf model.layers.3.self_attn.k_proj.weight       r 0.99733 raw_r 0.99733 relRMSE 0.0731 ok
+   blk.3.attn_v.weight              Q6_K  None           hf model.layers.3.self_attn.v_proj.weight       r 0.99983 raw_r 0.99983 relRMSE 0.0182 ok
+   blk.3.attn_output.weight         Q4_K  (0, 512)       hf model.layers.3.self_attn.o_proj.weight       r 0.99733 raw_r 0.99733 relRMSE 0.0730 ok
+   blk.3.attn_q_norm.weight         F32   None           hf model.layers.3.self_attn.q_norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.3.attn_k_norm.weight         F32   None           hf model.layers.3.self_attn.k_norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.17.attn_qkv.weight           Q5_K  (4096, 8192)   hf model.layers.17.linear_attn.in_proj_qkv.weight r 0.99931 raw_r 0.06168 relRMSE 0.0372 ok
+   blk.30.ssm_out.weight            Q4_K  None           hf model.layers.30.linear_attn.out_proj.weight  r 0.99727 raw_r 0.07058 relRMSE 0.0739 ok
+   -> base PASS
+== opus mradermacher/Qwen3.5-9B-Claude-4.6-Opus-Reasoning-Distilled-v2-GGUF
+   output_norm.weight               F32   None           hf model.norm.weight                            r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   token_embd.weight                Q4_K  (1000, 1256)   hf model.embed_tokens.weight                    r 0.99719 raw_r 0.99719 relRMSE 0.0749 ok
+   output.weight                    Q6_K  (1000, 1256)   hf lm_head.weight                               r 0.99984 raw_r 0.99984 relRMSE 0.0176 ok
+   blk.0.attn_norm.weight           F32   None           hf model.layers.0.input_layernorm.weight        r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.post_attention_norm.weight F32   None           hf model.layers.0.post_attention_layernorm.weight r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.attn_qkv.weight            Q6_K  (4096, 8192)   hf model.layers.0.linear_attn.in_proj_qkv.weight r 0.99984 raw_r 0.06433 relRMSE 0.0179 ok
+   blk.0.attn_gate.weight           Q4_K  None           hf model.layers.0.linear_attn.in_proj_z.weight  r 0.99737 raw_r 0.07056 relRMSE 0.0725 ok
+   blk.0.ssm_alpha.weight           Q4_K  None           hf model.layers.0.linear_attn.in_proj_a.weight  r 0.99739 raw_r 0.19814 relRMSE 0.0722 ok
+   blk.0.ssm_beta.weight            Q4_K  None           hf model.layers.0.linear_attn.in_proj_b.weight  r 0.99738 raw_r 0.17506 relRMSE 0.0724 ok
+   blk.0.ssm_a                      F32   None           hf model.layers.0.linear_attn.A_log             r 1.00000 raw_r 0.16973 relRMSE 0.0000 ok
+   blk.0.ssm_dt.bias                F32   None           hf model.layers.0.linear_attn.dt_bias           r 1.00000 raw_r -0.11245 relRMSE 0.0000 ok
+   blk.0.ssm_conv1d.weight          F32   None           hf model.layers.0.linear_attn.conv1d.weight     r 1.00000 raw_r 0.90792 relRMSE 0.0000 ok
+   blk.0.ssm_norm.weight            F32   None           hf model.layers.0.linear_attn.norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.ssm_out.weight             Q4_K  None           hf model.layers.0.linear_attn.out_proj.weight   r 0.99730 raw_r 0.06116 relRMSE 0.0735 ok
+   blk.0.ffn_down.weight            Q6_K  (0, 256)       hf model.layers.0.mlp.down_proj.weight          r 0.99983 raw_r 0.99983 relRMSE 0.0182 ok
+   blk.3.attn_q.weight              Q4_K  (0, 1024)      hf model.layers.3.self_attn.q_proj.weight       r 0.99742 raw_r 0.99742 relRMSE 0.0718 ok
+   blk.3.attn_k.weight              Q4_K  None           hf model.layers.3.self_attn.k_proj.weight       r 0.99732 raw_r 0.99732 relRMSE 0.0732 ok
+   blk.3.attn_v.weight              Q6_K  None           hf model.layers.3.self_attn.v_proj.weight       r 0.99983 raw_r 0.99983 relRMSE 0.0185 ok
+   blk.3.attn_output.weight         Q4_K  (0, 512)       hf model.layers.3.self_attn.o_proj.weight       r 0.99733 raw_r 0.99733 relRMSE 0.0731 ok
+   blk.3.attn_q_norm.weight         F32   None           hf model.layers.3.self_attn.q_norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.3.attn_k_norm.weight         F32   None           hf model.layers.3.self_attn.k_norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.17.attn_qkv.weight           Q4_K  (4096, 8192)   hf model.layers.17.linear_attn.in_proj_qkv.weight r 0.99730 raw_r 0.06153 relRMSE 0.0735 ok
+   blk.30.ssm_out.weight            Q4_K  None           hf model.layers.30.linear_attn.out_proj.weight  r 0.99726 raw_r 0.07058 relRMSE 0.0740 ok
+   -> opus PASS
+== glm mradermacher/Qwen3.5-9B-GLM5.1-Distill-v1-GGUF
+   output_norm.weight               F32   None           hf model.norm.weight                            r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   token_embd.weight                Q4_K  (1000, 1256)   hf model.embed_tokens.weight                    r 0.99719 raw_r 0.99719 relRMSE 0.0749 ok
+   output.weight                    Q6_K  (1000, 1256)   hf lm_head.weight                               r 0.99984 raw_r 0.99984 relRMSE 0.0176 ok
+   blk.0.attn_norm.weight           F32   None           hf model.layers.0.input_layernorm.weight        r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.post_attention_norm.weight F32   None           hf model.layers.0.post_attention_layernorm.weight r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.attn_qkv.weight            Q6_K  (4096, 8192)   hf model.layers.0.linear_attn.in_proj_qkv.weight r 0.99984 raw_r 0.06433 relRMSE 0.0179 ok
+   blk.0.attn_gate.weight           Q4_K  None           hf model.layers.0.linear_attn.in_proj_z.weight  r 0.99737 raw_r 0.07056 relRMSE 0.0725 ok
+   blk.0.ssm_alpha.weight           Q4_K  None           hf model.layers.0.linear_attn.in_proj_a.weight  r 0.99739 raw_r 0.19814 relRMSE 0.0722 ok
+   blk.0.ssm_beta.weight            Q4_K  None           hf model.layers.0.linear_attn.in_proj_b.weight  r 0.99738 raw_r 0.17506 relRMSE 0.0724 ok
+   blk.0.ssm_a                      F32   None           hf model.layers.0.linear_attn.A_log             r 1.00000 raw_r 0.16973 relRMSE 0.0000 ok
+   blk.0.ssm_dt.bias                F32   None           hf model.layers.0.linear_attn.dt_bias           r 1.00000 raw_r -0.11245 relRMSE 0.0000 ok
+   blk.0.ssm_conv1d.weight          F32   None           hf model.layers.0.linear_attn.conv1d.weight     r 1.00000 raw_r 0.90792 relRMSE 0.0000 ok
+   blk.0.ssm_norm.weight            F32   None           hf model.layers.0.linear_attn.norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.ssm_out.weight             Q4_K  None           hf model.layers.0.linear_attn.out_proj.weight   r 0.99731 raw_r 0.06118 relRMSE 0.0734 ok
+   blk.0.ffn_down.weight            Q6_K  (0, 256)       hf model.layers.0.mlp.down_proj.weight          r 0.99983 raw_r 0.99983 relRMSE 0.0183 ok
+   blk.3.attn_q.weight              Q4_K  (0, 1024)      hf model.layers.3.self_attn.q_proj.weight       r 0.99742 raw_r 0.99742 relRMSE 0.0718 ok
+   blk.3.attn_k.weight              Q4_K  None           hf model.layers.3.self_attn.k_proj.weight       r 0.99732 raw_r 0.99732 relRMSE 0.0732 ok
+   blk.3.attn_v.weight              Q6_K  None           hf model.layers.3.self_attn.v_proj.weight       r 0.99983 raw_r 0.99983 relRMSE 0.0186 ok
+   blk.3.attn_output.weight         Q4_K  (0, 512)       hf model.layers.3.self_attn.o_proj.weight       r 0.99733 raw_r 0.99733 relRMSE 0.0731 ok
+   blk.3.attn_q_norm.weight         F32   None           hf model.layers.3.self_attn.q_norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.3.attn_k_norm.weight         F32   None           hf model.layers.3.self_attn.k_norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.17.attn_qkv.weight           Q4_K  (4096, 8192)   hf model.layers.17.linear_attn.in_proj_qkv.weight r 0.99730 raw_r 0.06153 relRMSE 0.0735 ok
+   blk.30.ssm_out.weight            Q4_K  None           hf model.layers.30.linear_attn.out_proj.weight  r 0.99726 raw_r 0.07061 relRMSE 0.0740 ok
+   -> glm PASS
+== kimi mradermacher/Qwen3.5-9B-Kimi-k3-Distilled-GGUF
+   output_norm.weight               F32   None           hf model.norm.weight                            r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   token_embd.weight                Q4_K  (1000, 1256)   hf model.embed_tokens.weight                    r 0.99719 raw_r 0.99719 relRMSE 0.0749 ok
+   output.weight                    Q6_K  (1000, 1256)   hf lm_head.weight                               r 0.99984 raw_r 0.99984 relRMSE 0.0176 ok
+   blk.0.attn_norm.weight           F32   None           hf model.layers.0.input_layernorm.weight        r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.post_attention_norm.weight F32   None           hf model.layers.0.post_attention_layernorm.weight r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.attn_qkv.weight            Q6_K  (4096, 8192)   hf model.layers.0.linear_attn.in_proj_qkv.weight r 0.99984 raw_r 0.06433 relRMSE 0.0179 ok
+   blk.0.attn_gate.weight           Q4_K  None           hf model.layers.0.linear_attn.in_proj_z.weight  r 0.99737 raw_r 0.07056 relRMSE 0.0725 ok
+   blk.0.ssm_alpha.weight           Q4_K  None           hf model.layers.0.linear_attn.in_proj_a.weight  r 0.99739 raw_r 0.19818 relRMSE 0.0722 ok
+   blk.0.ssm_beta.weight            Q4_K  None           hf model.layers.0.linear_attn.in_proj_b.weight  r 0.99738 raw_r 0.17501 relRMSE 0.0724 ok
+   blk.0.ssm_a                      F32   None           hf model.layers.0.linear_attn.A_log             r 1.00000 raw_r 0.16973 relRMSE 0.0000 ok
+   blk.0.ssm_dt.bias                F32   None           hf model.layers.0.linear_attn.dt_bias           r 1.00000 raw_r -0.11245 relRMSE 0.0000 ok
+   blk.0.ssm_conv1d.weight          F32   None           hf model.layers.0.linear_attn.conv1d.weight     r 1.00000 raw_r 0.90792 relRMSE 0.0000 ok
+   blk.0.ssm_norm.weight            F32   None           hf model.layers.0.linear_attn.norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.ssm_out.weight             Q4_K  None           hf model.layers.0.linear_attn.out_proj.weight   r 0.99731 raw_r 0.06119 relRMSE 0.0734 ok
+   blk.0.ffn_down.weight            Q6_K  (0, 256)       hf model.layers.0.mlp.down_proj.weight          r 0.99984 raw_r 0.99984 relRMSE 0.0182 ok
+   blk.3.attn_q.weight              Q4_K  (0, 1024)      hf model.layers.3.self_attn.q_proj.weight       r 0.99742 raw_r 0.99742 relRMSE 0.0718 ok
+   blk.3.attn_k.weight              Q4_K  None           hf model.layers.3.self_attn.k_proj.weight       r 0.99733 raw_r 0.99733 relRMSE 0.0731 ok
+   blk.3.attn_v.weight              Q6_K  None           hf model.layers.3.self_attn.v_proj.weight       r 0.99983 raw_r 0.99983 relRMSE 0.0184 ok
+   blk.3.attn_output.weight         Q4_K  (0, 512)       hf model.layers.3.self_attn.o_proj.weight       r 0.99733 raw_r 0.99733 relRMSE 0.0731 ok
+   blk.3.attn_q_norm.weight         F32   None           hf model.layers.3.self_attn.q_norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.3.attn_k_norm.weight         F32   None           hf model.layers.3.self_attn.k_norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.17.attn_qkv.weight           Q4_K  (4096, 8192)   hf model.layers.17.linear_attn.in_proj_qkv.weight r 0.99729 raw_r 0.06154 relRMSE 0.0736 ok
+   blk.30.ssm_out.weight            Q4_K  None           hf model.layers.30.linear_attn.out_proj.weight  r 0.99726 raw_r 0.07061 relRMSE 0.0740 ok
+   -> kimi PASS
+== dsv4f mradermacher/Qwen3.5-9B-DeepSeek-V4-Flash-GGUF
+   output_norm.weight               F32   None           hf model.norm.weight                            r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   token_embd.weight                Q4_K  (1000, 1256)   hf model.embed_tokens.weight                    r 0.99719 raw_r 0.99719 relRMSE 0.0749 ok
+   output.weight                    Q6_K  (1000, 1256)   hf lm_head.weight                               r 0.99984 raw_r 0.99984 relRMSE 0.0176 ok
+   blk.0.attn_norm.weight           F32   None           hf model.layers.0.input_layernorm.weight        r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.post_attention_norm.weight F32   None           hf model.layers.0.post_attention_layernorm.weight r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.attn_qkv.weight            Q6_K  (4096, 8192)   hf model.layers.0.linear_attn.in_proj_qkv.weight r 0.99984 raw_r 0.06433 relRMSE 0.0179 ok
+   blk.0.attn_gate.weight           Q4_K  None           hf model.layers.0.linear_attn.in_proj_z.weight  r 0.99737 raw_r 0.07056 relRMSE 0.0725 ok
+   blk.0.ssm_alpha.weight           Q4_K  None           hf model.layers.0.linear_attn.in_proj_a.weight  r 0.99739 raw_r 0.19814 relRMSE 0.0722 ok
+   blk.0.ssm_beta.weight            Q4_K  None           hf model.layers.0.linear_attn.in_proj_b.weight  r 0.99738 raw_r 0.17506 relRMSE 0.0724 ok
+   blk.0.ssm_a                      F32   None           hf model.layers.0.linear_attn.A_log             r 1.00000 raw_r 0.16973 relRMSE 0.0000 ok
+   blk.0.ssm_dt.bias                F32   None           hf model.layers.0.linear_attn.dt_bias           r 1.00000 raw_r -0.11245 relRMSE 0.0000 ok
+   blk.0.ssm_conv1d.weight          F32   None           hf model.layers.0.linear_attn.conv1d.weight     r 1.00000 raw_r 0.90792 relRMSE 0.0000 ok
+   blk.0.ssm_norm.weight            F32   None           hf model.layers.0.linear_attn.norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.ssm_out.weight             Q4_K  None           hf model.layers.0.linear_attn.out_proj.weight   r 0.99731 raw_r 0.06119 relRMSE 0.0733 ok
+   blk.0.ffn_down.weight            Q6_K  (0, 256)       hf model.layers.0.mlp.down_proj.weight          r 0.99984 raw_r 0.99984 relRMSE 0.0182 ok
+   blk.3.attn_q.weight              Q4_K  (0, 1024)      hf model.layers.3.self_attn.q_proj.weight       r 0.99742 raw_r 0.99742 relRMSE 0.0718 ok
+   blk.3.attn_k.weight              Q4_K  None           hf model.layers.3.self_attn.k_proj.weight       r 0.99733 raw_r 0.99733 relRMSE 0.0731 ok
+   blk.3.attn_v.weight              Q6_K  None           hf model.layers.3.self_attn.v_proj.weight       r 0.99983 raw_r 0.99983 relRMSE 0.0184 ok
+   blk.3.attn_output.weight         Q4_K  (0, 512)       hf model.layers.3.self_attn.o_proj.weight       r 0.99733 raw_r 0.99733 relRMSE 0.0730 ok
+   blk.3.attn_q_norm.weight         F32   None           hf model.layers.3.self_attn.q_norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.3.attn_k_norm.weight         F32   None           hf model.layers.3.self_attn.k_norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.17.attn_qkv.weight           Q4_K  (4096, 8192)   hf model.layers.17.linear_attn.in_proj_qkv.weight r 0.99730 raw_r 0.06153 relRMSE 0.0735 ok
+   blk.30.ssm_out.weight            Q4_K  None           hf model.layers.30.linear_attn.out_proj.weight  r 0.99727 raw_r 0.07059 relRMSE 0.0740 ok
+   -> dsv4f PASS
+== gemini Jackrong/Qwen3.5-9B-Gemini-3.1-Pro-Reasoning-Distill-GGUF
+   output_norm.weight               F32   None           hf model.norm.weight                            r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   token_embd.weight                Q4_K  (1000, 1256)   hf model.embed_tokens.weight                    r 0.99719 raw_r 0.99719 relRMSE 0.0749 ok
+   output.weight                    Q6_K  (1000, 1256)   hf lm_head.weight                               r 0.99984 raw_r 0.99984 relRMSE 0.0176 ok
+   blk.0.attn_norm.weight           F32   None           hf model.layers.0.input_layernorm.weight        r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.post_attention_norm.weight F32   None           hf model.layers.0.post_attention_layernorm.weight r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.attn_qkv.weight            Q6_K  (4096, 8192)   hf model.layers.0.linear_attn.in_proj_qkv.weight r 0.99984 raw_r 0.06433 relRMSE 0.0179 ok
+   blk.0.attn_gate.weight           Q4_K  None           hf model.layers.0.linear_attn.in_proj_z.weight  r 0.99737 raw_r 0.07056 relRMSE 0.0725 ok
+   blk.0.ssm_alpha.weight           Q4_K  None           hf model.layers.0.linear_attn.in_proj_a.weight  r 0.99739 raw_r 0.19814 relRMSE 0.0722 ok
+   blk.0.ssm_beta.weight            Q4_K  None           hf model.layers.0.linear_attn.in_proj_b.weight  r 0.99738 raw_r 0.17506 relRMSE 0.0724 ok
+   blk.0.ssm_a                      F32   None           hf model.layers.0.linear_attn.A_log             r 1.00000 raw_r 0.16973 relRMSE 0.0000 ok
+   blk.0.ssm_dt.bias                F32   None           hf model.layers.0.linear_attn.dt_bias           r 1.00000 raw_r -0.11245 relRMSE 0.0000 ok
+   blk.0.ssm_conv1d.weight          F32   None           hf model.layers.0.linear_attn.conv1d.weight     r 1.00000 raw_r 0.90792 relRMSE 0.0000 ok
+   blk.0.ssm_norm.weight            F32   None           hf model.layers.0.linear_attn.norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.0.ssm_out.weight             Q4_K  None           hf model.layers.0.linear_attn.out_proj.weight   r 0.99568 raw_r 0.06110 relRMSE 0.0931 ok
+   blk.0.ffn_down.weight            Q6_K  (0, 256)       hf model.layers.0.mlp.down_proj.weight          r 0.99874 raw_r 0.99874 relRMSE 0.0502 ok
+   blk.3.attn_q.weight              Q4_K  (0, 1024)      hf model.layers.3.self_attn.q_proj.weight       r 0.99670 raw_r 0.99670 relRMSE 0.0812 ok
+   blk.3.attn_k.weight              Q4_K  None           hf model.layers.3.self_attn.k_proj.weight       r 0.99673 raw_r 0.99673 relRMSE 0.0809 ok
+   blk.3.attn_v.weight              Q6_K  None           hf model.layers.3.self_attn.v_proj.weight       r 0.99930 raw_r 0.99930 relRMSE 0.0374 ok
+   blk.3.attn_output.weight         Q4_K  (0, 512)       hf model.layers.3.self_attn.o_proj.weight       r 0.99687 raw_r 0.99687 relRMSE 0.0792 ok
+   blk.3.attn_q_norm.weight         F32   None           hf model.layers.3.self_attn.q_norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.3.attn_k_norm.weight         F32   None           hf model.layers.3.self_attn.k_norm.weight       r 1.00000 raw_r 1.00000 relRMSE 0.0000 ok
+   blk.17.attn_qkv.weight           Q6_K  (4096, 8192)   hf model.layers.17.linear_attn.in_proj_qkv.weight r 0.99983 raw_r 0.06172 relRMSE 0.0184 ok
+   blk.30.ssm_out.weight            Q4_K  None           hf model.layers.30.linear_attn.out_proj.weight  r 0.99625 raw_r 0.07051 relRMSE 0.0866 ok
+   -> gemini PASS
+== R76 TENSORS PASS {'base': True, 'opus': True, 'glm': True, 'kimi': True, 'dsv4f': True, 'gemini': True}
+exit 0
