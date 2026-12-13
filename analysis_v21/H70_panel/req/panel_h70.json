@@ -1,0 +1,12 @@
+{"title": "v21-H70 외부 판정 패널 관문 0 · E2 · H19 · R3e-05",
+ "requester_name": "실험 v21-H70",
+ "requester_dispatch": "ctx_342be7ef3acd",
+ "kind": "cpu",
+ "cmd": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 PYTHONPATH=out/v21/H70/pylib nice -n 10 .venv/bin/python analysis_v21/H70_panel/panel_h70.py",
+ "log": "analysis_v21/H70_panel/logs/panel_h70.log",
+ "outputs": ["out/v21/H70/panel_h70.json"],
+ "done_marker": "== H70 DONE ==",
+ "fail_marker": "Traceback",
+ "est_mem_gb": 5,
+ "est_cores": 2,
+ "timeout_h": 1.0}
