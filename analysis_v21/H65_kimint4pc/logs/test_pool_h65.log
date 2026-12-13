@@ -1,0 +1,32 @@
+tiny shards ['model.safetensors']
+part 0 (0, 32) tensors 426 GB 0.07
+part 1 (32, 64) tensors 425 GB 0.0
+
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 15), got 248044. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 15), got 248044. This may result in unexpected behavior.
+
+[    1.6s] rows 8 shards 1 parts ((0, 32), (32, 64)) df 84.3%
+[    1.7s] part 0 made 0.07 GB, df 84.4%
+
+[    2.0s] part 0 0-32 made 0.1s loaded 0.3s gpu GiB 0
+[    2.1s] part 0: 4/8 rows 0s (0.025 s/row/part)
+[    2.3s] part 0: 8/8 rows 0s (0.036 s/row/part)
+[    2.6s] part 1 made 0.0 GB, df 84.3%
+
+[    2.9s] part 1 32-64 made 0.0s loaded 0.3s gpu GiB 0
+[    3.0s] part 1: 4/8 rows 0s (0.026 s/row/part)
+[    3.2s] part 1: 8/8 rows 0s (0.036 s/row/part)
+[    3.4s] {"rows": 8, "hidden": 64, "time": {"make0": 0.1, "load0": 0.3, "run0": 0.3, "make1": 0.0, "load1": 0.3, "run1": 0.3}, "s_per_row": 0.075, "nan": 0}
+== H65 POOL DONE C True [1.0, 1.0, 1.0, 1.0] rows 8 nan 0
+PASS 1 npz ids = train ids, layers = POOL_LAYERS  [[16, 26, 35, 45, 54, 63]]
+PASS 1 json written, nan 0, rows 8
+PASS 1 C gate on head(4) PASS  [[1.0, 1.0, 1.0, 1.0]]
+PASS 2 masked mean == H37 run_parts (fp16 store)  [max|d| 2.01e-04]
+PASS 3 last token == whole-model hidden_states[l][last]  [max|d| 4.15e-04]
+PASS 4 parts deleted after use
+[    1.6s] rows 8 shards 1 parts ((0, 32), (32, 64)) df 84.3%
+[    1.6s] part 0 made 0.07 GB, df 84.4%
+PASS 4 df guard trips, part removed  [== H65 POOL FAIL: disk 84.4% >= 0.0 after part 0 (part deleted)]
+== TEST POOL H65 PASS ==
