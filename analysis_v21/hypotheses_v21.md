@@ -13,7 +13,7 @@
 | Kaggle GPU (할당량 약 8h 남음, 12-14 00:5x) | 지금 빔. 채점 중: Avkir 59807275(12-13 5/5). **12-14 09:02 KST Av734q38b2 자동 제출 예약**(R88 리허설 H83 PASS). H84 Avkir 리허설 끝(Kimi 문 닫힘 · ATLAS 9.8 %) | 12-14 UTC 5칸 |
 | Kaggle TPU (20h/주, 이번 주 안 씀) | 이번 주 v5e-8 · v6e-8 모두 QUEUED만(Kaggle 쪽 자리 없음). 다음 probe 12-14 09:00 | — |
 | WSL 3060 (PC) | 12-13: H55 · H57 · H59 · H65 · H66 · H67 · H69 · H68 · H77 · H81(모두 FAIL · 묶음) → **H85 Gemma-2-9B L26 NF4 LoRA 정직 5 fold 밤샘 23:57 ~ 12-14 오전**(WSL GPU mapping 오류 → max_len 256). PC 27B 베이스 지움, df 64 % | — |
-| Colab 무료 T4 (무료만, 1h 단위) | 12-13 11:35부터 T4 assign 'Service Unavailable'(Colab 쪽), 30분마다 다시 시도(H24 worker), 세션 0 다시 시도(30분마다): 01:11 Service Unavailable; 01:41 Service Unavailable; 02:11 Service Unavailable; 02:41 Service Unavailable; 03:11 Service Unavailable; | — |
+| Colab 무료 T4 (무료만, 1h 단위) | 12-13 11:35부터 T4 assign 'Service Unavailable'(Colab 쪽), 30분마다 다시 시도(H24 worker), 세션 0 다시 시도(30분마다): 01:11 Service Unavailable; 01:41 Service Unavailable; 02:11 Service Unavailable; 02:41 Service Unavailable; 03:11 Service Unavailable; 03:41 Service Unavailable; | — |
 | 서버 CPU · PC CPU | **v21-H4 아이디어 T1(R72)** ctx_c5c8436e4704, 22:4x~, CPU ≤ 2h | — |
 
 ## 진행 중 (앞 번호로 끝냄, v21 0.734 위에서 판정)
