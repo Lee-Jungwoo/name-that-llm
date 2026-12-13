@@ -156,3 +156,7 @@ wide q 1.0 rows GPT 2699 Claude 2699 (26990 통과) Δ +0.0085 [+0.0022, +0.0148
 ## 카드 H55g (glm9v3 OOF Colab) — 못 띄움, PC로 넘어감 (design 924a48a)
 - `colab new -s ntl-v21h24n --gpu T4` 11:35:53 ~ 12:09:21 아홉 번 모두 원문 `ColabRequestError: Failed to issue request POST https://colab.research.google.com/tun/m/assign?…&variant=GPU&accelerator=T4: Service Unavailable`(logs: out/v21/H24/logs/sessions.log). 세션 생긴 적 없음.
 - S1 12:1x: glm9v3는 PC(run_pc55.sh glm9v3)로 띄움, Colab 재시도 멈춤 · 쉼. 판정은 결과 오면 S1 또는 H24(judge.py · measure_h55.py glm9v3).
+
+## 카드 H89 relay (Llama-3.2-3B NF4 LoRA, 요청 7f58938 · design 7092fbe) — Colab 몫 끝
+- 12-14 05:10 `ntl-v21h24p` 받음 → `relay_h89.py` 띄움. 08:15:35 `== H89 RELAY LOST chunk 4 (server state = last pulled ckpt) session minutes this relay 185.3, all sessions 185.3`(VM 404, 마지막 ckpt 08:09 s1 step 10630/11025).
+- H89 08:1x: PC가 서버 ckpt에서 이어 받음 → Colab relay 다시 안 띄움(곧바로 시도한 새 세션 요청은 받기 전에 멈춤, 세션 0 · relay 프로세스 0 확인). Colab은 다른 카드 대기, 30분마다 다시 시도.
