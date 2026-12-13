@@ -7903,3 +7903,7 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 관문 atl_ref16_14g: 중심화 Gemini 0.0097 · GPT 0.0016 · Claude 0.0017 → PASS. Cq top-2 Gemini 608행 × source 4개.
 - 저자 규칙을 B0 fold로 다시 맞춤(Cq 바탕, R78): **Δ +0.0022 [−0.0007, +0.0052]**, 고침/망침 12/6, 문턱 0.006 → 묶음. 저자 고정 W −0.0004, 섞음 +0.0004. 장부 net 약 +0.0015(추정) → 단독 탐침 안 냄. R3d-11은 띄우지 않음. 자세한 것 `analysis_v21/H61_atlas14/result.md`.
 
+
+## 실험 21-H59. 한 바탕 여러 선생 증류 우도 대조(R1d-01 + R3d-03, Qwen3.5-9B 여섯 판) — ① A_CG 0.485 · A_KG 0.545 즉시 닫음, Cq 위 Δ −0.0004 FAIL (PC GPU 51분, 받기 34 GB, 서버 CPU 약 25분, 제출 0)
+- design `d75f2be` · judge `66b649a`(결과 전). 같은 Qwen3.5-9B 바탕 + Claude-Opus-4.6 v2 · GLM-5.1 · Kimi-K3 · Gemini-3.1-Pro · DeepSeek-V4-Flash 증류(모두 Apache-2.0), GGUF Q4_K_M → gguf-py 풀기 → HF Qwen3_5 NF4(PC에 llama.cpp 없음; R76 역변환 텐서 대조 여섯 PASS, PC NF4 = HF NF4 corr 0.99964). train 1,561행(참/Cq 1·2위 ∈ Claude · GLM · Kimi · GPT-5.5) × 256토큰, 판당 0.152 s/행.
+- ① C_CG = NLL_opus − NLL_glm로 GLM 대 Claude AUC 0.4848, −C_KG로 kimi 대 gpt-5.5 0.5448(둘 다 < 0.62 → 닫음); R3d-03 패널 LR AUC 0.5523(< 0.75). ② Cq 위 집 경계 짝 head Δ −0.0004 [−0.0011, 0.0] 0/1. 학생 ΔNLL은 있으나(표준편차 0.13 ~ 0.19) 선생 집과 안 맞음(추정: 추론 trace 증류가 산문 문체를 못 옮김). R1d-03 · 04 · 07도 함께 닫힘. 자세한 것 `analysis_v21/H59_teachers/result.md`.
