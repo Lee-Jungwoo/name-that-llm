@@ -1,0 +1,75 @@
+== 1. 셀 29 시간 가드 장부 (추정)
+N 3900: n_sel 975, est 0.3680 h -> runs iff S10 end <= 6.6070 h
+N 4053: n_sel 1014, est 0.3790 h -> runs iff S10 end <= 6.5960 h
+N 4200: n_sel 1050, est 0.3892 h -> runs iff S10 end <= 6.5858 h
+
+S10 end vs guard (N 4,053, threshold 6.5960 h): s = S10 speed factor vs nominal 6.7 h
+s 0.970: TRPRE end 6.337 h -> RUNS | live gauss end 6.499 h -> RUNS
+s 0.980: TRPRE end 6.402 h -> RUNS | live gauss end 6.566 h -> RUNS
+s 0.990: TRPRE end 6.468 h -> RUNS | live gauss end 6.633 h -> SKIP
+s 1.000: TRPRE end 6.533 h -> RUNS | live gauss end 6.700 h -> SKIP
+s 1.005: TRPRE end 6.566 h -> RUNS | live gauss end 6.733 h -> SKIP
+s 1.010: TRPRE end 6.598 h -> SKIP | live gauss end 6.767 h -> SKIP
+s 1.020: TRPRE end 6.664 h -> SKIP | live gauss end 6.834 h -> SKIP
+s 1.040: TRPRE end 6.794 h -> SKIP | live gauss end 6.968 h -> SKIP
+s 1.060: TRPRE end 6.925 h -> SKIP | live gauss end 7.102 h -> SKIP
+s 1.080: TRPRE end 7.056 h -> SKIP | live gauss end 7.236 h -> SKIP
+s 1.100: TRPRE end 7.186 h -> SKIP | live gauss end 7.370 h -> SKIP
+guard passes only if S10 (with TRPRE) <= 1.0096 x nominal (slack 0.96 %, 3.8 min)
+
+if it ran (N 4,053, n_sel 1,014; V1 start = S10 end + load + rows x s/row, capped at the reader deadline 6.975 h - 120 s):
+S10 end 6.450 | build 0.9274/300  : V1 start 6.795 h, q38r rows 1014/1014, V1 plan cover 0.2308 (no q38r 0.2897)
+S10 end 6.450 | t44 T4 0.8712/300 : V1 start 6.779 h, q38r rows 1013/1014, V1 plan cover 0.2335 (no q38r 0.2897)
+S10 end 6.450 | t44 0.8712/600    : V1 start 6.862 h, q38r rows 1014/1014, V1 plan cover 0.2193 (no q38r 0.2897)
+S10 end 6.533 | build 0.9274/300  : V1 start 6.878 h, q38r rows 1014/1014, V1 plan cover 0.2167 (no q38r 0.2755)
+S10 end 6.533 | t44 T4 0.8712/300 : V1 start 6.862 h, q38r rows 1013/1014, V1 plan cover 0.2194 (no q38r 0.2755)
+S10 end 6.533 | t44 0.8712/600    : V1 start 6.942 h, q38r rows 1000/1014, V1 plan cover 0.2057 (no q38r 0.2755)
+S10 end 6.596 | build 0.9274/300  : V1 start 6.941 h, q38r rows 1014/1014, V1 plan cover 0.2059 (no q38r 0.2648)
+S10 end 6.596 | t44 T4 0.8712/300 : V1 start 6.925 h, q38r rows 1013/1014, V1 plan cover 0.2086 (no q38r 0.2648)
+S10 end 6.596 | t44 0.8712/600    : V1 start 6.942 h, q38r rows 739/1014, V1 plan cover 0.2057 (no q38r 0.2648)
+
+== 2. B0 대리 (A 근사 OOF + A V1 갱신, H73 꼴)
+B0 0.6402 -> X_A(V1 0.243) 0.6861; sel 675 rows; LB = 0.734 + 0.98·(BA − X_A)
+V1 0.270 | q38r f 0.00 (rows   0, w 1.2, c 0.000) | changed   13 | BA 0.6861 Δ +0.0000 [-0.0022, +0.0022] fix 4 brk 4 | pred LB 0.7340 | P(0.734) 0.340
+V1 0.270 | q38r f 0.25 (rows 169, w 1.2, c 0.462) | changed   86 | BA 0.6931 Δ +0.0070 [+0.0022, +0.0119] fix 37 brk 18 | pred LB 0.7409 | P(0.734) 0.003
+V1 0.270 | q38r f 0.50 (rows 338, w 1.2, c 0.462) | changed  156 | BA 0.6972 Δ +0.0111 [+0.0041, +0.0185] fix 69 brk 39 | pred LB 0.7449 | P(0.734) 0.001
+V1 0.270 | q38r f 0.75 (rows 506, w 1.2, c 0.451) | changed  206 | BA 0.7057 Δ +0.0196 [+0.0104, +0.0286] fix 97 brk 44 | pred LB 0.7532 | P(0.734) 0.000
+V1 0.270 | q38r f 1.00 (rows 675, w 1.2, c 0.436) | changed  254 | BA 0.7131 Δ +0.0270 [+0.0170, +0.0374] fix 128 brk 55 | pred LB 0.7605 | P(0.734) 0.000
+V1 0.243 | q38r f 0.00 (rows   0, w 1.2, c 0.000) | changed    0 | BA 0.6861 Δ +0.0000 [+0.0000, +0.0000] fix 0 brk 0 | pred LB 0.7340 | P(0.734) 1.000
+V1 0.243 | q38r f 0.25 (rows 169, w 1.2, c 0.462) | changed   82 | BA 0.6931 Δ +0.0070 [+0.0019, +0.0119] fix 36 brk 17 | pred LB 0.7409 | P(0.734) 0.004
+V1 0.243 | q38r f 0.50 (rows 338, w 1.2, c 0.462) | changed  156 | BA 0.6957 Δ +0.0096 [+0.0019, +0.0178] fix 66 brk 40 | pred LB 0.7434 | P(0.734) 0.006
+V1 0.243 | q38r f 0.75 (rows 506, w 1.2, c 0.451) | changed  207 | BA 0.7031 Δ +0.0170 [+0.0078, +0.0259] fix 93 brk 47 | pred LB 0.7507 | P(0.734) 0.000
+V1 0.243 | q38r f 1.00 (rows 675, w 1.2, c 0.436) | changed  257 | BA 0.7109 Δ +0.0248 [+0.0144, +0.0345] fix 125 brk 58 | pred LB 0.7583 | P(0.734) 0.000
+V1 0.243 | q38r f 1.00 (rows 675, w 0.6, c 0.358) | changed  201 | BA 0.7109 Δ +0.0248 [+0.0166, +0.0333] fix 106 brk 39 | pred LB 0.7583 | P(0.734) 0.000
+V1 0.200 | q38r f 0.00 (rows   0, w 1.2, c 0.000) | changed   22 | BA 0.6846 Δ -0.0015 [-0.0041, +0.0011] fix 5 brk 9 | pred LB 0.7325 | P(0.734) 0.164
+V1 0.200 | q38r f 0.25 (rows 169, w 1.2, c 0.462) | changed   88 | BA 0.6928 Δ +0.0067 [+0.0022, +0.0111] fix 37 brk 19 | pred LB 0.7405 | P(0.734) 0.003
+V1 0.200 | q38r f 0.50 (rows 338, w 1.2, c 0.462) | changed  162 | BA 0.6950 Δ +0.0089 [+0.0018, +0.0167] fix 68 brk 44 | pred LB 0.7427 | P(0.734) 0.007
+V1 0.200 | q38r f 0.75 (rows 506, w 1.2, c 0.451) | changed  217 | BA 0.7005 Δ +0.0145 [+0.0052, +0.0241] fix 95 brk 56 | pred LB 0.7482 | P(0.734) 0.001
+V1 0.200 | q38r f 1.00 (rows 675, w 1.2, c 0.436) | changed  272 | BA 0.7091 Δ +0.0230 [+0.0130, +0.0337] fix 128 brk 66 | pred LB 0.7565 | P(0.734) 0.000
+V1 0.170 | q38r f 0.00 (rows   0, w 1.2, c 0.000) | changed   54 | BA 0.6798 Δ -0.0063 [-0.0107, -0.0018] fix 11 brk 28 | pred LB 0.7278 | P(0.734) 0.004
+V1 0.170 | q38r f 0.25 (rows 169, w 1.2, c 0.462) | changed  105 | BA 0.6909 Δ +0.0048 [+0.0004, +0.0100] fix 40 brk 27 | pred LB 0.7387 | P(0.734) 0.025
+V1 0.170 | q38r f 0.50 (rows 338, w 1.2, c 0.462) | changed  175 | BA 0.6913 Δ +0.0052 [-0.0022, +0.0122] fix 66 brk 52 | pred LB 0.7391 | P(0.734) 0.041
+V1 0.170 | q38r f 0.75 (rows 506, w 1.2, c 0.451) | changed  233 | BA 0.6994 Δ +0.0133 [+0.0044, +0.0222] fix 98 brk 62 | pred LB 0.7471 | P(0.734) 0.001
+V1 0.170 | q38r f 1.00 (rows 675, w 1.2, c 0.436) | changed  281 | BA 0.7091 Δ +0.0230 [+0.0126, +0.0333] fix 133 brk 71 | pred LB 0.7565 | P(0.734) 0.000
+
+rule (design 2.2): max P(0.734 | ran) = 0.041 at V1 0.17 f 0.5 w 1.2; ratio Z0/ran = 24.4 -> (a) cover 0
+
+-- 참고: Bn -> Cq 꼴(V1 없음, H54 cq_base, 같은 셀 규칙 · 짧은 글 먼저)
+Bn + q38r f 0.25 (w 1.2, c 0.468): Δ +0.0059 [+0.0018, +0.0104] fix 27 brk 11
+Bn + q38r f 0.50 (w 1.2, c 0.429): Δ +0.0059 [-0.0000, +0.0119] fix 50 brk 34
+Bn + q38r f 0.75 (w 1.2, c 0.425): Δ +0.0137 [+0.0063, +0.0215] fix 89 brk 52
+Bn + q38r f 1.00 (w 1.2, c 0.412): Δ +0.0193 [+0.0096, +0.0285] fix 122 brk 70
+
+== 3. 고친 판 후보 순 (B0 대리; 기준 = q38r 없음 · V1 같은 S10 끝의 계획 덮개, 실효 = 계획 × 0.243/0.247)
+S10 end 6.450 | t44 0.8712/300: anytime GO f 1.000 V1 eff 0.2298 (no q38r 0.2850) -> net Δ +0.0237 [+0.0133, +0.0341] fix 125 brk 61 | current guard runs
+S10 end 6.450 | t44 0.8712/600: anytime GO f 1.000 V1 eff 0.2158 (no q38r 0.2850) -> net Δ +0.0245 [+0.0144, +0.0348] fix 129 brk 63 | current guard runs
+S10 end 6.533 | t44 0.8712/300: anytime GO f 1.000 V1 eff 0.2158 (no q38r 0.2711) -> net Δ +0.0248 [+0.0144, +0.0348] fix 129 brk 62 | current guard runs
+S10 end 6.533 | t44 0.8712/600: anytime GO f 0.985 V1 eff 0.2024 (no q38r 0.2711) -> net Δ +0.0237 [+0.0137, +0.0341] fix 130 brk 66 | current guard runs
+S10 end 6.596 | t44 0.8712/300: anytime GO f 1.000 V1 eff 0.2052 (no q38r 0.2605) -> net Δ +0.0233 [+0.0126, +0.0334] fix 129 brk 66 | current guard SKIPS
+S10 end 6.596 | t44 0.8712/600: anytime GO f 0.729 V1 eff 0.2024 (no q38r 0.2605) -> net Δ +0.0137 [+0.0048, +0.0233] fix 96 brk 59 | current guard SKIPS
+S10 end 6.650 | t44 0.8712/300: anytime GO f 0.849 V1 eff 0.2024 (no q38r 0.2514) -> net Δ +0.0167 [+0.0074, +0.0263] fix 110 brk 65 | current guard SKIPS
+S10 end 6.650 | t44 0.8712/600: anytime GO f 0.508 V1 eff 0.2024 (no q38r 0.2514) -> net Δ +0.0089 [+0.0011, +0.0167] fix 70 brk 46 | current guard SKIPS
+S10 end 6.700 | t44 0.8712/300: anytime GO f 0.644 V1 eff 0.2024 (no q38r 0.2430) -> net Δ +0.0122 [+0.0037, +0.0208] fix 84 brk 51 | current guard SKIPS
+S10 end 6.700 | t44 0.8712/600: anytime GO f 0.305 V1 eff 0.2024 (no q38r 0.2430) -> net Δ +0.0089 [+0.0033, +0.0141] fix 46 brk 22 | current guard SKIPS
+S10 end 6.750 | t44 0.8712/300: anytime GO f 0.440 V1 eff 0.2024 (no q38r 0.2346) -> net Δ +0.0082 [+0.0011, +0.0152] fix 62 brk 40 | current guard SKIPS
+S10 end 6.750 | t44 0.8712/600: anytime skip f 0.000 V1 eff 0.2346 (no q38r 0.2346) -> net Δ +0.0000 [+0.0000, +0.0000] fix 0 brk 0 | current guard SKIPS

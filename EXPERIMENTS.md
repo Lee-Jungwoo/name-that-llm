@@ -7954,3 +7954,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `0d4cbaa`(결과 전). result `analysis_v21/H73_tpkimdiag/result.md`. 커밋 런은 FAST_COMMIT 3행이라 채점 경로가 커밋 산출에 없음 → 코드 추적 + 대리.
 - design 주 바탕 Bn · Cq는 V1이 대리 BA를 내려(PB-115 겹침) LB 눈금이 무효. 결과 뒤 참고 바탕 B0(V1 몫 +0.0459, 공개 V1 끔 −0.045와 맞음)에서 예측 LB: V1 없음 0.689 · INT4 투표 쓰레기 0.677(창 안), IQ3 대체 3 % 0.700, INT4 정상 0.741 · INT4 타임아웃 0.725 ~ 0.728 · 이른 실패 0.734 배제, Kimi 최악 −0.003.
 - 코드: 라벨 순서 · NaN 분기 문제 없음. streamed Flash 단계는 timeout 없이 V1 창 끝까지 감 → 실패 때 IQ3 left ≤ 2,965 s(덮개 0 ~ 3 %). IQ3 0.20에는 left 약 6,300 s가 필요해 우리 노드에서는 streamed + 대리 보장이 함께 안 들어감. 다음: 탐침 P(GPU 약 1h, train 600행 리허설: INT4 초 · Flash exit · 115열 동치).
+
+## 실험 21-H75. H37 Av734q38 LB 0.734 = 기준 — q38r 덮개 0(시간 가드 여유 3.8분 · run_rows 길 GPU 미검증), 다음 anytime 가드 · 탐침 P75 (서버 CPU 약 1분, GPU 0, 제출 0)
+- design `0cc27d8`(결과 전). result `analysis_v21/H75_q38diag/result.md`. 커밋 런은 FAST_COMMIT(입력 · sha · TRPRE 열쇠만) → 가드 분기 · 덮개는 커밋 산출에 없음.
+- 셀 29 가드: est 0.379h(1,014행 × 0.9274 + 300 s, ×1.1) → S10 끝 ≤ 6.596h에서만 돎. nominal 6.533h(6.7h − TRPRE 0.167h) 대비 여유 0.063h = S10의 0.96 %. 판독기 `run_rows`(2×T4 load_all)는 GPU에서 처음 도는 길이었음.
+- B0 대리: 덮개 0 = 같은 바이트(P(0.734) = 1), q38r이 돈 시나리오(V1 0.17 ~ 0.27 × f 0.25 ~ 1)는 P(0.734) ≤ 0.041(이득 0 가정 ≤ 0.18) → (a) 덮개 0. 가드 건너뜀 / 판독기 실패는 못 가름.
+- 다음: 탐침 P75(T4×2 약 0.45h, run_rows 1,014행, 문턱 rc 0 · scored 전부 · load ≤ 600 s · s/행 ≤ 0.95 · 32행 정확도 ≥ 0.90 · 정점 ≤ 14 GiB) → Av734q38b anytime 가드(200행 들어가면 돎, deadline 그대로; B0 순 +0.008 ~ +0.025 전 구간 ≥ 0, 추정 LB +0.002 ~ +0.006). q38 줄 닫지 않음.
