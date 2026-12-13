@@ -110,3 +110,8 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
 - atl8 source 순서 = 원작자 라벨 순(oof labels): 9 glm-5.3, 10 glm-5.3-flash, 16 kimi-k3, 17 qwen3.8-max. 우리 열 14 qwen · 15 glm · 16 glm-flash · 17 kimi에 맞춰 source 17, 9, 10, 16 순.
 - 바탕 = B + q38r4 + ATLAS(GPT · Claude) 0.7398(Gemini 8B는 FAIL이라 뺌). 행 = 바탕 top-2에 넷 중 하나 **992행**(낮은 확신 먼저), 992 × 4 ≈ 4k 통과(≈ 13분). 러너 `vm_run_atlas8oth.sh`, 판정 `atlas_oth.py`(= atlas_gem.py와 같은 fuse · 문턱, 가족만 바꿈; 출력 글자 'Gemini 고침'은 이 가족 고침).
 - PASS = Δ ≥ max(+0.006, 2 SD) ∧ 95 % 아래 > 0 ∧ 이 가족 고침 > 1.5 × 망침. selftest(`logs/selftest_atlas_oth.log`): 무작위 Δ −0.0011(2 SD 0.0013 안) · 누설 +0.0374 PASS.
+
+## 카드 H37t: H37 q38r T4 1장 s/행 실측 (S1 09:3x; 결과 전 커밋)
+- 일: v21-H37 design 덧붙임 3의 T(T4 1장, train 200행 random_state=2, full LoRA, 토막 둘 forward 합 / 행 = s₁)를 Colab T4로. 코드는 H37 것 그대로(`q38r_split.py` sha256 21ccb5f3…, `q38r_reader.py` 14a7fc74…), 러너 `vm_run_h37t.sh`(run_pc37.sh 꼴: HF greghavens rev 26157380 7 샤드 sha256 → 두 토막 → `p0 --timing 200 --bs 4`). 입력 = H37 pc_in과 같은 5개(SHA256SUMS 일치 확인).
+- 문턱은 H37 덧붙임 3 · 4 그대로(R ≥ 0.90 ∧ P ≥ 0.5 ∧ C; T 1,584 s는 H37 · S1 몫). 내 산출 = s₁(full) · s(off) · 토막 올리기 s · peak · `nvidia-smi -L` · R · C · P 재확인 → S1 status(`make_h37.py --s-row`).
+- Colab 환경(09:3x 확인): T4, 디스크 113GB, RAM 12GB, transformers 5.24.1 · torch 2.14.1 · qwen3_5 import OK, bnb는 pip. 하드 50분.
