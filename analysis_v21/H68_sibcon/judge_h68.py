@@ -54,7 +54,7 @@ def one(b, H, name):
 
 
 def run(npz, outdir, b=None):
-    b = b or cq_base.load(); z = np.load(npz, allow_pickle=False); ids = [str(s) for s in z['ids']]
+    b = b or cq_base.load(); z = np.load(npz, allow_pickle=True); ids = [str(s) for s in z['ids']]   # R55 고침(18:2x): PC pandas 문자열 ids가 object 배열로 저장됨, 우리 PC 산출(md5 d7c6adbb)만 읽음
     assert [str(x) for x in z['labels']] == LAB and sorted(ids) == sorted(b['ids']), 'ids/labels mismatch'
     pos = {s: i for i, s in enumerate(ids)}; perm = np.array([pos[s] for s in b['ids']])
     HA, HB = z['HA'][perm].astype(np.float64), z['HB'][perm].astype(np.float64)
