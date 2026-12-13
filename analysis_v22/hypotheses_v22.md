@@ -8,7 +8,7 @@
 
 | 줄 | 진행 | 대기(다음 카드 · 시각, 없으면 빔 까닭) |
 |---|---|---|
-| Kaggle GPU 칸1 (할당량 약 7h) | **v22-H1 Avkir + q38r R88 리허설 RUNNING 06:36 ~ 약 07:25** | 09:02 Av734q38b2 자동 제출(칸 아님, 제출만) → q38b2 LB ≥ 0.736이면 v22-H1 판 커밋 · 제출(약 15 ~ 16시) |
+| Kaggle GPU 칸1 (할당량 약 6.5h) | v22-H1 리허설 PASS 07:2x → **Avkirq38 FAST_COMMIT 07:2x**(미리) | 09:02 Av734q38b2 자동 제출 → q38b2 LB ≥ 0.736이면 Avkirq38 제출(요청서 submit_avkirq38.json) |
 | Kaggle GPU 칸2 | 빔 | 빔(R84): E×p ≥ +0.001인 Kaggle 카드 없음 — 순위용 프리셋(E×p 0.0006) · 닫힌 줄들. 다음 = 웹 조사 12-14 17:37 카드 또는 H85 PASS 판(R88 리허설) |
 | Kaggle TPU (20h/주) | 빔 | 09:00 v5e-8 probe(이번 주 QUEUED만) — 열리면 H16 TPU 학습 재개 검토 |
 | WSL 3060 (PC) | **v21-H85 Gemma-2-9B L26 NF4 LoRA 정직 5 fold 밤샘 23:57 ~ 약 07:50**(df 64 %) | 07:50 판정 → PASS면 R88 리허설 · Avkir 위 단계(R94) / 아니면 웹 조사 17:37 카드 |
@@ -33,4 +33,4 @@
 | (v21에서 이어짐) | v21-H83 Av734q38b2(A 위 q38r, R88 PASS) — 12-14 09:02 제출 예약, 'Avkir 위 q38r 관문' 칸 | +0.002 ~ +0.006 × 0.45 | 예약 |
 | (v21에서 이어짐) | v21-H85 Gemma-2-9B L26 NF4 LoRA 정직 5 fold(PC 밤샘, 07:50 fold 끝 예정) | — | 진행 |
 | (v21에서 이어짐) | v21-H89 Colab 이어 하기 Llama-3.2-3B NF4 LoRA 정직 5 fold(design 7092fbe · 코드 7f58938, CPU dry-run 끊김 → 이어 감 PASS) | — | 스크립트 준비 끝, 다음 Colab 세션부터 relay |
-| v22-H1 | **Avkir + q38r 빌드 + R88 리허설(R93 결과 전)**: q38b2 LB ≥ 0.736이면 낼 판. q38r(낮은 확신 25 %, anytime, bnb) Avkir 융합 앞, 다른 단계 덮개 안 줄이는 자리 | +0.002 × 0.3 | 리허설 ntl-v22-h1-avkirq38rehearsal **RUNNING 06:36**(약 0.8h). q38r 자리 = ATLAS 뒤(셀 88 앞, ATLAS 덮개 안 줄임), 장부: 다른 단계 덮개 변화 0 · q38r 덮개 @S10 6.70h 1,014행 · 끝 8.27h. design 2e8a2bd · 빌드 8c4ae05 |
+| v22-H1 | **Avkir + q38r 빌드 + R88 리허설(R93 결과 전)**: q38b2 LB ≥ 0.736이면 낼 판. q38r(낮은 확신 25 %, anytime, bnb) Avkir 융합 앞, 다른 단계 덮개 안 줄이는 자리 | +0.002 × 0.3 | **R88 리허설 PASS(07:2x)**: q38r 150/150(ATLAS 뒤) · bnb OK · V1 240/240 · ATLAS 59 · 출력 = 입력. 장부 끝 8.70h(Flash 느린 노드 ×1.47 반영), q38r 덮개 1.00(S10 ≤ 6.9h). **Avkirq38 커밋 07:2x(R93 미리)** → q38b2 LB ≥ 0.736이면 제출. LB 문턱 ≥ 0.739 채택 · 0.738 두 번째 읽기 · 0.736 ~ 0.737 묶음 · ≤ 0.735 닫음 |
