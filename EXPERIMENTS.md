@@ -8021,3 +8021,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `da0d4dc`(결과 전). result `analysis_v21/H87_avkirkimi/result.md`, 장부 `ledger_h87.py` → `logs/ledger_h87.log`.
 - 미리 계산 가능 = S10 gauss train 패스 q14v5 467.4 s + q8v5 134.5 s(H11 K2 실측, Avkir spec = A 확인) + V1 PB-115 맞춤 46.2 s + 형제 ≤ 2.9 s. 셀 15 I/O 317.8 s는 셈 밖(R94 꼴 아님). Kimi 문은 S10 ≤ 6.66h일 때만 열림 → 빌드 안 함, 결정 나무의 3.3 몫 = '판 없음'.
 
+
+## 실험 22-H1. Avkir + q38r(ATLAS 뒤) 빌드 + R88 리허설 — PASS ①~④(q38r 150/150 · 판독기 env bnb rc 0 · V1 240/240 · ATLAS read 59 · 출력 600=입력), Avkirq38 커밋 · 제출 요청서 준비 (Kaggle GPU 약 0.85h, 서버 CPU 약 5분, 제출 0)
+- design `2e8a2bd`(결과 전), 빌드 · R80 dry-run `8c4ae05`. result `analysis_v22/H1_avkirq38/result.md`. 커널 `ntl-v22-h1-avkirq38rehearsal` v1(리허설, 제출 안 함).
+- 자리 = ATLAS 뒤(셀 88 앞): ATLAS 앞이면 q38r이 바꾼 행이 ATLAS 줄(a == current)에서 빠짐. 장부상 다른 단계 덮개 변화 0, q38r 덮개 @S10 6.70h 1,014행(1.00).
+- 이번 노드 V1 Flash 1,613.6 s(H84 1,096.4 s, ×1.47) → V1 끝 추정 8.315h, Kimi 닫힘(664 s), ATLAS 예산 1,633 s(완주). push · 제출은 S1(Av734q38b2 LB ≥ 0.736일 때, `req/avkirq38.json` · `req/submit_avkirq38.json`).
