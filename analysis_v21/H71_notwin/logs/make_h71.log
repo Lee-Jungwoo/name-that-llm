@@ -1,0 +1,44 @@
+PASS av734notwin: base tp sha  [1a7a4139b77e]
+PASS av734notwin: cell 27 has '"twin": 0.35' exactly 5 times (5 l24 readers)
+PASS av734notwin: vs base only cell 27, cell count + nb metadata same  [[27]]
+PASS av734notwin: cell 27 changed lines = the 5 MODELS lines with twin  [[5, 6, 7, 9, 11]]
+PASS av734notwin: changed lines differ only in the twin value
+PASS av734notwin: MODELS exec — twin 1e-9 on ['q14v5', 'q8v5', 'll8v5', 'n14b_clean', 'q25_14'], deb no twin, other keys same  [{'q14v5': 1e-09, 'q8v5': 1e-09, 'll8v5': 1e-09, 'n14b_clean': 1e-09, 'q25_14': 1e-09, 'deb': None}]
+PASS av734notwin: --adapt_w 1.0 kept (cent still computed: same time · Gte)
+PASS av734notwin: cell 24 (infer.py) untouched vs base
+PASS av734notwin: infer.py twin line unchanged (cent * adapt_w * w * twin)  [["out[spec['name'] + '_twin'] = np.where(rows[:, None], cent, 0.0) * a.adapt_w * spec.get('w', 1.0) * spec.get('twin', 1.0)"]]
+PASS av734notwin: blend fake terms — base 16 terms, new 16 terms, = (plain+gauss)/16 within 1e-6, single rows of base unaffected by twin  [{'maxdiff_grouped': 0.282712441060779}]
+PASS av734notwin: metadata vs base only id · title · code_file; private, T4, no internet, trpre-ds  [['id', 'title', 'code_file']]
+PASS av734notwin: written ipynb round-trips (cells == built)
+av734notwin ipynb sha da4a94ee740f5fd6ec80af46bc3a2fcccda36b37fb8bf85114a60d1c3c3a2923
+PASS av734notwin0: base tp sha  [1a7a4139b77e]
+PASS av734notwin0: cell 27 has '"twin": 0.35' exactly 5 times (5 l24 readers)
+PASS av734notwin0: vs base only cell 27, cell count + nb metadata same  [[27]]
+PASS av734notwin0: cell 27 changed lines = the 5 MODELS lines with twin  [[5, 6, 7, 9, 11]]
+PASS av734notwin0: changed lines differ only in the twin value
+PASS av734notwin0: MODELS exec — twin 0.0 on ['q14v5', 'q8v5', 'll8v5', 'n14b_clean', 'q25_14'], deb no twin, other keys same  [{'q14v5': 0.0, 'q8v5': 0.0, 'll8v5': 0.0, 'n14b_clean': 0.0, 'q25_14': 0.0, 'deb': None}]
+PASS av734notwin0: --adapt_w 1.0 kept (cent still computed: same time · Gte)
+PASS av734notwin0: cell 24 (infer.py) untouched vs base
+PASS av734notwin0: infer.py twin line unchanged (cent * adapt_w * w * twin)  [["out[spec['name'] + '_twin'] = np.where(rows[:, None], cent, 0.0) * a.adapt_w * spec.get('w', 1.0) * spec.get('twin', 1.0)"]]
+PASS av734notwin0: blend fake terms — base 16 terms, new 11 terms (sum/11), single rows of base unaffected by twin  [{'maxdiff_grouped': 0.4751778555555004}]
+PASS av734notwin0: metadata vs base only id · title · code_file; private, T4, no internet, trpre-ds  [['id', 'title', 'code_file']]
+PASS av734notwin0: written ipynb round-trips (cells == built)
+av734notwin0 ipynb sha 6096b3db68382335bf6199e59b5f6221e0b23443226fb90683c28ea2cd768f0e
+PASS av734noinj1notwin: base noinj1 sha  [1140b29ba9b3]
+PASS av734noinj1notwin: cell 27 has '"twin": 0.35' exactly 5 times (5 l24 readers)
+PASS av734noinj1notwin: vs base only cell 27, cell count + nb metadata same  [[27]]
+PASS av734noinj1notwin: cell 27 changed lines = the 5 MODELS lines with twin  [[5, 6, 7, 9, 11]]
+PASS av734noinj1notwin: changed lines differ only in the twin value
+PASS av734noinj1notwin: MODELS exec — twin 1e-9 on ['q14v5', 'q8v5', 'll8v5', 'n14b_clean', 'q25_14'], deb no twin, other keys same  [{'q14v5': 1e-09, 'q8v5': 1e-09, 'll8v5': 1e-09, 'n14b_clean': 1e-09, 'q25_14': 1e-09, 'deb': None}]
+PASS av734noinj1notwin: --adapt_w 1.0 kept (cent still computed: same time · Gte)
+PASS av734noinj1notwin: cell 24 (infer.py) untouched vs base
+PASS av734noinj1notwin: infer.py twin line unchanged (cent * adapt_w * w * twin)  [["out[spec['name'] + '_twin'] = np.where(rows[:, None], cent, 0.0) * a.adapt_w * spec.get('w', 1.0) * spec.get('twin', 1.0)"]]
+PASS av734noinj1notwin: blend fake terms — base 16 terms, new 16 terms, = (plain+gauss)/16 within 1e-6, single rows of base unaffected by twin  [{'maxdiff_grouped': 0.282712441060779}]
+PASS av734noinj1notwin: metadata vs base only id · title · code_file; private, T4, no internet, trpre-ds  [['id', 'title', 'code_file']]
+PASS av734noinj1notwin: written ipynb round-trips (cells == built)
+av734noinj1notwin ipynb sha 0d9a358276b33d9643033ee46dad577c9068f0b90778940207073aa41dd3c400
+[expq] 남의 출처 42개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq3xxs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq3xxs-segs-b-mirror2, dataset_sources tbn12321/glm53-flash-iq3xxs-segs-mirror2, dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations …
+[expq] 남의 출처 42개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq3xxs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq3xxs-segs-b-mirror2, dataset_sources tbn12321/glm53-flash-iq3xxs-segs-mirror2, dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations …
+[expq] 남의 출처 42개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq3xxs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq3xxs-segs-b-mirror2, dataset_sources tbn12321/glm53-flash-iq3xxs-segs-mirror2, dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations …
+PASS expq.validate 0 errors (6 files)
+== MAKE H71 PASS ==

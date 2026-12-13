@@ -7926,3 +7926,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 ## 실험 21-H72. 0.735 공개 프리셋 판(R85 순위용) — 패치 스크립트(A 사본 일곱 140 PASS) + Av734tppre 빌드 23 PASS (서버 CPU 약 2분, GPU 0, 제출 0)
 - design `a87b108`(결과 전). 0.735 V46 계보(areebbb V66 = proamari · leoprovorov 사본, Apache 2.0) 대비 바뀐 상수: GLM 몫 `--hybrid-alpha` 0.50 → 0.55 · CLM_W 0.5 → 0.6 + `STYLE_SCALE = 0.5`(문체 몫은 그대로). IceFire / prvsiyan 계보는 상수가 같지만 모듈이 다름(문체 모듈 · 전체 글 머리 없음)이라 옮기지 않음.
 - `make_h72.py --base <kernel dir>`: 세 줄 패치 + 바이트 diff(셀 2개, 줄 3 → 4) + 출처 대조 + R80 CPU(compile · 상수 exec · 실제 _cmd argparse · compute_hybrid_delta). 커널 `analysis_v21/H72_preset/kernel_av734tppre`(sha `a327caf7…`), 요청서 `req/av734tppre.json`(T4×2; 1 GPU는 GSQ SM ≥ 7.5 assert로 불가) · `req/submit_av734tppre.json`. push · 제출은 S1.
+
+## 실험 21-H71. twin(같은 prompt 중심화) 끄기 Av734notwin — R75 PASS · 카드 관문 FAIL(Q04만 +) · 빌드 셋 CPU 점검 PASS, 제출 권고 안 함 · R1e-04 40 % 덮개 R43 FAIL (서버 CPU 약 0.55h, GPU 0, 제출 0)
+- design `ebb1177`(결과 전). result `analysis_v21/H71_notwin/result.md`. 근거 R1 5차 R1e-01 · 04 · 08.
+- 대리(Bn, A 꼴 S0 = Bn + twin/16 + gauss/16, Sinkhorn 원문): N2(twin 끔, 항 16) F1 −0.0046 [−0.0136, +0.0043] · **Q04 +0.0188 [+0.0093, +0.0281]** · D13 −0.0061 [−0.0142, +0.0017], 바뀐 행 108 / 92 / 51(R75 PASS), 관문(≥ 0 틀 ≥ 2/3) FAIL. N1(항 11) ≈ N2.
+- 빌드: `ntl-v21-h71-av734notwin`(Av734tp 셀 27 twin 1e-9) · `…-av734notwin0`(twin 0) · `…-av734noinj1notwin`(H50 V1 + twin 1e-9), 요청서 6개 expq 0. push · 제출은 S1(H50 LB 뒤). LB 문턱 ≥ 0.736(두 번 읽기 평균) 채택 · 0.735 v22 · ≤ 0.732 닫음.
+- R1e-04 장부: 40 % = L69 패스 +2(+3,417 s) → R43 가드가 Kimi를 끔(FAIL); (a) 한 패스 138k만 OK(덮개 0.136 → 0.181, V1 0.284 / 0.217). 큐 자체가 Bn 631 · Cq 381행(train) → 새 후보 규칙 + Kaggle 1-GPU 0.6h P0가 먼저.
+- R1e-08: 덮개가 런마다 바뀌는 판(H56 등)의 LB는 한 번 읽기로 0.736을 판정하지 않음(두 번 읽은 평균).

@@ -1,0 +1,15 @@
+{
+  "requester_name": "T1 v21-H71",
+  "requester_dispatch": "ctx_29b19013213e",
+  "kind": "cpu",
+  "title": "v21-H71 twin 끄기 대리(F1 · Q04 · D13 판정 + K2 · FULL 참고, Bn/Cq) — design ebb1177, CPU 2스레드 약 10분",
+  "job_id": "v21_h71_proxy",
+  "cmd": "set -e; OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 nice -n 10 .venv/bin/python analysis_v21/H71_notwin/proxy_h71.py out/v21/H71",
+  "log": "analysis_v21/H71_notwin/logs/proxy_h71.log",
+  "est_mem_gb": 3,
+  "est_cores": 2,
+  "outputs": ["out/v21/H71/proxy_h71.json"],
+  "done_marker": "== H71 PROXY DONE",
+  "fail_marker": "Traceback",
+  "timeout_h": 1.0
+}
