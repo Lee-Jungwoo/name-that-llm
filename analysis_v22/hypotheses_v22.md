@@ -8,7 +8,7 @@
 
 | 줄 | 진행 | 대기(다음 카드 · 시각, 없으면 빔 까닭) |
 |---|---|---|
-| Kaggle GPU 칸1 (할당량 약 6.5h) | v22-H1 리허설 PASS 07:2x → **Avkirq38 FAST_COMMIT 07:2x**(미리) | 09:02 Av734q38b2 자동 제출 → q38b2 LB ≥ 0.736이면 Avkirq38 제출(요청서 submit_avkirq38.json) |
+| Kaggle GPU 칸1 (할당량 약 6.5h) | **Avkirq38 커밋 07:2x ~ Kaggle QUEUED**(metadata 다듬은 꼴 맞음 → T4×2 자리 부족; expq 0.5h 추적은 끝났지만 커널은 대기열에 그대로) | 09:02 Av734q38b2 자동 제출 → q38b2 LB ≥ 0.736이면 Avkirq38 제출(그때 커밋 COMPLETE 확인) |
 | Kaggle GPU 칸2 | 빔 | 빔(R84): E×p ≥ +0.001인 Kaggle 카드 없음 — 순위용 프리셋(E×p 0.0006) · 닫힌 줄들. 다음 = 웹 조사 12-14 17:37 카드 또는 H85 PASS 판(R88 리허설) |
 | Kaggle TPU (20h/주) | 빔 | 09:00 v5e-8 probe(이번 주 QUEUED만) — 열리면 H16 TPU 학습 재개 검토 |
 | WSL 3060 (PC) | H85 닫음(Gemma 지움, df 62 %) → **v21-H89 fold 3 · 4 PC 07:4x~**(Llama 받기 → Colab Stage 1 끝 약 08:15 가중치 기다림 → 시간 끝 3h) | 다음 = 웹 조사 12-14 17:37 카드 |
