@@ -31,3 +31,4 @@ E는 기대 LB(추정, 대리 Δ × 0.3), p는 성공 확률(추정).
 | 12 | ATLAS 8B P0 (S1 07:3x) | +0.004 ~ +0.006(H34 추정) | 0.35 | +0.0018 | **관문 FAIL**(int8 중심화 max|Δ| GPT 0.1305 · Claude 0.0517) → T4 1장 fp16 불가, Kaggle 2×T4 몫 |
 | 13 | ATLAS 8B P0 fp16 (Colab h + PC) | — | — | — | **PASS** Δ +0.0089 [+0.0023, +0.0152], Claude 17/3, B+q38r4 0.7309 → 0.7398 |
 | 14 | ATLAS 8B Gemini source 5 ~ 8 (Colab i) | — | — | — | **FAIL** Δ −0.0011 [−0.0041, +0.0019], Gemini 8/10 |
+| 15 | ATLAS 8B GLM · Kimi · Qwen source (Colab j) | — | — | — | **FAIL** Δ −0.0037, 가족 안 13/1 · 밖 망침 22 |

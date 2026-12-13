@@ -113,3 +113,8 @@ inner q 1.0 rows GPT 962 Claude 1121 (10415 통과) Δ +0.0089 [+0.0023, +0.0152
 - `ntl-v21h24i` 08:44:30 ~ 09:03:50(≈ 19분). 관문 `GATE PASS gpt raw 0.0042 centered 0.0035 claude raw 0.0023 centered 0.0026`(적재 확인), `gemini_a.npy: 609/609 rows | 2596 passes, 0.171 s a pass | 9.0 min`.
 - 판정(`logs/judge_atlas_gem.log` 원문): `판정 입력 ATLAS 8B Gemini: FAIL — Δ -0.0011 [-0.0041, +0.0019] (2 SD 0.0032), 고침 8 / 망침 11; Gemini 고침 8 / 망침 10; w [1.5, 1.1, 0.0, 2.0, 2.0]; 바탕 0.7398 → 0.7387`.
 - 원작자가 Gemini에 14B 특징만 쓴 것과 맞음. H49 제출 갈래엔 8B Gemini 넣지 않음.
+
+## 카드 ATLAS 8B GLM · Kimi · Qwen source P0 — **FAIL** (design 82c73d0)
+- `ntl-v21h24j` 09:04:49 ~ 09:33:05(≈ 28분; HF 받기 느려 ≈ 12분). 관문 같은 줄 PASS, `oth scored 992 / 992`, 0.185 s/통과.
+- 판정(`logs/judge_atlas_oth.log` 원문): `판정 입력 ATLAS 8B GLM·Kimi·Qwen: FAIL — Δ -0.0037 [-0.0078, +0.0000] (2 SD 0.0044), 고침 13 / 망침 23; Gemini 고침 13 / 망침 1; w [0.2, 1.4, 1.6, 0.2, 0.2]; 바탕 0.7398 → 0.7361` ('Gemini 고침'은 이 가족 고침).
+- 읽기(결과 뒤): 이 가족 안에선 13 / 1로 고치지만, 다른 가족 정답 행을 이 넷 쪽으로 끌어 망침 22. H49엔 넣지 않음.
