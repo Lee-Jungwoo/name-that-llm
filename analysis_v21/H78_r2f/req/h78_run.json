@@ -1,0 +1,15 @@
+{
+  "requester_name": "T1 v21-H78",
+  "requester_dispatch": "ctx_b0eba209e5ef",
+  "kind": "cpu",
+  "title": "v21-H78 R2f · R1f CPU 대리(terms → F1 · Q04 · D13 · FULL 틀) — design fcedcf2, CPU 2스레드 약 40분",
+  "job_id": "v21_h78_run",
+  "cmd": "set -e; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2; nice -n 10 .venv/bin/python -W ignore analysis_v21/H78_r2f/h78.py terms; nice -n 10 .venv/bin/python -W ignore analysis_v21/H78_r2f/h78.py frames; echo '== H78 RUN DONE'",
+  "log": "analysis_v21/H78_r2f/logs/run_h78.log",
+  "est_mem_gb": 3,
+  "est_cores": 2,
+  "outputs": ["analysis_v21/H78_r2f/logs/terms_h78.json", "analysis_v21/H78_r2f/logs/frames_h78.json"],
+  "done_marker": "== H78 RUN DONE",
+  "fail_marker": "Traceback",
+  "timeout_h": 1.5
+}
