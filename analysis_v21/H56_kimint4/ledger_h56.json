@@ -1,0 +1,99 @@
+{
+ "design": "92944f7",
+ "consts": {
+  "N_TE": 4053,
+  "KIMI_RES": 1860.0,
+  "FULL_S": 2700.0,
+  "PROBE_S": 2000.0,
+  "KIMI_PASS": 2217.0,
+  "END_H": 8.8,
+  "GPT_RES": 960.0
+ },
+ "rows": [
+  {
+   "case": "B nominal (tp S10 6.533h)",
+   "v1_start_h": 6.533,
+   "cover_no_kimi": 0.3264,
+   "cover_with_res": 0.2946,
+   "r43_share": true,
+   "v1_cover": 0.2946,
+   "v1_s": 5285,
+   "v1_end_h": 8.001,
+   "kimi_left_s": 2757,
+   "kimi": "full",
+   "kimi_end_h": 8.65,
+   "clm_like_A": true
+  },
+  {
+   "case": "B slow (S10 6.70h)",
+   "v1_start_h": 6.7,
+   "cover_no_kimi": 0.3264,
+   "cover_with_res": 0.2349,
+   "r43_share": true,
+   "v1_cover": 0.2349,
+   "v1_s": 4737,
+   "v1_end_h": 8.016,
+   "kimi_left_s": 2703,
+   "kimi": "full",
+   "kimi_end_h": 8.665,
+   "clm_like_A": true
+  },
+  {
+   "case": "A q38r 건너뜀",
+   "v1_start_h": 6.533,
+   "cover_no_kimi": 0.3264,
+   "cover_with_res": 0.2946,
+   "r43_share": true,
+   "v1_cover": 0.2946,
+   "v1_s": 5285,
+   "v1_end_h": 8.001,
+   "kimi_left_s": 2757,
+   "kimi": "full",
+   "kimi_end_h": 8.65,
+   "clm_like_A": true
+  },
+  {
+   "case": "A q38r 0.289h",
+   "v1_start_h": 6.822,
+   "cover_no_kimi": 0.3264,
+   "cover_with_res": 0.1882,
+   "r43_share": false,
+   "v1_cover": 0.3264,
+   "v1_s": 5629,
+   "v1_end_h": 8.385,
+   "kimi_left_s": 1372,
+   "kimi": "skip(가드: 덮개 < 0.20)",
+   "kimi_end_h": 8.419,
+   "clm_like_A": true
+  },
+  {
+   "case": "A q38r 0.38h",
+   "v1_start_h": 6.913,
+   "cover_no_kimi": 0.3264,
+   "cover_with_res": 0.1526,
+   "r43_share": false,
+   "v1_cover": 0.3264,
+   "v1_s": 5629,
+   "v1_end_h": 8.476,
+   "kimi_left_s": 1045,
+   "kimi": "skip(가드: 덮개 < 0.20)",
+   "kimi_end_h": 8.51,
+   "clm_like_A": true
+  },
+  {
+   "case": "A slow + q38r 0.289h",
+   "v1_start_h": 6.989,
+   "cover_no_kimi": 0.319,
+   "cover_with_res": 0.1215,
+   "r43_share": false,
+   "v1_cover": 0.319,
+   "v1_s": 5559,
+   "v1_end_h": 8.533,
+   "kimi_left_s": 840,
+   "kimi": "skip(가드: 덮개 < 0.20)",
+   "kimi_end_h": 8.567,
+   "clm_like_A": true
+  }
+ ],
+ "c_kim": 0.2946
+}

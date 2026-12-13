@@ -1,0 +1,156 @@
+{
+ "labels": [
+  "claude-fable-5",
+  "claude-opus-4-6",
+  "claude-opus-4-8",
+  "claude-opus-5",
+  "claude-sonnet-5",
+  "gemini-3.1-pro-preview",
+  "gemini-3.6-flash",
+  "gemini-3.7-flash",
+  "gemini-3.8-flash",
+  "glm-5.3",
+  "glm-5.3-flash",
+  "gpt-5.5",
+  "gpt-5.6-luna",
+  "gpt-5.6-sol",
+  "gpt-5.6-terra",
+  "gpt-6-astra",
+  "kimi-k3",
+  "qwen3.8-max"
+ ],
+ "sets": [
+  "kint3",
+  "glm53q3"
+ ],
+ "view": "chatc",
+ "features": [
+  [
+   "kint3",
+   "chatc_mean"
+  ],
+  [
+   "kint3",
+   "chatc_tail_mean"
+  ],
+  [
+   "glm53q3",
+   "chatc_mean"
+  ],
+  [
+   "glm53q3",
+   "chatc_tail_mean"
+  ]
+ ],
+ "stats": [
+  "mean",
+  "tail_mean"
+ ],
+ "tail_from": 16,
+ "target": [
+  "kimi-k3"
+ ],
+ "topk": 3,
+ "cols": [
+  16
+ ],
+ "lam": 0.003,
+ "max_tokens": 512,
+ "mean": [
+  -2.1068638782229425,
+  -1.879324957563094,
+  -2.900588857652821,
+  -2.6628345478973507
+ ],
+ "scale": [
+  0.5338683229282409,
+  0.4828003033346262,
+  0.5501214849877321,
+  0.5386833905669858
+ ],
+ "W": [
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0906215387010063,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   2.1139797711147392,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -1.512442901287923,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.7370715874315971,
+   0.0
+  ]
+ ],
+ "base": "v21-H56 R78 Bn + INT4 V1 @ c_kim (A scale)",
+ "note": "ours: F1 = Kimi INT3 mean, tail(t>=16) + GLM-5.3 INT4 mean, tail(t>=32 approx, public table) on kimi_plan.candidates contrast rows; fit_offset lam 0.003; H35 P0 584 rows",
+ "n_fit": 143
+}

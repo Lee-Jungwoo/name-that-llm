@@ -7871,3 +7871,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `e889713`(결과 전, 문턱 = H55 2.3). 자세한 것: [result.md](analysis_v21/H57_q8v7fix/result.md).
 - 고침: probe_l24 적재 embed_cpu device_map(accelerate meta 텐서) → feats_q8 꼴 cuda:0 한 장치 + meta · 병합 수 assert. R80 가짜 Qwen3 CPU dry-run PASS.
 - judge GK 분할 PASS(순도 1.000), 단독 0.6209. Bq 위 nested 몫 0 → Δ 0.0000 FAIL, B 위 −0.0033. 같은 베이스 L24가 이미 척추에 있음(추정).
+
+## 실험 21-H56. Av734kim = INT4 GLM V1 + Kimi-K3 한 패스 빌드 — R78 대리 PASS(Bn +0.0126 · Cq +0.0134, R81), 빌드 둘 · R80 dry-run PASS, 입력 45 (서버 CPU 약 25분, GPU 0, 제출 0)
+- design `92944f7` + `78de36f`(결과 전). 자세한 것: [result.md](analysis_v21/H56_kimint4/result.md).
+- R78 대리(A V1 IQ3@0.243 대비): Bn 합친 +0.0126 [+0.0059, +0.0200] 2SD 0.0071 · Cq +0.0134 [+0.0071, +0.0200] 2SD 0.0070, 둘 다 PASS · R81. 단독: INT4 +0.0067/+0.0082, Kimi +0.0063/+0.0056. 빌드 꼴(공개 probe 0.10)은 Bn에서 V27 25 % 가드에 걸림(46/162, 커널 분모는 더 큼, 추정).
+- R43 장부: B nominal 덮개 0.3264 → 0.2946, Kimi full 2,757 s, 끝 8.65h. A안에서 q38r이 돌면 가드가 Kimi를 끔(A안 = q38r + INT4, Cq INT4@0.3272 +0.0071 PASS).
+- Flash INT4 저장소는 glm5_next(KDA + mHC)라 공개 판독기 없음 → Flash는 IQ3 512 그대로(R76).
+- 빌드 `ntl-v21-h56-av734tpkim`(B) · `ntl-v21-h56-av734q38kim`(A): V27 streamed V1(+ A 직접 3항 IQ3 대체 길) · R43 가드 · Kimi 창 8.8h · 입력 49 + 16 − 20 = 45. R80 dry-run(희소 가짜 입력, 실제 머리 · 해시 · 토크나이저, GPU 계산만 가짜) PASS. 요청서 4개 expq 0.

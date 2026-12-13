@@ -1,0 +1,55 @@
+fake input: GLM files 92 (4 with real headers), Kimi shards 94 (all real headers), disk used 41.4 MB
+PASS 1 imports: 12 modules (torch 2.15.0+cpu, tokenizers 0.23.3, lightgbm 4.7.0; tiktoken absent here -> kimi_reader.Tok pure-Python fallback, Kaggle image has it per v21-H35 P0)
+PASS 1 module file is mods/segio.py
+PASS 1 module file is mods/features.py
+PASS 1 module file is mods/v1_token_features.py
+PASS 1 module file is mods/run_pipeline.py
+PASS 1 module file is mods/glm_reader.py
+PASS 1 module file is mods/stream_author.py
+PASS 1 module file is mods/paired_reader.py
+PASS 1 module file is mods/v1_stage.py
+PASS 1 module file is mods/kimi_plan.py
+PASS 1 module file is mods/kimi_reader.py
+PASS 1 module file is mods/kimi_worker.py
+PASS 1 module file is mods/kimi_apply.py
+PASS 2 paired_reader.assets: 6 INT4 roots, 78 layers + top, tokenizer sha, siddhant code sha  [/tmp/claude-1001/s/563002112990/scratchpad/h56fake/input/datasets/siddhantrajhans/name-that-llm-pipeline-code]
+PASS 2 kimi_plan.verify_inputs: 8 manifests sha, 94 shard sizes, config + tiktoken sha, 3 artifacts sha
+PASS 2 contrast_spec: our json sha pinned, same features/labels/tail/target/topk as public  [143]
+PASS 2 negative: a Kimi shard one byte short is refused
+PASS 3 GLM INT4 keys: layer_plan of real-header layers [0, 3, 77] finds every tensor (60 tensors); top 3 tensors
+  GLM forward literals (8): missing on real-header layers -> []
+PASS 3 Kimi keys: all 93 layers, layer_plan finds every tensor (3180 tensors in 94 real headers), cfg (L, H, E) = (93, 7168, 896)
+  [a_share] 33s | V1 {"status": "reading_int4", "kimi_reserve_s": 1860.0, "requested": 1116, "extra_references": 143, "text_tokens": 182710, "seconds_left": 8159.636070175096} || V1 {"status": "reading_flash", "int4_seconds": 1.678699703887105, "seconds_left": 8159.507342167199} || V1 {"status": "paired_complete", "n_selected": 1116, "left_s": 8128.448378894478} || V1 {"status": "applied", "member_mode": "int4_512_flash_iq3_pb115", "n_blended": 1116, "entropy_s10": 1.974341793459536, "actual_coverage": 0.279, "ramped_rows": 33, "effective_alpha_max": 0.6, "temperature": 3.6601676338347877, "
+PASS 4a V1 streamed, R43 guard passes (B nominal 6.533h): Kimi reserve 1,860 s, references saved, PB-115 fit, OUT + prefix-votes  [{'status': 'applied', 'reserve': 1860.0, 'requested': 1116, 'extra': 143, 'cover': 0.279, 'int4': {'rows': 1259, 'tokens': 182710, 'timeout': 2200}, 'flash': {'rows': 1116, 'timeout': 5195}}]
+PASS 4a OUT ids = test order, labels valid; V1 cover >= 0.20  [{'cover': 0.279, 'kimi_reference_rows': 1259, 'changed_vs_S10': 230}]
+  [a2_release] 33s | V1 {"status": "reading_int4", "kimi_reserve_s": 0.0, "requested": 1247, "extra_references": 0, "text_tokens": 182489, "seconds_left": 8159.762177716941} || V1 {"status": "reading_flash", "int4_seconds": 1.4698453322052956, "seconds_left": 8159.71856720373} || V1 {"status": "paired_complete", "n_selected": 1247, "left_s": 8128.516943130642} || V1 {"status": "applied", "member_mode": "int4_512_flash_iq3_pb115", "n_blended": 1247, "entropy_s10": 1.974341793459536, "actual_coverage": 0.31175, "ramped_rows": 87, "effective_alpha_max": 0.6, "temperature": 3.6601676338347877,
+PASS 4a2 share on but no Kimi references: reserve released (0), V1 queue grows back, no reference file  [{'requested': 1247, 'vs': 1116, 'cover': 0.3118}]
+  [b_guard] 37s | Using the original GLM queue TimeoutError('A Kimi pass would leave V1 744 of 4000 rows') || V1 {"status": "reading_int4", "kimi_reserve_s": 0.0, "requested": 1252, "extra_references": 0, "text_tokens": 182685, "seconds_left": 7119.334780268371} || V1 {"status": "reading_flash", "int4_seconds": 1.4970741011202335, "seconds_left": 7119.290907669812} || V1 {"status": "paired_complete", "n_selected": 1252, "left_s": 7083.878083564341} || V1 {"status": "applied", "member_mode": "int4_512_flash_iq3_pb115", "n_blended": 1252, "entropy_s10": 1.974341793459536, "actual_coverage": 0.313, "ramped_rows": 51, "effective_alpha_max": 0.51275, "temperature": 3.660167633834787
+PASS 4b R43 guard refuses (A plan, q38r 0.289h): no reserve, no Kimi references, V1 applied on its full queue  [{'cover': 0.313, 'requested': 1252}]
+  [c_int4_fail] 2s | V1 {"status": "reading_int4", "kimi_reserve_s": 1860.0, "requested": 1116, "extra_references": 143, "text_tokens": 182710, "seconds_left": 8159.452697658911} || V1 {"status": "use_iq3_fallback", "streamed_reason": "RuntimeError('stub: INT4 reader failed')", "left_s": 8159.419041635469} || V1 {"status": "estimated", "n_texts": 4000, "n_selected": 1132, "cover": 0.283, "mass_threshold": 0.1841544425988684, "est_rows": 174653, "est_rows_all": 613651, "est_flash_s": 2685.3331599999997, "est_glm53_s": 4729.512317, "left || V1 {"status": "fallback_s10", "reason": "flash time budget exceeded"}
+PASS 4c INT4 failure -> 'use_iq3_fallback' then A's IQ3 path (its own fallback here), no OUT written by the streamed path  [{'status': 'fallback_s10', 'reason': "RuntimeError('stub: INT4 reader failed')"}]
+  [d_kimi_off] 39s | V1 {"status": "reading_int4", "kimi_reserve_s": 0.0, "requested": 1252, "extra_references": 0, "text_tokens": 182685, "seconds_left": 8159.782576775178} || V1 {"status": "reading_flash", "int4_seconds": 1.4471047725528479, "seconds_left": 8159.735131986439} || V1 {"status": "paired_complete", "n_selected": 1252, "left_s": 8122.536860400811} || V1 {"status": "applied", "member_mode": "int4_512_flash_iq3_pb115", "n_blended": 1252, "entropy_s10": 1.974341793459536, "actual_coverage": 0.313, "ramped_rows": 51, "effective_alpha_max": 0.51275, "temperature": 3.660167633834787
+PASS 4d NTL_KIMI=0: no reserve, no references, V1 applied  [{'cover': 0.313}]
+  [a_share_again] 37s | V1 {"status": "reading_int4", "kimi_reserve_s": 1860.0, "requested": 1116, "extra_references": 143, "text_tokens": 182710, "seconds_left": 8159.641524253413} || V1 {"status": "reading_flash", "int4_seconds": 1.6765052564442158, "seconds_left": 8159.511113548651} || V1 {"status": "paired_complete", "n_selected": 1116, "left_s": 8124.2938522771} || V1 {"status": "applied", "member_mode": "int4_512_flash_iq3_pb115", "n_blended": 1116, "entropy_s10": 1.974341793459536, "actual_coverage": 0.279, "ramped_rows": 33, "effective_alpha_max": 0.6, "temperature": 3.6601676338347877, "
+  [k1_full] 2s | report {'status': 'applied', 'read': 709, 'paired': 133, 'changed': 106, 'seconds': 1.6} | worker {'rows': 709, 'contrast': 133, 'shift_nonzero': 133} | runner {'rows': 709, 'positions': 103429, 'final': True} | Kimi probe and contrast, 709 rows, 103429 positions
+PASS 5 k1 Kimi full pass (0.8 h left >= FULL 2,700 s): applied, changed rows inside the queue, no locked (GLM) row changed, <= 25 % of read rows  [{'read': 709, 'paired': 133, 'changed': 106, 'queue': 1860}]
+  [k2_probe] 2s | report {'status': 'applied', 'read': 709, 'paired': 0, 'changed': 80, 'seconds': 1.5} | worker {'rows': 709, 'contrast': 0, 'shift_nonzero': 0} | runner {'rows': 709, 'positions': 103429, 'final': False} | Kimi probe only, 709 rows, 103429 positions
+PASS 5 k2 probe-only pass (0.65 h left: >= PROBE 2,000 s, < FULL 2,700 s): contrast off, probe vote only  [{'rep': {'status': 'applied', 'read': 709, 'paired': 0, 'changed': 80, 'seconds': 1.5}}]
+  [k3_late] 0s | report {'status': 'skipped', 'reason': "TimeoutError('Insufficient time for Kimi')", 'seconds': 0.0} | worker None | runner None | 
+PASS 5 k3 too late (0.5 h left < PROBE 2,000 s): skipped, OUT bytes unchanged  [{'status': 'skipped', 'reason': "TimeoutError('Insufficient time for Kimi')", 'seconds': 0.0}]
+  [k4_fail] 1s | report {'status': 'skipped', 'reason': "RuntimeError('stub: Kimi reader failed')", 'seconds': 0.7} | worker None | runner None | Kimi probe and contrast, 709 rows, 103429 positions
+PASS 5 k4 Kimi reader fails: skipped, OUT bytes unchanged  [RuntimeError('stub: Kimi reader failed')]
+  [k5_guard] 1s | report {'status': 'skipped', 'reason': "ValueError('Too many changes from one optional reader')", 'seconds': 1.4} | worker {'rows': 709, 'contrast': 133, 'shift_nonzero': 133} | runner {'rows': 709, 'positions': 103429, 'final': True} | Kimi probe and contrast, 709 rows, 103429 positions
+PASS 5 k5 vote changes too many rows (probe weight forced to 1,000): guard -> skipped, OUT bytes unchanged  [ValueError('Too many changes from one optional reader')]
+PASS 6 A: the 13 %%writefile bodies equal mods/ byte for byte  [['features.py', 'glm_reader.py', 'kimi_apply.py', 'kimi_plan.py', 'kimi_reader.py', 'kimi_worker.py', 'kint3_fusion_h56.json', 'paired_reader.py', 'run_pipeline.py', 'segio.py', 'stream_author.py', 'v1_stage.py', 'v1_token_features.py']]
+PASS 6 A: H56 input-check cell on the fake input (FAST_COMMIT=True) -> PASS  [H56 inputs PASS: GLM INT4 roots 6 | Kimi parts 8 | contrast b1fdc0ce3908 | PROBE/FULL 2000 2700 | reserve 1860]
+PASS 6 A: H56 input-check cell on the fake input (FAST_COMMIT=False) -> PASS  [H56 inputs PASS: GLM INT4 roots 6 | Kimi parts 8 | contrast b1fdc0ce3908 | PROBE/FULL 2000 2700 | reserve 1860]
+PASS 6 A: input-check cell with the weights missing stops a commit (FAST_COMMIT=True raises)
+PASS 6 A: Kimi notebook cell (exec with the fake input): applied, report written, changed_vs_before = changed  [{'status': 'applied', 'read': 709, 'paired': 133, 'changed': 106, 'seconds': 1.5, 'changed_vs_before': 106, 'elapsed_h': 8.0, 'cell_s': 1.5}]
+PASS 6 B: the 13 %%writefile bodies equal mods/ byte for byte  [['features.py', 'glm_reader.py', 'kimi_apply.py', 'kimi_plan.py', 'kimi_reader.py', 'kimi_worker.py', 'kint3_fusion_h56.json', 'paired_reader.py', 'run_pipeline.py', 'segio.py', 'stream_author.py', 'v1_stage.py', 'v1_token_features.py']]
+PASS 6 B: H56 input-check cell on the fake input (FAST_COMMIT=True) -> PASS  [H56 inputs PASS: GLM INT4 roots 6 | Kimi parts 8 | contrast b1fdc0ce3908 | PROBE/FULL 2000 2700 | reserve 1860]
+PASS 6 B: H56 input-check cell on the fake input (FAST_COMMIT=False) -> PASS  [H56 inputs PASS: GLM INT4 roots 6 | Kimi parts 8 | contrast b1fdc0ce3908 | PROBE/FULL 2000 2700 | reserve 1860]
+PASS 6 B: input-check cell with the weights missing stops a commit (FAST_COMMIT=True raises)
+PASS 6 B: Kimi notebook cell (exec with the fake input): applied, report written, changed_vs_before = changed  [{'status': 'applied', 'read': 709, 'paired': 133, 'changed': 106, 'seconds': 1.4, 'changed_vs_before': 106, 'elapsed_h': 8.0, 'cell_s': 1.4}]
+deleted the fake input (194s total)
+== DRYRUN H56 PASS ==

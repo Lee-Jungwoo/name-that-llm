@@ -1,0 +1,44 @@
+PASS A prefix_variant_stage same in both bases
+PASS v1_stage: every A function except main() is AST-identical (fit_and_predict_pb115 = A direct3)
+PASS v1_stage: new functions only predict_pb115  [['predict_pb115']]
+  v1_stage main() vs A (whitespace-blind):
+    + ap.add_argument('--streamed', action='store_true', help='Try native INT4 and IQ3 Flash before the IQ3 fallback')
+    - rep = {'status': 'started', 'deadline_left_s': a.deadline_mono - t0}
+    + rep = {'status': 'started', 'deadline_left_s': a.deadline_mono - t0, 'queue_policy': 'glm_mass'}
+    + streamed = None
+    + if a.streamed:
+    + try:
+    + from paired_reader import paired_read
+    + streamed = paired_read(a, frame, order, labels, left, save, predict_pb115, base_logits=z)
+    + except Exception as exc:
+    + save(status='use_iq3_fallback', streamed_reason=repr(exc)[:350], left_s=left())
+    + if streamed is not None:
+    + sel, ll, times = streamed
+    + ll_m3_override = marginal_logodds(ll, labels)
+    + sel_ids = [ids[j] for j in sel]
+    + member_mode = 'int4_512_flash_iq3_pb115'
+    + save(status='paired_complete', n_selected=len(sel), left_s=left())
+    + else:
+    - save(status='applied', member_mode=member_mode, n_blended=len(sel_ids), entropy_s10=entropy(zl), temperature=cal_info['tp18'], weight=cal_info['w18'], hybrid_alpha=a.hybrid_alpha, changed=changed, c
+    + save(status='applied', member_mode=member_mode, n_blended=len(sel_ids), entropy_s10=entropy(zl), actual_coverage=len(sel_ids) / len(ids), ramped_rows=int(np.count_nonzero(ramp)), effective_alpha_max
+PASS v1_stage main(): A lines removed only the start record and the applied record (whitespace-blind)  [["rep = {'status': 'started', 'deadline_left_s': a.deadline_mono - t0}", "save(status='applied', member_mode=member_mode, n_blended=len(sel_ids), entropy_s10=entropy(zl), temperature=cal_info['tp18'], weight=cal_info['w18'], hybrid_alpha=a.hybrid_alpha, changed=changed, changed_selected=changed_sel, member_argmax_agrees_s10=agrees, counts_s10=count(before), counts_v1=count(after), times=times, total_s=time.monotonic() - t0)"]]
+PASS A base ipynb sha  [d0724c3e7d34e58f]
+PASS A anchor cells
+  A cell 3 slugs (37, 20) models (9, 6) | cell 6 slugs (37, 20) models (9, 6) | cell 7 slugs (37, 22) models (9, 6)
+PASS A unchanged cells byte-identical (37 of 42); new cells 16
+PASS A all code cells compile (58 cells)
+PASS A metadata.kaggle 5 keys
+PASS A pool v20 assert cell untouched
+PASS A inputs 45 <= 50 (datasets 23, kernels 1, models 20, comp 1)
+PASS B base ipynb sha  [1a7a4139b77e1410]
+PASS B anchor cells
+  B cell 3 slugs (37, 20) models (9, 6) | cell 6 slugs (36, 19) models (9, 6) | cell 7 slugs (36, 21) models (9, 6)
+PASS B unchanged cells byte-identical (36 of 41); new cells 16
+PASS B all code cells compile (57 cells)
+PASS B metadata.kaggle 5 keys
+PASS B pool v20 assert cell untouched
+PASS B inputs 45 <= 50 (datasets 23, kernels 1, models 20, comp 1)
+[expq] 남의 출처 38개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq3xxs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq3xxs-segs-b-mirror2, dataset_sources tbn12321/glm53-flash-iq3xxs-segs-mirror2, dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources dhruvtibarewal/nlm-matched-clean, dataset_sources dhruvtibarewal/nlm-offline-wheels, dataset_sources sanpier/ntl-classlm-gpt4 …
+[expq] 남의 출처 38개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq3xxs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq3xxs-segs-b-mirror2, dataset_sources tbn12321/glm53-flash-iq3xxs-segs-mirror2, dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources dhruvtibarewal/nlm-matched-clean, dataset_sources dhruvtibarewal/nlm-offline-wheels, dataset_sources sanpier/ntl-classlm-gpt4 …
+PASS expq.validate 0 errors (4 requests)
+== MAKE H56 PASS ==
