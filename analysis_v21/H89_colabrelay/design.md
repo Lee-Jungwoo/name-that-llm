@@ -112,3 +112,18 @@ T1 카드(S1 12-14 04:4x, task_15fd88673938 / 자기 dispatch ctx_283f77ba366f).
   2. 점수 시간 추정이 청크 하나보다 길면 매 청크가 진행 없이 끝났습니다(dry의 느린 s/스텝에서 남). → 아직 한 스텝도 안 돈 청크는 추정과 상관없이 점수를 매깁니다(하드 timeout +5분이 막음). relay는 진행 없는 청크가 셋 이어지면 `RELAY FAIL`로 끝냅니다.
 - dry-run이 못 덮는 것: nf4 · CUDA · fp16 GradScaler 길, 실제 `colab upload/download/exec`(H24 줄에서 같은 CLI로 돌았음), HF 받기 6.4 GB.
   - 실패는 첫 청크의 `== H89 VM FAIL` / `RELAY FAIL`로 바로 드러납니다. 그때 세션은 H24가 다른 카드에 씁니다.
+
+## 덧붙임 A2 (12-14 07:4x, S1 "PC 빔 — fold 나눠 PC에서도"; fold 결과 0개 — 결과 전)
+- 상태: Colab 세션 `ntl-v21h24p`(05:10 ~)의 청크 3, Stage 1 step 약 9,000 / 11,025입니다. 감시 BA18 곡선은 0.3411 → 0.4300 → 0.4411(50 %, R1′ 통과) → 0.4967(75 %)입니다. fold는 아직 0개입니다.
+- **fold 배정(결과 전 고정)**: **Colab = fold 0 · 1 · 2, PC 3060 = fold 3 · 4**. 둘 다 Colab Stage 1 끝 가중치 `s1_lora_head.pt`(sha256은 장부)에서 시작합니다. 겹치는 fold는 없습니다.
+  - 방법: 실행 폴더의 `folds.txt`가 그 실행의 fold 목록입니다(없으면 다섯 모두). Colab VM에는 새 `h89_train.py`(sha256 `0a6df682…`)와 `out/folds.txt` = `0,1,2`를 07:41에 올렸습니다. 지금 도는 청크 3(옛 코드, 이미 적재됨)은 그대로이고, 청크 4부터 새 코드를 씁니다.
+  - 옛 코드도 Stage 1 끝에 f0으로 가므로 배정과 어긋나지 않습니다.
+- PC: `run_pc89.sh`. 받기 6.4 GB(sha256 = 공식) → `out/v21/H89/pc_in` 기다림 → GPU 빔 기다림 → `h89_train.py --dtype bf16`(nf4 compute bf16, GradScaler 없음) · max_len 256 · bs 4(H77 교훈) · 시간 끝 3h.
+  - `pc_in`은 Colab Stage 1 끝을 서버가 받은 뒤 T1이 `seed_split.py`로 만들어 `wsl_sync.sh push`로 보냅니다.
+- **PC fold는 bf16, Colab fold는 fp16**입니다. 학습 규칙 · 자료 · 시드(89 + k)는 같고, 수치 형식만 다릅니다(그 영향은 fold별 BA로 적음, 판정은 그대로).
+- 판정 · 문턱은 §5 그대로입니다. 합치기: `assemble_h89.py out/v21/H89/state out/v21/H89/pc`(fold마다 그 실행의 장부 sha256 확인).
+  - Colab relay가 fold 2 뒤 'done'에서 부르는 assemble은 PC fold가 아직 없으면 `RELAY FAIL assemble`로 끝납니다. 이것은 예상된 끝이고, 합치기는 T1이 합니다(H24에 알림).
+- 안전판: PC가 FAIL이면 fold 3 · 4는 Colab으로 돌립니다(서버 장부를 `seed_split.py … 3,4`로 다시 씨앗 → 새 relay). Colab이 끊기면 fold 0 ~ 2는 서버 체크포인트에서 이어 갑니다(§4).
+- R80 CPU dry-run(`logs/dryrun_pc89.log`, `out/v21/H89/dry/split`):
+  - 작은 Llama에서 Colab 꼴(folds 0,1,2: Stage 1 → f0 ~ f2 → done) → `seed_split.py` → PC 꼴(folds 3,4, `--dtype bf16`) → `assemble_h89.py A B`까지 통과(`== H89 ASSEMBLE DONE`).
+  - `run_pc89.sh`도 그대로 돌렸습니다(가짜 root: pc_in 기다림 1분 → 씨앗 → fold 3 · 4 → `== H89 PC DONE`).

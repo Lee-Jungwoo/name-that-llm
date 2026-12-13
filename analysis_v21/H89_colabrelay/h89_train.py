@@ -30,12 +30,16 @@ ap.add_argument('--ckpt_min', type=float, default=8.0)
 ap.add_argument('--no_quant', action='store_true'); ap.add_argument('--device', default='cuda'); ap.add_argument('--limit_rows', type=int, default=0)
 ap.add_argument('--seed', type=int, default=89); ap.add_argument('--margin', type=float, default=100.0)
 ap.add_argument('--dry_sleep', type=float, default=0.0)
+ap.add_argument('--dtype', default='fp16', choices=['fp16', 'bf16'], help='CUDA compute dtype: fp16 (T4) or bf16 (PC 3060, design A2)')
 A = ap.parse_args()
 OUT = Path(A.out); OUT.mkdir(parents=True, exist_ok=True)
 LABELS = ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra', 'gemini-3.1-pro-preview', 'gemini-3.6-flash', 'gemini-3.7-flash',
           'gemini-3.8-flash', 'claude-fable-5', 'claude-opus-4-6', 'claude-opus-4-8', 'claude-opus-5', 'claude-sonnet-5', 'qwen3.8-max', 'glm-5.3',
           'glm-5.3-flash', 'kimi-k3']   # = tools/eval/ntl_eval.LABELS (asserted against the B0 npz labels below)
 MARGIN = A.margin  # seconds kept before the deadline for the final ckpt write
+# design A2 (12-14 07:4x, before any fold result): OUT/folds.txt = the folds this run does (Colab 0,1,2 / PC 3,4); absent = all five
+FOLDS = [int(x) for x in (OUT / 'folds.txt').read_text().replace(',', ' ').split()] if (OUT / 'folds.txt').exists() else [0, 1, 2, 3, 4]
+CDT = torch.bfloat16 if A.dtype == 'bf16' else torch.float16
 
 
 def log(*a):
@@ -81,8 +85,8 @@ def load():
         body = AutoModel.from_pretrained(A.base, dtype=torch.float32, **kw).to(dev)
     else:
         from transformers import BitsAndBytesConfig
-        q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.float16)
-        body = AutoModel.from_pretrained(A.base, quantization_config=q, device_map={'': 0}, dtype=torch.float16, **kw)
+        q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=CDT)
+        body = AutoModel.from_pretrained(A.base, quantization_config=q, device_map={'': 0}, dtype=CDT, **kw)
     for p in body.parameters():
         p.requires_grad_(False)
     torch.manual_seed(A.seed)            # LoRA init independent of how many RNG draws loading took
@@ -96,7 +100,7 @@ def load():
     m = Reader(body, cfg.hidden_size)
     ntr = sum(p.numel() for p in m.parameters() if p.requires_grad)
     log(f'model {type(body).__name__} layers {cfg.num_hidden_layers} hidden {cfg.hidden_size} lora modules {n_lora} trainable {ntr:,} '
-        f'quant {not A.no_quant} attn {body.config._attn_implementation} dtype {"fp16" if CUDA else "fp32"}')
+        f'quant {not A.no_quant} attn {body.config._attn_implementation} dtype {A.dtype if CUDA else "fp32"} folds {FOLDS}')
     return m
 
 
@@ -112,7 +116,7 @@ def enc(texts):
 
 
 def amp():
-    return torch.autocast('cuda', dtype=torch.float16) if CUDA else torch.autocast('cpu', enabled=False)
+    return torch.autocast('cuda', dtype=CDT) if CUDA else torch.autocast('cpu', enabled=False)
 
 
 @torch.no_grad()
@@ -165,7 +169,7 @@ def make_opt(m, lr, head_lr):
 
 
 def make_scaler():
-    return torch.amp.GradScaler('cuda', enabled=CUDA)
+    return torch.amp.GradScaler('cuda', enabled=CUDA and A.dtype == 'fp16')
 
 
 # ---------------- ledger / checkpoint ----------------
@@ -351,10 +355,12 @@ def main():
         for fn in ('s1_train_logits.npz', 's1_lora_head.pt', 'stage1.json'):
             add_file(L, fn)
         log('S1SCORED', json.dumps(dict(steps=step, all_train_ba18=info['all_train_ba18'], mon_last=L['curve_s1'][-1]['mon_ba18'] if L['curve_s1'] else None)))
-        L['phase'] = 'f0'; L['step'] = 0; led_save(L); del opt
+        L['phase'] = f'f{FOLDS[0]}'; L['step'] = 0; led_save(L); del opt
     # ---------------- Stage 2: folds ----------------
     while L['phase'].startswith('f'):
         k = int(L['phase'][1:]); tk = time.time()
+        if k not in FOLDS:
+            nxt = [j for j in FOLDS if j > k]; L['phase'] = f'f{nxt[0]}' if nxt else 'done'; L['step'] = 0; led_save(L); log(f'fold {k} not in {FOLDS}: skip'); continue
         trr = np.flatnonzero(fold != k); va = np.flatnonzero(fold == k)
         if A.limit_rows:
             trr = trr[:A.limit_rows]
@@ -393,7 +399,7 @@ def main():
         save_w(m, OUT / f'fold{k}_lora_head.pt')
         add_file(L, f'fold{k}.npz'); add_file(L, f'fold{k}_lora_head.pt')
         log('CHECK S2', k, json.dumps(vc[-1]), f'fold {k} done {total} steps, this chunk {(time.time() - tk) / 60:.1f} min')
-        L['phase'] = f'f{k + 1}' if k < 4 else 'done'; L['step'] = 0; led_save(L); CK.ck_done(); del opt
+        nxt = [j for j in FOLDS if j > k]; L['phase'] = f'f{nxt[0]}' if nxt else 'done'; L['step'] = 0; led_save(L); CK.ck_done(); del opt
     L['meta'] = dict(args=vars(A), torch=torch.__version__, transformers=__import__('transformers').__version__)
     ch.update(end=time.strftime('%Y-%m-%d %H:%M:%S'), phase_end=L['phase'], step_end=0, minutes=round((time.time() - T0) / 60, 1),
               gpu_peak_gib=round(torch.cuda.max_memory_allocated() / 2**30, 2) if CUDA else None)
