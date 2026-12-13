@@ -7878,3 +7878,7 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - R43 장부: B nominal 덮개 0.3264 → 0.2946, Kimi full 2,757 s, 끝 8.65h. A안에서 q38r이 돌면 가드가 Kimi를 끔(A안 = q38r + INT4, Cq INT4@0.3272 +0.0071 PASS).
 - Flash INT4 저장소는 glm5_next(KDA + mHC)라 공개 판독기 없음 → Flash는 IQ3 512 그대로(R76).
 - 빌드 `ntl-v21-h56-av734tpkim`(B) · `ntl-v21-h56-av734q38kim`(A): V27 streamed V1(+ A 직접 3항 IQ3 대체 길) · R43 가드 · Kimi 창 8.8h · 입력 49 + 16 − 20 = 45. R80 dry-run(희소 가짜 입력, 실제 머리 · 해시 · 토크나이저, GPU 계산만 가짜) PASS. 요청서 4개 expq 0.
+
+## 실험 21-H58. Kaggle 칸 채우기 P0-a: H35 Kimi 커널로 다른 584행 — 장부 PASS(2,180.5 s), 합친 B 1,168행 +0.0163(문턱 0.0167) FAIL, P0-b 안 지음 (Kaggle GPU 40분, 서버 CPU 약 1분, 제출 0)
+- H35 커널 그대로(행만 바꿈, 겹침 0; 진짜 kimi 0행). 두 판 합친 1,168행에서 int4_at_c + Kimi F1 Δ +0.0171 → **+0.0163 [+0.0093, +0.0238]**, 고침/망침 83/39, 문턱 max(+0.0071, +0.0085) + 2SD 0.0082 = 0.0167에 0.0004 모자람 → PASS_B FAIL(결과 전 문턱). A_w 신호 줄은 묶음 그대로(후보 이미 다 읽음). Kimi 한 패스 2,216.6 · 2,180.5 s 두 번 실측.
+- P0-b: Flash INT4 저장소는 glm5_next arch라 판독기가 없음(H56 확인) → V1 0.60h 가정 미성립. 자세한 것 `analysis_v21/H58_kagglefill/result.md`.
