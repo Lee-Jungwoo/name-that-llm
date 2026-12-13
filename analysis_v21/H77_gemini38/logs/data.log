@@ -1,0 +1,34 @@
+sha256 pool22 3e3dd359e8e85dfb colajia v2 3213678c2e42ffdb panel 8225bc90e7ff7836
+pool22 gemini 3.7/3.8 rows {'gemini-3.8-flash': np.int64(29371), 'gemini-3.7-flash': np.int64(7035)}
+  served-model field names the label {'gemini-3.8-flash': np.int64(12502), 'gemini-3.7-flash': np.int64(4952)}
+  ... and not KB proxy {'gemini-3.8-flash': np.int64(8454), 'gemini-3.7-flash': np.int64(4952)}
+  ... and not train-prompt regen/near {'gemini-3.8-flash': np.int64(8438), 'gemini-3.7-flash': np.int64(4952)}
+colajia v2 rows {0: np.int64(2199), 1: np.int64(2198)}
+words 30..300 drop 0
+dedup / both-label drop 2091 both-label texts 0
+overlap exact text with train+test 0 | first-25-word key 0
+max cos to train: q50 0.053 q99 0.123 max 0.366; >=0.30 5, >=0.50 0, >=0.80 0
+after overlap rules {1: np.int64(8543), 0: np.int64(7148)}
+final train per class 6805 | dev {0: np.int64(331), 1: np.int64(331)}
+table source x (split, y):
+split                                                                                                                       dev      train      
+y                                                                                                                             0    1     0     1
+source                                                 license                                   route                                          
+alperen5252525/ntl-vertex-gemini-proxy-gpt-generations Attribution 4.0 International (CC BY 4.0) vertex                      46   53   658   710
+arxitekton/ntl-claude-gen-v1                           Attribution 4.0 International (CC BY 4.0) google-vertex                0    2     0    30
+                                                                                                 google-vertex/global/flex    0   26     0   331
+c0nn1e/ntl-gemini-37-38-flash-matched-pairs            CC-BY-SA-4.0                              vertex-ai                  142  150  3268  3268
+coiland1/ntl-newauth-cg                                CC0-1.0                                   unknown                      0    0     0  1359
+colajia/ntllm-vertex-gemini-aug                        CC0-1.0                                   vertex-ai(global)          107    7  2085    98
+lxdlxdlxd/ntl-synth-generations-v1                     Attribution 4.0 International (CC BY 4.0) vertex_gemini               10   22   291   301
+prvsiyan/prvsiyans-extended-name-that-llm-dataset      Attribution 4.0 International (CC BY 4.0) google                      12    0   254     0
+willrice/name-that-llm-openrouter-harvest              Attribution 4.0 International (CC BY 4.0) Google                       0    2     0    27
+                                                                                                 Google AI Studio             0   69     0   681
+zeminglii/ntl-own-exact-route-generations              Attribution 4.0 International (CC BY 4.0) openrouter                  14    0   249     0
+evidence kind x y:
+y                0     1
+ev                      
+README        2192   105
+served_model  4944  7031
+panel gemini 3.7/3.8 360 -> minus exact training/competition texts 360 {'gemini-3.8-flash': np.int64(209), 'gemini-3.7-flash': np.int64(151)}
+{"n_train_per_class": 6805, "n_dev": 662, "n_panel": 360, "cos_max": 0.3, "sha256": {"h77_train.parquet": "562627f81e143eccd537da10a22bb94cb05e928272117e1198cbce5870aa0ca3", "h77_panel.parquet": "88918fa009d10d84cfaa90bb29027259024534272f056980c28f0394a855ec32"}}

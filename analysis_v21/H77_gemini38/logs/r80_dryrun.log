@@ -1,0 +1,32 @@
+Writing model shards:   0%|          | 0/3 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 3/3 [00:00<00:00, 146.21it/s]
+['chat_template.jinja', 'config.json', 'generation_config.json', 'merges.txt', 'model-00001-of-00003.safetensors', 'model-00002-of-00003.safetensors', 'model-00003-of-00003.safetensors', 'model.safetensors.index.json', 'tokenizer.json', 'tokenizer_config.json', 'vocab.json']
+---- run.log
+== H77 PC START 2026. 12. 13. (일) 18:34:17 KST pid 2646413 git 785c81d
+df 85% (start)
+               total        used        free      shared  buff/cache   available
+Mem:              23           7           6           0           9          15
+18:34:23 model layers 2/4 hidden 64 lora modules 8 trainable 14,466 quant False
+18:34:24 CHECK {"step": 3, "frac": 0.25, "dev_pair_ba": 0.5417, "official_pair_ba": 0.4967, "elapsed_min": 0.0}
+18:34:25 CHECK {"step": 6, "frac": 0.5, "dev_pair_ba": 0.5417, "official_pair_ba": 0.5133, "elapsed_min": 0.1}
+18:34:25 CHECK {"step": 9, "frac": 0.75, "dev_pair_ba": 0.5417, "official_pair_ba": 0.52, "elapsed_min": 0.1}
+18:34:26 CHECK {"step": 12, "frac": 1.0, "dev_pair_ba": 0.5417, "official_pair_ba": 0.52, "elapsed_min": 0.1}
+18:34:26 train done 12 steps in 0.0 min (checks 0.0 min)
+18:34:31 HSCORED {"steps": 12, "epoch_frac": 1.0, "official_pair_ba": 0.52, "panel_pair_ba": 0.5187, "minutes": 0.2}
+== H77 TRAIN DONE Sun Dec 13 18:34:31 2026
+df 85% (end)
+== H77 PC DONE rc 0 2026. 12. 13. (일) 18:34:32 KST 0 min; md5 f62f62ec6e6a
+---- train.log tail
+18:34:25 CHECK {"step": 9, "frac": 0.75, "dev_pair_ba": 0.5417, "official_pair_ba": 0.52, "elapsed_min": 0.1}
+18:34:26 CHECK {"step": 12, "frac": 1.0, "dev_pair_ba": 0.5417, "official_pair_ba": 0.52, "elapsed_min": 0.1}
+18:34:26 train done 12 steps in 0.0 min (checks 0.0 min)
+18:34:31 HSCORED {"steps": 12, "epoch_frac": 1.0, "official_pair_ba": 0.52, "panel_pair_ba": 0.5187, "minutes": 0.2}
+== H77 TRAIN DONE Sun Dec 13 18:34:31 2026
+---- judge read path
+Bn BA 0.7109 pair BA 0.6367
+Cq BA 0.7302 pair BA 0.6433
+{"tag": "R80 dry-run (\uc791\uc740 \ubb34\uc791\uc704 \ubaa8\ub378)", "reader_alone_official_pair_ba": 0.52, "curve_last_quarter_rise": 0.0, "curve": [{"step": 3, "frac": 0.25, "dev_pair_ba": 0.5417, "official_pair_ba": 0.4967, "elapsed_min": 0.0}, {"step": 6, "frac": 0.5, "dev_pair_ba": 0.5417, "official_pair_ba": 0.5133, "elapsed_min": 0.1}, {"step": 9, "frac": 0.75, "dev_pair_ba": 0.5417, "official_pair_ba": 0.52, "elapsed_min": 0.1}, {"step": 12, "frac": 1.0, "dev_pair_ba": 0.5417, "official_pair_ba": 0.52, "elapsed_min": 0.1}], "Bn": {"base": "Bn", "n_sel": 252, "sel_true_pair": 235, "pair_ba": [0.6367, 0.6467], "pair_thr": 0.6867, "all": {"n": 2699, "ba_old": 0.7109, "ba_new": 0.712, "delta": 0.0011, "ci95": [0.0, 0.0026], "fix": 3, "brk": 0, "f": 0.0011, "sd": 0.0006, "two_sd": 0.0013}, "w": [0.3, 0.2, 0.2, 0.1, 0.2], "spec_frame_007": false, "ref_shuffle": {"delta": 0.0015, "ci95": [-0.0011, 0.0041]}, "verdict": "\ubb36\uc74c", "pair_rows_changed": 3}, "Cq": {"base": "Cq", "n_sel": 253, "sel_true_pair": 235, "pair_ba": [0.6433, 0.64], "pair_thr": 0.6933, "all": {"n": 2699, "ba_old": 0.7302, "ba_new": 0.7298, "delta": -0.0004, "ci95": [-0.0011, 0.0], "fix": 0, "brk": 1, "f": 0.0004, "sd": 0.0004, "two_sd": 0.0007}, "w": [0.0, 0.7, 0.0, 0.0, 0.0], "spec_frame_007": false, "ref_shuffle": {"delta": 0.0007, "ci95": [-0.0007, 0.0022]}, "verdict": "\uae30\uac01", "pair_rows_changed": 1}, "panel": {"all": {"n": 360, "pair_ba": 0.5187}, "balanced_540": {"n": 60, "pair_ba": 0.5167}, "community_767": {"n": 88, "pair_ba": 0.525}, "holdout_313": {"n": 140, "pair_ba": 0.5239}, "siblings_550": {"n": 72, "pair_ba": null}}}
+판정 입력 v21-H77 Gemini 3.7↔3.8 2-way 판독기 (R80 dry-run (작은 무작위 모델)): 묶음 — Bn 위 Δ +0.0011 [+0.0000, +0.0026] (2 SD 0.0013), 짝 BA 0.6367 → 0.6467 (문턱 0.6867), 고침 3 / 망침 0, f 0.0011, 고른 행 252, w [0.3, 0.2, 0.2, 0.1, 0.2]; 판독기 단독 짝 BA 0.52; 곡선 마지막 1/4 0.0; Cq 위 Δ -0.0004 [-0.0011, +0.0000] 짝 BA 0.6433 → 0.64 (기각); 섞음 Bn Δ +0.0015
+
+real	0m27.380s
+user	0m36.266s
+sys	0m1.664s
