@@ -1,0 +1,49 @@
+===== expq q20261213-155354-f1fa 시작 2026-12-13 15:54:00 =====
+[    0.1s] panel (2170, 8) sha ok; train (2699, 4)
+[    0.9s] train 5-gram Jaccard max: >=0.8 0 >=0.5 0
+===== expq q20261213-162145-6d71 시작 2026-12-13 16:22:08 =====
+[    0.1s] panel (2170, 8) sha ok; train (2699, 4)
+[    1.0s] train 5-gram Jaccard max: >=0.8 0 >=0.5 0
+[  110.7s] pool20: rows 245586 uniq8 25942336 exact 0 cont>=0.8 0 cont>=0.5 1
+[  147.0s] adisak: rows 109060 uniq8 12014626 exact 0 cont>=0.8 0 cont>=0.5 0
+[  147.1s] near dup {'train_j08': 0, 'pool20_exact': 0, 'pool20_c08': 0, 'pool20_c05': 1, 'adisak_exact': 0, 'adisak_c08': 0, 'adisak_c05': 0, 'union': 0, 'share': 0.0, 'by_split': {'balanced_540': 0, 'community_767': 0, 'holdout_313': 0, 'siblings_550': 0}}
+[  189.1s] S fold 0 BA so far rows 540
+[  223.7s] S fold 1 BA so far rows 540
+[  260.2s] S fold 2 BA so far rows 540
+[  293.1s] S fold 3 BA so far rows 540
+[  342.2s] S fold 4 BA so far rows 539
+[  427.7s] S {'train_oof_ba': 0.3012, 'panel_ba': 0.2112, 'gap': -0.09, 'panel_ba_by_split': {'balanced_540': 0.2019, 'community_767': 0.2168, 'holdout_313': 0.2134, 'siblings_550': 0.2364}, 'fam_acc_train': 0.6569, 'fam_acc_panel': 0.5553, 'sec': 280.6}
+[  427.7s] gate0 {'near_dup': True, 'fam60': True, 'form': True, 'verdict': 'PASS'}
+[  449.7s] struct {'panel_gte': {'rows': 2170, 'groups': 1065, 'multi': 543, 'rows_in_multi': 1648, 'size_hist': {1: 522, 2: 380, 3: 63, 4: 24, 5: 7, 6: 6, 7: 14, 8: 29, 9: 11, 10: 5, 11: 2, 15: 1, 16: 1}, 'dup_label_groups': 29}, 'panel_true': {'rows': 2170, 'groups': 1148, 'multi': 622, 'rows_in_multi': 1644, 'size_hist': {1: 526, 2: 547, 3: 1, 4: 1, 5: 4, 6: 4, 7: 21, 8: 44}, 'dup_label_groups': 4}, 'train_F0_gte': {'rows': 450, 'groups': 194, 'multi': 142, 'rows_in_multi': 398, 'size_hist': {1: 52, 2: 31, 3: 110, 6: 1}, 'dup_label_groups': 1}, 'sec': 22.0}
+[  452.5s] E2 {'panel_gte': {'ba_old': 0.2112, 'ba_new': 0.2193, 'delta': 0.0081, 'ci95': [-0.0004, 0.0165], 'fix': 66, 'brk': 42, 'f': 0.0498, 'sd': 0.0048, 'two_sd': 0.0096, 'p0': 'FAIL'}, 'panel_true_groups': {'ba_old': 0.2112, 'ba_new': 0.2218, 'delta': 0.0107, 'ci95': [0.0029, 0.0182], 'fix': 59, 'brk': 31, 'f': 0.0415, 'sd': 0.0044, 'two_sd': 0.0087, 'p0': 'PASS'}, 'train_F0_ref': {'ba_old': 0.2883, 'ba_new': 0.3037, 'delta': 0.0154, 'ci95': [0.0008, 0.0304], 'fix': 11, 'brk': 3, 'f': 0.0311, 'sd': 0.0083, 'two_sd': 0.0166, 'p0': 'FAIL'}, 'verdict': 'NEUTRAL'}
+[  550.4s] H19 features: n 2699 sty 53.2s tok 16.0s adk 20.7s tiktoken from image
+[  551.2s] K0 {'sty': 0.0, 'tok': 0.0, 'adk': 0.0, 'ok': True}
+[  610.0s] H19 features: n 2170 sty 33.7s tok 8.8s adk 12.2s tiktoken from image
+[  612.4s] H19 rcc {'panel': {'ba_old': 0.2112, 'ba_new': 0.2328, 'delta': 0.0217, 'ci95': [0.0118, 0.0322], 'fix': 74, 'brk': 38, 'f': 0.0516, 'sd': 0.0049, 'two_sd': 0.0098, 'p0': 'PASS'}, 'info': {'gpt': {'rows': 582, 'changed': 183, 'share': 0.3144, 'applied': False}, 'claude': {'rows': 697, 'changed': 151, 'share': 0.2166, 'applied': True}, 'gemini': {'rows': 459, 'changed': 114, 'share': 0.2484, 'applied': True}, 'glm': {'rows': 213, 'changed': 50, 'share': 0.2347, 'applied': True}}, 'sec': 159.9, 'k0_ok': True}
+[  612.9s] R3e-05 {'rows': 335, 'panel': {'ba_old': 0.3322, 'ba_new': 0.4129, 'delta': 0.0807, 'ci95': [0.0347, 0.1278], 'fix': 47, 'brk': 20, 'f': 0.2, 'sd': 0.0244, 'two_sd': 0.0489, 'p0': 'PASS'}, 'alone_panel': {'S': 0.3322, 'rt': 0.3444, 'adk': 0.4887, 'rt_adk': 0.4831}, 'train_ref': {'S_oof': 0.364, 'rt_insample': 0.52, 'adk': 0.5547, 'step_on_S_oof': {'ba_old': 0.364, 'ba_new': 0.5587, 'delta': 0.1947, 'ci95': [0.1627, 0.2253], 'fix': 168, 'brk': 22, 'f': 0.2533, 'sd': 0.0184, 'two_sd': 0.0368, 'p0': 'PASS'}}, 'verdict': 'KEEP'}
+[  613.0s] R3e-02 rows {'g37': 151, 'g38': 209, 'by_source': {'Conn1e|gemini-3.7-flash': 42, 'Conn1e|gemini-3.8-flash': 42, 'Markbarney|gemini-3.7-flash': 36, 'Nischay|gemini-3.7-flash': 12, 'Nischay|gemini-3.8-flash': 8, 'OpenRouterRaw|gemini-3.7-flash': 25, 'OpenRouterRaw|gemini-3.8-flash': 25, 'Prvsiyan|gemini-3.7-flash': 36, 'Prvsiyan|gemini-3.8-flash': 32, 'PrvsiyanNew2|gemini-3.8-flash': 102}}
+[  613.0s] 판정 입력 v21-H70: 관문0 PASS (중복 0.000, S BA train OOF 0.3012 · 패널 0.2112 차 -0.0900) | E2 교정 NEUTRAL: 패널 Δ +0.0081 [-0.0004, 0.0165] 66/42 2SD 0.0096 (LB −0.020) | 등록: 전체 눈금 불가(CPU 짝 1개) | H19 rcc 패널 Δ +0.0217 [0.0118, 0.0322] 74/38 K0 ok | R3e-05 KEEP: GPT 무리 안 Δ +0.0807 [0.0347, 0.1278] 47/20 (335행) | R3e-02 출력 없음(GPU)
+[  613.0s] == H70 DONE ==
+	Command being timed: "bash -c OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 PYTHONPATH=out/v21/H70/pylib nice -n 10 .venv/bin/python analysis_v21/H70_panel/panel_h70.py"
+	User time (seconds): 540.80
+	System time (seconds): 12.88
+	Percent of CPU this job got: 89%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:16.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2528360
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 19
+	Minor (reclaiming a frame) page faults: 1769551
+	Voluntary context switches: 4372
+	Involuntary context switches: 191587
+	Swaps: 0
+	File system inputs: 533376
+	File system outputs: 160
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
