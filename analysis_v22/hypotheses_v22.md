@@ -11,7 +11,7 @@
 | Kaggle GPU 칸1 (할당량 약 6.5h) | v22-H1 리허설 PASS 07:2x → **Avkirq38 FAST_COMMIT 07:2x**(미리) | 09:02 Av734q38b2 자동 제출 → q38b2 LB ≥ 0.736이면 Avkirq38 제출(요청서 submit_avkirq38.json) |
 | Kaggle GPU 칸2 | 빔 | 빔(R84): E×p ≥ +0.001인 Kaggle 카드 없음 — 순위용 프리셋(E×p 0.0006) · 닫힌 줄들. 다음 = 웹 조사 12-14 17:37 카드 또는 H85 PASS 판(R88 리허설) |
 | Kaggle TPU (20h/주) | 빔 | 09:00 v5e-8 probe(이번 주 QUEUED만) — 열리면 H16 TPU 학습 재개 검토 |
-| WSL 3060 (PC) | H85 23:57 ~ 07:3x(닫음) → **빔(07:3x~)** | 다음 = 웹 조사 12-14 17:37 카드; 그 전 R84 PC 줄은 S1이 08시까지 정함 |
+| WSL 3060 (PC) | H85 닫음(Gemma 지움, df 62 %) → **v21-H89 fold 3 · 4 PC 07:4x~**(Llama 받기 → Colab Stage 1 끝 약 08:15 가중치 기다림 → 시간 끝 3h) | 다음 = 웹 조사 12-14 17:37 카드 |
 | Colab 무료 T4 | **v21-H89 Llama-3.2-3B NF4 LoRA 5 fold 이어 하기 05:10 ~**(세션 놓지 않음) | 세션 끊기면 30분 다시 시도 → H89 이어 감 |
 | 서버 CPU | 빔 | 판정 · 빌드 몫만(T1이 씀) |
 
