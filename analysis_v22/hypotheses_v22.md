@@ -40,4 +40,4 @@
 | (v21에서 이어짐) | v21-H83 Av734q38b2(A 위 q38r, R88 PASS) — 12-14 09:02 제출 예약, 'Avkir 위 q38r 관문' 칸 | +0.002 ~ +0.006 × 0.45 | 예약 |
 | (v21에서 이어짐) | v21-H85 Gemma-2-9B L26 NF4 LoRA 정직 5 fold(PC 밤샘, 07:50 fold 끝 예정) | — | 진행 |
 | (v21에서 이어짐) | v21-H89 Colab 이어 하기 Llama-3.2-3B NF4 LoRA 정직 5 fold(design 7092fbe · 코드 7f58938, CPU dry-run 끊김 → 이어 감 PASS) | — | 스크립트 준비 끝, 다음 Colab 세션부터 relay |
-| v22-H1 | **Avkir + q38r 빌드 + R88 리허설(R93 결과 전)**: q38b2 LB ≥ 0.736이면 낼 판. q38r(낮은 확신 25 %, anytime, bnb) Avkir 융합 앞, 다른 단계 덮개 안 줄이는 자리 | +0.002 × 0.3 | T1 06:2x |
+| v22-H1 | **Avkir + q38r 빌드 + R88 리허설(R93 결과 전)**: q38b2 LB ≥ 0.736이면 낼 판. q38r(낮은 확신 25 %, anytime, bnb) Avkir 융합 앞, 다른 단계 덮개 안 줄이는 자리 | +0.002 × 0.3 | 리허설 ntl-v22-h1-avkirq38rehearsal **RUNNING 06:36**(약 0.8h). q38r 자리 = ATLAS 뒤(셀 88 앞, ATLAS 덮개 안 줄임), 장부: 다른 단계 덮개 변화 0 · q38r 덮개 @S10 6.70h 1,014행 · 끝 8.27h. design 2e8a2bd · 빌드 8c4ae05 |
