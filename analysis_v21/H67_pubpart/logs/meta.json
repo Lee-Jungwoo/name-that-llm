@@ -1,0 +1,70 @@
+{
+ "format": "ntl-sibclm-1",
+ "classes": [
+  "claude-fable-5",
+  "claude-opus-4-6",
+  "claude-opus-4-8",
+  "claude-opus-5",
+  "claude-sonnet-5"
+ ],
+ "prefix": "Model: {c}\n",
+ "max_text_tokens": 288,
+ "min_text_tokens": 16,
+ "lora_scale": 2.0,
+ "lora_r": 16,
+ "lora_modules": 252,
+ "steps_done": 249,
+ "steps_planned": 249,
+ "texts_per_step": 8,
+ "lr": 0.0001,
+ "epochs": 0.1,
+ "world": 1,
+ "stopped": "",
+ "train_texts": 19945,
+ "init_adapter": "out/v21/H12/sanpier/ntl_classlm_adapter.safetensors",
+ "hours": 0.8113567040363947,
+ "curve": [
+  {
+   "step": 0,
+   "frac": 0.0,
+   "dev_ba4": 0.1805,
+   "dev_ce": 1.9923,
+   "s": 59.2,
+   "t": 67
+  },
+  {
+   "step": 62,
+   "frac": 0.249,
+   "dev_ba4": 0.4867,
+   "dev_ce": 1.1482,
+   "s": 59.5,
+   "t": 794
+  },
+  {
+   "step": 124,
+   "frac": 0.498,
+   "dev_ba4": 0.575,
+   "dev_ce": 0.9603,
+   "s": 59.5,
+   "t": 1510
+  },
+  {
+   "step": 187,
+   "frac": 0.751,
+   "dev_ba4": 0.6053,
+   "dev_ce": 0.8913,
+   "s": 59.5,
+   "t": 2222
+  },
+  {
+   "step": 249,
+   "frac": 1.0,
+   "dev_ba4": 0.616,
+   "dev_ce": 0.8755,
+   "s": 59.5,
+   "t": 2921
+  }
+ ],
+ "torch": "2.15.0+cu132",
+ "transformers": "5.24.1"
+}

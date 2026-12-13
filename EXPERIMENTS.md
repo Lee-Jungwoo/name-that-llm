@@ -7912,6 +7912,11 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `d75f2be` · judge `66b649a`(결과 전). 같은 Qwen3.5-9B 바탕 + Claude-Opus-4.6 v2 · GLM-5.1 · Kimi-K3 · Gemini-3.1-Pro · DeepSeek-V4-Flash 증류(모두 Apache-2.0), GGUF Q4_K_M → gguf-py 풀기 → HF Qwen3_5 NF4(PC에 llama.cpp 없음; R76 역변환 텐서 대조 여섯 PASS, PC NF4 = HF NF4 corr 0.99964). train 1,561행(참/Cq 1·2위 ∈ Claude · GLM · Kimi · GPT-5.5) × 256토큰, 판당 0.152 s/행.
 - ① C_CG = NLL_opus − NLL_glm로 GLM 대 Claude AUC 0.4848, −C_KG로 kimi 대 gpt-5.5 0.5448(둘 다 < 0.62 → 닫음); R3d-03 패널 LR AUC 0.5523(< 0.75). ② Cq 위 집 경계 짝 head Δ −0.0004 [−0.0011, 0.0] 0/1. 학생 ΔNLL은 있으나(표준편차 0.13 ~ 0.19) 선생 집과 안 맞음(추정: 추론 trace 증류가 산문 문체를 못 옮김). R1d-03 · 04 · 07도 함께 닫힘. 자세한 것 `analysis_v21/H59_teachers/result.md`.
 
+## 실험 21-H67. 공개 0.734 ~ 0.735 GPU 부품 PC 재현(아이디어 · PC) — 새 PC 모듈 없음, K1 Claude 5태그 class LM BUNDLE(Cq 위 +0.0011) (서버 CPU 약 15분, PC GPU 65분, 받기 7.6 GB, 제출 0)
+- design `1e1221a` · R80 dry-run `079e3e6`(결과 전). result `analysis_v21/H67_pubpart/result.md`.
+- 조사: 17판(H29 13 + prvsiyan v48 · leoprovorov · potterhan residual · proamari)을 V46과 diff했습니다. 다른 카드가 맡지 않았으면서 PC로 돌릴 수 있는 새 GPU 판독기 · 우도 모듈은 0개입니다(INT4 · Kimi · ATLAS · 캡은 이미 다른 카드가 맡음, 나머지는 무게만 R69). potterhan Fast-DetectGPT GLM 특징은 GGUF 위에서 만들어 안 지었습니다.
+- K1: 공개 class-tagged LM(sanpier, Qwen3-4B-Base LoRA)을 Claude 5태그로 바꿈. Open Pool v20 + adisak 19,945행(대회 글 0), 249 step, dev 5-way 0.18 → 0.49 → 0.58 → 0.61 → 0.62. **Cq 위 5 fold +0.0011 [−0.0019, +0.0041] 고침 9 / 망침 6(2SD 0.0029) → BUNDLE**. head 단독 0.639 < Cq Claude 안 0.810, W 1.0 −0.0015. 단독 LB 탐침 안 냄(R74), Claude CLM 갈래 닫음 제안. 지움: 서버 dry 34 MB; PC 4B 베이스는 S1이 지움.
+
 ## 실험 21-H66. 우리 손 판독기 fold 더하기(아이디어 · PC) — 카드 3장, K1 cardia abs-only 정직 OOF PC 1h 스크립트 · R80 dry-run PASS, P0a 대리 BUNDLE +0.0015 (서버 CPU 약 3분, 받기 970MB, GPU 0, 제출 0)
 - design `c2124a6`(결과 전). K1 = fcscardia `cardia-qwen3-lora-v1`(Apache-2.0, Qwen3-8B-Base 36층 LoRA r16 5-fold) abs 머리만(묶음 중심화 없음) 정직 OOF; H55 · H57(q8v7 · ut · ar Bq 위 0 이하, φ 0.45 ~ 0.46)과 달리 공개 OOF φ 0.29 · Gemini +0.037이던 판독기.
 - P0a(공개 oof_features → 우리 LR, 묶음 정보 0): 단독 0.390, **Cq 위 +0.0015 [−0.0015, +0.0044] (2SD 0.0031) BUNDLE** → 띄우기 관문 Δ > 0 통과. 참고: 공개 abs 머리 단독 0.31 ~ 0.36 · Cq 위 −0.0007, 공개 oof_probs Cq 위 +0.0033(Bq 위 +0.0137에서 줄어듦). R50: 기대 ≈ +0.00003, p 0.05.

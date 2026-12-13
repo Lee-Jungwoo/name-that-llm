@@ -1,0 +1,185 @@
+{
+ "classes": [
+  "claude-fable-5",
+  "claude-opus-4-6",
+  "claude-opus-4-8",
+  "claude-opus-5",
+  "claude-sonnet-5"
+ ],
+ "W": 0.5,
+ "MAXCH": 0.25,
+ "ba_A": 0.7302,
+ "ba_A_fold0": 0.713,
+ "ok_rows": 2699,
+ "p0_fold0": {
+  "n": 540,
+  "ba_old": 0.713,
+  "ba_new": 0.7167,
+  "delta": 0.0037,
+  "ci95": [
+   0.0,
+   0.0093
+  ],
+  "fix": 2,
+  "brk": 0,
+  "f": 0.0037,
+  "sd": 0.0026,
+  "two_sd": 0.0052,
+  "read": 156,
+  "changed": 3,
+  "share": 0.0192,
+  "applied": true,
+  "C": 0.03,
+  "routed_not_ok": 0,
+  "pass": false,
+  "verdict": "\ubb36\uc74c"
+ },
+ "ref_5fold": {
+  "n": 2699,
+  "ba_old": 0.7302,
+  "ba_new": 0.7313,
+  "delta": 0.0011,
+  "ci95": [
+   -0.0019,
+   0.0041
+  ],
+  "fix": 9,
+  "brk": 6,
+  "f": 0.0056,
+  "sd": 0.0014,
+  "two_sd": 0.0029,
+  "per_fold": [
+   {
+    "read": 156,
+    "changed": 3,
+    "share": 0.0192,
+    "applied": true,
+    "C": 0.03
+   },
+   {
+    "read": 153,
+    "changed": 6,
+    "share": 0.0392,
+    "applied": true,
+    "C": 0.03
+   },
+   {
+    "read": 152,
+    "changed": 5,
+    "share": 0.0329,
+    "applied": true,
+    "C": 0.03
+   },
+   {
+    "read": 150,
+    "changed": 4,
+    "share": 0.0267,
+    "applied": true,
+    "C": 0.03
+   },
+   {
+    "read": 158,
+    "changed": 6,
+    "share": 0.038,
+    "applied": true,
+    "C": 0.03
+   }
+  ]
+ },
+ "head_alone_ba_k": 0.6394,
+ "A_within_ba_k": 0.8103
+}
+판정 입력: P0 묶음 — fold 0 Δ +0.0037 [+0.0000, +0.0093] (2 SD 0.0052, f 0.0037), 고침 2 / 망침 0 (× 1.5 조건 True), 읽은 행 156 바뀜 3 (1.9%, 적용 True), C 0.03; 참고 5 fold Δ +0.0011 [-0.0019, +0.0041] 고침 9 / 망침 6 (2 SD 0.0029); head 단독 5-way BA 0.6394 vs A 무리 안 0.8103
+{
+ "classes": [
+  "claude-fable-5",
+  "claude-opus-4-6",
+  "claude-opus-4-8",
+  "claude-opus-5",
+  "claude-sonnet-5"
+ ],
+ "W": 1.0,
+ "MAXCH": 0.25,
+ "ba_A": 0.7302,
+ "ba_A_fold0": 0.713,
+ "ok_rows": 2699,
+ "p0_fold0": {
+  "n": 540,
+  "ba_old": 0.713,
+  "ba_new": 0.7148,
+  "delta": 0.0019,
+  "ci95": [
+   -0.0056,
+   0.0111
+  ],
+  "fix": 3,
+  "brk": 2,
+  "f": 0.0093,
+  "sd": 0.0041,
+  "two_sd": 0.0083,
+  "read": 156,
+  "changed": 6,
+  "share": 0.0385,
+  "applied": true,
+  "C": 0.03,
+  "routed_not_ok": 0,
+  "pass": false,
+  "verdict": "\ubb36\uc74c"
+ },
+ "ref_5fold": {
+  "n": 2699,
+  "ba_old": 0.7302,
+  "ba_new": 0.7287,
+  "delta": -0.0015,
+  "ci95": [
+   -0.0059,
+   0.003
+  ],
+  "fix": 15,
+  "brk": 19,
+  "f": 0.0126,
+  "sd": 0.0022,
+  "two_sd": 0.0043,
+  "per_fold": [
+   {
+    "read": 156,
+    "changed": 6,
+    "share": 0.0385,
+    "applied": true,
+    "C": 0.03
+   },
+   {
+    "read": 153,
+    "changed": 13,
+    "share": 0.085,
+    "applied": true,
+    "C": 0.03
+   },
+   {
+    "read": 152,
+    "changed": 7,
+    "share": 0.0461,
+    "applied": true,
+    "C": 0.03
+   },
+   {
+    "read": 150,
+    "changed": 8,
+    "share": 0.0533,
+    "applied": true,
+    "C": 0.03
+   },
+   {
+    "read": 158,
+    "changed": 16,
+    "share": 0.1013,
+    "applied": true,
+    "C": 0.03
+   }
+  ]
+ },
+ "head_alone_ba_k": 0.6394,
+ "A_within_ba_k": 0.8103
+}
+판정 입력: P0 묶음 — fold 0 Δ +0.0019 [-0.0056, +0.0111] (2 SD 0.0083, f 0.0093), 고침 3 / 망침 2 (× 1.5 조건 False), 읽은 행 156 바뀜 6 (3.9%, 적용 True), C 0.03; 참고 5 fold Δ -0.0015 [-0.0059, +0.0030] 고침 15 / 망침 19 (2 SD 0.0043); head 단독 5-way BA 0.6394 vs A 무리 안 0.8103
+판정 입력: H67 K1 Claude 5태그 CLM BUNDLE | Cq 위 5 fold Δ +0.0011 [-0.0019, +0.0041] 고침 9 / 망침 6 (2SD 0.0029, f 0.0056) | head 단독 5-way 0.6394 vs Cq Claude 안 0.8103 | 참고 W1.0 Δ -0.0015 (15/19) · fold0 Δ +0.0037 | 곡선 끝 오름 0.0107
