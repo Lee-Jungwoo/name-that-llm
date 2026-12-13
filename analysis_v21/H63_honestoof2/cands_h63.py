@@ -83,7 +83,7 @@ def load_all(LABELS, ids, y_names, y, fold, G, wba):
         info = json.loads((E / m / 'cl1_info.json').read_text()); lab = info['classes']
         J = np.zeros((N, 18)); seen = np.zeros(N, bool)
         for k in range(5):
-            j = np.load(E / m / f'job_f{k}.npz', allow_pickle=False); J[j['ev']] = j['G'][int(j['best_ckpt'])]; seen[j['ev']] = True
+            j = np.load(E / m / f'job_f{k}.npz', allow_pickle=False); J[j['ev']] = j['G'][int(j['best_ckpt']) - 1]; seen[j['ev']] = True  # best_ckpt 1-based (cl1_info f0_ckpt6 = G[5])
         A = z[m]; agree = float((A.argmax(1) == J.argmax(1)).mean())
         put(f'ak_{m}', *to_lp(A, lab, LABELS), f'Kaggle aikhmelnytskyy/name-that-llm-merged-part-01 ntl_cl1_tpu/ensemble_oof.npz {m}', f'cl1_info classes; job_f* best_ckpt assembly argmax agreement {agree:.3f}, rows seen {int(seen.sum())}', z['fold'].astype(int))
 

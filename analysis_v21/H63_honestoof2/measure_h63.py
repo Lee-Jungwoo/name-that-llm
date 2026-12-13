@@ -56,7 +56,7 @@ def split_gate(fo, rows):
     return dict(known=True, n_known=int(k.sum()), prompts_crossing=cross, same_as_B0=same, b0_folds=sorted(set(fold[k].tolist())))
 
 
-L24 = C44.stackfile(C44.LV / 'notebook-inputs/notebook-inputs/ntl-lora24-fivefold-training/lora24_oof.npz', ids, LABELS, 'plain', 0)[0]
+L24 = C44.stackfile((ROOT / 'out/v21/H63/dl/lv') / 'notebook-inputs/notebook-inputs/ntl-lora24-fivefold-training/lora24_oof.npz', ids, LABELS, 'plain', 0)[0]
 CAND = CC.load_all(LABELS, ids, tr.model.values, y, fold, G, wba)
 
 

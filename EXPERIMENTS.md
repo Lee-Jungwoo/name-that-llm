@@ -7888,6 +7888,11 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - H14 E2 Δ: K2 +0.0022 · K13 +0.0055 · P19 +0.0164 · FULL +0.1119 · **D13 −0.0025 [−0.0112, +0.0058]**(LA +0.0027). 라벨 겹친 묶음 K2 0.6 % · D13 17.6 % → 겹침은 크기가 아니라 밀도에서 나옴.
 - D13 다시 잼: H50 V1 −0.0015 · H19 rcc +0.0091 · H25 +0.0054(모두 2 SD 안). DG: P19 바뀐 행 9 < 20 → NO_LEVER. 자세한 것 `analysis_v21/H60_grpframe/result.md`.
 
+## 실험 21-H63. 공개 정직 OOF · 단계 14장(R1 agy R82 2차) Cq 거르기 + E14v2 재현 — 주 줄 44 PASS 0 · BUNDLE 3(q14_seth +0.0063) · E14v2 재현 FAIL → 출처 불명으로 닫음 (서버 CPU 약 16분, 받기 23MB, GPU 0, 제출 0)
+- design `de44d9a` · 덧붙임 1 `c4cdbcc`(결과 전). 틀 · 문턱 v21-H62 그대로(Cq 0.7302, Cql 0.7283, G0 ~ G3).
+- BUNDLE: siddhantrajhans q14_seth(Apache) Cq 위 +0.0063 [−0.0004, +0.0133] 57/40(2SD 0.0073), Cql +0.0070 · amanatar mt_lgb +0.0019 · msamarth lik_qwen3_8b +0.0004(unknown). FAIL: navigator63 Run6A 540행(= B0 fold 0이라 주 대리 몫 0; 540행 안 참고 바꾸기 +0.0093 < 2SD 0.0213) · chatc PB115 · amanatar 비선형 8 · 깊이 15 · MiniCPM5 · Gemma-3-1B · andreshzapke 5 · kirito1sasa · msamarth 5. yukailiu는 공식 2,699행으로 학습(G1 사전 FAIL). OLMo-2 · ArcFace DeBERTa · ifuurh · rudrabhaskar 대리 없음(GPU).
+- E14v2 재현: 공개 POS · DeBERTa 임베딩으로 E11 = 0.65 E10 + 0.35 E02-EXT 다시 만듦 → 단독 0.4334(공개 0.5157), Cq 위 −0.0011 → 재현 FAIL, "몫 출처 불명 → 안 씀". 자세한 것 `analysis_v21/H63_honestoof2/result.md`.
+
 ## 실험 21-H62. 정직 OOF 공개 판독기 30장(R2 16 + R3 14) Cq 바탕 CPU 거르기 — PASS 1(petertony25 E14v2 +0.0115, 라이선스 unknown · R76 재현 FAIL) · 깨끗한 판 PASS 0 · BUNDLE 7 (서버 CPU 약 15분, 받기 64MB, GPU 0, 제출 0)
 - design `2a94703` · 덧붙임 1 `87c2b86`(결과 전). 바탕 R78 Cq 0.7302, 가드 Cql 0.7283. 관문 G0 정렬 · G1 누수 · G2 분할(프롬프트 가로지름) · G3 참 묶음 신호(라벨 층화 가짜 묶음 대비 ρ).
 - 주 줄 약 60: **pt_e14v2 PASS** +0.0115 [+0.0030, +0.0204] 90/59(2SD 0.0090), Cql +0.0070. 결과 뒤 참고: 몫은 E11 바탕(+0.0104)에서 나오고, E10 성분을 공개 임베딩으로 다시 만든 판은 Cq 위 −0.0007 → 재현 FAIL(출처 E02-EXT 불명). BUNDLE: jj qwen3-1.7b(Apache) +0.0019 · rs exp020 linear(CC0) +0.0015 · wc exp70c mahal · exp60d · exp69 · exp74b(표기 없음) +0.0007 ~ +0.0019. 나머지 FAIL(7B ~ 14B 공개 판독기는 Bn 위 +0.004 ~ +0.010이지만 Cq 위 ≤ 0).

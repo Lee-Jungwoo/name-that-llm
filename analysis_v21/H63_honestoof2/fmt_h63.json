@@ -1,0 +1,750 @@
+{
+ "nv_run6a_f0": {
+  "src": "Kaggle kernel navigator63/ntl-qwen38-27b-fold0-oof qwen38_fold0_logits.parquet",
+  "lab_src": "parquet named columns; truth == train (checked)",
+  "kind": "logit",
+  "rows": 540,
+  "G0": true,
+  "G0_txt": "acc 0.680 >= 0.35",
+  "G2": {
+   "known": true,
+   "n_known": 540,
+   "prompts_crossing": 0,
+   "same_as_B0": true,
+   "b0_folds": [
+    0
+   ]
+  },
+  "G3_rho": 1.642,
+  "G3": true,
+  "ref": null
+ },
+ "sd_chatc_lr": {
+  "src": "local siddhantrajhans pb_train_chatc.parquet (115 cols) -> our B0 LR head C=[0.1, 0.03, 0.03, 0.03, 0.03]",
+  "lab_src": "our head (LABELS)",
+  "kind": "logit",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.259 >= 0.14",
+  "G2": {
+   "known": true,
+   "n_known": 2699,
+   "prompts_crossing": 0,
+   "same_as_B0": true,
+   "b0_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "G3_rho": 2.699,
+  "G3": true,
+  "ref": null
+ },
+ "am_d_mt_lr": {
+  "src": "Kaggle amanatar/ntl-pb115-depth512-and-multifamily-oof-bank pb115_L160_max_diverse_oofs.npz mt_lr",
+  "lab_src": "y int == alphabetical index (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.222 >= 0.14",
+  "G2": {
+   "known": false,
+   "groups_file_eq_train_prompt": 1.0
+  },
+  "G3_rho": 3.616,
+  "G3": true,
+  "ref": "already inside B (H5 M1b PB-115 mt_lr)"
+ },
+ "am_d_mt_lgb": {
+  "src": "Kaggle amanatar/ntl-pb115-depth512-and-multifamily-oof-bank pb115_L160_max_diverse_oofs.npz mt_lgb",
+  "lab_src": "y int == alphabetical index (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.239 >= 0.14",
+  "G2": {
+   "known": false,
+   "groups_file_eq_train_prompt": 1.0
+  },
+  "G3_rho": 2.849,
+  "G3": true,
+  "ref": null
+ },
+ "am_d_eng_lr": {
+  "src": "Kaggle amanatar/ntl-pb115-depth512-and-multifamily-oof-bank pb115_L160_max_diverse_oofs.npz eng_lr",
+  "lab_src": "y int == alphabetical index (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.229 >= 0.14",
+  "G2": {
+   "known": false,
+   "groups_file_eq_train_prompt": 1.0
+  },
+  "G3_rho": 3.413,
+  "G3": true,
+  "ref": null
+ },
+ "am_d_eng_lgb1": {
+  "src": "Kaggle amanatar/ntl-pb115-depth512-and-multifamily-oof-bank pb115_L160_max_diverse_oofs.npz eng_lgb1",
+  "lab_src": "y int == alphabetical index (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.239 >= 0.14",
+  "G2": {
+   "known": false,
+   "groups_file_eq_train_prompt": 1.0
+  },
+  "G3_rho": 2.788,
+  "G3": true,
+  "ref": null
+ },
+ "am_d_eng_lgb2": {
+  "src": "Kaggle amanatar/ntl-pb115-depth512-and-multifamily-oof-bank pb115_L160_max_diverse_oofs.npz eng_lgb2",
+  "lab_src": "y int == alphabetical index (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.232 >= 0.14",
+  "G2": {
+   "known": false,
+   "groups_file_eq_train_prompt": 1.0
+  },
+  "G3_rho": 2.912,
+  "G3": true,
+  "ref": null
+ },
+ "am_d_eng_et": {
+  "src": "Kaggle amanatar/ntl-pb115-depth512-and-multifamily-oof-bank pb115_L160_max_diverse_oofs.npz eng_et",
+  "lab_src": "y int == alphabetical index (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.232 >= 0.14",
+  "G2": {
+   "known": false,
+   "groups_file_eq_train_prompt": 1.0
+  },
+  "G3_rho": 3.819,
+  "G3": true,
+  "ref": null
+ },
+ "am_d_eng_mlp": {
+  "src": "Kaggle amanatar/ntl-pb115-depth512-and-multifamily-oof-bank pb115_L160_max_diverse_oofs.npz eng_mlp",
+  "lab_src": "y int == alphabetical index (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.224 >= 0.14",
+  "G2": {
+   "known": false,
+   "groups_file_eq_train_prompt": 1.0
+  },
+  "G3_rho": 3.327,
+  "G3": true,
+  "ref": null
+ },
+ "am_d_eng_xgb": {
+  "src": "Kaggle amanatar/ntl-pb115-depth512-and-multifamily-oof-bank pb115_L160_max_diverse_oofs.npz eng_xgb",
+  "lab_src": "y int == alphabetical index (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.235 >= 0.14",
+  "G2": {
+   "known": false,
+   "groups_file_eq_train_prompt": 1.0
+  },
+  "G3_rho": 3.283,
+  "G3": true,
+  "ref": null
+ },
+ "am_d_eng_cat": {
+  "src": "Kaggle amanatar/ntl-pb115-depth512-and-multifamily-oof-bank pb115_L160_max_diverse_oofs.npz eng_cat",
+  "lab_src": "y int == alphabetical index (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.251 >= 0.14",
+  "G2": {
+   "known": false,
+   "groups_file_eq_train_prompt": 1.0
+  },
+  "G3_rho": 3.922,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L160_pb115_lr": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L160_pb115_lr",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.231 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 3.618,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L160_pb115_lgb5": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L160_pb115_lgb5",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.224 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 2.917,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L160_ll54_lr": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L160_ll54_lr",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.215 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 4.382,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L224_pb115_lr": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L224_pb115_lr",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.249 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 3.596,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L224_pb115_lgb5": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L224_pb115_lgb5",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.239 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 2.987,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L224_ll54_lr": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L224_ll54_lr",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.233 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 4.333,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L256_pb115_lr": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L256_pb115_lr",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.250 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 3.724,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L256_pb115_lgb5": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L256_pb115_lgb5",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.239 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 2.986,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L256_ll54_lr": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L256_ll54_lr",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.242 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 4.473,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L320_pb115_lr": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L320_pb115_lr",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.253 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 3.854,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L320_pb115_lgb5": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L320_pb115_lgb5",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.245 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 3.075,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L320_ll54_lr": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L320_ll54_lr",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.249 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 4.6,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L512_pb115_lr": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L512_pb115_lr",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.253 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 3.807,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L512_pb115_lgb5": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L512_pb115_lgb5",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.244 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 3.055,
+  "G3": true,
+  "ref": null
+ },
+ "am_depth_L512_ll54_lr": {
+  "src": "Kaggle amanatar/... pb115_depth_and_ensemble_oofs.npz L512_ll54_lr",
+  "lab_src": "npz labels; ids",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.250 >= 0.14",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 4.599,
+  "G3": true,
+  "ref": null
+ },
+ "sd_q14_seth": {
+  "src": "local siddhantrajhans oof__q14_seth__stage1_on_train.npz lp",
+  "lab_src": "npz labels; ids",
+  "kind": "logit",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.649 >= 0.35",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 1.883,
+  "G3": true,
+  "ref": null
+ },
+ "ak_minicpm5_2b_base": {
+  "src": "Kaggle aikhmelnytskyy/name-that-llm-merged-part-01 ntl_cl1_tpu/ensemble_oof.npz minicpm5_2b_base",
+  "lab_src": "cl1_info classes; job_f* best_ckpt assembly argmax agreement 1.000, rows seen 2699",
+  "kind": "logit",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.554 >= 0.35",
+  "G2": {
+   "known": true,
+   "n_known": 2699,
+   "prompts_crossing": 0,
+   "same_as_B0": false,
+   "b0_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "G3_rho": 2.154,
+  "G3": true,
+  "ref": null
+ },
+ "ak_gemma3_1b": {
+  "src": "Kaggle aikhmelnytskyy/name-that-llm-merged-part-01 ntl_cl1_tpu/ensemble_oof.npz gemma3_1b",
+  "lab_src": "cl1_info classes; job_f* best_ckpt assembly argmax agreement 1.000, rows seen 2699",
+  "kind": "logit",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.571 >= 0.35",
+  "G2": {
+   "known": true,
+   "n_known": 2699,
+   "prompts_crossing": 0,
+   "same_as_B0": false,
+   "b0_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "G3_rho": 1.806,
+  "G3": true,
+  "ref": null
+ },
+ "az_qwen4b": {
+  "src": "Kaggle andreshzapke/qwen-validation-probs-5k qwen_validation_probabilities.csv",
+  "lab_src": "csv named columns; true_model == train (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.445 >= 0.35 | text_sha256 match 1.0000",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 2.43,
+  "G3": true,
+  "ref": null
+ },
+ "az_stylo_cbm": {
+  "src": "Kaggle andreshzapke/stylometry stylometry/validation_probabilities.csv",
+  "lab_src": "csv named columns; true_model == train (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.326 >= 0.14 | text_sha256 match 1.0000",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 2.809,
+  "G3": true,
+  "ref": null
+ },
+ "az_tfidf_word": {
+  "src": "Kaggle andreshzapke/tdf-idf tfidf/word_validation_probabilities.csv",
+  "lab_src": "csv named columns; true_model == train (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.414 >= 0.14 | text_sha256 match 1.0000",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 3.427,
+  "G3": true,
+  "ref": null
+ },
+ "az_tfidf_char": {
+  "src": "Kaggle andreshzapke/tdf-idf tfidf/char_validation_probabilities.csv",
+  "lab_src": "csv named columns; true_model == train (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.460 >= 0.14 | text_sha256 match 1.0000",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 3.341,
+  "G3": true,
+  "ref": null
+ },
+ "az_tfidf_comb": {
+  "src": "Kaggle andreshzapke/tdf-idf tfidf/combined_validation_probabilities.csv",
+  "lab_src": "csv named columns; true_model == train (checked)",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.466 >= 0.14 | text_sha256 match 1.0000",
+  "G2": {
+   "known": false
+  },
+  "G3_rho": 3.391,
+  "G3": true,
+  "ref": null
+ },
+ "kr_exp005_q8": {
+  "src": "Kaggle kirito1sasa/ntl-exp005-oof oof_preds.parquet",
+  "lab_src": "parquet named prob_ columns",
+  "kind": "prob",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.571 >= 0.35 | target==train True",
+  "G2": {
+   "known": true,
+   "n_known": 2699,
+   "prompts_crossing": 0,
+   "same_as_B0": false,
+   "b0_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "G3_rho": 2.856,
+  "G3": true,
+  "ref": null
+ },
+ "ms_lik_glm4_9b": {
+  "src": "Kaggle msamarth2882/ntl-set-1001 lik_glm4_9b.parquet -> our B0 LR head C=[0.03, 0.3, 1.0, 0.03, 1.0]",
+  "lab_src": "our head",
+  "kind": "logit",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.156 >= 0.14",
+  "G2": {
+   "known": true,
+   "n_known": 2699,
+   "prompts_crossing": 0,
+   "same_as_B0": true,
+   "b0_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "G3_rho": 5.769,
+  "G3": true,
+  "ref": null
+ },
+ "ms_lik_gemma3_1b": {
+  "src": "Kaggle msamarth2882/ntl-set-1001 lik_gemma3_1b.parquet -> our B0 LR head C=[0.1, 1.0, 1.0, 0.03, 0.1]",
+  "lab_src": "our head",
+  "kind": "logit",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.154 >= 0.14",
+  "G2": {
+   "known": true,
+   "n_known": 2699,
+   "prompts_crossing": 0,
+   "same_as_B0": true,
+   "b0_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "G3_rho": 6.285,
+  "G3": true,
+  "ref": null
+ },
+ "ms_lik_smollm2_360m": {
+  "src": "Kaggle msamarth2882/ntl-set-1001 lik_smollm2_360m.parquet -> our B0 LR head C=[0.3, 0.03, 1.0, 0.03, 0.03]",
+  "lab_src": "our head",
+  "kind": "logit",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.160 >= 0.14",
+  "G2": {
+   "known": true,
+   "n_known": 2699,
+   "prompts_crossing": 0,
+   "same_as_B0": true,
+   "b0_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "G3_rho": 5.492,
+  "G3": true,
+  "ref": null
+ },
+ "ms_lik_qwen3_8b": {
+  "src": "Kaggle msamarth2882/ntl-set-1001 lik_qwen3_8b.parquet -> our B0 LR head C=[1.0, 0.1, 0.03, 1.0, 0.3]",
+  "lab_src": "our head",
+  "kind": "logit",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.159 >= 0.14",
+  "G2": {
+   "known": true,
+   "n_known": 2699,
+   "prompts_crossing": 0,
+   "same_as_B0": true,
+   "b0_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "G3_rho": 6.064,
+  "G3": true,
+  "ref": null
+ },
+ "ms_lik_all4": {
+  "src": "msamarth2882 4 lik blocks -> our B0 LR head C=[0.03, 0.03, 0.03, 0.1, 0.03]",
+  "lab_src": "our head",
+  "kind": "logit",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.194 >= 0.14",
+  "G2": {
+   "known": true,
+   "n_known": 2699,
+   "prompts_crossing": 0,
+   "same_as_B0": true,
+   "b0_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "G3_rho": 6.066,
+  "G3": true,
+  "ref": null
+ },
+ "ms_fp": {
+  "src": "msamarth2882 fingerprints.parquet -> our B0 LR head C=[0.3, 1.0, 0.3, 0.03, 0.1]",
+  "lab_src": "our head",
+  "kind": "logit",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.298 >= 0.14",
+  "G2": {
+   "known": true,
+   "n_known": 2699,
+   "prompts_crossing": 0,
+   "same_as_B0": true,
+   "b0_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "G3_rho": 2.369,
+  "G3": true,
+  "ref": null
+ },
+ "am_d_nlmean6": {
+  "src": "mean of am_d_eng_lgb1 + am_d_eng_lgb2 + am_d_eng_et + am_d_eng_mlp + am_d_eng_xgb + am_d_eng_cat",
+  "lab_src": "-",
+  "kind": "mean",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.243 >= 0.14",
+  "G2": {
+   "known": "parts",
+   "parts": [
+    "am_d_eng_lgb1",
+    "am_d_eng_lgb2",
+    "am_d_eng_et",
+    "am_d_eng_mlp",
+    "am_d_eng_xgb",
+    "am_d_eng_cat"
+   ]
+  },
+  "G3_rho": 3.674,
+  "G3": true,
+  "ref": null
+ },
+ "ak_cl1_mean2": {
+  "src": "mean of ak_minicpm5_2b_base + ak_gemma3_1b",
+  "lab_src": "-",
+  "kind": "mean",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.598 >= 0.35",
+  "G2": {
+   "known": "parts",
+   "parts": [
+    "ak_minicpm5_2b_base",
+    "ak_gemma3_1b"
+   ]
+  },
+  "G3_rho": 2.007,
+  "G3": true,
+  "ref": null
+ },
+ "az_mean3": {
+  "src": "mean of az_qwen4b + az_stylo_cbm + az_tfidf_comb",
+  "lab_src": "-",
+  "kind": "mean",
+  "rows": 2699,
+  "G0": true,
+  "G0_txt": "acc 0.514 >= 0.35",
+  "G2": {
+   "known": "parts",
+   "parts": [
+    "az_qwen4b",
+    "az_stylo_cbm",
+    "az_tfidf_comb"
+   ]
+  },
+  "G3_rho": 2.709,
+  "G3": true,
+  "ref": null
+ }
+}
