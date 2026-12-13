@@ -173,9 +173,8 @@ _AD = ROOT / 'out/v21/H31/atlas4b'; _cfg = json.loads((_AD / 'atlas_config.json'
 _t, LL4, _ans = read_train(ROOT / 'data/name-that-llm/train.csv', _AD / 'oof_all.parquet', _labs, _cfg['labels'])
 assert (_t.id.astype(str).values == ids).all()
 LL4 = LL4[:, [_labs.index(l) for l in L]]
-from tokenizers import Tokenizer  # noqa: E402
-_tok = Tokenizer.from_file('/home/ubuntu/.cache/huggingface/hub/models--Qwen--Qwen3-8B-Base/snapshots/49e3418fbbbca6ecbdf9608b4d22e5a407081db4/tokenizer.json')
-LEN4 = np.array([min(len(t.ids) + 1, _cfg['max_len']) for t in _tok.encode_batch(tr.text.tolist(), add_special_tokens=False)])
+# lengths = duel_h31 formula (Qwen3-8B-Base tokenizer.json, ids + 1, cap max_len), computed once with out/venv_torch (tokenizers not in .venv)
+LEN4 = np.load(OUT / 'len4.npy'); assert LEN4.shape == (N,)
 PRM4 = {j: fit_pairs(LL4[fold != j], y[fold != j], LEN4[fold != j]) for j in range(5)}
 SKIP4 = np.array([c.startswith(('glm-', 'gpt-')) or c == 'kimi-k3' for c in L])
 TXT = tr.text.tolist()
