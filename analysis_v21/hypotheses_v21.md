@@ -111,6 +111,7 @@
 | v21-H74 | **INT4 streamed 가르는 탐침 P**(train 600행 · V1 창 7,980 s, 문턱 ①~④ 결과 전) → PASS면 고친 판 Av734tpkim2 · q38kim2(동치 검사 · 벽시계 상한 · Flash timeout), FAIL이면 streamed 줄 닫음 | +0.007 × 0.3 | T1 17:4x |
 | v21-H75 | **H37 q38 LB 0.734 = 기준 — q38r이 채점 때 돌았나**(시간 장부 · 덮개 0 대리 · 고친 판 / 닫음) | — | **(a) 덮개 0(17:5x)**: H37 출력 = Av734tp 같은 바이트로 봄 — 셀 29 시간 가드 여유 3.8분(S10의 0.96 %), run_rows 2×T4 길 GPU 미검증. 돈 시나리오 P(0.734) ≤ 0.041 → q38 줄 안 닫음 |
 | v21-H76 | **q38r 탐침 P75**(run_rows 1,014행, 결과 전 문턱) → **anytime 가드 판 Av734q38b**(덮개는 남은 시간이 정함, variant-proof에 scored 행 수) | +0.004 × 0.45 | T1 17:5x. **결과 전 발견(18:1x)**: A 셀 9가 같은 bitsandbytes wheel 두 벌을 pip 한 번에 → ResolutionImpossible, capture_output라 조용히 미설치 → q38r NF4 로드 실패 SKIPPED 가능성(추정, 원인 후보 ii). P75 두 팔 a(A 바퀴 그대로) · b(판독기 env만 bnb)로 가름. P75b expq 대기(Kaggle 두 칸 QUEUED) |
+| v21-H77 | **Gemini 3.7 ↔ 3.8 자료 모아 PC 2-way 판독기**(S8 31회 3.4, 가장 큰 손실 칸 0.063): 3.8 라벨 글 ≥ 2,000행이면 PC 학습, 아니면 닫음 | +0.004 × 0.25 | T1 18:2x |
 | (R2B-01) | 9h GPU 예산 라우팅(OmniRouter + conformal cascade): H35 · H36 · H37 · CLM을 함께 실을 때의 시간 배분 — 단계 카드가 둘 이상 PASS한 뒤 | +0.0032 | 보류(조건부) |
 | (R2B-04) | test label shift 추정(MLLS) + BA 최적 디코딩 — H7 K4 EM prior(−0.0089) · K1 Sinkhorn 닫힘과 같은 갈래. R77 최종 2판 보호용으로만 | +0.0019 | 보류(H7 닫힘) |
 | (R2 K1) | Gemini 버전 표시 글을 무료 등급 생성으로 — **외부 서비스 생성이라 사용자 결정 필요**, 기본값 안 함 | +0.003 × 0.30 | 보류 |
