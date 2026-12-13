@@ -120,6 +120,7 @@
 | v21-H82 | **공개 0.737 커널 둘 사본(R64)**: kozykappa atlas-pair-review · aikhmelnytskyy glm-kimi-atlas-tiebreak-lora24-cl5 — LB 실측 · diff → 사본 빌드 → 커밋 줄 맨 앞, 오늘 칸 후보(Av734clean 대신) | +0.003 × ? | Avkir(kirilltym V27 바이트 사본, 실측 0.737, Apache-2.0) 커밋 21:03 COMPLETE → **제출 59807275(21:03, 12-13 UTC 5/5)** 채점 중. 문턱(결과 전): ≥ 0.736 → 두 번째 읽기 뒤 v22 기준 후보 · 0.734 ~ 0.735 무승부 · ≤ 0.733 R83 '같은 바이트, 런 시간 차(Kimi · ATLAS 건너뜀)' |
 | v21-H83 | **Av734q38b R88 리허설 탐침**(같은 바이트 + train 부분 행, q38r scored_rows > 0 ∧ 덮개 ≥ 10 % ∧ bnb OK) → PASS면 12-14 첫 칸 q38b | — | **R88 리허설 PASS(22:5x)**: q38brehearsalc — q38r rows_scored 250/250 · 덮개 0.250 · 판독기 env bnb 0.50.2 rc 0 · 출력 1,000 = 입력 · load 173 s · 0.659 s/행 · OOM 0. 제출 판 = 다듬은 Av734q38b2 v1 → **12-14 09:02 KST 자동 제출(첫 칸)**. 문턱: ≥ 0.736 두 번째 읽기 · ≤ 0.733 R83 |
 | v21-H84 | **Avkir R88 리허설**: Kimi 문 · ATLAS 결투가 우리 노드에서 도는 행 수 → Avkir LB 해석 · 다음 수(v22 또는 시간 가드 고친 판) | — | T1 23:2x |
+| v21-H85 | **PC 밤샘 큰 판독기**(R10 · 오케스트레이터 23:33): A에 없는 계열 베이스(Gemma · Mistral · Llama 8 ~ 12B) NF4 LoRA 정직 5 fold OOF, 8 ~ 10h | — | T1 23:3x |
 | (R2B-01) | 9h GPU 예산 라우팅(OmniRouter + conformal cascade): H35 · H36 · H37 · CLM을 함께 실을 때의 시간 배분 — 단계 카드가 둘 이상 PASS한 뒤 | +0.0032 | 보류(조건부) |
 | (R2B-04) | test label shift 추정(MLLS) + BA 최적 디코딩 — H7 K4 EM prior(−0.0089) · K1 Sinkhorn 닫힘과 같은 갈래. R77 최종 2판 보호용으로만 | +0.0019 | 보류(H7 닫힘) |
 | (R2 K1) | Gemini 버전 표시 글을 무료 등급 생성으로 — **외부 서비스 생성이라 사용자 결정 필요**, 기본값 안 함 | +0.003 × 0.30 | 보류 |
