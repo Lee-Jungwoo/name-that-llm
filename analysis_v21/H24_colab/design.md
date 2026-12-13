@@ -127,3 +127,7 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
 - `atlas_pc_train.py` + `run_pc_r2c03.sh`: 3060 12GB라 층 0 ~ 17(A) / 18 ~ 35(B) 번갈아. 학습 몫 = Claude source Δb를 **B 묶음 v/o에만**(Δcontrol 없음) → A 출력이 학습과 무관해 학습 글 3,000(라벨당 600)의 A 출력을 한 번 CPU에 캐시, B만 올려 30분 학습(교체 2번). seed 1, lr 2e-4, bs 2, 256토큰, lm_head GPU. dev 50글 = Colab l과 같은 프롬프트.
 - 판정 = `judge_r2c03.py` 그대로(같은 문턱; claude_pc2.npy를 넣음). 둘 다 나오면 참고로 Colab · PC 새 Claude 점수의 평균도 같은 판정에.
 - R78(S1): 판정 바탕은 A 눈금 — 이 카드는 H48 · H34 틀 그대로 B + q38r4(0.7309, Cq 0.7302와 같은 꼴) + ATLAS GC(0.7398). 바꾸지 않음(design d06b468 결과 전 고정).
+
+### R2C-03d PC 판별 목적판 (S1 10:3x; Colab MLE판 dev 0.840 → 0.680 뒤, 결과 전 커밋)
+- `atlas_pc_disc.py` + `run_pc_r2c03d.sh`: MLE 대신 **판별 목적** — 글마다 Claude 5 source의 토큰 평균 로그우도 lp_s를 로짓 lp_s / τ(τ 0.03, fusion json z_std 0.03 ~ 0.09 급)로 한 5-way CE(라벨 = 그 글의 source). Δb는 B 묶음(18 ~ 35) v/o만, A 출력은 글마다 5 source 경로 캐시(1,000글, 라벨당 200), 한 step = 글 1개 × B 통과 5번, lr 1e-4, seed 1, 30분. dev 50글(Colab l과 같은 프롬프트) 정확도 전 · 뒤.
+- 판정 = `judge_r2c03.py` 그대로(새 Claude 점수 claude_pcd.npy, 같은 문턱). 
