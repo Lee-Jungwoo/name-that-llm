@@ -7975,3 +7975,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - ① INT4 686 s(433.4 GB) ② Flash 1,911 s exit 0, 600/600행 ③ 111열 Spearman 최소 0.829 · 중앙값 0.979, glm53 평균 차 ≤ 0.041 SD(Flash 블록도 같은 정도로 어긋남 → 정밀도 차이, 추정) ④ GLM 이진 BA 0.9467(siddhant 표 대조 0.9400).
 - 관문 G(실측 T1 · Flash k 1.053): c_s 0.20 큐 S 4,560 s · 상한 5,016 s → 실패 때 IQ3 덮개 0.033, E = 0.85 × 0.0056 + 0.15 × (−0.0344) = −0.0004 < +0.002. 결과 전 민감도에서도 Flash ≤ 0.5배 · T1 ≤ 1,000 s일 때만 통과.
 - H73의 늦은 실패 · 쓰레기 투표 길은 600행에서 재현되지 않음 → H56 0.684 원인은 Kimi 공유 켜짐 · test 글 · H56 다른 바꿈 쪽(추정, 가르지 않음). q38kim은 `--streamed` 뺀 Kimi probe만 판이 남지만 대리 없음 → 먼저 CPU 대리.
+
+## 실험 21-H76. q38r 탐침 P75 — H37 덮개 0 원인 = bitsandbytes 미설치 확정, b 팔 ①~④ PASS · ⑤ 정점 FAIL ×2 → 규칙상 q38 닫음 제안, Av734q38b 빌드(push 0) (Kaggle GPU 약 0.53h, 서버 CPU 약 5분, 제출 0)
+- design `783faa2`(결과 전), 커널 · R80 dry-run `b005791`, R55 고침 `5e913b7`. result `analysis_v21/H76_q38b/result.md`. 커널 `ntl-v21-h76-q38rp75b` v1 · `q38rp75d` v1(R45 새 슬러그 둘).
+- P75a(A 셀 9 그대로): wheel 두 벌 → pip ResolutionImpossible → 판독기 `ImportError … requires bitsandbytes` → H37 q38r은 채점 때 돌 수 없었음.
+- P75b(판독기 env에만 bnb --target): 1,014/1,014 · load 151.6 s · 0.629 s/행 · 32행 정확도 0.969 PASS, nvidia-smi 정점 14,885/14,849 MiB > 14,336 FAIL(OOM 0). R55 alloc conf 고침(P75d)도 정점 같음 → 결과 전 규칙상 q38 줄 닫음 제안.
+- Av734q38b(셀 29 · 40만, sha `368917966b03`): anytime 가드(S10 끝 ≤ 6.867h, 옛 6.596h) + 판독기 env bnb + variant-proof q38r 기록. CPU 점검 PASS, 요청서 둘. 추정 LB +0.002 ~ +0.006, push · 제출은 S1 재량.
+

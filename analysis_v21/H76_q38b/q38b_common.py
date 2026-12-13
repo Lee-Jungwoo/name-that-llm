@@ -24,6 +24,12 @@ BNB_SNIPPET = '''        # ours v21-H76: bitsandbytes for the reader subprocess 
 '''
 
 
+# the bytes P75b (ntl-v21-h76-q38rp75b v1) ran; P75c/d added the alloc-conf line, which left the peak the same (14,885 / 14,849 MiB) and
+# was slower, so the build carries these.
+BNB_SNIPPET_P75B = BNB_SNIPPET.replace("""        _qenv['PYTORCH_CUDA_ALLOC_CONF'] = 'garbage_collection_threshold:0.8'   # ours v21-H76 P75c (R55): P75b nvidia-smi peak 14,885 MiB > 14,336 (cache)
+""", '')
+
+
 def fake_wheel(path):
     """CPU tests only: a py3-none-any stand-in for the bitsandbytes 0.50.2 wheel (bitsandbytes/__init__.py + dist-info)."""
     import base64, hashlib, zipfile

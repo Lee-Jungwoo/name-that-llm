@@ -1,0 +1,17 @@
+PASS Av734q38 (H37) sha  [d0724c3e7d34]
+PASS changed cells vs Av734q38 = 29 · 40 only  [[29, 40]]
+PASS metadata of the base notebook kept
+PASS cells 29 · 40 compile
+numbers {'load_s': 204.5, 's_row': 0.7382, 'bnb_fix': True, 'src': 'P75b v1 (load 151.6 s, 0.629 s/row) + P75d v1 (load 170.4 s, 0.738 s/row); load = 170.4 x 1.2, s/row = max', 'runs_if_s10_end_le_h': 6.8674, 'old_guard_s10_end_le_h_N4053': 6.596}
+PASS ok path: only selected rows change, OUT = argmax, proof used + rows_scored  [{'status': 'used', 'rows_selected': 1014, 'rows_scored': 1014, 'changed': 556}]
+PASS bnb fix: reader env got bitsandbytes from one of the two same-byte wheels (fake reader imports it)
+PASS R54 path: weight halved once  [0.6]
+PASS anytime: elapsed 6.776 h (old full-estimate guard skips) runs, partial cover 400 rows used  [0.2912]
+PASS time guard: elapsed 6.890 h (< 200 rows fit) skipped, FINAL_LOGITS unchanged, proof skipped
+PASS reader crash: skipped, FINAL_LOGITS and OUT unchanged, proof reader_rc 3  [AssertionError('reader exit 3')]
+PASS cell 40: variant-proof carries q38r (scoring: proof dict; FAST_COMMIT: "not run")  [{False: {'variant': 'calibration', 'visible_preview': False, 'rows': 2, 'sha256': 'bbe6268554671314e0491ae4ba7e12e88d75115d004c9eccfe56f2aeaa6057b9', 'q38r': {'status': 'used', 'rows_scored': 17}}, True: {'variant': 'calibration', 'visible_preview': True, 'rows': 2, 'sha256': 'bbe6268554671314e0491ae4ba7e12e88d75115d004c9eccfe56f2aeaa6057b9', 'q38r': 'not run (FAST_COMMIT)'}}]
+PASS inputs = 49 (Av734q38 unchanged)  [49]
+PASS both bitsandbytes wheel inputs still attached (A cell 9 behaviour unchanged)  [['lightningv08/ntl-olmo2-native24-final-inference-assets', 'dhruvtibarewal/nlm-offline-wheels']]
+wrote /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H76_q38b/kernel_Av734q38b sha 368917966b03
+PASS expq.validate 0 errors (both)
+== MAKE H76 PASS ==

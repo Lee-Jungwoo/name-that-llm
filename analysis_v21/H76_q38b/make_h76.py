@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]; HERE = ROOT / 'analysis_v21/H76_q38b'
-sys.path.insert(0, str(HERE)); from q38b_common import BNB_SNIPPET, fake_wheel  # noqa: E402
+sys.path.insert(0, str(HERE)); from q38b_common import BNB_SNIPPET_P75B as BNB_SNIPPET, fake_wheel  # noqa: E402  (P75b bytes)
 BASE_DIR = ROOT / 'analysis_v21/H37_q38r/kernel_Av734q38'; BASE_NB = BASE_DIR / 'ntl-v21-h37-av734q38.ipynb'
 SHA_BASE = 'd0724c3e7d34e58f78d0ed6ba7b81100a01bc26e2e9cd5e5510b825fd32fa6e3'
 SLUG = 'ntl-v21-h76-av734q38b'; MIN_ROWS = 200
