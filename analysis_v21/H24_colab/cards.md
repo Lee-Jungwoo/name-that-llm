@@ -34,3 +34,5 @@ E는 기대 LB(추정, 대리 Δ × 0.3), p는 성공 확률(추정).
 | 15 | ATLAS 8B GLM · Kimi · Qwen source (Colab j) | — | — | — | **FAIL** Δ −0.0037, 가족 안 13/1 · 밖 망침 22 |
 | 16 | H37t q38r T4 1장 s/행 실측 (Colab k, S1 09:3x) | — | — | — | **끝** s₁ 0.9274 s/행, R·C·P PASS, est 1000행 1527 s |
 | 17 | R2C-03 ATLAS Claude 이어 학습 MLE (Colab l) | — | — | — | **FAIL** Δ −0.0015, dev 0.840 → 0.680 |
+| 18 | R2C-03d PC 판별 목적판 | — | — | — | **FAIL** Δ −0.0018, dev 0.840 → 0.740, loss 안 내려감 |
+| 19 | H54 K2 27B 중간층 탐침 (Colab m, S1 11:0x) | — | — | — | **FAIL** GPT +0.0000 · Gemini −0.0011 |

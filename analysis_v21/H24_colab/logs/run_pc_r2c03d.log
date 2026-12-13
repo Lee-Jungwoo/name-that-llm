@@ -1,0 +1,27 @@
+== R2C03PCD START 일 12월 13 10:36:58 KST 2026 pid 30970 git 3474cb1
+wait GPU 13 MiB, other py 0 10:36
+gpu free 13 MiB 일 12월 13 10:37:58 KST 2026
+df 65%
+               total        used        free      shared  buff/cache   available
+Mem:              23           1          21           0           0          22
+exit 0 일 12월 13 11:33:06 KST 2026
+10:38:49 GATE PASS gpt raw 0.0034 centered 0.0027 claude raw 0.0022 centered 0.0022
+10:39:34 dev acc before 0.840 (n 50)
+10:47:07 A cache 1000 texts, 5.84 GiB CPU, 9.1 min
+10:49:32 step 100 texts 100 loss 0.8553 1.39 s/step peak 9.17 GiB
+10:51:54 step 200 texts 200 loss 0.8346 1.41 s/step peak 9.17 GiB
+10:54:19 step 300 texts 300 loss 0.7482 1.42 s/step peak 9.17 GiB
+10:56:51 step 400 texts 400 loss 0.7775 1.45 s/step peak 9.17 GiB
+10:59:09 step 500 texts 500 loss 1.1016 1.43 s/step peak 9.17 GiB
+11:01:31 step 600 texts 600 loss 1.0665 1.43 s/step peak 9.17 GiB
+11:03:57 step 700 texts 700 loss 0.9230 1.44 s/step peak 9.17 GiB
+11:06:21 step 800 texts 800 loss 1.0152 1.44 s/step peak 9.17 GiB
+11:08:46 step 900 texts 900 loss 0.8192 1.44 s/step peak 9.17 GiB
+11:11:14 step 1000 texts 1000 loss 0.9886 1.44 s/step peak 9.17 GiB
+11:13:36 step 1100 texts 1100 loss 0.9481 1.44 s/step peak 9.17 GiB
+11:16:02 step 1200 texts 1200 loss 0.9487 1.44 s/step peak 9.17 GiB
+11:17:14 train done: 1250 steps, 1250 texts, loss first100 0.8553 last100 0.9189
+11:17:59 dev acc after 0.740 (n 50)
+11:33:03 R2C03PCD_DONE {"tau": 0.03, "gate": {"gpt": [0.003403902053833008, 0.0026800155639650214], "claude": [0.002219676971435547, 0.002156496047973633]}, "dev_acc_before": 0.84, "dev_acc_after": 0.74, "steps": 1250, "texts": 1250, "cache": 5, "lr": 0.0001, "seed": 1, "split": 18, "loss_first100": 0.8553380836104043, "loss_last100": 0.9188608737848699, "scored": 1121, "minutes": 55.0}
+8eca7d46dcb9a6ed23c52a736c54e15a  claude_pcd.npy
+== R2C03PCD DONE 일 12월 13 11:33:06 KST 2026 55 min
