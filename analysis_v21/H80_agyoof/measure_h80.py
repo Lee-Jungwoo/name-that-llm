@@ -90,8 +90,9 @@ for k, c in CAND.items():
     lp, cols, rows = c['lp'], c['cols'], c['rows']
     pc = lp[rows].argmax(1) if cols is None else np.asarray(cols)[lp[rows][:, cols].argmax(1)]
     yy = y[rows]; infam = np.ones(len(yy), bool) if cols is None else np.isin(yy, cols)
-    acc = float((pc[infam] == yy[infam]).mean()); thr = 0.14 if k in WEAK else 0.35
-    g0 = acc >= thr; acc_txt = f'acc {acc:.3f} >= {thr}' + ('' if cols is None else ' (in-family rows)')
+    acc = float((pc[infam] == yy[infam]).mean()); thr = 0.14     # addendum 1 (before results): G0 = 0.14 for every line (H62 WEAK meaning)
+    ours = 'our B0 LR head' in c['src']                              # our own heads are aligned by construction
+    g0 = ours or acc >= thr; acc_txt = f'acc {acc:.3f} >= {thr}' + (' (our head: aligned by construction)' if ours else '') + ('' if cols is None else ' (in-family rows)')
     for extra in ('csv_argmax_agree',):
         if extra in c: acc_txt += f' | {extra} {c[extra]:.4f}'
     if 'pred_col' in c: acc_txt += f" | pred col agree {float((np.array(LABELS)[lp.argmax(1)] == c['pred_col']).mean()):.4f}"

@@ -57,3 +57,9 @@
 ## 5. 시간 · 삭제
 - CPU: LR 머리 약 20개(4096차 층 특징 포함) 약 15 ~ 40분(추정) + 측정(줄 약 66 × 4 바탕 + bootstrap) 약 15분. 1.5h 안.
 - 삭제: abh001 층 특징 1.33GB · zk validation_features 66MB는 결과 뒤 지움(PASS여도 다시 받을 수 있음; result "삭제함"에 적음). OOF · 작은 특징 · 우리 머리 OOF는 남김. 후보 캐시 pkl은 지움.
+
+## 덧붙임 1 (결과 전 — 관문만 돌림, Δ는 아직 안 잼; `logs/gates_h80.log` · `fmt_h80.json`)
+- 받기: OOF · 특징 약 105MB + abh001 층 특징 1.33GB = **약 1.43GB**(가중치 0). 우리 LR 머리 21개 약 12분(2스레드).
+- **G0 고침**: 0.35 문턱은 라벨 순서 정렬 점검인데, 실제로 약한 판독기 몇 줄이 0.35 아래로 떨어짐 — 저자 보고 값과 같음(er_deb_logits 0.269 = 카드 'raw logits 0.2694', rl_q4b_ml_raw 0.333, mm_tfidf_logreg 0.340, ds_lora 0.338 · ds_tfidf 0.323, lz_rob 0.344 · 0.345; 라벨 순서는 파일 labels · y · y_pred로 이미 assert). 그래서 **G0 = 단독 acc ≥ 0.14를 모든 줄에**(H62 WEAK 뜻), **우리 B0 LR 머리 줄은 정렬이 구성상 맞으므로 G0 통과**(abh_loglik 0.122 · mc_mpnet 0.141 등 약한 머리도 판정 받음). 성능 문턱은 안 바꿈(R55).
+- 관문 결과: G1(단독 > 0.76) 0줄(최고 rl_v5_mean4 0.669 · rl_qemb8b_v5 0.649). G2 프롬프트 가로지름 0(fold 있는 줄 모두). **arbaazk apex(ab_mbert · ab_qwen8) · ll8의 fold = B0와 같은 분할**(same_as_B0). ab_q14v2 · ab_q8emb는 fold 없음(prompts == train) → 분할 미확인. G3 ρ 1.69 ~ 6.52(0.5 아래 0줄; 셀프 Bn 2.10 · q38r4 2.29 · lora24 4.80). 한 B0 fold 안에만 있는 부분 행 줄 0(zk 539행은 B0 다섯 fold에 걸침 → 주 대리 그대로).
+- **ay_g4deep_ref(저자 bf16 재순전파)는 단독 acc 1.000** — 전행 학습 머리로 다시 순전파한 값(정직 OOF 아님) → 참고에서도 뺌(판정 안 함; R76 대조 기준이 못 됨). oof_best와 argmax 일치 0.588.
