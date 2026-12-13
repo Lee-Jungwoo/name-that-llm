@@ -134,3 +134,14 @@
   - 지움: `init_w.pt` · `s1_ckpt_w.pt` 같은 재개용 파일, 서버 scratchpad `dry85`.
   - 남김: `s1_lora_head.pt` · `fold*_lora_head.pt`(최종 가중치), npz · 곡선 · 로그.
   - PC의 Gemma-2-9B 베이스(24.7 GB)는 PASS · 미결이면 남기고, 기각 · 묶음이면 지움 제안을 S1에 올립니다(다른 카드가 쓸 수 있음).
+
+## 덧붙임 A1 (12-14 00:0x, 곡선 점 0개 — 결과 전)
+- 첫 띄움(S1 23:45, git 33fbdc5) 기록:
+  - 27B 베이스를 지웠습니다(19 G, df 70 → 62 %).
+  - 받기는 9분, 23 G였습니다. sha256 다섯 조각 OK, 걸러 낸 index는 292 / 464 열쇠, df 72 %입니다.
+  - 적재(26 / 42층, LoRA 104, 학습 11,140,114, nf4, eager, norm 0)는 되었습니다.
+  - **첫 forward의 bnb dequant에서 `CUDA driver error: device not ready / Failed to create GPU mapping`**(23:56)이 났습니다. H77 띄움 1 · 2(bs 8 · max_len 320)와 같은 WSL 오류입니다.
+- 고침(하나): **max_len 512 → 256**. H77 · H81에서 끝까지 돈 설정(bs 4 · max_len 256)입니다.
+  - 대회 글은 평균 약 150토큰이라 대부분 그대로 들어갑니다. 300단어에 가까운 pool 행만 뒤쪽이 잘립니다.
+  - 판정 문턱 · 학습 규칙은 그대로입니다.
+- 다시 띄우면 받기는 건너뜁니다(`.h85_ready`). GPU 시간은 23:56 실패까지 약 1분 썼습니다.

@@ -78,7 +78,7 @@ free -g | head -2 >> $L
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 T0=$(date +%s)
 timeout 35400 $PY -u analysis_v21/H85_overnight/h85_train.py --base $M --s1 $S1 --train_csv data/name-that-llm/train.csv --fold_npz $FN \
-  --out $OUT --keep 26 --max_len 512 --bs 4 --total_min 540 $DEVARGS ${H85_EXTRA:-} >> $OUT/train.log 2>&1
+  --out $OUT --keep 26 --max_len 256 --bs 4 --total_min 540 $DEVARGS ${H85_EXTRA:-} >> $OUT/train.log 2>&1
 RC=$?
 grep -E "model |time-fit|gpu peak|CHECK|stage1 done|S1SCORED|R1' exit|fold . done|OOFDONE|H85 TRAIN|Error|error" $OUT/train.log | tail -40 | cut -c1-400 >> $L
 U=$(dfp); echo "df ${U}% (end)" >> $L
