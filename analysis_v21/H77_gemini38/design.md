@@ -59,3 +59,9 @@ Kaggle 검색어 5개(`gemini 3.8`, `gemini-3.8-flash`, `gemini flash 3.8`, `ntl
 - 승인 안: 서버 CPU 약 0.3h(자료 20초, dry-run, 판정 수 초), 받기 약 0.04 GB(colajia 5 MB · kirderf 28 MB · scuthyx 패널 1.4 MB), **PC GPU 약 75분**(적재 2 + 학습 60 + 점수 약 5 + 여유; 단단한 끝 100분, 승인 2h 안), 유료 API 0, 제출 0.
 - 띄우기(S1): ① `tools/workflow/wsl_sync.sh push out/v21/H77/data/h77_train.parquet out/v21/H77/data/h77_panel.parquet` 뒤 ssh로 sha256 확인 ② `ssh linux@6p-wsl 'cd /home/linux/jw/name-that-llm && git pull -q --ff-only --rebase=false && nohup bash analysis_v21/H77_gemini38/run_pc77.sh > /dev/null 2>&1 &'` ③ 끝 표시 `out/v21/H77/pc/run.log` → `wsl_sync.sh pull out/v21/H77/pc` → `judge_h77.py out/v21/H77/pc`.
 - 삭제(판정 뒤): 체크포인트 · 캐시는 만들지 않습니다(가중치는 RAM, 최종 41 MB만 남김). 지울 것: 서버 scratchpad 받은 원본 · dry-run 폴더. 남길 것: `out/v21/H77/data/`(7.5 MB) · `out/v21/H77/pc/` · `out/v21/H77/judge/`.
+
+## 덧붙임 (19:2x, 판정 결과 전 — 실행 경로만 바뀜, 문턱 · 판정 규칙 그대로)
+- 첫째 · 둘째 띄움(18:37 · 18:40): 첫 forward에서 `CUDA driver error: device not ready / Failed to create GPU mapping`(PC dmesg `dxgkio_make_resident -12`). 결과 전 기본값대로 셋째 띄움은 `H77_EXTRA='--bs 4 --max_len 256'`(18:41, 정점 8.51 GiB).
+- 셋째 띄움은 붕괴했습니다: 25 % 점검 dev 0.5876 · 공식 0.5333 → 50 % 점검 dev 0.5000 · 공식 0.5000(한 클래스), loss > 0.693. 판정 입력은 없고, 이 런은 판정에 쓰지 않습니다. S1이 19:1x에 멈췄습니다(PC 로그 `train_collapse1915.log`).
+- 넷째 띄움(19:17, S1): `H77_EXTRA='--bs 4 --max_len 256 --lr 5e-5 --head_lr 2.5e-4'`. bs 8 → 4에 맞춘 선형 lr 축소이고, 배치 규칙에서 나온 값입니다(성능 결과를 보고 고른 값이 아님, R55). **이 런의 마지막 가중치가 판정 입력입니다.** 25 % 점검이 또 0.50 근처면 끝까지 돌리고 미리 정한 규칙(§3)대로 판정합니다.
+- PC GPU 합(추정): 실패 둘 약 3분 + 붕괴 런 약 35분 + 넷째 약 70분 ≈ 1.8h(승인 2h 안).
