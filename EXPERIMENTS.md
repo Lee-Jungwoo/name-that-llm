@@ -7982,3 +7982,7 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - P75b(판독기 env에만 bnb --target): 1,014/1,014 · load 151.6 s · 0.629 s/행 · 32행 정확도 0.969 PASS, nvidia-smi 정점 14,885/14,849 MiB > 14,336 FAIL(OOM 0). R55 alloc conf 고침(P75d)도 정점 같음 → 결과 전 규칙상 q38 줄 닫음 제안.
 - Av734q38b(셀 29 · 40만, sha `368917966b03`): anytime 가드(S10 끝 ≤ 6.867h, 옛 6.596h) + 판독기 env bnb + variant-proof q38r 기록. CPU 점검 PASS, 요청서 둘. 추정 LB +0.002 ~ +0.006, push · 제출은 S1 재량.
 
+
+## 실험 21-H78. R2f · R1f 작은 CPU 카드 여섯(PN 잔차 · 덮개 칸 · 아는 것 밀도 · GLM÷Qwen 비 · 글꼴 Bernoulli · twin 크기 gate) — Bn 위 PASS 0, 모두 닫음 (서버 CPU 33분, GPU 0, 제출 0)
+- design `fcedcf2`(결과 전), 코드 `6310609` · `a36986f`. result `analysis_v21/H78_r2f/result.md`.
+- R2f-01 R² 0.169 · Δ −0.0019; R2f-03 Δ −0.0033(fold ≥ 0 2/5); R2f-05 sol/terra/luna BA 0.353(w 0); R2f-08 AUC 0.843 → 0.835; R1f-01 R75′ 3행 · Δ −0.0007; R1f-03 세 틀 −0.0004 / +0.0157 / −0.0021 → twin 갈래 닫음. R2f-04는 Kimi 흔적에 엔트로피 없음(재지 않음).
