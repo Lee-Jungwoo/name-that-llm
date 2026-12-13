@@ -1,0 +1,16 @@
+fake input: shards 94
+[      0s] shards 94 roots 8 ['/tmp/claude-1001/s/644464030439/scratchpad/dry58/input/models/andy2709/kimi-k3-int3-t4/pytorch/int3-t4-p0/1', '/tmp/claude-1001/s/644464030439/scratchpad/dry58/input/models/andy2709/kimi-k3-int3-t4/pytorch/int3-t4-p1/1']
+[      0s]                total        used        free      shared  buff/cache   available
+Mem:              23           8           2           0          12          14
+/dev/sda1       193G  164G   30G  85% /
+4
+
+[      2s] tokenizer tiktoken prefix 34 rows 584 / 584 tokens 69720 / 69720
+[      2s] run /tmp/claude-1001/s/644464030439/scratchpad/dry58/fake_stage.py /tmp/claude-1001/s/644464030439/scratchpad/dry58/temp/h58/texts.tsv /tmp/claude-1001/s/644464030439/scratchpad/dry58/working/h58/out.tsv --prefix /tmp/claude-1001/s/644464030439/scratchpad/dry58/temp/h58/code/kimi_prefix.txt --max_tokens 512 --pool_layers 69 --full_rows 584 --budget 4200
+[      3s] kimi_stage rc 0 in 0.2 s; log tail:
+[      3s]   fake kimi_stage rows 584 args ['--prefix', '/tmp/claude-1001/s/644464030439/scratchpad/dry58/temp/h58/code/kimi_prefix.txt', '--max_tokens', '512', '--pool_layers', '69', '--full_rows', '584', '--budget', '4200']
+[      3s] summary {"n_ids": 584, "n_shards": 94, "n_roots": 8, "tokenizer": "tiktoken", "prefix_len": 34, "n_keep": 584, "tokens": 69720, "tokens_all": 69720, "stage_rc": 0, "stage_s": 0.2, "pooled": {"rows": [584], "pool_69": [584, 16]}, "n_out": 584, "wall_s": 2.5}
+[      3s] == H58 P0a DONE 584 rows
+summary {'n_ids': 584, 'n_shards': 94, 'n_roots': 8, 'tokenizer': 'tiktoken', 'prefix_len': 34, 'n_keep': 584, 'tokens': 69720, 'tokens_all': 69720, 'stage_rc': 0, 'stage_s': 0.2, 'pooled': {'rows': [584], 'pool_69': [584, 16]}, 'n_out': 584, 'wall_s': 2.5}
+read_kernel (584, 8) (584, 16) ids match True
+DRYRUN OK
