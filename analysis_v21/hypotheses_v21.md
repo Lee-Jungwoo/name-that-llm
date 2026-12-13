@@ -96,6 +96,7 @@
 | v21-H59 | **한 바탕 세 선생 증류 우도 대조**(R1 4차 R1d-01: Qwen3.5-9B · Claude-Opus-4.6 · GLM-5.1 · Kimi-K3 증류판, Apache-2.0) → GLM ↔ Claude · Kimi ↔ GPT-5.5 경계, PC 55분 P0 | +0.0008 | T1 ctx_a5323349d71d 12:4x |
 | v21-H60 | **묶음 구조 대리 틀 고치기**(R1d-09 k = 2 부분 묶음, test prompt당 1 ~ 3글) — 교정 관문: H14 E2 부호 −; + R1d-02 이웃 밀도 게이트 | 틀(R79) · +0.0005 | T1 ctx_6d8799424293 12:4x |
 | v21-H61 | **ATLAS 14B Gemini 융합 Kaggle P0**(R3 4회차 R3d-01, siddhantrajhans atl14_stage1 Apache-2.0, 저자 CV 0.740 → 0.755; Cq 남은 손실 최대 Gemini 0.063): 2×T4 층 나눔 · 관문 atl_ref16_14g · R80 dry-run. R3d-03 교사 패널 → H59 | +0.0006 | T1 ctx_d4b57894a351 12:4x |
+| v21-H62 | **정직 OOF 있는 공개 판독기 16장 Cq 바탕 CPU 거르기**(R82 방향 웹 조사 첫 회: winterandchaiyun Gemma-4-12B Gemini Flash 3-way · Qwen3.5-9B OpenAI 4-way · 18-class 생성형 LM · 이종 백본 셋 등, 라이선스 깨끗 후보 따로) | 상위 +0.0021 · +0.0016 · +0.0014 | T1 12:5x |
 | (R2B-01) | 9h GPU 예산 라우팅(OmniRouter + conformal cascade): H35 · H36 · H37 · CLM을 함께 실을 때의 시간 배분 — 단계 카드가 둘 이상 PASS한 뒤 | +0.0032 | 보류(조건부) |
 | (R2B-04) | test label shift 추정(MLLS) + BA 최적 디코딩 — H7 K4 EM prior(−0.0089) · K1 Sinkhorn 닫힘과 같은 갈래. R77 최종 2판 보호용으로만 | +0.0019 | 보류(H7 닫힘) |
 | (R2 K1) | Gemini 버전 표시 글을 무료 등급 생성으로 — **외부 서비스 생성이라 사용자 결정 필요**, 기본값 안 함 | +0.003 × 0.30 | 보류 |
