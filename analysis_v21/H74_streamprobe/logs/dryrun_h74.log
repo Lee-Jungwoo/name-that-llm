@@ -1,0 +1,265 @@
+===== expq v21_h74_dryrun 시작 2026-12-13 17:50:56 =====
+===== expq v21_h74_dryrun2 시작 2026-12-13 17:50:56 =====
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H74_streamprobe/dryrun_h74.py", line 93, in <module>
+    main()
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H74_streamprobe/dryrun_h74.py", line 62, in main
+    fake_sha = build()
+               ^^^^^^^
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H74_streamprobe/dryrun_h74.py", line 22, in build
+    D.build_fake()
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H56_kimint4/dryrun_h56.py", line 43, in build_fake
+    shutil.rmtree(FAKE)
+  File "/home/ubuntu/.pyenv/versions/3.12.3/lib/python3.12/shutil.py", line 785, in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+  File "/home/ubuntu/.pyenv/versions/3.12.3/lib/python3.12/shutil.py", line 686, in _rmtree_safe_fd
+    _rmtree_safe_fd(dirfd, fullname, onexc)
+  File "/home/ubuntu/.pyenv/versions/3.12.3/lib/python3.12/shutil.py", line 686, in _rmtree_safe_fd
+    _rmtree_safe_fd(dirfd, fullname, onexc)
+  File "/home/ubuntu/.pyenv/versions/3.12.3/lib/python3.12/shutil.py", line 686, in _rmtree_safe_fd
+    _rmtree_safe_fd(dirfd, fullname, onexc)
+  [Previous line repeated 3 more times]
+  File "/home/ubuntu/.pyenv/versions/3.12.3/lib/python3.12/shutil.py", line 697, in _rmtree_safe_fd
+    onexc(os.rmdir, fullname, err)
+  File "/home/ubuntu/.pyenv/versions/3.12.3/lib/python3.12/shutil.py", line 695, in _rmtree_safe_fd
+    os.rmdir(entry.name, dir_fd=topfd)
+OSError: [Errno 39] Directory not empty: '1'
+fake input: GLM files 72 (4 with real headers), Kimi shards 94 (all real headers), disk used 22.1 MB
+H74 setup: data /tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/input/competitions/name-that-llm | pb115 /tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/input/datasets/lumibee/ntl-prefixb-full-115 | segrun /tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/input/kernels/estopadilla/ntl-glm-prefix-ab/ntl-bin/ntl-segrun | flash segments 6 | gpus FileNotFoundError(2, 'No such file or directory') | temp free GB 31.8
+Command exited with non-zero status 1
+	Command being timed: "bash -c set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/claude-1001/s/093182010666/scratchpad/lgb; nice -n 10 out/venv_torch/venv/bin/python -I -W ignore analysis_v21/H74_streamprobe/dryrun_h74.py /tmp/claude-1001/s/093182010666/scratchpad/dry"
+	User time (seconds): 0.51
+	System time (seconds): 0.07
+	Percent of CPU this job got: 93%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.63
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 99608
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 14753
+	Voluntary context switches: 4
+	Involuntary context switches: 141
+	Swaps: 0
+	File system inputs: 120
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+H74 {"status": "started", "n_rows": 600, "seconds_left": 7980.985521145165, "gpus": "all"}
+H74 {"status": "use_iq3_fallback", "streamed_reason": "ValueError('Expected 78 decoder layers and one top file')", "traceback": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/working/h74/probe_h74.py\", line 78, in main\n    sel, ll, timing = PR.paired_read(ns, frame, np.arange(len(frame)), labels, left, save, predict, root=root, base_logits=None)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/working/h74/paired_reader.py\", line 251, in paired_read\n    data, roots, tokfile = assets(root)\n                           ^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/working/h74/paired_reader.py\", line 78, in assets\n    raise ValueError(\"Expected 78 decoder layers and one top file\")\nValueError: Expected 78 decoder layers and one top file\n", "seconds_left": 7980.979312764481}
+H74 PROBE END use_iq3_fallback
+{
+ "design": "5c5e1b2",
+ "window_s": 8161.0,
+ "reserve_s": 180.0,
+ "status": "use_iq3_fallback",
+ "n_rows": 600,
+ "seconds_left": 7980.979312764481,
+ "gpus": "all",
+ "streamed_reason": "ValueError('Expected 78 decoder layers and one top file')",
+ "driver_exit": 0,
+ "driver_wall_s": 2.0,
+ "wall_s": 4500
+}
+H74 KERNEL END use_iq3_fallback 0
+  [ok] 10 files written | status use_iq3_fallback | exit 0 | requested None kept None | history ['started', 'use_iq3_fallback'] | reason ValueError('Expected 78 decoder layers and one top file')
+FAIL A notebook end to end (stubbed GPU programs): paired_complete, driver exit 0, 600 of 600 rows, int4/flash npz + XT + ll + ids  [{'window': 8161.0, 'left0': 7980.985521145165, 'int4_s': None, 'text_tokens': None}]
+FAIL A status order: started -> reading_int4 -> copied_int4 -> reading_flash -> copied_flash -> fit_done -> paired_complete  [['started', 'use_iq3_fallback']]
+PASS A scoring window: seconds_left at start 7,981 (8,161 - 180)
+    1 INT4 pass None s (<= 1800) -> FAIL
+    2 status use_iq3_fallback | driver exit 0 | kept None of requested None | Flash None s | reason ValueError('Expected 78 decoder layers and one top file') -> FAIL
+    3/4 no XT (driver did not reach the fit) -> measured on INT4 scores only if present: False
+    H74 VERDICT (i) time
+Traceback (most recent call last):
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H74_streamprobe/dryrun_h74.py", line 93, in <module>
+    main()
+  File "/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H74_streamprobe/dryrun_h74.py", line 81, in main
+    dict(c3=res['c3'], rho_min=round(res['rho_min'], 3), ba_xt=round(res['ba_glm_bin'], 4), ba_ref=round(res['ba_glm_bin_ref_sidd'], 4), verdict=res['verdict']))
+                                     ~~~^^^^^^^^^^^
+KeyError: 'rho_min'
+Command exited with non-zero status 1
+	Command being timed: "bash -c set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/claude-1001/s/093182010666/scratchpad/lgb; nice -n 10 out/venv_torch/venv/bin/python -I -W ignore analysis_v21/H74_streamprobe/dryrun_h74.py /tmp/claude-1001/s/093182010666/scratchpad/dry"
+	User time (seconds): 4.07
+	System time (seconds): 0.49
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.68
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 213812
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 94885
+	Voluntary context switches: 180
+	Involuntary context switches: 874
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 85600
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+===== expq v21_h74_dryrun3 시작 2026-12-13 17:51:58 =====
+fake input: GLM files 92 (4 with real headers), Kimi shards 94 (all real headers), disk used 41.4 MB
+H74 setup: data /tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/input/competitions/name-that-llm | pb115 /tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/input/datasets/lumibee/ntl-prefixb-full-115 | segrun /tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/input/kernels/estopadilla/ntl-glm-prefix-ab/ntl-bin/ntl-segrun | flash segments 6 | gpus FileNotFoundError(2, 'No such file or directory') | temp free GB 31.8
+H74 {"status": "started", "n_rows": 600, "seconds_left": 7980.985123977065, "gpus": "all"}
+H74 {"status": "reading_int4", "kimi_reserve_s": 0.0, "requested": 600, "extra_references": 0, "text_tokens": 82996, "seconds_left": 7979.917269323021}
+stub INT4: 600 rows, 82996 tokens, timeout 2200
+H74 {"status": "copied_int4_scores", "seconds_left": 7979.90102140978}
+H74 {"status": "reading_flash", "int4_seconds": 1.0904406271874905, "seconds_left": 7979.894288385287}
+stub Flash: 600 rows, budget 6875
+H74 {"status": "copied_flash_scores", "seconds_left": 7979.879353804514}
+H74 {"status": "fit_done", "fit_s": 58.340456284582615}
+H74 {"status": "paired_complete", "n_kept": 600, "flash_seconds": 0.019144423305988312, "labels": ["claude-fable-5", "claude-opus-4-6", "claude-opus-4-8", "claude-opus-5", "claude-sonnet-5", "gemini-3.1-pro-preview", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash", "glm-5.3", "glm-5.3-flash", "gpt-5.5", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astra", "kimi-k3", "qwen3.8-max"], "seconds_left": 7920.649360598996}
+H74 PROBE END paired_complete
+{
+ "design": "5c5e1b2",
+ "window_s": 8161.0,
+ "reserve_s": 180.0,
+ "status": "paired_complete",
+ "n_rows": 600,
+ "seconds_left": 7920.649360598996,
+ "gpus": "all",
+ "kimi_reserve_s": 0.0,
+ "requested": 600,
+ "extra_references": 0,
+ "text_tokens": 82996,
+ "int4_seconds": 1.0904406271874905,
+ "fit_s": 58.340456284582615,
+ "n_kept": 600,
+ "timing": {
+  "int4": 1.0904406271874905,
+  "flash": 0.019144423305988312,
+  "fit": 59.167302967980504
+ },
+ "flash_seconds": 0.019144423305988312,
+ "labels": [
+  "claude-fable-5",
+  "claude-opus-4-6",
+  "claude-opus-4-8",
+  "claude-opus-5",
+  "claude-sonnet-5",
+  "gemini-3.1-pro-preview",
+  "gemini-3.6-flash",
+  "gemini-3.7-flash",
+  "gemini-3.8-flash",
+  "glm-5.3",
+  "glm-5.3-flash",
+  "gpt-5.5",
+  "gpt-5.6-luna",
+  "gpt-5.6-sol",
+  "gpt-5.6-terra",
+  "gpt-6-astra",
+  "kimi-k3",
+  "qwen3.8-max"
+ ],
+ "driver_exit": 0,
+ "driver_wall_s": 62.4,
+ "wall_s": 4500
+}
+H74 KERNEL END paired_complete 0
+  [ok] 10 files written | status paired_complete | exit 0 | requested 600 kept 600 | history ['started', 'reading_int4', 'copied_int4_scores', 'reading_flash', 'copied_flash_scores', 'fit_done', 'paired_complete'] | reason None
+PASS A notebook end to end (stubbed GPU programs): paired_complete, driver exit 0, 600 of 600 rows, int4/flash npz + XT + ll + ids  [{'window': 8161.0, 'left0': 7980.985123977065, 'int4_s': 1.0904406271874905, 'text_tokens': 82996}]
+PASS A status order: started -> reading_int4 -> copied_int4 -> reading_flash -> copied_flash -> fit_done -> paired_complete  [['started', 'reading_int4', 'copied_int4_scores', 'reading_flash', 'copied_flash_scores', 'fit_done', 'paired_complete']]
+PASS A scoring window: seconds_left at start 7,981 (8,161 - 180)
+    1 INT4 pass 1.0904406271874905 s (<= 1800) -> PASS
+    2 status paired_complete | driver exit 0 | kept 600 of requested 600 | Flash 0.019144423305988312 s | reason None -> PASS
+    3 columns 111 non-constant | Spearman min -0.2838 median -0.0017 | below 0.98: 107 [('glm53:fdg', -0.2838), ('flash:top1_hi_ent', -0.1283), ('glm53:z_lo_ent', -0.1112), ('p:dlp_hi_ent_pos', -0.0757), ('p:dlp_q10', -0.0724), ('glm53:fdg_tail32', -0.0722), ('flash:ent_std', -0.0686), ('glm53:z_q50', -0.0684)] | glm53 mean diff max 1057836.144 SD, above 0.1: 32 [('glm53:lp_mean', 1.123), ('glm53:lp_std', 5.099), ('glm53:lp_q05', 4.068), ('glm53:lp_q10', 2.873), ('glm53:lp_q25', 1.091), ('glm53:lp_q50', 0.786), ('glm53:lp_q75', 3.689), ('glm53:lp_q90', 9.641)] -> FAIL
+      4 group 0: fit 2579 rows, predict 120
+      4 group 1: fit 2579 rows, predict 120
+      4 group 2: fit 2579 rows, predict 120
+      4 group 3: fit 2579 rows, predict 120
+      4 group 4: fit 2579 rows, predict 120
+    4 GLM binary BA (cross-fit, 300 true GLM rows) XT 0.4700 | reference siddhant X 0.9400 | GLM-family acc XT 0.5000 ref 0.7533 -> FAIL
+    H74 VERDICT (ii) features
+PASS B eval_h74 (stub scores): 3 = FAIL (random stub scores must fail, the siddhant rows themselves must pass), 4 computed  [{'c3': False, 'rho_min': -0.28382512173644925, 'rho_median': -0.0017288381356614876, 'ba_glm_bin': 0.47, 'ba_glm_bin_ref_sidd': 0.94, 'verdict': '(ii) features'}]
+    1 INT4 pass 1.0904406271874905 s (<= 1800) -> PASS
+    2 status paired_complete | driver exit 0 | kept 600 of requested 600 | Flash 0.019144423305988312 s | reason None -> PASS
+    3 columns 111 non-constant | Spearman min 1.0000 median 1.0000 | below 0.98: 0 [] | glm53 mean diff max 0.000 SD, above 0.1: 0 [] -> PASS
+      4 group 0: fit 2579 rows, predict 120
+      4 group 1: fit 2579 rows, predict 120
+      4 group 2: fit 2579 rows, predict 120
+      4 group 3: fit 2579 rows, predict 120
+      4 group 4: fit 2579 rows, predict 120
+    4 GLM binary BA (cross-fit, 300 true GLM rows) XT 0.9400 | reference siddhant X 0.9400 | GLM-family acc XT 0.7533 ref 0.7533 -> PASS
+    H74 VERDICT PASS
+PASS B eval_h74 --self-check: 3 = PASS (random stub scores must fail, the siddhant rows themselves must pass), 4 computed  [{'c3': True, 'rho_min': 0.9999999999999999, 'rho_median': 0.9999999999999999, 'ba_glm_bin': 0.94, 'ba_glm_bin_ref_sidd': 0.94, 'verdict': 'PASS'}]
+H74 setup: data /tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/input/competitions/name-that-llm | pb115 /tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/input/datasets/lumibee/ntl-prefixb-full-115 | segrun /tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/input/kernels/estopadilla/ntl-glm-prefix-ab/ntl-bin/ntl-segrun | flash segments 6 | gpus FileNotFoundError(2, 'No such file or directory') | temp free GB 31.7
+H74 {"status": "started", "n_rows": 600, "seconds_left": 7980.984691973776, "gpus": "all"}
+H74 {"status": "reading_int4", "kimi_reserve_s": 0.0, "requested": 600, "extra_references": 0, "text_tokens": 82996, "seconds_left": 7979.864290680736}
+stub INT4: 600 rows, 82996 tokens, timeout 2200
+H74 {"status": "use_iq3_fallback", "streamed_reason": "RuntimeError('stub: INT4 reader failed')", "traceback": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/working/h74/probe_h74.py\", line 78, in main\n    sel, ll, timing = PR.paired_read(ns, frame, np.arange(len(frame)), labels, left, save, predict, root=root, base_logits=None)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/working/h74/paired_reader.py\", line 339, in paired_read\n    stream_command(shared, job / \"int4.npz\", roots, min(2200.0, remaining() - 1450))\n  File \"/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H74_streamprobe/stub_h74.py\", line 27, in stream\n    raise RuntimeError('stub: INT4 reader failed')\nRuntimeError: stub: INT4 reader failed\n", "seconds_left": 7979.847185637802}
+H74 PROBE END use_iq3_fallback
+{
+ "design": "5c5e1b2",
+ "window_s": 8161.0,
+ "reserve_s": 180.0,
+ "status": "use_iq3_fallback",
+ "n_rows": 600,
+ "seconds_left": 7979.847185637802,
+ "gpus": "all",
+ "kimi_reserve_s": 0.0,
+ "requested": 600,
+ "extra_references": 0,
+ "text_tokens": 82996,
+ "streamed_reason": "RuntimeError('stub: INT4 reader failed')",
+ "driver_exit": 0,
+ "driver_wall_s": 3.2,
+ "wall_s": 4500
+}
+H74 KERNEL END use_iq3_fallback 0
+  [raise] 10 files written | status use_iq3_fallback | exit 0 | requested 600 kept None | history ['started', 'reading_int4', 'use_iq3_fallback'] | reason RuntimeError('stub: INT4 reader failed')
+PASS C INT4 reader raises -> 'use_iq3_fallback' with the reason, driver exit 0, int4 npz not copied
+H74 setup: data /tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/input/competitions/name-that-llm | pb115 /tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/input/datasets/lumibee/ntl-prefixb-full-115 | segrun /tmp/claude-1001/s/093182010666/scratchpad/dry/h56fake/input/kernels/estopadilla/ntl-glm-prefix-ab/ntl-bin/ntl-segrun | flash segments 6 | gpus FileNotFoundError(2, 'No such file or directory') | temp free GB 31.7
+H74 {"status": "started", "n_rows": 600, "seconds_left": 7980.983443323523, "gpus": "all"}
+H74 {"status": "reading_int4", "kimi_reserve_s": 0.0, "requested": 600, "extra_references": 0, "text_tokens": 82996, "seconds_left": 7979.868000278249}
+{
+ "design": "5c5e1b2",
+ "window_s": 8161.0,
+ "reserve_s": 180.0,
+ "status": "reading_int4",
+ "n_rows": 600,
+ "seconds_left": 7979.868000278249,
+ "gpus": "all",
+ "kimi_reserve_s": 0.0,
+ "requested": 600,
+ "extra_references": 0,
+ "text_tokens": 82996,
+ "driver_exit": "wall",
+ "driver_wall_s": 40.0,
+ "wall_s": 40
+}
+H74 KERNEL END reading_int4 wall
+  [wall] 10 files written | status reading_int4 | exit wall | requested 600 kept None | history ['started', 'reading_int4'] | reason None
+PASS D wall: the driver's process group is killed at the wall, report keeps the last status (reading_int4), exit 'wall'  [{'wall_s': 40.0}]
+== DRYRUN H74 PASS ==
+	Command being timed: "bash -c set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/claude-1001/s/093182010666/scratchpad/lgb; nice -n 10 out/venv_torch/venv/bin/python -I -W ignore analysis_v21/H74_streamprobe/dryrun_h74.py /tmp/claude-1001/s/093182010666/scratchpad/dry"
+	User time (seconds): 631.36
+	System time (seconds): 5.47
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:13.40
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 526272
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 18
+	Minor (reclaiming a frame) page faults: 877439
+	Voluntary context switches: 2931
+	Involuntary context switches: 15128
+	Swaps: 0
+	File system inputs: 25896
+	File system outputs: 114400
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

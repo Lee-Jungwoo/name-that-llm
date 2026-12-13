@@ -1,0 +1,5 @@
+{"title": "v21-H74 R80 CPU dry-run (가짜 /kaggle: GLM INT4 희소 + 진짜 머리 · siddhant · lumibee · 가짜 Flash 조각 · segrun; GPU 프로그램만 가짜) + eval_h74 두 길, 1코어 약 8분",
+ "requester_name": "T1 v21-H74", "requester_dispatch": "ctx_2f12e83b36f7", "kind": "cpu",
+ "cmd": "set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/claude-1001/s/093182010666/scratchpad/lgb; nice -n 10 out/venv_torch/venv/bin/python -I -W ignore analysis_v21/H74_streamprobe/dryrun_h74.py /tmp/claude-1001/s/093182010666/scratchpad/dry",
+ "log": "analysis_v21/H74_streamprobe/logs/dryrun_h74.log", "done_marker": "== DRYRUN H74 PASS ==", "fail_marker": "== DRYRUN H74 FAIL ==",
+ "est_mem_gb": 1.5, "est_cores": 1, "timeout_h": 0.5, "job_id": "v21_h74_dryrun3"}
