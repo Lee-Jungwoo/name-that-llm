@@ -7916,3 +7916,8 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `c2124a6`(결과 전). K1 = fcscardia `cardia-qwen3-lora-v1`(Apache-2.0, Qwen3-8B-Base 36층 LoRA r16 5-fold) abs 머리만(묶음 중심화 없음) 정직 OOF; H55 · H57(q8v7 · ut · ar Bq 위 0 이하, φ 0.45 ~ 0.46)과 달리 공개 OOF φ 0.29 · Gemini +0.037이던 판독기.
 - P0a(공개 oof_features → 우리 LR, 묶음 정보 0): 단독 0.390, **Cq 위 +0.0015 [−0.0015, +0.0044] (2SD 0.0031) BUNDLE** → 띄우기 관문 Δ > 0 통과. 참고: 공개 abs 머리 단독 0.31 ~ 0.36 · Cq 위 −0.0007, 공개 oof_probs Cq 위 +0.0033(Bq 위 +0.0137에서 줄어듦). R50: 기대 ≈ +0.00003, p 0.05.
 - P0b PC(`run_pc66.sh`, NF4 + LoRA 훅, 5 어댑터 × 2,699행 20 단위, 약 30 ~ 45분 추정, 하드 1.25h) S1이 H65 뒤 띄움 → `measure_h66.py`. K2(L24 깊은 층) · K3(q38r4 eos TTA) 안 지음.
+
+## 실험 21-H65. Kimi · INT4 몫 PC 재현(아이디어 · PC) — 카드 1 기각(27B LoRA 끔 풀링 머리 Cq 위 −0.0018, Kimi 몫 AUC 0.778), 카드 2 묶음(sel 밖 Kimi 몫 +0.0030)
+- design `4e13274` · 덧붙임 1 `0d24d2f`(결과 전). result `analysis_v21/H65_kimint4pc/result.md`.
+- 카드 1: PC 3060 24분, q38r 27B NF4 베이스 LoRA 끔 층 6 × 풀링 2(masked mean · 마지막 토큰) 2,699행, C 관문 PASS. nested 18-way 머리 BA 0.4134(q38r4 0.6691), Cq sel 융합 Δ −0.0018 [−0.0078, +0.0037] 고침 32 / 망침 37 → 기각. Kimi 대 나머지 AUC 0.7777 < L69 probe 0.8391 → 갈래 닫음. H54 K2(무리 안)와 같은 결론.
+- 카드 2: H56 Cq 팔 몫 가르기 — Kimi KN +0.0052 = sel 안 +0.0022 · 밖 +0.0030(문턱 0.004 → 묶음), INT4 +0.0082 = 안 +0.0022 · 밖 +0.0059.

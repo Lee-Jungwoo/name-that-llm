@@ -1,0 +1,108 @@
+{
+ "design": "4e13274",
+ "n": 2699,
+ "sel": 675,
+ "cfgs": [
+  "mean_16",
+  "last_16",
+  "mean_26",
+  "last_26",
+  "mean_35",
+  "last_35",
+  "mean_45",
+  "last_45",
+  "mean_54",
+  "last_54",
+  "mean_63",
+  "last_63"
+ ],
+ "chosen": [
+  {
+   "fold": 0,
+   "cfg": "last_35",
+   "inner_ba": 0.3918,
+   "w": 0.25
+  },
+  {
+   "fold": 1,
+   "cfg": "last_35",
+   "inner_ba": 0.3736,
+   "w": 0.25
+  },
+  {
+   "fold": 2,
+   "cfg": "last_35",
+   "inner_ba": 0.3705,
+   "w": 0.25
+  },
+  {
+   "fold": 3,
+   "cfg": "last_26",
+   "inner_ba": 0.3844,
+   "w": 0.25
+  },
+  {
+   "fold": 4,
+   "cfg": "last_35",
+   "inner_ba": 0.389,
+   "w": 0.25
+  }
+ ],
+ "fused": {
+  "n": 2699,
+  "ba_old": 0.7302,
+  "ba_new": 0.7283,
+  "delta": -0.0018,
+  "ci95": [
+   -0.0078,
+   0.0037
+  ],
+  "fix": 32,
+  "brk": 37,
+  "f": 0.0256,
+  "sd": 0.0031,
+  "two_sd": 0.0062,
+  "changed": 101
+ },
+ "thr": 0.0062,
+ "ba_head": 0.4134,
+ "ba_q38r4": 0.6691,
+ "agree_head_q38r4": 0.412,
+ "corr_top_sel": 0.0356,
+ "verdict": "기각",
+ "kimi": {
+  "n_cand": 547,
+  "n_kimi": 113,
+  "auc": 0.7777,
+  "chosen": [
+   {
+    "fold": 0,
+    "cfg": "last_35",
+    "inner_auc": 0.824
+   },
+   {
+    "fold": 1,
+    "cfg": "last_26",
+    "inner_auc": 0.7698
+   },
+   {
+    "fold": 2,
+    "cfg": "last_35",
+    "inner_auc": 0.7815
+   },
+   {
+    "fold": 3,
+    "cfg": "last_35",
+    "inner_auc": 0.7974
+   },
+   {
+    "fold": 4,
+    "cfg": "last_26",
+    "inner_auc": 0.785
+   }
+  ],
+  "ref_L69_probe": 0.8391,
+  "ref_F1": 0.9419,
+  "verdict": "갈래 닫음"
+ }
+}

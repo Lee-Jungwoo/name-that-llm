@@ -34,7 +34,7 @@ def fit18(X, y, k=18):
     sc = StandardScaler().fit(X); pc = PCA(min(NPC, X.shape[1], len(X) - 1), random_state=0).fit(sc.transform(X))
     lr = LogisticRegression(C=C18, max_iter=1000).fit(pc.transform(sc.transform(X)), y)
     def pred(Z):
-        out = np.full((len(Z), k), -30.0); out[:, lr.classes_] = lr.predict_log_proba(pc.transform(sc.transform(Z))); return lsm(out)
+        out = np.full((len(Z), k), -30.0); out[:, lr.classes_] = np.maximum(lr.predict_log_proba(pc.transform(sc.transform(Z))), -30.0); return lsm(out)   # R55 고침: log 0 = -inf × sel 0 = nan → argmax 오염
     return pred
 
 

@@ -1,7 +1,7 @@
-# v21-H65 result: Kimi · INT4 몫 PC 재현 — 카드 2 **묶음**(sel 밖 Kimi 몫 +0.0030), 카드 1 PC 돎(S1 14:4x 띄움, 결과 기다림), 카드 3 보류
+# v21-H65 result: Kimi · INT4 몫 PC 재현 — 카드 1 **기각**(Cq 위 −0.0018, Kimi 몫 AUC 0.778 < 0.80 갈래 닫음), 카드 2 **묶음**(sel 밖 Kimi 몫 +0.0030), 카드 3 조건 미충족
 
-- T1 task_81b4ee711a17, dispatch ctx_88753eb92fbe. design **4e13274**(결과 전) + 덧붙임 1(결과 전, 아래 커밋). 기준 줄: v21 = Av734p20(LB 0.734), 대리 바탕 R78 Cq(BA 0.7302).
-- 쓴 것: 서버 CPU 약 5분(dry-run · 카드 2 · selftest 셋, nice 10, 1코어), PC 사전 점검(GPU 안 씀, 읽기만 약 1분), 받기 0, 제출 0. PC GPU는 S1이 띄운 run_pc65(결과는 이 글 뒤).
+- T1 task_81b4ee711a17, dispatch ctx_88753eb92fbe. design **4e13274**(결과 전) + 덧붙임 1 **0d24d2f**(결과 전). 기준 줄: v21 = Av734p20(LB 0.734), 대리 바탕 R78 Cq(BA 0.7302).
+- 쓴 것: 서버 CPU 약 5분(dry-run · 카드 2 · selftest 셋, nice 10, 1코어), PC 사전 점검(GPU 안 씀, 읽기만 약 1분), 받기 0, 제출 0. PC GPU 24분(S1 14:47 띄움 → 15:12 DONE), 서버 CPU 판정 약 20분 × 2(OMP 2).
 
 ## 카드 2 — Kimi · INT4 몫이 q38r sel 행과 겹치나 (`card2_h65.py` → `logs/card2_h65.log` · `card2_h65.json`)
 - H56 Cq 팔 재현 확인: 합친(INT4@0.2946 + Kimi KN) − A V1 전체 **+0.0134 [+0.0070, +0.0200]**(H56 +0.0134와 같음).
@@ -15,11 +15,18 @@
 - 판정 입력(원문): `판정 입력: v21-H65 카드 2 (Cq, H56 팔 그대로) Kimi KN 몫 전체 +0.0052 = sel 안 +0.0022 · sel 밖 +0.0030 [+0.0004, +0.0059] (바뀐 행 {'all': 25, 'in_sel': 10, 'out_sel': 15}) | INT4 몫 전체 +0.0082 = sel 안 +0.0022 · 밖 +0.0059 | 문턱 sel 밖 ≥ +0.0040 · < +0.0020 | 묶음 | design 4e13274`
 - 읽기: Kimi 몫의 약 58 %(+0.0030 / +0.0052)는 q38r가 손대지 않는 sel 밖 행에서 나옴 → A안(q38r 돌면 Kimi 가드로 빠짐)은 Kimi 몫을 다 갖지 **않음**. 그러나 문턱 +0.0040 아래라 카드 2b(시간 나눔 판)는 짓지 않음(묶음). INT4 몫도 72 %가 sel 밖(+0.0059) → q38r와 INT4는 대체로 다른 행을 고침(추정: A안 · B안 LB 차이는 Kimi보다 INT4 몫으로 읽음).
 
-## 카드 1 — 27B LoRA 끔 층 풀링 정직 머리 (PC)
-- S1이 14:4x 띄움(run_pc65.sh). 결과 받으면: `tools/workflow/wsl_sync.sh pull out/v21/H65/pc` → `OMP_NUM_THREADS=1 nice -n 10 .venv/bin/python analysis_v21/H65_kimint4pc/judge_h65.py out/v21/H65/pc/pool_h65.npz out/v21/H65/judge` → `out/v21/H65/judge/verdict_line.txt`.
-- 결과 전 문턱: design 카드 1 + 덧붙임 1(H54 K2 FAIL과 다른 점, p 0.08).
+## 카드 1 — 27B LoRA 끔 층 풀링 정직 머리 (PC) — **기각**
+- PC(`logs/pc_run.log` · `pc_pool_h65.json`): `== H65 PC DONE C PASS rows 2699 nan 0 s/row 0.5253 best [1.0, 0.9998, 0.9997, 1.0]`, 24분(토막 만들기 6.3 · 3.9 s, 올리기 3.5 · 2.9 s, 돌리기 707 · 710 s, GPU 정점 8.75 · 8.22 GiB), df 70 → 72 → 70 %, 토막 지움, 베이스 남김. npz md5 `df6e6bd90800`(서버 `out/v21/H65/pc/`, 332 MB).
+- 판정(`logs/judge_h65.log` · `judge_h65.json`): 바깥 fold 다섯 모두 **last_35 · last_26**(마지막 토큰) 판, 안쪽 BA 0.37 ~ 0.39, w 0.25(가장 작은 값).
+- 판정 입력(원문): `판정 입력: v21-H65 카드 1 (Cq 바탕, 27B LoRA 끔 풀링 머리 nested) Δ -0.0018 [-0.0078, +0.0037] (2SD 0.0062, 문턱 0.0062, 고침 32 망침 37, f 0.0256, 바뀐 행 101) | 머리 BA 0.4134 vs q38r4 0.6691 (argmax 일치 0.412) | 기각 | Kimi 몫 AUC 0.7777 (후보 547행, L69 probe 0.8391 · F1 0.9419) → 갈래 닫음 | design 4e13274`
+- 기각 이유 둘 다 충족: Δ ≤ 0, 머리 BA 0.4134 < q38r4 0.6691 − 0.10. Kimi 몫: 후보 547행(kimi 113) AUC 0.7777 < 0.80 → 27B 베이스 풀링으로 Kimi L69 probe(0.8391) 몫 재현 안 됨 → 갈래 닫음.
+- **H54 K2 FAIL과 다른 점**(S1 요청 한 줄): K2는 중간층 pooled → Gemini · GPT 무리 안 head였고, 이번은 18-way 머리 · 층 6 × 풀링 2(마지막 토큰 포함) nested · Kimi probe 재현 질문까지 넓혔으나 **같은 결론** — LoRA 끈 27B 베이스 표현은 Cq(q38r4 포함) 위에 새 정보가 없음(H57 같은 베이스 교훈과 같은 쪽).
+- **R55 코드 고침(결과 뒤, 문턱 안 바꿈)**: 첫 판정은 `predict_log_proba`의 log 0 = −inf가 sel 밖 행에서 −inf × 0 = NaN → argmax 오염(Δ −0.0030, 바뀐 행 107; `logs/judge_h65_run1_naninf.log` · `verdict_run1_naninf.txt` 남김). log-prob를 −30에서 자름(없는 클래스에 쓰던 값과 같음) → 위 줄. 판정 같음(기각).
 
-## 카드 3 — 보류 (Kaggle, 승인 밖). 조건: 카드 1 Kimi AUC < 0.80 ∧ 카드 2 sel 밖 ≥ +0.004 → 카드 2가 묶음이라 지금은 조건 미충족.
+## 카드 3 — 짓지 않음 (Kaggle, 승인 밖). 조건(결과 전): 카드 1 Kimi AUC < 0.80 ∧ 카드 2 sel 밖 ≥ +0.004 → 앞은 충족(0.7777), 뒤는 +0.0030으로 미충족.
+
+## 남은 일
+- 없음. 카드 2 묶음은 R74대로 다음 합친 판(INT4 + Kimi를 sel 밖 행 위주로) 재고 재료로만 둠.
 
 ## 삭제함
-- 서버 dry-run · selftest 산출물: 임시 폴더(자동 삭제) · scratchpad `j65self*`(합성 npz 약 6 MB). PC 토막은 run_pc65가 지움(결과 때 run.log로 확인). 체크포인트 · 캐시 없음.
+- 서버 dry-run · selftest 산출물: 임시 폴더(자동 삭제) · scratchpad `j65self*`(합성 npz 약 6 MB). PC 토막 `/home/linux/jw/h65_parts`(최대 8.83 GB)는 run_pc65가 지움(확인: 폴더 없음, df 70 %). 체크포인트 · 캐시 없음. 남김: `out/v21/H65/pc/pool_h65.npz`(332 MB, 서버 · PC 둘 다, 특징 = 로짓급 산출물), 판정 json · 로그.
