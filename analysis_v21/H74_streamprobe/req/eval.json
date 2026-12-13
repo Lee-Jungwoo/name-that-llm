@@ -1,0 +1,5 @@
+{"title": "v21-H74 탐침 P 판정 ③④ (XT vs siddhant 열 Spearman · 평균 차, PB-115 5묶음 교차 맞춤 GLM 이진 BA), 1코어 약 5분",
+ "requester_name": "T1 v21-H74", "requester_dispatch": "ctx_2f12e83b36f7", "kind": "cpu",
+ "cmd": "set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/claude-1001/s/093182010666/scratchpad/lgb; nice -n 10 out/venv_torch/venv/bin/python -W ignore analysis_v21/H74_streamprobe/eval_h74.py out/v21/H74/kernel_out_probe_b/probe --json analysis_v21/H74_streamprobe/logs/eval_h74.json",
+ "log": "analysis_v21/H74_streamprobe/logs/eval_h74.log", "done_marker": "H74 VERDICT", "outputs": ["analysis_v21/H74_streamprobe/logs/eval_h74.json"],
+ "est_mem_gb": 1.0, "est_cores": 1, "timeout_h": 0.4, "job_id": "v21_h74_eval"}

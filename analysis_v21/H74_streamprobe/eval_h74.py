@@ -88,10 +88,29 @@ def main():
                    ba18_ref=float(np.mean([np.mean(llX[yk == c].argmax(1) == c) for c in np.unique(yk)])))
         print(f'4 GLM binary BA (cross-fit, {gm.sum()} true GLM rows) XT {b4:.4f} | reference siddhant X {bx:.4f} | GLM-family acc XT {res["fam_acc_xt"]:.4f} '
               f'ref {res["fam_acc_ref"]:.4f} -> {"PASS" if c4 else "FAIL"}')
+    elif (P / 'int4_scores.npz').exists():
+        # design 1.1: Flash failed -> 3 on the glm53:* single columns rebuilt from the INT4 scores only; 4 not measurable
+        from features import one
+        from v1_token_features import _single_extra
+        with np.load(P / 'int4_scores.npz') as o:
+            vals, off = o['scores'].astype(np.float64), o['offsets']
+        vals[:, :3] = np.round(vals[:, :3], 5)
+        n = len(off) - 1; ids_q = (HERE / 'rows_h74.txt').read_text().split()[:n]; text = tr.set_index('id').text.fillna('').astype(str)
+        rows = []
+        for j, i in enumerate(ids_q):
+            sg = vals[off[j]:off[j + 1]]; r = {f'glm53:{k}': v for k, v in one(sg, len(text[i])).items()}; r.update(_single_extra(sg, 'glm53')); rows.append(r)
+        F = pd.DataFrame(rows); gc = [c for c in cols if c in F.columns]
+        idx = np.array([pos[i] for i in ids_q]); Xk = sd[gc].to_numpy(np.float64)[idx]; XT = F[gc].to_numpy(np.float64)
+        sdv = sd[gc].to_numpy(np.float64).std(0); const = sdv == 0
+        rho = np.array([np.nan if const[j] else spearmanr(XT[:, j], Xk[:, j]).correlation for j in range(len(gc))])
+        md = np.abs((XT - Xk).mean(0)) / np.where(const, 1, sdv)
+        bad_r = [(gc[j], round(float(rho[j]), 4)) for j in range(len(gc)) if not const[j] and not rho[j] >= SP]
+        bad_m = [(gc[j], round(float(md[j]), 3)) for j in np.where(md > MD)[0]]
+        res.update(c3=not bad_r and not bad_m, c4=None, int4_only_cols=len(gc), rho_min=float(np.nanmin(rho)), bad_rho=bad_r, bad_mean=bad_m)
+        print(f'3 (INT4 only, {len(gc)} glm53 columns, {n} rows) Spearman min {np.nanmin(rho):.4f} | bad {bad_r[:8]} | mean {bad_m[:8]} -> {"PASS" if res["c3"] else "FAIL"}; 4 not measurable')
     else:
         res.update(c3=None, c4=None)
-        print('3/4 no XT (driver did not reach the fit) -> measured on INT4 scores only if present: '
-              + str((P / 'int4_scores.npz').exists()))
+        print('3/4 no XT and no INT4 scores (the driver did not reach them)')
     i_ = not (c1 and c2); ii = res.get('c3') is False or res.get('c4') is False
     res['verdict'] = 'PASS' if (c1 and c2 and res.get('c3') and res.get('c4')) else ' + '.join(s for s, f in (('(i) time', i_), ('(ii) features', ii)) if f) or 'undetermined'
     print('H74 VERDICT', res['verdict'], flush=True)

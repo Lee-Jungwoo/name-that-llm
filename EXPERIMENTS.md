@@ -7969,3 +7969,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 ## 실험 21-H68. DeBERTa-v3-large Claude 5-way 판독기 — CE + 같은 프롬프트 형제 listwise 손실(H46 9,985글 → train fold 미세 조정) Cq 위 기각 (PC 57분, 제출 0)
 - design `c2c6a2c` · 고침 `80e8212` · `0aac22e`(결과 전). result `analysis_v21/H68_sibcon/result.md`.
 - HB(정직 OOF) Cq 위 Δ −0.0011 [−0.0030, +0.0004], 고침 1 / 망침 4, w 모두 0.25. 머리 Claude BA 0.613(HA 0-shot 0.562) vs Cq 무리 안 0.810, Cq 틀린 142행에서 머리 맞힘 0.218 → 기각, 작은 인코더 Claude 무리 안 갈래 닫음(H22 · R2-03과 같은 결론). K2 안 지음.
+
+## 실험 21-H74. INT4 streamed V1 탐침 P(train 600행 · 채점 V1 창 7,981 s) — 글자 FAIL (ii)(③ Spearman 57/111열 < 0.98) · 시간 PASS · ④ PASS, 관문 G E −0.0004 FAIL → INT4 streamed 줄 닫음, tpkim2 · q38kim2 빌드 없음 (Kaggle GPU 46분, 서버 CPU 약 25분, 제출 0)
+- design `5c5e1b2`(결과 전), 커널 · R80 dry-run `815bde4`, 관문 민감도(결과 전) `cd9473e`. result `analysis_v21/H74_streamprobe/result.md`. 커널 `ntl-v21-h74-streamprobeb` v1(첫 슬러그 QUEUED 10분 → R45).
+- ① INT4 686 s(433.4 GB) ② Flash 1,911 s exit 0, 600/600행 ③ 111열 Spearman 최소 0.829 · 중앙값 0.979, glm53 평균 차 ≤ 0.041 SD(Flash 블록도 같은 정도로 어긋남 → 정밀도 차이, 추정) ④ GLM 이진 BA 0.9467(siddhant 표 대조 0.9400).
+- 관문 G(실측 T1 · Flash k 1.053): c_s 0.20 큐 S 4,560 s · 상한 5,016 s → 실패 때 IQ3 덮개 0.033, E = 0.85 × 0.0056 + 0.15 × (−0.0344) = −0.0004 < +0.002. 결과 전 민감도에서도 Flash ≤ 0.5배 · T1 ≤ 1,000 s일 때만 통과.
+- H73의 늦은 실패 · 쓰레기 투표 길은 600행에서 재현되지 않음 → H56 0.684 원인은 Kimi 공유 켜짐 · test 글 · H56 다른 바꿈 쪽(추정, 가르지 않음). q38kim은 `--streamed` 뺀 Kimi probe만 판이 남지만 대리 없음 → 먼저 CPU 대리.

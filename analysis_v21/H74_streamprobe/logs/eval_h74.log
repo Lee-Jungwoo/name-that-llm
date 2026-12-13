@@ -1,0 +1,34 @@
+===== expq v21_h74_eval 시작 2026-12-13 19:07:39 =====
+1 INT4 pass 686.0815163030001 s (<= 1800) -> PASS
+2 status paired_complete | driver exit 0 | kept 600 of requested 600 | Flash 1910.9523330799998 s | reason None -> PASS
+3 columns 111 non-constant | Spearman min 0.8286 median 0.9793 | below 0.98: 57 [('flash:top1_hi_ent', 0.8286), ('glm53:logrk_hi_ent', 0.8336), ('glm53:top1_hi_ent', 0.8339), ('p:excl_t1_g', 0.8596), ('p:excl_t1_f', 0.8678), ('flash:z_q90', 0.8852), ('p:dz_pos', 0.889), ('p:excl_t1_diff', 0.8964)] | glm53 mean diff max 0.041 SD, above 0.1: 0 [] -> FAIL
+  4 group 0: fit 2579 rows, predict 120
+  4 group 1: fit 2579 rows, predict 120
+  4 group 2: fit 2579 rows, predict 120
+  4 group 3: fit 2579 rows, predict 120
+  4 group 4: fit 2579 rows, predict 120
+4 GLM binary BA (cross-fit, 300 true GLM rows) XT 0.9467 | reference siddhant X 0.9400 | GLM-family acc XT 0.7550 ref 0.7533 -> PASS
+H74 VERDICT (ii) features
+	Command being timed: "bash -c set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/claude-1001/s/093182010666/scratchpad/lgb; nice -n 10 out/venv_torch/venv/bin/python -W ignore analysis_v21/H74_streamprobe/eval_h74.py out/v21/H74/kernel_out_probe_b/probe --json analysis_v21/H74_streamprobe/logs/eval_h74.json"
+	User time (seconds): 281.01
+	System time (seconds): 3.10
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:46.53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 270372
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 249850
+	Voluntary context switches: 557
+	Involuntary context switches: 9321
+	Swaps: 0
+	File system inputs: 4488
+	File system outputs: 56
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
