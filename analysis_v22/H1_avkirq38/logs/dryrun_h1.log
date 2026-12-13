@@ -1,0 +1,40 @@
+PASS cells found, in order  [{'c2': 2, 'Q0': 3, 'R0': 4, 'R1': 35, 'c33': 36, 'R2': 37, 'c35': 39, 'c60': 64, 'R3': 66, 'c64': 69, 'R4': 76, 'c71': 77, 'R5': 80, 'R6': 93, 'c86': 94, 'R7a': 95, 'Q1': 96, 'R7b': 97, 'c88': 99, 'Q2': 100}]
+PASS Q0 · Q1 · Q2 bytes = Avkirq38
+PASS A runs to the end
+PASS A Q0 commit check ran (commit mode) and passed
+PASS A q38r used, scored > 0  [{'status': 'used', 'rows_selected': 150, 'rows_scored': 150, 'rows_eligible': 544, 'changed': 54, 'blocked': 7, 'reason': None}]
+PASS A selected = ceil(25 % x 600) = 150 (eligible rows enough)  [544]
+PASS A q38r clock = scoring ATLAS end (~8.0 h), stop 8.833 h  [(8.3146, {'start_h': 8.3146, 'stop_h': 8.8333, 'window_s': 1868, 'clock_h': 8.3146})]
+PASS A bnb: reader env rc 0, main env rc != 0  [{'main_env': {'rc': 1, 'out': '', 'err': 'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\nModuleNotFoundError: No module named \'bitsandbytes\''}, 'reader_env': {'rc': 0, 'out': '0.50.2', 'err': ''}}]
+PASS A no silent pip failure
+PASS A changed count = R7b before/after diff  [{'acc_before_q38r': 0.7233, 'acc_after_q38r': 0.71, 'changed_vs_before': 54, 'q38r_acc_scored_in_sample': 0.0333, 'before_acc_on_selected': 0.46}]
+PASS A verdict PASS (gates 1-4)  [{'1_q38r_used_scored_bnb': True, '2_v1_rows_ge_h84': True, '3_atlas_read_ge_h84': True, '4_rows_out_eq_in': True}]
+PASS A commit tail: 3 public rows, short path
+PASS A variant-proof q38r = rehearsal proof (used)  [{'variant': 'avkir+q38r (v22-H1)', 'visible_preview': True, 'rows': 3, 'sha256': '6000dc4ad68af7fa81699613f3e84a3df00631246c5dc584751e00a535d271d0', 'q38r': {'status': 'used', 'where': 'after ATLAS (v]
+PASS A scoring q38r estimate  [{'measured': {'start_h': 8.315, 'stop_h': 8.8333, 'n_sel': 1014, 'guard_s': 387, 'status': 'used', 'rows': 1014, 'cover': 1.0, 'test_share': 0.25, 'seconds': 836, 'end_h': 8.547}, 'guard': {'start_h': 8.315, 'stop_h': 8.8333, 'n_sel': 1014, 'guard_s': 387, 'status': 'used', 'rows': 1014, 'cover': 1.0, 'test_share': 0.25, 'seconds': 968, 'end_h': 8.583}}]
+PASS A ledger: base columns = H84 ledger (no q38r effect)  [{'seconds_left': 2944, 'need': 780.0, 'status': 'applied', 'budget_s': 1800, 'need_s': 1076, 'fixed_s': 60.0, 'per_kpos_s': 2.456, 'positions': 413636, 'rows': 797, 'cover': 0.1967, 'seconds': 1076}]
+A line: H1 REHEARSAL: q38r=used scored_rows=150/150 eligible=544 changed=54 blocked=7 bnb_reader_rc=0 bnb_main_rc=1 | v1=applied int4_rows=240 flash_rows=240 | kimi=skipped | clm=applied | atlas=applied read=118 | rows_out=600/600 | scoring q38r @8.3146 h: used rows=1014 cover=1.0 end=8.547 h | verdict=PASS
+   A ledger 5.5 atlas end 8.226 q38r used 1014 1.0 end 8.458
+   A ledger 6.0 atlas end 8.726 q38r skip (guard) 0 0.0 end 8.726
+   A ledger 6.16 atlas end 8.833 q38r skip (guard) 0 0.0 end 8.833
+   A ledger 6.5 atlas end 8.115 q38r used 1014 1.0 end 8.347
+   A ledger 6.7 atlas end 8.315 q38r used 1014 1.0 end 8.547
+   A ledger 7.0 atlas end 8.539 q38r used 1014 1.0 end 8.771
+   A ledger 7.5 atlas end 8.571 q38r used 1014 1.0 end 8.803
+PASS B runs to the end
+PASS B q38r skipped (reader exit 3), OUT unchanged  [{'status': 'skipped', 'where': 'after ATLAS (v22-H1)', 'rows_test': 600, 'rows_eligible': 544, 'rows_locked': 56, 'rows_corrected': 0, 'rows_selected': 150, 'elapsed_h': 8.3143, 'est_min_h': 0.0963, 'est_all_h': 0.0963, 'stop_h': 8.8333, 's_row': 0.7382, 'load_s': 204.5, 'reader_rc': 3, 'reason': "AssertionError('reader exit 3')", 'minutes': 0.02}]
+PASS B verdict FAIL by gate 1 only  [{'1_q38r_used_scored_bnb': False, '2_v1_rows_ge_h84': True, '3_atlas_read_ge_h84': True, '4_rows_out_eq_in': True}]
+PASS B commit tail
+PASS C runs to the end
+PASS C guard skip, OUT unchanged  [RuntimeError('not enough time (8.80 + 0.10 > 8.833 h)')]
+PASS F runs to the end
+PASS F R54: weight 1.2 -> 0.6  [{'weight': 0.6, 'changed': 118, 'changed_share': 0.7867, 'blocked': 28}]
+PASS D runs, switch off
+PASS D = Avkirq38 commit: Q0 passed, public preview, variant-proof not run  [{'variant': 'avkir+q38r (v22-H1)', 'visible_preview': True, 'rows': 3, 'sha256': '6000dc4ad68af7fa81699613f3e84a3df00631246c5dc584751e00a535d271d0', 'q38r': 'not run (FAST_COMMIT)'}]
+PASS E rerun env -> inactive, no commit check  [: exec(compile(fix(s), f'{tag}:{name}', 'exec'), g)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:c33", line 7, in <module>
+NameError: name 'B14' is not defined
+]
+dry-run 13 s
+== DRYRUN H1 PASS ==
