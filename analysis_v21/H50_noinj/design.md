@@ -46,3 +46,13 @@
 
 ## 4. 시간
 - 서버 CPU 약 0.5h(재현기 + 빌드 점검), GPU 0, 제출 0.
+
+## 5. 덧붙임 (09:5x, S1 지시 msg_e473974b4b6c, 재현기 결과를 보기 전에 커밋)
+- S1: `out/orchestration/research/R1_kaggle_public_20261213-1035.md` **R1c-01이 같은 카드**. 바꿀 자리 둘(inj · repel)과 근거를 함께 넣음. 토론 근거: [767025](https://www.kaggle.com/competitions/name-that-llm/discussion/767025)(Hungarian CV +0.107 → LB 0) · [755733](https://www.kaggle.com/competitions/name-that-llm/discussion/755733)("test passages per model is not equal") · [758516](https://www.kaggle.com/competitions/name-that-llm/discussion/758516)(같은 모델이 한 test 프롬프트에 두 번? 주최 답 없음) · [766920](https://www.kaggle.com/competitions/name-that-llm/discussion/766920)(묶음 평균 약 3글) + H14 LB 0.714.
+- **주 빌드를 V1 → V2로 바꿈(S1 지시)**: Av734noinj = Av734tp + 셀 24 `prm['cfg'] = dict(prm['cfg'], inj=False, repel=False)`(채점 때만, `_gcfg` · TRPRE 열쇠 그대로) + 셀 25 `GAUSS_SETTING`의 `inj=True, ... repel=True` → `inj=False, ... repel=False`. 셀 25는 `--comp_w 0.0`이라 무게 0(R75: 결정 바뀜 0행)이지만 S1 지시대로 같은 가정을 함께 끔. 그 밖의 바이트는 같음. V1(inj만)은 빌드하지 않음(재현기 표에는 남김).
+- R75 문턱은 V2에도 같게 걸음(F0 · F1 중 하나 ≥ 20행).
+- **R1c-01 틀을 재현기에 더함(결과 전 문턱, R1 카드 그대로)**:
+  - (a) A_full: train 2,699행 전체를 TF-IDF capped_agglo(thr 0.15)로 되찾은 묶음. train은 묶음당 18모델 한 번씩이라 끔 − 켬 Δ < 0이 정상. **Δ(V2) ≤ −0.010이면 '가정의 몫이 큼'**으로 적음(참고, 멈춤 조건 아님).
+  - (b) Qq: 진짜 묶음(되찾기 없음), 묶음 크기 1 ~ 4 균등. 첫 행은 prompt p에서; 다음 행은 확률 q로 **이미 든 모델 하나를 같은 fold의 다른 prompt에서** 가져오고(같은 모델 중복), 아니면 p의 새 모델 행. q ∈ {0, 0.2, 0.4}, 묶음 수 = prompt 수 × 1, 5번.
+  - **R1c-01 문턱**: Q0.4에서 V2 Δ ≥ +2 SD **그리고** Q0에서 V2 Δ ≥ −0.005 → LB 탐침 지지(R74 예외). 이것과 2장 LB 문턱(≥ 0.736 채택 · 0.735 v22 · 0.733 ~ 0.734 중립 · ≤ 0.732 닫음)은 그대로. R1 카드의 LB 문턱(0.733 ~ 0.735 묶음)과는 0.735 한 칸만 다르며, 2장(S1 T1 지시 'v22')을 따름.
+- R1c-02(같은 묶음 거의 같은 글 같은 라벨로 끌기)는 Av734noinj LB ≥ +0.002(≥ 0.736)일 때만 다음 판(S1).
