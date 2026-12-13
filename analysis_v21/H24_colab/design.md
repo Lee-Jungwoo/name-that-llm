@@ -131,3 +131,7 @@ T1 카드(S1 12-13 04:1x, task_5661d7fad822 / 자기 dispatch ctx_c5e13e0d45ac).
 ### R2C-03d PC 판별 목적판 (S1 10:3x; Colab MLE판 dev 0.840 → 0.680 뒤, 결과 전 커밋)
 - `atlas_pc_disc.py` + `run_pc_r2c03d.sh`: MLE 대신 **판별 목적** — 글마다 Claude 5 source의 토큰 평균 로그우도 lp_s를 로짓 lp_s / τ(τ 0.03, fusion json z_std 0.03 ~ 0.09 급)로 한 5-way CE(라벨 = 그 글의 source). Δb는 B 묶음(18 ~ 35) v/o만, A 출력은 글마다 5 source 경로 캐시(1,000글, 라벨당 200), 한 step = 글 1개 × B 통과 5번, lr 1e-4, seed 1, 30분. dev 50글(Colab l과 같은 프롬프트) 정확도 전 · 뒤.
 - 판정 = `judge_r2c03.py` 그대로(새 Claude 점수 claude_pcd.npy, 같은 문턱). 
+
+## 카드 H55g: v21-H55 K2 glm9v3 정직 OOF를 Colab T4로 (S1 11:3x; 결과 전 커밋)
+- `vm_run_h55g.sh` = run_pc55.sh glm9v3 꼴(probe_l24.py · pipe.py · HF zai-org/GLM-4-9B-0414 rev 645b8482 샤드 1 · 2 + index 잘라내기 그대로). 다른 점: 임베딩 GPU(`--embed_cpu 0`), 시계 T0(스크립트 시작) + 0.80h, 하드 52분. 입력 = out/v21/H55/pc_in/glm9v3_f0..f4 + SHA256SUMS_glm9v3.
+- 판정은 H55 design(b349c8e · bd12de3) 그대로: 재현 관문 G1(분할 찾기, 단독 BA 0.567 ~ 0.627) → Bq 위 Δ ≥ 2 SD ∧ 아래 > 0 (judge.py · measure_h55.py glm9v3, 서버).
