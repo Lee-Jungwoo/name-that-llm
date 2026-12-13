@@ -107,7 +107,7 @@ def judge():
             if k == 'lum' or k == 'lum_s2': continue
             r[f'{k}_vs_lum'] = p0a.paired(y, p['lum_s2' if k.endswith('_s2') else 'lum'], p[k], grp, rs)
         res[f'cover{cov}'] = r
-    A, B = res['cover0.247'], res['cover0.40']
+    A, B = res['cover0.247'], res['cover0.4']  # R55 코드 일치: f'{0.40}' = '0.4'
 
     def gate(k, sh):
         if f'{k}_vs_lum' not in A: return None
