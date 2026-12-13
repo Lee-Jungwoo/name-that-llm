@@ -1,0 +1,164 @@
+{
+ "design": "783faa2",
+ "slug": "ntl-v21-h76-q38rp75",
+ "gpus": [
+  "GPU 0: Tesla T4 (UUID: GPU-fbd38ee3-cfd2-ef34-4558-48ab97c4a27c)",
+  "GPU 1: Tesla T4 (UUID: GPU-355fd658-13bb-8d70-3e37-05a880070f30)"
+ ],
+ "rows": 1014,
+ "n_probe": 32,
+ "reader": "/kaggle/input/ntl-v21-h37-q38r-ds/q38r_reader.py",
+ "reader_sha": "14a7fc746b5e551394acfc54ab1b842dbe346e61c4d5d226ef1d5c3f995488ba",
+ "probe_ids_head": [
+  "01b5eec535ac",
+  "14afaad736d1",
+  "28e35db152b1"
+ ],
+ "a_env": {
+  "wheels": [
+   "/kaggle/input/nlm-offline-wheels/bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl",
+   "/kaggle/input/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts/qwen38-offline-linux/bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl"
+  ],
+  "bnb_import_rc": 1,
+  "bnb": "",
+  "err": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import bitsandbytes as b; print(b.__version__)\n    ^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'bitsandbytes'",
+  "pip_dry_rc": 1,
+  "pip_dry_err": "ERROR: Cannot install bitsandbytes 0.50.2 (from /kaggle/input/nlm-offline-wheels/bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl) and bitsandbytes 0.50.2 (from /kaggle/input/ntl-olmo2-native24-final-inference-assets/name-that-llm-artifacts/qwen38-offline-linux/bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl) because these package versions have conflicting dependencies.\nERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts\n"
+ },
+ "a": {
+  "rc": 1,
+  "wall_s": 117.3,
+  "smi_peak_mib": {
+   "0": 0,
+   "1": 0
+  },
+  "log_tail": [
+   "    model, tok, staged, load_s = load_all(loc, a.temp, a.local); REC['load_s'] = round(load_s, 1)",
+   "                                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^",
+   "  File \"/kaggle/input/ntl-v21-h37-q38r-ds/q38r_reader.py\", line 346, in load_all",
+   "    model = load_backbone(folder)",
+   "  File \"/kaggle/input/ntl-v21-h37-q38r-ds/q38r_reader.py\", line 222, in load_backbone",
+   "    model, info = TextOnly.from_pretrained(folder, config=cfg, local_files_only=True, dtype=dtype or torch.float16, attn_implementation='sdpa',",
+   "                  ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+   "                                           output_loading_info=True, **kw)",
+   "                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+   "  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 4234, in from_pretrained",
+   "    hf_quantizer, config, device_map = get_hf_quantizer(",
+   "                                       ~~~~~~~~~~~~~~~~^",
+   "        config, quantization_config, device_map, weights_only, user_agent, gguf_file=gguf_file",
+   "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+   "    )",
+   "    ^",
+   "  File \"/usr/local/lib/python3.13/dist-packages/transformers/quantizers/auto.py\", line 378, in get_hf_quantizer",
+   "    hf_quantizer.validate_environment(",
+   "    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^",
+   "        device_map=device_map,",
+   "        ^^^^^^^^^^^^^^^^^^^^^^",
+   "        weights_only=weights_only,",
+   "        ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+   "    )",
+   "    ^",
+   "  File \"/usr/local/lib/python3.13/dist-packages/transformers/quantizers/quantizer_bnb_4bit.py\", line 62, in validate_environment",
+   "    raise ImportError(",
+   "        f\"Using `bitsandbytes` 4-bit quantization requires bitsandbytes: `pip install -U bitsandbytes>={BITSANDBYTES_MIN_VERSION}`\"",
+   "    )",
+   "ImportError: Using `bitsandbytes` 4-bit quantization requires bitsandbytes: `pip install -U bitsandbytes>=0.46.1`"
+  ],
+  "bnb_error": true
+ },
+ "a_gates": {
+  "1_rc0_all_scored_1014": false,
+  "2_load_s_le_600": false,
+  "3_s_row_le_0.95": false,
+  "4_acc32_ge_0.90": false,
+  "5_gpu_peak_le_14336MiB": true
+ },
+ "b_bnb": {
+  "wheels": 2,
+  "wheel": "/kaggle/input/nlm-offline-wheels/bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl",
+  "target": "/kaggle/temp/q38r_bnb",
+  "pip_rc": 0,
+  "pip_err": "",
+  "installed": true
+ },
+ "b_env": {
+  "bnb_import_rc": 0,
+  "bnb": "0.50.2 /kaggle/temp/q38r_bnb/bitsandbytes/__init__.py",
+  "err": ""
+ },
+ "b": {
+  "rc": 0,
+  "wall_s": 796.9,
+  "smi_peak_mib": {
+   "0": 14885,
+   "1": 14849
+  },
+  "log_tail": [
+   "[q38r 09:33:17 |   1.3 min] staged base {'lm_gb': 15.11, 'free_gb': 2698.207, 'n_lm': 3330, 'path': 'copy', 's': 68.9}",
+   "[transformers] \u001b[1mTextOnly LOAD REPORT\u001b[0m from: /kaggle/temp/q38r_base",
+   "Key          | Status  | ",
+   "-------------+---------+-",
+   "score.weight | MISSING | ",
+   "Notes:",
+   "- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.",
+   "[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.",
+   "[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.",
+   "[q38r 09:35:37 |   3.6 min] q38r: 208/1014 | 0.301 s/row",
+   "[q38r 09:36:39 |   4.7 min] q38r: 368/1014 | 0.340 s/row",
+   "[q38r 09:37:41 |   5.7 min] q38r: 496/1014 | 0.378 s/row",
+   "[q38r 09:38:49 |   6.8 min] q38r: 608/1014 | 0.420 s/row",
+   "[q38r 09:39:57 |   8.0 min] q38r: 704/1014 | 0.458 s/row",
+   "[q38r 09:41:02 |   9.1 min] q38r: 784/1014 | 0.496 s/row",
+   "[q38r 09:42:18 |  10.3 min] q38r: 864/1014 | 0.537 s/row",
+   "[q38r 09:43:26 |  11.5 min] q38r: 928/1014 | 0.573 s/row",
+   "[q38r 09:44:41 |  12.7 min] q38r: 992/1014 | 0.612 s/row",
+   "[q38r 09:45:11 |  13.2 min] q38r: 1014/1014 | 0.629 s/row",
+   "== Q38R DONE {\"load_s\": 151.6, \"total_s\": 792.8} {\"halvings\": 0, \"deadline_hit\": false, \"score_s\": 637.5, \"rows\": 1014, \"scored\": 1014, \"nonfinite\": 0, \"s_per_row\": 0.6287214866521561, \"mean_tokens\": 147.5966469428008} =="
+  ],
+  "bnb_error": false,
+  "load_s": 151.6,
+  "stage": {
+   "lm_gb": 15.11,
+   "free_gb": 2698.207,
+   "n_lm": 3330,
+   "path": "copy",
+   "s": 68.9
+  },
+  "versions": {
+   "torch": "2.11.0+cu130",
+   "transformers": "5.20.2"
+  },
+  "transformers_from": "image",
+  "alloc_after_load_gib": [
+   7.86,
+   6.22
+  ],
+  "total_s": 792.8,
+  "score": {
+   "halvings": 0,
+   "deadline_hit": false,
+   "score_s": 637.5,
+   "rows": 1014,
+   "scored": 1014,
+   "nonfinite": 0,
+   "s_per_row": 0.6287214866521561,
+   "mean_tokens": 147.5966469428008
+  },
+  "rows": 1014,
+  "scored": 1014,
+  "n32": 32,
+  "acc32": 0.96875,
+  "acc_all_in_sample": 0.9733727810650887
+ },
+ "b_gates": {
+  "1_rc0_all_scored_1014": true,
+  "2_load_s_le_600": true,
+  "3_s_row_le_0.95": true,
+  "4_acc32_ge_0.90": true,
+  "5_gpu_peak_le_14336MiB": false
+ },
+ "gates_on": "b",
+ "PASS": false,
+ "h37_diagnosis": "reader fails in A environment: bitsandbytes",
+ "total_s": 934.1
+}

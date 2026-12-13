@@ -148,10 +148,19 @@ print(f"== H76 P75 END {'PASS' if REP['PASS'] else 'FAIL'} used={USED} == {REP['
 '''
 
 
+C_SKIP_A = '''# P75c (R55 re-probe): arm a is known from P75b v1 (A environment: pip ResolutionImpossible -> reader ImportError bitsandbytes); not rerun.
+REP['a'] = dict(rc='not rerun (P75b: ImportError bitsandbytes)', bnb_error=True, log_tail=[]); REP['a_gates'] = {'1_rc0_all_scored_1014': False}
+print('P75a not rerun (P75b result)', flush=True)
+'''
+
+
 def main():
+    ap = __import__('argparse').ArgumentParser(); ap.add_argument('--slug', default='ntl-v21-h76-q38rp75'); ap.add_argument('--only-b', action='store_true')
+    ap.add_argument('--job', default='v21_h76_p75'); ap.add_argument('--kdir', default='kernel_p75'); a = ap.parse_args()
+    global SLUG; SLUG = a.slug
     ok = True
-    a = json.loads(A_NB.read_text()); assert hashlib.sha256(A_NB.read_bytes()).hexdigest() == A_SHA
-    c9 = ''.join(a['cells'][9]['source']); assert c9.count(CELL9_WHEEL) == 1, 'cell 9 wheel line moved'
+    anb = json.loads(A_NB.read_text()); assert hashlib.sha256(A_NB.read_bytes()).hexdigest() == A_SHA
+    c9 = ''.join(anb['cells'][9]['source']); assert c9.count(CELL9_WHEEL) == 1, 'cell 9 wheel line moved'
     print('PASS cell 9 wheel line found byte for byte in Av734q38 (sha d0724c3e7d34)')
     tmpl = json.loads((ROOT / 'analysis_v21/H74_streamprobe/kernel_probe/ntl-v21-h74-streamprobe.ipynb').read_text())
     meta = tmpl['metadata']
@@ -159,7 +168,7 @@ def main():
     srcs = [('markdown', '# v21-H76 P75: q38r reader `--rows` path on 2x T4 (ours, design 783faa2)\n\nA = A\'s environment byte for byte; '
              'b = bitsandbytes for the reader env only (if a fails). Gates: rc 0 and 1,014 scored, load <= 600 s, s/row <= 0.95, 32-row accuracy >= 0.90, GPU peak <= 14 GiB.'),
             ('code', C_SETUP.replace('__SLUG__', SLUG)), ('code', C_A_PIP.replace('__CELL9__\n', CELL9_WHEEL)), ('code', C_FUNCS),
-            ('code', C_RUN_A), ('code', C_RUN_B.replace('__SNIPPET__\n', BNB_SNIPPET)), ('code', C_END)]
+            ('code', C_SKIP_A if a.only_b else C_RUN_A), ('code', C_RUN_B.replace('__SNIPPET__\n', BNB_SNIPPET)), ('code', C_END)]
     cells = []
     for kind, s in srcs:
         c = {'cell_type': kind, 'metadata': {}, 'source': s.splitlines(keepends=True)}
@@ -167,7 +176,7 @@ def main():
             c.update(execution_count=None, outputs=[]); compile(s if kind == 'code' else '', 'cell', 'exec')
         cells.append(c)
     nb = dict(cells=cells, metadata=meta, nbformat=4, nbformat_minor=4)
-    dst = HERE / 'kernel_p75'; dst.mkdir(exist_ok=True)
+    dst = HERE / a.kdir; dst.mkdir(exist_ok=True)
     (dst / f'{SLUG}.ipynb').write_text(json.dumps(nb, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     km = dict(id=f'blkbeansoymilk/{SLUG}', title=SLUG, code_file=f'{SLUG}.ipynb', language='python', kernel_type='notebook', is_private=True,
               enable_gpu=True, enable_tpu=False, enable_internet=False, keywords=[],
@@ -178,11 +187,11 @@ def main():
     print(('PASS' if not miss else 'FAIL'), 'probe inputs are all A (Av734q38) inputs', miss); ok &= not miss
     (dst / 'kernel-metadata.json').write_text(json.dumps(km, indent=2) + '\n')
     sha = hashlib.sha256((dst / f'{SLUG}.ipynb').read_bytes()).hexdigest()
-    req = dict(title='v21-H76 탐침 P75 (T4x2, GPU ≤ 1.0h, 제출 없음): q38r 판독기 --rows 길(채점 셀 명령) train 1,014행 · a = A 바퀴 그대로, a 실패면 b = 판독기 env 바퀴. 문턱 ①~⑤ (design 783faa2)',
-               requester_name='T1 v21-H76', requester_dispatch='ctx_9684262b74ca', kind='kaggle_kernel', job_id='v21_h76_p75',
-               kernel_dir='analysis_v21/H76_q38b/kernel_p75', download_dir='out/v21/H76/kernel_out_p75',
-               outputs=['out/v21/H76/kernel_out_p75/p75/report.json'], done_marker='== H76 P75 END', timeout_h=1.6)
-    (HERE / 'req').mkdir(exist_ok=True); (HERE / 'req/p75.json').write_text(json.dumps(req, ensure_ascii=False, indent=2) + '\n')
+    req = dict(title=('(P75c R55 다시 탐침: b 팔만, 판독기 env에 PYTORCH_CUDA_ALLOC_CONF=garbage_collection_threshold:0.8) ' if a.only_b else '') + 'v21-H76 탐침 P75 (T4x2, GPU ≤ 1.0h, 제출 없음): q38r 판독기 --rows 길(채점 셀 명령) train 1,014행 · a = A 바퀴 그대로, a 실패면 b = 판독기 env 바퀴. 문턱 ①~⑤ (design 783faa2)',
+               requester_name='T1 v21-H76', requester_dispatch='ctx_9684262b74ca', kind='kaggle_kernel', job_id=a.job,
+               kernel_dir=f'analysis_v21/H76_q38b/{a.kdir}', download_dir=f'out/v21/H76/kernel_out_{a.job[8:]}',
+               outputs=[f'out/v21/H76/kernel_out_{a.job[8:]}/p75/report.json'], done_marker='== H76 P75 END', timeout_h=1.6)
+    (HERE / 'req').mkdir(exist_ok=True); (HERE / f'req/{a.job[8:]}.json').write_text(json.dumps(req, ensure_ascii=False, indent=2) + '\n')
     sys.path.insert(0, str(ROOT / 'tools/exp_queue')); import expq
     errs = expq.validate(req, expq.Config(repo_root=str(ROOT)))[0]
     print(('PASS' if not errs else 'FAIL'), 'expq.validate', errs); ok &= not errs

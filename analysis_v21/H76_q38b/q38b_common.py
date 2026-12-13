@@ -5,6 +5,8 @@ one `pip install` (two same-byte copies are attached -> pip ResolutionImpossible
 Kaggle image has no bitsandbytes (H37 t41). The reader then cannot load the NF4 base. Here one wheel goes to its own --target folder and
 only the reader's env sees it (PYTHONPATH), so the main process stays as in A. Indented for the `try:` block of the q38r cell; needs the
 names _qg (glob), _qs (subprocess), _qsys (sys), os. Defines _qenv (env for the reader) and _qbnb_info (dict).
+P75c (R55, after P75b gate 5 FAIL on the nvidia-smi peak, no OOM): the reader env also gets PYTORCH_CUDA_ALLOC_CONF=garbage_collection_threshold:0.8
+so the caching allocator gives unused blocks back above 80 % of the card.
 """
 
 BNB_SNIPPET = '''        # ours v21-H76: bitsandbytes for the reader subprocess only (A's cell 9 installs nothing: two same-byte wheels -> pip ResolutionImpossible)
@@ -17,6 +19,7 @@ BNB_SNIPPET = '''        # ours v21-H76: bitsandbytes for the reader subprocess 
             _qbnb_info.update(pip_rc=_qpip.returncode, pip_err=_qpip.stderr[-300:])
         _qbnb_info['installed'] = os.path.isdir(os.path.join(_qbnb, 'bitsandbytes'))
         _qenv = dict(os.environ, PYTHONPATH=_qbnb + (os.pathsep + os.environ['PYTHONPATH'] if os.environ.get('PYTHONPATH') else ''))
+        _qenv['PYTORCH_CUDA_ALLOC_CONF'] = 'garbage_collection_threshold:0.8'   # ours v21-H76 P75c (R55): P75b nvidia-smi peak 14,885 MiB > 14,336 (cache)
         print('Q38R bnb for the reader:', _qbnb_info, flush=True)
 '''
 
