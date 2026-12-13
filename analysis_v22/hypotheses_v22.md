@@ -39,4 +39,4 @@
 |---|---|---|---|
 | (v21에서 이어짐) | v21-H83 Av734q38b2(A 위 q38r, R88 PASS) — 12-14 09:02 제출 예약, 'Avkir 위 q38r 관문' 칸 | +0.002 ~ +0.006 × 0.45 | 예약 |
 | (v21에서 이어짐) | v21-H85 Gemma-2-9B L26 NF4 LoRA 정직 5 fold(PC 밤샘, 07:50 fold 끝 예정) | — | 진행 |
-| (v21에서 이어짐) | v21-H89 Colab 이어 하기 작은 판독기 5 fold(스크립트 준비) | — | 진행 |
+| (v21에서 이어짐) | v21-H89 Colab 이어 하기 Llama-3.2-3B NF4 LoRA 정직 5 fold(design 7092fbe · 코드 7f58938, CPU dry-run 끊김 → 이어 감 PASS) | — | 스크립트 준비 끝, 다음 Colab 세션부터 relay |
