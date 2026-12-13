@@ -1,0 +1,50 @@
+PASS av734tppre: one ipynb in base dir  [['ntl-v21-h11-av734tp.ipynb']]
+av734tppre: base analysis_v21/H15_av734tp/kernel_Av734tp/ntl-v21-h11-av734tp.ipynb sha256 1a7a4139b77e1410403968881096fcc057431ac95196bfa086b3c2f514a4a9c3
+PASS av734tppre: base file = json.dumps(indent=1, ensure_ascii=False) + newline (byte diff valid)
+PASS av734tppre: old line occurs exactly once: '--final-logits', FINAL_LOGITS, '--post-logits', '/kaggle/te…  [[(32, 6)]]
+PASS av734tppre: old line occurs exactly once: CLM_ENABLED, CLM_W, CLM_MAX_CHANGED, CLM_BS = True, 0.5, 0.2…  [[(37, 4)]]
+PASS av734tppre: old line occurs exactly once: _styled = style_decisions(_q.text.to_numpy()[_ix], _full_sco…  [[(37, 252)]]
+PASS av734tppre: style_decisions called once, CLM_W in 4 decision lines
+PASS av734tppre: only cells [32, 37] changed; cell count · nb metadata · cell metadata/outputs same  [[32, 37]]
+PASS av734tppre: changed lines in cells = 3 old → 4 new (exactly the patch)  [-3 +4]
+PASS av734tppre: code (comments stripped) differs only in constant tokens  [([("'0.50'", "'0.55'")], [('0.5', '0.6')], [('CLM_W', 'STYLE_SCALE')])]
+PASS av734tppre: file byte diff — only the JSON lines of the changed cells differ, and inside them only the 3 → 4 patch lines  [{'file_lines': '-2 +2', 'inner': '-3 +4'}]
+PASS av734tppre: old lines present in V46 (lightningv08 original)
+PASS av734tppre: proamari copy sha pinned
+PASS av734tppre: new lines' code == proamari (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS av734tppre: leoprovorov copy sha pinned
+PASS av734tppre: new lines' code == leoprovorov (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS av734tppre: R80 compile — every code cell same compile result as base, patched cells compile  [{'ok': 38, 'bad': 0, 'skip': 0}]
+PASS av734tppre: R80 constants exec — CLM_W 0.6, STYLE_SCALE 0.5, CLM_ENABLED True, MAX_CHANGED 0.25, BS 8  [{'CLM_ENABLED': True, 'CLM_W': 0.6, 'CLM_MAX_CHANGED': 0.25, 'CLM_BS': 8, 'STYLE_SCALE': 0.5}]
+PASS av734tppre: R80 STYLE_SCALE defined once at top level before its one use  [([6], [254])]
+PASS av734tppre: R80 argparse on real _cmd — hybrid_alpha 0.50 → 0.55, every other arg same (max_cover 0.40)  [{'hybrid_alpha': (0.5, 0.55)}]
+PASS av734tppre: R80 compute_hybrid_delta — 0.55 enters as (1-α)·w18·ll + α·w3·m3, differs from base, ramp max α+0.10 = 0.65 ≤ 1  [{'maxdiff_vs_base': 0.09471979289188209}]
+PASS av734tppre: metadata vs base only id · title · code_file (same dataset/model/kernel sources); private, T4, no internet  [['id', 'title', 'code_file']]
+PASS av734tppre: written ipynb round-trips (bytes == built)
+[expq] 남의 출처 42개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources tbn12321/glm53-iq3xxs-segs-a-mirror2, dataset_sources tbn12321/glm53-iq3xxs-segs-b-mirror2, dataset_sources tbn12321/glm53-flash-iq3xxs-segs-mirror2, dataset_sources dhruvtibarewal/nlm-l24-adapters, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources seyitkaangunes/ntl-extra-api-passages, dataset_sources abdullah1afify/ntl-generations, dataset_sources dophuchung/ntl-proxy-generations …
+PASS av734tppre: expq.validate 0 errors (2 files)
+av734tppre ipynb sha a327caf7772267b9effa786a95a79095b8c08374b9f35954e2456aa162f44a72
+{
+ "analysis_v21/H15_av734tp/kernel_Av734tp": {
+  "base": "analysis_v21/H15_av734tp/kernel_Av734tp/ntl-v21-h11-av734tp.ipynb",
+  "base_sha": "1a7a4139b77e1410403968881096fcc057431ac95196bfa086b3c2f514a4a9c3",
+  "changed_cells": [
+   32,
+   37
+  ],
+  "patch": {
+   "hybrid_alpha": [
+    0.5,
+    0.55
+   ],
+   "CLM_W": [
+    0.5,
+    0.6
+   ],
+   "STYLE_SCALE": 0.5
+  },
+  "ipynb_sha256": "a327caf7772267b9effa786a95a79095b8c08374b9f35954e2456aa162f44a72",
+  "slug": "blkbeansoymilk/ntl-v21-h72-av734tppre"
+ }
+}
+== MAKE H72 PASS ==

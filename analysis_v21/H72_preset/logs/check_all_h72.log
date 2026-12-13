@@ -1,0 +1,287 @@
+PASS kernel_Av734tp: one ipynb in base dir  [['ntl-v21-h11-av734tp.ipynb']]
+kernel_Av734tp: base analysis_v21/H15_av734tp/kernel_Av734tp/ntl-v21-h11-av734tp.ipynb sha256 1a7a4139b77e1410403968881096fcc057431ac95196bfa086b3c2f514a4a9c3
+PASS kernel_Av734tp: base file = json.dumps(indent=1, ensure_ascii=False) + newline (byte diff valid)
+PASS kernel_Av734tp: old line occurs exactly once: '--final-logits', FINAL_LOGITS, '--post-logits', '/kaggle/te…  [[(32, 6)]]
+PASS kernel_Av734tp: old line occurs exactly once: CLM_ENABLED, CLM_W, CLM_MAX_CHANGED, CLM_BS = True, 0.5, 0.2…  [[(37, 4)]]
+PASS kernel_Av734tp: old line occurs exactly once: _styled = style_decisions(_q.text.to_numpy()[_ix], _full_sco…  [[(37, 252)]]
+PASS kernel_Av734tp: style_decisions called once, CLM_W in 4 decision lines
+PASS kernel_Av734tp: only cells [32, 37] changed; cell count · nb metadata · cell metadata/outputs same  [[32, 37]]
+PASS kernel_Av734tp: changed lines in cells = 3 old → 4 new (exactly the patch)  [-3 +4]
+PASS kernel_Av734tp: code (comments stripped) differs only in constant tokens  [([("'0.50'", "'0.55'")], [('0.5', '0.6')], [('CLM_W', 'STYLE_SCALE')])]
+PASS kernel_Av734tp: file byte diff — only the JSON lines of the changed cells differ, and inside them only the 3 → 4 patch lines  [{'file_lines': '-2 +2', 'inner': '-3 +4'}]
+PASS kernel_Av734tp: old lines present in V46 (lightningv08 original)
+PASS kernel_Av734tp: proamari copy sha pinned
+PASS kernel_Av734tp: new lines' code == proamari (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_Av734tp: leoprovorov copy sha pinned
+PASS kernel_Av734tp: new lines' code == leoprovorov (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_Av734tp: R80 compile — every code cell same compile result as base, patched cells compile  [{'ok': 38, 'bad': 0, 'skip': 0}]
+PASS kernel_Av734tp: R80 constants exec — CLM_W 0.6, STYLE_SCALE 0.5, CLM_ENABLED True, MAX_CHANGED 0.25, BS 8  [{'CLM_ENABLED': True, 'CLM_W': 0.6, 'CLM_MAX_CHANGED': 0.25, 'CLM_BS': 8, 'STYLE_SCALE': 0.5}]
+PASS kernel_Av734tp: R80 STYLE_SCALE defined once at top level before its one use  [([6], [254])]
+PASS kernel_Av734tp: R80 argparse on real _cmd — hybrid_alpha 0.50 → 0.55, every other arg same (max_cover 0.40)  [{'hybrid_alpha': (0.5, 0.55)}]
+PASS kernel_Av734tp: R80 compute_hybrid_delta — 0.55 enters as (1-α)·w18·ll + α·w3·m3, differs from base, ramp max α+0.10 = 0.65 ≤ 1  [{'maxdiff_vs_base': 0.09471979289188209}]
+PASS kernel_Av734q38: one ipynb in base dir  [['ntl-v21-h37-av734q38.ipynb']]
+kernel_Av734q38: base analysis_v21/H37_q38r/kernel_Av734q38/ntl-v21-h37-av734q38.ipynb sha256 d0724c3e7d34e58f78d0ed6ba7b81100a01bc26e2e9cd5e5510b825fd32fa6e3
+PASS kernel_Av734q38: base file = json.dumps(indent=1, ensure_ascii=False) + newline (byte diff valid)
+PASS kernel_Av734q38: old line occurs exactly once: '--final-logits', FINAL_LOGITS, '--post-logits', '/kaggle/te…  [[(33, 6)]]
+PASS kernel_Av734q38: old line occurs exactly once: CLM_ENABLED, CLM_W, CLM_MAX_CHANGED, CLM_BS = True, 0.5, 0.2…  [[(38, 4)]]
+PASS kernel_Av734q38: old line occurs exactly once: _styled = style_decisions(_q.text.to_numpy()[_ix], _full_sco…  [[(38, 252)]]
+PASS kernel_Av734q38: style_decisions called once, CLM_W in 4 decision lines
+PASS kernel_Av734q38: only cells [33, 38] changed; cell count · nb metadata · cell metadata/outputs same  [[33, 38]]
+PASS kernel_Av734q38: changed lines in cells = 3 old → 4 new (exactly the patch)  [-3 +4]
+PASS kernel_Av734q38: code (comments stripped) differs only in constant tokens  [([("'0.50'", "'0.55'")], [('0.5', '0.6')], [('CLM_W', 'STYLE_SCALE')])]
+PASS kernel_Av734q38: file byte diff — only the JSON lines of the changed cells differ, and inside them only the 3 → 4 patch lines  [{'file_lines': '-2 +2', 'inner': '-3 +4'}]
+PASS kernel_Av734q38: old lines present in V46 (lightningv08 original)
+PASS kernel_Av734q38: proamari copy sha pinned
+PASS kernel_Av734q38: new lines' code == proamari (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_Av734q38: leoprovorov copy sha pinned
+PASS kernel_Av734q38: new lines' code == leoprovorov (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_Av734q38: R80 compile — every code cell same compile result as base, patched cells compile  [{'ok': 39, 'bad': 0, 'skip': 0}]
+PASS kernel_Av734q38: R80 constants exec — CLM_W 0.6, STYLE_SCALE 0.5, CLM_ENABLED True, MAX_CHANGED 0.25, BS 8  [{'CLM_ENABLED': True, 'CLM_W': 0.6, 'CLM_MAX_CHANGED': 0.25, 'CLM_BS': 8, 'STYLE_SCALE': 0.5}]
+PASS kernel_Av734q38: R80 STYLE_SCALE defined once at top level before its one use  [([6], [254])]
+PASS kernel_Av734q38: R80 argparse on real _cmd — hybrid_alpha 0.50 → 0.55, every other arg same (max_cover 0.40)  [{'hybrid_alpha': (0.5, 0.55)}]
+PASS kernel_Av734q38: R80 compute_hybrid_delta — 0.55 enters as (1-α)·w18·ll + α·w3·m3, differs from base, ramp max α+0.10 = 0.65 ≤ 1  [{'maxdiff_vs_base': 0.09471979289188209}]
+PASS kernel_Av734tpkim: one ipynb in base dir  [['ntl-v21-h56-av734tpkim.ipynb']]
+kernel_Av734tpkim: base analysis_v21/H56_kimint4/kernel_Av734tpkim/ntl-v21-h56-av734tpkim.ipynb sha256 eaba1745d271121def1912206131641147c70428896f38899308289bce1899b5
+PASS kernel_Av734tpkim: base file = json.dumps(indent=1, ensure_ascii=False) + newline (byte diff valid)
+PASS kernel_Av734tpkim: old line occurs exactly once: '--final-logits', FINAL_LOGITS, '--post-logits', '/kaggle/te…  [[(47, 6)]]
+PASS kernel_Av734tpkim: old line occurs exactly once: CLM_ENABLED, CLM_W, CLM_MAX_CHANGED, CLM_BS = True, 0.5, 0.2…  [[(53, 4)]]
+PASS kernel_Av734tpkim: old line occurs exactly once: _styled = style_decisions(_q.text.to_numpy()[_ix], _full_sco…  [[(53, 252)]]
+PASS kernel_Av734tpkim: style_decisions called once, CLM_W in 4 decision lines
+PASS kernel_Av734tpkim: only cells [47, 53] changed; cell count · nb metadata · cell metadata/outputs same  [[47, 53]]
+PASS kernel_Av734tpkim: changed lines in cells = 3 old → 4 new (exactly the patch)  [-3 +4]
+PASS kernel_Av734tpkim: code (comments stripped) differs only in constant tokens  [([("'0.50'", "'0.55'")], [('0.5', '0.6')], [('CLM_W', 'STYLE_SCALE')])]
+PASS kernel_Av734tpkim: file byte diff — only the JSON lines of the changed cells differ, and inside them only the 3 → 4 patch lines  [{'file_lines': '-2 +2', 'inner': '-3 +4'}]
+PASS kernel_Av734tpkim: old lines present in V46 (lightningv08 original)
+PASS kernel_Av734tpkim: proamari copy sha pinned
+PASS kernel_Av734tpkim: new lines' code == proamari (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_Av734tpkim: leoprovorov copy sha pinned
+PASS kernel_Av734tpkim: new lines' code == leoprovorov (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_Av734tpkim: R80 compile — every code cell same compile result as base, patched cells compile  [{'ok': 53, 'bad': 0, 'skip': 1}]
+PASS kernel_Av734tpkim: R80 constants exec — CLM_W 0.6, STYLE_SCALE 0.5, CLM_ENABLED True, MAX_CHANGED 0.25, BS 8  [{'CLM_ENABLED': True, 'CLM_W': 0.6, 'CLM_MAX_CHANGED': 0.25, 'CLM_BS': 8, 'STYLE_SCALE': 0.5}]
+PASS kernel_Av734tpkim: R80 STYLE_SCALE defined once at top level before its one use  [([6], [254])]
+PASS kernel_Av734tpkim: R80 argparse on real _cmd — hybrid_alpha 0.50 → 0.55, every other arg same (max_cover 0.40)  [{'hybrid_alpha': (0.5, 0.55)}]
+PASS kernel_Av734tpkim: R80 compute_hybrid_delta — 0.55 enters as (1-α)·w18·ll + α·w3·m3, differs from base, ramp max α+0.10 = 0.65 ≤ 1  [{'maxdiff_vs_base': 0.09471979289188209}]
+PASS kernel_Av734q38kim: one ipynb in base dir  [['ntl-v21-h56-av734q38kim.ipynb']]
+kernel_Av734q38kim: base analysis_v21/H56_kimint4/kernel_Av734q38kim/ntl-v21-h56-av734q38kim.ipynb sha256 b05d818a1f9fe5eaa70528eda97d5d5421f5f24453bfd25c8d9d2896aed45549
+PASS kernel_Av734q38kim: base file = json.dumps(indent=1, ensure_ascii=False) + newline (byte diff valid)
+PASS kernel_Av734q38kim: old line occurs exactly once: '--final-logits', FINAL_LOGITS, '--post-logits', '/kaggle/te…  [[(48, 6)]]
+PASS kernel_Av734q38kim: old line occurs exactly once: CLM_ENABLED, CLM_W, CLM_MAX_CHANGED, CLM_BS = True, 0.5, 0.2…  [[(54, 4)]]
+PASS kernel_Av734q38kim: old line occurs exactly once: _styled = style_decisions(_q.text.to_numpy()[_ix], _full_sco…  [[(54, 252)]]
+PASS kernel_Av734q38kim: style_decisions called once, CLM_W in 4 decision lines
+PASS kernel_Av734q38kim: only cells [48, 54] changed; cell count · nb metadata · cell metadata/outputs same  [[48, 54]]
+PASS kernel_Av734q38kim: changed lines in cells = 3 old → 4 new (exactly the patch)  [-3 +4]
+PASS kernel_Av734q38kim: code (comments stripped) differs only in constant tokens  [([("'0.50'", "'0.55'")], [('0.5', '0.6')], [('CLM_W', 'STYLE_SCALE')])]
+PASS kernel_Av734q38kim: file byte diff — only the JSON lines of the changed cells differ, and inside them only the 3 → 4 patch lines  [{'file_lines': '-2 +2', 'inner': '-3 +4'}]
+PASS kernel_Av734q38kim: old lines present in V46 (lightningv08 original)
+PASS kernel_Av734q38kim: proamari copy sha pinned
+PASS kernel_Av734q38kim: new lines' code == proamari (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_Av734q38kim: leoprovorov copy sha pinned
+PASS kernel_Av734q38kim: new lines' code == leoprovorov (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_Av734q38kim: R80 compile — every code cell same compile result as base, patched cells compile  [{'ok': 54, 'bad': 0, 'skip': 1}]
+PASS kernel_Av734q38kim: R80 constants exec — CLM_W 0.6, STYLE_SCALE 0.5, CLM_ENABLED True, MAX_CHANGED 0.25, BS 8  [{'CLM_ENABLED': True, 'CLM_W': 0.6, 'CLM_MAX_CHANGED': 0.25, 'CLM_BS': 8, 'STYLE_SCALE': 0.5}]
+PASS kernel_Av734q38kim: R80 STYLE_SCALE defined once at top level before its one use  [([6], [254])]
+PASS kernel_Av734q38kim: R80 argparse on real _cmd — hybrid_alpha 0.50 → 0.55, every other arg same (max_cover 0.40)  [{'hybrid_alpha': (0.5, 0.55)}]
+PASS kernel_Av734q38kim: R80 compute_hybrid_delta — 0.55 enters as (1-α)·w18·ll + α·w3·m3, differs from base, ramp max α+0.10 = 0.65 ≤ 1  [{'maxdiff_vs_base': 0.09471979289188209}]
+PASS kernel_av734notwin: one ipynb in base dir  [['ntl-v21-h71-av734notwin.ipynb']]
+kernel_av734notwin: base analysis_v21/H71_notwin/kernel_av734notwin/ntl-v21-h71-av734notwin.ipynb sha256 da4a94ee740f5fd6ec80af46bc3a2fcccda36b37fb8bf85114a60d1c3c3a2923
+PASS kernel_av734notwin: base file = json.dumps(indent=1, ensure_ascii=False) + newline (byte diff valid)
+PASS kernel_av734notwin: old line occurs exactly once: '--final-logits', FINAL_LOGITS, '--post-logits', '/kaggle/te…  [[(32, 6)]]
+PASS kernel_av734notwin: old line occurs exactly once: CLM_ENABLED, CLM_W, CLM_MAX_CHANGED, CLM_BS = True, 0.5, 0.2…  [[(37, 4)]]
+PASS kernel_av734notwin: old line occurs exactly once: _styled = style_decisions(_q.text.to_numpy()[_ix], _full_sco…  [[(37, 252)]]
+PASS kernel_av734notwin: style_decisions called once, CLM_W in 4 decision lines
+PASS kernel_av734notwin: only cells [32, 37] changed; cell count · nb metadata · cell metadata/outputs same  [[32, 37]]
+PASS kernel_av734notwin: changed lines in cells = 3 old → 4 new (exactly the patch)  [-3 +4]
+PASS kernel_av734notwin: code (comments stripped) differs only in constant tokens  [([("'0.50'", "'0.55'")], [('0.5', '0.6')], [('CLM_W', 'STYLE_SCALE')])]
+PASS kernel_av734notwin: file byte diff — only the JSON lines of the changed cells differ, and inside them only the 3 → 4 patch lines  [{'file_lines': '-2 +2', 'inner': '-3 +4'}]
+PASS kernel_av734notwin: old lines present in V46 (lightningv08 original)
+PASS kernel_av734notwin: proamari copy sha pinned
+PASS kernel_av734notwin: new lines' code == proamari (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_av734notwin: leoprovorov copy sha pinned
+PASS kernel_av734notwin: new lines' code == leoprovorov (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_av734notwin: R80 compile — every code cell same compile result as base, patched cells compile  [{'ok': 38, 'bad': 0, 'skip': 0}]
+PASS kernel_av734notwin: R80 constants exec — CLM_W 0.6, STYLE_SCALE 0.5, CLM_ENABLED True, MAX_CHANGED 0.25, BS 8  [{'CLM_ENABLED': True, 'CLM_W': 0.6, 'CLM_MAX_CHANGED': 0.25, 'CLM_BS': 8, 'STYLE_SCALE': 0.5}]
+PASS kernel_av734notwin: R80 STYLE_SCALE defined once at top level before its one use  [([6], [254])]
+PASS kernel_av734notwin: R80 argparse on real _cmd — hybrid_alpha 0.50 → 0.55, every other arg same (max_cover 0.40)  [{'hybrid_alpha': (0.5, 0.55)}]
+PASS kernel_av734notwin: R80 compute_hybrid_delta — 0.55 enters as (1-α)·w18·ll + α·w3·m3, differs from base, ramp max α+0.10 = 0.65 ≤ 1  [{'maxdiff_vs_base': 0.09471979289188209}]
+PASS kernel_av734noinj1notwin: one ipynb in base dir  [['ntl-v21-h71-av734noinj1notwin.ipynb']]
+kernel_av734noinj1notwin: base analysis_v21/H71_notwin/kernel_av734noinj1notwin/ntl-v21-h71-av734noinj1notwin.ipynb sha256 0d9a358276b33d9643033ee46dad577c9068f0b90778940207073aa41dd3c400
+PASS kernel_av734noinj1notwin: base file = json.dumps(indent=1, ensure_ascii=False) + newline (byte diff valid)
+PASS kernel_av734noinj1notwin: old line occurs exactly once: '--final-logits', FINAL_LOGITS, '--post-logits', '/kaggle/te…  [[(32, 6)]]
+PASS kernel_av734noinj1notwin: old line occurs exactly once: CLM_ENABLED, CLM_W, CLM_MAX_CHANGED, CLM_BS = True, 0.5, 0.2…  [[(37, 4)]]
+PASS kernel_av734noinj1notwin: old line occurs exactly once: _styled = style_decisions(_q.text.to_numpy()[_ix], _full_sco…  [[(37, 252)]]
+PASS kernel_av734noinj1notwin: style_decisions called once, CLM_W in 4 decision lines
+PASS kernel_av734noinj1notwin: only cells [32, 37] changed; cell count · nb metadata · cell metadata/outputs same  [[32, 37]]
+PASS kernel_av734noinj1notwin: changed lines in cells = 3 old → 4 new (exactly the patch)  [-3 +4]
+PASS kernel_av734noinj1notwin: code (comments stripped) differs only in constant tokens  [([("'0.50'", "'0.55'")], [('0.5', '0.6')], [('CLM_W', 'STYLE_SCALE')])]
+PASS kernel_av734noinj1notwin: file byte diff — only the JSON lines of the changed cells differ, and inside them only the 3 → 4 patch lines  [{'file_lines': '-2 +2', 'inner': '-3 +4'}]
+PASS kernel_av734noinj1notwin: old lines present in V46 (lightningv08 original)
+PASS kernel_av734noinj1notwin: proamari copy sha pinned
+PASS kernel_av734noinj1notwin: new lines' code == proamari (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_av734noinj1notwin: leoprovorov copy sha pinned
+PASS kernel_av734noinj1notwin: new lines' code == leoprovorov (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_av734noinj1notwin: R80 compile — every code cell same compile result as base, patched cells compile  [{'ok': 38, 'bad': 0, 'skip': 0}]
+PASS kernel_av734noinj1notwin: R80 constants exec — CLM_W 0.6, STYLE_SCALE 0.5, CLM_ENABLED True, MAX_CHANGED 0.25, BS 8  [{'CLM_ENABLED': True, 'CLM_W': 0.6, 'CLM_MAX_CHANGED': 0.25, 'CLM_BS': 8, 'STYLE_SCALE': 0.5}]
+PASS kernel_av734noinj1notwin: R80 STYLE_SCALE defined once at top level before its one use  [([6], [254])]
+PASS kernel_av734noinj1notwin: R80 argparse on real _cmd — hybrid_alpha 0.50 → 0.55, every other arg same (max_cover 0.40)  [{'hybrid_alpha': (0.5, 0.55)}]
+PASS kernel_av734noinj1notwin: R80 compute_hybrid_delta — 0.55 enters as (1-α)·w18·ll + α·w3·m3, differs from base, ramp max α+0.10 = 0.65 ≤ 1  [{'maxdiff_vs_base': 0.09471979289188209}]
+PASS kernel_av734noinj1: one ipynb in base dir  [['ntl-v21-h50-av734noinj1.ipynb']]
+kernel_av734noinj1: base analysis_v21/H50_noinj/kernel_av734noinj1/ntl-v21-h50-av734noinj1.ipynb sha256 1140b29ba9b31f180ae46bcecf0e443a0b6cee7923c50200b01a59682bd34c54
+PASS kernel_av734noinj1: base file = json.dumps(indent=1, ensure_ascii=False) + newline (byte diff valid)
+PASS kernel_av734noinj1: old line occurs exactly once: '--final-logits', FINAL_LOGITS, '--post-logits', '/kaggle/te…  [[(32, 6)]]
+PASS kernel_av734noinj1: old line occurs exactly once: CLM_ENABLED, CLM_W, CLM_MAX_CHANGED, CLM_BS = True, 0.5, 0.2…  [[(37, 4)]]
+PASS kernel_av734noinj1: old line occurs exactly once: _styled = style_decisions(_q.text.to_numpy()[_ix], _full_sco…  [[(37, 252)]]
+PASS kernel_av734noinj1: style_decisions called once, CLM_W in 4 decision lines
+PASS kernel_av734noinj1: only cells [32, 37] changed; cell count · nb metadata · cell metadata/outputs same  [[32, 37]]
+PASS kernel_av734noinj1: changed lines in cells = 3 old → 4 new (exactly the patch)  [-3 +4]
+PASS kernel_av734noinj1: code (comments stripped) differs only in constant tokens  [([("'0.50'", "'0.55'")], [('0.5', '0.6')], [('CLM_W', 'STYLE_SCALE')])]
+PASS kernel_av734noinj1: file byte diff — only the JSON lines of the changed cells differ, and inside them only the 3 → 4 patch lines  [{'file_lines': '-2 +2', 'inner': '-3 +4'}]
+PASS kernel_av734noinj1: old lines present in V46 (lightningv08 original)
+PASS kernel_av734noinj1: proamari copy sha pinned
+PASS kernel_av734noinj1: new lines' code == proamari (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_av734noinj1: leoprovorov copy sha pinned
+PASS kernel_av734noinj1: new lines' code == leoprovorov (areebbb V66 copy) lines  [[True, True, True, True]]
+PASS kernel_av734noinj1: R80 compile — every code cell same compile result as base, patched cells compile  [{'ok': 38, 'bad': 0, 'skip': 0}]
+PASS kernel_av734noinj1: R80 constants exec — CLM_W 0.6, STYLE_SCALE 0.5, CLM_ENABLED True, MAX_CHANGED 0.25, BS 8  [{'CLM_ENABLED': True, 'CLM_W': 0.6, 'CLM_MAX_CHANGED': 0.25, 'CLM_BS': 8, 'STYLE_SCALE': 0.5}]
+PASS kernel_av734noinj1: R80 STYLE_SCALE defined once at top level before its one use  [([6], [254])]
+PASS kernel_av734noinj1: R80 argparse on real _cmd — hybrid_alpha 0.50 → 0.55, every other arg same (max_cover 0.40)  [{'hybrid_alpha': (0.5, 0.55)}]
+PASS kernel_av734noinj1: R80 compute_hybrid_delta — 0.55 enters as (1-α)·w18·ll + α·w3·m3, differs from base, ramp max α+0.10 = 0.65 ≤ 1  [{'maxdiff_vs_base': 0.09471979289188209}]
+{
+ "analysis_v21/H15_av734tp/kernel_Av734tp": {
+  "base": "analysis_v21/H15_av734tp/kernel_Av734tp/ntl-v21-h11-av734tp.ipynb",
+  "base_sha": "1a7a4139b77e1410403968881096fcc057431ac95196bfa086b3c2f514a4a9c3",
+  "changed_cells": [
+   32,
+   37
+  ],
+  "patch": {
+   "hybrid_alpha": [
+    0.5,
+    0.55
+   ],
+   "CLM_W": [
+    0.5,
+    0.6
+   ],
+   "STYLE_SCALE": 0.5
+  }
+ },
+ "analysis_v21/H37_q38r/kernel_Av734q38": {
+  "base": "analysis_v21/H37_q38r/kernel_Av734q38/ntl-v21-h37-av734q38.ipynb",
+  "base_sha": "d0724c3e7d34e58f78d0ed6ba7b81100a01bc26e2e9cd5e5510b825fd32fa6e3",
+  "changed_cells": [
+   33,
+   38
+  ],
+  "patch": {
+   "hybrid_alpha": [
+    0.5,
+    0.55
+   ],
+   "CLM_W": [
+    0.5,
+    0.6
+   ],
+   "STYLE_SCALE": 0.5
+  }
+ },
+ "analysis_v21/H56_kimint4/kernel_Av734tpkim": {
+  "base": "analysis_v21/H56_kimint4/kernel_Av734tpkim/ntl-v21-h56-av734tpkim.ipynb",
+  "base_sha": "eaba1745d271121def1912206131641147c70428896f38899308289bce1899b5",
+  "changed_cells": [
+   47,
+   53
+  ],
+  "patch": {
+   "hybrid_alpha": [
+    0.5,
+    0.55
+   ],
+   "CLM_W": [
+    0.5,
+    0.6
+   ],
+   "STYLE_SCALE": 0.5
+  }
+ },
+ "analysis_v21/H56_kimint4/kernel_Av734q38kim": {
+  "base": "analysis_v21/H56_kimint4/kernel_Av734q38kim/ntl-v21-h56-av734q38kim.ipynb",
+  "base_sha": "b05d818a1f9fe5eaa70528eda97d5d5421f5f24453bfd25c8d9d2896aed45549",
+  "changed_cells": [
+   48,
+   54
+  ],
+  "patch": {
+   "hybrid_alpha": [
+    0.5,
+    0.55
+   ],
+   "CLM_W": [
+    0.5,
+    0.6
+   ],
+   "STYLE_SCALE": 0.5
+  }
+ },
+ "analysis_v21/H71_notwin/kernel_av734notwin": {
+  "base": "analysis_v21/H71_notwin/kernel_av734notwin/ntl-v21-h71-av734notwin.ipynb",
+  "base_sha": "da4a94ee740f5fd6ec80af46bc3a2fcccda36b37fb8bf85114a60d1c3c3a2923",
+  "changed_cells": [
+   32,
+   37
+  ],
+  "patch": {
+   "hybrid_alpha": [
+    0.5,
+    0.55
+   ],
+   "CLM_W": [
+    0.5,
+    0.6
+   ],
+   "STYLE_SCALE": 0.5
+  }
+ },
+ "analysis_v21/H71_notwin/kernel_av734noinj1notwin": {
+  "base": "analysis_v21/H71_notwin/kernel_av734noinj1notwin/ntl-v21-h71-av734noinj1notwin.ipynb",
+  "base_sha": "0d9a358276b33d9643033ee46dad577c9068f0b90778940207073aa41dd3c400",
+  "changed_cells": [
+   32,
+   37
+  ],
+  "patch": {
+   "hybrid_alpha": [
+    0.5,
+    0.55
+   ],
+   "CLM_W": [
+    0.5,
+    0.6
+   ],
+   "STYLE_SCALE": 0.5
+  }
+ },
+ "analysis_v21/H50_noinj/kernel_av734noinj1": {
+  "base": "analysis_v21/H50_noinj/kernel_av734noinj1/ntl-v21-h50-av734noinj1.ipynb",
+  "base_sha": "1140b29ba9b31f180ae46bcecf0e443a0b6cee7923c50200b01a59682bd34c54",
+  "changed_cells": [
+   32,
+   37
+  ],
+  "patch": {
+   "hybrid_alpha": [
+    0.5,
+    0.55
+   ],
+   "CLM_W": [
+    0.5,
+    0.6
+   ],
+   "STYLE_SCALE": 0.5
+  }
+ }
+}
+== MAKE H72 PASS ==
+
+real	0m15.594s
+user	0m10.881s
+sys	0m0.210s
