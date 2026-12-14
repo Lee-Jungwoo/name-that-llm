@@ -328,7 +328,12 @@ def check_s4(a):
         # 사용자 12-09 Colab 접음: 빔·queued-no-running·세션 비교(colab CLI 호출)·running/failed 검사를 건너뜀
         if os.path.exists(MISMATCH_STATE):  # 다시 열 때 옛 불일치 시각으로 바로 ALARM 나지 않게
             os.remove(MISMATCH_STATE)
-        say("OK", "s4", "Colab 접음(사용자 12-09)")
+        try:
+            with open(os.path.join(ORCH, CLOSED_MARK)) as f:
+                first_line = f.readline().strip()
+        except (OSError, ValueError):
+            first_line = ""
+        say("OK", "s4", f"Colab 비움: {first_line[:120]}" if first_line else "Colab 접음(사용자 12-09)")
         return
     for qt, qd, r in run:
         logs = [os.path.join(ROOT, p.strip()) for p in r[6].split(",")]
