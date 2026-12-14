@@ -8031,3 +8031,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - design `33fbdc5` · A1 `9c3aa82`(WSL GPU mapping 오류 → max_len 256) · A2 `c89bb8a`(v22 기준 R18). result `analysis_v21/H85_overnight/result.md`.
 - 베이스 `google/gemma-2-9b` 공식 rev 33c19302(Gemma ToU) 앞 26/42층. Stage 1 Open Pool 표본 45,000행(train 행 0) 1 epoch(감시 BA 0.349 → 0.541), Stage 2 B0 fold 2 epoch. OOF BA18 0.5742(fold 0.561 ~ 0.597), Stage-1만 0.5272.
 - Bn 위 nested Δ −0.0022(2 SD 0.0041, 고침 12 / 망침 18, w 0 ~ 0.1), Cq −0.0011. 공개 rl_gemma2_9b_v5(단독 0.646, +0.0067)보다 약함. PC 27B 베이스 지움(19 G).
+
+## 실험 21-H89. Colab 이어 하기 판독기: Llama-3.2-3B NF4 LoRA 18-way 정직 5 fold OOF — 기각 제안, Bn Δ −0.0019 [−0.0056, +0.0018] (Colab T4 185분 + PC GPU 96분, 받기 6.4 G × 2, 서버 CPU 약 10분, 제출 0)
+- design `7092fbe` · 코드 · dry-run `7f58938` · A2 `82f5524`(fold 나눔) · A3 `b413631`(Colab 사라짐 → PC) · result `ede0749`(`analysis_v21/H89_colabrelay/result.md`).
+- 베이스 `unsloth/Llama-3.2-3B` rev d4446454(조각 sha256 = 공식 meta-llama, Llama 3.2 Community License) 28층 전부. 자료 · 틀은 H85와 같습니다(Stage 1 pool 1 epoch 11,025스텝, Stage 2 B0 fold 2 epoch).
+- Colab relay(1h 청크 · 8분 ckpt를 서버로)로 Stage 1 10,630스텝까지 돌았고, 세션이 사라진 뒤 PC가 서버 ckpt에서 이어 받았습니다. 감시 BA18 0.341 → 0.517, OOF BA18 0.5501, Stage-1만 0.4964.
+- Bn 위 nested Δ −0.0019(2 SD 0.0034, 고침 8 / 망침 13), Cq 위 w 0, Bn+H85 위 −0.0007. H85(Gemma-9B −0.0022)와 함께 작은 다른 계열 LoRA 판독기 갈래를 닫자고 제안합니다.
