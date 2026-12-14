@@ -1,0 +1,24 @@
+### non-writefile code
+--- 
++++ 
+@@ -1 +1 @@
+-MIX_FROM = 10  # Use 19 for the original size policy.
++MIX_FROM = 6  # [ours, V3] exact/approx mixture from 6 texts (source: 10; 19 = original size policy)
+@@ -1127,0 +1128,17 @@
++# [ours] Read-only summary of the file Kaggle scores; it never writes or changes the submission.
++try:
++    import pandas as pd
++    from pathlib import Path
++    _pred = pd.read_parquet(OUT)
++    _tab = pd.concat([_pred.model.value_counts(normalize=True).rename('pred_share'),
++                      pd.read_csv(Path(DATA) / 'train.csv').model.value_counts(normalize=True).rename('train_share')],
++                     axis=1).fillna(0.0).sort_values('pred_share', ascending=False)
++    _tab['ratio'] = _tab.pred_share / _tab.train_share.where(_tab.train_share > 0)
++    _tab['lab'] = [m.split('-')[0] for m in _tab.index]
++    print(f'{len(_pred)} predictions, {_pred.model.nunique()} of {len(_tab)} labels used')
++    print(_tab.round(3).to_string())
++    print()
++    print(_tab.groupby('lab')[['pred_share', 'train_share']].sum().round(3).to_string())
++except Exception as _e:
++    print('summary skipped:', _e)
++

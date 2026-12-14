@@ -1,0 +1,462 @@
+{
+ "banany338/name-that-llm-0-738-explained-readers-glm-kimi": {
+  "best": {
+   "best": 0.738,
+   "scriptVersionId": 382548601,
+   "verDate": "2026-12-14T04:03:30.120Z",
+   "licenseName": null,
+   "medal": "SILVER"
+  },
+  "versions": [
+   {
+    "v": 1,
+    "id": 246495390,
+    "name": "V1: 0.735 code unchanged + guide + summary cell",
+    "status": "COMPLETE",
+    "date": "2026-12-12T17:31",
+    "run_s": 140,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 2,
+    "id": 247053568,
+    "name": "V2: 0.737 code (Kimi + ATLAS) unchanged + guide",
+    "status": "COMPLETE",
+    "date": "2026-12-13T17:15",
+    "run_s": 21,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 3,
+    "id": 247255985,
+    "name": "V3: 0.737 + MIX_FROM 6 (exact mix from 6 texts)",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "date": "2026-12-14T02:57",
+    "run_s": 0,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 4,
+    "id": 247267750,
+    "name": "V3: 0.737 + MIX_FROM 6 (exact mix from 6 texts)",
+    "status": "COMPLETE",
+    "date": "2026-12-14T03:32",
+    "run_s": 21,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 5,
+    "id": 247268792,
+    "name": "V5: 0.737 + CLM_W 0.70 (GPT sibling LM louder)",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "date": "2026-12-14T03:35",
+    "run_s": 0,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 6,
+    "id": 247269721,
+    "name": "V6: 0.737 + n_exact 7 (exact posterior to 7 texts)",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "date": "2026-12-14T03:37",
+    "run_s": 0,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 7,
+    "id": 247279301,
+    "name": "V7: 0.737 + CLM_W 0.70 (GPT sibling LM louder)",
+    "status": "COMPLETE",
+    "date": "2026-12-14T04:03",
+    "run_s": 21,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 8,
+    "id": 247514902,
+    "name": "V8: MIX_FROM 6 (0.738) + n_exact 7",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "date": "2026-12-14T13:17",
+    "run_s": 0,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 9,
+    "id": 247527893,
+    "name": "V9: MIX_FROM 6 (0.738) + n_exact 7",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "date": "2026-12-14T13:44",
+    "run_s": 0,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   }
+  ],
+  "raw_keys": [
+   "author",
+   "blob",
+   "currentUrlSlug",
+   "kernelAuthorUserName",
+   "run",
+   "version",
+   "viewerUrl"
+  ]
+ },
+ "kirilltym/glm-kimi-atlas-which-vote-changed-the-score": {
+  "best": {
+   "best": 0.736,
+   "scriptVersionId": 382828336,
+   "verDate": "2026-12-14T16:04:06.233Z",
+   "licenseName": null,
+   "medal": "SILVER"
+  },
+  "versions": [
+   {
+    "v": 1,
+    "id": 220152126,
+    "name": "CE15 and exact decoder - holdout frozen",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "date": "2026-10-15T22:36",
+    "run_s": 334,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 2,
+    "id": 220152997,
+    "name": "CE15 exact decoder - cached frozen train",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "date": "2026-10-15T22:41",
+    "run_s": 343,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 3,
+    "id": 220153887,
+    "name": "CE15 exact cached - CPU threads 4",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "date": "2026-10-15T22:46",
+    "run_s": 1155,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 4,
+    "id": 220157568,
+    "name": "CE15 + exact decoding, verified prefit heads",
+    "status": "COMPLETE",
+    "date": "2026-10-15T23:05",
+    "run_s": 256,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 5,
+    "id": 220159152,
+    "name": "Exact decoding only, CE weight zero",
+    "status": "COMPLETE",
+    "date": "2026-10-15T23:13",
+    "run_s": 277,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 6,
+    "id": 220167369,
+    "name": "",
+    "status": "COMPLETE",
+    "date": "2026-10-15T23:57",
+    "run_s": 283,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 7,
+    "id": 220170163,
+    "name": "Public heads and explanation; executed v6 outputs",
+    "status": "COMPLETE",
+    "date": "2026-10-16T00:07",
+    "run_s": 9,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 8,
+    "id": 220170949,
+    "name": "Public inputs only; same verified 0.520 code",
+    "status": "COMPLETE",
+    "date": "2026-10-16T00:10",
+    "run_s": 9,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 9,
+    "id": 220356369,
+    "name": "Token attention - previously scored 0.525",
+    "status": "COMPLETE",
+    "date": "2026-10-16T13:01",
+    "run_s": 841,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 10,
+    "id": 220362559,
+    "name": "Top1 ablation - half CONTENT SVM weight",
+    "status": "COMPLETE",
+    "date": "2026-10-16T13:25",
+    "run_s": 1833,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 11,
+    "id": 220497957,
+    "name": "Official 0.541 result - documented SVM ablation",
+    "status": "COMPLETE",
+    "date": "2026-10-16T20:52",
+    "run_s": 7,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 12,
+    "id": 220501119,
+    "name": "V3 + cohesion-aware centering",
+    "status": "COMPLETE",
+    "date": "2026-10-16T21:06",
+    "run_s": 1911,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 13,
+    "id": 220732219,
+    "name": "0.552 base + uncertainty-adaptive Claude gates",
+    "status": "COMPLETE",
+    "date": "2026-10-17T11:26",
+    "run_s": 1856,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 14,
+    "id": 221165704,
+    "name": "V14 | Family gates + Smol + PFN T0.7",
+    "status": "COMPLETE",
+    "date": "2026-10-18T13:08",
+    "run_s": 2531,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 15,
+    "id": 221209708,
+    "name": "V15 | Top .559 softer punctuation -2.0",
+    "status": "COMPLETE",
+    "date": "2026-10-18T15:23",
+    "run_s": 2079,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 16,
+    "id": 221300114,
+    "name": "V16 | InStyle extra data share .35",
+    "status": "COMPLETE",
+    "date": "2026-10-18T20:09",
+    "run_s": 2246,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 17,
+    "id": 221326014,
+    "name": "V17 | InStyle external data share .60",
+    "status": "COMPLETE",
+    "date": "2026-10-18T22:08",
+    "run_s": 2136,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 18,
+    "id": 221341321,
+    "name": "V18 | Gaussian heads + ELECTRA group expert",
+    "status": "COMPLETE",
+    "date": "2026-10-18T23:22",
+    "run_s": 2092,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 19,
+    "id": 221527151,
+    "name": "V19 | Two-stage .85 + Gaussian stack .15",
+    "status": "COMPLETE",
+    "date": "2026-10-19T11:17",
+    "run_s": 2532,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 20,
+    "id": 221591439,
+    "name": "V20 | Both Gaussian improvements combined",
+    "status": "COMPLETE",
+    "date": "2026-10-19T14:24",
+    "run_s": 2739,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 21,
+    "id": 246970437,
+    "name": "V21 | GLM family offset with Kimi and ATLAS",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "date": "2026-12-13T14:17",
+    "run_s": 0,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 22,
+    "id": 246984045,
+    "name": "V22 | GLM family offset with Kimi and ATLAS",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "date": "2026-12-13T14:45",
+    "run_s": 0,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 23,
+    "id": 247014356,
+    "name": "V23 | Short GLM pair with the ATLAS vote",
+    "status": "COMPLETE",
+    "date": "2026-12-13T15:49",
+    "run_s": 29,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 24,
+    "id": 247015880,
+    "name": "V24 | ATLAS after the four-way GPT vote",
+    "status": "COMPLETE",
+    "date": "2026-12-13T15:53",
+    "run_s": 23,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 25,
+    "id": 247017873,
+    "name": "V25 | Five conditions for Claude and GPT",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "date": "2026-12-13T15:57",
+    "run_s": 0,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 26,
+    "id": 247019959,
+    "name": "V26 | When two answers share an author",
+    "status": "COMPLETE",
+    "date": "2026-12-13T16:01",
+    "run_s": 22,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 27,
+    "id": 247200886,
+    "name": "Five public scores and the V25 ATLAS 8B code",
+    "status": "COMPLETE",
+    "date": "2026-12-14T00:02",
+    "run_s": 22,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 28,
+    "id": 247540204,
+    "name": "V28 | Six replies instead of ten",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "date": "2026-12-14T14:12",
+    "run_s": 0,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 29,
+    "id": 247541941,
+    "name": "V29 | How much exact matching is too much?",
+    "status": "COMPLETE",
+    "date": "2026-12-14T14:15",
+    "run_s": 24,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 30,
+    "id": 247589709,
+    "name": "V30 | When one group contains two questions",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "date": "2026-12-14T16:00",
+    "run_s": 0,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 31,
+    "id": 247590774,
+    "name": "V31 | Six replies instead of ten",
+    "status": "COMPLETE",
+    "date": "2026-12-14T16:02",
+    "run_s": 25,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 32,
+    "id": 247591356,
+    "name": "V32 | Which missing links are worth restoring?",
+    "status": "COMPLETE",
+    "date": "2026-12-14T16:04",
+    "run_s": 30,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   },
+   {
+    "v": 33,
+    "id": 247592102,
+    "name": "V33 | Stronger matching on reunited groups",
+    "status": null,
+    "date": "2026-12-14T16:05",
+    "run_s": null,
+    "acc": "NVIDIA_TESLA_T4",
+    "score": null
+   }
+  ],
+  "raw_keys": [
+   "author",
+   "blob",
+   "currentUrlSlug",
+   "kernelAuthorUserName",
+   "run",
+   "version",
+   "viewerUrl"
+  ]
+ }
+}
