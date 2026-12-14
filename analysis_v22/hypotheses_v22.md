@@ -13,7 +13,7 @@
 
 | 줄 | 진행 | 대기(다음 카드 · 시각, 없으면 빔 까닭) |
 |---|---|---|
-| Kaggle GPU | 빔(06:3x~): H8 제출 끝 | 빔(R84 · R95″). 다음 = banany4 59887986 LB · 공개 실측 감시(ops_check pub-measured) |
+| Kaggle GPU | 빔(08:3x~) | 채점 중: banany4 59887986 · koz51 59891383. 다음 = 그 LB · 공개 실측 감시 · 12-16 15시 뒤 S8 첫 수 |
 | Kaggle GPU 칸2 | 빔 | 빔(R84 · R95″): 카드 없음(H6 · P0-3 R97 보류, H7 닫힘). 다음 = 공개 실측 감시(ops_check pub-measured) · 12-16 15시 뒤 S8 첫 수 |
 | Kaggle TPU (20h/주) | 빔 | 빔(R84): 이번 주 v5e-8 · v6e-8 QUEUED만, 올릴 카드도 없음. 다음 = 공개 실측 감시(ops_check pub-measured) · 12-16 15시 뒤 S8 첫 수 |
 | WSL 3060 (PC) | 빔(09:5x~). ops_check 'PC 못 붙음' 12-15 01:53 ~ (R84라 그대로) | 빔(R84): 판독기 줄 닫힘(H85 · H89 기각), v22-H2 새 축 0. **PC 카드를 넣기 전 사용자에게 'PC 켜져 있나요?' 한 문장으로 확인.** 다음 = 공개 실측 감시(ops_check pub-measured) · 12-16 15시 뒤 S8 첫 수 |
@@ -48,4 +48,4 @@
 | v22-H7 | **Qwen3.8-2.4T Q2 L00-20 조기 종료 probe P0**(agy W1 R3 P0-E1-2: ≥ 0.75 팀 18개 층 스트리밍 구동, Avkir에 없음) — s/행 ≤ 0.15 · Qwen3.8-max AUC ≥ 0.88 | +0.0012 | **FAIL, 닫음(01:2x, 자동 감시 판정)**: 1-T4 판 — ① 0.312 s/행(문턱 0.15) FAIL · ② 메모리 PASS · ③ 정직 L20 probe qwen3.8-max AUC **0.724** [0.688, 0.758] < 0.88(L06 0.714 · L12 0.708 · L18 0.720) · 대리 18-class Δ 0. Qwen2.4T 앞 층 probe 신호 약함 → 이 줄 닫음. result f785ae5 |
 | (agy W1 R1 보류) | P0-3 S10 6-pass → 1-pass/LoRA soup(1.5h 해방 → Kimi full · Qwen2.4T 자리): A 본 예측을 바꾸는 카드라 손실 실측(Open Pool 2,000행) 먼저 — **v22-H6 · H7 결과 뒤**(Kaggle T4×2 막힘, 대기 판 둘). 근거: ≥ 0.75 최소 22팀이 4대 모델 층 스트리밍을 중앙 7.08h에 완주, kirilltym 절제 Kimi + L69 보드 +0.007 | +0.001 ~ 0.002(추정) | 보류(R97 같은 까닭) |
 | v22-H8 | **banany338 V4(= V27 + MIX_FROM 6, 공개 실측 0.738) 바이트 사본 → 커밋 → R85′ 순위용 칸 제출**(R95‴ 공백 중에도 바이트 사본은 냄) | +0.001 | 실측 0.738 · 1줄 diff · Apache-2.0 → 노트북 판 06:2x COMPLETE → **감시 자동 제출 59887986(21:29 UTC 12-14 칸)** 채점 중. 문턱: ≥ 0.739 R64 두 번 읽기 후보 · 0.738 순위용 · ≤ 0.737 무승부 |
-| v22-H9 | **areebbb every-model-leaves-a-fingerprint v36 실측 0.738 · v40 주장 0.741**(ops_check pub-measured 08:23) — 계열 · diff → v40 실측 ≥ 0.739면 R64 사본(감시 자동), v36은 banany4와 같은 변경이면 중복 | — | T1 08:2x |
+| v22-H9 | **areebbb every-model-leaves-a-fingerprint v36 실측 0.738 · v40 주장 0.741**(ops_check pub-measured 08:23) — 계열 · diff → v40 실측 ≥ 0.739면 R64 사본(감시 자동), v36은 banany4와 같은 변경이면 중복 | — | **(08:3x)** v36 = banany V4 같은 변경(채점 줄 0 다름) → 중복, 사본 안 함. v40 판은 취소돼 실측 없음, 그 채점 경로 = **kozykappa V51(실측 0.741)과 바이트 같음** → R64 사본 = V51 셀 바이트 사본 kernel ntl-v22-h9-koz51 → 커밋 COMPLETE → 감시 자동 **제출 59891383(23:33 UTC 12-14 칸)**. 상류 Apache-2.0(v40 첫 셀 표기, API licenseName 없음). 문턱: ≥ 0.739 → R91(동점 팀 수) 또는 두 번 읽기 뒤 v23 · ≤ 0.738 무승부 |
