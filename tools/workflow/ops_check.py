@@ -430,6 +430,20 @@ def check_mail(a):
         say("OK", "mail", f"최근 {a.mail_hours}시간 메일 {len(recent)}건, 경로 실수·안 읽은 메일 없음")
 
 
+HYP_DIR_RE = re.compile(r"^analysis_v(\d+)$")
+
+
+def wsl_idle_allowed():
+    """가장 큰 analysis_v<N>/hypotheses_v<N>.md의 '| WSL 3060 (PC)' 줄에 R84가 있으면 True. 못 읽으면 False."""
+    try:
+        found = [(int(m.group(1)), n) for n in os.listdir(ROOT) for m in [HYP_DIR_RE.match(n)] if m]
+        n, d = max(found)
+        with open(os.path.join(ROOT, d, f"hypotheses_v{n}.md"), encoding="utf-8") as f:
+            return any(l.startswith("| WSL 3060 (PC)") and "R84" in l for l in f)
+    except Exception:
+        return False
+
+
 def check_wsl(a):
     cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", a.wsl_host,
            "/usr/lib/wsl/lib/nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader,nounits"]
@@ -439,7 +453,9 @@ def check_wsl(a):
     except Exception as e:
         say("WARN", "wsl", f"PC에 못 붙음 ({a.wsl_host}): {str(e)[:80]}")
         return
-    if mem < a.wsl_idle_mb:
+    if mem < a.wsl_idle_mb and wsl_idle_allowed():
+        say("OK", "wsl", f"PC GPU 빔(R84, 사용자 12-14 허용) (사용률 {util:.0f}%, 메모리 {mem:.0f}MiB)")
+    elif mem < a.wsl_idle_mb:
         say("WARN", "wsl", f"PC GPU 비어 있음 (사용률 {util:.0f}%, 메모리 {mem:.0f}MiB) → 진행 중인 WSL 가설이 없으면 S1이 바로 채움")
     else:
         say("OK", "wsl", f"PC GPU 사용 중 (사용률 {util:.0f}%, 메모리 {mem:.0f}MiB)")
