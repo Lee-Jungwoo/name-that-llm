@@ -93,12 +93,12 @@ def main():
                                                                     for i in range(21)], ram_peak_gib=20.0, vram_peak_gib=[11, 11])
         summ = dict(attempts=[dict(k=0, rc=0, oom=False, report={})])
     else:
-        z = np.load(d / 'pooled.npz'); ids = z['ids'].astype(str); P = {k: z[k].astype(np.float64) for k in z.files if k.startswith('L')}
+        z = np.load(d / 'pooled.npz'); ids = z['ids'].astype(str); P = {k: z[k].astype(np.float32) for k in z.files if k.startswith('L')}
         summ = json.loads((d / 'summary.json').read_text()); k = summ['attempts'][-1]['k']
         rep = json.loads((d / f'report_{k}.json').read_text())
     pos = {s: i for i, s in enumerate(IDS)}; ix = np.array([pos[s] for s in ids])
     rows = np.zeros(len(y), bool); rows[ix] = True
-    Pf = {k: np.full((len(y), v.shape[1]), np.nan) for k, v in P.items()}
+    Pf = {k: np.full((len(y), v.shape[1]), np.nan, np.float32) for k, v in P.items()}
     for k, v in P.items():
         Pf[k][ix] = v
     res = dict(rows=int(rows.sum()), qwen_rows=int((y[rows] == QW).sum()), layers=sorted(P))
