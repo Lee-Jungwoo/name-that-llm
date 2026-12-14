@@ -1,0 +1,80 @@
+### module duel_apply.py
+--- 
++++ 
+@@ -225 +225,2 @@
+     return report
++
+### module infer.py
+--- 
++++ 
+@@ -709 +709,2 @@
+             raise
++
+### non-writefile code
+--- 
++++ 
+@@ -1 +1 @@
+-MIX_FROM = 10  # Use 19 for the original size policy.
++MIX_FROM = 6  # [ours, V3] exact/approx mixture from 6 texts (source: 10; 19 = original size policy)
+@@ -77,0 +78,2 @@
++# Score reference: banany338, Name That LLM 0.738 explained: readers, GLM, Kimi, V4 (382538994), Apache-2.0.
++
+@@ -1097,0 +1100 @@
++
+@@ -1115,0 +1119 @@
++
+@@ -1127,0 +1132,54 @@
++
++# Fork preflight: only the exact public preview triggers these checks.
++# Competition rerun keeps the scored V4 inference and time budget unchanged.
++if FAST_COMMIT:
++    import glob
++    import torch
++    from kimi_plan import verify_inputs as verify_kimi_inputs
++    from paired_reader import assets as verify_glm_int4_inputs
++    from duel_apply import folders as verify_atlas_inputs
++
++    assert torch.cuda.device_count() == 2, "Scored recipe requires dual T4 GPUs"
++    print("Accelerators:", [torch.cuda.get_device_name(i) for i in range(2)], flush=True)
++    KaggleInputs.check()
++    for pattern, count in (("flash_iq3xxs-seg*-of-06-*.gguf", 6), ("glm53_iq3xxs-seg*-of-19-*.gguf", 19)):
++        files = {p.name: p for p in Path("/kaggle/input").rglob(pattern)}
++        assert len(files) == count, (pattern, len(files))
++        for path in files.values():
++            with path.open("rb") as stream:
++                assert stream.read(4) == b"GGUF" and path.stat().st_size > 1000000, path
++    print("GLM GGUF: all 25 actual shard headers verified", flush=True)
++    verify_glm_int4_inputs()
++    print("GLM INT4: 78 layers, top file, tokenizer and training features verified", flush=True)
++    verify_kimi_inputs()
++    print("Kimi: 94 shards, 8 exact version manifests and artifact hashes verified", flush=True)
++    verify_atlas_inputs(Path("/kaggle/input"))
++    print("ATLAS: public adapter size, config/OOF hashes and base tokenizer verified", flush=True)
++    cache = next(Path("/kaggle/input").rglob("ntl666-cache-parts.json"))
++    meta = json.loads(cache.read_text())
++    assert meta["format"] == "ntl666-cache-parts-v1"
++    assert sum((cache.parent / part["name"]).stat().st_size for part in meta["parts"]) == meta["archive_bytes"]
++    assert all((cache.parent / part["name"]).stat().st_size == part["bytes"] for part in meta["parts"])
++    assert (cache.parent / "gsq3-base/qwen38-27b-gsq3/config.json").is_file()
++    assert (cache.parent / "gsq120k-trained/gsq120k-inference/gsq/final.safetensors").is_file()
++    print("Base cache and GSQ artifacts verified", flush=True)
++    validate_submission(OUT)
++    print("PREFLIGHT PASS: V4 inputs, accelerator and parquet contract", flush=True)
++
++# [ours] Read-only summary of the file Kaggle scores; it never writes or changes the submission.
++try:
++    import pandas as pd
++    from pathlib import Path
++    _pred = pd.read_parquet(OUT)
++    _tab = pd.concat([_pred.model.value_counts(normalize=True).rename('pred_share'),
++                      pd.read_csv(Path(DATA) / 'train.csv').model.value_counts(normalize=True).rename('train_share')],
++                     axis=1).fillna(0.0).sort_values('pred_share', ascending=False)
++    _tab['ratio'] = _tab.pred_share / _tab.train_share.where(_tab.train_share > 0)
++    _tab['lab'] = [m.split('-')[0] for m in _tab.index]
++    print(f'{len(_pred)} predictions, {_pred.model.nunique()} of {len(_tab)} labels used')
++    print(_tab.round(3).to_string())
++    print()
++    print(_tab.groupby('lab')[['pred_share', 'train_share']].sum().round(3).to_string())
++except Exception as _e:
++    print('summary skipped:', _e)
++
