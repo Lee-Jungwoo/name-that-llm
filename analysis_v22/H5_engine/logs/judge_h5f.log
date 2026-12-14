@@ -1,0 +1,36 @@
+===== expq v22_h5_judgef 시작 2026-12-14 18:27:57 =====
+① T_f 836.8 s (≤ 900 PASS, > 1800 FAIL) -> PASS | reader loop 823.0085809230804 s, read 184.3 GB
+② attempts [('fp32', 0, False, 836.8)] RAM 4.16 GiB VRAM [11.57, 11.57] -> PASS
+③ 43 cols: median ρ 0.9352 min 0.529 | below floor rule: 24 [('flash:lp_q05', 0.9089, 0.9774), ('flash:lp_q10', 0.9352, 0.9733), ('flash:lp_min', 0.8189, 0.9697), ('flash:ent_std', 0.9417, 0.988), ('flash:fdg', 0.9288, 0.9838), ('flash:z_mean', 0.9327, 0.9877), ('flash:top1', 0.9398, 0.9707), ('flash:rank_ge100', 0.9191, 0.9559), ('d:lp_mean', 0.9086, 0.9903), ('d:lp_q50', 0.7904, 0.9136)] -> FAIL
+   literal every col ≥ 0.95: False (24 below: [('flash:lp_q05', 0.9089), ('flash:lp_q10', 0.9352), ('flash:lp_min', 0.8189), ('flash:ent_std', 0.9417), ('flash:fdg', 0.9288), ('flash:z_mean', 0.9327), ('flash:top1', 0.9398), ('flash:rank_ge100', 0.9191), ('d:lp_mean', 0.9086), ('d:lp_q50', 0.7904), ('d:ent_mean', 0.9069), ('d:top1', 0.7918)]) | flash:lp_mean INT4 − IQ3 mean +0.0246 sd 0.0814
+  ④ group 0: fit 2444 rows, predict 255
+  ④ group 1: fit 2444 rows, predict 255
+  ④ group 2: fit 2445 rows, predict 254
+  ④ group 3: fit 2445 rows, predict 254
+  ④ group 4: fit 2445 rows, predict 254
+④ GLM binary BA (300 true GLM rows) INT4-swapped 0.9400 | reference 0.9367 | 18-way BA 0.2519 vs 0.2361 | argmax changed 294/1272 -> PASS
+판정 입력(P0-1): ① T_f 836.8 s @ 183851 위치 PASS | ② OOM [False] RAM 4.16 GiB VRAM [11.57, 11.57] PASS | ③ 43열 ρ 중앙값 0.9352 최소 0.529 바닥 규칙 미달 24 FAIL (글자 ≥ 0.95: 24열 미달) | ④ GLM 이진 BA 0.9400 대조 0.9367 PASS | P0-1 FAIL
+JUDGEF_DONE
+	Command being timed: "bash -c set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=out/v22/H5/lgb; nice -n 10 out/venv_torch/venv/bin/python -W ignore analysis_v22/H5_engine/judge_h5f.py out/v22/H5/kernel_out_flash/h5f --json analysis_v22/H5_engine/logs/judge_h5f.json; echo JUDGEF_DONE"
+	User time (seconds): 277.10
+	System time (seconds): 1.81
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:39.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 294812
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 254356
+	Voluntary context switches: 162
+	Involuntary context switches: 4544
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 56
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

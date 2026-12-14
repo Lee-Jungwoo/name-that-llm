@@ -1,0 +1,370 @@
+{
+ "self_check": false,
+ "summary": {
+  "n_ids": 2699,
+  "n_roots": 3,
+  "n_layers": 45,
+  "arch": "glm5_next_text",
+  "tokenizer_sha_ok": true,
+  "n_rows": 1272,
+  "positions": 183851,
+  "text_tokens": 182579,
+  "T_f": 836.8,
+  "out_rows": 1272,
+  "out_tokens": 182579,
+  "mean_logp": -2.2521138191223145,
+  "wall_s": 839.5
+ },
+ "c1": "PASS",
+ "T_f": 836.8,
+ "c2": "PASS",
+ "ram_gib": 4.16,
+ "retried": false,
+ "attempts": [
+  {
+   "k": 0,
+   "res": "fp32",
+   "bucket": 4096,
+   "rc": 0,
+   "wall_s": 836.8,
+   "oom": false,
+   "ru_maxrss_gib": 4.16
+  }
+ ],
+ "vram_peak_gib": [
+  11.57,
+  11.57
+ ],
+ "read_gb": 184.3,
+ "reader_total": 823.0085809230804,
+ "per_layer": [
+  13.98,
+  12.33,
+  12.66,
+  10.3,
+  18.39,
+  19.14,
+  19.59,
+  10.32,
+  18.89,
+  18.97,
+  19.77,
+  10.93,
+  19.38,
+  19.14,
+  19.37,
+  10.78,
+  19.8,
+  19.14,
+  19.41,
+  11.18,
+  19.36,
+  19.27,
+  19.47,
+  11.03,
+  19.25,
+  19.29,
+  19.56,
+  10.79,
+  19.32,
+  19.07,
+  19.47,
+  10.88,
+  19.75,
+  19.38,
+  19.55,
+  10.6,
+  19.47,
+  19.11,
+  19.39,
+  10.5,
+  19.31,
+  19.56,
+  19.7,
+  11.01,
+  19.49
+ ],
+ "positions": 183851,
+ "c3": "FAIL",
+ "rho_median": 0.9352,
+ "rho_min": 0.529,
+ "bad_cols": [
+  [
+   "flash:lp_q05",
+   0.9089,
+   0.9774
+  ],
+  [
+   "flash:lp_q10",
+   0.9352,
+   0.9733
+  ],
+  [
+   "flash:lp_min",
+   0.8189,
+   0.9697
+  ],
+  [
+   "flash:ent_std",
+   0.9417,
+   0.988
+  ],
+  [
+   "flash:fdg",
+   0.9288,
+   0.9838
+  ],
+  [
+   "flash:z_mean",
+   0.9327,
+   0.9877
+  ],
+  [
+   "flash:top1",
+   0.9398,
+   0.9707
+  ],
+  [
+   "flash:rank_ge100",
+   0.9191,
+   0.9559
+  ],
+  [
+   "d:lp_mean",
+   0.9086,
+   0.9903
+  ],
+  [
+   "d:lp_q50",
+   0.7904,
+   0.9136
+  ],
+  [
+   "d:ent_mean",
+   0.9069,
+   0.9753
+  ],
+  [
+   "d:top1",
+   0.7918,
+   0.8964
+  ],
+  [
+   "d:fdg",
+   0.9281,
+   0.9822
+  ],
+  [
+   "flash:fdg_head32",
+   0.9109,
+   0.9789
+  ],
+  [
+   "flash:fdg_tail32",
+   0.9297,
+   0.9881
+  ],
+  [
+   "flash:lp_hi_ent",
+   0.8789,
+   0.9644
+  ],
+  [
+   "flash:z_hi_ent",
+   0.8119,
+   0.94
+  ],
+  [
+   "flash:top1_hi_ent",
+   0.529,
+   0.8286
+  ],
+  [
+   "flash:logrk_hi_ent",
+   0.8771,
+   0.9679
+  ],
+  [
+   "flash:lp_lo_ent",
+   0.87,
+   0.9548
+  ],
+  [
+   "flash:z_lo_ent",
+   0.8713,
+   0.9687
+  ],
+  [
+   "flash:z_q10",
+   0.8244,
+   0.9364
+  ],
+  [
+   "flash:z_q50",
+   0.8195,
+   0.9457
+  ],
+  [
+   "flash:z_q90",
+   0.6973,
+   0.8852
+  ]
+ ],
+ "literal_below_095": [
+  [
+   "flash:lp_q05",
+   0.9089
+  ],
+  [
+   "flash:lp_q10",
+   0.9352
+  ],
+  [
+   "flash:lp_min",
+   0.8189
+  ],
+  [
+   "flash:ent_std",
+   0.9417
+  ],
+  [
+   "flash:fdg",
+   0.9288
+  ],
+  [
+   "flash:z_mean",
+   0.9327
+  ],
+  [
+   "flash:top1",
+   0.9398
+  ],
+  [
+   "flash:rank_ge100",
+   0.9191
+  ],
+  [
+   "d:lp_mean",
+   0.9086
+  ],
+  [
+   "d:lp_q50",
+   0.7904
+  ],
+  [
+   "d:ent_mean",
+   0.9069
+  ],
+  [
+   "d:top1",
+   0.7918
+  ],
+  [
+   "d:fdg",
+   0.9281
+  ],
+  [
+   "flash:fdg_head32",
+   0.9109
+  ],
+  [
+   "flash:fdg_tail32",
+   0.9297
+  ],
+  [
+   "flash:lp_hi_ent",
+   0.8789
+  ],
+  [
+   "flash:z_hi_ent",
+   0.8119
+  ],
+  [
+   "flash:top1_hi_ent",
+   0.529
+  ],
+  [
+   "flash:logrk_hi_ent",
+   0.8771
+  ],
+  [
+   "flash:lp_lo_ent",
+   0.87
+  ],
+  [
+   "flash:z_lo_ent",
+   0.8713
+  ],
+  [
+   "flash:z_q10",
+   0.8244
+  ],
+  [
+   "flash:z_q50",
+   0.8195
+  ],
+  [
+   "flash:z_q90",
+   0.6973
+  ]
+ ],
+ "literal_all_095": false,
+ "rho_by_col": {
+  "flash:n_tok": 1.0,
+  "flash:lp_mean": 0.9911,
+  "flash:lp_std": 0.9698,
+  "flash:lp_q05": 0.9089,
+  "flash:lp_q10": 0.9352,
+  "flash:lp_q25": 0.9586,
+  "flash:lp_q50": 0.9591,
+  "flash:lp_q75": 0.9592,
+  "flash:lp_q90": 0.9605,
+  "flash:lp_min": 0.8189,
+  "flash:ent_mean": 0.9804,
+  "flash:ent_std": 0.9417,
+  "flash:fdg": 0.9288,
+  "flash:surprise_mean": 0.97,
+  "flash:z_mean": 0.9327,
+  "flash:logrank_mean": 0.9895,
+  "flash:top1": 0.9398,
+  "flash:top5": 0.9586,
+  "flash:top20": 0.951,
+  "flash:rank_ge100": 0.9191,
+  "flash:lp_mean_first": 0.9869,
+  "flash:lp_mean_second": 0.9815,
+  "flash:bpc": 0.9918,
+  "flash:tok_per_char": 1.0,
+  "d:lp_mean": 0.9086,
+  "d:lp_q50": 0.7904,
+  "d:ent_mean": 0.9069,
+  "d:top1": 0.7918,
+  "d:logrank_mean": 0.9854,
+  "d:fdg": 0.9281,
+  "flash:lp_head32": 0.9721,
+  "flash:lp_tail32": 0.9762,
+  "flash:fdg_head32": 0.9109,
+  "flash:fdg_tail32": 0.9297,
+  "flash:lp_hi_ent": 0.8789,
+  "flash:z_hi_ent": 0.8119,
+  "flash:top1_hi_ent": 0.529,
+  "flash:logrk_hi_ent": 0.8771,
+  "flash:lp_lo_ent": 0.87,
+  "flash:z_lo_ent": 0.8713,
+  "flash:z_q10": 0.8244,
+  "flash:z_q50": 0.8195,
+  "flash:z_q90": 0.6973
+ },
+ "lp_mean_diff": {
+  "mean": 0.024616362635695888,
+  "sd": 0.08137236626376822
+ },
+ "c4": "PASS",
+ "ba_glm_bin": 0.94,
+ "ba_glm_bin_ref": 0.9367,
+ "n_glm": 300,
+ "ba18_xt": 0.2519,
+ "ba18_ref": 0.2361,
+ "changed_argmax": 294,
+ "verdict": "FAIL",
+ "line": "\ud310\uc815 \uc785\ub825(P0-1): \u2460 T_f 836.8 s @ 183851 \uc704\uce58 PASS | \u2461 OOM [False] RAM 4.16 GiB VRAM [11.57, 11.57] PASS | \u2462 43\uc5f4 \u03c1 \uc911\uc559\uac12 0.9352 \ucd5c\uc18c 0.529 \ubc14\ub2e5 \uaddc\uce59 \ubbf8\ub2ec 24 FAIL (\uae00\uc790 \u2265 0.95: 24\uc5f4 \ubbf8\ub2ec) | \u2463 GLM \uc774\uc9c4 BA 0.9400 \ub300\uc870 0.9367 PASS | P0-1 FAIL"
+}
