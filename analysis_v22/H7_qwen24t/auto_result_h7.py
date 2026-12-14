@@ -33,6 +33,7 @@ def main():
         L += ['## 판정 제안', f"**{J['verdict']}** (결과 전 규칙: ① {J['c1']} · ② {J['c2']} · ③ {J['c3']}).", '',
               '| | 무엇 | 실측 | 문턱 | 결과 |', '|---|---|---|---|---|',
               f"| ① | T_4053 / 4,053(2장 식, r {t['r']}) | **{t['T_4053']} s = {t['s_row_4053']} s/행**{' (층 외삽)' if t['extrapolated_layers'] else ''}; 날 값 T_pass {t['T_pass']} s / {J['rows']}행 = {t['s_row_raw']} | ≤ 0.15 PASS · > 0.296 FAIL | **{J['c1']}** |",
+              f"| ①′ | 기기 수 · T4×2 환산(design 8장, 1-T4일 때만, 참고) | 기기 {t.get('ndev')} · {t.get('T4x2_conv_s_row')} s/행 | 참고 | — |",
               f"| ② | 시도(k, rc, OOM) · RAM · VRAM | {r['attempts']} · RAM {r['ram_peak_gib']} GiB · VRAM {r['vram_peak_gib']} GiB | OOM 0 ∧ < 26 GiB | **{J['c2']}** |",
               f"| ③ | 정직 {deep} probe qwen3.8-max 대 나머지 AUC({J['rows']}행, qwen {J['qwen_rows']}) | **{J['auc'][deep]}** {J['auc_ci_' + deep]} | ≥ 0.88 PASS · < 0.78 FAIL | **{J['c3']}** |", '',
               '## 참고(판정 밖)',

@@ -34,8 +34,11 @@ def main():
     shutil.rmtree(store / 'tmp')
     comp = SCR / 'input/competitions/name-that-llm'; comp.mkdir(parents=True)
     shutil.copy(ROOT / 'data/name-that-llm/train.csv', comp / 'train.csv')
-    nb = json.loads((HERE / 'kernel_h7/ntl-v22-h7-qwen24t.ipynb').read_text())
-    code = ''.join(nb['cells'][0]['source']); (SCR / 'cell.py').write_text(code)
+    if os.environ.get('H7_DRY_SRC'):                 # 1-T4 script kernel (design 8장)
+        code = (HERE / os.environ['H7_DRY_SRC']).read_text()
+    else:
+        nb = json.loads((HERE / 'kernel_h7/ntl-v22-h7-qwen24t.ipynb').read_text()); code = ''.join(nb['cells'][0]['source'])
+    (SCR / 'cell.py').write_text(code)
     env = dict(os.environ, NTL_KAGGLE_ROOT=str(SCR), NTL_DRYRUN='1', NTL_MAX_ROWS=os.environ.get('NTL_MAX_ROWS', '160'), OMP_NUM_THREADS='1')
     p = subprocess.run([sys.executable, str(SCR / 'cell.py')], env=env, capture_output=True, text=True, timeout=1200)
     print(p.stdout[-6000:]); print(p.stderr[-3000:])

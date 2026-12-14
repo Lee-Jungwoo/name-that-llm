@@ -80,7 +80,7 @@ try:
     rp = TMP / 'qwen_reader.py'; rp.write_bytes(READER)
     assert sha(rp) == READER_SHA, 'H7: reader sha'
     attempts = []
-    for k, (sub, attn, odt, pin) in enumerate(((200_000, 4096, 'fp16', 1), (70_000, 2048, 'fp32', 0))):
+    for k, (sub, attn, odt, pin) in enumerate(@@ATTEMPTS@@):
         left = GUARD_S - (time.time() - T0)
         if left < 600:
             say('no time for attempt', k); break

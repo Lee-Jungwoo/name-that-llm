@@ -74,7 +74,9 @@ def timing(rep):
     per = [max(l['read_s'], (l['wall_s'] - l['wait_s']) * r) for l in L]
     body = sum(per) * (21 / done)
     t4053 = rep['t_setup'] * r + body
-    return dict(T_pass=rep['T_pass'], s_row_raw=round(rep['T_pass'] / rep['rows'], 4), T_4053=round(t4053, 1), s_row_4053=round(t4053 / N_TEST, 4),
+    ndev = len(rep.get('devices', [0, 0]))
+    t2x = rep['t_setup'] * r + sum(max(l['read_s'], (l['wall_s'] - l['wait_s']) * r / 2) for l in L) * (21 / done) if ndev == 1 else None
+    return dict(ndev=ndev, T4x2_conv_s_row=round(t2x / N_TEST, 4) if t2x else None, T_pass=rep['T_pass'], s_row_raw=round(rep['T_pass'] / rep['rows'], 4), T_4053=round(t4053, 1), s_row_4053=round(t4053 / N_TEST, 4),
                 extrapolated_layers=done < 21, r=round(r, 4), sum_read=round(sum(l['read_s'] for l in L), 1),
                 sum_wait=round(sum(l['wait_s'] for l in L), 1), sum_wall=round(sum(l['wall_s'] for l in L), 1),
                 attn=[round(sum(l['dev'][d]['attn_s'] for l in L), 1) for d in range(len(L[0]['dev']))],
@@ -123,7 +125,8 @@ def main():
     verdict = 'PASS' if (c1, c2, c3) == ('PASS', 'PASS', 'PASS') else ('FAIL' if 'FAIL' in (c1, c2, c3) else '부분')
     res.update(c1=c1, c2=c2, c3=c3, verdict=verdict)
     fu = res['fusion_' + deep]
-    line = (f"판정 입력(v22-H7{' SELFTEST' if a.self_test else ''}): ① T_4053 {t['T_4053']} s = {t['s_row_4053']} s/행"
+    dv = f" [기기 {t['ndev']}{', T4×2 환산(참고) ' + str(t['T4x2_conv_s_row']) + ' s/행' if t['ndev'] == 1 else ''}]"
+    line = (f"판정 입력(v22-H7{' SELFTEST' if a.self_test else ''}): ① T_4053 {t['T_4053']} s = {t['s_row_4053']} s/행{dv}"
             f"{' (층 외삽)' if t['extrapolated_layers'] else ''} (날 값 T_pass {t['T_pass']} s / {rep['rows']}행 = {t['s_row_raw']}) {c1} | "
             f"② 시도 {res['resources']['attempts']} RAM {ram} GiB VRAM {rep.get('vram_peak_gib')} {c2} | "
             f"③ 정직 {deep} probe qwen3.8-max AUC {a3} {res['auc_ci_' + deep]} {c3} (층별 {aucs}) | "
