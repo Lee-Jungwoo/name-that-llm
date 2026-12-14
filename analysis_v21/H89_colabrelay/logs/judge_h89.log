@@ -1,0 +1,27 @@
+main_h89_oof 기각 {"ba_single": 0.5501, "fold_ba": [0.5407, 0.5466, 0.5611, 0.5593, 0.5426], "agree_Bn": 0.6184, "err_phi": 0.439, "acc_on_Bn_wrong": 0.2077, "G3_rho": 3.066, "leak": false, "over_Bn": {"w": [0.1, 0.0, 0.1, 0.1, 0.0], "n": 2699, "ba_old": 0.7109, "ba_new": 0.7091, "delta": -0.0019, "ci95": [-0.0056, 0.0018], "fix": 8, "brk": 13, "f": 0.0078, "sd": 0.0017, "two_sd": 0.0034}, "over_Bnl": {"w": [0.1, 0.0, 0.1, 0.1, 0.0], "n": 2699, "ba_old": 0.7109, "ba_new": 0.7091, "delta": -0.0019, "ci95": [-0.0056, 0.0018], "fix": 8, "brk": 13, "f": 0.0078, "sd": 0.0017, "two_sd": 0.0034}, "over_Cq_ref": {"w": [0.0, 0.0, 0.0, 0.0, 0.0], "n": 2699, "ba_old": 0.7302, "ba_new": 0.7302, "delta": 0.0, "ci95": [0.0, 0.0], "fix": 0, "brk": 0, "f": 0.0, "sd": 0.0, "two_sd": 0.0}, "spec_frame": "reject", "verdict": "\uae30\uac01"}
+ref_stage1_only 기각 {"ba_single": 0.4964, "fold_ba": [0.4926, 0.482, 0.5111, 0.4944, 0.5019], "agree_Bn": 0.5472, "err_phi": 0.3568, "acc_on_Bn_wrong": 0.2167, "G3_rho": 3.459, "leak": false, "over_Bn": {"w": [0.05, 0.0, 0.0, 0.0, 0.05], "n": 2699, "ba_old": 0.7109, "ba_new": 0.7094, "delta": -0.0015, "ci95": [-0.0033, 0.0], "fix": 1, "brk": 5, "f": 0.0022, "sd": 0.0009, "two_sd": 0.0018}, "over_Bnl": {"w": [0.05, 0.0, 0.0, 0.0, 0.05], "n": 2699, "ba_old": 0.7109, "ba_new": 0.7094, "delta": -0.0015, "ci95": [-0.0033, 0.0], "fix": 1, "brk": 5, "f": 0.0022, "sd": 0.0009, "two_sd": 0.0018}, "over_Cq_ref": {"w": [0.0, 0.0, 0.2, 0.2, 0.0], "n": 2699, "ba_old": 0.7302, "ba_new": 0.7291, "delta": -0.0011, "ci95": [-0.0026, 0.0004], "fix": 2, "brk": 5, "f": 0.0026, "sd": 0.001, "two_sd": 0.002}, "spec_frame": "reject", "verdict": "\uae30\uac01"}
+판정 입력 v21-H89 Llama-3.2-3B NF4 LoRA 정직 5 fold OOF (Colab 이어 하기): 기각 — Bn 위 nested Δ -0.0019 [-0.0056, +0.0018] (2 SD 0.0034), 고침 8 / 망침 13, f 0.0078, w [0.1, 0.0, 0.1, 0.1, 0.0]; Bnl 위 Δ -0.0019; Cq 위 Δ +0.0000 [+0.0000, +0.0000]; 단독 BA 0.5501 (fold [0.5407, 0.5466, 0.5611, 0.5593, 0.5426]), err φ 0.439, G3 ρ 3.066; Stage 1 44100행 마지막 1/4 0.02; 참고 Stage-1만 Bn Δ -0.0015 단독 0.4964; spec 틀 reject; 참고 Bn+H85 위 Δ -0.0007
+== H89 JUDGE DONE
+	Command being timed: "bash -c set -e; OMP_NUM_THREADS=2 nice -n 10 .venv/bin/python -I -W ignore analysis_v21/H89_colabrelay/judge_h89.py out/v21/H89/pc > analysis_v21/H89_colabrelay/logs/judge_h89.log 2>&1; echo '== H89 JUDGE DONE' >> analysis_v21/H89_colabrelay/logs/judge_h89.log"
+	User time (seconds): 5.48
+	System time (seconds): 0.27
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.64
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 199660
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 49834
+	Voluntary context switches: 8
+	Involuntary context switches: 291
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

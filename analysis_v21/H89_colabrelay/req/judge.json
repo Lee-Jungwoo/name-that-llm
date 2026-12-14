@@ -1,0 +1,15 @@
+{
+  "requester_name": "T1 v21-H89",
+  "requester_dispatch": "ctx_283f77ba366f",
+  "kind": "cpu",
+  "title": "v21-H89 판정: Llama-3.2-3B NF4 LoRA 정직 5 fold OOF(Colab Stage 1 + PC) Bn 위 nested (design §5, 결과 전 문턱)",
+  "job_id": "v21_h89_judge",
+  "cmd": "set -e; OMP_NUM_THREADS=2 nice -n 10 .venv/bin/python -I -W ignore analysis_v21/H89_colabrelay/judge_h89.py out/v21/H89/pc > analysis_v21/H89_colabrelay/logs/judge_h89.log 2>&1; echo '== H89 JUDGE DONE' >> analysis_v21/H89_colabrelay/logs/judge_h89.log",
+  "log": "analysis_v21/H89_colabrelay/logs/judge_h89.log",
+  "est_mem_gb": 3,
+  "est_cores": 2,
+  "outputs": ["out/v21/H89/judge/judge_h89.json"],
+  "done_marker": "== H89 JUDGE DONE",
+  "fail_marker": "Traceback (most recent call last)",
+  "timeout_h": 1.0
+}
