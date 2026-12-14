@@ -1,0 +1,5 @@
+fp32_b64 {'max_dlogp': 4.57763671875e-05, 'med_dlogp': 2.86102294921875e-06, 'max_dent': 3.337860107421875e-06, 'rank_diff_tokens': 0, 'tokens': 253, 's': 0.47}
+fp32_b4096 {'max_dlogp': 4.57763671875e-05, 'med_dlogp': 2.86102294921875e-06, 'max_dent': 3.337860107421875e-06, 'rank_diff_tokens': 0, 'tokens': 253, 's': 0.41}
+bf16_res {'max_dlogp': 0.21099472045898438, 'med_dlogp': 0.007086753845214844}
+reference mean log p -6.226 (uniform would be -5.768)
+C1 PASS {"fp32_b64": {"max_dlogp": 4.57763671875e-05, "med_dlogp": 2.86102294921875e-06, "max_dent": 3.337860107421875e-06, "rank_diff_tokens": 0, "tokens": 253, "s": 0.47}, "fp32_b4096": {"max_dlogp": 4.57763671875e-05, "med_dlogp": 2.86102294921875e-06, "max_dent": 3.337860107421875e-06, "rank_diff_tokens": 0, "tokens": 253, "s": 0.41}, "bf16_res": {"max_dlogp": 0.21099472045898438, "med_dlogp": 0.007086753845214844}}

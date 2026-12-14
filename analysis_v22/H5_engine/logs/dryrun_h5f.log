@@ -1,0 +1,22 @@
+[      0s] roots 3 ['/tmp/claude-1001/s/129906996578/scratchpad/dry5f/input/models/rameshln/ntl-glm53-flash-int4-store/pytorch/int4-g64-p1/1', '/tmp/claude-1001/s/129906996578/scratchpad/dry5f/input/models/rameshln/ntl-glm53-flash-int4-store/pytorch/int4-g64-p2/1', '/tmp/claude-1001/s/129906996578/scratchpad/dry5f/input/models/rameshln/ntl-glm53-flash-int4-store/pytorch/int4-g64-p3/1'] layers 8 arch glm5_next_text
+[      0s]                total        used        free      shared  buff/cache   available
+Mem:              23           7           5           0          10          15
+1
+
+[      1s] rows 1272 positions 183851 expected rows 1272
+[      2s] attempt 0 fp32 4096 left 2998
+[     81s] attempt 0 rc 0 wall 79.1 s oom False
+[     81s]   Flash tokens by device including the last prefix token [183851]
+[     81s]   layer  0 kda/dense  9.4s  |h| max 5.7 |a| max 5.18 |m| max 1.15  wait 0s deq 0s read 0.04 GB/s  t 10s  vram []
+[     81s]   layer  1 kda/dense  8.8s  |h| max 9.73 |a| max 6.02 |m| max 1.13  wait 0s deq 0s read 0.04 GB/s  t 19s  vram []
+[     81s]   layer  2 kda/dense  8.8s  |h| max 9.69 |a| max 4.77 |m| max 1.2  wait 0s deq 0s read 0.04 GB/s  t 28s  vram []
+[     81s]   layer  3 dsa/moe  7.4s  |h| max 13.4 |a| max 7.93 |m| max 2.11  wait 0s deq 0s read 0.05 GB/s  t 35s  vram []
+[     81s]   layer  4 kda/moe  9.7s  |h| max 13.1 |a| max 5.96 |m| max 1.97  wait 0s deq 0s read 0.06 GB/s  t 45s  vram []
+[     81s]   layer  5 kda/moe  9.2s  |h| max 14.2 |a| max 4.54 |m| max 1.95  wait 0s deq 0s read 0.07 GB/s  t 54s  vram []
+[     81s]   layer  6 kda/moe  9.7s  |h| max 15.3 |a| max 4.6 |m| max 2.07  wait 0s deq 0s read 0.07 GB/s  t 64s  vram []
+[     81s]   layer  7 dsa/moe  7.1s  |h| max 17.1 |a| max 6.31 |m| max 2.04  wait 0s deq 0s read 0.07 GB/s  t 71s  vram []
+[     81s]   FLASH_READER_DONE 1272 rows 183851 positions in 74.2 s, 0.0 GB
+[     81s] summary {"n_ids": 2699, "n_roots": 3, "n_layers": 8, "arch": "glm5_next_text", "tokenizer_sha_ok": true, "n_rows": 1272, "positions": 183851, "text_tokens": 182579, "T_f": 79.1, "out_rows": 1272, "out_tokens": 182579, "mean_logp": -6.2318010330200195, "wall_s": 80.6}
+[     81s] == H5F P0-1 DONE 1272 rows T_f 79.1
+scores (182579, 4) rows 1272 T_f 79.1 report {"status": "done", "devices": ["cpu"], "rows": 1272, "positions": 183851, "res_dtype": "fp32", "bucket_tokens": 4096, "open_s": 0.0, "read_gb": 0.0, "times": {"deq": 0.016158580780029297, "skip": 18, "total": 72.7604398727417, "wait": 0.0005369186401367188, "read_gb": 0.003561504, "per_layer": [9.36
+DRYRUN OK

@@ -1,0 +1,12 @@
+/dev/sda1       193G  164G   30G  85% /
+4
+
+[      2s] tokenizer tiktoken prefix 34 rows 1200 / 1531 tokens 137946 / 175048
+[      2s] run /tmp/claude-1001/s/129906996578/scratchpad/dry5k/fake_stage.py /tmp/claude-1001/s/129906996578/scratchpad/dry5k/temp/h5k/texts.tsv /tmp/claude-1001/s/129906996578/scratchpad/dry5k/working/h5k/out.tsv --prefix /tmp/claude-1001/s/129906996578/scratchpad/dry5k/temp/h5k/code/kimi_prefix.txt --max_tokens 512 --pool_layers 69 --full_rows 1200 --budget 4200
+[      3s] kimi_stage rc 0 in 0.3 s; log tail:
+[      3s]   fake kimi_stage rows 1200 args ['--prefix', '/tmp/claude-1001/s/129906996578/scratchpad/dry5k/temp/h5k/code/kimi_prefix.txt', '--max_tokens', '512', '--pool_layers', '69', '--full_rows', '1200', '--budget', '4200']
+[      3s] summary {"n_ids": 1531, "n_shards": 94, "n_roots": 8, "tokenizer": "tiktoken", "prefix_len": 34, "n_keep": 1200, "tokens": 137946, "tokens_all": 175048, "stage_rc": 0, "stage_s": 0.3, "pooled": {"rows": [1200], "pool_69": [1200, 16]}, "n_out": 1200, "wall_s": 2.8}
+[      3s] == H5K P0-2 DONE 1200 rows
+summary {'n_ids': 1531, 'n_shards': 94, 'n_roots': 8, 'tokenizer': 'tiktoken', 'prefix_len': 34, 'n_keep': 1200, 'tokens': 137946, 'tokens_all': 175048, 'stage_rc': 0, 'stage_s': 0.3, 'pooled': {'rows': [1200], 'pool_69': [1200, 16]}, 'n_out': 1200, 'wall_s': 2.8}
+read_kernel (1200, 8) (1200, 16) ids match True
+DRYRUN OK
