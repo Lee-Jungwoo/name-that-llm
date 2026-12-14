@@ -43,3 +43,5 @@ API licenseName 없음(ye · aikh 모두 None). 본문은 Apache-2.0 상류(IceF
 
 ## 삭제함
 - `out/v22/H3/cj`(익명 쿠키 파일, 수 KB) 지움. 받은 노트북 2개 · viewmodel json(`out/v22/H3/`, 약 1.1 MB)은 출처 기록으로 남김.
+
+- (S1 12-15 00:5x, S7 42회) samuelmainamacharia/ntl-w17-tiebreak737 v2는 같은 slug의 fork(aikh V31 계열) — 실측 안 함, 사본 안 함 판정 그대로.
