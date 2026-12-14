@@ -160,3 +160,7 @@ wide q 1.0 rows GPT 2699 Claude 2699 (26990 통과) Δ +0.0085 [+0.0022, +0.0148
 ## 카드 H89 relay (Llama-3.2-3B NF4 LoRA, 요청 7f58938 · design 7092fbe) — Colab 몫 끝
 - 12-14 05:10 `ntl-v21h24p` 받음 → `relay_h89.py` 띄움. 08:15:35 `== H89 RELAY LOST chunk 4 (server state = last pulled ckpt) session minutes this relay 185.3, all sessions 185.3`(VM 404, 마지막 ckpt 08:09 s1 step 10630/11025).
 - H89 08:1x: PC가 서버 ckpt에서 이어 받음 → Colab relay 다시 안 띄움(곧바로 시도한 새 세션 요청은 받기 전에 멈춤, 세션 0 · relay 프로세스 0 확인). Colab은 다른 카드 대기, 30분마다 다시 시도.
+
+## 줄 멈춤 (12-14 10:3x, S1 · 사용자 결정 '의미없을거 같으면 하지마')
+- E×p ≥ +0.001 Colab 카드 없음 → 30분 다시 시도 멈춤. 마지막 시도 10:11 Service Unavailable. Colab 세션 0, relay · probe 프로세스 0 확인.
+- 12-13 ~ 12-14 합: 세션 13개(12-13, ≈ 5.6h) + 04:40(3분, 카드 없음) + 05:10 ~ 08:15(H89 relay 185분, LOST → PC). 판정: ATLAS GPT·Claude PASS(+0.0089), Gemini · GLM·Kimi·Qwen · R2C-03 · R2C-03d · H54 K2 FAIL, H37t 측정.
