@@ -1,0 +1,930 @@
+### module check_glm.py
+--- 
++++ 
+@@ -114,2 +114,74 @@
+ 
++def check_family(data, train, ll, y, labels, fold):
++    """Hold label rankings within both groups fixed. Change only the boundary."""
++    from scipy.special import log_softmax, logsumexp
++    from v1_stage import adjust_glm, match_temperature, compute_hybrid_delta
++
++    path = data / "oof__q38r4__oof.npz"
++    with np.load(path, allow_pickle=False) as archive:
++        ids = pd.Index(archive["ids"])
++        names = archive["labels"].tolist()
++        raw = archive["lp"].astype(float)
++    if not ids.is_unique or set(ids) != set(train.id) or sorted(names) != labels:
++        raise ValueError("The Qwen archive and the training file disagree")
++    raw = raw[ids.get_indexer(train.id)][:, [names.index(x) for x in labels]]
++    if raw.shape != ll.shape or not np.isfinite(raw).all():
++        raise ValueError("Expected one finite 18-way score per answer")
++
++    z = log_softmax(raw * match_temperature(raw, 0.75), axis=1)
++    glm = [labels.index("glm-5.3"), labels.index("glm-5.3-flash")]
++    other = np.setdiff1d(np.arange(len(labels)), glm)
++    mass = np.exp(z[:, glm]).sum(1)
++    # Use a fixed count. No unknown GPU timing enters this training replay.
++    selected = np.argsort(-mass, kind="stable")[: int(0.30 * len(y))]
++    spec = json.loads(Path(__file__).with_name("ll_model.json").read_text())
++    delta, cal = compute_hybrid_delta(
++        z, ll[selected], labels, spec["W"], spec["entropy_ref"], hybrid_alpha=0.55
++    )
++    before = z.copy()
++    before[selected] += delta
++    after = before.copy()
++    amount = 0.50 * cal["w3"]
++    after[selected] = adjust_glm(before[selected], labels, amount)
++    np.testing.assert_allclose(
++        before[:, glm[0]] - before[:, glm[1]],
++        after[:, glm[0]] - after[:, glm[1]],
++        atol=1e-12,
++    )
++    np.testing.assert_array_equal(before[:, other], after[:, other])
++    np.testing.assert_array_equal(
++        before[mass < mass[selected[-1]]], after[mass < mass[selected[-1]]]
++    )
++
++    family = np.isin(y, glm)
++    weights = 1.0 / (len(labels) * np.bincount(y)[y])
++    print("One-reader test", len(selected), "pairs. Offset", round(amount, 5))
++    for name, score in [("original", before), ("adjusted", after)]:
++        pred = score.argmax(1)
++        margin = logsumexp(score[:, glm], axis=1) - logsumexp(score[:, other], axis=1)
++        loss = np.logaddexp(0, margin * (1 - 2 * family)).mean()
++        print(
++            name,
++            "GLM picks",
++            np.isin(pred, glm).sum(),
++            "family log loss",
++            round(loss, 5),
++            "balanced accuracy",
++            round(float(weights @ (pred == y)), 5),
++        )
++    a, b = before.argmax(1), after.argmax(1)
++    assert not np.any(np.isin(b[a != b], glm))
++    diff = (b == y).astype(int) - (a == y)
++    print(
++        "changed",
++        (a != b).sum(),
++        "won",
++        (diff > 0).sum(),
++        "lost",
++        (diff < 0).sum(),
++        "net by fold",
++        [int(diff[fold == i].sum()) for i in range(5)],
++    )
++
++
+ def main():
+@@ -118,2 +190,6 @@
+         parser.add_argument("--" + name, type=Path)
++    parser.add_argument(
++        "--family-only", action="store_true",
++        help="Test the shared GLM offset using Qwen and the INT4 folds",
++    )
+     args = parser.parse_args()
+@@ -141,2 +217,5 @@
+     loss = describe("INT4 + Flash", logits, y, labels.tolist(), fold)
++    if args.family_only:
++        check_family(data, train, logits, y, labels.tolist(), fold)
++        return
+     if traces is None:
+### module paired_reader.py
+--- 
++++ 
+@@ -232,5 +232,3 @@
+ 
+-def paired_read(
+-    a, frame, order, labels, left, save, predict, root=Path("/kaggle/input"), base_logits=None
+-):
++def paired_read(a, frame, order, labels, left, save, predict, root=Path("/kaggle/input")):
+     """Return the 18-way prediction and the exact rows read. Never write submissions here."""
+@@ -246,12 +244,2 @@
+     tk, prefix, X, y = prepare(data, tokfile, a.train_csv, labels, spec)
+-    share_enabled = False
+-    if base_logits is not None and os.environ.get("NTL_KIMI") == "1" and left() >= 10_600:
+-        try:
+-            import kimi_plan
+-
+-            kimi_plan.verify_inputs(root)
+-            order = kimi_plan.shared_priority(base_logits, labels, order)
+-            share_enabled = True
+-        except Exception as exc:
+-            print("Using the original GLM queue", repr(exc)[:180], flush=True)
+     candidates = order[: int(a.max_cover * len(frame))]
+@@ -266,38 +254,4 @@
+         raise TimeoutError("Too few complete passages fit")
+-    # Reserve GLM positions for close Kimi decisions only when a second pass can fit.
+-    # This can shorten the Flash queue. The prefix and tokenizer stay fixed.
+-    extra, side = [], []
+-    cache = Path(a.work, "kimi_reference.npz")
+-    cache.unlink(missing_ok=True)
+-    share = False
+-    if share_enabled:
+-        try:
+-            pos = np.cumsum([len(v) + 1 for v in answers[:n]])
+-            count = int(np.count_nonzero(pos <= TOKEN_LIMIT - kimi_plan.GLM_POSITIONS_FOR_KIMI))
+-            if count >= a.min_texts:
+-                extra, side = kimi_plan.extra_references(
+-                    frame,
+-                    base_logits,
+-                    labels,
+-                    order[:count],
+-                    tk,
+-                    min(kimi_plan.GLM_POSITIONS_FOR_KIMI, TOKEN_LIMIT - int(pos[count - 1])),
+-                )
+-                if len(extra) >= 24:
+-                    # Only make room for positions we will use.
+-                    used = sum(1 + len(v) for v in side)
+-                    n = int(np.count_nonzero(pos <= TOKEN_LIMIT - used))
+-                    primary = set(order[:n])
+-                    keep = [i for i, k in enumerate(extra) if k not in primary]
+-                    extra, side = [extra[i] for i in keep], [side[i] for i in keep]
+-                    share = True
+-                else:
+-                    extra, side = [], []
+-        except Exception as exc:
+-            print("Kimi references skipped", repr(exc)[:180], flush=True)
+-            extra, side = [], []
+-    rows = [(np.asarray(prefix + v, dtype=np.int32), len(prefix)) for v in answers[:n] + side]
+-    ids = passages.id.iloc[:n].tolist() + frame.id.iloc[extra].tolist()
+-    if len(set(ids)) != len(rows) or sum(len(a) - p + 1 for a, p in rows) > TOKEN_LIMIT:
+-        raise ValueError("The shared queue contains duplicates or exceeds its token limit")
++    rows = [(np.asarray(prefix + v, dtype=np.int32), len(prefix)) for v in answers[:n]]
++    ids = passages.id.iloc[:n].tolist()
+     save(
+@@ -305,3 +259,2 @@
+         requested=n,
+-        extra_references=len(extra),
+         text_tokens=sum(len(a) - p for a, p in rows),
+@@ -316,11 +269,2 @@
+         main = check_scores(job / "int4.npz", rows, ids)
+-        if share:
+-            try:
+-                kimi_plan.save_reference(cache, frame, order[:n].tolist() + extra, main)
+-            except Exception as exc:
+-                print("No Kimi contrast cache", repr(exc)[:180], flush=True)
+-        # Flash receives only the contiguous primary queue, identical to the INT4 prefix.
+-        if extra:
+-            shared = job / "flash-only.bin"
+-            segio.write_tokens(shared, rows[:n])
+         mid = time.monotonic()
+@@ -331,3 +275,3 @@
+         flash_command(a, job, shared, passages.iloc[:n], timeout)
+-        flash = check_scores(job / "flash_scores.npz", rows[:n], ids[:n], allow_shrink=True)
++        flash = check_scores(job / "flash_scores.npz", rows, ids, allow_shrink=True)
+         if len(flash) < a.min_texts:
+### module v1_stage.py
+--- 
++++ 
+@@ -142,2 +142,12 @@
+ 
++def adjust_glm(logits, labels, amount):
++    """Subtract the same log-odds offset from both GLMs on paired rows only."""
++    if not np.isfinite(amount) or amount < 0:
++        raise ValueError("Expected a finite, nonnegative offset")
++    glm = [labels.index("glm-5.3"), labels.index("glm-5.3-flash")]
++    out = logits.copy()
++    out[:, glm] -= amount
++    return out
++
++
+ def compute_hybrid_delta(
+@@ -183,5 +193,3 @@
+     ap.add_argument(
+-        "--pb115-dir",
+-        default="",
+-        help="optional dir with full 2699 Prefix-B 115-dim train features",
++        "--pb115-dir", default="", help="optional dir with full 2699 Prefix-B 115-dim train features"
+     )
+@@ -197,6 +205,3 @@
+     ap.add_argument(
+-        "--w-override",
+-        type=float,
+-        default=0.0,
+-        help='if >0, overrides model["W"] for 18-class term',
++        "--w-override", type=float, default=0.0, help='if >0, overrides model["W"] for 18-class term'
+     )
+@@ -207,2 +212,6 @@
+         "--marg-href", type=float, default=0.90, help="reference entropy for 3-way marginal term"
++    )
++    ap.add_argument(
++        "--glm-offset", type=float, default=0.0,
++        help="Shared penalty in units of the three-way scale, for paired 115-feature rows",
+     )
+@@ -241,5 +250,3 @@
+         out_report.write_text(json.dumps(rep, indent=1))
+-        print(
+-            "V1", json.dumps({k: v for k, v in kw.items() if not isinstance(v, dict)}), flush=True
+-        )
++        print("V1", json.dumps({k: v for k, v in kw.items() if not isinstance(v, dict)}), flush=True)
+ 
+@@ -278,5 +285,3 @@
+ 
+-            streamed = paired_read(
+-                a, frame, order, labels, left, save, predict_pb115, base_logits=z
+-            )
++            streamed = paired_read(a, frame, order, labels, left, save, predict_pb115)
+         except Exception as exc:
+@@ -417,5 +422,3 @@
+             if a.shrink:
+-                done = set(
+-                    pd.read_csv(Path(a.outdir) / f"{tag}_features.csv", dtype={"id": str}).id
+-                )
++                done = set(pd.read_csv(Path(a.outdir) / f"{tag}_features.csv", dtype={"id": str}).id)
+                 n_done = len(done)
+@@ -464,4 +467,3 @@
+                 print(
+-                    f"PB115 head failed, falling back to 54-dim ll_model.json: {_e_pb!r}",
+-                    flush=True,
++                    f"PB115 head failed, falling back to 54-dim ll_model.json: {_e_pb!r}", flush=True
+                 )
+@@ -495,3 +497,5 @@
+     zl_post = zl.copy()
+-    zl_post[sel] = zl[sel] + delta
++    # Every selected row has both GLM scores. Keep the 54-feature fallback unchanged.
++    offset = a.glm_offset * cal_info["w3"] if ll_m3_override is not None else 0.0
++    zl_post[sel] = adjust_glm(zl[sel] + delta, labels, offset)
+     assert np.isfinite(zl_post).all()
+@@ -539,2 +543,3 @@
+         ramped_rows=int(np.count_nonzero(ramp)),
++        family_log_odds_offset=float(offset),
+         effective_alpha_max=float(a.hybrid_alpha + 0.10 * ramp.max()),
+### module cl1_load.py
+--- 
++++ 
+@@ -1 +1,62 @@
++# Builds the cl1 classifier from the base weights + a fK_ckptN.pt on ANY device (GPU inference, CPU check); also cuts a model.
++# model(input_ids, attention_mask) -> last_hidden_state of layer END-1 (after the trained final norm); logits = head(masked mean).
++import os, glob, shutil, torch, torch.nn as nn
+ 
++class Head(nn.Module):
++    def __init__(s, D, NC): super().__init__(); s.ln = nn.LayerNorm(D); s.dp = nn.Dropout(0.1); s.fc = nn.Linear(D, NC)
++    def forward(s, x): return s.fc(s.dp(s.ln(x)))
++
++def load_base(model_path, END, dtype=torch.float32, attn='eager'):
++    from transformers import AutoModel, AutoModelForCausalLM, AutoConfig
++    cfg = AutoConfig.from_pretrained(model_path, trust_remote_code=True); tc = cfg.text_config if hasattr(cfg, 'text_config') else cfg
++    tc.num_hidden_layers = END; tc.use_cache = False
++    if getattr(tc, 'layer_types', None) is not None: tc.layer_types = tc.layer_types[:END]
++    errs = []
++    for loader in ('auto', 'causal'):
++        try:
++            kw = dict(config=cfg, torch_dtype=dtype, low_cpu_mem_usage=True, trust_remote_code=True, attn_implementation=attn)
++            m = AutoModel.from_pretrained(model_path, **kw) if loader == 'auto' else AutoModelForCausalLM.from_pretrained(model_path, **kw).model
++            return m.eval()
++        except Exception as e: errs.append('%s: %s' % (loader, str(e)[:300]))
++    raise RuntimeError(' | '.join(errs))
++
++def layer_list(model, END):
++    c = [(name, mod) for name, mod in model.named_modules() if isinstance(mod, nn.ModuleList) and len(mod) == END]
++    c = [x for x in c if ('layers' in x[0] or 'blocks' in x[0] or x[0].split('.')[-1] == 'h')] or c       # GPT-2 keeps its blocks in .h
++    return c[0][1]
++
++def final_norm(model):
++    for a in ('norm', 'ln_f', 'final_layernorm', 'final_layer_norm'):
++        if isinstance(getattr(model, a, None), nn.Module): return getattr(model, a)
++    return None
++
++def trained_modules(model, START, END):
++    L = layer_list(model, END); norm = final_norm(model)
++    return [L[j] for j in range(START, END)] + ([norm] if norm is not None else [])
++
++def state_of(mods, head):
++    sd = {('layer%d.' % i) + k: v.detach().to('cpu', torch.float16) for i, m in enumerate(mods) for k, v in m.state_dict().items()}
++    sd.update({'head.' + k: v.detach().to('cpu', torch.float32) for k, v in head.state_dict().items()})
++    return sd
++
++def save_cut(model_path, END, out_dir, tok=None, dtype=torch.bfloat16):
++    """layers 0..END-1 (+ embeddings, final norm) saved as a normal HF model: load_base(out_dir, END) works on it"""
++    m = load_base(model_path, END, dtype=dtype)
++    shutil.rmtree(out_dir, ignore_errors=True); m.save_pretrained(out_dir, safe_serialization=True, max_shard_size='2GB')
++    if tok is not None: tok.save_pretrained(out_dir)
++    for f in glob.glob(os.path.join(model_path, '*.py')): shutil.copy(f, out_dir)       # remote code, if any
++    del m
++
++def build(model_path, ckpt_path, START, END, D, NC, device='cpu', dtype=torch.float32, attn='eager'):
++    model = load_base(model_path, END, dtype=dtype, attn=attn)
++    sd = torch.load(ckpt_path, map_location='cpu')
++    for i, m in enumerate(trained_modules(model, START, END)):
++        pre = 'layer%d.' % i; m.load_state_dict({k[len(pre):]: v.to(dtype) for k, v in sd.items() if k.startswith(pre)})
++    head = Head(D, NC); head.load_state_dict({k[5:]: v for k, v in sd.items() if k.startswith('head.')})
++    return model.to(device).eval(), head.to(device).eval()
++
++@torch.no_grad()
++def logp(model, head, ids, am):
++    out = model(input_ids=ids, attention_mask=am, use_cache=False).last_hidden_state.float()
++    m = am.unsqueeze(-1).float(); x = (out * m).sum(1) / m.sum(1).clamp(min=1)
++    return head(x).float().log_softmax(-1)
+### module cl5_infer_worker.py
+--- 
++++ 
+@@ -1 +1,132 @@
++# one process = one GPU: runs its models one after another and writes, per model, the log-probs of every fold.
++# The frozen lower part (layers 0..START-1) is computed ONCE per passage; the five fold tops (layers START..END-1 + final norm + head) run on its output.
++# argv: cfg.json  gpu_index  code1,code2,...
++import os, sys, json, time, gc, math
++import numpy as np, torch, torch.nn.functional as F
++C = json.load(open(sys.argv[1])); GPU = int(sys.argv[2]); CODES = sys.argv[3].split(',')
++sys.path.insert(0, C['HERE']); import cl1_load as CL
++T0 = time.time()
++def log(*a): print('[gpu%d %.1f min]' % (GPU, (time.time() - T0) / 60), *a, flush=True)
++if C['CPU']: DEV = torch.device('cpu')
++else:
++    torch.cuda.set_device(GPU); DEV = torch.device('cuda', GPU)
++AMP = (not C['CPU']) and C['AMP']
++def amp(): return torch.autocast('cuda', dtype=torch.float16, enabled=AMP) if not C['CPU'] else torch.autocast('cpu', enabled=False)
+ 
++class Stop(Exception): pass
++
++def run_model(code):
++    M = C['MODELS'][code]; START, END, D, PAD, NC = M['START'], M['END'], M['D'], M['PAD'], M['NC']
++    import shutil
++    BASE = os.path.join(C['WORK'], 'base_' + code)                 # sequential copy to the local disk (mounted dataset + mmap = very slow)
++    if not os.path.exists(BASE + '/.done'):
++        t_ = time.time(); shutil.rmtree(BASE, ignore_errors=True); os.makedirs(BASE)
++        for f_ in sorted(os.listdir(M['BASE'])):
++            if os.path.isfile(os.path.join(M['BASE'], f_)): shutil.copyfile(os.path.join(M['BASE'], f_), os.path.join(BASE, f_))
++        open(BASE + '/.done', 'w').write('ok'); log('%s base copied to the local disk in %.1f min' % (code, (time.time() - t_) / 60))
++    from transformers import AutoTokenizer
++    tok = AutoTokenizer.from_pretrained(BASE, trust_remote_code=True)
++    model = CL.load_base(BASE, END, dtype=torch.bfloat16 if not C['CPU'] else torch.float32)
++    model = model.to(DEV).float().eval()
++    for p in model.parameters(): p.requires_grad_(False)
++    shutil.rmtree(BASE, ignore_errors=True)                         # the model is on the GPU: free the disk for the stack
++    L = CL.layer_list(model, END); mods = CL.trained_modules(model, START, END)
++    norm = CL.final_norm(model)
++    types = [getattr(L[j], 'attention_type', None) for j in range(START, END)]
++    if len(set(types)) > 1: raise RuntimeError('%s: the top layers have different attention types %s (the cached mask is for one type)' % (code, types))
++    # fold weights in RAM (fp16 as saved); heads on the device
++    SD, HEAD = {}, {}
++    for f, ck in M['FOLD_CKPTS'].items():
++        sd = torch.load(ck, map_location='cpu')
++        SD[f] = [{k[len('layer%d.' % i):]: v for k, v in sd.items() if k.startswith('layer%d.' % i)} for i in range(len(mods))]
++        h = CL.Head(D, NC); h.load_state_dict({k[5:]: v for k, v in sd.items() if k.startswith('head.')}); HEAD[f] = h.to(DEV).float().eval()
++        n_extra = len([k for k in sd if not k.startswith('head.') and int(k.split('.')[0][5:]) >= len(mods)])
++        if n_extra: raise RuntimeError('%s %s: %d weights for modules that do not exist here' % (code, f, n_extra))
++    def load_fold(f):
++        for m_, s_ in zip(mods, SD[f]): m_.load_state_dict(s_, strict=True)
++    cap = {'on': True}
++    def pre(mod, args, kwargs):
++        if not cap['on']: return None
++        kw = dict(kwargs)
++        h = args[0] if args else kw.pop('hidden_states')
++        cap['h'] = h; cap['args'] = tuple(args[1:]); cap['kw'] = kw
++        raise Stop
++    hook = L[START].register_forward_pre_hook(pre, with_kwargs=True)
++    def lower(ids, am):
++        cap['on'] = True
++        try:
++            with torch.no_grad(), amp(): model(input_ids=ids, attention_mask=am, use_cache=False)
++        except Stop: pass
++        else: raise RuntimeError('the hook on layer %d did not fire' % START)
++        return cap['h'], cap['args'], cap['kw']
++    def top(h, args, kw, f, am):
++        cap['on'] = False                                       # the hook sits on layer START: off while the top runs
++        with torch.no_grad():
++            with amp():
++                for j in range(START, END):
++                    o = L[j](h, *args, **kw); h = o[0] if isinstance(o, (tuple, list)) else o
++                if norm is not None: h = norm(h)
++            m = am.unsqueeze(-1).float(); x = (h.float() * m).sum(1) / m.sum(1).clamp(min=1)   # the pooled vector the head sees
++            return HEAD[f](x).float().log_softmax(-1), x
++    cur = {'f': None}
++    def use_fold(f):
++        if cur['f'] != f: load_fold(f); cur['f'] = f
++
++    out = {}
++    for job, J in C['JOBS'].items():                          # 'test' (all folds per passage) and 'train' (its own held-out fold)
++        texts = J['texts']; folds = J['folds']                # folds[i] = the folds to apply to passage i
++        ids = tok(texts, truncation=True, max_length=M['MAXTOK'], add_special_tokens=True)['input_ids']
++        ids = [x if len(x) else [PAD] for x in ids]
++        LEN = np.array([len(x) for x in ids])
++        G = np.full((len(C['FOLDS']), len(texts), NC), np.nan, np.float32)
++        Fx = np.zeros((len(C['FOLDS']), len(texts), D), np.float16) if C.get('FEATS') else None
++        keys = {}
++        for j in range(len(texts)): keys.setdefault(tuple(folds[j]), []).append(j)     # passages with the same folds run together
++        t1 = time.time(); done = 0; first = True
++        for key, idxs in keys.items():
++            idxs = np.array(idxs); order = idxs[np.argsort(-LEN[idxs], kind='stable')]
++            for c0 in range(0, len(order), C['CHUNK']):
++                chunk = order[c0:c0 + C['CHUNK']]; cache = []
++                for b0 in range(0, len(chunk), C['BS']):
++                    b = chunk[b0:b0 + C['BS']]; Lb = int(LEN[b].max())
++                    x = np.full((len(b), Lb), PAD, np.int64); a = np.zeros((len(b), Lb), np.int64)
++                    for r, j in enumerate(b): x[r, :LEN[j]] = ids[j]; a[r, :LEN[j]] = 1
++                    x = torch.from_numpy(x).to(DEV); a = torch.from_numpy(a).to(DEV)
++                    h, args, kw = lower(x, a); cache.append((b, x, a, h, args, kw))
++                for f in key:
++                    fi = C['FOLDS'].index(f); use_fold(f)
++                    for (b, x, a, h, args, kw) in cache:
++                        lp, xv = top(h, args, kw, f, a); lp = lp.cpu().numpy()
++                        if first:                                   # the split forward == the plain forward of the same fold model
++                            cap['on'] = False
++                            with torch.no_grad():
++                                with amp(): full = model(input_ids=x, attention_mask=a, use_cache=False).last_hidden_state
++                                m = a.unsqueeze(-1).float(); xx = (full.float() * m).sum(1) / m.sum(1).clamp(min=1)
++                                ref = HEAD[f](xx).float().log_softmax(-1).cpu().numpy()
++                            cap['on'] = True; dmax = float(np.abs(ref - lp).max())
++                            log('%s %s split-forward check: max |dlogp| vs the plain forward %.2e' % (code, job, dmax))
++                            if not np.isfinite(lp).all() or dmax > 1e-2: raise RuntimeError('%s: the split forward differs from the plain forward (%.3e)' % (code, dmax))
++                            first = False
++                        G[fi, b] = lp
++                        if Fx is not None:
++                            xv = xv.cpu().numpy()
++                            if not np.isfinite(xv).all() or np.abs(xv).max() > 6e4: raise RuntimeError('%s: pooled features not finite / too large for fp16' % code)
++                            Fx[fi, b] = xv.astype(np.float16)
++                done += len(chunk); del cache
++                el = time.time() - t1
++                log('%s %s %d / %d passages | %.1f passages/s | left %.1f min' % (code, job, done, len(texts), done / el, (len(texts) - done) / max(done / el, 1e-9) / 60))
++        for j in range(len(texts)):
++            for fi, f in enumerate(C['FOLDS']):
++                if (f in folds[j]) != bool(np.isfinite(G[fi, j]).all()): raise RuntimeError('%s %s: passage %d fold %s missing or extra' % (code, job, j, f))
++        out[job] = G
++        if Fx is not None: out[job + '_F'] = Fx
++    hook.remove(); del model, SD, HEAD; gc.collect()
++    if not C['CPU']: torch.cuda.empty_cache()
++    return out
++
++for code in CODES:
++    t = time.time()
++    res = run_model(code)
++    np.savez(os.path.join(C['WORK'], 'res_%s.npz' % code), **res)
++    log('%s DONE in %.1f min' % (code, (time.time() - t) / 60))
++log('ALL DONE %s' % CODES)
+### module cl6_worker.py
+--- 
++++ 
+@@ -1 +1,116 @@
+-
++# ours: cl6 reader (our Llama-3.2-3B cl6, 5 folds) for the stack. One process = one GPU (CUDA_VISIBLE_DEVICES), its folds one after another.
++# mode 'test':  for every fold -> plain log-probs and the raw centred-head logits (Z @ Wc^T, the bias apart) of the test, one npz per fold (written as soon as the fold is done)
++# mode 'check': for every fold -> its held-out training passages, decisions compared with the training run (job_fK.npz); exit 3 if they differ
++import os, sys, re, json, time, glob, argparse, shutil, importlib.util
++import numpy as np, pandas as pd, torch
++p = argparse.ArgumentParser()
++p.add_argument('--mode', required=True, choices=['test', 'check']); p.add_argument('--wdir', required=True); p.add_argument('--root', required=True)
++p.add_argument('--data', required=True); p.add_argument('--folds', required=True); p.add_argument('--out', required=True)
++p.add_argument('--deadline', type=float, default=0.0); p.add_argument('--ckpt', default='stage2'); p.add_argument('--tok_budget', type=int, default=16384)
++a = p.parse_args()
++T0 = time.time(); GPU = os.environ.get('CUDA_VISIBLE_DEVICES', '?')
++def log(*x): print('[cl6 gpu%s %6.0fs]' % (GPU, time.time() - T0), *x, flush=True)
++info = json.load(open(os.path.join(a.wdir, 'info.json')))
++spec = importlib.util.spec_from_file_location('cl6_load', os.path.join(a.wdir, 'cl6_load.py')); CL = importlib.util.module_from_spec(spec); spec.loader.exec_module(CL)
++MAXTOK, EOS, PAD = int(info['MAXTOK']), int(info['EOS']), int(info['PAD']); BASE = os.path.join(a.root, info['BASE_DIR'])
++_LOC = '/kaggle/temp/cl6_base_%s' % info['MODEL']   # sequential copy to the local disk: reading a mounted dataset through mmap is very slow
++if not os.path.exists(_LOC + '/.done'):
++    _t = time.time(); shutil.rmtree(_LOC, ignore_errors=True); os.makedirs(_LOC)
++    for _f in sorted(os.listdir(BASE)):
++        if os.path.isfile(os.path.join(BASE, _f)): shutil.copyfile(os.path.join(BASE, _f), os.path.join(_LOC, _f))
++    open(_LOC + '/.done', 'w').write('ok'); log('base copied to the local disk in %.1f min' % ((time.time() - _t) / 60))
++BASE = _LOC
++FOLDS = [int(x) for x in a.folds.split(',') if x != '']
++_WS = re.compile(r'[\s ​‌‍⁠﻿]+')       # the cleaning of the training run
++def clean_text(t): return _WS.sub(' ', str(t)).strip()
++train = pd.read_csv(os.path.join(a.data, 'train.csv'), dtype={'id': str}); test = pd.read_csv(os.path.join(a.data, 'test.csv'), dtype={'id': str})
++CLASSES = sorted(train.model.unique()); assert list(info['classes']) == CLASSES, 'the class order of the run differs'
++y = train.model.map({c: i for i, c in enumerate(CLASSES)}).values
++from transformers import AutoTokenizer
++tok = AutoTokenizer.from_pretrained(BASE, trust_remote_code=True)
++def ids_of(texts):                                         # exactly as in training: MAXTOK - 1 tokens + EOS
++    ids_ = tok([clean_text(t) for t in texts], add_special_tokens=True, truncation=True, max_length=MAXTOK - 1)['input_ids']
++    return [list(x) + [EOS] for x in ids_]
++if a.mode == 'check':
++    from sklearn.model_selection import GroupKFold
++    FOLD = np.zeros(len(train), dtype=int)
++    for k, (_, b) in enumerate(GroupKFold(5).split(np.arange(len(train)), y, train.prompt_id)): FOLD[b] = k
++DEV = torch.device('cuda', 0)
++FIX32 = info['MODEL'].startswith('gemma')   # Gemma-3 overflows fp16: residual stream in fp32; if still non-finite, every MLP in fp32 too (switched on once, kept for later folds)
++MLP32 = {'on': False}
++def _layers(net): return [m_ for _, m_ in net.named_modules() if type(m_).__name__.endswith('DecoderLayer')]
++def _res32_pre(mod, args, kwargs):
++    if args and torch.is_tensor(args[0]): return (args[0].float(),) + tuple(args[1:]), kwargs
++    if 'hidden_states' in kwargs: kwargs = dict(kwargs); kwargs['hidden_states'] = kwargs['hidden_states'].float()
++    return args, kwargs
++def _mlp32(net):
++    for l_ in _layers(net):
++        mlp = l_.mlp; mlp.float(); orig = mlp.forward
++        def fw(*x, _o=orig, **k):
++            with torch.autocast('cuda', enabled=False): return _o(*[t.float() if torch.is_tensor(t) else t for t in x], **k)
++        mlp.forward = fw
++def fix32(net):
++    L = _layers(net); assert L, 'FIX32: decoder layers not found'
++    L[0].register_forward_pre_hook(_res32_pre, with_kwargs=True)
++    if MLP32['on']: _mlp32(net)
++    log('FIX32: residual stream fp32 over %d layers%s' % (len(L), ' + every MLP fp32' if MLP32['on'] else ''))
++def lsm(z): return z - z.max(1, keepdims=True) - np.log(np.exp(z - z.max(1, keepdims=True)).sum(1, keepdims=True))
++@torch.no_grad()
++def feats(net, ids_):
++    lens = np.array([len(x) for x in ids_]); out = None; o = np.argsort(-lens, kind='stable'); i = 0
++    while i < len(ids_):
++        L = int(lens[o[i]]); L8 = ((L + 7) // 8) * 8; kk = max(1, a.tok_budget // L8); ix = o[i:i + kk]; i += kk
++        x = np.full((len(ix), L8), PAD, np.int64); m = np.zeros((len(ix), L8), np.int64)
++        for r, j in enumerate(ix): x[r, :lens[j]] = ids_[j]; m[r, :lens[j]] = 1
++        x = torch.from_numpy(x).to(DEV); m = torch.from_numpy(m).to(DEV)
++        with torch.autocast('cuda', dtype=torch.float16): hs = net.hidden(x, m)
++        z = net.pool(hs, m).float().cpu().numpy()
++        if FIX32 and not MLP32['on'] and not np.isfinite(z).all():
++            MLP32['on'] = True; _mlp32(net); log('FIX32: non-finite with the fp32 residual alone -> every MLP in fp32 from now on')
++            with torch.autocast('cuda', dtype=torch.float16): hs = net.hidden(x, m)
++            z = net.pool(hs, m).float().cpu().numpy()
++        if out is None: out = np.zeros((len(ids_), z.shape[1]), np.float32)
++        out[ix] = z
++    if not np.isfinite(out).all(): raise RuntimeError('non-finite features')
++    return out
++H_IDX = None
++def decide(G):                                              # house first (= ba_zero of the training run)
++    HOUSES = [['gemini-3.1-pro-preview', 'gemini-3.6-flash', 'gemini-3.7-flash', 'gemini-3.8-flash'],
++              ['claude-fable-5', 'claude-opus-4-6', 'claude-opus-4-8', 'claude-opus-5', 'claude-sonnet-5', 'glm-5.3', 'glm-5.3-flash'],
++              ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra', 'kimi-k3', 'qwen3.8-max']]
++    H = [[CLASSES.index(c) for c in h] for h in HOUSES]
++    pred = G.argmax(1).copy(); pg = np.exp(G - G.max(1, keepdims=True)); hp = np.stack([pg[:, ix].sum(1) for ix in H], 1).argmax(1)
++    for h, ix in enumerate(H):
++        r = hp == h; ix = np.array(ix)
++        if r.any(): pred[r] = ix[G[r][:, ix].argmax(1)]
++    return pred
++def ba(yt, yp): return float(np.mean([np.mean(yp[yt == c] == c) for c in np.unique(yt)]))
++IDS_TE = ids_of(test.text.fillna('').tolist()) if a.mode == 'test' else None
++bad = []
++for k in FOLDS:
++    if a.deadline and time.time() > a.deadline:
++        log('DEADLINE: fold f%d and later folds skipped' % k); break
++    t_ = time.time()
++    net = CL.build(BASE, os.path.join(a.wdir, 'f%d_%s.pt' % (k, a.ckpt)), info, device=DEV, dtype=torch.float16, attn='sdpa')
++    if FIX32: fix32(net)
++    WP = net.plain.weight.detach().float().cpu().numpy().astype(np.float64); BP = net.plain.bias.detach().float().cpu().numpy().astype(np.float64)
++    WC = net.centred.weight.detach().float().cpu().numpy().astype(np.float64); BC = net.centred.bias.detach().float().cpu().numpy().astype(np.float64)
++    if a.mode == 'test':
++        Z = feats(net, IDS_TE).astype(np.float64)
++        np.savez(os.path.join(a.out, 'cl6_f%d.npz' % k), ids=np.array(test.id.astype(str).tolist(), dtype='U'), labels=np.array(CLASSES, dtype='U'),
++                 plain=lsm(Z @ WP.T + BP), craw=Z @ WC.T, cbias=BC)
++        log('f%d test done: %d passages in %.1f min | GPU peak %.1f GB' % (k, len(IDS_TE), (time.time() - t_) / 60, torch.cuda.max_memory_allocated(DEV) / 1e9))
++    else:
++        z = np.load(os.path.join(a.root, 'ntl_cl6_tpu', info['MODEL'], 'job_f%d.npz' % k)); key = 's2' if a.ckpt == 'stage2' else 's1'
++        ev = z['ev']; Gref = z[key + '_G'][-1]; bref = float(z[key + '_bz'][-1])
++        if not np.array_equal(np.sort(ev), np.where(FOLD == k)[0]): bad.append('f%d: held-out passages differ' % k)
++        else:
++            Z = feats(net, ids_of(train.text.fillna('').values[ev])).astype(np.float64)
++            ph, pr = decide(lsm(Z @ WP.T + BP)), decide(Gref); agree = float((ph == pr).mean()); bh = ba(y[ev], ph)
++            ok = agree >= 0.97 and abs(bh - bref) <= 0.01
++            log('CHECK f%d: BA_zero here %.4f vs the training run %.4f | same decision %.3f -> %s | %.1f min' % (k, bh, bref, agree, 'OK' if ok else 'FAILED', (time.time() - t_) / 60))
++            if not ok: bad.append('f%d: agree %.3f, BA %.4f vs %.4f' % (k, agree, bh, bref))
++    del net; torch.cuda.empty_cache()
++shutil.rmtree(_LOC, ignore_errors=True)
++if bad: log('CHECK FAILED: ' + ' | '.join(bad)); sys.exit(3)
++log('finished')
+### non-writefile code
+--- 
++++ 
+@@ -3,2 +2,0 @@
+-USE_KIMI = True
+-USE_ATLAS = True
+@@ -5,0 +4 @@
++GLM_OFFSET = 0.50
+@@ -77,0 +77,170 @@
++# ---- ours: rehearsal (optional). REHEARSAL_N > 0: the saved version runs the scoring path on N train passages as the test ----
++# the GLM likelihood stage is switched off in a rehearsal (hours otherwise); the scoring rerun never rehearses.
++REHEARSAL_N = 0
++REHEARSAL = REHEARSAL_N > 0 and os.environ.get("KAGGLE_IS_COMPETITION_RERUN") is None
++if REHEARSAL:
++    import glob as _glob_r
++    _fake = "/kaggle/temp/ntl-rehearsal-data"
++    os.makedirs(_fake, exist_ok=True)
++    for _f in _glob_r.glob(os.path.join(DATA, "*")):
++        _d = os.path.join(_fake, os.path.basename(_f))
++        if os.path.basename(_f) != "test.csv" and not os.path.lexists(_d):
++            os.symlink(_f, _d)
++    _tr_r = pd.read_csv(os.path.join(DATA, "train.csv"), dtype={"id": str})
++    _tr_r.sample(n=min(REHEARSAL_N, len(_tr_r)), random_state=0)[["id", "text"]].to_csv(os.path.join(_fake, "test.csv"), index=False)
++    DATA = _fake
++    TEST_CSV = Path(DATA) / "test.csv"
++    V1_TEST_CSV = str(TEST_CSV)
++    EXPECTED_IDS = pd.read_csv(TEST_CSV, usecols=["id"], dtype={"id": str}).id.tolist()
++    FAST_COMMIT = False
++    print("REHEARSAL:", len(EXPECTED_IDS), "train passages as the test, full scoring path (GLM stage off)", flush=True)
++
++# ---- ours: the two merged datasets (name-that-llm-merged-part-01/02) -> one folder of symlinks (no copy, no disk) ----
++import os, glob
++NTL_MERGED = '/kaggle/temp/ntl_merged'
++os.makedirs(NTL_MERGED, exist_ok=True)
++_PARTS = sorted(glob.glob('/kaggle/input/datasets/aikhmelnytskyy/name-that-llm-merged-part-*') + glob.glob('/kaggle/input/name-that-llm-merged-part-*'))
++assert len(_PARTS) == 2, ('attach BOTH aikhmelnytskyy/name-that-llm-merged-part-01 and -02', _PARTS)
++def _link_tree(s_dir, d_dir):
++    for _n in os.listdir(s_dir):
++        _s, _d = os.path.join(s_dir, _n), os.path.join(d_dir, _n)
++        if _n == 'MANIFEST.json': continue
++        if os.path.isdir(_s) and not os.path.islink(_s):
++            os.makedirs(_d, exist_ok=True); _link_tree(_s, _d)
++        elif not os.path.lexists(_d):
++            os.symlink(_s, _d)
++for _p in _PARTS: _link_tree(_p, NTL_MERGED)
++print('merged parts:', _PARTS, '| top level:', sorted(os.listdir(NTL_MERGED)), flush=True)
++
++# ---- ours: tie-break, part 1 — our LoRA24 models (OLMo-2-7B, Gemma-3-4B, Llama-3.2-3B, 5 folds each) and cl5 (4 models x 5 folds), in the background at the start ----
++# GPU 0: the models in CL6_GPU0, one after another; GPU 1: cl5, then the models in CL6_GPU1. Saved version: the models in CL6_CHECK (and cl5) checked against their training runs.
++# Scoring run: nothing runs here; the jobs start at the END, after the base's class-LM (the base keeps its whole time budget).
++import glob as _glob, json as _json, os as _os, re as _re, subprocess as _sp, sys as _sys, time as _time, shlex as _shlex, signal as _signal
++import numpy as _np, pandas as _pd
++CL6_MODELS = {'olmo2_7b': 0.4, 'gemma3_4b': 0.4, 'llama32_3b': 0.2}   # weights inside our LoRA24 group (renormalised over the models with output)
++                               # 5-fold OOF: olmo2_7b 0.6042, gemma3_4b 0.6042, llama32_3b 0.5934; a model left out of this dict is not run
++CL6_GPU0 = ['llama32_3b', 'olmo2_7b']   # GPU 0 order (Llama ~10 min, OLMo ~30 min on the test)
++CL6_GPU1 = ['gemma3_4b']                # GPU 1 after cl5 (~14 min); Gemma with the fp32 fix in the worker (time to be seen)
++CL6_FOLDS = [0,1,2,3,4]        # fold models of each run
++CL5_USE = ['m01', 'm02', 'm04', 'm05']   # cl5: m01 llama-3.2-3b, m02 olmo-2-1b, m04 smollm2-1.7b, m05 qwen3-4b (4-model OOF 0.6386)
++W_CL6, W_CL5 = 0.3, 0.7        # our tie-break model = W_CL6 * (our LoRA24 group) + W_CL5 * cl5 (mean of its models, each the mean of its folds), log-probs
++CL6_TOK_BUDGET = 4096          # tokens per GPU batch of the LoRA24 worker (OLMo-7B in fp16 runs out of the T4's memory with 16384)
++CL6_CHECK = {m_: [0, 1, 2, 3, 4] for m_ in CL6_MODELS}   # saved version: models / folds checked against their training run (held-out passages); {} = none
++CL5_CHECK = False              # saved version: check the cl5 models too
++CL6_LIMIT_MIN = 45             # the background jobs are killed this many minutes after their start; whatever finished (per fold) is used
++CL6_M = 0.15                    # tie-break only where the stack's top-2 log-prob gap is below this
++CL6_C = 0.7                    # ... and our model gives the stack's 2nd class at least this probability (it is also our argmax)
++HOUSE_ZERO = 'stack'           # house-first (part 3): 'off' | 'stack' (stack's final probs: other houses zeroed, the answer = best class of the heaviest house)
++                               # | 'tiebreak' (our model's probs zeroed outside the house of the stack's top pair before the C test) | 'both'
++HOUSES = [['gemini-3.1-pro-preview', 'gemini-3.6-flash', 'gemini-3.7-flash', 'gemini-3.8-flash'],
++          ['claude-fable-5', 'claude-opus-4-6', 'claude-opus-4-8', 'claude-opus-5', 'claude-sonnet-5', 'glm-5.3', 'glm-5.3-flash'],
++          ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra', 'kimi-k3', 'qwen3.8-max']]
++assert HOUSE_ZERO in ('off', 'stack', 'tiebreak', 'both'), HOUSE_ZERO
++CL6_GPU0 = [m_ for m_ in CL6_GPU0 if m_ in CL6_MODELS]; CL6_GPU1 = [m_ for m_ in CL6_GPU1 if m_ in CL6_MODELS]
++assert sorted(CL6_GPU0 + CL6_GPU1) == sorted(CL6_MODELS), 'every model in CL6_MODELS must be in CL6_GPU0 or CL6_GPU1 (once)'
++CL6_WORK = '/kaggle/temp/cl6'; CL5_WORK = '/kaggle/temp/cl5'
++for _d in [CL6_WORK, CL5_WORK] + [CL6_WORK + '/' + m_ for m_ in CL6_MODELS]: _os.makedirs(_d, exist_ok=True)
++for _f in _glob.glob(CL5_WORK + '/res_*.npz') + _glob.glob(CL6_WORK + '/*/cl6_f*.npz'): _os.remove(_f)
++# -- our LoRA24 assets: ntl_cl6_weights/<model> (+ ntl_cl6_base, ntl_cl6_tpu) of each run, one dataset per model
++CL6_A = {}
++for _m in CL6_MODELS:
++    _hits = [h_ for h_ in _glob.glob('/kaggle/input/**/ntl_cl6_weights/*/info.json', recursive=True) if _os.path.basename(_os.path.dirname(h_)) == _m and '_conflicts' not in h_]
++    assert _hits, 'ntl_cl6_weights/%s/info.json not found: attach the dataset of that run (or drop the model from CL6_MODELS)' % _m
++    _wd = _os.path.dirname(_hits[0]); _root = NTL_MERGED; _ci = _json.load(open(_hits[0]))   # weights and bases sit in different merged parts: ROOT = the symlink folder
++    assert _ci['MODEL'] == _m, (_ci['MODEL'], _m)
++    for _k in CL6_FOLDS: assert _os.path.exists(_os.path.join(_wd, 'f%d_stage2.pt' % _k)), '%s: f%d_stage2.pt missing' % (_m, _k)
++    assert _os.path.exists(_os.path.join(_root, _ci['BASE_DIR'], 'config.json')), '%s: cut base missing' % _m
++    CL6_A[_m] = dict(WDIR=_wd, ROOT=_root, OUT=CL6_WORK + '/' + _m)
++# -- cl5 assets (as in name-that-llm-cl5-infer-post-2xt4)
++_tr5 = _pd.read_csv(_os.path.join(DATA, 'train.csv'), dtype={'id': str}); _te5 = _pd.read_csv(_os.path.join(DATA, 'test.csv'), dtype={'id': str})
++_WS5 = _re.compile(r'[\s ​‌‍⁠﻿]+')
++def _clean5(t): return _WS5.sub(' ', str(t)).strip()
++CL5_CLASSES = sorted(_tr5.model.unique()); _y5 = _tr5.model.map({c_: i_ for i_, c_ in enumerate(CL5_CLASSES)}).values
++from sklearn.model_selection import GroupKFold as _GKF
++_FOLD5 = _np.zeros(len(_tr5), dtype=int)
++for _k, (_a, _b) in enumerate(_GKF(5).split(_np.arange(len(_tr5)), _y5, _tr5.prompt_id)): _FOLD5[_b] = _k
++_FN5 = ['f0', 'f1', 'f2', 'f3', 'f4']
++_WD5 = {_os.path.basename(_os.path.dirname(p_)): _os.path.dirname(p_) for p_ in _glob.glob('/kaggle/input/**/ntl_cl_weights/m*/info.json', recursive=True)
++        if _re.fullmatch(r'm\d\d', _os.path.basename(_os.path.dirname(p_))) and '_conflicts' not in p_}
++_BD5 = {}
++for p_ in _glob.glob('/kaggle/input/**/base_info.json', recursive=True):
++    if '_conflicts' not in p_: _BD5.setdefault(_json.load(open(p_))['code'], _os.path.dirname(p_))
++CL5_MODELS = {}
++for _c in CL5_USE:
++    assert _c in _WD5, 'cl5 %s: weights (ntl_cl_weights/%s) not found: attach the output of name-that-llm-cl5-selected-tpu' % (_c, _c)
++    assert _c in _BD5, 'cl5 %s: base not found: attach the output of name-that-llm-cl5-bases-cpu' % _c
++    _wi = _json.load(open(_WD5[_c] + '/info.json')); _bi = _json.load(open(_BD5[_c] + '/base_info.json'))
++    for _key in ('START', 'END', 'D', 'PAD'): assert int(_wi[_key]) == int(_bi[_key]), 'cl5 %s: %s differs between weights and base' % (_c, _key)
++    assert list(_wi['classes']) == CL5_CLASSES, 'cl5 %s: class order differs' % _c
++    _cks = {f_: _os.path.join(_WD5[_c], _wi['fold_ckpts'].get(f_, '?')) for f_ in _FN5}
++    assert all(_os.path.exists(p_) for p_ in _cks.values()), 'cl5 %s: fold weights missing' % _c
++    CL5_MODELS[_c] = dict(BASE=_BD5[_c], START=int(_wi['START']), END=int(_wi['END']), D=int(_wi['D']), PAD=int(_wi['PAD']), NC=len(CL5_CLASSES),
++                          MAXTOK=int(_wi['MAXTOK']), FOLD_CKPTS=_cks, NAME=_bi.get('name'))
++print('tie-break assets: LoRA24 %s (GPU 0 %s, GPU 1 after cl5 %s) folds %s | cl5 %s | weights group %.2f cl5 %.2f | limit %d min | m %.2f c %.2f | house zero %s | tok budget %d' % (
++    CL6_MODELS, CL6_GPU0, CL6_GPU1, CL6_FOLDS, {c_: m_['NAME'] for c_, m_ in CL5_MODELS.items()}, W_CL6, W_CL5, CL6_LIMIT_MIN, CL6_M, CL6_C, HOUSE_ZERO, CL6_TOK_BUDGET), flush=True)
++def _cl6_cmd(m, mode, deadline=0.0, folds=None, data=None, out=None):
++    c = [_sys.executable, '-u', 'cl6_worker.py', '--mode', mode, '--wdir', CL6_A[m]['WDIR'], '--root', CL6_A[m]['ROOT'], '--data', DATA if data is None else data,
++         '--folds', ','.join(map(str, CL6_FOLDS if folds is None else folds)), '--out', CL6_A[m]['OUT'] if out is None else out, '--tok_budget', str(CL6_TOK_BUDGET)]
++    return c + (['--deadline', str(deadline)] if deadline else [])
++def _chain(cmds, gpu, log_path, stop_on_error):
++    """one GPU: the commands one after another in one shell (own process group, so part 2 can kill all of it)"""
++    lg = open(log_path, 'w'); sep = ' && ' if stop_on_error else ' ; '
++    p = _sp.Popen(['bash', '-c', sep.join(' '.join(_shlex.quote(x_) for x_ in c_) for c_ in cmds)], stdout=lg, stderr=_sp.STDOUT, start_new_session=True,
++                  env=dict(_os.environ, CUDA_VISIBLE_DEVICES=str(gpu), TOKENIZERS_PARALLELISM='false', PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True'))
++    return p, lg
++def _cl5_cmd(jobs):
++    cfg = dict(HERE=_os.getcwd(), WORK=CL5_WORK, MODELS=CL5_MODELS, JOBS=jobs, FOLDS=_FN5, BS=32, CHUNK=256, AMP=True, CPU=False, FEATS=False)
++    _json.dump(cfg, open(CL5_WORK + '/cfg.json', 'w'))
++    return [_sys.executable, '-u', 'cl5_infer_worker.py', CL5_WORK + '/cfg.json', '0', ','.join(CL5_USE)]
++CL6_PROCS, CL6_LOGS = [], []
++if FAST_COMMIT:     # saved version: the models / folds in CL6_CHECK (and cl5 if CL5_CHECK) on their held-out training passages must reproduce their training runs
++    _t = _time.time()
++    _c0 = [_cl6_cmd(m_, 'check', folds=CL6_CHECK[m_]) for m_ in CL6_GPU0 if m_ in CL6_CHECK]
++    _c1 = ([_cl5_cmd({'train': dict(texts=[_clean5(t_) for t_ in _tr5.text.fillna('')], folds=[[_FN5[k_]] for k_ in _FOLD5])})] if CL5_CHECK else []) \
++          + [_cl6_cmd(m_, 'check', folds=CL6_CHECK[m_]) for m_ in CL6_GPU1 if m_ in CL6_CHECK]
++    _p0, _l0 = _chain(_c0, 0, CL6_WORK + '/check_gpu0.log', True) if _c0 else (None, None)
++    _p1, _l1 = _chain(_c1, 1, CL5_WORK + '/check.log', True) if _c1 else (None, None)
++    _rc0 = _p0.wait() if _p0 else 0; _rc1 = _p1.wait() if _p1 else 0
++    for _l in (_l0, _l1):
++        if _l: _l.close(); print(''.join(l_ for l_ in open(_l.name) if 'Loading weights' not in l_)[-6000:], flush=True)
++    assert _rc0 == 0, 'GPU 0 CHECK FAILED (exit code %s): see the log above' % _rc0
++    assert _rc1 == 0, 'GPU 1 (cl5 / LoRA24) CHECK FAILED (exit code %s): see the log above' % _rc1
++    if CL5_CHECK:
++        _mp = _glob.glob('/kaggle/input/**/model_map_PRIVATE.json', recursive=True)
++        assert _mp, 'cl5 check needs model_map_PRIVATE.json + ntl_cl1_tpu/ from the output of name-that-llm-cl5-selected-tpu'
++        _root5 = _os.path.dirname(_mp[0]); _inv5 = {v_: k_ for k_, v_ in _json.load(open(_mp[0])).items()}
++        _H5 = [['gemini-3.1-pro-preview', 'gemini-3.6-flash', 'gemini-3.7-flash', 'gemini-3.8-flash'],
++               ['claude-fable-5', 'claude-opus-4-6', 'claude-opus-4-8', 'claude-opus-5', 'claude-sonnet-5', 'glm-5.3', 'glm-5.3-flash'],
++               ['gpt-5.5', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra', 'kimi-k3', 'qwen3.8-max']]
++        _H5 = [[CL5_CLASSES.index(c_) for c_ in h_] for h_ in _H5]
++        def _lsm5(G): G = G - G.max(1, keepdims=True); return G - _np.log(_np.exp(G).sum(1, keepdims=True))
++        def _dec5(G):
++            pred = G.argmax(1).copy(); pg = _np.exp(G - G.max(1, keepdims=True)); hp = _np.stack([pg[:, ix].sum(1) for ix in _H5], 1).argmax(1)
++            for h_, ix in enumerate(_H5):
++                r_ = hp == h_; ix = _np.array(ix)
++                if r_.any(): pred[r_] = ix[G[r_][:, ix].argmax(1)]
++            return pred
++        def _ba5(yt, yp): return float(_np.mean([_np.mean(yp[yt == c_] == c_) for c_ in _np.unique(yt)]))
++        _bad = []
++        for _c in CL5_USE:
++            _G = _np.load(CL5_WORK + '/res_%s.npz' % _c)['train']; _here = _lsm5(_G[_FOLD5, _np.arange(len(_tr5))].astype(_np.float64))
++            _ref = _np.zeros_like(_here)
++            for _k in range(5):
++                _z = _np.load('%s/ntl_cl1_tpu/%s/job_f%d.npz' % (_root5, _inv5[_c], _k)); _ref[_z['ev']] = _z['G'][int(_z['best_ckpt']) - 1]
++            _ref = _lsm5(_ref); _ag = float((_dec5(_here) == _dec5(_ref)).mean()); _bh, _bc = _ba5(_y5, _dec5(_here)), _ba5(_y5, _dec5(_ref))
++            _ok = _ag >= 0.95 and _bh >= _bc - 0.01
++            print('cl5 CHECK %s %-14s | same decision %.3f | BA_zero here %.4f vs cl5 %.4f -> %s' % (_c, CL5_MODELS[_c]['NAME'], _ag, _bh, _bc, 'OK' if _ok else 'FAILED'), flush=True)
++            if not _ok: _bad.append(_c)
++        assert not _bad, 'cl5 CHECK FAILED for %s' % _bad
++        for _f in _glob.glob(CL5_WORK + '/res_*.npz'): _os.remove(_f)
++    print('CHECK OK: LoRA24 %s, cl5 %s | %.1f min' % (CL6_CHECK, CL5_CHECK, (_time.time() - _t) / 60), flush=True)
++else:               # scoring run: nothing starts here; _cl6_start() runs at the end, after the base (class-LM) is done
++    def _cl6_start():
++        global CL6_T0
++        CL6_T0 = _time.time(); _dl = CL6_T0 + CL6_LIMIT_MIN * 60
++        if CL6_GPU0:
++            _p0, _l0 = _chain([_cl6_cmd(m_, 'test', _dl) for m_ in CL6_GPU0], 0, CL6_WORK + '/worker_gpu0.log', False); CL6_PROCS.append(_p0); CL6_LOGS.append(_l0)
++        _p1, _l1 = _chain([_cl5_cmd({'test': dict(texts=[_clean5(t_) for t_ in _te5.text.fillna('')], folds=[_FN5] * len(_te5))})]
++                          + [_cl6_cmd(m_, 'test', _dl) for m_ in CL6_GPU1], 1, CL5_WORK + '/worker_gpu1.log', False); CL6_PROCS.append(_p1); CL6_LOGS.append(_l1)
++        print('tie-break jobs started (end of the notebook): GPU 0 %s | GPU 1 cl5 %s then %s | folds %s | limit %.1f min' % (CL6_GPU0, CL5_USE, CL6_GPU1, CL6_FOLDS, CL6_LIMIT_MIN), flush=True)
++CL6_PROC = CL6_PROCS[0] if CL6_PROCS else None
+@@ -492,0 +662,6 @@
++# ---- ours: in a rehearsal the GLM likelihood stage is off ----
++if not FAST_COMMIT and globals().get("REHEARSAL", False):
++    V1_ENABLED = False
++    report = {"status": "rehearsal_off"}
++    print("REHEARSAL: GLM likelihood stage off", flush=True)
++
+@@ -507 +681,0 @@
+-        "kimi_plan.py",
+@@ -539 +712,0 @@
+-        NTL_KIMI="1" if USE_KIMI else "0",
+@@ -586 +758,0 @@
+-            Path("/kaggle/temp/v1-work/kimi_reference.npz"),
+@@ -605,0 +778,2 @@
++            "--glm-offset",
++            repr(GLM_OFFSET),
+@@ -824,0 +999 @@
++# ---- ours: the answers after the sibling / typography step; rows changed later (class-LM) are protected in part 3 ----
+@@ -826,16 +1001,2 @@
+-    kimi_report = {"status": "disabled"}
+-    if USE_KIMI:
+-        from kimi_apply import run as run_kimi
+-
+-        kimi_report = run_kimi(
+-            V1_TEST_CSV,
+-            OUT,
+-            labels,
+-            base_lp,
+-            refined_lp,
+-            _post if _report.get("status") == "applied" else None,
+-            NB_T0,
+-            validate_submission,
+-            root=Path("/kaggle/input"),
+-            scratch=Path("/kaggle/temp"),
+-        )
++    _SUB_STYLE = pd.read_parquet(OUT).model.to_numpy(dtype=object, copy=True)
++
+@@ -1097,0 +1259,2 @@
++# ---- ours: start the tie-break jobs at the end (the base is done: GLM stage, sibling / typography, class-LM) ----
++# Both GPUs are idle now. Limit = min(CL6_LIMIT_MIN, minutes left before 9 h minus 15 min for part 3 and the audit).
+@@ -1099,17 +1262,114 @@
+-    atlas_report = {"status": "disabled"}
+-    if USE_ATLAS:
+-        from duel_apply import run as compare_final_pairs
+-
+-        atlas_report = compare_final_pairs(
+-            V1_TEST_CSV,
+-            OUT,
+-            labels,
+-            base_lp,
+-            refined_lp,
+-            _post if _report.get("status") == "applied" else None,
+-            kimi_report.get("status") == "applied",
+-            NB_T0,
+-            validate_submission,
+-            root=Path("/kaggle/input"),
+-            scratch=Path("/kaggle/temp"),
+-        )
++    try:
++        _left_min = (NB_T0 + 9 * 3600 - 15 * 60 - _time.time()) / 60
++        CL6_LIMIT_MIN = min(CL6_LIMIT_MIN, _left_min)
++        print('tie-break: %.1f min left before 9 h - 15 min, limit %.1f min' % (_left_min, CL6_LIMIT_MIN), flush=True)
++        if CL6_LIMIT_MIN >= 10:
++            _cl6_start()
++        else:
++            print('!!! tie-break jobs NOT started: less than 10 min left (house-first still applied in part 3)', flush=True)
++    except Exception as _e:
++        print('!!! tie-break start error (the base submission is kept as it is):', repr(_e), flush=True)
++
++# ---- ours: tie-break, part 2 — wait for the background jobs before the stack uses the GPUs (killed at CL6_LIMIT_MIN; whatever finished is used) ----
++# Never stops the notebook: any error here is printed and the stack goes on. Afterwards the local base copies of killed jobs are deleted (disk for the stack).
++if not FAST_COMMIT and CL6_PROCS:
++    try:
++        for _p in CL6_PROCS:
++            _left = CL6_T0 + CL6_LIMIT_MIN * 60 - _time.time()
++            try: _p.wait(timeout=max(1.0, _left))
++            except _sp.TimeoutExpired:
++                try: _os.killpg(_os.getpgid(_p.pid), _signal.SIGKILL)
++                except Exception: _p.kill()
++                _p.wait(); print('tie-break background job pid %d KILLED at %d min' % (_p.pid, CL6_LIMIT_MIN), flush=True)
++        for _lg in CL6_LOGS: _lg.close()
++        print('tie-break background jobs over (exit codes %s) | %.1f min | folds with output %s | cl5 models with output %s' % (
++            [p_.returncode for p_ in CL6_PROCS], (_time.time() - CL6_T0) / 60,
++            {m_: [k_ for k_ in CL6_FOLDS if _os.path.exists(_os.path.join(CL6_A[m_]['OUT'], 'cl6_f%d.npz' % k_))] for m_ in CL6_MODELS},
++            [c_ for c_ in CL5_USE if _os.path.exists(_os.path.join(CL5_WORK, 'res_%s.npz' % c_))]), flush=True)
++        for _lg in CL6_LOGS: print(''.join(l_ for l_ in open(_lg.name) if 'Loading weights' not in l_)[-3000:], flush=True)
++    except Exception as _e:
++        print('!!! tie-break part 2 error (the stack goes on):', repr(_e), flush=True)
++    import shutil as _shutil, gc as _gc
++    for _d in _glob.glob('/kaggle/temp/cl6_base_*') + _glob.glob(CL5_WORK + '/base_*'): _shutil.rmtree(_d, ignore_errors=True)
++    _gc.collect()
++    print('disk free after the tie-break jobs: %.1f GB' % (_shutil.disk_usage('/kaggle/temp').free / 1e9), flush=True)
++
++# ---- ours: part 3 — after the base's last step (class-LM): (a) house-first on the stack (HOUSE_ZERO 'stack'/'both'), then (b) the tie-break.
++# (a) rows not protected by the GLM/V1 steps whose submitted answer is the stack's argmax: the probabilities of the other two houses are
++#     zeroed and the answer becomes the best class of the heaviest house; never a GLM class (GLM answers belong to V1).
++# (b) tie-break (cl6/cl7 + cl5): changes only rows where
++# the row is not protected by the GLM/V1 steps, the stack's final class is not GLM and is its top class, the stack's top-2 are siblings
++# (same family: claude / gpt / gemini) with a log-prob gap < CL6_M, and our model's argmax is the stack's 2nd class with probability >= CL6_C.
++if not FAST_COMMIT:
++    try:
++        import numpy as _np, pandas as _pd
++        for _v_ in ('P_final', 'labels', 'query_df'): assert _v_ in globals(), 'the stack post-processing did not define ' + _v_
++        _sub = _pd.read_parquet(OUT); _ids = query_df.id.astype(str).tolist(); assert _sub.id.astype(str).tolist() == _ids
++        _orig = _sub.model.to_numpy(dtype=object, copy=True)
++        _lab = list(labels)
++        def _lsmT(G): G = G - G.max(1, keepdims=True); return G - _np.log(_np.exp(G).sum(1, keepdims=True))
++        _parts = []
++        _g, _gw, _used = 0.0, 0.0, {}
++        for _m, _w in CL6_MODELS.items():             # each LoRA24 model: log-softmax of the mean of its fold log-probs
++            _files = [_os.path.join(CL6_A[_m]['OUT'], 'cl6_f%d.npz' % k_) for k_ in CL6_FOLDS if _os.path.exists(_os.path.join(CL6_A[_m]['OUT'], 'cl6_f%d.npz' % k_))]
++            if not _files or _w <= 0: continue
++            _om = 0.0
++            for _f in _files:
++                _z = _np.load(_f); assert _z['ids'].astype(str).tolist() == _ids, '%s row order differs' % _m
++                _om = _om + _z['plain'][:, [_z['labels'].astype(str).tolist().index(l_) for l_ in _lab]] / len(_files)
++            _g = _g + _w * _lsmT(_om); _gw += _w; _used[_m] = len(_files)
++        if _gw > 0: _parts.append((W_CL6, _lsmT(_g / _gw)))
++        _m5 = [c_ for c_ in CL5_USE if _os.path.exists(_os.path.join(CL5_WORK, 'res_%s.npz' % c_))]
++        if _m5:                                       # cl5: per model the log-softmax of its fold mean, then the mean of the models
++            _perm5 = [CL5_CLASSES.index(l_) for l_ in _lab]; _o5 = 0.0
++            for _c in _m5:
++                _G = _np.load(_os.path.join(CL5_WORK, 'res_%s.npz' % _c))['test'].astype(_np.float64); assert _G.shape[1] == len(_ids) and _np.isfinite(_G).all()
++                _o5 = _o5 + _lsmT(_G.mean(0))[:, _perm5] / len(_m5)
++            _parts.append((W_CL5, _o5))
++        if not _parts: print('!!! no cl6 / cl5 output (the background jobs did not finish): tie-break off, house-first still applied', flush=True)
++        _P = _np.asarray(P_final, dtype=_np.float64)
++        _fam = _np.array([l_.split('-')[0] for l_ in _lab]); _GL = _np.isin(_np.array(_lab), ['glm-5.3', 'glm-5.3-flash'])
++        _cur = _np.array([_lab.index(m_) for m_ in _sub.model.values]); _r = _np.arange(len(_P))
++        _prot = _np.zeros(len(_P), bool)
++        for _mk in ('_v1_glm_mask', '_v1_sel_mask'):
++            if globals().get(_mk) is not None: _prot |= _np.asarray(globals()[_mk], bool)
++        _nlater = 0
++        if globals().get('_SUB_STYLE') is not None:      # rows changed after the style step (class-LM)
++            _later = _sub.model.to_numpy(dtype=object) != _SUB_STYLE; _prot |= _later; _nlater = int(_later.sum())
++        _HI = [_np.array([_lab.index(c_) for c_ in h_]) for h_ in HOUSES]; assert sorted(_np.concatenate(_HI).tolist()) == list(range(len(_lab)))
++        _HOF = _np.zeros(len(_lab), int)
++        for h_, ix_ in enumerate(_HI): _HOF[ix_] = h_
++        _nh = 0
++        if HOUSE_ZERO in ('stack', 'both'):           # (a) house-first on the stack's final probabilities
++            _mass = _np.stack([_P[:, ix_].sum(1) for ix_ in _HI], 1); _hw = _mass.argmax(1)
++            _Pz = _np.where(_HOF[None, :] == _hw[:, None], _P, 0.0); _Pz[:, _GL] = 0.0        # other houses zeroed; GLM never a new answer
++            _best = _Pz.argmax(1)
++            _hch = (~_prot) & (~_GL[_cur]) & (_cur == _P.argmax(1)) & (_HOF[_cur] != _hw) & (_Pz[_r, _best] > 0)
++            _cur = _np.where(_hch, _best, _cur); _nh = int(_hch.sum())
++            _P = _np.where(_HOF[None, :] == _hw[:, None], _P, 0.0) * _hch[:, None] + _P * (~_hch)[:, None]   # the changed rows continue with their zeroed probs
++            _P = _P / _P.sum(1, keepdims=True)
++        _lp = _np.log(_np.clip(_P, 1e-300, None))
++        _o = _np.argsort(-_P, axis=1); _t1, _t2 = _o[:, 0], _o[:, 1]
++        _ok = (~_prot) & (~_GL[_cur]) & (_cur == _t1) & (~_GL[_t2]) & _np.isin(_fam[_t1], ['claude', 'gpt', 'gemini']) & (_fam[_t1] == _fam[_t2])
++        _ok &= (_P[_r, _t2] > 0) & ((_lp[_r, _t1] - _lp[_r, _t2]) < CL6_M)
++        if _parts:
++            _ours = sum(w_ * p_ for w_, p_ in _parts) / sum(w_ for w_, _ in _parts)
++            _po = _np.exp(_ours - _ours.max(1, keepdims=True)); _po /= _po.sum(1, keepdims=True)
++        else: _po = _np.zeros_like(_P)                 # no model output: no tie-break change (prob 0 < CL6_C)
++        if _parts and HOUSE_ZERO in ('tiebreak', 'both'):        # (b') our model: other houses zeroed (house of the stack's top pair), renormalised
++            _po = _np.where(_HOF[None, :] == _HOF[_t1][:, None], _po, 0.0); _po = _po / _po.sum(1, keepdims=True)
++        _chg = _ok & (_po.argmax(1) == _t2) & (_po[_r, _t2] >= CL6_C)
++        _new = _np.array(_lab)[_cur]; _new[_chg] = _np.array(_lab)[_t2[_chg]]
++        _sub['model'] = _new; assert _sub.model.isin(_lab).all() and len(_sub) == len(_ids)
++        _sub.to_parquet(OUT, index=False)
++        print('HOUSE ZERO %s: changed %d rows | TIE-BREAK: LoRA24 folds used %s cl5 %s | protected %d | sibling ties below m %d | changed %d of %d rows | our argmax agrees with the stack on %.3f' % (
++            HOUSE_ZERO, _nh, _used, _m5, int(_prot.sum()), int(_ok.sum()), int(_chg.sum()), len(_sub), float((_po.argmax(1) == _cur).mean()) if _parts else float('nan')), flush=True)
++        print('rows changed after the style step (class-LM), protected: %d' % _nlater, flush=True)
++        if globals().get('REHEARSAL', False):
++            _tl = _pd.read_csv(_os.path.join(DATA, 'train.csv'), dtype={'id': str}).set_index('id').model.reindex(_ids).to_numpy()
++            def _baR(yt, yp): return float(_np.mean([_np.mean(yp[yt == c_] == c_) for c_ in _np.unique(yt)]))
++            print('REHEARSAL BA on %d train texts | base submission %.4f | after house zero + tie-break %.4f' % (
++                len(_ids), _baR(_tl, _orig), _baR(_tl, _sub.model.to_numpy(dtype=object))), flush=True)
++    except Exception as _e:
++        print('cl6 TIE-BREAK / HOUSE ZERO SKIPPED, the stack submission is kept:', repr(_e), flush=True)
++
+@@ -1124,2 +1384 @@
+-    print("Likelihood", report["status"], "Kimi", kimi_report["status"])
+-    print("GPT reader", _clm_report["status"], "ATLAS", atlas_report["status"])
++    print("Likelihood", report["status"], "GPT reader", _clm_report["status"])

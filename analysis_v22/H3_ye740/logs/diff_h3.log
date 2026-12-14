@@ -1,0 +1,45 @@
+V27: sha 3394f032e0d6204b, cells 92, code 53, md 39, writefile 39, other code 14
+Avkir: sha af2b6d0aad7b0f15, cells 92, code 53, md 39, writefile 39, other code 14
+V31: sha 759537ed413241a2, cells 66, code 40, md 26, writefile 28, other code 12
+aikhV28: sha 600f3f037fd580c1, cells 77, code 50, md 27, writefile 31, other code 19
+aikhV31: sha 1242d796ff25656f, cells 78, code 51, md 27, writefile 31, other code 20
+ye: sha 5745b308c5291b96, cells 79, code 51, md 28, writefile 31, other code 20
+
+== ye vs aikhV31: modules same 31, changed 0, new 0, gone 0
+  changed: []
+  new: []
+  gone: []
+  non-writefile code: +0 -0
+  code cells list identical (order+bytes): True
+
+== ye vs aikhV28: modules same 31, changed 0, new 0, gone 0
+  changed: []
+  new: []
+  gone: []
+  non-writefile code: +49 -33
+  code cells list identical (order+bytes): False
+
+== ye vs V31: modules same 28, changed 0, new 3, gone 0
+  changed: []
+  new: ['cl1_load.py', 'cl5_infer_worker.py', 'cl6_worker.py']
+  gone: []
+  non-writefile code: +297 -0
+  code cells list identical (order+bytes): False
+
+== ye vs V27: modules same 25, changed 3, new 3, gone 11
+  changed: ['check_glm.py', 'paired_reader.py', 'v1_stage.py']
+  new: ['cl1_load.py', 'cl5_infer_worker.py', 'cl6_worker.py']
+  gone: ['atlas_duel.py', 'atlas_rules.py', 'check_duels.py', 'check_kimi_plan.py', 'compare_weights.html', 'duel_apply.py', 'duel_worker.py', 'kimi_apply.py', 'kimi_plan.py', 'kimi_reader.py', 'kimi_worker.py']
+  non-writefile code: +299 -40
+  code cells list identical (order+bytes): False
+
+== ye vs Avkir: modules same 25, changed 3, new 3, gone 11
+  changed: ['check_glm.py', 'paired_reader.py', 'v1_stage.py']
+  new: ['cl1_load.py', 'cl5_infer_worker.py', 'cl6_worker.py']
+  gone: ['atlas_duel.py', 'atlas_rules.py', 'check_duels.py', 'check_kimi_plan.py', 'compare_weights.html', 'duel_apply.py', 'duel_worker.py', 'kimi_apply.py', 'kimi_plan.py', 'kimi_reader.py', 'kimi_worker.py']
+  non-writefile code: +299 -40
+  code cells list identical (order+bytes): False
+
+ye md cells: 28 | ye md[0] new vs aikhV31: True
+metadata.kaggle dataSources same as aikhV31: True | n 27
+ye metadata.kaggle keys: ['accelerator', 'dataSources', 'dockerImageVersionId', 'isGpuEnabled', 'isInternetEnabled', 'language', 'sourceType']

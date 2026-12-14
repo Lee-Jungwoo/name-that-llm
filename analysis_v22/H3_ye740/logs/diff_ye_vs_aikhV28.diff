@@ -1,0 +1,90 @@
+### non-writefile code
+--- 
++++ 
+@@ -117 +117 @@
+-# Scoring run: test plain log-probs; the stack waits for them before infer.py (part 2).
++# Scoring run: nothing runs here; the jobs start at the END, after the base's class-LM (the base keeps its whole time budget).
+@@ -131 +131 @@
+-CL6_M = 0.2                    # tie-break only where the stack's top-2 log-prob gap is below this
++CL6_M = 0.15                    # tie-break only where the stack's top-2 log-prob gap is below this
+@@ -237,7 +237,9 @@
+-else:               # scoring run: in the background
+-    CL6_T0 = _time.time(); _dl = CL6_T0 + CL6_LIMIT_MIN * 60
+-    if CL6_GPU0:
+-        _p0, _l0 = _chain([_cl6_cmd(m_, 'test', _dl) for m_ in CL6_GPU0], 0, CL6_WORK + '/worker_gpu0.log', False); CL6_PROCS.append(_p0); CL6_LOGS.append(_l0)
+-    _p1, _l1 = _chain([_cl5_cmd({'test': dict(texts=[_clean5(t_) for t_ in _te5.text.fillna('')], folds=[_FN5] * len(_te5))})]
+-                      + [_cl6_cmd(m_, 'test', _dl) for m_ in CL6_GPU1], 1, CL5_WORK + '/worker_gpu1.log', False); CL6_PROCS.append(_p1); CL6_LOGS.append(_l1)
+-    print('tie-break background jobs started: GPU 0 %s | GPU 1 cl5 %s then %s | folds %s' % (CL6_GPU0, CL5_USE, CL6_GPU1, CL6_FOLDS), flush=True)
++else:               # scoring run: nothing starts here; _cl6_start() runs at the end, after the base (class-LM) is done
++    def _cl6_start():
++        global CL6_T0
++        CL6_T0 = _time.time(); _dl = CL6_T0 + CL6_LIMIT_MIN * 60
++        if CL6_GPU0:
++            _p0, _l0 = _chain([_cl6_cmd(m_, 'test', _dl) for m_ in CL6_GPU0], 0, CL6_WORK + '/worker_gpu0.log', False); CL6_PROCS.append(_p0); CL6_LOGS.append(_l0)
++        _p1, _l1 = _chain([_cl5_cmd({'test': dict(texts=[_clean5(t_) for t_ in _te5.text.fillna('')], folds=[_FN5] * len(_te5))})]
++                          + [_cl6_cmd(m_, 'test', _dl) for m_ in CL6_GPU1], 1, CL5_WORK + '/worker_gpu1.log', False); CL6_PROCS.append(_p1); CL6_LOGS.append(_l1)
++        print('tie-break jobs started (end of the notebook): GPU 0 %s | GPU 1 cl5 %s then %s | folds %s | limit %.1f min' % (CL6_GPU0, CL5_USE, CL6_GPU1, CL6_FOLDS, CL6_LIMIT_MIN), flush=True)
+@@ -507,24 +508,0 @@
+-# ---- ours: tie-break, part 2 — wait for the background jobs before the stack uses the GPUs (killed at CL6_LIMIT_MIN; whatever finished is used) ----
+-# Never stops the notebook: any error here is printed and the stack goes on. Afterwards the local base copies of killed jobs are deleted (disk for the stack).
+-if not FAST_COMMIT and CL6_PROCS:
+-    try:
+-        for _p in CL6_PROCS:
+-            _left = CL6_T0 + CL6_LIMIT_MIN * 60 - _time.time()
+-            try: _p.wait(timeout=max(1.0, _left))
+-            except _sp.TimeoutExpired:
+-                try: _os.killpg(_os.getpgid(_p.pid), _signal.SIGKILL)
+-                except Exception: _p.kill()
+-                _p.wait(); print('tie-break background job pid %d KILLED at %d min' % (_p.pid, CL6_LIMIT_MIN), flush=True)
+-        for _lg in CL6_LOGS: _lg.close()
+-        print('tie-break background jobs over (exit codes %s) | %.1f min | folds with output %s | cl5 models with output %s' % (
+-            [p_.returncode for p_ in CL6_PROCS], (_time.time() - CL6_T0) / 60,
+-            {m_: [k_ for k_ in CL6_FOLDS if _os.path.exists(_os.path.join(CL6_A[m_]['OUT'], 'cl6_f%d.npz' % k_))] for m_ in CL6_MODELS},
+-            [c_ for c_ in CL5_USE if _os.path.exists(_os.path.join(CL5_WORK, 'res_%s.npz' % c_))]), flush=True)
+-        for _lg in CL6_LOGS: print(''.join(l_ for l_ in open(_lg.name) if 'Loading weights' not in l_)[-3000:], flush=True)
+-    except Exception as _e:
+-        print('!!! tie-break part 2 error (the stack goes on):', repr(_e), flush=True)
+-    import shutil as _shutil, gc as _gc
+-    for _d in _glob.glob('/kaggle/temp/cl6_base_*') + _glob.glob(CL5_WORK + '/base_*'): _shutil.rmtree(_d, ignore_errors=True)
+-    _gc.collect()
+-    print('disk free after the tie-break jobs: %.1f GB' % (_shutil.disk_usage('/kaggle/temp').free / 1e9), flush=True)
+-
+@@ -1280,0 +1259,38 @@
++# ---- ours: start the tie-break jobs at the end (the base is done: GLM stage, sibling / typography, class-LM) ----
++# Both GPUs are idle now. Limit = min(CL6_LIMIT_MIN, minutes left before 9 h minus 15 min for part 3 and the audit).
++if not FAST_COMMIT:
++    try:
++        _left_min = (NB_T0 + 9 * 3600 - 15 * 60 - _time.time()) / 60
++        CL6_LIMIT_MIN = min(CL6_LIMIT_MIN, _left_min)
++        print('tie-break: %.1f min left before 9 h - 15 min, limit %.1f min' % (_left_min, CL6_LIMIT_MIN), flush=True)
++        if CL6_LIMIT_MIN >= 10:
++            _cl6_start()
++        else:
++            print('!!! tie-break jobs NOT started: less than 10 min left (house-first still applied in part 3)', flush=True)
++    except Exception as _e:
++        print('!!! tie-break start error (the base submission is kept as it is):', repr(_e), flush=True)
++
++# ---- ours: tie-break, part 2 — wait for the background jobs before the stack uses the GPUs (killed at CL6_LIMIT_MIN; whatever finished is used) ----
++# Never stops the notebook: any error here is printed and the stack goes on. Afterwards the local base copies of killed jobs are deleted (disk for the stack).
++if not FAST_COMMIT and CL6_PROCS:
++    try:
++        for _p in CL6_PROCS:
++            _left = CL6_T0 + CL6_LIMIT_MIN * 60 - _time.time()
++            try: _p.wait(timeout=max(1.0, _left))
++            except _sp.TimeoutExpired:
++                try: _os.killpg(_os.getpgid(_p.pid), _signal.SIGKILL)
++                except Exception: _p.kill()
++                _p.wait(); print('tie-break background job pid %d KILLED at %d min' % (_p.pid, CL6_LIMIT_MIN), flush=True)
++        for _lg in CL6_LOGS: _lg.close()
++        print('tie-break background jobs over (exit codes %s) | %.1f min | folds with output %s | cl5 models with output %s' % (
++            [p_.returncode for p_ in CL6_PROCS], (_time.time() - CL6_T0) / 60,
++            {m_: [k_ for k_ in CL6_FOLDS if _os.path.exists(_os.path.join(CL6_A[m_]['OUT'], 'cl6_f%d.npz' % k_))] for m_ in CL6_MODELS},
++            [c_ for c_ in CL5_USE if _os.path.exists(_os.path.join(CL5_WORK, 'res_%s.npz' % c_))]), flush=True)
++        for _lg in CL6_LOGS: print(''.join(l_ for l_ in open(_lg.name) if 'Loading weights' not in l_)[-3000:], flush=True)
++    except Exception as _e:
++        print('!!! tie-break part 2 error (the stack goes on):', repr(_e), flush=True)
++    import shutil as _shutil, gc as _gc
++    for _d in _glob.glob('/kaggle/temp/cl6_base_*') + _glob.glob(CL5_WORK + '/base_*'): _shutil.rmtree(_d, ignore_errors=True)
++    _gc.collect()
++    print('disk free after the tie-break jobs: %.1f GB' % (_shutil.disk_usage('/kaggle/temp').free / 1e9), flush=True)
++
