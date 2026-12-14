@@ -40,6 +40,12 @@ ALARM이 하나라도 있으면 종료 코드 1입니다.
            'WARN pub 첫 셀 주장' 한 줄(같은 판은 한 번). 한 번에 PUB_PULL_MAX개까지 받고 나머지는 다음 점검으로 미룸;
            실패는 PUB_PULL_TRIES번까지 다시 해 봄. 상태는 ops_pub_seen.json의 watch_runs · pulled
            (옛 꼴 파일은 그대로 읽고, 처음 고칠 때 이미 kernels_seen에 있던 감시 저자 커널은 말 없이 등록).
+           R64″(S8 37회): 첫 셀 주장은 참고일 뿐, 판정은 실측. 감시 저자 커널 중 최근 48h에 실행된 것(새 것부터
+           PUB_MEASURE_MAX개)은 analysis_v21/H86_banany/web_scores.py의 session·call(익명 공개 웹 API, 조회만;
+           쿠키는 임시 폴더째 지움)로 GetKernelViewModel을 불러 현재 판의 제출 점수와 best 판(판 번호 · 점수)을 봄.
+           실측 ≥ 기준 + 0.001이면 (ref, 판)마다 한 번 'WARN pub pub-measured <ref> v<판> 실측 …'
+           (R85′ 순위용, +0.002 이상이면 R64), 그 밖엔 'OK pub pub-measured …' 한 줄. 조회 실패는 WARN 한 줄
+           (요청 하나 20초, 전체 90초 예산). 상태는 ops_pub_seen.json의 measured.
 
 사용 예
   .venv/bin/python tools/workflow/ops_check.py --run run_bb6f3b4598af --s1 ctx_e33261833b1a --wsl
@@ -583,6 +589,13 @@ PUB_PULL_TRIES = 2  # 받기 실패를 다시 해 볼 횟수 (같은 실행에 �
 PUB_MIN_GAP_S = 3600  # 실제 점검(now 없음)은 한 시간에 한 번만 (12-12 18:5x Kaggle 429, 오케스트레이터 지시)
 PUB_PULL_KEEP_D = 14  # pulled 기록을 남기는 날 수 (지금 목록에 있으면 계속 남김)
 PUB_CLAIM_RE = re.compile(r"(?<![\d.])0\.(7\d\d)")  # 첫 markdown 셀의 점수 주장
+# R64″(S8 37회): 감시 저자 커널의 판별 실측 LB — v21-H86 web_scores.py의 session·call을 그대로 씀(익명 공개 웹 API, 조회만)
+PUB_WEB_SCORES = os.path.join(ROOT, "analysis_v21", "H86_banany", "web_scores.py")
+PUB_MEASURE_MARGIN = 0.001  # 실측 ≥ 기준 + 이만큼이면 'WARN pub pub-measured'
+PUB_MEASURE_MAX = 4  # 한 점검에 실측 조회할 커널 수 (최근 실행 순)
+PUB_MEASURE_HOURS = 48  # 이 시간 안에 실행된 감시 저자 커널만
+PUB_MEASURE_TIMEOUT = 20  # 요청 하나(curl) 초
+PUB_MEASURE_BUDGET_S = 90  # 실측 조회 전체 초 (넘으면 나머지는 다음 점검)
 
 
 def pub_title_score(title):
@@ -716,7 +729,7 @@ def pub_parse_lb(text):
     return out
 
 
-def check_pub(a, fetch_lb=None, fetch_kernels=None, now=None, fetch_pull=None):
+def check_pub(a, fetch_lb=None, fetch_kernels=None, now=None, fetch_pull=None, fetch_measure=None):
     """공개 감시(R64): 우리 LB + 0.002 이상 팀 수와 6h 증가, 처음 본 고득점 공개 커널 (읽기만)."""
     import csv
     import io
@@ -747,6 +760,7 @@ def check_pub(a, fetch_lb=None, fetch_kernels=None, now=None, fetch_pull=None):
     migrate = "watch_runs" not in st  # v20-OPS6 꼴 파일 (watch_runs·pulled 없음)
     runs = dict(st.get("watch_runs") or {})  # 감시 저자 ref -> 마지막으로 본 lastRunTime
     pulled = dict(st.get("pulled") or {})  # ref -> {lrt, t, ver, claim, tries, err, warned}
+    measured = dict(st.get("measured") or {})  # R64″: ref -> {t, cur, best, warned}
     warned = st.get("jump_warned")  # [시각, 팀 수] 마지막 증가 WARN
     # (a)·(b) 공개 LB 팀 수
     text, err = (fetch_lb or kaggle_pub_leaderboard)()
@@ -794,10 +808,12 @@ def check_pub(a, fetch_lb=None, fetch_kernels=None, now=None, fetch_pull=None):
         if len(new) > PUB_KERNEL_WARN_MAX:
             say("WARN", "pub", f"새 공개 커널 {len(new) - PUB_KERNEL_WARN_MAX}개 더 (seen에 넣음)")
         pub_watch_pull(krows, runs, pulled, seen0, migrate, thr, now, fetch_pull or kaggle_pub_pull)
+        pub_measure(krows, measured, base, now, fetch_measure or pub_web_measure)
     listed = {k[0] for k in krows} if ktext is not None else set()
     pulled = {r: v for r, v in pulled.items() if r in listed or now - v.get("t", 0) <= PUB_PULL_KEEP_D * 86400}
+    measured = {r: v for r, v in measured.items() if r in listed or now - v.get("t", 0) <= PUB_PULL_KEEP_D * 86400}
     st = {"counts": hist, "kernels_seen": sorted(seen), "jump_warned": warned, "base": base, "thr": thr,
-          "watch_runs": runs, "pulled": pulled,
+          "watch_runs": runs, "pulled": pulled, "measured": measured,
           "checked": dt.datetime.fromtimestamp(now).strftime("%Y-%m-%d %H:%M:%S"), "checked_ts": now}
     if migrate and ktext is None:  # 목록을 못 읽었으면 옛 꼴 옮기기를 다음 점검으로 미룸
         del st["watch_runs"], st["pulled"]
@@ -848,8 +864,8 @@ def pub_watch_pull(krows, runs, pulled, seen0, migrate, thr, now, fetch_pull):
             hot += 1
             key = f"v{ver}" if ver else lrt
             if ref_ not in newrun and ent["warned"] != key:
-                warns.append(f"첫 셀 주장: {ref_.split('/')[0]} · {ref_.split('/', 1)[1]} · 주장 {claim:.3f}≥{thr:.3f}"
-                             f" · v{ver if ver else '?'} ({lrt[:16]}) '{title[:40]}'")
+                warns.append(f"첫 셀 주장(참고, 실측이 판정): {ref_.split('/')[0]} · {ref_.split('/', 1)[1]}"
+                             f" · 주장 {claim:.3f}≥{thr:.3f} · v{ver if ver else '?'} ({lrt[:16]}) '{title[:40]}'")
             ent["warned"] = key
         pulled[ref_] = ent
     for ref_, (title, lrt) in newrun.items():
@@ -860,6 +876,7 @@ def pub_watch_pull(krows, runs, pulled, seen0, migrate, thr, now, fetch_pull):
             vs = f"v{p['ver']}" if p.get("ver") else "v?"
         else:
             cs, vs = "주장 ?(받기 미룸·실패)", "v?"
+        cs += "(참고)"
         say("WARN", "pub", f"감시 저자 새 실행: {ref_.split('/')[0]} · {ref_.split('/', 1)[1]} · {cs} · {vs}"
                            f" ({lrt[:16]}) '{title[:40]}'")
         runs[ref_] = lrt
@@ -870,6 +887,161 @@ def pub_watch_pull(krows, runs, pulled, seen0, migrate, thr, now, fetch_pull):
     if todo:
         say("INFO", "pub", f"공개 커널 받음 {got}/{min(len(todo), PUB_PULL_MAX)} (주장 ≥{thr:.3f} {hot})"
                            f" · 다음 점검으로 미룸 {len(later)}")
+
+
+def _pub_web_fns(tmpdir, timeout):
+    """web_scores.py(v21-H86)의 session·call 정의와 BASE만 꺼내 씀 (파일 위쪽 조회 코드는 안 돌림).
+    쿠키 파일은 OUT=tmpdir 안에만 생기고 폴더째 지워짐. curl 하나는 timeout초, 다시 해 보기 쉼은 2초까지."""
+    import ast
+    import pathlib
+    import types
+    tree = ast.parse(open(PUB_WEB_SCORES, encoding="utf-8").read(), PUB_WEB_SCORES)
+    ns = {"json": json, "re": re, "OUT": pathlib.Path(tmpdir)}
+    keep = []
+    for n in tree.body:
+        if isinstance(n, ast.FunctionDef) and n.name in ("session", "call"):
+            keep.append(n)
+        elif isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "BASE" for t in n.targets):
+            ns["BASE"] = ast.literal_eval(n.value)
+
+    def run(*args, **kw):
+        kw.setdefault("timeout", timeout)
+        return subprocess.run(*args, **kw)
+    ns["subprocess"] = types.SimpleNamespace(run=run, CalledProcessError=subprocess.CalledProcessError)
+    ns["time"] = types.SimpleNamespace(sleep=lambda s: time.sleep(min(s, 2)))
+    exec(compile(ast.Module(body=keep, type_ignores=[]), PUB_WEB_SCORES, "exec"), ns)
+    if not all(k in ns for k in ("session", "call", "BASE")):
+        raise RuntimeError("web_scores.py에 session·call·BASE 없음")
+    return ns["session"], ns["call"]
+
+
+def _pub_f(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def pub_viewmodel_scores(vm):
+    """GetKernelViewModel 응답 → {"cur": [판, 실측|None, 채점 중?] | None, "best": [판, 실측] | None}.
+    cur = 현재 판(kernelRun)에 붙은 제출 점수, best = bestSubmissionScore(커널 최고 판). ListKernelVersions는 판별 점수가 비어 옴."""
+    run = vm.get("kernelRun") or {}
+    sub = vm.get("submission") or {}
+    cur_v = run.get("kernelVersionNumber") or vm.get("currentVersionNumber")
+    if sub:
+        sc = _pub_f(sub.get("scoreFormatted"))
+        same = run.get("id") is None or sub.get("sourceScriptVersionId") == run.get("id")
+        cur = [cur_v if same else None, sc, sc is None]
+    else:
+        cur = [cur_v, None, False]
+    bs = vm.get("bestSubmissionScore") or {}
+    if bs:
+        best = [bs.get("kernelVersionNumber"), _pub_f(bs.get("scoreFormatted"))]
+    else:
+        bp = _pub_f((vm.get("kernel") or {}).get("bestPublicScore"))
+        best = [None, bp] if bp is not None else None
+    return {"cur": cur, "best": best}
+
+
+def pub_web_measure(refs, timeout=PUB_MEASURE_TIMEOUT, budget=PUB_MEASURE_BUDGET_S):
+    """ref별 판별 실측 ({ref: pub_viewmodel_scores 결과 | {"err": 이유}}, 전체 실패 이유 또는 "")."""
+    import tempfile
+    t0 = time.time()
+    out = {}
+    with tempfile.TemporaryDirectory(prefix="ops_pub_web_") as d:
+        try:
+            session, call = _pub_web_fns(d, timeout)
+            cj, tok = session()
+        except subprocess.TimeoutExpired:
+            return out, f"웹 세션 {timeout}초 넘김"
+        except Exception as e:  # 헬퍼 파일 없음 · curl 실패 · XSRF 없음 등
+            return out, f"웹 세션 실패 ({type(e).__name__})"
+        for ref in refs:
+            if time.time() - t0 > budget:
+                out[ref] = {"err": f"시간 예산 {budget}초 넘김(다음 점검)"}
+                continue
+            u, s = ref.split("/", 1)
+            try:
+                vm = call(cj, tok, "kernels.LegacyKernelsService/GetKernelViewModel",
+                          {"authorUserName": u, "kernelSlug": s})
+            except subprocess.TimeoutExpired:
+                out[ref] = {"err": f"{timeout}초 넘김"}
+                continue
+            except Exception as e:
+                out[ref] = {"err": type(e).__name__}
+                continue
+            if not isinstance(vm, dict) or "kernel" not in vm:
+                out[ref] = {"err": "응답 JSON 아님" if vm is None else "응답에 kernel 없음"}
+                continue
+            out[ref] = pub_viewmodel_scores(vm)
+    return out, ""
+
+
+def _pub_utc_ts(s):
+    """kernels list lastRunTime('2026-12-14 00:45:34.44', UTC) → epoch. 못 읽으면 None."""
+    for fmt, n in (("%Y-%m-%d %H:%M:%S", 19), ("%Y-%m-%d %H:%M", 16)):
+        try:
+            return dt.datetime.strptime((s or "").strip()[:n], fmt).replace(tzinfo=dt.timezone.utc).timestamp()
+        except ValueError:
+            continue
+    return None
+
+
+def pub_measure(krows, measured, base, now, fetch):
+    """R64″: 감시 저자 커널(최근 PUB_MEASURE_HOURS h 실행, 새 것부터 PUB_MEASURE_MAX개)의 판별 실측 LB.
+    실측 ≥ 기준 + PUB_MEASURE_MARGIN이면 (ref, 판)마다 한 번 'WARN pub pub-measured'. 첫 셀 주장은 참고일 뿐, 실측이 판정."""
+    mthr = round(base + PUB_MEASURE_MARGIN, 4)
+    cand = []
+    for ref_, _, lrt, _ in krows:
+        t = _pub_utc_ts(lrt)
+        if ref_.split("/")[0].lower() in PUB_WATCH and t is not None and now - t <= PUB_MEASURE_HOURS * 3600:
+            cand.append((t, ref_))
+    refs = [r for _, r in sorted(cand, reverse=True)[:PUB_MEASURE_MAX]]
+    if not refs:
+        say("OK", "pub", f"pub-measured 대상 없음 (감시 저자 {PUB_MEASURE_HOURS}h 안 실행 0)")
+        return
+    try:
+        res, err = fetch(refs)
+    except Exception as e:  # 실측 조회가 죽어도 pub 점검은 계속
+        res, err = {}, f"{type(e).__name__}: {e}"
+    if err:
+        say("WARN", "pub", f"pub-measured 실측 조회 실패: {err} (이번엔 첫 셀 주장만 봄)")
+        return
+    parts, fails, warns = [], [], []
+    for ref_ in refs:
+        r = res.get(ref_) or {"err": "결과 없음"}
+        who = ref_.split("/")[0]
+        if r.get("err"):
+            fails.append(f"{who}: {r['err']}")
+            continue
+        cur, best = r.get("cur"), r.get("best")
+        ent = measured.get(ref_) or {}
+        warned = set(ent.get("warned") or [])
+        for pv in (best, cur):
+            if not pv or pv[1] is None:
+                continue
+            ver, sc = pv[0], pv[1]
+            key = f"v{ver}" if ver else f"?{sc:.3f}"
+            if sc >= mthr - 1e-9 and key not in warned:
+                warns.append(f"pub-measured {ref_} v{ver if ver else '?'} 실측 {sc:.3f} (기준 {base:.3f})"
+                             f" → R85′ 순위용 / ≥ +0.002면 R64")
+                warned.add(key)
+        if cur is None or cur[0] is None:
+            cs = "현재 v?"
+        elif cur[1] is not None:
+            cs = f"현재 v{cur[0]} {cur[1]:.3f}"
+        else:
+            cs = f"현재 v{cur[0]} " + ("채점 중" if cur[2] else "제출 없음")
+        bs = "best 없음" if not best or best[1] is None else f"best v{best[0] if best[0] else '?'} {best[1]:.3f}"
+        parts.append(f"{who} {cs} · {bs}")
+        measured[ref_] = {"t": now, "cur": cur, "best": best, "warned": sorted(warned)}
+    for x in warns:
+        say("WARN", "pub", x)
+    tail = f" · 실패 {'; '.join(fails)}" if fails else ""
+    if parts:
+        say("OK", "pub", f"pub-measured {len(parts)}/{len(refs)} (≥{mthr:.3f}면 WARN): " + " | ".join(parts) + tail)
+    else:
+        say("WARN", "pub", f"pub-measured 실측 조회 실패 {len(fails)}/{len(refs)}{tail} (이번엔 첫 셀 주장만 봄)")
 
 
 def main():
