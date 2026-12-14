@@ -153,3 +153,22 @@ Avkir 셀 71(`run_kimi` 부르는 셀)에 두 줄과 주석만 더합니다. 부
 - dry-run 가짜 나무(scratchpad)는 점검 뒤 지웁니다.
 - 커널 출력(report · kimi 기록 · v1 · clm 출력)은 근거로 남깁니다.
 - 체크포인트 · 캐시는 만들지 않습니다.
+
+## 9. 덧붙임(결과 전, 12-14 22:1x, S1 요청 msg_bee4d3d9648e): P0-E2-1 — 정직 L69 18-class probe가 Kimi 아닌 행에도 더하는가(CPU)
+- 까닭: Avkir의 Kimi 단계는 probe 18열 전체를 원래 1·2위 안 투표에 씁니다. 그래서 kimi-k3가 아닌 행도 바뀝니다. H5 ⑦은 kimi 대 나머지 AUC만 봤습니다. 리허설은 train 행이라 siddhant probe가 in-sample입니다. 그래서 '이 단계가 Kimi 아닌 행에서 정확도를 올리느냐'는 우리 정직 probe로만 잴 수 있습니다.
+- 행: pooled L69가 있는 train 2,094행(H35 · H58 · v22-H5, kimi 150)과 B0 fold. 새 GPU는 쓰지 않습니다.
+- 정직 probe: fold j마다 fold ≠ j 행으로 맞춥니다. 표준화 → PCA **18** → 다항 LR **C 0.1**(공개 `kprobe_d9_69_c01` 꼴: comps 18 × 7168, coef 18 × 18) → fold j 로짓 → 행 평균을 뺌.
+- 바탕(Avkir 결정 점수 대역): 대리 B OOF 로그확률(v21-H34, BA 0.7109, H84 대역과 같음).
+- **주 지표(Avkir 규칙 그대로)**: `kimi_plan.candidates`(잠금 = 바탕 1위 GLM, 참조 없음) 큐 → `kimi_plan.update`(PROBE_WEIGHT 0.10, 1·2위 안, 활자 `can_write`, 바꿈 상한 25 % · 8 %).
+  - **Kimi 아닌 행(참 라벨 ≠ kimi-k3) 18-way 정확도 Δ**를 봅니다. 고침 · 망침과 행 bootstrap 2,000회 95 % 구간을 함께 적습니다.
+  - 바꿈 상한이 걸리면 Δ = 0('상한')으로 적고, 상한을 뺀 값은 참고로만 둡니다.
+- **문턱(S1 · agy R3 P0-E2-1)**:
+  - Kimi 아닌 행 Δ ≥ **+0.003**이면 PASS('L69 신호가 Kimi 밖에서도 더함').
+  - Δ ≤ 0이면 FAIL.
+  - 그 사이는 중간입니다.
+  - 전체 2,094행 Δ와 구간도 적습니다.
+- 참고(판정 밖):
+  - (a) 조밀 융합: 바탕 + w × probe, w ∈ {0.05, 0.1, 0.2, 0.3, 0.5}를 fold 안에서 고릅니다. Kimi 아닌 행 Δ를 적습니다.
+  - (b) probe 단독 17-class BA(Kimi 아닌 행, kimi 열 뺌).
+  - (c) kimi 행 Δ.
+- 이 덧붙임은 리허설 문턱(4장)과 LB 문턱(5장)을 바꾸지 않습니다. 결과는 result '다음 수'에 둡니다(P0-E1-1 Kimi 대배치 s/행과 함께).
