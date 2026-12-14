@@ -1,0 +1,14 @@
+rows with pooled L69: 2094 (kimi 150), folds [405, 443, 416, 428, 402]
+Avkir queue: 191 rows (0.091), locked 257
+PRIMARY (Avkir rule, w 0.10, caps): changed 2
+  non-Kimi: n 1944 acc 0.7294 -> 0.7299 Δ +0.0005 [+0.0000, +0.0015] fixes 1 breaks 0
+  all: n 2094 acc 0.7202 -> 0.7206 Δ +0.0005 [+0.0000, +0.0014] fixes 1 breaks 0
+  Kimi: n 150 acc 0.6000 -> 0.6000 Δ +0.0000 [+0.0000, +0.0000] fixes 0 breaks 0
+reference: no caps, changed 2 (cap would be 48 / 168)
+  non-Kimi (no caps): n 1944 acc 0.7294 -> 0.7299 Δ +0.0005 [+0.0000, +0.0015] fixes 1 breaks 0
+  all (no caps): n 2094 acc 0.7202 -> 0.7206 Δ +0.0005 [+0.0000, +0.0014] fixes 1 breaks 0
+(a) dense fusion, nested w [0.05, 0.05, 0.05, 0.05, 0.5]
+  non-Kimi (dense): n 1944 acc 0.7294 -> 0.7279 Δ -0.0015 [-0.0051, +0.0015] fixes 4 breaks 7
+  all (dense): n 2094 acc 0.7202 -> 0.7187 Δ -0.0014 [-0.0048, +0.0014] fixes 4 breaks 7
+(b) probe alone: 17-class BA on non-Kimi 0.3809 (base 0.724); 18-class BA all 0.3636
+판정 입력(P0-E2-1): 2094행(kimi 150) 정직 L69 18-class probe(PCA 18 · LR C 0.1) · 대리 B 바탕 · Avkir 규칙(큐 191, w 0.10) Kimi 아닌 행 Δ +0.0005 [0.0, 0.0015] 고침 1 망침 0 → mid | 전체 Δ +0.0005 [0.0, 0.0014] | 조밀 w[0.05, 0.05, 0.05, 0.05, 0.5] Kimi 아닌 Δ -0.0015 | probe 단독 17-class BA 0.3809
