@@ -8072,3 +8072,10 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 리허설 세 슬러그 모두 T4×2 QUEUED(11분 · 2h25m · 약 35분). 1-T4 스크립트 탐침은 곧바로 COMPLETE, T4×2 빈 탐침은 QUEUED → T4×2 자리 막힘.
 - 보류 까닭(S1): Avkir 채점 런 'Kimi 닫힘'은 잰 적 없는 장부 상수(R97). kirilltym 절제표 Kimi+L69 보드 +0.007(V26 0.726 → V29 0.733)이 V27 채점 런에 이미 들었을 수 있음(R96″). +0.0111은 CV(토론 767293)로 고침.
 - P0-E2-1(CPU): 정직 L69 18-class probe(PCA 18 · LR C 0.1) · 대리 B 바탕 · Avkir 규칙 → Kimi 아닌 행 Δ +0.0005 [0.0, +0.0015](2,094행 중 2행 바뀜) 중간(문턱 +0.003). 조밀 융합 −0.0015. probe 단독 17-class BA 0.381.
+
+## 실험 22-H7. Qwen3.8-2.4T Q2 앞 층(L00-20) 조기 종료 probe — FAIL(① 0.3116 s/행 > 0.296 · ③ 정직 L20 AUC 0.724 < 0.78) (Kaggle GPU 0.24h, 서버 CPU 약 20분, 제출 0)
+- design `ff81248`(결과 전) · 1-T4 덧붙임 `b464638`(결과 전), 빌드 · R80 `8d72488`, 판정 스크립트 `5bf0786`(결과 전), 자동 결과 `f785ae5`. result `analysis_v22/H7_qwen24t/result.md`.
+- 새 판독기 `qwen_reader.py`(rameshln Apache-2.0 2비트 g64 저장소 p1~p3, HF qwen3_5_moe 수식: Gated DeltaNet · 출력 게이트 full attention · 512 전문가 top-10): C1 HF 대조 3.0e-7, 2비트 순서(하위 먼저) FP8 대조 상관 0.945.
+- train 2,699행 · 395,474 토큰 · L20까지 T_pass 854.8 s(T4 두 장), T_4053 1,262.8 s. VRAM 9.6 GiB, RAM 19.0 GiB, OOM 0.
+- 정직 probe qwen3.8-max 대 나머지 AUC: L06 0.714 · L12 0.708 · L18 0.720 · **L20 0.724** [0.688, 0.758]. 대리 B 위 18-class 더하기는 w = 0(Δ 0).
+- 운영: 노트북 T4×2 커널은 5.5h+ QUEUED였지만, 스크립트 커널(machine_shape NvidiaTeslaT4)은 곧바로 T4 두 장으로 돌았습니다.
