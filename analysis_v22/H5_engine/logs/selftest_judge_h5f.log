@@ -1,0 +1,36 @@
+===== expq v22_h5_judgef_self 시작 2026-12-14 18:15:16 =====
+① T_f None s (≤ 900 PASS, > 1800 FAIL) -> None | reader loop None s, read None GB
+② attempts [] RAM 0 GiB VRAM None -> FAIL
+③ 43 cols: median ρ 1.0000 min 1.0 | below floor rule: 0 [] -> PASS
+   literal every col ≥ 0.95: True (0 below: []) | flash:lp_mean INT4 − IQ3 mean +0.0000 sd 0.0000
+  ④ group 0: fit 2444 rows, predict 255
+  ④ group 1: fit 2444 rows, predict 255
+  ④ group 2: fit 2445 rows, predict 254
+  ④ group 3: fit 2445 rows, predict 254
+  ④ group 4: fit 2445 rows, predict 254
+④ GLM binary BA (300 true GLM rows) INT4-swapped 0.9367 | reference 0.9367 | 18-way BA 0.2361 vs 0.2361 | argmax changed 0/1272 -> PASS
+판정 입력(P0-1): ① T_f None s @ None 위치 None | ② OOM [] RAM 0 GiB VRAM None FAIL | ③ 43열 ρ 중앙값 1.0000 최소 1.0 바닥 규칙 미달 0 PASS (글자 ≥ 0.95: 0열 미달) | ④ GLM 이진 BA 0.9367 대조 0.9367 PASS | P0-1 FAIL
+JUDGEF_SELF_DONE
+	Command being timed: "bash -c set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=out/v22/H5/lgb; mkdir -p out/v22/H5/selfcheck; nice -n 10 out/venv_torch/venv/bin/python -W ignore analysis_v22/H5_engine/judge_h5f.py out/v22/H5/selfcheck --self-check --json analysis_v22/H5_engine/logs/selftest_judge_h5f.json; echo JUDGEF_SELF_DONE"
+	User time (seconds): 271.84
+	System time (seconds): 1.62
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:33.58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 282448
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 265304
+	Voluntary context switches: 166
+	Involuntary context switches: 4240
+	Swaps: 0
+	File system inputs: 144
+	File system outputs: 48
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

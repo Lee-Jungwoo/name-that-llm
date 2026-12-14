@@ -1,0 +1,15 @@
+{
+  "requester_name": "T1 v22-H5",
+  "requester_dispatch": "ctx_3f5ef7ea6348",
+  "kind": "cpu",
+  "job_id": "v22_h5_judgef_self",
+  "title": "v22-H5 P0-1 판정 selftest(--self-check: siddhant 값 그대로 = 양성 대조, PB-115 5묶음 교차 맞춤), 1코어 약 6분 / T1 v22-H5 (ctx_3f5ef7ea6348)",
+  "cmd": "set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=out/v22/H5/lgb; mkdir -p out/v22/H5/selfcheck; nice -n 10 out/venv_torch/venv/bin/python -W ignore analysis_v22/H5_engine/judge_h5f.py out/v22/H5/selfcheck --self-check --json analysis_v22/H5_engine/logs/selftest_judge_h5f.json; echo JUDGEF_SELF_DONE",
+  "log": "analysis_v22/H5_engine/logs/selftest_judge_h5f.log",
+  "est_mem_gb": 1.5,
+  "est_cores": 1,
+  "timeout_h": 0.5,
+  "outputs": ["analysis_v22/H5_engine/logs/selftest_judge_h5f.json"],
+  "done_marker": "JUDGEF_SELF_DONE",
+  "fail_marker": "Traceback"
+}

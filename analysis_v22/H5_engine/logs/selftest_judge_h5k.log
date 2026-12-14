@@ -1,0 +1,4 @@
+⑤ one pass rc 0 rows 584/584 tokens 89718 (≈ 658 test rows) T_k 2180.5 s (3.31 s/test row) -> PASS
+⑥ layer loop t64 1414.0 t72 1607.0 -> t69 1535 s + outside pass 21 s = 1556 s (±30) -> PASS
+⑦ rows 1168 (kimi 150): (a) honest L69 probe AUC 0.8157 -> mid | (b) F1 0.9082 -> F1+probe 0.9245 ΔAUC +0.0163 [+0.0059, +0.0271] -> adds | public kprobe (in-sample) 1.0000
+판정 입력(P0-2): ⑤ T_k 2180.5 s · 584행 · 89718 토큰(≈ 658 test 행, 3.31 s/행) PASS | ⑥ L69 조기 종료 1556 s(±30) PASS | ⑦ 1168행 정직 L69 AUC 0.8157 mid · F1 0.9082 → +L69 0.9245 Δ +0.0163 [+0.0059, +0.0271] · 공개 kprobe(in-sample) 1.0000 | P0-2 PASS
