@@ -8037,3 +8037,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - 베이스 `unsloth/Llama-3.2-3B` rev d4446454(조각 sha256 = 공식 meta-llama, Llama 3.2 Community License) 28층 전부. 자료 · 틀은 H85와 같습니다(Stage 1 pool 1 epoch 11,025스텝, Stage 2 B0 fold 2 epoch).
 - Colab relay(1h 청크 · 8분 ckpt를 서버로)로 Stage 1 10,630스텝까지 돌았고, 세션이 사라진 뒤 PC가 서버 ckpt에서 이어 받았습니다. 감시 BA18 0.341 → 0.517, OOF BA18 0.5501, Stage-1만 0.4964.
 - Bn 위 nested Δ −0.0019(2 SD 0.0034, 고침 8 / 망침 13), Cq 위 w 0, Bn+H85 위 −0.0007. H85(Gemma-9B −0.0022)와 함께 작은 다른 계열 LoRA 판독기 갈래를 닫자고 제안합니다.
+
+## 실험 22-H2. R72 새 축(판독기 더하기 아님) — Avkir 9h 시간 천장 셈: E×p ≥ +0.001 카드 없음(4/4), 시간 축 닫기 제안 (서버 CPU 약 1분, GPU 0, 제출 0)
+- design `9c58458`(결과 전, LB = 대리 × 1/3 · 판정 줄). result `analysis_v22/H2_newaxis/result.md`, 로그 `logs/ledger_h2.log`.
+- 새 숫자: Avkir S10에서 q14v5 · q8v5 · ll8v5가 test를 어댑터 6개(fold 5 + 전체)로 6번 읽음 = 약 1.76h(S10 6.70h의 26 %, v21-H11 K2 실측 0.1693 · 0.0460 s/행으로 셈). q14v5 fold 5개만 빼도 3,430 s → 두 노드 모두 Kimi full.
+- 그러나 시간이 사는 단계의 LB 천장이 작음: Kimi +0.0010 · q38r 덮개 40 % +0.0006(H54 nested +0.0019) · V1 0.40 +0.0002(H36) · ATLAS 넓힘 0(H41 check_duels 1.00 ~ 1.75 구간 바뀜 3 / 얻음 1). 카드 E×p: K1 미리 계산 +0.0001 · K2 INT8 +0.0001 · K3 fold 줄이기 → Kimi −0.0006(R94 Kimi 자격 없음) · K4 q38r 40 % +0.0003.
+- 다시 열 조건: Kimi가 A 계열 위 LB +로 재지면 K3(q14v5 fold 빼기 → Kimi full)부터.
