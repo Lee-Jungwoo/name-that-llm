@@ -8085,3 +8085,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - diff: V4 vs Avkir 모듈 39/39 같음, 채점 줄 `MIX_FROM 10 → 6` 하나 + 읽기 전용 요약 셀, 입력 35 같음 → Avkir + 1줄(kernel_H8 sha c76ff864).
 - 커밋 런: 노트북 ntl-v22-h8-banany4(04:26)와 R45″ 스크립트 ntl-v22-h8-banany4s(04:36) 모두 QUEUED. `watch_h8.sh`(nohup)가 먼저 COMPLETE인 판으로 expq 제출(요청자 S1), 다른 판 지움, 12h 상한.
 - result `analysis_v22/H8_banany4/result.md`.
+
+## 실험 22-H9. areebbb fingerprint v36 · v40 계열 · 사본 판단 → kozykappa V51(실측 0.741) 바이트 사본 R64 1칸 제출 59891383 (Kaggle GPU 0.09h, 서버 CPU 수 분, 제출 1)
+- 실측: areebbb v36 0.738(= banany V4 replay, 채점 줄 diff 0 → 중복, 사본 안 함). v37 ~ v40 런 모두 취소 → v40 실측 없음.
+- v40 채점 경로 = kozykappa V51(실측 0.741, run 382762375): V51 + 주석 + FAST_COMMIT 블록뿐. V27 계열, H8 + sibling_variant(gemini · claude 짝 대비 재선택) 약 90줄.
+- 빌드: kernel_H9 = V51 셀 바이트 + 우리 metadata(sha efc9e983), R80 PASS. 커밋 5분 27초 COMPLETE → watch_h9.sh 자동 제출 59891383.
+- result `analysis_v22/H9_areebbb/result.md`.
