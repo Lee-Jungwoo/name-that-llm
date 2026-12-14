@@ -8079,3 +8079,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - train 2,699행 · 395,474 토큰 · L20까지 T_pass 854.8 s(T4 두 장), T_4053 1,262.8 s. VRAM 9.6 GiB, RAM 19.0 GiB, OOM 0.
 - 정직 probe qwen3.8-max 대 나머지 AUC: L06 0.714 · L12 0.708 · L18 0.720 · **L20 0.724** [0.688, 0.758]. 대리 B 위 18-class 더하기는 w = 0(Δ 0).
 - 운영: 노트북 T4×2 커널은 5.5h+ QUEUED였지만, 스크립트 커널(machine_shape NvidiaTeslaT4)은 곧바로 T4 두 장으로 돌았습니다.
+
+## 실험 22-H8. banany338 V4(= kirilltym V27 + MIX_FROM 6, 실측 0.738) 바이트 사본 → R85′ 순위용 1칸 — 빌드 · push, 두 판 QUEUED, 감시 자동 제출 대기 (Kaggle GPU 0(대기), 서버 CPU 수 분, 제출 0 → 1 예정)
+- 실측: V4 연결 제출 59844542 = 0.738(run 382538994). 기본 pull은 V9 초안(+ n_exact 7)이라 `…/4`로 받음.
+- diff: V4 vs Avkir 모듈 39/39 같음, 채점 줄 `MIX_FROM 10 → 6` 하나 + 읽기 전용 요약 셀, 입력 35 같음 → Avkir + 1줄(kernel_H8 sha c76ff864).
+- 커밋 런: 노트북 ntl-v22-h8-banany4(04:26)와 R45″ 스크립트 ntl-v22-h8-banany4s(04:36) 모두 QUEUED. `watch_h8.sh`(nohup)가 먼저 COMPLETE인 판으로 expq 제출(요청자 S1), 다른 판 지움, 12h 상한.
+- result `analysis_v22/H8_banany4/result.md`.
