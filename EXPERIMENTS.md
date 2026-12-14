@@ -8064,3 +8064,11 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - P0-2(926행 = 137,828 토큰 ≈ 1,011 test 행):
   - 한 패스 2,852 s, L69 2,033 s ± 30. 둘 다 문턱 사이입니다.
   - 정직 L69 AUC 0.8617. F1 0.8990 → +L69 0.9362, Δ +0.0371 [+0.0232, +0.0514].
+
+## 실험 22-H6. Avkir + Kimi L69 조기 종료 문(셀 71 PROBE_SECONDS 3,000 → 2,180 s) 빌드 + R88 리허설 — 보류(R97, S8 36회): 빌드 · dry-run PASS, 리허설은 Kaggle T4×2 QUEUED로 미실행 (Kaggle GPU 약 0.02h, 서버 CPU 약 15분, 제출 0)
+- design `2dd013d`(결과 전), 빌드 · R80 `b622052`, P0-E2-1 덧붙임 `ec670fe`(결과 전) · 결과 `b3d51a0`. result `analysis_v22/H6_avkirkimi69/result.md`.
+- Avkirkimi69(sha 6991c3700099): Avkir 91셀 바이트 그대로, 셀 71에 7줄(Kimi probe-only 문 2,180 s = H5 L69 2,033 + 30 + 120). 장부: 문 열림 S10 ≤ 6.717h(H84 노드) · ≤ 6.279h(H1 노드), 다른 단계 덮개 변화 0, 끝 ≤ 8.51h.
+- R80 dry-run 8길 PASS(진짜 kimi_apply/kimi_plan, 가짜 worker): 열림 · crash · 닫힘 · 2,500 s 열림 · Too many changes · 기한 죽임 · 스위치 0 · rerun.
+- 리허설 세 슬러그 모두 T4×2 QUEUED(11분 · 2h25m · 약 35분). 1-T4 스크립트 탐침은 곧바로 COMPLETE, T4×2 빈 탐침은 QUEUED → T4×2 자리 막힘.
+- 보류 까닭(S1): Avkir 채점 런 'Kimi 닫힘'은 잰 적 없는 장부 상수(R97). kirilltym 절제표 Kimi+L69 보드 +0.007(V26 0.726 → V29 0.733)이 V27 채점 런에 이미 들었을 수 있음(R96″). +0.0111은 CV(토론 767293)로 고침.
+- P0-E2-1(CPU): 정직 L69 18-class probe(PCA 18 · LR C 0.1) · 대리 B 바탕 · Avkir 규칙 → Kimi 아닌 행 Δ +0.0005 [0.0, +0.0015](2,094행 중 2행 바뀜) 중간(문턱 +0.003). 조밀 융합 −0.0015. probe 단독 17-class BA 0.381.
