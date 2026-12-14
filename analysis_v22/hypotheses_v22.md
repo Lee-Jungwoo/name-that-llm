@@ -13,7 +13,7 @@
 
 | 줄 | 진행 | 대기(다음 카드 · 시각, 없으면 빔 까닭) |
 |---|---|---|
-| Kaggle GPU (T4×2 줄 하나, R45′) | **v22-H7 Qwen2.4T L20 probe QUEUED**(22:1x ~, timeout 대기 포함 12h, 자동 판정 감시 01시까지) · H6 rehearsal3 22:2x 지움(R97) | **12-15 · 12-16 칸: 제출 0 · 새 T1 0(R95″ Claude 공백)**. H7 PASS면 12-16 15시 뒤 'Avkir + Qwen2.4T L20' 빌드 · R88 · 제출 |
+| Kaggle GPU (T4×2 줄 하나, R45′) | **v22-H7 Qwen2.4T L20 probe: T4×2 QUEUED + 1-T4 판 RUNNING(00:4x)**(22:1x ~, timeout 대기 포함 12h, 자동 판정 감시 01시까지) · H6 rehearsal3 22:2x 지움(R97) | **12-15 · 12-16 칸: 제출 0 · 새 T1 0(R95″ Claude 공백)**. H7 PASS면 12-16 15시 뒤 'Avkir + Qwen2.4T L20' 빌드 · R88 · 제출 |
 | Kaggle GPU 칸2 | 빔 | 빔(R84): 같은 까닭. 다음 = 웹 조사 17:37 · H89(PC, 09:35) PASS면 R88 리허설 |
 | Kaggle TPU (20h/주) | 빔 | 09:00 v5e-8 probe(이번 주 QUEUED만) — 열리면 H16 TPU 학습 재개 검토 |
 | WSL 3060 (PC) | 빔(09:5x~) | 빔(R84): v22-H2가 새 축 4장 모두 E×p < +0.001로 닫음 · 판독기 줄도 닫힘. 다음 = 웹 조사 12-14 17:37 카드 |
@@ -45,5 +45,5 @@
 | v22-H4 | **q38b2 0.723 원인(CPU)**: q38r 라벨 순서 · 융합 식 · 행 고르기 — Avkirq38에도 있는지 | — | **코드 원인 없음(17:3x)**: 라벨 순서 맞음(대각 228/250) · 식 같음 · 행 고르기 맞음 · 누수 아님 · 시간 손실 ≤ 0.002 → −0.011은 **test 쪽 q38r 자체**(train 대리가 test로 안 옮음, 추정). Avkirq38도 같은 원인 → 0.737 아래 예상. Avkirq38 ≤ 0.734면 q38r 줄 닫음. result f248335 |
 | v22-H5 | **엔진 s/행 P0**(agy W1: ≥ 0.75 팀 차이 E1 엔진 근거 11): GLM-5.3-Flash INT4 층 스트리밍 1,350행 ≤ 900 s면 Kimi 문 열림 · Kimi-K3 L69 조기 종료 신호 — Kaggle 탐침 둘 | +0.0016 · +0.0014(R96′) | **P0-1 FAIL · P0-2 부분(18:5x)**: Flash INT4 836.8 s(IQ3의 26 %)지만 특징 ρ 중앙 0.935 · argmax 23 % 바뀜 → test만 엔진 교체 불가. Kimi 한 패스 2,852 s · **L69 조기 종료 2,033 s**, L69가 F1 위 AUC +0.037. GPU 1.10h. result 1e65e39 |
 | v22-H6 | **Avkir + Kimi L69 조기 종료 문**(R94 단계 하나, R94″ 공개 보드 Kimi L69 +0.0111): 남은 2,242 s에 L69 2,033 s가 들어감 — 빌드 + R88 리허설(Kimi rows > 0). 덧: B안 Flash INT4 train 표 다시 뽑기 설계 | 0.0111 × 0.5 × 0.3 ≈ +0.0017 | **보류(R97 · R96″, 22:2x)**: Avkirkimi69(셀 71 PROBE_SECONDS 2,180 s 7줄) · 리허설 빌드 · R80 dry-run PASS, 리허설은 T4×2 막혀 못 돎. P0-E2-1 CPU: L69 18-class Kimi 아닌 행 +0.0005(191행 중 2행) 중간. E 고침: 보드 +0.007(kirilltym V26 → V29) × 0.5 × 0.25. 다시 열 조건: 공개 채점 런 시간 실측이 장부와 맞을 때 |
-| v22-H7 | **Qwen3.8-2.4T Q2 L00-20 조기 종료 probe P0**(agy W1 R3 P0-E1-2: ≥ 0.75 팀 18개 층 스트리밍 구동, Avkir에 없음) — s/행 ≤ 0.15 · Qwen3.8-max AUC ≥ 0.88 | +0.0012 | 커널 QUEUED(T4×2). **Claude 없이 도는 감시 watch_h7.sh(서버 nohup, 22:32~, 30분 폴)**: COMPLETE면 받아 judge_h7 → result.md 커밋 · push, ERROR · 12h면 같은 바이트로 한 번만 다시. 끝 표시 out/v22/H7/watch.log 'H7 WATCH END' · watch_end.txt |
+| v22-H7 | **Qwen3.8-2.4T Q2 L00-20 조기 종료 probe P0**(agy W1 R3 P0-E1-2: ≥ 0.75 팀 18개 층 스트리밍 구동, Avkir에 없음) — s/행 ≤ 0.15 · Qwen3.8-max AUC ≥ 0.88 | +0.0012 | T4×2 qwen24tb QUEUED 그대로 + **1-T4 판 qwen24ts 00:4x RUNNING**(VRAM 추정 12.8 GB, 같은 판독기 · 2,699행 · L06/12/18/20, 덧붙임 8장 b464638 결과 전). 감시 v2 watch_h7.sh(pid 3765685): 먼저 끝난 쪽으로 판정 → result 자동 커밋, 나머지 커널 지움. 끝 표시 out/v22/H7/watch.log 'H7 WATCH END' |
 | (agy W1 R1 보류) | P0-3 S10 6-pass → 1-pass/LoRA soup(1.5h 해방 → Kimi full · Qwen2.4T 자리): A 본 예측을 바꾸는 카드라 손실 실측(Open Pool 2,000행) 먼저 — **v22-H6 · H7 결과 뒤**(Kaggle T4×2 막힘, 대기 판 둘). 근거: ≥ 0.75 최소 22팀이 4대 모델 층 스트리밍을 중앙 7.08h에 완주, kirilltym 절제 Kimi + L69 보드 +0.007 | +0.001 ~ 0.002(추정) | 보류(R97 같은 까닭) |
