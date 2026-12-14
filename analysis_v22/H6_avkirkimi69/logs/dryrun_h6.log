@@ -1,0 +1,41 @@
+PASS cells found, in order  [{'c2': 2, 'R0': 3, 'R1': 34, 'c33': 35, 'R2': 36, 'c35': 38, 'c60': 63, 'R3': 65, 'c64': 68, 'R4': 75, 'c71': 76, 'R5': 79, 'R6': 92, 'c86': 93, 'R7': 94, 'c88': 96}]
+PASS cell 71 bytes = Avkirkimi69, door 2,180
+PASS A runs to the end
+PASS A Kimi gate open at 2,242 s left (door in cell 2,180)  [({'seconds': 2242, 'open': True, 'full_time': False, 'need_probe': 2180.0, 'need_full': 4000.0, 'clock': 'fixed: v21-H84 e_kimi (S10 6.70 h on the H84 node)', 'queue_rows': 53, 'queue_paired': 0, 'locked': 56, 'queue_min': 24, 'clock_h': 7.8772}, 2180)]
+PASS A Kimi applied, worker rows > 0, probe finite  [{'status': 'applied', 'read': 53, 'paired': 0, 'changed': 3, 'seconds': 0.6, 'real_s': 0.6, 'door_in_cell': 2180, 'worker': {'called': True, 'rows': 53, 'probe_finite': True, 'contrast': 0, 'probe_abs_max': 1.806, 'vote': 'ok'}}]
+PASS A queue rows = worker rows  [(53, 53)]
+PASS A Kimi changed rows = before/after diff  [(3, 3)]
+PASS A P_reh fallback (no tokenizer here) and scoring estimate  [({'seconds': 0.6, 'positions': 7888, 'rows': 53, 'queue_rows': 53}, {'scaled': {'at_h': 7.8772, 'left_s': 2242, 'door': 2180.0, 'positions': 53283, 'status': 'L69 applied', 'open': True, 'need_s': 437, 'margin_s': 1805, 'seconds': 437}, 'cap': {'at_h': 7.8772, 'left_s': 2242, 'door': 2180.0, 'positions': 103487, 'status': 'L69 applied', 'open': True, 'need_s': 920, 'margin_s': 1322, 'seconds': 920}})]
+PASS A worker deadline = the guard budget (fake worker saw ~2,242 s)  [2241.6]
+PASS A ATLAS pools counted, keep_kimi True  [{'n_noK': 60, 'n_K': 56, 'keep_kimi': True, 'kimi_changed': 3, 'clm_changed': 0}]
+PASS A gates 1, 2, 4, 5 PASS  [{'1_kimi_open_scored': True, '2_v1_rows_ge_h84': True, '3_atlas_pool_read': True, '4_rows_out_eq_in': True, '5_end_lt_8_9h': True}]
+PASS A gate 3 = its rule on the dry-run pools  [(True, {'n_noK': 60, 'n_K': 56, 'keep_kimi': True, 'kimi_changed': 3, 'clm_changed': 0})]
+PASS A commit tail: 3 public rows, short path
+PASS A end clock < 8.9 h  [8.213]
+A line: H6 REHEARSAL: kimi=applied reason='' scored_rows=53 probe_finite=True T_reh=0.6 s P_reh=7888 | v1=applied int4_rows=240 flash_rows=240 | clm=applied | atlas=applied read=56 pool noK=60 K=56 | rows_out=600/600 | end_clock=8.213 h | scoring Kimi scaled need 437 / left 2242 s, cap need 920 s | this node door S10 <= 6.717 h | verdict=PASS
+   A ledger 5.5 kimi full (author path, 4,000 s assumed) / full (author path, 4,000 s assumed) atlas applied 0.0933 end 7.868 7.868
+   A ledger 6.0 kimi full (author path, 4,000 s assumed) / full (author path, 4,000 s assumed) atlas applied 0.0933 end 8.368 8.368
+   A ledger 6.25 kimi L69 applied / L69 applied atlas applied 0.0933 end 7.629 7.763
+   A ledger 6.5 kimi L69 applied / L69 applied atlas applied 0.0933 end 7.879 8.013
+   A ledger 6.6 kimi L69 applied / L69 applied atlas applied 0.0933 end 7.979 8.113
+   A ledger 6.7 kimi L69 applied / L69 applied atlas applied 0.0933 end 8.079 8.213
+   A ledger 6.72 kimi closed / closed atlas applied 0.0933 end 7.977 7.977
+   A ledger 7.0 kimi closed / closed atlas applied 0.0933 end 8.178 8.178
+PASS B runs to the end
+PASS B Kimi skipped (CalledProcessError), OUT unchanged  [{'status': 'skipped', 'reason': "CalledProcessError(3, ['/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/.venv/bin/python', '-u', '/tmp/claude-1001/s/548450722548/scratchpad/dry_h6/working/kimi_worker.py', '--test', '/tmp/claude-1001/s/548450722548/scratchpad/dry_h6/temp/h84_data/test.csv", 'seconds': 0.6, 'real_s': 0.6, 'door_in_cell': 2180}]
+PASS B gate 1 FAIL, 2/4/5 PASS  [{'1_kimi_open_scored': False, '2_v1_rows_ge_h84': True, '3_atlas_pool_read': True, '4_rows_out_eq_in': True, '5_end_lt_8_9h': True}]
+PASS B ATLAS keep_kimi False  [{'n_noK': 60, 'n_K': 60, 'keep_kimi': False, 'kimi_changed': 0, 'clm_changed': 0}]
+PASS C runs, Kimi closed: Insufficient time, OUT unchanged  [({'status': 'skipped', 'reason': "TimeoutError('Insufficient time for Kimi')", 'seconds': 0.0, 'real_s': 0.0, 'door_in_cell': 2180}, '')]
+PASS C2 runs, Kimi applied at 2,500 s left (author door 3,000 would skip)  [({'status': 'applied', 'read': 53, 'paired': 0, 'changed': 3, 'seconds': 0.6, 'real_s': 0.6, 'door_in_cell': 2180}, '')]
+PASS F runs, Too many changes -> skipped, OUT unchanged  [{'status': 'skipped', 'reason': "ValueError('Too many changes from one optional reader')", 'seconds': 0.6, 'real_s': 0.6, 'door_in_cell': 2180}]
+PASS F gate 1 PASS (worker rows > 0, probe finite, Too many changes)  [{'called': True, 'rows': 53, 'probe_finite': True, 'contrast': 0, 'probe_abs_max': 95.519, 'vote': "ValueError('Too many changes from one optional reader')"}]
+PASS F ATLAS keep_kimi False
+PASS G runs, worker killed at the deadline (TimeoutExpired), OUT unchanged  [({'status': 'skipped', 'reason': "TimeoutExpired(['/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/.venv/bin/python', '-u', '/tmp/claude-1001/s/548450722548/scratchpad/dry_h6/working/kimi_worker.py', '--test', '/tmp/claude-1001/s/548450722548/scratchpad/dry_h6/temp/h84_data/test.csv', '--r", 'seconds': 20.0, 'real_s': 20.0, 'door_in_cell': 10}, 22.0)]
+PASS G CLM / ATLAS cells still reached, commit tail
+PASS D runs, switch off = Avkirkimi69 commit (short path)
+PASS E rerun env -> inactive (then cell 33 needs the real S10 and stops, as in the H1 dry-run)  [^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:c33", line 7, in <module>
+NameError: name 'B14' is not defined
+]
+dry-run 36 s
+== DRYRUN H6 PASS ==
