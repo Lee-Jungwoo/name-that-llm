@@ -1,0 +1,139 @@
+### module duel_apply.py
+--- 
++++ 
+@@ -132,3 +132,3 @@
+ 
+-def propose(frame, baseline, labels, logits, locked, moments, tokenizer, keep_kimi, read):
++def propose(frame, baseline, labels, logits, locked, moments, tokenizer, keep_kimi, read, captured):
+     current = np.array([labels.index(x) for x in baseline.model])
+@@ -149,2 +149,3 @@
+     delta = rules.compare(moments, pairs, lengths, values)
++    captured.extend((rows, pairs, gap, lengths, values, delta))
+     replace = rules.WEIGHT * delta > gap
+@@ -190,3 +191,4 @@
+         )
+-        moments = rules.fit_pairs(ll, target, sizes(tokenizer, tr))
++        training_lengths = sizes(tokenizer, tr)
++        moments = rules.fit_pairs(ll, target, training_lengths)
+         frame = pd.read_csv(test, dtype={"id": str})
+@@ -201,4 +203,5 @@
+ 
++        captured = []
+         candidate, counts = propose(
+-            frame, prior, labels, logits, locked, moments, tokenizer, keep_kimi, read
++            frame, prior, labels, logits, locked, moments, tokenizer, keep_kimi, read, captured
+         )
+@@ -219,2 +222,30 @@
+         report.update(status="applied", **counts)
++        try:
++            from sibling_variant import choose
++            rows, pairs, gaps, lengths, values, votes = captured
++            old = rules.WEIGHT * votes > gaps
++            new = choose(tr, ll, target, training_lengths, labels, pairs, gaps, lengths, values, votes)
++            changed = old != new
++            count = int(changed.sum())
++            report["proposed"] = count
++            report["accepted"] = 0
++            if 0 < count <= len(frame) // 100 and time.monotonic() < stop:
++                before = candidate.model.to_numpy(dtype=object, copy=True)
++                expected = np.asarray(labels)[pairs[np.arange(len(rows)), old.astype(int)]]
++                if not np.array_equal(before[rows], expected) or locked[rows[changed]].any():
++                    raise ValueError("Reference predictions or protected rows changed")
++                before[rows[changed]] = np.asarray(labels)[pairs[changed, new[changed].astype(int)]]
++                alternate = candidate.copy()
++                alternate["model"] = before
++                with TemporaryDirectory(dir=Path(output).parent) as folder:
++                    trial = Path(folder) / "submission.parquet"
++                    alternate.to_parquet(trial, index=False)
++                    saved = validate(trial)
++                    if saved.model.tolist() != before.tolist():
++                        raise ValueError("Unexpected serialization")
++                    if time.monotonic() < stop:
++                        os.replace(trial, output)
++                        report["accepted"] = count
++        except Exception as exc:
++            report["review_error"] = repr(exc)[:200]
+     # A failure in this optional pass must leave the already validated file usable.
+### module sibling_variant.py
+--- 
++++ 
+@@ -1 +1,58 @@
++"""Optional sibling comparison on the same two likelihoods already read by ATLAS."""
++import numpy as np
++import atlas_rules as rules
+ 
++REDUCE_CLAUDE = True
++JOINT_FAMILIES = ['gemini']
++METHOD = 'paired'
++
++
++def features(n, scores):
++    a, b = scores.T
++    return np.column_stack(((b - a) * np.sqrt(n), (a + b) / 2, np.log(n)))
++
++
++def fit_contrast(train, ll, truth, lengths, left, right, method):
++    x = features(lengths, ll[:, [left, right]])
++    a, b = np.flatnonzero(truth == left), np.flatnonzero(truth == right)
++    if method == "paired":
++        prompts = train.prompt_id.to_numpy()
++        _, i, j = np.intersect1d(prompts[a], prompts[b], return_indices=True)
++        first, second = x[a[i]], x[b[j]]
++    elif method == "robust":
++        lower, upper = np.quantile(x[np.r_[a, b]], [0.025, 0.975], axis=0)
++        first = np.clip(x[a], lower, upper)
++        second = np.clip(x[b], lower, upper)
++    else:
++        raise ValueError("Invalid calibration method")
++    if min(len(first), len(second)) < 80:
++        raise ValueError("Insufficient calibration data")
++    center = (first.mean(0) + second.mean(0)) / 2
++    cov = (np.cov(first.T) + np.cov(second.T)) / 2
++    if method == "paired":
++        # Half the variance of a matched difference estimates within-prompt noise.
++        cov = 0.5 * cov + 0.25 * np.cov((first - second).T)
++    shrunk = 0.55 * cov + 0.45 * np.diag(cov.diagonal())
++    slope = np.linalg.solve(shrunk, second.mean(0) - first.mean(0))
++    return center, slope
++
++
++def choose(train, ll, truth, lengths, labels, pairs, gaps, sizes, values, votes):
++    margin = gaps - rules.WEIGHT * votes
++    choice = margin < 0
++    close = np.abs(margin) <= 0.35
++    for a, b in np.unique(pairs[close], axis=0):
++        family = labels[a].split("-", 1)[0]
++        if family != labels[b].split("-", 1)[0]:
++            continue
++        use = close & (pairs[:, 0] == a) & (pairs[:, 1] == b)
++        if family == "claude" and REDUCE_CLAUDE:
++            choice[use] = 0.20 * votes[use] > gaps[use]
++        elif family in JOINT_FAMILIES:
++            center, slope = fit_contrast(train, ll, truth, lengths, a, b, METHOD)
++            ratio = (features(sizes[use], values[use]) - center) @ slope
++            if not np.isfinite(ratio).all():
++                raise ValueError("Invalid calibrated contrast")
++            choice[use] = rules.WEIGHT * np.clip(ratio, -rules.CLIP, rules.CLIP) > gaps[use]
++    return choice
++
+### non-writefile code
+--- 
++++ 
+@@ -1127,0 +1128,17 @@
++# [ours] Read-only summary of the file Kaggle scores; it never writes or changes the submission.
++try:
++    import pandas as pd
++    from pathlib import Path
++    _pred = pd.read_parquet(OUT)
++    _tab = pd.concat([_pred.model.value_counts(normalize=True).rename('pred_share'),
++                      pd.read_csv(Path(DATA) / 'train.csv').model.value_counts(normalize=True).rename('train_share')],
++                     axis=1).fillna(0.0).sort_values('pred_share', ascending=False)
++    _tab['ratio'] = _tab.pred_share / _tab.train_share.where(_tab.train_share > 0)
++    _tab['lab'] = [m.split('-')[0] for m in _tab.index]
++    print(f'{len(_pred)} predictions, {_pred.model.nunique()} of {len(_tab)} labels used')
++    print(_tab.round(3).to_string())
++    print()
++    print(_tab.groupby('lab')[['pred_share', 'train_share']].sum().round(3).to_string())
++except Exception as _e:
++    print('summary skipped:', _e)
++
