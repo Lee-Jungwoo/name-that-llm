@@ -71,7 +71,6 @@ PULL_MAX_MB = 100
 QUEUED_SCRIPT_MIN = 10
 INFLIGHT_MAX_H = 12
 ORCA = os.path.expanduser("~/.orca/cli/bin/orca")
-NOTIFY = dict(frm="term_5ae860ef-e95c-46cc-b0f5-62c44a2b3aeb", task="task_95836cb49d18", dispatch="ctx_8f2c31d5526f")
 DONE_MARKER = "Public example only. Three placeholders check the file format."
 
 
@@ -89,8 +88,8 @@ def say(msg):
 
 def notify(subject, body):
     try:
-        p = subprocess.run([ORCA, "orchestration", "send", "--from", NOTIFY["frm"], "--type", "status", "--subject", subject[:120],
-                            "--body", body[:1500], "--task-id", NOTIFY["task"], "--dispatch-id", NOTIFY["dispatch"]],
+        p = subprocess.run([ORCA, "orchestration", "send", "--to", f"dispatch:{S1_DISPATCH}", "--type", "status",
+                            "--subject", subject[:120], "--body", body[:1500]],
                            capture_output=True, text=True, timeout=60)
         say(f"orca status sent rc={p.returncode}: {subject[:80]}")
     except Exception as e:
