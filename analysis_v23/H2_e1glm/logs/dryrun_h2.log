@@ -1,0 +1,136 @@
+fake input: GLM files 92 (4 with real headers), Kimi shards 94 (all real headers), disk used 41.4 MB
+H2 setup: data /tmp/claude-1001/s/859835595402/scratchpad/dry/h56fake/input/competitions/name-that-llm | pb115 /tmp/claude-1001/s/859835595402/scratchpad/dry/h56fake/input/datasets/lumibee/ntl-prefixb-full-115 | segrun /tmp/claude-1001/s/859835595402/scratchpad/dry/h56fake/input/kernels/estopadilla/ntl-glm-prefix-ab/ntl-bin/ntl-segrun | flash segments 6 | gpus FileNotFoundError(2, 'No such file or directory') | temp free GB 31.0
+H2 {"status": "started", "n_rows": 1980, "seconds_left": 8519.984803695232, "gpus": "all"}
+H2 {"status": "reading_int4", "requested": 1980, "extra_references": 0, "text_tokens": 272061, "seconds_left": 8518.744968896732}
+stub INT4: 1980 rows, 272061 tokens, timeout 2200
+H2 {"status": "copied_int4_scores", "rows_scored": 1980, "rows_requested": 1980, "seconds_left": 8518.681826148182}
+H2 {"status": "reading_flash", "int4_seconds": 1.3031775504350662, "seconds_left": 8518.681303784251}
+H2 {"status": "flash_subset", "flash_rows_requested": 600, "flash_positions": 101120, "flash_timeout": 7413.680215418339}
+stub Flash: 600 rows, budget 7414
+H2 {"status": "flash_returned", "flash_wall_s": 0.013876253738999367}
+H2 {"status": "copied_flash_scores", "rows_scored": 600, "rows_requested": 1980, "seconds_left": 8518.653587235138}
+H2 {"status": "fit_done", "fit_s": 57.64257525652647}
+H2 {"status": "paired_complete", "n_kept": 600, "flash_seconds": 0.028222670778632164, "labels": ["claude-fable-5", "claude-opus-4-6", "claude-opus-4-8", "claude-opus-5", "claude-sonnet-5", "gemini-3.1-pro-preview", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash", "glm-5.3", "glm-5.3-flash", "gpt-5.5", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astra", "kimi-k3", "qwen3.8-max"], "seconds_left": 8460.124141387641}
+H2 PROBE END paired_complete
+{
+ "design": "2cbc34e",
+ "window_s": 8700.0,
+ "reserve_s": 180.0,
+ "flash_rows": 600,
+ "token_limit": 280000,
+ "status": "paired_complete",
+ "n_rows": 1980,
+ "seconds_left": 8460.124141387641,
+ "gpus": "all",
+ "requested": 1980,
+ "extra_references": 0,
+ "text_tokens": 272061,
+ "rows_scored": 600,
+ "rows_requested": 1980,
+ "int4_seconds": 1.3031775504350662,
+ "flash_rows_requested": 600,
+ "flash_positions": 101120,
+ "flash_timeout": 7413.680215418339,
+ "flash_wall_s": 0.013876253738999367,
+ "fit_s": 57.64257525652647,
+ "n_kept": 600,
+ "timing": {
+  "int4": 1.3031775504350662,
+  "flash": 0.028222670778632164,
+  "fit": 58.452723829075694
+ },
+ "flash_seconds": 0.028222670778632164,
+ "labels": [
+  "claude-fable-5",
+  "claude-opus-4-6",
+  "claude-opus-4-8",
+  "claude-opus-5",
+  "claude-sonnet-5",
+  "gemini-3.1-pro-preview",
+  "gemini-3.6-flash",
+  "gemini-3.7-flash",
+  "gemini-3.8-flash",
+  "glm-5.3",
+  "glm-5.3-flash",
+  "gpt-5.5",
+  "gpt-5.6-luna",
+  "gpt-5.6-sol",
+  "gpt-5.6-terra",
+  "gpt-6-astra",
+  "kimi-k3",
+  "qwen3.8-max"
+ ],
+ "driver_exit": 0,
+ "driver_wall_s": 61.8,
+ "wall_s": 4500
+}
+H2 KERNEL END paired_complete 0
+  [ok] 10 files written | status paired_complete | exit 0 | requested 1980 kept 600 | history ['started', 'reading_int4', 'copied_int4_scores', 'reading_flash', 'flash_subset', 'flash_returned', 'copied_flash_scores', 'fit_done', 'paired_complete'] | reason None
+PASS A end to end (stubbed GPU programs): paired_complete, exit 0, INT4 1,980 requested, Flash 600 kept, outputs present, token_limit 280,000  [{'text_tokens': 272061, 'flash_positions': 101120, 'left0': 8519.984803695232}]
+PASS A status order  [['started', 'reading_int4', 'copied_int4_scores', 'reading_flash', 'flash_subset', 'flash_returned', 'copied_flash_scores', 'fit_done', 'paired_complete']]
+PASS A INT4 rows_scored = requested = 1,980; Flash rows_scored 600 of 1,980 (kept prefix)
+    glm53_cols: 34
+    vram: {'error': "FileNotFoundError(2, 'No such file or directory')"}
+    verdict: FAIL
+    판정 입력: v23-H2 P0 | ① INT4 1188.0 s (PASS, 장부 1,188 ± 20 %) | ② 행 1980 (PASS) | ③ Flash 50 % 외삽 4716 s, k 1.048 (PASS) | ④ V1 50 % 5976 s (PASS, 5,771 ± 20 %) | ⑤ glm53 ρ 중앙 0.02071447841548464 (FAIL) | VRAM {'error': "FileNotFoundError(2, 'No such file or directory')"} | FAIL
+PASS B eval_h2 (stub scores): 5 = False; 1-4 computed (fake int4 1,188 s · flash 1,911 s)  [{'c1': True, 'c2': True, 'c3': True, 'c4': True, 'c5': False, 'k': 1.048, 'flash50_s': 4716, 'v1_50_s': 5976, 'glm53_rho_median': 0.02071447841548464, 'verdict': 'FAIL'}]
+    glm53_cols: 34
+    vram: {'error': "FileNotFoundError(2, 'No such file or directory')"}
+    verdict: PASS
+    판정 입력: v23-H2 P0 | ① INT4 1188.0 s (PASS, 장부 1,188 ± 20 %) | ② 행 1980 (PASS) | ③ Flash 50 % 외삽 4716 s, k 1.048 (PASS) | ④ V1 50 % 5976 s (PASS, 5,771 ± 20 %) | ⑤ glm53 ρ 중앙 0.9999999999999999 (PASS) | VRAM {'error': "FileNotFoundError(2, 'No such file or directory')"} | PASS
+PASS B eval_h2 --self-check: 5 = True; 1-4 computed (fake int4 1,188 s · flash 1,911 s)  [{'c1': True, 'c2': True, 'c3': True, 'c4': True, 'c5': True, 'k': 1.048, 'flash50_s': 4716, 'v1_50_s': 5976, 'glm53_rho_median': 0.9999999999999999, 'verdict': 'PASS'}]
+H2 setup: data /tmp/claude-1001/s/859835595402/scratchpad/dry/h56fake/input/competitions/name-that-llm | pb115 /tmp/claude-1001/s/859835595402/scratchpad/dry/h56fake/input/datasets/lumibee/ntl-prefixb-full-115 | segrun /tmp/claude-1001/s/859835595402/scratchpad/dry/h56fake/input/kernels/estopadilla/ntl-glm-prefix-ab/ntl-bin/ntl-segrun | flash segments 6 | gpus FileNotFoundError(2, 'No such file or directory') | temp free GB 31.0
+H2 {"status": "started", "n_rows": 1980, "seconds_left": 8519.98387280479, "gpus": "all"}
+H2 {"status": "reading_int4", "requested": 1980, "extra_references": 0, "text_tokens": 272061, "seconds_left": 8518.740237519145}
+stub INT4: 1980 rows, 272061 tokens, timeout 2200
+H2 {"status": "use_iq3_fallback", "streamed_reason": "RuntimeError('stub: INT4 reader failed')", "traceback": "Traceback (most recent call last):\n  File \"/tmp/claude-1001/s/859835595402/scratchpad/dry/h56fake/working/h2/probe_h2.py\", line 111, in main\n    sel, ll, timing = PR.paired_read(ns, frame, np.arange(len(frame)), labels, left, save, predict, root=root, base_logits=None)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/claude-1001/s/859835595402/scratchpad/dry/h56fake/working/h2/paired_reader.py\", line 315, in paired_read\n    stream_command(shared, job / \"int4.npz\", roots, min(2200.0, remaining() - 1450))\n  File \"/home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v21/H74_streamprobe/stub_h74.py\", line 27, in stream\n    raise RuntimeError('stub: INT4 reader failed')\nRuntimeError: stub: INT4 reader failed\n", "seconds_left": 8518.693758070469}
+H2 PROBE END use_iq3_fallback
+{
+ "design": "2cbc34e",
+ "window_s": 8700.0,
+ "reserve_s": 180.0,
+ "flash_rows": 600,
+ "token_limit": 280000,
+ "status": "use_iq3_fallback",
+ "n_rows": 1980,
+ "seconds_left": 8518.693758070469,
+ "gpus": "all",
+ "requested": 1980,
+ "extra_references": 0,
+ "text_tokens": 272061,
+ "streamed_reason": "RuntimeError('stub: INT4 reader failed')",
+ "driver_exit": 0,
+ "driver_wall_s": 3.3,
+ "wall_s": 4500
+}
+H2 KERNEL END use_iq3_fallback 0
+  [raise] 10 files written | status use_iq3_fallback | exit 0 | requested 1980 kept None | history ['started', 'reading_int4', 'use_iq3_fallback'] | reason RuntimeError('stub: INT4 reader failed')
+PASS C INT4 reader raises -> 'use_iq3_fallback' with the reason, exit 0, no int4 npz
+H2 setup: data /tmp/claude-1001/s/859835595402/scratchpad/dry/h56fake/input/competitions/name-that-llm | pb115 /tmp/claude-1001/s/859835595402/scratchpad/dry/h56fake/input/datasets/lumibee/ntl-prefixb-full-115 | segrun /tmp/claude-1001/s/859835595402/scratchpad/dry/h56fake/input/kernels/estopadilla/ntl-glm-prefix-ab/ntl-bin/ntl-segrun | flash segments 6 | gpus FileNotFoundError(2, 'No such file or directory') | temp free GB 31.0
+H2 {"status": "started", "n_rows": 1980, "seconds_left": 8519.984097449109, "gpus": "all"}
+H2 {"status": "reading_int4", "requested": 1980, "extra_references": 0, "text_tokens": 272061, "seconds_left": 8518.743652649224}
+{
+ "design": "2cbc34e",
+ "window_s": 8700.0,
+ "reserve_s": 180.0,
+ "flash_rows": 600,
+ "token_limit": 280000,
+ "status": "reading_int4",
+ "n_rows": 1980,
+ "seconds_left": 8518.743652649224,
+ "gpus": "all",
+ "requested": 1980,
+ "extra_references": 0,
+ "text_tokens": 272061,
+ "driver_exit": "wall",
+ "driver_wall_s": 40.0,
+ "wall_s": 40
+}
+H2 KERNEL END reading_int4 wall
+  [wall] 10 files written | status reading_int4 | exit wall | requested 1980 kept None | history ['started', 'reading_int4'] | reason None
+PASS D wall: process group killed, report keeps reading_int4, exit 'wall'  [{'wall_s': 40.0}]
+== DRYRUN H2 PASS ==
+
+real	1m48.876s
+user	1m13.257s
+sys	0m1.750s

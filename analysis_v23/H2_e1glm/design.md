@@ -69,7 +69,9 @@
 ## 3. P0 탐침 (R88 꼴 리허설, Kaggle T4×2, 약 1h, 제출 0)
 - 커널 `blkbeansoymilk/ntl-v23-h2-p0cover`(`kernel_P0/`). 모듈은 **S1 판 커널 셀의 바이트를 그대로**씁니다(paired_reader · stream_author의 새 상수 포함). 드라이버 `probe_h2.py`는 H74 탐침 꼴로 `paired_reader.paired_read`를 직접 부릅니다. 입력은 koz51과 같은 슬러그만 씁니다(Flash = jinghengwu 세그먼트, INT4 = rameshln p1 ~ p6, siddhant code, lumibee PB-115, estopadilla ntl-bin).
 - 행: train에서 v21-H36 B0 GLM 질량 순서로 INT4 위치 합 ≤ **274,076**(장부 S1 @5.2h 위치 수)까지 고릅니다(`select_h2.py` → `rows_h2.txt`). 채점 큐가 S10 GLM 질량 순서인 것과 같은 꼴입니다.
-- 리허설 스위치: Flash IQ3는 `--budget-s` **1,500 s**로 짧게 돌립니다. run_pipeline `--shrink-min`이 첫 세그먼트 뒤에 큐를 줄입니다. 그래서 Flash 첫 세그먼트는 50 % 큐 전체를 읽고, 거기서 전체 Flash 시간을 외삽합니다(`flash_timing.json`). INT4는 50 % 큐 전체를 한 패스로 읽습니다. 벽시계는 4,200 s입니다.
+- 리허설 스위치(**빌드 때 고침, 결과 전**): Flash IQ3는 같은 잠근 큐의 **앞 600행**을 6세그먼트 전부 읽습니다(shrink 없음). `check_scores`는 이것을 남긴 앞부분(allow_shrink)으로 받습니다. 그래서 115열 특징 · 맞춤 · 모든 점검이 실제 길로 돕니다. 50 % 큐 전체의 Flash 시간은 저자 선형식으로 외삽합니다(k = 실측 / 계획(600행 위치)).
+  - 처음 적은 '예산 1,500 s + `--shrink-min`'은 쓰지 않습니다. run_pipeline의 투영(phi 0.5, 마지막 세그먼트 2배)으로 셈하면 첫 세그먼트(약 860 s) 뒤에 50행도 들지 않습니다. 그러면 `BudgetExceeded` → 특징 ⑤를 잴 수 없습니다.
+  - INT4는 50 % 큐 전체(1,980행, 텍스트 토큰 272,061, 위치 274,041, 기기별 137,023 · 137,018)를 한 패스로 읽습니다. 벽시계는 4,500 s입니다.
 - 남기는 것: `report.json`(상태 차례 · 시간), `int4_scores.npz` · `flash_scores.npz` · `flash_timing.json`, `XT.npy`, `ids_kept.txt`, `vram.json`(nvidia-smi 5 s 폴, 기기별 최대 MiB).
 
 ### P0 문턱 (결과 전, 고치지 않음)
@@ -77,13 +79,13 @@
 |---|---|---|---|
 | ① | INT4 한 패스 `int4_seconds` @≈274k 위치(기기당 ≈137k) | **장부 1,188 s ± 20 % = 950 ~ 1,426 s**, OOM 없음 | OOM → 상수만으로는 184k를 못 넘음 → S1 닫음. 시간 밖 → 멈춤(S8) |
 | ② | INT4 rows_scored | = 요청 행 수(`check_scores` 통과) | 아니면 FAIL |
-| ③ | Flash 외삽(첫 세그먼트 실측 × 6 몫, `flash_timing.json`) | **장부 4,522 s ± 20 % = 3,618 ~ 5,426 s**, rows_scored ≥ 50 | 밖 → 멈춤 |
+| ③ | Flash 50 % 외삽 = k × (638.4 + 0.01172 × 329,481), k = 600행 실측 / 그 계획 | **장부 4,522 s ± 20 % = 3,618 ~ 5,426 s**, Flash rows_scored ≥ 50 | 밖 → 멈춤 |
 | ④ | V1(50 %) 합 = ① + ③ + 맞춤 + 15 s | **장부 5,771 s ± 20 % = 4,617 ~ 6,925 s** | 밖 → 멈춤(S8 '± 20 %') |
-| ⑤ | 특징 상태: `glm53:*` 열 Spearman 중앙값(kept 행, siddhant `pb_train_int4_d9`, `analysis_v21/H74_streamprobe/eval_h74.py` 그대로) | ≥ 0.98(H74 600행 0.9899) | 아래면 큰 묶음이 점수를 바꿈 → 멈춤 |
+| ⑤ | 특징 상태: `glm53:*` 열 Spearman 중앙값(kept 600행, siddhant `pb_train_int4_d9`; `eval_h2.py`) | ≥ 0.98(H74 600행 0.9899) | 아래면 큰 묶음이 점수를 바꿈 → 멈춤 |
 | ⑥ | VRAM 기기별 최대(기록) | 기록만. S2 외삽(기기당 210k)에 씀 | — |
 
 - 판정: ① ∧ ② ∧ ③ ∧ ④ ∧ ⑤ = PASS → 2장 커밋 규칙 → 커밋 판 push(FAST_COMMIT, 약 3분) → 제출 1칸.
-- 비용: P0 GPU 약 1.0h(준비 5분 + INT4 20분 + Flash 25분 + 맞춤 1분, 벽 1.17h). 이번 주 남은 4.2h 안입니다. 커밋 약 0.1h. 제출 1(+ 0.742면 1).
+- 비용: P0 GPU 약 1.1h(준비 5분 + INT4 약 20분 + Flash 600행 약 32분 + 맞춤 1분, 벽 1.25h). 이번 주 남은 4.2h 안입니다. 커밋 약 0.1h. 제출 1(+ 0.742면 1).
 
 ## 4. LB 문턱 (결과 전)
 - 같은 코드 위 S1 판 LB **≤ 0.741** → **E1 첫 단계(GLM 덮개)를 닫고 '사본만'으로 마감까지 간다는 결정을 기록합니다**(S8 3.3).
@@ -92,5 +94,8 @@
 - R85′ · R74(잡음 0.002)는 그대로입니다. 기준 교체는 S1 몫입니다.
 
 ## 5. 산출 · 요청서 (빌드 커밋에서 채움)
-- `make_h2.py`(S1 판 · P0 커널 · 요청서 · R80 점검) → `logs/make_h2.log`. `dryrun_h2.py`(R80 CPU dry-run, 가짜 /kaggle, GPU 프로그램 둘만 대역) → `logs/dryrun_h2.log`.
+- `select_h2.py` → `rows_h2.txt`(sha cba7f777, 1,980행: 참 GLM 300 / 300 모두 큐 안) · `logs/select_h2.log`.
+- `make_h2.py` → `logs/make_h2.log` **MAKE H2 PASS(22/22)**: S1 판 `kernel_H2/ntl-v23-h2-cover50.ipynb`(koz51 대비 코드 diff = 상수 3줄 −3 +3, markdown · metadata.kaggle · 입력 35 같음, 파이썬 셀 53 파싱). P0 `kernel_P0/ntl-v23-h2-p0cover.ipynb`(모듈 8 = S1 판 셀 바이트, 입력 10 = koz51 입력의 부분집합, 실제 `balanced_splits` 기기 부하 137,023 ≤ 145,000). 요청서 셋 expq.validate 오류 0. sha는 `build_h2.json`.
+- `dryrun_h2.py` → `logs/dryrun_h2.log` **DRYRUN H2 PASS**(R80, 가짜 /kaggle, GPU 프로그램 둘만 H74 대역): A 끝까지(1,980 INT4 · 600 Flash 앞부분, 상태 차례, 산출물), B `eval_h2.py`(대역 점수 ⑤ FAIL · self-check ⑤ PASS; H74 실측 시간을 넣으면 k 1.048 · Flash 50 % 4,716 s · V1 5,976 s로 ①~④ 띠 안), C INT4 실패 → fallback 상태, D 벽시계 kill. CPU 1분 49초.
+- 판정: `eval_h2.py <out/v23/H2/kernel_out_p0/probe>` → '판정 입력' 줄.
 - 요청서: `req/p0.json`(expq kaggle_kernel), `req/commit.json`(S1 판 FAST_COMMIT), `req/submit.json`(kaggle_submit, s1_decision). **push · 제출은 12-16 15:00 뒤 S1이 합니다.**

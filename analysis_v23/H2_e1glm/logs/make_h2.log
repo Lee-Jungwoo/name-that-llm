@@ -1,0 +1,25 @@
+PASS koz51 ipynb sha = v22-H9 build (efc9e983adc2)  [efc9e983adc2]
+PASS edit target unique: 'TOKEN_LIMIT = 184_000'  [1]
+PASS edit target unique: 'def score(store, cfg, inputs, devices, d'  [1]
+PASS edit target unique: '"--max-cover",\n            "0.40",'  [1]
+PASS cell count/types == koz51  [72]
+PASS code diff vs koz51 = exactly the 3 constant lines (-3 +3)  [['-def score(store, cfg, inputs, devices, dtype, group_limit=100_000, log=print):', '+def score(store, cfg, inputs, devices, dtype, group_limit=145_000, log=print):', '-TOKEN_LIMIT = 184_000', '+TOKEN_LIMIT = 280_000', '-            "0.40",', '+            "0.50",']]
+PASS markdown cells byte-equal
+PASS metadata.kaggle == koz51 (5 keys)  [{"accelerator": "nvidiaTeslaT4", "isInternetEnabled": false, "language": "python", "sourceType": "notebook", "isGpuEnabled": true}]
+PASS inputs == koz51 (datasets/models/kernels/comp, 35)  [35]
+PASS python cells parse  [53]
+PASS 8 V1 modules found in the S1 kernel  [['features.py', 'glm_reader.py', 'paired_reader.py', 'run_pipeline.py', 'segio.py', 'stream_author.py', 'v1_stage.py', 'v1_token_features.py']]
+PASS paired_reader TOKEN_LIMIT = 280,000 (GPT_RESERVE 960, STREAM_PLAN 1450 unchanged)
+PASS stream_author.score group_limit default = 145,000
+PASS rows_h2.txt sha = select_h2 log (cba7f777...)  [cba7f7772524]
+PASS P0 inputs: 3 datasets + ntl-glm-prefix-ab + 6 INT4 parts, every one an input of koz51 (same slug/version)  [['siddhantrajhans/name-that-llm-pipeline-code', 'lumibee/ntl-prefixb-full-115', 'jinghengwu/ntl-flash-iq3xxs-segs', 'rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p6/1', 'rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p2/1', 'rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p5/1', 'rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p3/1', 'rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p4/1', 'rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p1/1']]
+PASS P0 kernel: module cells = S1 kernel module bytes
+PASS P0 metadata.kaggle = koz51 5 keys (T4, internet off, GPU), private, no docker pin
+PASS the real balanced_splits on the P0 queue: max device load <= 145,000 (S1) and > 100,000 (S0 limit would refuse)  [[137023.0, 137018.0]]
+[expq] 남의 출처 10개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources siddhantrajhans/name-that-llm-pipeline-code, dataset_sources lumibee/ntl-prefixb-full-115, dataset_sources jinghengwu/ntl-flash-iq3xxs-segs, kernel_sources estopadilla/ntl-glm-prefix-ab, model_sources rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p6/1, model_sources rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p2/1, model_sources rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p5/1, model_sources rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p3/1 …
+PASS expq.validate req/p0.json: 0 errors
+[expq] 남의 출처 30개를 해제 시각(2026-12-09 14:20:00+09:00) 뒤라 허용 (사용자 결정 12-08): dataset_sources teddybrown414/glm53-user-prefix-likelihood-ntl-train, dataset_sources lightningv08/ntl-olmo2-native24-final-inference-assets, dataset_sources siddhantrajhans/name-that-llm-pipeline-code, dataset_sources siddhantrajhans/name-that-llm-pipeline-weights, dataset_sources sanpier/ntl-classlm-gpt4, dataset_sources nuridudak/ntl-q14-lora-v4, dataset_sources lumibee/ntl-prefixb-full-115, dataset_sources nishantdahal/ntl-handwriting-blend …
+PASS expq.validate req/commit.json: 0 errors
+PASS expq.validate req/submit.json: 0 errors
+S1 ipynb sha256 22b0d5e03f4afaad | P0 ipynb sha256 1dcc8d58c9fc4ad7
+== MAKE H2 PASS ==
