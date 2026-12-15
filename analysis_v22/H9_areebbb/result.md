@@ -39,3 +39,5 @@ design 커밋 837b9fc(결과 전) · 빌드 커밋 3f226a2.
 - (S1 12-15 12:5x, S7 44회) joey1d/ntl-auto-fork-0-741-dual-family · bigbag1983/ntl-0741-fork = kozykappa V51 fork로 보임 — 실측 안 함, 사본 안 함(59891383이 같은 채점 경로).
 
 - (S1 12-15 13:5x) mzishran gemini-close-calls · ctogaurav ntl-kozy741-exact9 · kalidenaiarys dual-family-prompt-matching = 첫 셀 0.741, V51 fork로 보임 — 실측 안 함(mzishran은 감시 목록에 더해 R98이 실측으로 봄).
+
+- (S1 12-15 15:2x) dushiqi2026 ntl-0-741-fork · alaricer ntl-fork-h1 · huanansu ntl-ban738 = V51/banany fork로 보임 — 실측 안 함. ye070301 ntl-w20-kozy741: 첫 셀이 "kozykappa Dual-Family Prompt Matching(0.741) fork, 71셀 원본 그대로 + 설명 셀"이라고 스스로 적음, "0.750"은 주장 아님(그 저자 최고 0.732) → V51 fork, 실측 안 함, 감시 목록 안 더함. w19 = kirilltym 0.738 fork.
