@@ -8091,3 +8091,9 @@ Qwen3-4B 앞 18층 LoRA(v9 설정)에서 Stage 1 행 수만 90,000으로 바꿨�
 - v40 채점 경로 = kozykappa V51(실측 0.741, run 382762375): V51 + 주석 + FAST_COMMIT 블록뿐. V27 계열, H8 + sibling_variant(gemini · claude 짝 대비 재선택) 약 90줄.
 - 빌드: kernel_H9 = V51 셀 바이트 + 우리 metadata(sha efc9e983), R80 PASS. 커밋 5분 27초 COMPLETE → watch_h9.sh 자동 제출 59891383.
 - result `analysis_v22/H9_areebbb/result.md`.
+
+## 실험 22-H10. banany338 small-experiments-explained v2(실측 0.740) 계열 · 사본 판단 → V51과 다른 채점 경로 → v2 바이트 사본 R64 1칸 제출 59895133 (Kaggle GPU 0.09h, 서버 CPU 수 분, 제출 1)
+- 실측: banany v2 "0.738 code + Kimi/ATLAS pair fusion" 0.740(bestSubmissionScore V2). 지금 판 V6 = kozykappa V51 + V55 설정(REDUCE_CLAUDE · gemini만), 채점 중.
+- v2 = banany V4(H8) + pair fusion(duel_apply +30, kimi_apply +5 −2; Kimi probe로 ATLAS 1·2위 다시 매김). V51의 sibling_variant 없음 → H9(59891383)와 중복 아님.
+- 빌드: kernel_H10 = v2 셀 바이트 + 우리 metadata(sha c32ef1c7), R80 PASS. 커밋 5분 27초 COMPLETE → watch_h10.sh 자동 제출 59895133(12-15 UTC 칸, 남은 4).
+- result `analysis_v22/H10_banany2/result.md`.
