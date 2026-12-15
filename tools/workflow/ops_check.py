@@ -583,7 +583,7 @@ PUB_KERNEL_WARN_MAX = 6  # 한 번에 줄로 낼 새 커널 수 (나머지는 �
 PUB_TITLE_RE = re.compile(r"(?<![\d.])0(?:\.(7\d\d)\d*|[-_]?(7\d\d)(?!\d))")
 # R64′(S8 27회): 감시 저자 (ref 앞 소유자 slug, 소문자) — 목록은 여기 한 곳
 PUB_WATCH = ("lightningv08", "sanpier", "romanrozen", "areebbb", "alexchilton", "potterhan",
-             "siddhantrajhans", "kirilltym", "banany338", "kozykappa")
+             "siddhantrajhans", "kirilltym", "banany338", "kozykappa", "mzishran")
 PUB_PULL_MAX = 8  # 한 점검에 받을 커널 수 (요청 수 제한; 나머지는 다음 점검)
 PUB_PULL_TRIES = 2  # 받기 실패를 다시 해 볼 횟수 (같은 실행에 대해)
 PUB_MIN_GAP_S = 3600  # 실제 점검(now 없음)은 한 시간에 한 번만 (12-12 18:5x Kaggle 429, 오케스트레이터 지시)
