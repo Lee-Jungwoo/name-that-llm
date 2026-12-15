@@ -22,6 +22,9 @@ pub_measured_watch.sh가 5분마다 부르고, 상한(리셋 + 3h)이 되면 'AU
   (s1_decision true, 메시지 'R98 autopilot byte copy of <ref> v<ver> (public <score>)'). 노트북 판이 QUEUED 10분이면 R45″ 스크립트 판을
   같은 셀 바이트로 하나 더 띄움. ERROR/CANCEL은 버림, 12h 안 COMPLETE 없으면 둘 다 지우고 제출 없음.
 
+R98′(v23-H1, 12-15): 감시 대상은 웹 API ListKernels(점수 순 · 날짜 순 각 2쪽)에서 저자 무관으로 고름 — 목록 best ≥ 문턱 · 기억한 kernel id ·
+  PUB_WATCH 48h(우선순위) · 상위 근처(≥ 우리 최고 − 0.003) · 48h 안 점수 없음, 한 회차 조회 ≤ 30. 처리 키는 id<kernel id>/<판>.
+
 사용: .venv/bin/python -I tools/workflow/pub_measured_watch.py tick [--dry-run] [--force-measure]
 키는 출력하지 않음. 받은 노트북은 실행하지 않음(파싱만).
 """
@@ -56,6 +59,11 @@ S1_DISPATCH = "ctx_e33261833b1a"
 MEASURE_S = 3600
 HOURS = 48
 MARGIN = 0.001
+COMP_ID = 170484
+LIST_SORTS = ("SCORE_DESCENDING", "DATE_RUN")  # R98′(v23-H1): 웹 목록 쪽
+LIST_PAGES = 2
+NEAR = 0.003  # 목록 best ≥ 우리 최고 − NEAR면 감시 (상위 근처)
+VM_MAX = 30  # 한 회차 판 조회(GetKernelViewModel) 최대 수
 V27 = ROOT / "analysis_v21/H41_kirilltym/src/lora-glm-exact-prompt-matching-in-2-18-sets.ipynb"
 V27_MIN = 35
 H8 = ROOT / "analysis_v22/H8_banany4/kernel_H8"
@@ -189,7 +197,8 @@ def our_best():
     return (best, why, n_today), ""
 
 
-def watch_refs():
+def watch_refs_cli():
+    """옛 감시(R98): kaggle CLI 목록에서 PUB_WATCH 저자 · 48h 안 실행 → [(t, ref, title)]."""
     rc, txt = kg(["kernels", "list", "--competition", COMP, "--sort-by", "dateRun", "--page-size", "100", "--csv"], 120)
     if rc != 0 or "ref," not in txt:
         return None, f"kernels list rc {rc}: {txt.strip()[-120:]}"
@@ -203,6 +212,91 @@ def watch_refs():
             rows.append((t, ref, " ".join((r.get("title") or "").split())))
     rows.sort(reverse=True)
     return rows, ""
+
+
+def web_list():
+    """R98′: 웹 API ListKernels(점수 순 1 ~ 2쪽 + 날짜 순 1 ~ 2쪽) → {kernel id: {ref, best, t, title}}, 오류."""
+    got = {}
+    with tempfile.TemporaryDirectory(prefix="r98_list_") as d:
+        try:
+            session, call = ops_check._pub_web_fns(d, 20)
+            cj, tok = session()
+        except Exception as e:
+            return None, f"웹 세션 실패 ({type(e).__name__})"
+        nerr = 0
+        for sort in LIST_SORTS:
+            for page in range(1, LIST_PAGES + 1):
+                try:
+                    r = call(cj, tok, "kernels.KernelsService/ListKernels", {"kernelFilterCriteria": {"search": "", "listRequest": {
+                        "competitionId": COMP_ID, "sortBy": sort, "pageSize": 50, "group": "EVERYONE", "page": page}}})
+                except Exception:
+                    r = None
+                ks = (r or {}).get("kernels") if isinstance(r, dict) else None
+                if not ks:
+                    nerr += 1
+                for k in ks or []:
+                    try:
+                        kid = int(k["id"])
+                        ref = k["author"]["userName"] + "/" + k["currentUrlSlug"]
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                    t = ops_check._pub_utc_ts((k.get("lastRunTime") or k.get("scriptVersionDateCreated") or "").replace("T", " "))
+                    got[kid] = dict(ref=ref, best=k.get("bestPublicScore"), t=t, title=" ".join((k.get("title") or "").split()))
+                time.sleep(1.2)
+    if not got:
+        return None, f"웹 목록 0개 (빈 쪽 {nerr}/{len(LIST_SORTS) * LIST_PAGES})"
+    return got, (f"빈 쪽 {nerr}" if nerr else "")
+
+
+def watch_refs(st, best, thr):
+    """R98′(v23-H1): 감시 = 웹 목록 점수 순 전체에서 고름(저자 무관), kernel id로 기억. PUB_WATCH는 우선순위로만.
+    [(우선, t, ref, title, kid, 목록 best)]를 우선순위 순으로 최대 VM_MAX개, 요약 dict, 오류."""
+    lst, werr = web_list()
+    old, cerr = watch_refs_cli()
+    if lst is None and old is None:
+        return None, {}, f"웹 목록 {werr}; CLI 목록 {cerr}"
+    lst = lst or {}
+    mem = st.setdefault("kernels", {})
+    now = time.time()
+    for kid, k in lst.items():  # 기억한 id의 ref · best를 목록으로 새로 고침 (slug 바뀌어도 따라감)
+        m = mem.get(str(kid))
+        if m is not None:
+            if m.get("ref") != k["ref"]:
+                say(f"kernel id {kid}: slug 바뀜 {m.get('ref')} → {k['ref']}")
+            m.update(ref=k["ref"], best=k["best"], last_seen=now)
+    ref2kid = {k["ref"]: kid for kid, k in lst.items()}
+    cand = {}
+
+    def add(pri, t, ref, title, kid, lb, why):
+        key = kid if kid is not None else ref
+        if key not in cand or cand[key][0] > pri:
+            cand[key] = (pri, -(t or 0), ref, title, kid, lb, why)
+
+    for kid, k in lst.items():
+        b, t = k["best"], k["t"]
+        recent = t is not None and now - t <= HOURS * 3600
+        if b is not None and b >= thr - 1e-9:
+            add(0, t, k["ref"], k["title"], kid, b, "목록≥문턱")
+            mem.setdefault(str(kid), dict(ref=k["ref"], best=b, first=now, last_seen=now, title=k["title"][:80]))
+        elif k["ref"].split("/")[0].lower() in ops_check.PUB_WATCH and recent:
+            add(2, t, k["ref"], k["title"], kid, b, "PUB_WATCH")
+        elif b is not None and b >= best - NEAR - 1e-9:
+            add(3, t, k["ref"], k["title"], kid, b, "상위 근처")
+        elif b is None and recent:
+            add(4, t, k["ref"], k["title"], kid, b, "48h·점수 없음")
+    for skid, m in mem.items():  # 기억한 id (목록에서 빠져도)
+        add(1, m.get("last_seen"), m["ref"], m.get("title", ""), int(skid), m.get("best"), "기억 id")
+    for t, ref, title in old or []:  # 옛 감시(CLI)도 그대로 넣음
+        add(2, t, ref, title, ref2kid.get(ref), (lst.get(ref2kid.get(ref)) or {}).get("best"), "PUB_WATCH")
+    rows, seen = [], set()
+    for r in sorted(cand.values(), key=lambda x: (x[0], x[1])):  # 같은 ref 두 번 조회하지 않음
+        if r[2] not in seen:
+            seen.add(r[2])
+            rows.append(r)
+    info = dict(listed=len(lst), cand=len(rows), over_thr=sum(1 for r in rows if r[0] == 0), mem=len(mem),
+                by={w: sum(1 for r in rows if r[6] == w) for w in ("목록≥문턱", "기억 id", "PUB_WATCH", "상위 근처", "48h·점수 없음")},
+                werr=werr, cerr=cerr, top=sorted(((k["best"], k["ref"]) for k in lst.values() if k["best"] is not None), reverse=True)[:5])
+    return [(r[0], -r[1], r[2], r[3], r[4], r[5]) for r in rows[:VM_MAX]], info, ""
 
 
 def viewmodels(refs):
@@ -226,6 +320,7 @@ def viewmodels(refs):
             r = ops_check.pub_viewmodel_scores(vm)
             k = vm.get("kernel") or {}
             r["license"] = next((str(v) for kk, v in k.items() if "licen" in kk.lower() and v), None)
+            r["kid"] = k.get("id")
             res[ref] = r
             time.sleep(1.5)
     return res, ""
@@ -479,44 +574,55 @@ def measure(st, dry):
         return
     best, why, n_today = ob
     thr = round(best + MARGIN, 4)
-    rows, err = watch_refs()
+    rows, info, err = watch_refs(st, best, thr)
     if err:
         say(f"공개 목록 못 읽음: {err}")
         return
     st["last_measure"] = time.time()
+    say(f"감시 목록: 웹 {info['listed']}개(점수·날짜 순 {LIST_PAGES}쪽씩) · 후보 {info['cand']} → 조회 {len(rows)} · "
+        f"고른 이유 {info['by']} · 기억 id {info['mem']} · 목록 최고 {info['top'][:3]}"
+        + (f" · 웹 {info['werr']}" if info['werr'] else "") + (f" · CLI {info['cerr']}" if info['cerr'] else ""))
     if not rows:
-        say(f"실측 회차: 감시 저자 {HOURS}h 안 실행 0 · 우리 최고 {best:.3f} ({why})")
+        say(f"실측 회차: 감시 0 · 우리 최고 {best:.3f} ({why})")
         return
-    res, err = viewmodels([r for _, r, _ in rows])
+    res, err = viewmodels([r[2] for r in rows])
     if err:
         say(f"실측 조회 실패: {err}")
         return
     hits = []
     with MLOG.open("a", encoding="utf-8") as f:
-        for t, ref, title in rows:
+        for pri, t, ref, title, kid, lb in rows:
             r = res.get(ref) or {"err": "결과 없음"}
             if r.get("err"):
                 f.write(f"{now_s()}\t{ref}\tERR {r['err']}\n")
                 continue
+            kid = kid or r.get("kid")
+            if kid and str(kid) in st.get("kernels", {}):
+                st["kernels"][str(kid)]["ref"] = ref
             cur, b = r.get("cur"), r.get("best")
             cs = "cur ?" if not cur else f"cur v{cur[0]} " + (f"{cur[1]:.3f}" if cur[1] is not None else ("채점 중" if cur[2] else "제출 없음"))
             bs = "best ?" if not b or b[1] is None else f"best v{b[0]} {b[1]:.3f}"
+            ts = f"{dt.datetime.fromtimestamp(t, dt.timezone.utc):%m-%d %H:%M}Z" if t else "?"
             f.write(f"{now_s()}\t{ref}\t{cs}\t{bs}\tour_best {best:.3f}\tthr {thr:.3f}\tlic {r.get('license')}\t"
-                    f"run {dt.datetime.fromtimestamp(t, dt.timezone.utc):%m-%d %H:%M}Z\t{title[:60]}\n")
+                    f"run {ts}\tid {kid}\tpri {pri}\t{title[:60]}\n")
             for pv in (b, cur):
                 if pv and pv[0] and pv[1] is not None and pv[1] >= thr - 1e-9 and (ref, pv[0]) not in [(h[0], h[1]) for h in hits]:
-                    hits.append((ref, pv[0], pv[1], r.get("license")))
+                    hits.append((ref, pv[0], pv[1], r.get("license"), kid, pri))
+                    if kid:  # 문턱을 넘은 판의 커널은 id로 기억
+                        st.setdefault("kernels", {}).setdefault(str(kid), dict(ref=ref, best=pv[1], first=time.time(),
+                                                                              last_seen=time.time(), title=title[:80]))
     say(f"실측 회차: {len(rows)}개 커널 · 우리 최고 {best:.3f} ({why}) · 문턱 {thr:.3f} · 걸린 판 {len(hits)}"
         + (": " + ", ".join(f"{h[0]} v{h[1]} {h[2]:.3f}" for h in hits) if hits else "") + f" · 오늘(UTC) 우리 제출 {n_today}")
-    for ref, ver, score, lic in sorted(hits, key=lambda h: -h[2]):
-        key = f"{ref}/{ver}"
-        if key in st["handled"]:
+    # 받기 순서: 실측 높은 것부터, 같으면 PUB_WATCH(우선 2) 먼저
+    for ref, ver, score, lic, kid, pri in sorted(hits, key=lambda h: (-h[2], h[5] != 2)):
+        key = f"id{kid}/{ver}" if kid else f"{ref}/{ver}"
+        if key in st["handled"] or f"{ref}/{ver}" in st["handled"]:
             continue
-        handle(st, ref, ver, score, lic, dry)
+        handle(st, ref, ver, score, lic, dry, key)
 
 
-def handle(st, ref, ver, score, lic, dry):
-    key = f"{ref}/{ver}"
+def handle(st, ref, ver, score, lic, dry, key=None):
+    key = key or f"{ref}/{ver}"
     d = OUT / f"{ref.replace('/', '__')}_v{ver}"
     d.mkdir(parents=True, exist_ok=True)
     got, err = pull(ref, ver, d)
