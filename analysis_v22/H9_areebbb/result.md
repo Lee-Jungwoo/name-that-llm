@@ -35,3 +35,5 @@ design 커밋 837b9fc(결과 전) · 빌드 커밋 3f226a2.
 
 ## 삭제함
 - `out/v22/H9/cj`(익명 쿠키), `out/v22/H9/kernel_out_watch_1`(468 KB, expq 쪽 `out/v22/H9/kernel_out`과 같은 출력). 받은 노트북 `out/v22/H9/pull/`(2.6 MB)은 출처 기록으로 남김. Kaggle 커널 ntl-v22-h9-koz51은 제출 출처라 남김.
+
+- (S1 12-15 12:5x, S7 44회) joey1d/ntl-auto-fork-0-741-dual-family · bigbag1983/ntl-0741-fork = kozykappa V51 fork로 보임 — 실측 안 함, 사본 안 함(59891383이 같은 채점 경로).
