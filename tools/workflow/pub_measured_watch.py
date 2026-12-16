@@ -25,7 +25,16 @@ pub_measured_watch.sh가 5분마다 부르고, 상한(리셋 + 3h)이 되면 'AU
 R98′(v23-H1, 12-15): 감시 대상은 웹 API ListKernels(점수 순 · 날짜 순 각 2쪽)에서 저자 무관으로 고름 — 목록 best ≥ 문턱 · 기억한 kernel id ·
   PUB_WATCH 48h(우선순위) · 상위 근처(≥ 우리 최고 − 0.003) · 48h 안 점수 없음, 한 회차 조회 ≤ 30. 처리 키는 id<kernel id>/<판>.
 
-사용: .venv/bin/python -I tools/workflow/pub_measured_watch.py tick [--dry-run] [--force-measure]
+v24-H1(12-16, R100 확정 뒤; analysis_v24/H1_autopilot6/design.md):
+  - 빌드 = make_h4 꼴 고정 사본: ipynb = pull 바이트 그대로, kernel-metadata = 원본 pull -m에서 id · title · code_file · is_private만 바꾸고
+    id_no 뺌, docker_image 원본 값 + docker_image_pinning_type original, dataset · kernel 출처 = 원본 채점 런이 mount한 판 번호.
+  - 관문 ⑥ 환경 고정: 사본 docker_image digest = 원본 채점 런 digest · pinning original · 출처 집합과 판 = 런 mount. 하나라도 다르거나
+    못 읽으면 FAIL(제출 없음). 원본 pull -m에 docker_image가 없으면(최신 이미지 판) 통과하되 표기. push 뒤 제출 전 우리 커널 pull -m
+    digest = 런 digest 덧검사.
+  - 관문 ① = %%writefile 모듈 중 v24 기준 den42pin 또는 V27과 바이트 같은 비율 ≥ 0.50 (옛 'V27 같은 모듈 ≥ 35개' 대체).
+  - selftest: dennis6886 v42(런 383139218)로 ⑥ PASS · 빌드 = v23-H4 den42pin kernel-metadata, 고정 뗀 꼴 ⑥ FAIL 확인.
+
+사용: .venv/bin/python -I tools/workflow/pub_measured_watch.py tick [--dry-run] [--force-measure] | selftest
 키는 출력하지 않음. 받은 노트북은 실행하지 않음(파싱만).
 """
 import argparse
@@ -65,13 +74,16 @@ LIST_PAGES = 2
 NEAR = 0.003  # 목록 best ≥ 우리 최고 − NEAR면 감시 (상위 근처)
 VM_MAX = 30  # 한 회차 판 조회(GetKernelViewModel) 최대 수
 V27 = ROOT / "analysis_v21/H41_kirilltym/src/lora-glm-exact-prompt-matching-in-2-18-sets.ipynb"
-V27_MIN = 35
+DEN42 = ROOT / "analysis_v23/H4_pinned/kernel_den42pin/ntl-v23-h4-den42pin.ipynb"  # v24 기준 den42pin (관문 ①)
+G1_MIN_FRAC = 0.50
 H8 = ROOT / "analysis_v22/H8_banany4/kernel_H8"
 OUR_COPIES = {  # 이미 낸 우리 사본 (게이트 ⑤) — 자동 조종 사본은 state에서 더함
     "Avkir": ROOT / "analysis_v21/H41_kirilltym/kernel_Avkir/ntl-v21-h41-avkir.ipynb",
     "H8": ROOT / "analysis_v22/H8_banany4/kernel_H8/ntl-v22-h8-banany4.ipynb",
     "H9": ROOT / "analysis_v22/H9_areebbb/kernel_H9/ntl-v22-h9-koz51.ipynb",
     "H10": ROOT / "analysis_v22/H10_banany2/kernel_H10/ntl-v22-h10-banany2.ipynb",
+    "kalv5pin": ROOT / "analysis_v23/H4_pinned/kernel_kalv5pin/ntl-v23-h4-kalv5pin.ipynb",
+    "den42pin": DEN42,
 }
 # 설명에 'public 0.7xx'가 없는 채점 중 사본의 원본 실측 (59887986 = banany338 V4 사본, 원본 실측 0.738)
 EXPECT = {"byte copy of banany338 V4": 0.738}
@@ -321,6 +333,10 @@ def viewmodels(refs):
             k = vm.get("kernel") or {}
             r["license"] = next((str(v) for kk, v in k.items() if "licen" in kk.lower() and v), None)
             r["kid"] = k.get("id")
+            m = re.search(r"scriptVersionId=(\d+)", str((vm.get("bestSubmissionScore") or {}).get("kernelSessionUrl") or ""))
+            r["best_run"] = int(m.group(1)) if m else None
+            sub = vm.get("submission") or {}
+            r["cur_run"] = sub.get("sourceScriptVersionId") or (vm.get("kernelRun") or {}).get("id")
             res[ref] = r
             time.sleep(1.5)
     return res, ""
@@ -355,12 +371,22 @@ def visible(kind, ref):
     return rc == 0
 
 
-def gates(nb, meta, built_text, submitted):
+def gate1(files):
+    """① v24-H1: %%writefile 모듈 중 den42pin 또는 V27과 바이트 같은 비율 ≥ G1_MIN_FRAC (분모 = 후보 모듈 수, 큰 쪽)."""
+    best = []
+    for name, p in (("den42pin", DEN42), ("V27", V27)):
+        bf, _ = nb_parts(json.loads(p.read_text()))
+        best.append((sum(1 for n in files if n in bf and files[n] == bf[n]), name))
+    k, name = max(best)
+    fr = k / len(files) if files else 0.0
+    return (fr >= G1_MIN_FRAC - 1e-9, f"{name}와 바이트 같은 모듈 {k}/{len(files)} = {fr:.2f} (문턱 {G1_MIN_FRAC:.2f}; "
+            + ", ".join(f"{n} {c}" for c, n in best) + ")")
+
+
+def gates(nb, meta, built_text, submitted, env=None, built_meta=None):
     g = {}
     files, _ = nb_parts(nb)
-    v27f, _ = nb_parts(json.loads(V27.read_text()))
-    same = sorted(n for n in files if n in v27f and files[n] == v27f[n])
-    g["1_v27"] = (len(same) >= V27_MIN, f"V27 바이트 같은 모듈 {len(same)}/{len(files)} (문턱 {V27_MIN})")
+    g["1_family"] = gate1(files)
     # ②
     bad = []
     if sorted(meta.get("competition_sources") or []) != [COMP]:
@@ -434,7 +460,215 @@ def gates(nb, meta, built_text, submitted):
     me = norm_path(nb)
     hits = [k for k, p in submitted.items() if p.exists() and norm_path(json.loads(p.read_text())) == me]
     g["5_path"] = (not hits, "이미 낸 사본과 다름 (" + ", ".join(submitted) + ")" if not hits else f"채점 경로 같음: {hits}")
+    # ⑥
+    g["6_pinned"] = gate6(meta, built_meta, env)
     return g
+
+
+# ---------------- R100: 원본 채점 런 환경 (v24-H1) ----------------
+def _utc(s):
+    try:
+        return dt.datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
+def _digest(img):
+    m = re.search(r"sha256:([0-9a-f]{64})", img or "")
+    return m.group(1) if m else None
+
+
+def _strip_ver(ref, nparts):
+    """'o/s' 또는 'o/s/N' → 'o/s' (dataset · kernel은 nparts=2)."""
+    p = ref.split("/")
+    return "/".join(p[:nparts])
+
+
+def ds_info(refs):
+    """Kaggle API(읽기만): {ref 소문자: (dataset id, [(판, utc ts)] 새 판부터)} , 오류 목록."""
+    out, errs = {}, []
+    try:
+        from kaggle.api.kaggle_api_extended import KaggleApi
+        from kagglesdk.datasets.types.dataset_api_service import ApiGetDatasetRequest
+        api = KaggleApi()
+        api.authenticate()
+    except Exception as e:
+        return out, [f"Kaggle API 인증 실패 ({type(e).__name__})"]
+    for ref in refs:
+        o, s = ref.split("/")[:2]
+        try:
+            with api.build_kaggle_client() as k:
+                r = ApiGetDatasetRequest()
+                r.owner_slug, r.dataset_slug = o, s
+                d = k.datasets.dataset_api_client.get_dataset(r)
+            vs = sorted(((v.version_number, v.creation_date.replace(tzinfo=dt.timezone.utc).timestamp()) for v in d.versions),
+                        reverse=True)
+            out[ref.lower()] = (int(d.id), vs)
+        except Exception as e:
+            errs.append(f"{ref} 판 목록 못 읽음 ({type(e).__name__})")
+    return out, errs
+
+
+def run_env(ref, ver, run_id, meta):
+    """원본 채점 런(kernelVersionId = run_id)의 이미지 · mount 판 → dict. 실패면 {"err": 까닭}.
+    dataset 판: 판 하나뿐 → 확정, 여럿 → 런 시각 이전 마지막 판 + id 순서 검사(같은 런의 확정 판 날짜 구간 밖이면 '판 불확실')."""
+    if not run_id:
+        return {"err": "채점 런 id 없음(웹 bestSubmissionScore · submission에 없음)"}
+    u, s = ref.split("/", 1)
+    with tempfile.TemporaryDirectory(prefix="r98_run_") as d:
+        try:
+            session, call = ops_check._pub_web_fns(d, 30)
+            cj, tok = session()
+            vm = call(cj, tok, "kernels.LegacyKernelsService/GetKernelViewModel",
+                      {"authorUserName": u, "kernelSlug": s, "kernelVersionId": int(run_id)})
+        except Exception as e:
+            return {"err": f"런 viewmodel 실패 ({type(e).__name__})"}
+        kr = (vm or {}).get("kernelRun") or {}
+        if kr.get("id") != int(run_id) or kr.get("kernelVersionNumber") != ver:
+            return {"err": f"런 {run_id} 응답 꼴 다름 (id {kr.get('id')} 판 {kr.get('kernelVersionNumber')} ≠ v{ver})"}
+        ri = kr.get("runInfo") or {}
+        env = dict(run=int(run_id), ver=ver, status=kr.get("status"), date=kr.get("dateCreated"),
+                   digest=ri.get("dockerImageDigest"), docker_ver=kr.get("dockerImageVersionId"),
+                   pin=((vm.get("kernel") or {}).get("dockerImagePinningType") or "").replace("DOCKER_IMAGE_PINNING_TYPE_", ""),
+                   orig_img_id=(vm.get("kernel") or {}).get("originalDockerImageId"),
+                   ds_ids={}, k_ids=[], models=[], notes=[])
+        for x in vm.get("dataSources") or []:
+            t = x.get("sourceType", "")
+            if t.endswith("DATASET_VERSION"):
+                env["ds_ids"][int(x["datasetId"])] = int(x["sourceId"])
+            elif t.endswith("KERNEL_VERSION"):
+                env["k_ids"].append(int(x["sourceId"]))
+            elif t.endswith("MODEL_INSTANCE_VERSION"):
+                env["models"].append((x.get("mountSlug") or "").lower().removeprefix("models/"))
+            elif x.get("mountSlug") and not str(x.get("mountSlug")).startswith("competitions/"):
+                env["notes"].append(f"모르는 출처 {t} {x.get('mountSlug')}")
+        # kernel 출처 판: 원본 kernel_sources 각각 × 런의 kernelVersion id로 조회
+        env["k_ver"] = {}
+        for kref in meta.get("kernel_sources") or []:
+            kb = _strip_ver(kref, 2)
+            ko, ks = kb.split("/")
+            for kid in env["k_ids"]:
+                try:
+                    kv = call(cj, tok, "kernels.LegacyKernelsService/GetKernelViewModel",
+                              {"authorUserName": ko, "kernelSlug": ks, "kernelVersionId": kid})
+                except Exception:
+                    continue
+                kk = (kv or {}).get("kernelRun") or {}
+                if kk.get("id") == kid and kk.get("kernelVersionNumber"):
+                    env["k_ver"][kb.lower()] = int(kk["kernelVersionNumber"])
+                    break
+            time.sleep(1.0)
+    # dataset 판
+    drefs = [_strip_ver(x, 2) for x in meta.get("dataset_sources") or []]
+    info, errs = ds_info(drefs)
+    env["notes"] += errs
+    rt = _utc(env["date"])
+    anchors = []  # (version id, ts) 판 하나뿐인 dataset = 확정
+    for ref in drefs:
+        did, vs = info.get(ref.lower(), (None, []))
+        if did in env["ds_ids"] and len(vs) == 1:
+            anchors.append((env["ds_ids"][did], vs[0][1]))
+    env["ds_ver"], env["ds_how"] = {}, {}
+    for ref in drefs:
+        did, vs = info.get(ref.lower(), (None, []))
+        if did is None or did not in env["ds_ids"]:
+            continue
+        vid = env["ds_ids"][did]
+        if len(vs) == 1:
+            env["ds_ver"][ref.lower()], env["ds_how"][ref.lower()] = vs[0][0], "확정(판 하나)"
+            continue
+        lo = max([t for i, t in anchors if i < vid] or [float("-inf")])
+        hi = min([t for i, t in anchors if i > vid] or [float("inf")])
+        cand = [(n, t) for n, t in vs if (rt is None or t <= rt + 60) and lo - 60 <= t <= hi + 60]
+        if not cand:
+            env["ds_how"][ref.lower()] = f"판 불확실(런 시각 · id 순서 구간에 판 없음, 판 {len(vs)}개)"
+            continue
+        n = cand[0][0]
+        env["ds_ver"][ref.lower()] = n
+        env["ds_how"][ref.lower()] = (f"확정(id 순서 구간에 판 v{n} 하나)" if len(cand) == 1
+                                      else f"추정(런 시각 이전 마지막 v{n}; id 구간 후보 {[c[0] for c in cand]})")
+    return env
+
+
+def pinned_meta(meta, env, slug):
+    """make_h4 꼴 kernel-metadata: 원본 pull -m에서 id · title · code_file · is_private만 바꾸고 id_no 뺌, 이미지 고정, 출처 판 고정."""
+    m = dict(meta)
+    m.pop("id_no", None)
+    m.update(id=f"{OWN}/{slug}", title=slug, code_file=f"{slug}.ipynb", is_private=True)
+    if meta.get("docker_image"):
+        m["docker_image_pinning_type"] = "original"
+    env = env or {}
+    ds = []
+    for x in meta.get("dataset_sources") or []:
+        b = _strip_ver(x, 2)
+        n = (env.get("ds_ver") or {}).get(b.lower())
+        ds.append(f"{b}/{n}" if n else x)
+    m["dataset_sources"] = ds
+    ks = []
+    for x in meta.get("kernel_sources") or []:
+        b = _strip_ver(x, 2)
+        n = (env.get("k_ver") or {}).get(b.lower())
+        ks.append(f"{b}/{n}" if n else x)
+    m["kernel_sources"] = ks
+    return m
+
+
+def gate6(meta, bm, env):
+    """⑥ v24-H1(R100): 사본 kernel-metadata(bm)의 이미지 · 고정 · 출처 판 = 원본 채점 런(env)."""
+    if not env or env.get("err"):
+        return (False, f"원본 채점 런 못 읽음: {(env or {}).get('err', '없음')}")
+    if bm is None:
+        return (False, "사본 kernel-metadata 없음")
+    bad, note = [], []
+    if env.get("status") != "COMPLETE":
+        bad.append(f"런 상태 {env.get('status')}")
+    img = meta.get("docker_image")
+    if not img:
+        note.append("이미지 고정 없음(원본 docker_image 없음 = 최신 이미지 판, 통과·표기)")
+    else:
+        if not env.get("digest"):
+            bad.append("런 dockerImageDigest 없음")
+        elif _digest(img) != env["digest"]:
+            bad.append(f"원본 pull -m 이미지 {(_digest(img) or img)[:12]} ≠ 런 {env['digest'][:12]}")
+        if _digest(bm.get("docker_image")) != _digest(img):
+            bad.append(f"사본 docker_image {str(bm.get('docker_image'))[-20:]} ≠ 원본")
+        if bm.get("docker_image_pinning_type") != "original":
+            bad.append(f"사본 pinning {bm.get('docker_image_pinning_type')} ≠ original")
+    # dataset: 원본 출처 = 런 mount (dataset id로), 사본 판 = 런 판
+    ds_ver, how = env.get("ds_ver", {}), env.get("ds_how", {})
+    obase = [_strip_ver(x, 2).lower() for x in meta.get("dataset_sources") or []]
+    if len(env.get("ds_ids", {})) != len(obase):
+        bad.append(f"dataset 수 원본 {len(obase)} ≠ 런 mount {len(env.get('ds_ids', {}))}")
+    bset = {_strip_ver(x, 2).lower(): x for x in bm.get("dataset_sources") or []}
+    for r in obase:
+        if r not in ds_ver:
+            bad.append(f"dataset {r}: {how.get(r, '런 mount에 없음/판 목록 못 읽음')}")
+        elif bset.get(r, "").lower() != f"{r}/{ds_ver[r]}":
+            bad.append(f"dataset {r}: 사본 {bset.get(r)} ≠ 런 v{ds_ver[r]}")
+    if set(bset) != set(obase):
+        bad.append("사본 dataset 집합 ≠ 원본")
+    # kernel
+    kv = env.get("k_ver", {})
+    ok_ = [_strip_ver(x, 2).lower() for x in meta.get("kernel_sources") or []]
+    if len(env.get("k_ids", [])) != len(ok_):
+        bad.append(f"kernel 출처 수 원본 {len(ok_)} ≠ 런 {len(env.get('k_ids', []))}")
+    kb = {_strip_ver(x, 2).lower(): x for x in bm.get("kernel_sources") or []}
+    for r in ok_:
+        if r not in kv:
+            bad.append(f"kernel {r}: 런 판 못 찾음")
+        elif kb.get(r, "").lower() != f"{r}/{kv[r]}":
+            bad.append(f"kernel {r}: 사본 {kb.get(r)} ≠ 런 v{kv[r]}")
+    # model (판 번호 포함 그대로)
+    if sorted(x.lower() for x in bm.get("model_sources") or []) != sorted(env.get("models", [])):
+        bad.append(f"model 출처 ≠ 런 mount (사본 {len(bm.get('model_sources') or [])} · 런 {len(env.get('models', []))})")
+    bad += env.get("notes", [])
+    nest = sum(1 for h in how.values() if h.startswith("추정"))
+    msg = (f"런 {env['run']} v{env['ver']} {env.get('status')} · 이미지 {(env.get('digest') or '-')[:10]}({env.get('docker_ver')}) "
+           f"원본 pin {env.get('pin')} · dataset {len(ds_ver)}/{len(obase)} 판 고정(추정 {nest}) · kernel {len(kv)}/{len(ok_)} · "
+           f"model {len(env.get('models', []))}" + (f" · {'; '.join(note)}" if note else ""))
+    if nest:
+        msg += " · " + "; ".join(f"{r} {h}" for r, h in how.items() if h.startswith("추정"))[:200]
+    return (not bad, msg + (f"; FAIL {bad[:5]}" if bad else ""))
 
 
 # ---------------- pull · diff · build ----------------
@@ -488,20 +722,16 @@ def write_diff(nb, base_nb, base_name, path):
             f"gone {len(gone)}; non-writefile +{cnt(d, '+')} -{cnt(d, '-')}; " + ", ".join(summ[:8]))
 
 
-def build(nb, meta, d, slug):
-    h8nb = json.loads((H8 / "ntl-v22-h8-banany4.ipynb").read_text())
-    nb2 = json.loads(json.dumps(nb))
-    nb2.setdefault("metadata", {})["kaggle"] = h8nb["metadata"]["kaggle"]
-    text = json.dumps(nb2, ensure_ascii=False, indent=1) + "\n"
+def build(raw, meta, env, d, slug):
+    """v24-H1: make_h4 꼴 고정 사본 — ipynb = pull 바이트 그대로, kernel-metadata = pinned_meta."""
     kd = d / "kernel"
-    kd.mkdir(parents=True, exist_ok=True)
-    (kd / f"{slug}.ipynb").write_text(text, encoding="utf-8")
-    m = json.loads((H8 / "kernel-metadata.json").read_text())
-    m.update(id=f"{OWN}/{slug}", title=slug, code_file=f"{slug}.ipynb", is_private=True, enable_internet=False, enable_gpu=True)
-    for k in ("dataset_sources", "model_sources", "kernel_sources", "competition_sources"):
-        m[k] = list(meta.get(k) or [])
+    if kd.exists():
+        shutil.rmtree(kd)
+    kd.mkdir(parents=True)
+    (kd / f"{slug}.ipynb").write_bytes(raw)
+    m = pinned_meta(meta, env, slug)
     (kd / "kernel-metadata.json").write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n")
-    return text, kd
+    return raw.decode("utf-8"), kd, m
 
 
 def build_script(d, slug):
@@ -558,7 +788,7 @@ def kernel_req(d, kd, slug, ref, ver, score, tag=""):
     dl = d / f"kernel_out{tag}"
     code = (kd / json.loads((kd / "kernel-metadata.json").read_text())["code_file"]).read_text()
     req = dict(requester_name="S1", requester_dispatch=S1_DISPATCH, kind="kaggle_kernel",
-               title=f"[R98 자동 조종{tag and ' R45″ 스크립트 판'}] {ref} v{ver}(공개 실측 {score:.3f}) 셀 바이트 사본, R80 관문 5 PASS. FAST_COMMIT 짧은 경로, T4",
+               title=f"[R98 자동 조종{tag and ' R45″ 스크립트 판'}] {ref} v{ver}(공개 실측 {score:.3f}) 바이트 사본 + 환경 고정(R100), 관문 ①~⑥ PASS. FAST_COMMIT 짧은 경로, T4",
                job_id=f"r98_{slug.replace('-', '_')}{tag}"[:80], kernel_dir=rel(kd), download_dir=rel(dl),
                outputs=[rel(dl / "submission.parquet")], fail_marker="Traceback (most recent call last)", timeout_h=0.5)
     if DONE_MARKER in code:
@@ -605,23 +835,23 @@ def measure(st, dry):
             ts = f"{dt.datetime.fromtimestamp(t, dt.timezone.utc):%m-%d %H:%M}Z" if t else "?"
             f.write(f"{now_s()}\t{ref}\t{cs}\t{bs}\tour_best {best:.3f}\tthr {thr:.3f}\tlic {r.get('license')}\t"
                     f"run {ts}\tid {kid}\tpri {pri}\t{title[:60]}\n")
-            for pv in (b, cur):
+            for pv, rid in ((b, r.get("best_run")), (cur, r.get("cur_run"))):
                 if pv and pv[0] and pv[1] is not None and pv[1] >= thr - 1e-9 and (ref, pv[0]) not in [(h[0], h[1]) for h in hits]:
-                    hits.append((ref, pv[0], pv[1], r.get("license"), kid, pri))
+                    hits.append((ref, pv[0], pv[1], r.get("license"), kid, pri, rid))
                     if kid:  # 문턱을 넘은 판의 커널은 id로 기억
                         st.setdefault("kernels", {}).setdefault(str(kid), dict(ref=ref, best=pv[1], first=time.time(),
                                                                               last_seen=time.time(), title=title[:80]))
     say(f"실측 회차: {len(rows)}개 커널 · 우리 최고 {best:.3f} ({why}) · 문턱 {thr:.3f} · 걸린 판 {len(hits)}"
         + (": " + ", ".join(f"{h[0]} v{h[1]} {h[2]:.3f}" for h in hits) if hits else "") + f" · 오늘(UTC) 우리 제출 {n_today}")
     # 받기 순서: 실측 높은 것부터, 같으면 PUB_WATCH(우선 2) 먼저
-    for ref, ver, score, lic, kid, pri in sorted(hits, key=lambda h: (-h[2], h[5] != 2)):
+    for ref, ver, score, lic, kid, pri, rid in sorted(hits, key=lambda h: (-h[2], h[5] != 2)):
         key = f"id{kid}/{ver}" if kid else f"{ref}/{ver}"
         if key in st["handled"] or f"{ref}/{ver}" in st["handled"]:
             continue
-        handle(st, ref, ver, score, lic, dry, key)
+        handle(st, ref, ver, score, lic, dry, key, rid)
 
 
-def handle(st, ref, ver, score, lic, dry, key=None):
+def handle(st, ref, ver, score, lic, dry, key=None, run_id=None):
     key = key or f"{ref}/{ver}"
     d = OUT / f"{ref.replace('/', '__')}_v{ver}"
     d.mkdir(parents=True, exist_ok=True)
@@ -638,7 +868,9 @@ def handle(st, ref, ver, score, lic, dry, key=None):
     nb = json.loads(raw)
     (d / f"{code.stem}.ipynb").write_bytes(raw)
     slug = slug_of(ref, ver)
-    text, kd = build(nb, meta, d, slug)
+    env = run_env(ref, ver, run_id, meta)
+    (d / "run_env.json").write_text(json.dumps(env, indent=1, ensure_ascii=False, default=str) + "\n")
+    text, kd, bm = build(raw, meta, env, d, slug)
     base = last_copy(st)
     dsum = write_diff(nb, json.loads(base.read_text()), base.stem, d / f"diff_vs_{base.stem}.diff")
     v27sum = write_diff(nb, json.loads(V27.read_text()), "V27", d / "diff_vs_V27.diff")
@@ -646,10 +878,10 @@ def handle(st, ref, ver, score, lic, dry, key=None):
     (d / "license.txt").write_text(f"viewmodel license: {lic}\nnotebook mentions:\n" + "\n".join(licl) + "\n")
     submitted = dict(OUR_COPIES)
     submitted.update({c["slug"]: ROOT / c["ipynb"] for c in st.get("copies", []) if c.get("submitted")})
-    g = gates(nb, meta, text, submitted)
+    g = gates(nb, meta, text, submitted, env, bm)
     ok = all(v[0] for v in g.values())
     gl = " | ".join(f"{k} {'PASS' if v[0] else 'FAIL'}: {v[1]}" for k, v in g.items())
-    m = dict(ref=ref, ver=ver, score=score, license=lic, pulled_sha256=hashlib.sha256(raw).hexdigest(),
+    m = dict(ref=ref, ver=ver, score=score, license=lic, run=run_id, digest=env.get("digest"), pulled_sha256=hashlib.sha256(raw).hexdigest(),
              built_sha256=hashlib.sha256(text.encode()).hexdigest(), slug=slug, diff_last=dsum, diff_v27=v27sum,
              gates={k: [v[0], v[1]] for k, v in g.items()}, all_pass=ok, t=now_s(), dry=dry)
     (d / "meta.json").write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
@@ -675,7 +907,8 @@ def handle(st, ref, ver, score, lic, dry, key=None):
             rec["result"] = f"expq kernel 요청 실패 rc {rc}"
         else:
             st["inflight"] = dict(key=key, ref=ref, ver=ver, score=score, slug=slug, dir=str(d.relative_to(ROOT)), t=time.time(),
-                                  queued_since=None, script=None, alive=[f"{OWN}/{slug}"])
+                                  queued_since=None, script=None, alive=[f"{OWN}/{slug}"], run=run_id,
+                                  digest=_digest(meta.get("docker_image")))
             st.setdefault("copies", []).append(dict(slug=slug, ipynb=str((kd / f"{slug}.ipynb").relative_to(ROOT)), t=time.time(), submitted=False))
             rec["result"] = "push 함"
             notify(f"R98 자동 조종: {ref} v{ver} 실측 {score:.3f} 사본 push", f"관문 ALL PASS. {gl[:900]} · dir {d.relative_to(ROOT)}")
@@ -714,16 +947,29 @@ def track(st):
                 if o != k and "COMPLETE" not in kstatus(o):
                     rc, txt = kg(["kernels", "delete", "-y", o], 120)
                     say(f"다른 판 지움 {o} rc={rc}")
+            if inf.get("digest"):  # ⑥ push 뒤 덧검사 (v23-H4 watch_h4.sh 꼴)
+                with tempfile.TemporaryDirectory(prefix="r98_pm_") as pmd:
+                    rc, _ = kg(["kernels", "pull", "-m", k, "-p", pmd], 180)
+                    try:
+                        got = _digest(json.loads((Path(pmd) / "kernel-metadata.json").read_text()).get("docker_image"))
+                    except (OSError, ValueError):
+                        got = None
+                if got != inf["digest"]:
+                    say(f"{k} COMPLETE, 그러나 ⑥ push 뒤 FAIL: 우리 커널 이미지 {got and got[:12]} ≠ 원본 런 {inf['digest'][:12]} → 제출 안 함")
+                    notify(f"R98 자동 조종: {inf['ref']} v{inf['ver']} ⑥ push 뒤 FAIL(이미지)", f"{k}: {got} ≠ {inf['digest']}, 제출 안 함")
+                    inf["alive"] = []
+                    break
+                say(f"{k} ⑥ push 뒤 PASS: 이미지 {got[:12]} = 원본 런")
             today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
             if today in st["submit_days"]:
                 say(f"{k} COMPLETE, 그러나 UTC {today} 자동 제출 칸 이미 씀 → 제출 안 함(기록만)")
                 inf["alive"] = []
                 break
             req = dict(requester_name="S1", requester_dispatch=S1_DISPATCH, kind="kaggle_submit",
-                       title=f"R98 자동 조종 제출: {k} v1 = {inf['ref']} v{inf['ver']} 셀 바이트 사본 (공개 실측 {inf['score']:.3f}), R80 관문 5 PASS",
+                       title=f"R98 자동 조종 제출: {k} v1 = {inf['ref']} v{inf['ver']} 바이트 사본 + 환경 고정 (공개 실측 {inf['score']:.3f}), 관문 ①~⑥ PASS",
                        job_id=f"r98_{inf['slug'].replace('-', '_')}_submit"[:80], s1_decision=True, competition=COMP, kernel=k,
                        kernel_version=1, file="submission.parquet",
-                       message=f"R98 autopilot byte copy of {inf['ref']} v{inf['ver']} (public {inf['score']:.3f})")
+                       message=f"R98 autopilot R100 pinned byte copy of {inf['ref']} v{inf['ver']} (public {inf['score']:.3f})")
             rc, outx = expq_submit(req, d / "req_submit.json")
             say(f"{k} COMPLETE rows {rows} → expq submit rc={rc}: {outx[-200:]}")
             if rc == 0:
@@ -761,12 +1007,50 @@ def track(st):
         st["inflight"] = None
 
 
+def selftest():
+    """v24-H1 design 5장 (iii)(iv): dennis6886 v42 런 383139218로 ⑥ · ① · 빌드 확인 (웹 viewmodel · 판 목록 조회만, 쓰기 없음)."""
+    ref, ver, run = "dennis6886/name-that-llm-glm-review-and-sibling-odds", 42, 383139218
+    pdir = OUT / "dennis6886__name-that-llm-glm-review-and-sibling-odds_v42/pull"
+    meta = json.loads((pdir / "kernel-metadata.json").read_text())
+    raw = (pdir / meta["code_file"]).read_bytes()
+    env = run_env(ref, ver, run, meta)
+    print("env:", json.dumps({k: v for k, v in env.items() if k != "ds_ids"}, ensure_ascii=False, default=str)[:1500])
+    bm = pinned_meta(meta, env, "ntl-v23-h4-den42pin")
+    h4 = json.loads((ROOT / "analysis_v23/H4_pinned/kernel_den42pin/kernel-metadata.json").read_text())
+    diff = {k: (bm.get(k), h4.get(k)) for k in set(bm) | set(h4) if bm.get(k) != h4.get(k)}
+    ok_build = not diff
+    print("(iii-a) 빌드 kernel-metadata = v23-H4 den42pin:", "PASS" if ok_build else f"FAIL {diff}")
+    g6 = gate6(meta, bm, env)
+    print("(iii-b) ⑥ dennis v42:", "PASS" if g6[0] else "FAIL", g6[1])
+    old = dict(bm)
+    old.pop("docker_image_pinning_type")
+    old["dataset_sources"] = [_strip_ver(x, 2) for x in bm["dataset_sources"]]
+    g6o = gate6(meta, old, env)
+    print("(iv-a) ⑥ 고정 뗀 꼴(pinning · dataset 판 없음):", "FAIL(기대대로)" if not g6o[0] else "PASS(잘못)", g6o[1][-300:])
+    img = dict(bm)
+    img["docker_image"] = "gcr.io/kaggle-private-byod/python@sha256:" + "fc720c15" + "0" * 56
+    g6i = gate6(meta, img, env)
+    print("(iv-b) ⑥ 다른 이미지:", "FAIL(기대대로)" if not g6i[0] else "PASS(잘못)", g6i[1][-200:])
+    files, _ = nb_parts(json.loads(raw))
+    g1 = gate1(files)
+    print("① dennis v42:", "PASS" if g1[0] else "FAIL", g1[1])
+    good = ok_build and g6[0] and not g6o[0] and not g6i[0] and g1[0]
+    print("SELFTEST", "PASS" if good else "FAIL")
+    say(f"v24-H1 SELFTEST {'PASS' if good else 'FAIL'} (dennis6886 v42 런 {run}): 빌드 = v23-H4 den42pin {'PASS' if ok_build else 'FAIL'} · "
+        f"① {'PASS' if g1[0] else 'FAIL'} {g1[1][:60]} · ⑥ {'PASS' if g6[0] else 'FAIL'} {g6[1][:150]} · "
+        f"고정 뗀 꼴 ⑥ {'FAIL(기대)' if not g6o[0] else 'PASS(잘못)'} · 다른 이미지 ⑥ {'FAIL(기대)' if not g6i[0] else 'PASS(잘못)'} · "
+        "②~⑤는 실측 회차에서 걸린 판에만 (이번 dry-run 걸린 판 0)")
+    return 0 if good else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["tick"])
+    ap.add_argument("cmd", choices=["tick", "selftest"])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force-measure", action="store_true")
     a = ap.parse_args()
+    if a.cmd == "selftest":
+        sys.exit(selftest())
     OUT.mkdir(parents=True, exist_ok=True)
     st = load_state()
     if st.get("inflight") and not a.dry_run:
