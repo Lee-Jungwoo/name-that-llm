@@ -1,0 +1,18 @@
+
+# ---- cell ----
+# ---- ours: part 3 — after the base's last step (ATLAS): (a) house-first on the stack (HOUSE_ZERO 'stack'/'both'), then (b) the tie-break.
+# (a) rows not protected by the GLM/V1 steps whose submitted answer is the stack's argmax: the probabilities of the other two houses are
+#     zeroed and the answer becomes the best class of the heaviest house; never a GLM class (GLM answers belong to V1).
+# (b) tie-break (cl6/cl7 + cl5): changes only rows where
+# the row is not protected by the GLM/V1 steps, the stack's final class is not GLM and is its top class, the stack's top-2 are siblings
+# (same family: claude / gpt / gemini) with a log-prob gap < CL6_M, and our model's argmax is the stack's 2nd class with probability >= CL6_C.
+if not FAST_COMMIT:
+    try:
+122:W_CL6, W_CL5 = 0.3, 0.7        # our tie-break model = W_CL6 * (our LoRA24 group) + W_CL5 * cl5 (mean of its models, each the mean of its folds), log-probs
+126:CL6_LIMIT_MIN = 30             # the background jobs are killed this many minutes after their start; whatever finished (per fold) is used
+127:CL6_M = 0.2                    # tie-break only where the stack's top-2 log-prob gap is below this
+128:CL6_C = 0.7                    # ... and our model gives the stack's 2nd class at least this probability (it is also our argmax)
+129:HOUSE_ZERO = 'stack'           # house-first (part 3): 'off' | 'stack' (stack's final probs: other houses zeroed, the answer = best class of the heaviest house)
+176:    CL6_MODELS, CL6_GPU0, CL6_GPU1, CL6_FOLDS, {c_: m_['NAME'] for c_, m_ in CL5_MODELS.items()}, W_CL6, W_CL5, CL6_LIMIT_MIN, CL6_M, CL6_C, HOUSE_ZERO, CL6_TOK_BUDGET), flush=True)
+1933:        CL6_LIMIT_MIN = min(CL6_LIMIT_MIN, _left_min)
+2009:            _later = _sub.model.to_numpy(dtype=object) != _SUB_STYLE; _prot |= _later; _nlater = int(_later.sum())

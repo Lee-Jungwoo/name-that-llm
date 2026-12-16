@@ -1,0 +1,279 @@
+##### den42 vs ban7 (modules)
+-- changed atlas_rules.py
+10c10
+< WEIGHT = 0.40
+---
+> WEIGHT = 0.44
+-- _cells.py diff lines vs ban7: 13
+##### aik40 vs ban7 (modules)
+-- changed atlas_rules.py
+10c10
+< WEIGHT = 0.40
+---
+> WEIGHT = 0.44
+-- new cl1_load.py (61 lines)
+-- new cl5_infer_worker.py (131 lines)
+-- new cl6_worker.py (115 lines)
+-- _cells.py diff lines vs ban7: 307
+##### evg47 vs ban7 (modules)
+-- changed atlas_rules.py
+10c10
+< WEIGHT = 0.40
+---
+> WEIGHT = 0.44
+-- _cells.py diff lines vs ban7: 444
+##### are47 vs ban7 (modules)
+-- changed atlas_rules.py
+10c10
+< WEIGHT = 0.40
+---
+> WEIGHT = 0.44
+132c132
+<     return np.clip(logits, -CLIP, CLIP)
+\ No newline at end of file
+---
+>     return np.clip(logits, -CLIP, CLIP)
+-- _cells.py diff lines vs ban7: 14
+##### miz21 vs ban7 (modules)
+-- changed atlas_rules.py
+10c10
+< WEIGHT = 0.40
+---
+> WEIGHT = 0.44
+-- _cells.py diff lines vs ban7: 3
+##### ban11 vs ban7 (modules)
+-- changed atlas_rules.py
+10c10
+< WEIGHT = 0.40
+---
+> WEIGHT = 0.44
+-- _cells.py diff lines vs ban7: 0
+##### kis1 vs ban7 (modules)
+-- changed atlas_rules.py
+10c10
+< WEIGHT = 0.40
+---
+> WEIGHT = 0.44
+-- new check_duels.py (245 lines)
+-- new check_glm.py (152 lines)
+-- new check_kimi_plan.py (105 lines)
+-- new check_prompt_dp.py (50 lines)
+-- changed clm_member.py
+1c1
+< """Saner Turhaner (C17_7), adapted for full passages: class-tagged LM reader for the four GPT classes (C17_2: Qwen3-4B-Base + LoRA r16, trained with the four tags
+---
+> """class-tagged LM reader for the four GPT classes (C17_2: Qwen3-4B-Base + LoRA r16, trained with the four tags
+4c4
+< The full answer is read with the four trained tags. The original 288-token head and a full-passage head share these token likelihoods. The released LoRA is merged
+---
+> Same tokenisation, prefix and 288-token cap as C17_2 score.py; the LoRA (sanpier's safetensors file, sha256 checked) is merged
+8c8,9
+< usage: python clm_member.py --base DIR --assets DIR --train_csv CSV (--texts CSV | --smoke) --out NPZ"""
+---
+> usage: python clm_member.py --base DIR --assets DIR --train_csv CSV --texts CSV --out NPZ [--deadline UNIX]"""
+-- new compare_weights.html (150 lines)
+-- changed duel_apply.py
+17a18,20
+> MIN_BUDGET = 780
+> MAX_BUDGET = 1800
+> FINAL_RESERVE = 600
+24c27
+<         p for p in (root / "datasets/harshitakumari256" / slug, root / slug) if (p / "atlas_config.json").is_file()
+---
+>         p for p in (root / "datasets/harshitakumari256" / slug, root / slug) if p.is_dir()
+34,39c37,44
+<     backbone = root / "models/qwen-lm/qwen-3/transformers/4b-base/1"
+<     if not (backbone / "tokenizer.json").is_file():
+<         backbone = root / "qwen-3/transformers/4b-base/1"
+-- changed duel_worker.py
+33c33
+< def predict(frame, reader, tokenizer, cfg):
+---
+> def predict(frame, reader, tokenizer, cfg, deadline):
+46a47,65
+>     # V13. Split only after CUDA reports an allocation failure. Never split an author pair.
+>     def read(batch):
+>         if time.monotonic() > deadline:
+>             raise TimeoutError("Pair reader stopped at a safe batch boundary")
+>         try:
+>             scores = reader.score([tokens[i] for i in batch], pairs[batch])
+>         except torch.cuda.OutOfMemoryError:
+-- changed gauss.py
+168c168
+< def group_logpost(U, prm, T1=None, Tg=None, cfg=None):
+---
+> def group_logpost(U, prm, T1=None, Tg=None, cfg=None, *, group_cache=None):
+178c178
+<         return gaussian_log_marginals(U, prm["m"], lg, Tg)
+---
+>         return gaussian_log_marginals(U, prm["m"], lg, Tg, group_cache=group_cache)
+182c182
+<         exact = gaussian_log_marginals(U, prm["m"], lg, Tg)
+---
+>         exact = gaussian_log_marginals(U, prm["m"], lg, Tg, group_cache=group_cache)
+-- changed gsq_stage.py
+57c57
+< def run(assets, ids, texts, groups, work, labels, log=print):
+---
+> def run(assets, ids, texts, groups, work, labels, log=print, timeout=None):
+128c128,133
+<         code = process.wait()
+---
+>         try:
+>             code = process.wait(timeout=timeout)
+>         except subprocess.TimeoutExpired:
+>             os.killpg(process.pid, signal.SIGKILL)
+>             process.wait()
+-- new handoff14.py (50 lines)
+-- changed infer.py
+43a44,45
+> p.add_argument("--native_deadline", type=float, default=0.0)
+> p.add_argument("--optional_deadline", type=float, default=0.0)
+48a51,52
+> p.add_argument("--gsq_deadline", type=float, default=0.0)
+> p.add_argument("--gsq_timeout", type=float, default=0.0)
+498a503,506
+>     if spec.get("optional") and a.optional_deadline and time.time() > a.optional_deadline:
+>         log("MEMBER SKIPPED (time):", spec["name"])
+>         failed.append(spec["name"])
+>         continue
+569,571c577,582
+-- changed kimi_apply.py
+38c38,39
+<         hint = (tuple(frame.id), tuple(labels), previous.copy(), idx.copy(), z["probe"].copy())
+---
+>         from handoff14 import pack
+>         hint = pack(frame, labels, previous, idx, z["probe"])
+57,58c58
+<     """Replace the file only after checking the complete vote."""
+<     plan.PAIR_HINT = None
+---
+>     """A failed, skipped or late process always leaves the previous file in place."""
+59a60
+>     plan.PAIR_HINT = None
+-- changed kimi_plan.py
+34a35,36
+> PROBE_SECONDS = 3_000
+> FULL_SECONDS = 4_000
+47,50c49
+<         leaf = {"kimi-k3-int3-t4":"pytorch/int3-t4-p0/1/manifest.json",
+<                 "name-that-llm-pipeline-code":"kimi_prefix.txt",
+<                 "name-that-llm-pipeline-weights":"kprobe_d9_69_c01.npz"}[name]
+<         return next(p for p in paths if (p/leaf).is_file())
+---
+>         return next(p for p in paths if p.is_dir())
+57c56,60
+<         paths = [model / "pytorch" / f"int3-t4-p{i}" / str(version)]
+-- changed kimi_worker.py
+142a143
+>     seconds,
+172c173
+<     full = int(compare.sum()) >= 24
+---
+>     full = int(compare.sum()) >= 24 and seconds >= plan.FULL_SECONDS
+203a205
+>     parser.add_argument("--deadline", required=True, type=float)
+223a226
+>             args.deadline - time.monotonic(),
+230c233
+<     main()
+-- changed native_q8.py
+247c247
+<     def predict(self, texts, folds=range(5), batch_size=4, on_fold=None):
+---
+>     def predict(self, texts, folds=range(5), batch_size=4, deadline=None, on_fold=None):
+254a255,257
+>             if deadline is not None and time.time() > deadline:
+>                 self.log(f"native: deadline reached before fold {fold}")
+>                 break
+308a312
+>     p.add_argument("--deadline", type=float, default=0.0)
+325a330
+>         deadline=a.deadline or None,
+-- changed paired_reader.py
+1c1,5
+< """Aligned GLM INT4 and Flash IQ3 on one fixed token queue."""
+---
+> """Aligned GLM-5.3 INT4 and GLM-5.3-Flash IQ3 features under one time budget.
+> 
+> The same prefix and answer IDs are handed to both readers. Only the second
+> reader may shorten the queue. Both score streams must agree on every retained ID.
+> """
+27a32,35
+> # Stop the new stage early enough to leave room for the GPT class LM.
+> GPT_RESERVE = 960
+> FIT_RESERVE = 145
+-- changed pipe.py
+48c48
+< def pipelined(batches, work, store, fallback, workers=2, tag="pipe", log=print):
+---
+> def pipelined(batches, work, store, fallback, workers=2, deadline=None, tag="pipe", log=print):
+60a61,62
+>             if deadline is not None and time.time() >= deadline:
+>                 return
+79c81
+<         while queue:
+---
+>         while queue and not (deadline is not None and time.time() >= deadline):
+99a102,103
+-- changed prompt_dp.py
+69c69
+< def gaussian_log_marginals(U, centers, lam, temperature=1.0):
+---
+> def gaussian_log_marginals(U, centers, lam, temperature=1.0, *, group_cache=None):
+79d78
+<     gram = (m * gamma) @ m.T
+83a83,87
+>         # V13. Centers, temperature and variance are fixed inside one scores() call.
+>         # Author subsets have the same order for every group of the same size.
+>         if group_cache is not None and len(u) in group_cache:
+>             return group_cache[len(u)]
+>         gram = (m * gamma) @ m.T
+-- changed run_pipeline.py
+1c1,36
+< """Segmented Flash scoring with shared answer tokens in the supplied order."""
+---
+> """Score texts under a big GLM model that ships as layer-segment GGUFs, with ntl-segrun.
+> 
+> S14 copy (docs/12 §2.15): run_pipeline_s13.py (frozen, the S13 payload) + --shrink-min. Without --shrink-min
+> it does exactly what run_pipeline_s13.py does.
+> S13 (docs/12 §2.12): run_pipeline_s12.py + the per-text user-turn prefix of src/segrun/run_pipeline.py
+> (--prefix with '{user}' and --user-template, functions copied verbatim).
+> 
+> --shrink-min N (S14): the input CSV is in priority order (the caller ranks it). When the projection of the rest
+> does not fit the budget, instead of stopping, the call keeps only the first m texts (the largest m >= N whose rest
+-- changed sibling_variant.py
+40,41c40,41
+< def choose(train, ll, truth, lengths, labels, pairs, gaps, sizes, values, votes):
+<     margin = gaps - rules.WEIGHT * votes
+---
+> def choose(train, ll, truth, lengths, labels, pairs, gaps, sizes, values, votes, *, weight=rules.WEIGHT):
+>     margin = gaps - weight * votes
+56c56
+<             choice[use] = rules.WEIGHT * np.clip(ratio, -rules.CLIP, rules.CLIP) > gaps[use]
+---
+>             choice[use] = weight * np.clip(ratio, -rules.CLIP, rules.CLIP) > gaps[use]
+-- changed v1_stage.py
+174a175,180
+>         "--deadline-mono",
+>         type=float,
+>         required=True,
+>         help="time.monotonic() by which all must be done",
+>     )
+>     ap.add_argument(
+213a220
+>     ap.add_argument("--reserve-s", type=float, default=180.0)
+215a223
+>     ap.add_argument("--shrink", action="store_true")
+220c228
+-- _cells.py diff lines vs ban7: 1118
+##### aik40 vs den42
+Files mods/den42/_cells.py and mods/aik40/_cells.py differ
+Only in mods/aik40: cl1_load.py
+Only in mods/aik40: cl5_infer_worker.py
+Only in mods/aik40: cl6_worker.py
+##### aik38 vs aik40
+10c10
+< WEIGHT = 0.40
+---
+> WEIGHT = 0.44
