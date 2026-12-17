@@ -6,7 +6,7 @@ design 커밋 **5ea3fef**(결과 전). 빌드 커밋 005385a. 손잡이 판 0(S1
 | 판 | 커널 | 바꾼 것 | ipynb sha256 | 커밋 런 | 제출 id (UTC 날) | LB | 판정 |
 |---|---|---|---|---|---|---|---|
 | r1k01 | `blkbeansoymilk/ntl-v24-h3-r1k01` v1 | den42pin + V54 ① 이웃 투표 ② 문체 거름 ③ GPT-5.6 합의 (ntl_budget 제외) | 6acec2c231b2… | COMPLETE 5m34s (0.09h), 이미지 2757e0c7 확인(pull -m), 3행 미리보기 | **60016539** (UTC 12-17 1칸째, 그 날 우리 제출 0 → 1) | 대기(채점 ≈ 7.3h → 약 12-18 07:40 KST) | — |
-| r1k02 (준비만) | `blkbeansoymilk/ntl-v24-h3-r1k02` | den42pin + ① 만 (style_hint 없음 = den42 sibling 재검토, GPT 뷰 없음) | 1e2327ce7e4e… | push 안 함(r1k01 = 0.744일 때만) | — | — | — |
+| r1k02 (대기) | `blkbeansoymilk/ntl-v24-h3-r1k02` v1 | den42pin + ① 만 (style_hint 없음 = den42 sibling 재검토, GPT 뷰 없음; infer +4 · sibling +6 −1 · duel_apply +82 −1 · ATLAS 셀 +1, `logs/cell_diff_r1k02.log`, smoke OK) | 1e2327ce7e4e… | COMPLETE 5m27s (0.09h) — UTC 12-17 안에 낼 수 있게 미리 돌림, **제출은 r1k01 = 0.744일 때만** | — | — | — |
 
 ## 빌드 · R80 점검 (r1k01)
 - `make_h3.py` 로그 `logs/make_h3.log`: den42pin ipynb sha 10eb5a53 확인 · JSON 왕복 바이트 같음 · den42 셀 54개 중 48개 바이트 같음, 바뀐 셀 6개(pngy_residual · infer · CLM · sibling_variant · duel_apply · ATLAS) + 넣은 셀 2개(availability.py · collision.py, V54 그대로). ntl_budget 0줄(assert). python 셀 52개 ast OK. kernel-metadata는 id/title/code_file만 다름(이미지 · pinning original · 입력 판 고정 = den42pin).
@@ -16,5 +16,5 @@ design 커밋 **5ea3fef**(결과 전). 빌드 커밋 005385a. 손잡이 판 0(S1
 - 소스: V54 ipynb sha 6fa16b69…(R1 조사 12-17 23:49 pull, 그때 최신 = V54). `/54` 고정 재pull은 API 429로 못 함(다시 시도 예정).
 
 ## 시간
-- Kaggle GPU: 커밋 런 0.09h(이 카드 합 0.09 / 1.6h). 남은 주간(추정) ≈ 3.9h.
+- Kaggle GPU: 커밋 런 0.09h × 2(이 카드 합 0.18 / 1.6h). 남은 주간(추정) ≈ 3.8h.
 - 서버 CPU 약 15분. 받기 < 1MB.

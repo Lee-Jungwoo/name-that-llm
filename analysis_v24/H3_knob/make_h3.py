@@ -154,7 +154,7 @@ REQ = HERE / "req"; REQ.mkdir(exist_ok=True)
 common = dict(requester_name="T1 v24-H3", requester_dispatch=DISPATCH)
 nsha = sha(ob)
 (REQ / f"{KEY}.json").write_text(json.dumps(dict(common, kind="kaggle_kernel",
-    title=f"v24-H3 {KEY}: R101 den42pin(R100 고정) + kirilltym V54 단계 {STEPS}(①이웃 투표 ②문체 거름 ③GPT-5.6 합의, ntl_budget 제외), ipynb sha {nsha[:12]}, "
+    title=f"v24-H3 {KEY}: R101 den42pin(R100 고정) + kirilltym V54 단계 {dict(r1k01="①이웃 투표 ②문체 거름 ③GPT-5.6 합의", r1k02="①이웃 투표만")[KEY]}(ntl_budget 제외), ipynb sha {nsha[:12]}, "
           f"docker 2757e0c7 pinning original, 입력 판 고정 = den42pin. FAST_COMMIT 짧은 경로, T4×2, 제출은 watch_h3.sh",
     job_id=f"v24_h3_{KEY}", kernel_dir=f"analysis_v24/H3_knob/kernel_{KEY}", download_dir=f"out/v24/H3/kernel_out_{KEY}",
     outputs=[f"out/v24/H3/kernel_out_{KEY}/submission.parquet"], fail_marker="Traceback (most recent call last)", timeout_h=0.5),
