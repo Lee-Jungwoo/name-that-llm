@@ -13,7 +13,7 @@ design 커밋 **5ea3fef**(결과 전). 빌드 커밋 005385a. 손잡이 판 0(S1
 - 바꾼 줄 diff: `logs/cell_diff_r1k01.log`(infer +35, pngy +2, sibling +6 −1, duel_apply +82 −1, CLM +37, ATLAS 셀 +2; − 줄은 함수 머리 2줄뿐 — 되돌린 ntl_budget 자리는 den42와 같음).
 - 합성 smoke `logs/smoke_r1k01.log`: collision z 진짜 그룹 10.64 / 섞은 그룹 −0.44, `final_claims` 바뀐 행 12 ≤ N/100 24, 약한 그룹 → 0행, 쌍 한도 넘으면 0행, `check_neighbors` 끝까지 12행(큐 안 · 잠금 밖), `confirm_challenger` 바꿈 24 → 13(지우기만), `corroborate_gpt` 뒤집힘 88 중 옛 답 지킴 14(뷰가 옛 답 1위일 때만, 5.5 행 0).
 - 커널 출력 모듈(availability · collision · duel_apply · infer)이 빌드 셀과 같음 확인.
-- 소스: V54 ipynb sha 6fa16b69…(R1 조사 12-17 23:49 pull, 그때 최신 = V54). `/54` 고정 재pull은 API 429로 못 함(다시 시도 예정).
+- 소스: V54 ipynb sha 6fa16b69…(R1 조사 12-17 23:49 pull, 그때 최신 = V54). `kaggle kernels pull …/54` 고정 재pull sha 6fa16b69… = 빌드 소스와 같음(12-18 00:3x 확인).
 
 ## 시간
 - Kaggle GPU: 커밋 런 0.09h × 2(이 카드 합 0.18 / 1.6h). 남은 주간(추정) ≈ 3.8h.
