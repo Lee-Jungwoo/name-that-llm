@@ -1,0 +1,47 @@
+public zehaozhao/ntl-v37-cover50 sha256 0d8c2b97e630 | docker 953a4f327b71cacf | pin None
+  dataset_sources: den42pin 13 | public 13 | only den [] | only public []
+  model_sources: den42pin 20 | public 20 | only den [] | only public []
+  kernel_sources: den42pin 1 | public 1 | only den [] | only public []
+
+===== public vs den42pin: code cells 51 vs 51
+  changed lines: 10
+   --- 
+   +++ 
+   @@ -0,0 +1,2 @@
+   +import os
+   +os.environ['CUDA_VISIBLE_DEVICES'] = '0,1'
+   @@ -7035 +7037 @@
+   -            "0.40",
+   +            "0.50",
+   @@ -9175 +9177 @@
+   -WEIGHT = 0.44
+   +WEIGHT = 0.48
+   @@ -9979 +9981 @@
+   -Path('/kaggle/working/variant-proof.json').write_text(json.dumps(dict(variant='paired1215_3',visible_preview=bool(FAST_COMMIT),rows=len(frame),sha256=hashlib.sha256(artifact.read_bytes()).hexdigest()
+   +Path('/kaggle/working/variant-proof.json').write_text(json.dumps(dict(variant='atlas048',visible_preview=bool(FAST_COMMIT),rows=len(frame),sha256=hashlib.sha256(artifact.read_bytes()).hexdigest())))
+   @@ -9987 +9989 @@
+   -_proof_doc = dict(tag='1215-drain-ntl-03-382980027', filename=_proof_file.name, sha256=_proof_sha, size=_proof_file.stat().st_size)
+   +_proof_doc = dict(tag='1216-focus-ntl-01-383139218', filename=_proof_file.name, sha256=_proof_sha, size=_proof_file.stat().st_size)
+
+===== public vs our e1cover50: code cells 51 vs 51
+  changed lines: 12
+   --- 
+   +++ 
+   @@ -0,0 +1,2 @@
+   +import os
+   +os.environ['CUDA_VISIBLE_DEVICES'] = '0,1'
+   @@ -5446 +5448 @@
+   -def score(store, cfg, inputs, devices, dtype, group_limit=145_000, log=print):
+   +def score(store, cfg, inputs, devices, dtype, group_limit=100_000, log=print):
+   @@ -5886 +5888 @@
+   -TOKEN_LIMIT = 280_000
+   +TOKEN_LIMIT = 184_000
+   @@ -9175 +9177 @@
+   -WEIGHT = 0.44
+   +WEIGHT = 0.48
+   @@ -9979 +9981 @@
+   -Path('/kaggle/working/variant-proof.json').write_text(json.dumps(dict(variant='paired1215_3',visible_preview=bool(FAST_COMMIT),rows=len(frame),sha256=hashlib.sha256(artifact.read_bytes()).hexdigest()
+   +Path('/kaggle/working/variant-proof.json').write_text(json.dumps(dict(variant='atlas048',visible_preview=bool(FAST_COMMIT),rows=len(frame),sha256=hashlib.sha256(artifact.read_bytes()).hexdigest())))
+   @@ -9987 +9989 @@
+   -_proof_doc = dict(tag='1215-drain-ntl-03-382980027', filename=_proof_file.name, sha256=_proof_sha, size=_proof_file.stat().st_size)
+   +_proof_doc = dict(tag='1216-focus-ntl-01-383139218', filename=_proof_file.name, sha256=_proof_sha, size=_proof_file.stat().st_size)

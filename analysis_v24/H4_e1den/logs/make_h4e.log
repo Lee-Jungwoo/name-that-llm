@@ -1,0 +1,31 @@
+PASS base ipynb sha == den42pin 10eb5a53  [10eb5a531637]
+PASS edit target unique in raw file: 'def score(store, cfg, inputs, devices, dtype, grou'  [1]
+PASS edit target unique in raw file: '\\nTOKEN_LIMIT = 184_000\\n'  [1]
+PASS edit target unique in raw file: '\\"--max-cover\\",\\n            \\"0.40\\",'  [1]
+PASS byte diff only in the edited spans  [len 425136 -> 425136, bytes differing 5]
+PASS code cells 51  [51]
+PASS code diff vs den42pin = exactly the 3 constant lines (-3 +3)  [['-def score(store, cfg, inputs, devices, dtype, group_limit=100_000, log=print):', '+def score(store, cfg, inputs, devices, dtype, group_limit=145_000, log=print):', '-TOKEN_LIMIT = 184_000', '+TOKEN_LIMIT = 280_000', '-            "0.40",', '+            "0.50",']]
+    -def score(store, cfg, inputs, devices, dtype, group_limit=100_000, log=print):
+    +def score(store, cfg, inputs, devices, dtype, group_limit=145_000, log=print):
+    -TOKEN_LIMIT = 184_000
+    +TOKEN_LIMIT = 280_000
+    -            "0.40",
+    +            "0.50",
+PASS markdown cells equal
+PASS notebook metadata equal
+PASS kernel-metadata: only id/title/code_file differ
+PASS docker pinned original 2757e0c7
+PASS is_private true, gpu, no internet, T4
+python cells parsed OK: 50
+PASS FAST_COMMIT present
+PASS paired_reader TOKEN_LIMIT 280_000
+PASS stream_author group_limit 145_000
+PASS V1 cell --max-cover 0.50
+paired_reader consts: MAX_TEXT_TOKENS = 512 | TOKEN_LIMIT = 280_000
+  fake lengths (median 126): cover 0.40 -> candidates 1620, queue_size 1620 (40.0%), positions 240590
+  fake lengths (median 126): cover 0.50 -> candidates 2026, queue_size 1897 (46.8%), positions 279934
+PASS stream_author raises when a device load exceeds group_limit
+PASS two-device split of 280k + one text <= 145k  [140512]
+built /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v24/H4_e1den/kernel_H4/ntl-v24-h4-e1cover50.ipynb sha256 610d76ec2be9949b42930a8e85a5668f8c15b8887d5ab99ffd8bf5f132887f84
+requests: ['commit.json', 'submit.json']
+MAKE H4E PASS
