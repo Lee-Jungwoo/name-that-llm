@@ -48,7 +48,7 @@ ALARM이 하나라도 있으면 종료 코드 1입니다.
            (요청 하나 20초, 전체 90초 예산). 상태는 ops_pub_seen.json의 measured.
 
 사용 예
-  .venv/bin/python tools/workflow/ops_check.py --run run_bb6f3b4598af --s1 ctx_e33261833b1a --wsl
+  .venv/bin/python tools/workflow/ops_check.py --run run_bb6f3b4598af --s1 ctx_921201059d14 --wsl
 """
 import argparse
 import datetime as dt
