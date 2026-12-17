@@ -72,10 +72,26 @@ clm = revert_budget(src(kir, K["clm"]), [
 ])
 atl = revert_budget(src(kir, K["atlas"]), [("if USE_ATLAS and ntl_budget.remaining() > 0:", "if USE_ATLAS:")])
 
+
+
+def patch_only(a, b, keep):
+    """Apply only the den42 -> V54 replace/insert blocks whose new text passes keep(text)."""
+    al, bl = a.split("\n"), b.split("\n"); out = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, al, bl, autojunk=False).get_opcodes():
+        if op == "equal" or not keep("\n".join(bl[j1:j2])):
+            out += al[i1:i2]
+        else:
+            out += bl[j1:j2]
+    return "\n".join(out)
+
+
 if STEPS == "123":
     new = dict(infer=inf, pngy=pn, sib=sb, duel=duel, clm=clm, atlas=atl)
-else:   # (1) only: neighbor vote without style veto and without GPT views
-    raise SystemExit("r1k02 build is written only after the r1k01 LB (design 4)")
+else:   # (1) only: neighbor vote; no style_hint (confirm_challenger(None) = den42 sibling review), no GPT views, CLM/pngy = den42
+    inf1 = patch_only(src(den, D["infer"]), inf, lambda t: "gpt" not in t and "early_blend" not in t)
+    assert "save_peers" in inf1 and "record_gpt_views" not in inf1 and "early_blend" not in inf1
+    atl1 = "\n".join(l for l in atl.split("\n") if "style_hint=" not in l); assert "group_file=FINAL_LOGITS" in atl1
+    new = dict(infer=inf1, sib=sb, duel=duel, atlas=atl1)
 new = {k: keep_den_tail(v, src(den, D[k])) for k, v in new.items()}
 
 out_nb = json.loads(db)

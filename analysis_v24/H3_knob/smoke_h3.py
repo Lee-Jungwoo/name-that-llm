@@ -93,7 +93,9 @@ c2, rv = sibling_variant.choose(trn, ll, truth, lens, L, pairs, gaps, sz, vals, 
 assert (c1 == c2).all() and rv.shape == (len(rows),); print("sibling choose return_margin ok")
 
 # (3) GPT-5.6 consensus: exec corroborate_gpt from the CLM cell
-cell = next(c["source"] for c in nb["cells"] if "def corroborate_gpt" in c["source"])
+cell = next((c["source"] for c in nb["cells"] if "def corroborate_gpt" in c["source"]), None)
+if cell is None:
+    assert "record_gpt_views" not in "".join(c["source"] for c in nb["cells"]); print("(3) not in this build: skipped"); print("SMOKE OK", KEY); sys.exit(0)
 lines = cell.split("\n"); i0 = next(i for i, l in enumerate(lines) if "def corroborate_gpt" in l)
 ind = len(lines[i0]) - len(lines[i0].lstrip()); body = [lines[i0]]
 for l in lines[i0 + 1:]:

@@ -1,0 +1,150 @@
+--- den42pin cell 19
++++ ntl-v24-h3-r1k02 cell 21
+@@ -90,2 +90,3 @@
+ 
++qwen_groups_ready = False
+ if a.group_embed_base:
+@@ -138,2 +139,3 @@
+         Gte = G_q
++        qwen_groups_ready = True
+         del E_q
+@@ -544,2 +546,3 @@
+     if a.save_final_logits:
++        from availability import save_peers
+         np.savez(
+@@ -549,2 +552,3 @@
+             logits=np.asarray(z, dtype=np.float64),
++            **save_peers(LP, Gte, qwen_groups_ready),
+         )
+--- den42pin cell 46
++++ ntl-v24-h3-r1k02 cell 48
+@@ -40,5 +40,6 @@
+ 
+-def choose(train, ll, truth, lengths, labels, pairs, gaps, sizes, values, votes):
++def choose(train, ll, truth, lengths, labels, pairs, gaps, sizes, values, votes, return_margin=False):
+     margin = gaps - rules.WEIGHT * votes
+     choice = margin < 0
++    reviewed = -margin.copy()
+     close = np.abs(margin) <= 0.35
+@@ -51,2 +52,3 @@
+             choice[use] = 0.20 * votes[use] > gaps[use]
++            reviewed[use] = 0.20 * votes[use] - gaps[use]
+         elif family in JOINT_FAMILIES:
+@@ -57,2 +59,5 @@
+             choice[use] = rules.WEIGHT * np.clip(ratio, -rules.CLIP, rules.CLIP) > gaps[use]
++            reviewed[use] = rules.WEIGHT * np.clip(ratio, -rules.CLIP, rules.CLIP) - gaps[use]
++    if return_margin:
++        return choice, reviewed
+     return choice
+--- den42pin cell 47
++++ ntl-v24-h3-r1k02 cell 49
+@@ -124,2 +124,20 @@
+ 
++def confirm_challenger(frame, labels, rows, pairs, first, review, style_hint):
++    """Filter only switches from the first author's lead to a new challenger."""
++    change = first != review
++    if style_hint is None or not change.any():
++        return change
++
++    ids, names, style = style_hint
++    if ids != tuple(frame.id) or names != tuple(labels):
++        return change
++    if style.shape != (len(frame), len(labels)) or not np.isfinite(style).all():
++        return change
++
++    a, b = pairs.T
++    confirmed = style[rows, b] > style[rows, a]
++    # A return to the original leader needs no further confirmation.
++    return change & (first | confirmed)
++
++
+ PAIR_FUSION = True
+@@ -185,2 +203,50 @@
+ 
++def check_neighbors(group_file, frame, output, validate, labels, logits, locked, prior,
++                    keep_kimi, style_hint, rows, pairs, gaps, votes, old, new, reviewed, report):
++    """Use a separate temporary file. Ignore any incomplete or inconsistent evidence."""
++    from availability import final_claims
++    original = np.array([labels.index(x) for x in prior.model])
++    merged = fuse_pair(frame, labels, logits, original, locked, keep_kimi)
++    ix = np.arange(len(rows))
++    if (not np.array_equal(pairs[:, 0], original[rows])
++            or not np.allclose(merged[rows, pairs[:, 0]] - merged[rows, pairs[:, 1]],
++                               gaps, rtol=0., atol=1e-10)):
++        raise ValueError("Final pair order changed")
++    current = validate(output)
++    if current.id.tolist() != frame.id.tolist():
++        raise ValueError("The saved prediction file has a different order")
++    ids = np.array([labels.index(x) for x in current.model])
++    direct = rules.WEIGHT * votes - gaps
++    excluded = np.zeros(len(rows), dtype=bool)
++    margin = direct.copy()
++    if int((new != old).sum()) <= len(frame) // 100:
++        allowed = confirm_challenger(frame, labels, rows, pairs, old, new, style_hint)
++        excluded = (new != old) & ~allowed
++        margin[~excluded] = reviewed[~excluded]
++    if not np.array_equal(ids[rows], pairs[ix, (margin > 0).astype(int)]):
++        raise ValueError("Saved review does not match the underlying margins")
++    changed, stage = final_claims(group_file, frame, labels, merged, ids, rows, pairs,
++                                  margin, locked, excluded)
++    count = int(changed.sum())
++    report.update(peer_stage=stage, peer_changes=0)
++    if not count:
++        return
++    updated = ids.copy()
++    updated[rows[changed]] = pairs[changed, (margin[changed] <= 0).astype(int)]
++    if (not np.array_equal(ids[locked], updated[locked]) or (updated != ids).sum() != count
++            or count > len(frame) // 100 or changed[excluded].any()):
++        raise ValueError("Invalid change outside the existing shortlist")
++    after = current.copy()
++    after["model"] = np.asarray(labels)[updated]
++    with TemporaryDirectory(dir=Path(output).parent) as temp:
++        file = Path(temp) / "submission.parquet"
++        after.to_parquet(file, index=False)
++        final = validate(file)
++        if final.id.tolist() != frame.id.tolist() or final.model.tolist() != after.model.tolist():
++            raise ValueError("Invalid serialized comparison")
++        os.replace(file, output)
++        report["peer_changes"] = count
++
++
++
+ def run(
+@@ -197,2 +263,4 @@
+     scratch=Path("/kaggle/temp"),
++    style_hint=None,
++    group_file=None,
+ ):
+@@ -242,3 +310,4 @@
+             old = rules.WEIGHT * votes > gaps
+-            new = choose(tr, ll, target, training_lengths, labels, pairs, gaps, lengths, values, votes)
++            new, reviewed = choose(tr, ll, target, training_lengths, labels, pairs, gaps,
++                                   lengths, values, votes, return_margin=True)
+             changed = old != new
+@@ -247,3 +316,8 @@
+             report["accepted"] = 0
++            # Count every original proposal before asking for extra confirmation.
+             if 0 < count <= len(frame) // 100:
++                changed = confirm_challenger(frame, labels, rows, pairs, old, new, style_hint)
++                count = int(changed.sum())
++                report["style_veto"] = report["proposed"] - count
++            if 0 < report["proposed"] <= len(frame) // 100 and count:
+                 before = candidate.model.to_numpy(dtype=object, copy=True)
+@@ -263,2 +337,9 @@
+                     report["accepted"] = count
++            if group_file is not None:
++                try:
++                    check_neighbors(group_file, frame, output, validate, labels, logits, locked, prior,
++                                    keep_kimi, style_hint, rows, pairs, gaps, votes, old, new,
++                                    reviewed, report)
++                except Exception as exc:
++                    report["peer_error"] = repr(exc)[:200]
+         except Exception as exc:
+--- den42pin cell 48
++++ ntl-v24-h3-r1k02 cell 50
+@@ -15,2 +15,3 @@
+             validate_submission,
++            group_file=FINAL_LOGITS,
+             root=Path("/kaggle/input"),
++++ inserted cell %%writefile availability.py (185 lines, verbatim V54)
++++ inserted cell %%writefile collision.py (76 lines, verbatim V54)
