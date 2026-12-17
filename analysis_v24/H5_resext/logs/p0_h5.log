@@ -1,0 +1,17 @@
+sampler {"pool_rows": 478404, "family_rows": 451647, "w_ok_no_ystsuji": 401544, "drop_flag_near_train_prompt": 2302, "drop_flag_train_prompt_regen": 0, "drop_flag_kb_proxy_after_ruling": 22941, "n_claude-fable-5": 8000, "n_claude-opus-4-6": 8000, "n_claude-opus-4-8": 8000, "n_claude-opus-5": 8000, "n_claude-sonnet-5": 8000, "n_gemini-3.1-pro-preview": 8000, "n_gemini-3.6-flash": 8000, "n_gemini-3.7-flash": 8000, "n_gemini-3.8-flash": 8000, "n_glm-5.3": 8000, "n_glm-5.3-flash": 8000, "n_gpt-5.5": 8000, "n_gpt-5.6-luna": 8000, "n_gpt-5.6-sol": 8000, "n_gpt-5.6-terra": 8000, "n_gpt-6-astra": 8000, "drop_exact": 0, "drop_8gram": 0, "added": 128000} 17s
+features train 2699 + ext 128000 rows: 46s
+fold 0 done 5s
+fold 1 done 11s
+fold 2 done 17s
+fold 3 done 23s
+fold 4 done 29s
+
+| arm | 18-way BA | claude in-family BA (refine) | gpt in-family BA (refine) | gemini in-family BA (refine) | glm in-family BA (refine) | claude LR evidence BA | gpt LR evidence BA | gemini LR evidence BA | glm LR evidence BA |
+|---|---|---|---|---|---|---|---|---|---|
+| none | 0.7302 | 0.8103 | 0.7640 | 0.7133 | 0.9467 | — | — | — | — |
+| a | 0.7302 | 0.8090 | 0.7667 | 0.7133 | 0.9467 | 0.4016 | 0.3813 | 0.4183 | 0.5367 |
+| b | 0.7302 | 0.8103 | 0.7680 | 0.7117 | 0.9467 | 0.4617 | 0.3667 | 0.4400 | 0.5500 |
+
+18-way BA b - a = -0.0000  95% [-0.0011, +0.0011]  fixed 1 / broken 1;  a - none = +0.0000
+min in-family BA delta (b - a) = -0.0017 -> no build-bug sign (>= -0.02)
+P0_H5 DONE
