@@ -1,0 +1,49 @@
+PASS base ipynb sha == den42pin 10eb5a53  [10eb5a531637]
+PASS V54 ipynb sha 6fa16b69  [6fa16b696e74]
+PASS V54 kimi_reader == den42pin kimi_reader outside final() (modulo trailing newline)
+PASS edit target unique in raw file: '\\nKIMI_POSITIONS = 104_000\\n'  [1]
+PASS edit target unique in raw file: '    def final(self, Wf):\\n        cfg = self.cfg\\n'  [1]
+PASS code cells 51  [51]
+PASS changed code cells = kimi_plan (27) + kimi_reader (35) only  [[27, 35]]
+    --- 
+    +++ 
+    @@ -35 +35 @@
+    -KIMI_POSITIONS = 104_000
+    +KIMI_POSITIONS = 140_000
+    --- 
+    +++ 
+    @@ -874,0 +875 @@
+    +        # Local Kimi-only change. The caller reads logp and the pooled probe.
+    @@ -891,4 +892 @@
+    -        out = {
+    -            k: torch.empty(g.n, dtype=torch.float32, device=self.dev)
+    -            for k in ("logp", "ent", "m2", "top1")
+    -        }
+    +        out = {"logp": torch.empty(g.n, dtype=torch.float32, device=self.dev)}
+    @@ -900 +897,0 @@
+    -            p = lp.exp()
+    @@ -903,5 +899,0 @@
+    -            pl = p * lp
+    -            out["ent"][a:b] = -pl.sum(-1)
+    -            out["m2"][a:b] = (pl * lp).sum(-1)
+    -            del pl, p
+    -            out["top1"][a:b] = (lp.argmax(-1) == t).float()
+PASS built kimi_reader.py == V54 kimi_reader.py (modulo trailing newline)
+PASS kimi_plan KIMI_POSITIONS 140_000
+PASS kimi_plan GLM_POSITIONS_FOR_KIMI untouched 20_000
+PASS kimi_worker unchanged and reads plan.KIMI_POSITIONS
+PASS Kimi worker reads only logp + pooled from final()
+PASS markdown cells equal
+PASS notebook metadata equal
+PASS kernel-metadata: only id/title/code_file differ
+PASS docker pinned original 2757e0c7
+PASS is_private true, gpu, no internet, T4
+python cells parsed OK: 50
+PASS FAST_COMMIT present
+PASS imported built kimi_plan.KIMI_POSITIONS == 140000
+  rehearsal 104,000: rows 695, positions 103,292, loads [51671, 51621]
+  rehearsal 140,000: rows 937, positions 139,478, loads [69764, 69714]
+PASS cover grows 104k -> 140k on the same queue (695 -> 937)  [{104000: 695, 140000: 937}]
+built /home/ubuntu/develop/jungwoo/cau/26_2/name-that-llm/analysis_v24/H8_kimicov/kernel_H8/ntl-v24-h8-kimicov.ipynb sha256 0422d63d29ff564c9e12876715f7f4d231ba172cedd3946a386df0d75d510cfc
+requests: ['commit.json', 'submit.json']
+MAKE H8 PASS

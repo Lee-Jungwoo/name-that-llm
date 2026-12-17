@@ -1,0 +1,30 @@
+{
+ "base_sha": "10eb5a5316372824178991aea7239a1299ac84431576c9ca9410d8d0b3a390b8",
+ "built_sha": "0422d63d29ff564c9e12876715f7f4d231ba172cedd3946a386df0d75d510cfc",
+ "slug": "blkbeansoymilk/ntl-v24-h8-kimicov",
+ "diff": [
+  "--- ",
+  "+++ ",
+  "@@ -35 +35 @@",
+  "-KIMI_POSITIONS = 104_000",
+  "+KIMI_POSITIONS = 140_000",
+  "--- ",
+  "+++ ",
+  "@@ -874,0 +875 @@",
+  "+        # Local Kimi-only change. The caller reads logp and the pooled probe.",
+  "@@ -891,4 +892 @@",
+  "-        out = {",
+  "-            k: torch.empty(g.n, dtype=torch.float32, device=self.dev)",
+  "-            for k in (\"logp\", \"ent\", \"m2\", \"top1\")",
+  "-        }",
+  "+        out = {\"logp\": torch.empty(g.n, dtype=torch.float32, device=self.dev)}",
+  "@@ -900 +897,0 @@",
+  "-            p = lp.exp()",
+  "@@ -903,5 +899,0 @@",
+  "-            pl = p * lp",
+  "-            out[\"ent\"][a:b] = -pl.sum(-1)",
+  "-            out[\"m2\"][a:b] = (pl * lp).sum(-1)",
+  "-            del pl, p",
+  "-            out[\"top1\"][a:b] = (lp.argmax(-1) == t).float()"
+ ]
+}
